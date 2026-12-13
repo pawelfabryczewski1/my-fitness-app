@@ -56,6 +56,11 @@ export function searchExercises(
   availableEquipment: Set<string>,
 ): Exercise[] {
   const pool = all.filter((ex) => matchesFilters(ex, filters, availableEquipment));
+  // "#pushups" or "#hiit": everything with that type or body region.
+  if (query.trim().startsWith('#')) {
+    const tag = query.trim().slice(1).toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (tag) return pool.filter((ex) => ex.categoryKeys.some((k) => k.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(tag))).sort((a, b) => a.name.localeCompare(b.name));
+  }
   const q = normalize(query);
   if (!q) return [...pool].sort((a, b) => a.name.localeCompare(b.name));
 

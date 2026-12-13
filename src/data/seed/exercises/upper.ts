@@ -3,7 +3,7 @@ import { e } from './build';
 // Chest, back, shoulders, biceps, triceps, forearms.
 export const UPPER = [
   // ---------- chest ----------
-  e('Push-up', 'press-up;pushup', 'chest triceps|strength hypertrophy', 'chest triceps|frontDelts abs', 'bodyweight', 'b', 'r12', 0,
+  e('Push-up', 'standard push-up;press-up;pushup', 'chest triceps|strength hypertrophy', 'chest triceps|frontDelts abs', 'bodyweight', 'b', 'r12', 0,
     'Hands under shoulders, body in a straight line;Lower your chest to a fist above the floor;Press back up to straight arms',
     'Squeeze glutes and brace abs;Elbows about 45 degrees from the body',
     'Hips sagging;Flaring elbows straight out'),
@@ -19,7 +19,7 @@ export const UPPER = [
     'Feet on the bench, hands on the floor;Lower chest toward the floor;Press up without sagging',
     'Tight core and glutes;Control the lowering',
     'Lower back arching;Head dropping first'),
-  e('Diamond Push-up', 'close-grip push-up;triangle push-up', 'triceps chest|strength hypertrophy', 'triceps|chest frontDelts', 'bodyweight', 'i', 'r10', 0,
+  e('Diamond Push-up', 'triangle push-up', 'triceps chest|strength hypertrophy', 'triceps|chest frontDelts', 'bodyweight', 'i', 'r10', 0,
     'Hands together under your chest, thumbs and index fingers touching;Lower chest to your hands;Press back up',
     'Elbows brush your ribs;Body stays rigid',
     'Elbows flaring wide;Shrugging shoulders'),
@@ -27,7 +27,7 @@ export const UPPER = [
     'Hands wider than shoulders;Lower chest between your hands;Press up to straight arms',
     'Keep shoulders away from ears;Brace abs',
     'Going too wide and hurting shoulders;Partial range'),
-  e('Plyo Push-up', 'clap push-up;explosive push-up', 'chest|plyometric strength', 'chest triceps|frontDelts', 'bodyweight', 'a', 'r8', 0,
+  e('Plyo Push-up', 'plyometric push-up', 'chest|plyometric strength', 'chest triceps|frontDelts', 'bodyweight', 'a', 'r8', 0,
     'Start in a push-up position;Lower under control;Push explosively so hands leave the floor;Land softly and go into the next rep',
     'Land with soft elbows;Keep body rigid',
     'Landing on locked arms;Hips sagging'),

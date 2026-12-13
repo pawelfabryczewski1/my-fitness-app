@@ -4,7 +4,7 @@ export const en = {
   tabs: { workouts: 'Workouts', library: 'Library', history: 'History', settings: 'Settings' },
   library: {
     title: 'Library',
-    searchPlaceholder: 'Search exercises, e.g. rdl, kb swing',
+    searchPlaceholder: 'Search, e.g. rdl, kb swing, #pushups',
     filters: 'Filters',
     clearAll: 'Clear all',
     favorites: 'Favourites',

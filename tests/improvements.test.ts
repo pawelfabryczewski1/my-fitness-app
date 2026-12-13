@@ -57,3 +57,19 @@ describe('same time for all exercises', () => {
     expect(addOverrides({})).toEqual({});
   });
 });
+
+import { searchExercises, EMPTY_FILTERS } from '../src/domain/search/search';
+describe('push-ups', () => {
+  const all = EXERCISE_SEEDS.map((e) => ({ ...e, isFavorite: false, createdAt: 0, updatedAt: 0 }));
+  it('has all 25 requested variations under #pushups', () => {
+    const names = searchExercises(all, '#pushups', EMPTY_FILTERS, new Set()).map((e) => e.name);
+    expect(names).toHaveLength(25);
+    for (const n of ['Push-up', 'Archer Push-up', 'Hindu Push-up', 'Medicine Ball Push-up', 'Plyo Push-up', 'Pike Push-up']) expect(names).toContain(n);
+    expect(searchExercises(all, '#push-ups', EMPTY_FILTERS, new Set())).toHaveLength(25);
+  });
+  it('finds variations by their common names', () => {
+    expect(searchExercises(all, 'standard push-up', EMPTY_FILTERS, new Set())[0].id).toBe('ex_push-up');
+    expect(searchExercises(all, 'plyometric push-up', EMPTY_FILTERS, new Set())[0].id).toBe('ex_plyo-push-up');
+    expect(searchExercises(all, 'close-grip push-up', EMPTY_FILTERS, new Set())[0].id).toBe('ex_close-grip-push-up');
+  });
+});
