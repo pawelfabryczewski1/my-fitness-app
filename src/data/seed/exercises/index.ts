@@ -23,11 +23,11 @@ export const EXERCISE_SEEDS: ExerciseSeed[] = [...UPPER, ...LOWER, ...CORE_CARDI
   .map((e) => (PUSHUP_IDS.includes(e.id) ? { ...e, categoryKeys: [...e.categoryKeys, 'pushups'] } : e))
   .map((e) => (CRUNCH_IDS.includes(e.id) ? { ...e, categoryKeys: [...e.categoryKeys, 'crunches'] } : e))
   .map((e) => {
-    const extra = [...Object.entries(COLLECTION_IDS), ...Object.entries(COLLECTION2_IDS), ['abs', ABS_IDS] as [string, string[]], ['cardioMoves', COMBO_IDS] as [string, string[]], ['holds', ISOMETRIC_IDS] as [string, string[]], ['isometric', ISOMETRIC_IDS] as [string, string[]], ['explosiveHiit', EXPLOSIVE_IDS] as [string, string[]]]
+    const extra = [...Object.entries(COLLECTION_IDS), ...Object.entries(COLLECTION2_IDS), ['abs', ABS_IDS] as [string, string[]], ['cardioMoves', COMBO_IDS] as [string, string[]], ['holds', ISOMETRIC_IDS] as [string, string[]], ['isometric', ISOMETRIC_IDS] as [string, string[]], ['explosiveHiit', EXPLOSIVE_IDS] as [string, string[]], ['transitions', [...COMBO_IDS, ...COMBOS.map((x) => x.id)]] as [string, string[]]]
       .filter(([k, ids]) => ids.includes(e.id) && !e.categoryKeys.includes(k)).map(([k]) => k);
     const aliases = [...(EXTRA_ALIASES[e.id] ?? []), ...(EXTRA2_ALIASES[e.id] ?? []), ...(ABS_ALIASES[e.id] ?? []), ...(COMBO_ALIASES[e.id] ?? []), ...(ISOMETRIC_ALIASES[e.id] ?? []), ...(EXPLOSIVE_ALIASES[e.id] ?? [])];
     return extra.length || aliases.length ? { ...e, categoryKeys: [...new Set([...e.categoryKeys, ...extra])], aliases: [...e.aliases, ...aliases] } : e;
   });
 
 /** Bump when seed content changes; existing installs get updated seeds on next launch. */
-export const SEED_VERSION = 11;
+export const SEED_VERSION = 12;

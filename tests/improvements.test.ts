@@ -138,3 +138,9 @@ describe('explosive HIIT list', () => {
     expect(EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('explosiveHiit'))).toHaveLength(57);
   });
 });
+
+describe('cardio transitions', () => {
+  it('the 39 cardio combos carry the Cardio transitions type', () => {
+    expect(EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('transitions'))).toHaveLength(39);
+  });
+});
