@@ -12,7 +12,7 @@ export const TRX_MOVES: ExerciseSeed[] = [
     'Face away from the anchor, arms straight in front holding the handles, leaning forward;Open the arms wide as the body lowers;Squeeze the arms back together like hugging a tree', `Soft elbows, fixed angle;Body stays rigid;${TC.split(';')[1]}`, TM),
   e('TRX Y-fly', 'suspension y raise;trx y raise', `shoulders back|${T}`, 'rearDelts upperBack|traps sideDelts', 'trx', 'i', 'r12', 0,
     'Face the anchor, arms straight in front, leaning back;Raise the arms up and out into a Y, pulling the body up;Lower slowly', 'Thumbs up;Body in one line;Lead with straight arms', TM),
-  e('TRX Squat', 'suspension squat;assisted squat', `quads glutes|${T} squats`, 'quads glutes|hamstrings', 'trx', 'b', 'r15', 0,
+  e('TRX Squat', 'suspension squat;trx assisted squat', `quads glutes|${T} squats`, 'quads glutes|hamstrings', 'trx', 'b', 'r15', 0,
     'Face the anchor, holding the handles with arms extended;Sit back into a deep squat, using the straps for balance;Stand up tall', 'Chest up;Heels down;Use the straps lightly', 'Pulling up with the arms;Knees caving;Half reps'),
   e('TRX Lunge', 'suspended lunge;trx rear foot elevated lunge', `quads glutes|${T} lunges`, 'quads glutes|hamstrings hipFlexors', 'trx', 'i', 'r10', 1,
     'Face away from the anchor with one foot in the foot cradle behind you;Bend the front knee and slide the back foot back into a lunge;Drive up through the front foot, then switch legs', `Front knee over the ankle;Upright torso;${TC.split(';')[0]}`, TM),
