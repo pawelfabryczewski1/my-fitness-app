@@ -73,3 +73,13 @@ describe('push-ups', () => {
     expect(searchExercises(all, 'close-grip push-up', EMPTY_FILTERS, new Set())[0].id).toBe('ex_close-grip-push-up');
   });
 });
+
+describe('crunches', () => {
+  const all = EXERCISE_SEEDS.map((e) => ({ ...e, isFavorite: false, createdAt: 0, updatedAt: 0 }));
+  it('has all 20 requested variations under #crunches', () => {
+    const r = searchExercises(all, '#crunches', EMPTY_FILTERS, new Set());
+    expect(r).toHaveLength(20);
+    expect(searchExercises(all, 'standard crunch', EMPTY_FILTERS, new Set())[0].id).toBe('ex_crunch');
+    expect(all.find((e) => e.id === 'ex_stability-ball-crunch')!.equipmentKeys).toEqual(['stabilityBall']);
+  });
+});

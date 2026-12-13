@@ -46,3 +46,4 @@
 | D42 | 2026-12-13 | New workouts start as drafts: the builder shows Save instead of Start; leaving asks Save / Discard / Keep editing; unsaved drafts stay in the list marked Draft so nothing is lost if the app closes. Saved workouts keep autosaving | Pawel's request | Done |
 | D43 | 2026-12-13 | Workouts move to folders by dragging the ⠿ handle onto a folder (also No folder, Favourites); drop is decided by the finger position | Pawel's request; the handle keeps scrolling and tapping unchanged | Done |
 | D44 | 2026-12-13 | 17 push-up variations added as built-ins (seed v3, now 214 exercises) with a new "Push-ups" type on all 25; typing #tag in Library search lists everything with that type or region | Pawel's request; built-ins get filters, history and animation like the rest | Done |
+| D45 | 2026-12-13 | 17 crunch variations added (seed v4, now 231 exercises) with a "Crunches" type on all 20; new equipment item "Stability ball" | Pawel's request | Done |
