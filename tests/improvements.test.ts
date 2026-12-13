@@ -132,3 +132,9 @@ describe('isometric list', () => {
     expect(iso.every((x) => x.categoryKeys.includes('holds'))).toBe(true);
   });
 });
+
+describe('explosive HIIT list', () => {
+  it('57 distinct exercises carry Explosive HIIT (60 lines, 3 repeats)', () => {
+    expect(EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('explosiveHiit'))).toHaveLength(57);
+  });
+});

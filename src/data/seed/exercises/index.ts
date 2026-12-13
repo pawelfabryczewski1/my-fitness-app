@@ -10,6 +10,7 @@ import { ABS, ABS_ALIASES, ABS_IDS } from './abs';
 import { COMBOS, COMBO_ALIASES, COMBO_IDS } from './combos';
 import { JOURNEY_MOVES } from './journeyMoves';
 import { ISOMETRIC, ISOMETRIC_ALIASES, ISOMETRIC_IDS } from './isometric';
+import { EXPLOSIVE, EXPLOSIVE_ALIASES, EXPLOSIVE_IDS } from './explosive';
 import type { ExerciseSeed } from './build';
 
 export type { ExerciseSeed } from './build';
@@ -17,16 +18,16 @@ export type { ExerciseSeed } from './build';
 const HIIT_TYPES = ['plyometric', 'cardio'];
 
 /** Plyometric and conditioning moves also count as HIIT (added in seed v2). */
-export const EXERCISE_SEEDS: ExerciseSeed[] = [...UPPER, ...LOWER, ...CORE_CARDIO, ...MOBILITY, ...PUSHUPS, ...CRUNCHES, ...LUNGES, ...SITUPS, ...PLANKS, ...HOLDS, ...SQUATS, ...JUMPS, ...CARDIO_MOVES, ...ABS, ...COMBOS, ...JOURNEY_MOVES, ...ISOMETRIC]
+export const EXERCISE_SEEDS: ExerciseSeed[] = [...UPPER, ...LOWER, ...CORE_CARDIO, ...MOBILITY, ...PUSHUPS, ...CRUNCHES, ...LUNGES, ...SITUPS, ...PLANKS, ...HOLDS, ...SQUATS, ...JUMPS, ...CARDIO_MOVES, ...ABS, ...COMBOS, ...JOURNEY_MOVES, ...ISOMETRIC, ...EXPLOSIVE]
   .map((e) => (e.categoryKeys.some((k) => HIIT_TYPES.includes(k)) && !e.equipmentKeys.includes('cardioMachine') ? { ...e, categoryKeys: [...e.categoryKeys, 'hiit'] } : e))
   .map((e) => (PUSHUP_IDS.includes(e.id) ? { ...e, categoryKeys: [...e.categoryKeys, 'pushups'] } : e))
   .map((e) => (CRUNCH_IDS.includes(e.id) ? { ...e, categoryKeys: [...e.categoryKeys, 'crunches'] } : e))
   .map((e) => {
-    const extra = [...Object.entries(COLLECTION_IDS), ...Object.entries(COLLECTION2_IDS), ['abs', ABS_IDS] as [string, string[]], ['cardioMoves', COMBO_IDS] as [string, string[]], ['holds', ISOMETRIC_IDS] as [string, string[]], ['isometric', ISOMETRIC_IDS] as [string, string[]]]
+    const extra = [...Object.entries(COLLECTION_IDS), ...Object.entries(COLLECTION2_IDS), ['abs', ABS_IDS] as [string, string[]], ['cardioMoves', COMBO_IDS] as [string, string[]], ['holds', ISOMETRIC_IDS] as [string, string[]], ['isometric', ISOMETRIC_IDS] as [string, string[]], ['explosiveHiit', EXPLOSIVE_IDS] as [string, string[]]]
       .filter(([k, ids]) => ids.includes(e.id) && !e.categoryKeys.includes(k)).map(([k]) => k);
-    const aliases = [...(EXTRA_ALIASES[e.id] ?? []), ...(EXTRA2_ALIASES[e.id] ?? []), ...(ABS_ALIASES[e.id] ?? []), ...(COMBO_ALIASES[e.id] ?? []), ...(ISOMETRIC_ALIASES[e.id] ?? [])];
+    const aliases = [...(EXTRA_ALIASES[e.id] ?? []), ...(EXTRA2_ALIASES[e.id] ?? []), ...(ABS_ALIASES[e.id] ?? []), ...(COMBO_ALIASES[e.id] ?? []), ...(ISOMETRIC_ALIASES[e.id] ?? []), ...(EXPLOSIVE_ALIASES[e.id] ?? [])];
     return extra.length || aliases.length ? { ...e, categoryKeys: [...new Set([...e.categoryKeys, ...extra])], aliases: [...e.aliases, ...aliases] } : e;
   });
 
 /** Bump when seed content changes; existing installs get updated seeds on next launch. */
-export const SEED_VERSION = 10;
+export const SEED_VERSION = 11;
