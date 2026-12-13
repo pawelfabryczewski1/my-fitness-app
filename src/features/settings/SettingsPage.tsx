@@ -133,7 +133,7 @@ export function SettingsPage() {
           </div>
           <button onClick={() => {
             setCueAudioMode(settings.cueAudioMode ?? 'mix'); unlockAudio(); unlockSpeech(); sounds.go(); setTimeout(() => speak(t.settings.testPhrase), 600);
-            setTimeout(() => { const a = audioStatus(); const v = voiceStatus(); setDiag(`audio ${a.context} · session ${a.session} · ${v.voices} voices · ${v.voice}`); }, 1200);
+            setTimeout(() => { const a = audioStatus(); const v = voiceStatus(); setDiag(`audio ${a.context} · ${a.path} · session ${a.session} · ${v.voices} voices · ${v.voice}`); }, 1200);
           }}
             className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{t.settings.testCues}</button>
           {diag && <p className="mt-2 text-center text-xs text-muted">{diag}</p>}

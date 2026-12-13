@@ -33,7 +33,7 @@ function applySession() {
 
 export function audioStatus() {
   const nav = navigator as AudioSessionNav;
-  return { context: ctx?.state ?? 'none', session: nav.audioSession?.type ?? 'unsupported' };
+  return { context: ctx?.state ?? 'none', session: nav.audioSession?.type ?? 'unsupported', path: lastPath };
 }
 
 export function unlockAudio() {
@@ -47,6 +47,7 @@ export function unlockAudio() {
   if (ctx.state !== 'running') void ctx.resume().catch(() => undefined);
   // A silent blip fully unlocks output on iOS.
   tone(440, 0.01, 0.0001);
+  unlockElements();
 }
 
 /** Re-unlock on every tap: iPhone may suspend audio again after the app was in the background. */
@@ -55,9 +56,24 @@ export function installTapUnlock(onTap: () => void) {
   for (const ev of ['pointerdown', 'touchend', 'click'] as const) document.addEventListener(ev, h, { capture: true, passive: true });
 }
 
+type Tone = { f: number; d: number; v: number; at?: number; w?: OscillatorType };
+
+const SOUNDS = {
+  /** Short tick for 3-2-1. */
+  countdown: [{ f: 880, d: 0.15, v: 0.4, w: 'square' }],
+  /** Rising two-tone: work starts. */
+  go: [{ f: 660, d: 0.18, v: 0.45, w: 'square' }, { f: 990, d: 0.35, v: 0.45, at: 0.16, w: 'square' }],
+  /** Falling two-tone: rest starts. */
+  rest: [{ f: 660, d: 0.18, v: 0.4 }, { f: 440, d: 0.35, v: 0.4, at: 0.16 }],
+  /** Single mid tone: switch sides. */
+  switchSides: [{ f: 740, d: 0.3, v: 0.4, w: 'triangle' }],
+  /** Little fanfare. */
+  finish: [{ f: 523, d: 0.2, v: 0.4, w: 'triangle' }, { f: 659, d: 0.2, v: 0.4, at: 0.18, w: 'triangle' }, { f: 784, d: 0.5, v: 0.45, at: 0.36, w: 'triangle' }],
+} satisfies Record<string, Tone[]>;
+type SoundName = keyof typeof SOUNDS;
+
 function tone(freq: number, seconds: number, volume = 0.35, at = 0, type: OscillatorType = 'sine') {
   if (!ctx) return;
-  if (ctx.state !== 'running') void ctx.resume().catch(() => undefined);
   const t0 = ctx.currentTime + at;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
@@ -71,25 +87,81 @@ function tone(freq: number, seconds: number, volume = 0.35, at = 0, type: Oscill
   osc.stop(t0 + seconds + 0.02);
 }
 
-export const sounds = {
-  /** Short tick for 3-2-1. */
-  countdown: () => tone(880, 0.15, 0.4, 0, 'square'),
-  /** Rising two-tone: work starts. */
-  go: () => {
-    tone(660, 0.18, 0.45, 0, 'square');
-    tone(990, 0.35, 0.45, 0.16, 'square');
-  },
-  /** Falling two-tone: rest starts. */
-  rest: () => {
-    tone(660, 0.18, 0.4);
-    tone(440, 0.35, 0.4, 0.16);
-  },
-  /** Single mid tone: switch sides. */
-  switchSides: () => tone(740, 0.3, 0.4, 0, 'triangle'),
-  /** Little fanfare. */
-  finish: () => {
-    tone(523, 0.2, 0.4, 0, 'triangle');
-    tone(659, 0.2, 0.4, 0.18, 'triangle');
-    tone(784, 0.5, 0.45, 0.36, 'triangle');
-  },
+// ---------- fallback: the same sounds as tiny WAV files in <audio> elements ----------
+// iPhone can leave the Web Audio graph "interrupted" when Spotify or a call takes the audio,
+// and only a tap can restart it. <audio> elements that were started once inside a tap can
+// be replayed later without one, so they keep the cues going.
+
+const wave = (w: OscillatorType | undefined, ph: number) => {
+  const x = ph % 1;
+  if (w === 'square') return x < 0.5 ? 0.6 : -0.6;
+  if (w === 'triangle') return 1 - 4 * Math.abs(x - 0.5);
+  return Math.sin(2 * Math.PI * x);
 };
+
+export function renderWav(tones: Tone[], rate = 22050): Blob {
+  const len = Math.ceil(rate * Math.max(...tones.map((t) => (t.at ?? 0) + t.d + 0.03)));
+  const pcm = new Float32Array(len);
+  for (const t of tones) {
+    const s0 = Math.floor((t.at ?? 0) * rate);
+    const n = Math.floor(t.d * rate);
+    for (let i = 0; i < n && s0 + i < len; i++) {
+      const time = i / rate;
+      const env = time < 0.01 ? time / 0.01 : Math.pow(0.0001 / 1, (time - 0.01) / Math.max(0.01, t.d - 0.01));
+      pcm[s0 + i] += wave(t.w, t.f * time) * t.v * env;
+    }
+  }
+  const buf = new ArrayBuffer(44 + len * 2);
+  const v = new DataView(buf);
+  const str = (o: number, x: string) => { for (let i = 0; i < x.length; i++) v.setUint8(o + i, x.charCodeAt(i)); };
+  str(0, 'RIFF'); v.setUint32(4, 36 + len * 2, true); str(8, 'WAVE'); str(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true);
+  v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, len * 2, true);
+  for (let i = 0; i < len; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 0x7fff, true);
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+let elements: Partial<Record<SoundName, HTMLAudioElement>> = {};
+
+function unlockElements() {
+  if (typeof Audio === 'undefined') return;
+  for (const name of Object.keys(SOUNDS) as SoundName[]) {
+    let el = elements[name];
+    if (!el) {
+      el = new Audio(URL.createObjectURL(renderWav(SOUNDS[name])));
+      el.preload = 'auto';
+      el.setAttribute('playsinline', '');
+      elements[name] = el;
+    }
+    // Start it silently inside the tap so it may be replayed later without one.
+    el.muted = true;
+    void el.play().then(() => { el!.pause(); el!.currentTime = 0; el!.muted = false; }).catch(() => { el!.muted = false; });
+  }
+}
+
+let lastPath: 'webaudio' | 'element' | 'none' = 'none';
+
+function play(name: SoundName) {
+  if (ctx && ctx.state === 'running') {
+    lastPath = 'webaudio';
+    for (const t of SOUNDS[name] as Tone[]) tone(t.f, t.d, t.v, t.at ?? 0, t.w ?? 'sine');
+    return;
+  }
+  if (ctx) void ctx.resume().catch(() => undefined);
+  const el = elements[name];
+  if (el) {
+    lastPath = 'element';
+    el.currentTime = 0;
+    void el.play().catch(() => undefined);
+  }
+}
+
+export const sounds = {
+  countdown: () => play('countdown'),
+  go: () => play('go'),
+  rest: () => play('rest'),
+  switchSides: () => play('switchSides'),
+  finish: () => play('finish'),
+};
+
+export const lastSoundPath = () => lastPath;
