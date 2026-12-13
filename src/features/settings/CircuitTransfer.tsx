@@ -1,17 +1,21 @@
 import { useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../data/db';
-import { exportCircuits, importCircuits, MissingExercisesError } from '../../data/circuitTransfer';
+import { MissingExercisesError } from '../../data/circuitTransfer';
+import { ACCEPT, exportCircuitsFile, importCircuitsFile, type FileFormat } from '../../data/tableTransfer';
+import { TableError } from '../../domain/table/headers';
+import { FormatPicker } from './FormatPicker';
 import type { MissingExercise } from '../../domain/circuit/circuitFile';
-import { shareOrDownload } from '../../ui/shareFile';
+import { shareBlob } from '../../ui/shareFile';
 import { t } from '../../i18n/en';
 
-type Msg = { ok: true; text: string } | { ok: false; text: string; missing?: MissingExercise[] };
+type Msg = { ok: true; text: string } | { ok: false; text: string; missing?: MissingExercise[]; problems?: string[] };
 
 export function CircuitTransfer() {
   const circuits = useLiveQuery(async () => (await db.circuits.toArray()).filter((c) => !c.deletedAt && !c.isDraft).sort((a, b) => a.name.localeCompare(b.name)), []);
   const [unticked, setUnticked] = useState<Set<string>>(new Set());
   const [msg, setMsg] = useState<Msg | null>(null);
+  const [format, setFormat] = useState<FileFormat>('xlsx');
   const fileRef = useRef<HTMLInputElement>(null);
   const list = circuits ?? [];
   const chosen = list.filter((c) => !unticked.has(c.id));
@@ -19,21 +23,19 @@ export function CircuitTransfer() {
   const toggle = (id: string) => setUnticked((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
   const doExport = async () => {
-    const { file, count } = await exportCircuits(chosen.map((c) => c.id));
-    const name = count === 1 ? `workout-${chosen[0].name.replace(/[^\w-]+/g, '_')}.json` : `fitness-workouts-${new Date().toISOString().slice(0, 10)}.json`;
-    await shareOrDownload(file, name);
+    const { blob, name, count } = await exportCircuitsFile(format, chosen.map((c) => c.id), chosen[0]?.name);
+    await shareBlob(blob, name);
     setMsg({ ok: true, text: t.circuitTransfer.exported(count) });
   };
 
   const doImport = async (f: File | undefined) => {
     if (!f) return;
     try {
-      let data: unknown;
-      try { data = JSON.parse(await f.text()); } catch { throw new Error('json'); }
-      const r = await importCircuits(data);
+      const r = await importCircuitsFile(f);
       setMsg({ ok: true, text: t.circuitTransfer.imported(r.names) });
     } catch (e) {
       if (e instanceof MissingExercisesError) setMsg({ ok: false, text: t.circuitTransfer.missingTitle, missing: e.missing });
+      else if (e instanceof TableError) setMsg({ ok: false, text: t.fileFormat.sheetProblems, problems: e.problems });
       else setMsg({ ok: false, text: t.circuitTransfer.notAFile });
     }
     if (fileRef.current) fileRef.current.value = '';
@@ -62,11 +64,12 @@ export function CircuitTransfer() {
           </ul>
         </>
       )}
+      <FormatPicker value={format} onChange={setFormat} />
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button onClick={doExport} disabled={chosen.length === 0} className="min-h-12 rounded-xl bg-surface-2 font-semibold disabled:opacity-40">{t.circuitTransfer.export}</button>
         <button onClick={() => fileRef.current?.click()} className="min-h-12 rounded-xl bg-surface-2 font-semibold">{t.circuitTransfer.import}</button>
       </div>
-      <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => doImport(e.target.files?.[0])} />
+      <input ref={fileRef} type="file" accept={ACCEPT} className="hidden" onChange={(e) => doImport(e.target.files?.[0])} />
       {msg && (
         <div role="status" className={`mt-2 ${msg.ok ? 'text-done' : 'rounded-xl border border-danger/60 p-3 text-danger'}`}>
           <p className={msg.ok ? '' : 'font-semibold'}>{msg.text}</p>
@@ -78,8 +81,21 @@ export function CircuitTransfer() {
               <p className="mt-2 text-sm text-muted">{t.circuitTransfer.missingHelp}</p>
             </>
           )}
+          {!msg.ok && msg.problems && <ProblemList problems={msg.problems} />}
         </div>
       )}
     </div>
+  );
+}
+
+export function ProblemList({ problems }: { problems: string[] }) {
+  return (
+    <>
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-text">
+        {problems.slice(0, 12).map((p) => <li key={p}>{p}</li>)}
+      </ul>
+      {problems.length > 12 && <p className="mt-1 text-sm text-muted">{t.fileFormat.more(problems.length - 12)}</p>}
+      <p className="mt-2 text-sm text-muted">{t.fileFormat.nothingImported}</p>
+    </>
   );
 }

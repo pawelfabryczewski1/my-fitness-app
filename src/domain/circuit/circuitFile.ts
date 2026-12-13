@@ -44,7 +44,10 @@ const norm = (s: string) => s.trim().toLowerCase();
 export function planCircuitImport(file: CircuitFile, library: Exercise[], existingNames: string[], now = Date.now()): CircuitImportPlan {
   const live = library.filter((e) => !e.deletedAt);
   const byId = new Map(live.map((e) => [e.id, e]));
-  const byName = new Map(live.map((e) => [norm(e.name), e]));
+  // Names win over aliases; aliases let a sheet say "kb swing" or "farmers walk".
+  const byName = new Map<string, Exercise>();
+  for (const e of live) for (const a of e.aliases ?? []) if (!byName.has(norm(a))) byName.set(norm(a), e);
+  for (const e of live) byName.set(norm(e.name), e);
   const resolve = (id: string) => byId.get(id) ?? byName.get(norm(file.exerciseNames[id] ?? ''));
 
   const missing = new Map<string, MissingExercise>();

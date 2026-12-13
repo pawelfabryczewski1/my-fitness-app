@@ -12,7 +12,7 @@ Built as an installable web app (PWA) for iPhone.
   EMOM/AMRAP, beeps, voice, wake lock, resume after interruption, finish screen with RPE and notes.
 - **M4:** original animated stick figure with equipment for all 722 exercises, reduced-motion stills,
   animation speed and rep-tempo setting, your own exercises (new, edit, copy a built-in, delete) with your own
-  photo/GIF/video and licence, library export/import.
+  photo/GIF/video and licence, library export/import (Excel, CSV or JSON).
 - **M5:** history with calendar, week streak and totals, workout detail, "last time" kg × reps hints,
   full backup and restore, update banner.
 
