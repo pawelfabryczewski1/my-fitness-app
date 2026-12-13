@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useEquipment, useExercises, useSettings } from '../../data/hooks';
 import { equipmentRepo, settingsRepo } from '../../data/repositories';
 import { canVibrate } from '../../cues/vibration';
-import { unlockAudio, sounds } from '../../cues/audio';
-import { speak, unlockSpeech } from '../../cues/speech';
+import { audioStatus, setCueAudioMode, unlockAudio, sounds } from '../../cues/audio';
+import { speak, unlockSpeech, voiceStatus } from '../../cues/speech';
 import type { Equipment } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { LibraryTransfer } from './LibraryTransfer';
@@ -56,6 +56,7 @@ export function SettingsPage() {
   const [newLabel, setNewLabel] = useState('');
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const settings = useSettings();
+  const [diag, setDiag] = useState('');
 
   useEffect(() => {
     navigator.storage?.persisted?.().then(setPersisted).catch(() => setPersisted(null));
@@ -120,8 +121,22 @@ export function SettingsPage() {
               ))}
             </div>
           </div>
-          <button onClick={() => { unlockAudio(); unlockSpeech(); sounds.go(); setTimeout(() => speak(t.settings.testPhrase), 600); }}
+          <div className="border-b border-line py-3">
+            <div className="text-[17px]">{t.settings.cueMode}</div>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              {(['mix', 'loud'] as const).map((m) => (
+                <button key={m} onClick={() => { settingsRepo.update({ cueAudioMode: m }); setCueAudioMode(m); unlockAudio(); }}
+                  className={`min-h-12 rounded-xl font-semibold ${(settings.cueAudioMode ?? 'mix') === m ? 'bg-accent text-black' : 'bg-surface-2'}`}>{m === 'mix' ? t.settings.cueModeMix : t.settings.cueModeLoud}</button>
+              ))}
+            </div>
+            <p className="mt-2 text-sm text-muted">{(settings.cueAudioMode ?? 'mix') === 'mix' ? t.settings.cueModeMixHelp : t.settings.cueModeLoudHelp}</p>
+          </div>
+          <button onClick={() => {
+            setCueAudioMode(settings.cueAudioMode ?? 'mix'); unlockAudio(); unlockSpeech(); sounds.go(); setTimeout(() => speak(t.settings.testPhrase), 600);
+            setTimeout(() => { const a = audioStatus(); const v = voiceStatus(); setDiag(`audio ${a.context} · session ${a.session} · ${v.voices} voices · ${v.voice}`); }, 1200);
+          }}
             className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{t.settings.testCues}</button>
+          {diag && <p className="mt-2 text-center text-xs text-muted">{diag}</p>}
         </section>
       )}
 

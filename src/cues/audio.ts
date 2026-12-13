@@ -10,26 +10,54 @@ type AudioSessionNav = Navigator & { audioSession?: { type: string } };
 
 let ctx: AudioContext | null = null;
 
-export function unlockAudio() {
+/**
+ * 'mix': mixes with your music, but the iPhone silent switch mutes it.
+ * 'loud': plays even on silent, but iOS may pause music from other apps.
+ */
+export type CueAudioMode = 'mix' | 'loud';
+let mode: CueAudioMode = 'mix';
+
+export function setCueAudioMode(m: CueAudioMode) {
+  mode = m;
+  applySession();
+}
+
+function applySession() {
   try {
     const nav = navigator as AudioSessionNav;
-    if (nav.audioSession) nav.audioSession.type = 'ambient';
+    if (nav.audioSession) nav.audioSession.type = mode === 'loud' ? 'playback' : 'ambient';
   } catch {
     /* not supported */
   }
-  if (!ctx) {
+}
+
+export function audioStatus() {
+  const nav = navigator as AudioSessionNav;
+  return { context: ctx?.state ?? 'none', session: nav.audioSession?.type ?? 'unsupported' };
+}
+
+export function unlockAudio() {
+  applySession();
+  if (!ctx || ctx.state === 'closed') {
     const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AC) return;
     ctx = new AC();
   }
-  if (ctx.state === 'suspended') void ctx.resume();
+  // Safari can also report 'interrupted' (after a call, Siri or the app going to the background).
+  if (ctx.state !== 'running') void ctx.resume().catch(() => undefined);
   // A silent blip fully unlocks output on iOS.
   tone(440, 0.01, 0.0001);
 }
 
+/** Re-unlock on every tap: iPhone may suspend audio again after the app was in the background. */
+export function installTapUnlock(onTap: () => void) {
+  const h = () => { if (!ctx || ctx.state !== 'running') unlockAudio(); onTap(); };
+  for (const ev of ['pointerdown', 'touchend', 'click'] as const) document.addEventListener(ev, h, { capture: true, passive: true });
+}
+
 function tone(freq: number, seconds: number, volume = 0.35, at = 0, type: OscillatorType = 'sine') {
   if (!ctx) return;
-  if (ctx.state === 'suspended') void ctx.resume();
+  if (ctx.state !== 'running') void ctx.resume().catch(() => undefined);
   const t0 = ctx.currentTime + at;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();

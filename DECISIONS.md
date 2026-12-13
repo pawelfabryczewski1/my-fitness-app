@@ -33,3 +33,4 @@
 | D29 | 2026-12-13 | Uploads (photo, GIF/WebP, video, max 25 MB) live in IndexedDB on the phone and are shown before the rig; the rig stays as fallback | Works offline, no server | Done in M4 |
 | D30 | 2026-12-13 | Reduced motion (iPhone setting) shows the key pose, a faint start pose and a yellow arrow instead of a loop | Accessibility, and a clearer still image | Done in M4 |
 | D31 | 2026-12-13 | Library export is a versioned JSON file with custom exercises, favourites and media (base64). Import adds new ones, updates only if newer, never touches built-ins | Safe to import the same file twice | Done in M4 |
+| D32 | 2026-12-13 | Cue audio mode setting: "Mix with music" (audio session ambient, silent switch mutes) or "Always play" (session playback, plays on silent, may pause other music). Audio and speech re-unlock on every tap | Pawel reported no sound or voice; iPhone's silent switch mutes ambient web audio | Done |

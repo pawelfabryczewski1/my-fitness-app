@@ -225,6 +225,8 @@ export interface Settings {
   vibration: boolean; // Android only, iPhone has no web vibration
   countdownBeeps: 0 | 3 | 5;
   voiceName?: string;
+  /** 'mix' = mix with music (silent switch mutes); 'loud' = play even on silent. Missing = 'mix'. */
+  cueAudioMode?: 'mix' | 'loud';
   animationSpeed: number;
   syncAnimationToTempo: boolean;
   onlyAvailableEquipment: boolean;

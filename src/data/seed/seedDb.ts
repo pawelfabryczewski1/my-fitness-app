@@ -11,6 +11,7 @@ export const DEFAULT_SETTINGS: Settings = {
   voice: true,
   vibration: true,
   countdownBeeps: 3,
+  cueAudioMode: 'mix',
   animationSpeed: 1,
   syncAnimationToTempo: false,
   onlyAvailableEquipment: false,

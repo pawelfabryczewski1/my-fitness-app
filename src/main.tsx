@@ -6,11 +6,16 @@ import './index.css';
 import { App } from './app/App';
 import { db } from './data/db';
 import { ensureSeeded } from './data/seed/seedDb';
+import { liveQuery } from 'dexie';
+import { installTapUnlock, setCueAudioMode } from './cues/audio';
+import { unlockSpeech } from './cues/speech';
 
 registerSW({ immediate: true });
 
 async function start() {
   await ensureSeeded(db);
+  liveQuery(() => db.settings.get('settings')).subscribe((st) => setCueAudioMode(st?.cueAudioMode ?? 'mix'));
+  installTapUnlock(unlockSpeech);
   // Ask the browser to keep our data; installed iPhone home-screen apps are exempt from Safari's clean-up.
   navigator.storage?.persist?.().catch(() => undefined);
   createRoot(document.getElementById('root')!).render(

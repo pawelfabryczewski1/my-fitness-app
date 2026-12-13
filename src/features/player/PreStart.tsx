@@ -82,6 +82,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
           <Toggle label={t.player.vibrationOn} on={settings.vibration && canVibrate()} onChange={(v) => settingsRepo.update({ vibration: v })}
             note={canVibrate() ? undefined : t.player.vibrationIphone} />
         </div>
+        {(settings.sound || settings.voice) && (settings.cueAudioMode ?? 'mix') === 'mix' && <p className="text-center text-sm text-muted">{t.player.silentHint}</p>}
         <button onClick={onStart} disabled={summary.exerciseCount === 0}
           className="min-h-20 w-full rounded-3xl bg-done text-3xl font-black text-black disabled:opacity-40">▶ {t.player.start}</button>
       </div>
