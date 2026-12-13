@@ -1,0 +1,57 @@
+import { e, type ExerciseSeed } from './build';
+
+/** Abs list (seed v7): new exercises only. Original text. */
+export const ABS: ExerciseSeed[] = [
+  e('Standing Side Crunch', 'standing oblique crunch;standing side knee crunch', 'core|cardio warmup abs', 'obliques|abs hipFlexors', 'bodyweight', 'b', 't30', 1,
+    'Stand tall, hands behind the head, elbows wide;Lift one knee out to the side while bending the same elbow down to meet it;Return and repeat, then switch sides',
+    'Crunch sideways, not forward;Stand tall between reps;Exhale as you crunch',
+    'Pulling on the neck;Leaning forward;Rushing'),
+  e('Standing Knee Raise', 'standing knee raises;standing knee to chest', 'core|cardio warmup abs', 'abs hipFlexors|obliques calves', 'bodyweight', 'b', 't30', 0,
+    'Stand tall, arms up;Pull one knee up towards the chest while bringing the hands down to it;Lower and alternate legs',
+    'Round the abs to meet the knee;Stand tall between reps;Steady rhythm',
+    'Leaning back;Small knee lifts;Holding the breath'),
+  e('Forearm Plank Rock', 'plank rocks;plank rock', 'core|strength abs', 'abs|frontDelts', 'bodyweight', 'i', 't30', 0,
+    'Get into a forearm plank;Rock the whole body forward over the elbows by pushing from the toes;Rock back past the start and repeat slowly',
+    'Small, slow rocks;Body stays straight;Brace the whole time',
+    'Hips sagging;Rocks too big;Holding the breath'),
+  e('Hollow Body Rock', 'hollow rocks;hollow rock', 'core|strength abs', 'abs|hipFlexors', 'bodyweight', 'i', 't30', 0,
+    'Get into a hollow hold: lower back down, arms and legs long and off the floor;Rock gently forward and back like a banana;Keep the shape the whole time',
+    'Lower back stays glued down;Arms by the ears;Small rocks',
+    'Breaking the shape to rock;Arching the back;Bending the knees a lot'),
+  e('Alternating V-Up', 'single-leg v-up;alternating toe touch v-up', 'core|strength abs', 'abs|hipFlexors obliques', 'bodyweight', 'i', 'r12', 0,
+    'Lie flat, arms overhead;Lift one straight leg and both arms, reaching the hands to that foot;Lower and alternate legs',
+    'Legs straight;Reach up, not forward;Control down',
+    'Flopping down;Bending the knee;Neck pulling'),
+  e('Cross-Body Leg Raise', 'diagonal leg raise;twisting leg raise', 'core|strength abs', 'obliques abs|hipFlexors', 'bodyweight', 'i', 'r10', 0,
+    'Lie on your back, hands by your sides;Raise both straight legs up and slightly to one side;Lower slowly and raise to the other side next rep',
+    'Lower back stays down;Slow lowering;Legs together',
+    'Swinging the legs;Back arching;Dropping fast'),
+  e('Windshield Wipers', 'windshield wiper;lying windshield wipers', 'core|strength abs', 'obliques|abs hipFlexors', 'bodyweight', 'i', 'r10', 0,
+    'Lie on your back, arms out wide, legs straight up (or knees bent to make it easier);Lower the legs to one side as far as you can control;Bring them back up and over to the other side',
+    'Shoulders stay on the floor;Slow and controlled;Exhale coming back up',
+    'Shoulders lifting;Legs crashing down;Going too far'),
+  e('Dragon Flag', 'dragon flags', 'core|strength abs', 'abs|lats hipFlexors obliques', 'bench', 'a', 'r5', 0,
+    'Lie on a bench and grip it behind your head;Lift the body up onto the upper back, straight as a board;Lower slowly without bending at the hips, then raise again',
+    'Body straight from shoulders to toes;Lower as slowly as possible;Start with negatives only',
+    'Bending at the hips;Arching the lower back;Dropping fast'),
+  e('Ab Rollout', 'ab wheel rollout;wheel rollout', 'core|strength abs', 'abs|lats frontDelts', 'abWheel', 'i', 'r8', 0,
+    'Kneel holding an ab wheel under the shoulders;Roll forward as far as you can keep the lower back flat;Pull back with the abs to the start',
+    'Ribs down, tuck the pelvis;Short range first;Arms straight',
+    'Lower back sagging;Rolling too far;Pulling back with the hips'),
+  e('Cable Crunch', 'kneeling cable crunch;rope crunch', 'core|strength hypertrophy abs', 'abs|obliques', 'cable', 'i', 'r12', 0,
+    'Kneel facing a high cable with a rope, hands by the head;Crunch the ribs down towards the hips;Return slowly under control',
+    'Move the spine, not the hips;Hands stay by the head;Squeeze at the bottom',
+    'Sitting back to pull with the hips;Pulling with the arms;Going too heavy'),
+  e('Superman to Hollow Rock', 'superman hollow roll;hollow to superman', 'core back|strength abs', 'abs lowerBack|glutes obliques', 'bodyweight', 'a', 'r8', 0,
+    'Start in a hollow hold on your back;Roll over onto your front into a superman without touching arms or legs down;Roll back to the hollow and alternate the direction',
+    'Keep arms and legs off the floor;Stay long;Roll with the core',
+    'Collapsing between positions;Using the arms to push;Rushing'),
+];
+
+export const ABS_IDS = ['ex_crunch', 'ex_reverse-crunch', 'ex_bicycle-crunch', 'ex_russian-twist', 'ex_v-up', 'ex_sit-up', 'ex_butterfly-sit-up', 'ex_toe-touch-crunch', 'ex_heel-tap-crunch', 'ex_oblique-crunch', 'ex_cross-body-crunch', 'ex_hanging-knee-raise', 'ex_hanging-leg-raise', 'ex_lying-leg-raise', 'ex_flutter-kicks', 'ex_scissor-kicks', 'ex_mountain-climber', 'ex_cross-body-mountain-climber', 'ex_plank', 'ex_side-plank', 'ex_reverse-plank', 'ex_plank-shoulder-tap', 'ex_plank-with-hip-dips', 'ex_battle-plank-jack', 'ex_spiderman-plank', 'ex_plank-with-knee-to-elbow', 'ex_hollow-body-hold', 'ex_dead-bug', 'ex_bird-dog', 'ex_jackknife-sit-up', 'ex_tuck-up', 'ex_sprinter-sit-up', 'ex_starfish-crunch', 'ex_seated-knee-tuck', 'ex_weighted-crunch', 'ex_medicine-ball-slam', 'ex_l-sit-hold', 'ex_boat-hold'];
+
+export const ABS_ALIASES: Record<string, string[]> = {
+  'ex_lying-leg-raise': ['straight-leg raises'],
+  'ex_plank-with-knee-to-elbow': ['high plank knee-to-elbow'],
+  'ex_plank-with-hip-dips': ['plank hip dips'],
+};

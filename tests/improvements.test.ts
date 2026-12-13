@@ -110,3 +110,9 @@ describe('squats, jumps, cardio moves', () => {
     for (const x of EXERCISE_SEEDS) expect(new Set(x.categoryKeys).size).toBe(x.categoryKeys.length);
   });
 });
+
+describe('abs list', () => {
+  it('tags 49 exercises with the Abs type (Straight-Leg Raises = Lying Leg Raise)', () => {
+    expect(EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('abs')).length).toBe(49);
+  });
+});
