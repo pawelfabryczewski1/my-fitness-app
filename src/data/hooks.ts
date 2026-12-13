@@ -5,7 +5,8 @@ export const useExercises = () => useLiveQuery(() => db.exercises.toArray(), [],
 export const useExercise = (id: string | undefined) => useLiveQuery(() => (id ? db.exercises.get(id) : undefined), [id]);
 export const useEquipment = () =>
   useLiveQuery(async () => (await db.equipment.orderBy('id').toArray()).filter((e) => !e.deletedAt).sort((a, b) => a.sortOrder - b.sortOrder), [], undefined);
-export const useCategories = () => useLiveQuery(() => db.categories.toArray(), [], undefined);
+export const useCategories = () =>
+  useLiveQuery(async () => (await db.categories.toArray()).filter((c) => !c.deletedAt).sort((a, b) => a.sortOrder - b.sortOrder), [], undefined);
 
 export const useCircuits = () =>
   useLiveQuery(async () => (await db.circuits.orderBy('updatedAt').reverse().toArray()).filter((c) => !c.deletedAt), [], undefined);

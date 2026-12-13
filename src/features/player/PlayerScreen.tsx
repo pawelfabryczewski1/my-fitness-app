@@ -59,6 +59,7 @@ interface Props {
 export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: Props) {
   const settings = useSettings();
   const lastPerf = useLastPerformanceMap();
+  const picture = settings?.workoutPicture ?? 'animated';
   const p = timeline.phases[state.phaseIndex];
   const paused = isPaused(state);
   const color = COLORS[p.kind];
@@ -112,9 +113,9 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
       {/* animation + name */}
       <button className="flex min-h-0 flex-1 flex-col items-center px-4" onClick={actions.togglePause} aria-label={paused ? t.player.play : t.player.pause}>
         {isRest && ex && <div className="mt-1 text-sm font-semibold uppercase tracking-wide text-muted">{state.phaseIndex === 0 ? t.player.firstUp : t.player.nextUp}</div>}
-        <div className={`min-h-0 w-full flex-1 ${isRest ? 'opacity-80' : ''}`}>
-          {ex && <ExerciseAnimation exercise={ex} paused={paused} speed={settings?.animationSpeed ?? 1} periodSec={settings?.syncAnimationToTempo && shown?.style === 'reps' ? SEC_PER_REP : undefined} className="mx-auto h-full max-h-full w-auto" />}
-        </div>
+        {picture === 'none' ? <div className="flex-1" /> : <div className={`min-h-0 w-full flex-1 ${isRest ? 'opacity-80' : ''}`}>
+          {ex && <ExerciseAnimation exercise={ex} paused={paused} still={picture === 'still'} speed={settings?.animationSpeed ?? 1} periodSec={settings?.syncAnimationToTempo && shown?.style === 'reps' ? SEC_PER_REP : undefined} className="mx-auto h-full max-h-full w-auto" />}
+        </div>}
         {shown?.style === 'amrap' ? (
           <div className="w-full text-left">
             <div className="text-2xl font-black">AMRAP</div>
@@ -124,7 +125,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
           </div>
         ) : (
           <>
-            <div className="w-full text-center text-[clamp(28px,8vw,44px)] font-black leading-tight">{ex?.name}</div>
+            <div className={`w-full text-center font-black leading-tight ${picture === 'none' ? 'text-[clamp(40px,12vw,64px)]' : 'text-[clamp(28px,8vw,44px)]'}`}>{ex?.name}</div>
             <div className="text-xl font-semibold text-muted">{doseText}{kgText}</div>
             {lastText && <div className="text-[17px] font-semibold text-rest">{t.history.lastTime(lastText)}</div>}
             {!isRest && ex?.formCues[0] && <div className="mt-1 text-center text-[17px] text-muted">{ex.formCues.slice(0, 2).join(' · ')}</div>}

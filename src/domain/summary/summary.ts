@@ -1,4 +1,4 @@
-import type { Block, Circuit, CircuitExercise, Exercise, Muscle } from '../types';
+import type { Block, Circuit, CircuitExercise, Exercise } from '../types';
 import { SIDE_SWITCH_SEC } from '../timeline/buildTimeline';
 
 /** Rough time per rep, used only for estimates of rep-based work. */
@@ -32,7 +32,7 @@ export interface CircuitSummary {
   approximate: boolean;
   exerciseCount: number; // distinct exercise slots
   setCount: number; // exercise slots × rounds
-  muscles: Partial<Record<Muscle, number>>; // 0..1 intensity
+  muscles: Partial<Record<string, number>>; // 0..1 intensity
   equipmentKeys: string[];
 }
 
@@ -42,7 +42,7 @@ export function summarizeCircuit(c: Circuit, lookup: (id: string) => Exercise | 
   let approximate = false;
   let exerciseCount = 0;
   let setCount = 0;
-  const load: Partial<Record<Muscle, number>> = {};
+  const load: Partial<Record<string, number>> = {};
   const equipment = new Set<string>();
 
   blocks.forEach((b, i) => {
@@ -62,8 +62,8 @@ export function summarizeCircuit(c: Circuit, lookup: (id: string) => Exercise | 
   });
 
   const max = Math.max(0, ...Object.values(load).map((v) => v ?? 0));
-  const muscles: Partial<Record<Muscle, number>> = {};
-  if (max > 0) for (const [m, v] of Object.entries(load)) muscles[m as Muscle] = Math.round(((v ?? 0) / max) * 100) / 100;
+  const muscles: Partial<Record<string, number>> = {};
+  if (max > 0) for (const [m, v] of Object.entries(load)) muscles[m] = Math.round(((v ?? 0) / max) * 100) / 100;
 
   return { totalSec: total, approximate, exerciseCount, setCount, muscles, equipmentKeys: [...equipment] };
 }

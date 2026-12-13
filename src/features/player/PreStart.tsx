@@ -82,6 +82,12 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
           <Toggle label={t.player.vibrationOn} on={settings.vibration && canVibrate()} onChange={(v) => settingsRepo.update({ vibration: v })}
             note={canVibrate() ? undefined : t.player.vibrationIphone} />
         </div>
+        <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface p-1">
+          {(['animated', 'still', 'none'] as const).map((m) => (
+            <button key={m} onClick={() => settingsRepo.update({ workoutPicture: m })}
+              className={`min-h-11 rounded-lg text-[15px] font-semibold ${(settings.workoutPicture ?? 'animated') === m ? 'bg-accent text-black' : 'text-muted'}`}>{t.settings.picture[m]}</button>
+          ))}
+        </div>
         {(settings.sound || settings.voice) && (settings.cueAudioMode ?? 'mix') === 'mix' && <p className="text-center text-sm text-muted">{t.player.silentHint}</p>}
         <button onClick={onStart} disabled={summary.exerciseCount === 0}
           className="min-h-20 w-full rounded-3xl bg-done text-3xl font-black text-black disabled:opacity-40">▶ {t.player.start}</button>

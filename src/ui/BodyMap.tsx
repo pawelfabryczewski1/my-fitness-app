@@ -27,7 +27,7 @@ const BACK: Partial<Record<Muscle, E[]>> = {
   calves: [[50, 182, 5, 12], [70, 182, 5, 12]],
 };
 
-function Figure({ map, intensity, label }: { map: Partial<Record<Muscle, E[]>>; intensity: Partial<Record<Muscle, number>>; label: string }) {
+function Figure({ map, intensity, label }: { map: Partial<Record<Muscle, E[]>>; intensity: Partial<Record<string, number>>; label: string }) {
   return (
     <svg viewBox="0 0 120 210" className="h-full" role="img" aria-label={label}>
       <g fill="var(--color-surface-2)">
@@ -41,7 +41,7 @@ function Figure({ map, intensity, label }: { map: Partial<Record<Muscle, E[]>>; 
         <rect x="62" y="108" width="16" height="92" rx="7" />
       </g>
       {Object.entries(map).map(([m, shapes]) => {
-        const v = intensity[m as Muscle] ?? 0;
+        const v = intensity[m] ?? 0;
         if (v <= 0) return null;
         return (
           <g key={m} fill="var(--color-accent)" fillOpacity={0.2 + v * 0.8}>
@@ -54,7 +54,7 @@ function Figure({ map, intensity, label }: { map: Partial<Record<Muscle, E[]>>; 
   );
 }
 
-export function BodyMap({ intensity, className = '' }: { intensity: Partial<Record<Muscle, number>>; className?: string }) {
+export function BodyMap({ intensity, className = '' }: { intensity: Partial<Record<string, number>>; className?: string }) {
   return (
     <div className={`flex justify-center gap-4 ${className}`}>
       <Figure map={FRONT} intensity={intensity} label="Front" />

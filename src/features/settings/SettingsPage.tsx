@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useEquipment, useExercises, useSettings } from '../../data/hooks';
+import { useCategories, useEquipment, useExercises, useSettings } from '../../data/hooks';
+import { Collapsible } from '../../ui/Collapsible';
+import { CategoryListEditor } from './CategoryListEditor';
 import { equipmentRepo, settingsRepo } from '../../data/repositories';
 import { canVibrate } from '../../cues/vibration';
 import { audioStatus, setCueAudioMode, unlockAudio, sounds } from '../../cues/audio';
@@ -63,6 +65,8 @@ export function SettingsPage() {
     navigator.storage?.persisted?.().then(setPersisted).catch(() => setPersisted(null));
   }, []);
 
+  const categories = useCategories();
+  const count = (g: 'bodyRegion' | 'type' | 'muscle') => t.settings.count((categories ?? []).filter((c) => c.group === g).length);
   const usage = useMemo(() => {
     const m = new Map<string, number>();
     for (const ex of exercises ?? []) if (!ex.deletedAt) for (const k of ex.equipmentKeys) m.set(k, (m.get(k) ?? 0) + 1);
@@ -75,8 +79,8 @@ export function SettingsPage() {
         <h1 className="text-2xl font-bold">{t.settings.title}</h1>
       </header>
 
-      <section>
-        <h2 className="px-4 pt-2 text-lg font-semibold">{t.settings.equipment}</h2>
+      <h2 className="px-4 pt-2 pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{t.settings.lists}</h2>
+      <Collapsible id="equipment" title={t.settings.equipment} summary={t.settings.itemsCount((equipment ?? []).filter((e) => e.available).length, (equipment ?? []).length)}>
         <p className="px-4 pb-3 text-sm text-muted">{t.settings.equipmentHelp}</p>
         <ul className="border-t border-line">
           {(equipment ?? []).map((item) => <EquipmentRow key={item.id} item={item} usedBy={usage.get(item.key) ?? 0} />)}
@@ -98,11 +102,22 @@ export function SettingsPage() {
           />
           <button disabled={!newLabel.trim()} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-black disabled:opacity-40">{t.settings.add}</button>
         </form>
-      </section>
+      </Collapsible>
+      <Collapsible id="regions" title={t.settings.bodyRegions} summary={count('bodyRegion')}>
+        <CategoryListEditor group="bodyRegion" placeholder={t.settings.newRegionPlaceholder} />
+      </Collapsible>
+      <Collapsible id="types" title={t.settings.types} summary={count('type')}>
+        <CategoryListEditor group="type" placeholder={t.settings.newTypePlaceholder} />
+      </Collapsible>
+      <Collapsible id="muscles" title={t.settings.muscles} summary={count('muscle')}>
+        <CategoryListEditor group="muscle" placeholder={t.settings.newMusclePlaceholder} />
+      </Collapsible>
+
+      <h2 className="px-4 pt-6 pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{t.settings.app}</h2>
 
       {settings && (
-        <section className="px-4 pt-8">
-          <h2 className="text-lg font-semibold">{t.settings.cues}</h2>
+        <Collapsible id="cues" title={t.settings.cues} summary={[settings.sound && t.player.soundOn, settings.voice && t.player.voiceOn].filter(Boolean).join(' · ') || t.settings.off}>
+        <div className="px-4">
           {([
             ['sound', t.player.soundOn],
             ['voice', t.player.voiceOn],
@@ -138,12 +153,22 @@ export function SettingsPage() {
           }}
             className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{t.settings.testCues}</button>
           {diag && <p className="mt-2 text-center text-xs text-muted">{diag}</p>}
-        </section>
+        </div>
+        </Collapsible>
       )}
 
       {settings && (
-        <section className="px-4 pt-8">
-          <h2 className="text-lg font-semibold">{t.settings.animations}</h2>
+        <Collapsible id="animations" title={t.settings.animations} summary={`${t.settings.picture[settings.workoutPicture ?? 'animated']} · ${settings.animationSpeed}x`}>
+        <div className="px-4">
+          <div className="border-b border-line py-3">
+            <div className="text-[17px]">{t.settings.workoutPicture}</div>
+            <div className="mt-2 grid grid-cols-3 gap-2">
+              {(['animated', 'still', 'none'] as const).map((m) => (
+                <button key={m} onClick={() => settingsRepo.update({ workoutPicture: m })}
+                  className={`min-h-12 rounded-xl font-semibold ${(settings.workoutPicture ?? 'animated') === m ? 'bg-accent text-black' : 'bg-surface-2'}`}>{t.settings.picture[m]}</button>
+              ))}
+            </div>
+          </div>
           <div className="flex min-h-14 items-center justify-between border-b border-line">
             <span className="text-[17px]">{t.settings.animationSpeed}</span>
             <div className="flex gap-1">
@@ -157,11 +182,12 @@ export function SettingsPage() {
             <span className="text-[17px]">{t.settings.syncTempo}</span>
             <input type="checkbox" checked={settings.syncAnimationToTempo} onChange={(e) => settingsRepo.update({ syncAnimationToTempo: e.target.checked })} className="size-7 shrink-0 accent-[var(--color-accent)]" />
           </label>
-        </section>
+        </div>
+        </Collapsible>
       )}
 
-      <LibraryTransfer />
-      <BackupSection />
+      <Collapsible id="library" title={t.settings.library}><LibraryTransfer /></Collapsible>
+      <Collapsible id="backup" title={t.backup.title}><BackupSection /></Collapsible>
 
       <section className="px-4 pt-8">
         <h2 className="text-lg font-semibold">{t.settings.storage}</h2>

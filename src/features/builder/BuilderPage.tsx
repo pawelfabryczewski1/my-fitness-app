@@ -4,7 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { db } from '../../data/db';
 import { useEquipment, useExerciseMap, useFolders } from '../../data/hooks';
 import { circuitsRepo } from '../../data/repositories';
-import { createBlock, createCircuitExercise, moveItem, orderBlocks, renumberBlocks } from '../../domain/circuit/factory';
+import { addOverrides, applyDefaultWork, createBlock, createCircuitExercise, moveItem, orderBlocks, renumberBlocks } from '../../domain/circuit/factory';
 import { summarizeCircuit } from '../../domain/summary/summary';
 import type { Block, BlockKind, Circuit, Exercise } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
@@ -65,7 +65,7 @@ export function BuilderPage() {
   const addExercises = (blockId: string, list: Exercise[]) => {
     update((c) => ({
       ...c,
-      blocks: c.blocks.map((b) => (b.id === blockId ? { ...b, exercises: [...b.exercises, ...list.map((ex) => createCircuitExercise(ex))] } : b)),
+      blocks: c.blocks.map((b) => (b.id === blockId ? { ...b, exercises: [...b.exercises, ...list.map((ex) => createCircuitExercise(ex, addOverrides(c)))] } : b)),
     }));
     setPickerFor(null);
   };
@@ -92,6 +92,17 @@ export function BuilderPage() {
       <div className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
         <div className="space-y-2 rounded-3xl bg-surface p-3">
           <Stepper label={t.builder.getReady} value={circuit.getReadySec} step={5} min={0} max={60} format={secs} onChange={(v) => update((c) => ({ ...c, getReadySec: v }))} />
+          <label className="flex min-h-14 items-center justify-between gap-3">
+            <span className="text-[17px] text-muted">{t.builder.sameTimeForAll}</span>
+            <input type="checkbox" checked={circuit.defaultWorkSec !== undefined} className="size-7 shrink-0 accent-[var(--color-accent)]"
+              onChange={(e) => update((c) => applyDefaultWork(c, e.target.checked ? 40 : undefined))} />
+          </label>
+          {circuit.defaultWorkSec !== undefined && (
+            <>
+              <Stepper label={t.builder.exerciseTime} value={circuit.defaultWorkSec} step={5} min={5} max={600} format={secs} onChange={(v) => update((c) => applyDefaultWork(c, v))} />
+              <p className="pb-2 text-sm text-muted">{t.builder.sameTimeHelp}</p>
+            </>
+          )}
           {circuit.blocks.length > 1 && (
             <Stepper label={t.builder.restBetweenBlocks} value={circuit.restBetweenBlocksSec} step={15} min={0} max={900} format={secs}
               onChange={(v) => update((c) => ({ ...c, restBetweenBlocksSec: v }))} />

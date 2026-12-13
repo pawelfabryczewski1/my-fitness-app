@@ -1,14 +1,14 @@
+import { categoryValue } from '../../domain/categories';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
 import { EXERCISE_RIG } from '../../animation/rig/exerciseClips';
 import { db } from '../../data/db';
 import { useCategories, useEquipment, useExercises } from '../../data/hooks';
 import { exercisesRepo } from '../../data/repositories';
 import { MAX_UPLOAD_BYTES, blankExercise, lines, rigAnimationId, uploadKind, uploadedAssetId, validateExercise, withRig } from '../../domain/exercise/custom';
-import { MUSCLES, type AssetLicense, type Difficulty, type Exercise, type Muscle } from '../../domain/types';
+import type { AssetLicense, Difficulty, Exercise, MuscleKey } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
-import { muscleLabel } from '../../ui/labels';
 import { t } from '../../i18n/en';
 
 const LICENSES: AssetLicense['type'][] = ['own-upload', 'CC0', 'CC-BY', 'CC-BY-SA', 'other'];
@@ -66,6 +66,7 @@ export function ExerciseEditorPage() {
   const set = (patch: Partial<Exercise>) => setEx({ ...ex, ...patch });
   const regions = (categories ?? []).filter((c) => c.group === 'bodyRegion');
   const types = (categories ?? []).filter((c) => c.group === 'type');
+  const muscles = (categories ?? []).filter((c) => c.group === 'muscle').map((c) => ({ ...c, v: categoryValue(c) }));
   const hasUpload = !removeUpload && (pending || uploadedAssetId(ex));
   const previewEx = removeUpload || pending ? { ...ex, media: ex.media.filter((m) => m.kind === 'rig') } : ex;
 
@@ -158,6 +159,7 @@ export function ExerciseEditorPage() {
           </select>
         </Field>
 
+        <p className="mt-6 text-sm text-muted">{t.editor.listsHint} <Link to="/settings" className="text-accent">{t.tabs.settings}</Link></p>
         <Field label={t.editor.bodyRegion}>
           <div className="flex flex-wrap gap-2">{regions.map((c) => <Chip key={c.key} active={ex.categoryKeys.includes(c.key)} onClick={() => set({ categoryKeys: toggle(ex.categoryKeys, c.key) })}>{c.label}</Chip>)}</div>
         </Field>
@@ -165,10 +167,10 @@ export function ExerciseEditorPage() {
           <div className="flex flex-wrap gap-2">{types.map((c) => <Chip key={c.key} active={ex.categoryKeys.includes(c.key)} onClick={() => set({ categoryKeys: toggle(ex.categoryKeys, c.key) })}>{c.label}</Chip>)}</div>
         </Field>
         <Field label={t.editor.primary}>
-          <div className="flex flex-wrap gap-2">{MUSCLES.map((m) => <Chip key={m} active={ex.primaryMuscles.includes(m)} onClick={() => set({ primaryMuscles: toggle<Muscle>(ex.primaryMuscles, m), secondaryMuscles: ex.secondaryMuscles.filter((x) => x !== m) })}>{muscleLabel(m)}</Chip>)}</div>
+          <div className="flex flex-wrap gap-2">{muscles.map((c) => <Chip key={c.key} active={ex.primaryMuscles.includes(c.v)} onClick={() => set({ primaryMuscles: toggle<MuscleKey>(ex.primaryMuscles, c.v), secondaryMuscles: ex.secondaryMuscles.filter((x) => x !== c.v) })}>{c.label}</Chip>)}</div>
         </Field>
         <Field label={t.editor.secondary}>
-          <div className="flex flex-wrap gap-2">{MUSCLES.filter((m) => !ex.primaryMuscles.includes(m)).map((m) => <Chip key={m} active={ex.secondaryMuscles.includes(m)} onClick={() => set({ secondaryMuscles: toggle<Muscle>(ex.secondaryMuscles, m) })}>{muscleLabel(m)}</Chip>)}</div>
+          <div className="flex flex-wrap gap-2">{muscles.filter((c) => !ex.primaryMuscles.includes(c.v)).map((c) => <Chip key={c.key} active={ex.secondaryMuscles.includes(c.v)} onClick={() => set({ secondaryMuscles: toggle<MuscleKey>(ex.secondaryMuscles, c.v) })}>{c.label}</Chip>)}</div>
         </Field>
         <Field label={t.editor.equipment}>
           <div className="flex flex-wrap gap-2">{(equipment ?? []).map((e) => <Chip key={e.key} active={ex.equipmentKeys.includes(e.key)} onClick={() => set({ equipmentKeys: toggle(ex.equipmentKeys, e.key) })}>{e.label}</Chip>)}</div>

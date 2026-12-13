@@ -42,9 +42,8 @@ export function BackupSection() {
   };
 
   return (
-    <section className="px-4 pt-8">
-      <h2 className="text-lg font-semibold">{t.backup.title}</h2>
-      <p className="mt-1 text-sm text-muted">{t.backup.help}</p>
+    <div className="px-4">
+      <p className="text-sm text-muted">{t.backup.help}</p>
       <p className="mt-1 text-sm text-muted">{last ? t.backup.lastAt(new Date(last).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })) : t.backup.never}</p>
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button onClick={save} className="min-h-12 rounded-xl bg-surface-2 font-semibold">{t.backup.save}</button>
@@ -61,6 +60,6 @@ export function BackupSection() {
             try { const r = await restoreBackup(data); setMsg({ ok: true, text: t.backup.restored(r.circuits, r.sessions) }); } catch { setMsg({ ok: false, text: t.backup.failed }); }
           }} />
       )}
-    </section>
+    </div>
   );
 }

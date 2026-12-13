@@ -33,7 +33,7 @@ export async function ensureSeeded(db: FitnessDB, now = Date.now()): Promise<voi
     for (const [i, c] of CATEGORY_SEEDS.entries()) {
       const existing = await db.categories.where('key').equals(c.key).first();
       if (!existing) {
-        await db.categories.add({ id: `cat_${c.key}`, ...c, sortOrder: i, createdAt: now, updatedAt: now });
+        await db.categories.add({ id: `cat_${c.key.replace('.', '_')}`, ...c, sortOrder: i, createdAt: now, updatedAt: now });
       }
     }
 

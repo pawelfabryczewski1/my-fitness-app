@@ -1,3 +1,4 @@
+import { categoryValue } from './domain/categories';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
@@ -9,6 +10,7 @@ import { ensureSeeded } from './data/seed/seedDb';
 import { liveQuery } from 'dexie';
 import { installTapUnlock, setCueAudioMode } from './cues/audio';
 import { unlockSpeech } from './cues/speech';
+import { setMuscleLabels } from './ui/labels';
 
 startUpdateChecks();
 
@@ -16,6 +18,7 @@ async function start() {
   await ensureSeeded(db);
   liveQuery(() => db.settings.get('settings')).subscribe((st) => setCueAudioMode(st?.cueAudioMode ?? 'mix'));
   installTapUnlock(unlockSpeech);
+  liveQuery(() => db.categories.where('group').equals('muscle').toArray()).subscribe((cs) => setMuscleLabels(new Map(cs.filter((c) => !c.deletedAt).map((c) => [categoryValue(c), c.label]))));
   // Ask the browser to keep our data; installed iPhone home-screen apps are exempt from Safari's clean-up.
   navigator.storage?.persist?.().catch(() => undefined);
   createRoot(document.getElementById('root')!).render(

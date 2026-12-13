@@ -39,3 +39,7 @@
 | D35 | 2026-12-13 | "Last time" shows the heaviest logged set of the most recent session with that exercise, in the builder and the player | The number you need when choosing today's weight | Done in M5 |
 | D36 | 2026-12-13 | Full backup is one versioned JSON file (all tables, media as base64); restore replaces everything after a confirm, then re-adds built-ins | Simple and predictable; library export stays for sharing exercises | Done in M5 |
 | D37 | 2026-12-13 | App updates wait for a tap on an "Update" banner (hidden during a workout) instead of reloading on their own | An update must never interrupt a workout | Done in M5 |
+| D38 | 2026-12-13 | Body regions, types and muscles are editable lists in Settings (add, rename; remove only your own). Muscles live in the same table with a "muscle." key prefix. HIIT added as a type and tagged on plyometric/conditioning moves (seed v2) | Pawel's request; built-ins stay so the library and filters keep working | Done |
+| D39 | 2026-12-13 | Settings sections fold away and remember open/closed | Pawel's request: long lists took too much space | Done |
+| D40 | 2026-12-13 | Workout picture mode is one app setting (Animation / Still picture / Name only), switchable on the pre-start screen | Read "option for workouts" as a setting you can flip before each workout | Done |
+| D41 | 2026-12-13 | "Same time for all exercises" per workout: sets every timed exercise and makes new ones timed; rep exercises are left alone; each exercise can still be changed | Pawel's request | Done |

@@ -81,3 +81,17 @@ export function moveItem<T>(list: T[], from: number, to: number): T[] {
   copy.splice(to, 0, item);
   return copy;
 }
+
+/** Set one work time for every timed exercise in the circuit (undefined turns it off and leaves times as they are). */
+export function applyDefaultWork(c: Circuit, sec: number | undefined): Circuit {
+  if (sec === undefined) return { ...c, defaultWorkSec: undefined };
+  return {
+    ...c,
+    defaultWorkSec: sec,
+    blocks: c.blocks.map((b) => ({ ...b, exercises: b.exercises.map((x) => (x.mode === 'time' ? { ...x, durationSec: sec } : x)) })),
+  };
+}
+
+/** Overrides for an exercise added to this circuit. */
+export const addOverrides = (c: Pick<Circuit, 'defaultWorkSec'>): Partial<CircuitExercise> =>
+  c.defaultWorkSec ? { mode: 'time', durationSec: c.defaultWorkSec } : {};

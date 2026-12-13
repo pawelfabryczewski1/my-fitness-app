@@ -1,4 +1,6 @@
-import type { CategoryGroup } from '../../domain/types';
+import { MUSCLES, type CategoryGroup } from '../../domain/types';
+import { MUSCLE_LABELS } from '../../ui/labels';
+import { categoryKey } from '../../domain/categories';
 
 export interface CategorySeed {
   group: CategoryGroup;
@@ -25,13 +27,16 @@ export const TYPES: CategorySeed[] = [
   { group: 'type', key: 'strength', label: 'Strength' },
   { group: 'type', key: 'hypertrophy', label: 'Hypertrophy' },
   { group: 'type', key: 'cardio', label: 'Cardio / Conditioning' },
+  { group: 'type', key: 'hiit', label: 'HIIT' },
   { group: 'type', key: 'plyometric', label: 'Plyometric' },
   { group: 'type', key: 'mobility', label: 'Mobility / Stretching' },
   { group: 'type', key: 'warmup', label: 'Warm-up' },
   { group: 'type', key: 'cooldown', label: 'Cool-down' },
 ];
 
-export const CATEGORY_SEEDS: CategorySeed[] = [...BODY_REGIONS, ...TYPES];
+const MUSCLE_SEEDS: CategorySeed[] = MUSCLES.map((m) => ({ group: 'muscle', key: categoryKey('muscle', m), label: MUSCLE_LABELS[m] }));
+
+export const CATEGORY_SEEDS: CategorySeed[] = [...BODY_REGIONS, ...TYPES, ...MUSCLE_SEEDS];
 
 export interface EquipmentSeed {
   key: string;

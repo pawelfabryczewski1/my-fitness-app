@@ -1,6 +1,7 @@
 import { ulid } from 'ulid';
 import { db } from './db';
-import type { AssetLicense, Circuit, Equipment, Exercise, Folder, Settings, WorkoutSession } from '../domain/types';
+import type { AssetLicense, Category, CategoryGroup, Circuit, Equipment, Exercise, Folder, Settings, WorkoutSession } from '../domain/types';
+import { categoryKey } from '../domain/categories';
 import { duplicateExercise, newMediaAsset, uploadedAssetId, withUpload, withoutUploads } from '../domain/exercise/custom';
 import { duplicateCircuit } from '../domain/circuit/factory';
 import { slugify } from './seed/exercises/build';
@@ -84,6 +85,31 @@ export const equipmentRepo = {
   async remove(id: string) {
     const item = await db.equipment.get(id);
     if (item?.isCustom) await db.equipment.update(id, { deletedAt: Date.now(), available: false, updatedAt: Date.now() });
+  },
+};
+
+// ---------- body regions, types, muscles ----------
+
+export const categoriesRepo = {
+  async add(group: CategoryGroup, label: string): Promise<Category | undefined> {
+    const clean = label.trim();
+    if (!clean) return;
+    const base = slugify(clean).replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase()) || 'custom';
+    let key = categoryKey(group, base);
+    while (await db.categories.where('key').equals(key).first()) key = categoryKey(group, `${base}_${Math.floor(Math.random() * 1000)}`);
+    const now = Date.now();
+    const item: Category = { id: `cat_${ulid()}`, group, key, label: clean, sortOrder: await db.categories.count(), isCustom: true, createdAt: now, updatedAt: now };
+    await db.categories.add(item);
+    return item;
+  },
+  async rename(id: string, label: string) {
+    const clean = label.trim();
+    if (clean) await db.categories.update(id, { label: clean, updatedAt: Date.now() });
+  },
+  /** Only ones you added can be removed; exercises keep the key but it no longer shows. */
+  async remove(id: string) {
+    const c = await db.categories.get(id);
+    if (c?.isCustom) await db.categories.update(id, { deletedAt: Date.now(), updatedAt: Date.now() });
   },
 };
 

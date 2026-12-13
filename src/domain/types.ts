@@ -16,13 +16,14 @@ export type ExerciseMode = 'time' | 'reps';
 export type Side = 'both' | 'left' | 'right';
 
 // ---------- taxonomy ----------
-export type CategoryGroup = 'bodyRegion' | 'type';
+export type CategoryGroup = 'bodyRegion' | 'type' | 'muscle';
 
 export interface Category extends SyncMeta {
   group: CategoryGroup;
   key: string; // 'chest', 'cardio', ...
   label: string;
   sortOrder: number;
+  isCustom?: boolean;
 }
 
 export interface Equipment extends SyncMeta {
@@ -57,6 +58,8 @@ export const MUSCLES = [
   'hipFlexors',
 ] as const;
 export type Muscle = (typeof MUSCLES)[number];
+/** A built-in muscle or one you added in Settings. */
+export type MuscleKey = Muscle | (string & {});
 
 // ---------- media and animation ----------
 export interface MotionArrow {
@@ -93,8 +96,8 @@ export interface Exercise extends SyncMeta {
   name: string;
   aliases: string[];
   categoryKeys: string[]; // bodyRegion + type keys
-  primaryMuscles: Muscle[];
-  secondaryMuscles: Muscle[];
+  primaryMuscles: MuscleKey[];
+  secondaryMuscles: MuscleKey[];
   equipmentKeys: string[]; // everything required
   difficulty: Difficulty;
   defaultMode: ExerciseMode;
@@ -153,6 +156,8 @@ export interface Circuit extends SyncMeta {
   isFavorite: boolean;
   getReadySec: number;
   restBetweenBlocksSec: number;
+  /** If set: every timed exercise uses this work time, and new exercises are added as timed. */
+  defaultWorkSec?: number;
   blocks: Block[];
   templateKey?: string;
 }
@@ -227,6 +232,8 @@ export interface Settings {
   voiceName?: string;
   /** 'mix' = mix with music (silent switch mutes); 'loud' = play even on silent. Missing = 'mix'. */
   cueAudioMode?: 'mix' | 'loud';
+  /** What the player shows for each exercise. Missing = 'animated'. */
+  workoutPicture?: 'animated' | 'still' | 'none';
   animationSpeed: number;
   syncAnimationToTempo: boolean;
   onlyAvailableEquipment: boolean;

@@ -12,6 +12,8 @@ interface Props {
   /** Seconds per movement loop, e.g. to match rep tempo. */
   periodSec?: number;
   size?: 'thumb' | 'large';
+  /** Still picture: key pose with a motion arrow (or a paused video). */
+  still?: boolean;
   className?: string;
 }
 
@@ -28,20 +30,20 @@ export function rigFor(exercise: Props['exercise']): ExerciseRig {
  * Picks the best source for an exercise, in the order of `exercise.media`:
  * your own video / GIF / photo first if attached, otherwise the built-in rig.
  */
-export function ExerciseAnimation({ exercise, paused = false, speed = 1, periodSec, size = 'large', className = '' }: Props) {
+export function ExerciseAnimation({ exercise, paused = false, speed = 1, periodSec, size = 'large', still = false, className = '' }: Props) {
   const upload = exercise.media.find((m) => m.kind === 'video' || m.kind === 'gif' || m.kind === 'image');
   const reduced = prefersReducedMotion();
   if (upload && 'assetId' in upload) {
-    return <UploadedMedia assetId={upload.assetId} kind={upload.kind} paused={paused} label={exercise.name} className={className} fallback={exercise} size={size} />;
+    return <UploadedMedia assetId={upload.assetId} kind={upload.kind} paused={paused || still} label={exercise.name} className={className} fallback={exercise} size={size} />;
   }
   return (
     <RigFigure
       rig={rigFor(exercise)}
       label={exercise.name}
-      playing={size === 'large' && !paused && !reduced}
+      playing={size === 'large' && !paused && !still && !reduced}
       speed={speed}
       periodSec={periodSec}
-      showMotionHint={size === 'large' && reduced}
+      showMotionHint={size === 'large' && (reduced || still)}
       thick={size === 'thumb'}
       className={className}
     />

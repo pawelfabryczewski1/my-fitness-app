@@ -34,15 +34,14 @@ export function LibraryTransfer() {
   };
 
   return (
-    <section className="px-4 pt-8">
-      <h2 className="text-lg font-semibold">{t.settings.library}</h2>
-      <p className="mt-1 text-sm text-muted">{t.settings.libraryHelp}</p>
+    <div className="px-4">
+      <p className="text-sm text-muted">{t.settings.libraryHelp}</p>
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button onClick={doExport} className="min-h-12 rounded-xl bg-surface-2 font-semibold">{t.settings.exportLibrary}</button>
         <button onClick={() => fileRef.current?.click()} className="min-h-12 rounded-xl bg-surface-2 font-semibold">{t.settings.importLibrary}</button>
       </div>
       <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => doImport(e.target.files?.[0])} />
       {msg && <p className={`mt-2 ${msg.ok ? 'text-done' : 'text-red-400'}`} role="status">{msg.text}</p>}
-    </section>
+    </div>
   );
 }

@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
 import { useCircuits, useEquipment, useExercise } from '../../data/hooks';
 import { circuitsRepo, exercisesRepo } from '../../data/repositories';
-import { createBlock, createCircuitExercise } from '../../domain/circuit/factory';
+import { addOverrides, createBlock, createCircuitExercise } from '../../domain/circuit/factory';
 import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../data/db';
@@ -142,7 +142,7 @@ export function ExerciseDetailPage() {
                   blocks.splice(blocks.findIndex((b) => b.kind === 'cooldown') >>> 0, 0, createBlock('main'));
                   i = blocks.findIndex((b) => b.kind === 'main');
                 }
-                blocks[i] = { ...blocks[i], exercises: [...blocks[i].exercises, createCircuitExercise(ex)] };
+                blocks[i] = { ...blocks[i], exercises: [...blocks[i].exercises, createCircuitExercise(ex, addOverrides(c))] };
                 await circuitsRepo.save({ ...c, blocks });
                 setAddOpen(false);
                 setAddedTo(c.name);
