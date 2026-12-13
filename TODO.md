@@ -52,6 +52,9 @@
 - [x] Update banner instead of surprise reloads
 - [ ] Later: charts per exercise (weight over time), personal records list
 
+## Parked: next big features (do not start until Pawel says so)
+- [ ] **User Access Management** (multi-user, admin approval, Supabase-style backend, offline sync, admin panel, exercise requests). Full spec: `docs/specs/user-access-management.md`. Step 1 when picked up is an architecture proposal (Supabase vs Firebase) for Pawel to confirm. No code before that.
+
 ## Backlog (not v1)
 - [ ] Cues over Spotify: confirm beeps mix with music in Mix mode; replace speech with recorded phrases that mix (speech pauses music on iPhone)
 - [ ] Polish language
