@@ -93,9 +93,12 @@ export function JourneyDetailPage() {
             <div className="mt-2 flex flex-wrap gap-2 text-[13px]">
               <span className="rounded-md bg-surface-2 px-2 py-0.5">{t.journeys.goal[j.goal]}</span>
               <span className="rounded-md bg-surface-2 px-2 py-0.5">{t.journeys.status[j.status]}</span>
-              {j.target && <span className="rounded-md bg-surface-2 px-2 py-0.5">{t.journeys.target}: {j.target.metric} {j.target.value > 0 ? '+' : ''}{j.target.value}{j.target.unit ? ` ${j.target.unit}` : ''}</span>}
+              {j.target && <span className="rounded-md bg-surface-2 px-2 py-0.5">{t.journeys.target}: {j.target.metric} {j.target.value}{j.target.unit ? ` ${j.target.unit}` : ''}</span>}
             </div>
             {j.objective && <p className="mt-3 text-[17px]">{j.objective}</p>}
+            {j.status === 'paused' && done.length === 0 && (
+              <button onClick={() => journeysRepo.setStatus(j.id, 'active')} className="mt-4 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.journeys.startJourney}</button>
+            )}
             <div className="mt-4"><ProgressBar p={p} color={j.color} /></div>
             <dl className="mt-3 grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-surface-2 p-3"><dt className="text-sm text-muted">{t.journeys.workouts}</dt><dd className="text-xl font-bold">{t.journeys.progress(p.done, p.planned)}</dd></div>

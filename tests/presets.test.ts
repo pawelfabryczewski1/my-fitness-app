@@ -30,10 +30,10 @@ describe('ready-made circuits', () => {
   it('adds all six once into a Ready-made folder, with 30 s get ready', async () => {
     await ensurePresetCircuits(db);
     await ensurePresetCircuits(db);
-    const cs = await db.circuits.toArray();
+    const rm = (await db.folders.toArray()).find((f) => f.name === 'Ready-made')!;
+    const cs = (await db.circuits.toArray()).filter((c) => c.folderId === rm.id);
     expect(cs.map((c) => c.name).sort()).toEqual(['ABS-01', 'ABS-02', 'CARDIO-01', 'CARDIO-02', 'FULL-01', 'FULL-02', 'MIX-01', 'MIX-02']);
-    const folders = await db.folders.toArray();
-    expect(folders).toHaveLength(1);
+    const folders = [rm];
     for (const c of cs) {
       expect(c.folderId).toBe(folders[0].id);
       expect(c.getReadySec).toBe(30);
@@ -51,7 +51,7 @@ describe('ready-made circuits', () => {
 
   it('timeline: 2 minute rest between the two rounds', async () => {
     await ensurePresetCircuits(db);
-    for (const c of await db.circuits.toArray()) {
+    for (const c of (await db.circuits.toArray()).filter((x) => PRESET_TEMPLATES.some((p) => p.key === x.templateKey))) {
       const tl = buildTimeline(c);
       const long = tl.phases.filter((p) => p.kind === 'roundRest' || p.kind === 'blockRest');
       expect(long.map((p) => p.durationMs), c.name).toEqual([120_000]);
@@ -65,7 +65,7 @@ describe('ready-made circuits', () => {
 describe('ready-made circuit lengths', () => {
   it('no side switches: same 21:50 for every one', async () => {
     await ensurePresetCircuits(db);
-    for (const c of await db.circuits.toArray()) {
+    for (const c of (await db.circuits.toArray()).filter((x) => PRESET_TEMPLATES.some((p) => p.key === x.templateKey))) {
       const tl = buildTimeline(c);
       expect(tl.phases.some((p) => p.kind === 'sideSwitch'), c.name).toBe(false);
       expect(tl.totalTimedMs, c.name).toBe(1_310_000);

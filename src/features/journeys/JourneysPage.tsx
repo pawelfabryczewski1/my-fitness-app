@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCircuits, useJourneys, useSessions } from '../../data/hooks';
 import { journeysRepo } from '../../data/repositories';
 import { JOURNEY_TEMPLATES, journeyProgress } from '../../domain/journey/journey';
+import { ROAD_JOURNEYS } from '../../domain/journey/roads';
 import type { JourneyStatus } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
 import { Sheet, SheetButton } from '../../ui/Sheet';
@@ -16,11 +17,13 @@ export function JourneysPage() {
   const sessions = useSessions();
   const circuits = useCircuits();
   const navigate = useNavigate();
-  const [status, setStatus] = useState<JourneyStatus>('active');
+  const [picked, setStatus] = useState<JourneyStatus | null>(null);
   const [showNew, setShowNew] = useState(false);
   const liveIds = useMemo(() => new Set((circuits ?? []).map((c) => c.id)), [circuits]);
   if (!journeys || !sessions || !circuits) return <div className="p-6 text-muted">Loading…</div>;
   const counts = Object.fromEntries(STATUSES.map((s) => [s, journeys.filter((j) => j.status === s).length]));
+  // Open on Active, or on Paused when nothing is active yet (ready-made journeys wait there).
+  const status: JourneyStatus = picked ?? (counts.active || !counts.paused ? 'active' : 'paused');
   const visible = journeys.filter((j) => j.status === status);
 
   return (
@@ -48,7 +51,7 @@ export function JourneysPage() {
                     <div className="min-w-0 flex-1 p-4">
                       <div className="flex items-center gap-2">
                         <span className="text-2xl" aria-hidden>{j.icon}</span>
-                        <span className="min-w-0 flex-1 truncate text-xl font-bold">{j.name}</span>
+                        <span className="min-w-0 flex-1 text-xl font-bold leading-tight">{j.name}</span>
                         <span className="shrink-0 rounded-md bg-surface-2 px-2 py-0.5 text-[13px] text-muted">{t.journeys.goal[j.goal]}</span>
                       </div>
                       {j.objective && <p className="mt-1 line-clamp-2 text-[15px] text-muted">{j.objective}</p>}
@@ -75,7 +78,7 @@ export function JourneysPage() {
             </span>
           </SheetButton>
           <h3 className="mt-4 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.journeys.templates}</h3>
-          {JOURNEY_TEMPLATES.map((tpl) => (
+          {[...ROAD_JOURNEYS, ...JOURNEY_TEMPLATES].map((tpl) => (
             <SheetButton key={tpl.key} onClick={async () => { const j = await journeysRepo.fromTemplate(tpl); setShowNew(false); navigate(`/journeys/${j.id}`); }}>
               <span className="mr-3 text-2xl" aria-hidden>{tpl.icon}</span>
               <span>

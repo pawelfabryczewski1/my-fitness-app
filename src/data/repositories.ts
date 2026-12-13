@@ -6,7 +6,7 @@ import { duplicateExercise, newMediaAsset, uploadedAssetId, withUpload, withoutU
 import { duplicateCircuit } from '../domain/circuit/factory';
 import { slugify } from './seed/exercises/build';
 import type { Journey, JourneyStatus } from '../domain/types';
-import { createJourney, duplicateJourney, addDays, type JourneyTemplate } from '../domain/journey/journey';
+import { createJourney, duplicateJourney, addDays, daysBetween, type JourneyTemplate } from '../domain/journey/journey';
 import { TEMPLATES, circuitFromTemplate } from '../domain/templates/templates';
 import { dayKey } from '../domain/history/stats';
 
@@ -201,7 +201,16 @@ export const journeysRepo = {
   },
   /** Soft delete. Workouts and session history stay. */
   async remove(id: string) { await touch(id, { deletedAt: Date.now() }); },
-  async setStatus(id: string, status: JourneyStatus) { await touch(id, { status }); },
+  /** Resuming a journey with no sessions yet restarts its dates from today, keeping its length. */
+  async setStatus(id: string, status: JourneyStatus, now = Date.now()) {
+    const j = await db.journeys.get(id);
+    if (!j) return;
+    const untouched = status === 'active' && j.status === 'paused' && (await db.sessions.where('journeyId').equals(id).count()) === 0;
+    if (!untouched) return touch(id, { status });
+    const start = dayKey(now);
+    const len = j.endDate ? daysBetween(j.startDate, j.endDate) : undefined;
+    await touch(id, { status, startDate: start, endDate: len !== undefined ? addDays(start, len) : undefined });
+  },
   async addWorkouts(id: string, circuitIds: string[]) {
     const j = await db.journeys.get(id);
     if (!j) return;

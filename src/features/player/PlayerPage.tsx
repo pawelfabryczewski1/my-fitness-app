@@ -5,7 +5,7 @@ import { unlockAudio } from '../../cues/audio';
 import { unlockSpeech } from '../../cues/speech';
 import { useWakeLock } from '../../cues/useWakeLock';
 import { useCircuit, useEquipment, useExerciseMap, useJourney, useSettings } from '../../data/hooks';
-import { sessionsRepo } from '../../data/repositories';
+import { journeysRepo, sessionsRepo } from '../../data/repositories';
 import * as clock from '../../domain/clock/playerClock';
 import type { PlayerEvent, PlayerState } from '../../domain/clock/playerClock';
 import { summarizeCircuit } from '../../domain/summary/summary';
@@ -167,6 +167,8 @@ export function PlayerPage() {
             id: ulid(), circuitId: active.id, journeyId: journey && !journey.deletedAt ? journey.id : undefined, circuitSnapshot: active, startedAt: state.startedAt, endedAt: state.finishedAt ?? n,
             activeDurationMs: clock.activeMs(state, n), endedEarly, sets, rpe, notes: notes.trim() || undefined, createdAt: n, updatedAt: n,
           };
+          // First workout of a journey that was waiting: start it now.
+          if (session.journeyId && journey?.status === 'paused') await journeysRepo.setStatus(journey.id, 'active');
           await sessionsRepo.save(session);
           localStorage.removeItem(SAVE_KEY);
           navigate(exitTo);

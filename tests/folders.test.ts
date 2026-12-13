@@ -14,18 +14,19 @@ beforeEach(async () => {
 
 describe('folders', () => {
   it('rename keeps the workouts inside', async () => {
-    const f = (await db.folders.toArray())[0];
+    const f = (await db.folders.toArray()).find((x) => x.name === 'Ready-made')!;
     await foldersRepo.rename(f.id, '  Core days ');
     expect((await db.folders.get(f.id))!.name).toBe('Core days');
     expect((await db.circuits.where('folderId').equals(f.id).count())).toBe(8);
   });
 
   it('delete moves workouts to No folder and deletes none', async () => {
-    const f = (await db.folders.toArray())[0];
+    const f = (await db.folders.toArray()).find((x) => x.name === 'Ready-made')!;
     await foldersRepo.remove(f.id);
     expect((await db.folders.get(f.id))!.deletedAt).toBeDefined();
     const cs = await db.circuits.toArray();
-    expect(cs).toHaveLength(8);
-    expect(cs.every((c) => c.folderId === undefined && !c.deletedAt)).toBe(true);
+    expect(cs).toHaveLength(27);
+    expect(cs.filter((c) => c.folderId === undefined)).toHaveLength(8);
+    expect(cs.every((c) => !c.deletedAt)).toBe(true);
   });
 });

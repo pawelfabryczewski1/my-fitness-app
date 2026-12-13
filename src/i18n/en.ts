@@ -105,6 +105,7 @@ export const en = {
     dayLabel: 'Day',
     streakLabel: 'Streak',
     noStreak: 'Not yet',
+    startJourney: 'Start this journey today',
     last7: 'Last 7 days',
     workouts: 'Workouts',
     addWorkouts: '+ Add workouts',

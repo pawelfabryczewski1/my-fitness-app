@@ -90,7 +90,7 @@ describe('lunges, sit-ups, planks, holds', () => {
     expect(tagged('lunges').length).toBe(22);
     expect(tagged('situps').length).toBe(25);
     expect(tagged('planks').length).toBe(24);
-    expect(tagged('holds').length).toBe(23);
+    expect(tagged('holds').length).toBe(25); // + Horse Stance Hold, Crow Pose
   });
   it('merged names are searchable as aliases', () => {
     const byId = new Map(EXERCISE_SEEDS.map((x) => [x.id, x]));

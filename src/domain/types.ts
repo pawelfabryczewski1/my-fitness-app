@@ -244,6 +244,8 @@ export interface Settings {
   seedVersion: number;
   /** Ready-made circuits already added once (never re-added after you delete one). */
   presetsAdded?: string[];
+  /** Ready-made journeys already added once. */
+  journeysAdded?: string[];
   /** Colour theme id (src/theme/themes.ts). Missing = Midnight. */
   themeId?: string;
 }

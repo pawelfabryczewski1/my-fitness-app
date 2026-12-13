@@ -18,6 +18,8 @@ export interface TemplateDef {
   tags: string[];
   restBetweenBlocksSec?: number;
   getReadySec?: number;
+  /** Folder for ready-made workouts added on start. Missing = Ready-made. */
+  folder?: string;
   blocks: BlockSpec[];
 }
 
@@ -112,4 +114,5 @@ export function circuitFromTemplate(def: TemplateDef, lookup: (id: string) => Ex
 }
 
 import { PRESET_TEMPLATES } from './presets';
-export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...PRESET_TEMPLATES];
+import { ROAD_TEMPLATES } from './roads';
+export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...PRESET_TEMPLATES, ...ROAD_TEMPLATES];

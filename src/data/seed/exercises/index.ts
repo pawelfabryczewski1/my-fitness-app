@@ -8,6 +8,7 @@ import { COLLECTION_IDS, EXTRA_ALIASES, HOLDS, LUNGES, PLANKS, SITUPS } from './
 import { CARDIO_MOVES, COLLECTION2_IDS, EXTRA2_ALIASES, JUMPS, SQUATS } from './collections2';
 import { ABS, ABS_ALIASES, ABS_IDS } from './abs';
 import { COMBOS, COMBO_ALIASES, COMBO_IDS } from './combos';
+import { JOURNEY_MOVES } from './journeyMoves';
 import type { ExerciseSeed } from './build';
 
 export type { ExerciseSeed } from './build';
@@ -15,7 +16,7 @@ export type { ExerciseSeed } from './build';
 const HIIT_TYPES = ['plyometric', 'cardio'];
 
 /** Plyometric and conditioning moves also count as HIIT (added in seed v2). */
-export const EXERCISE_SEEDS: ExerciseSeed[] = [...UPPER, ...LOWER, ...CORE_CARDIO, ...MOBILITY, ...PUSHUPS, ...CRUNCHES, ...LUNGES, ...SITUPS, ...PLANKS, ...HOLDS, ...SQUATS, ...JUMPS, ...CARDIO_MOVES, ...ABS, ...COMBOS]
+export const EXERCISE_SEEDS: ExerciseSeed[] = [...UPPER, ...LOWER, ...CORE_CARDIO, ...MOBILITY, ...PUSHUPS, ...CRUNCHES, ...LUNGES, ...SITUPS, ...PLANKS, ...HOLDS, ...SQUATS, ...JUMPS, ...CARDIO_MOVES, ...ABS, ...COMBOS, ...JOURNEY_MOVES]
   .map((e) => (e.categoryKeys.some((k) => HIIT_TYPES.includes(k)) && !e.equipmentKeys.includes('cardioMachine') ? { ...e, categoryKeys: [...e.categoryKeys, 'hiit'] } : e))
   .map((e) => (PUSHUP_IDS.includes(e.id) ? { ...e, categoryKeys: [...e.categoryKeys, 'pushups'] } : e))
   .map((e) => (CRUNCH_IDS.includes(e.id) ? { ...e, categoryKeys: [...e.categoryKeys, 'crunches'] } : e))
@@ -27,4 +28,4 @@ export const EXERCISE_SEEDS: ExerciseSeed[] = [...UPPER, ...LOWER, ...CORE_CARDI
   });
 
 /** Bump when seed content changes; existing installs get updated seeds on next launch. */
-export const SEED_VERSION = 8;
+export const SEED_VERSION = 9;
