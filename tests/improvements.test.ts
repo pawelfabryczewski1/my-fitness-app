@@ -189,3 +189,14 @@ describe('split preparation list', () => {
     expect(EXERCISE_SEEDS.find((x) => x.id === 'ex_dynamic-hamstring-kicks')?.categoryKeys).toContain('warmup');
   });
 });
+
+describe('stretch list', () => {
+  it('69 lines give 59 stretches: 29 already existed and got tagged, 30 new', () => {
+    const st = EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('stretches'));
+    expect(st).toHaveLength(59);
+    const find = (q: string) => EXERCISE_SEEDS.find((x) => x.aliases.includes(q));
+    expect(find('doorway stretch')?.id).toBe('ex_chest-stretch');
+    expect(find('standing wall lat stretch')?.id).toBe('ex_wall-lat-stretch');
+    expect(find('seated neck stretch')?.id).toBe('ex_neck-tilts');
+  });
+});
