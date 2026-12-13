@@ -34,6 +34,9 @@ export const TYPES: CategorySeed[] = [
   { group: 'type', key: 'situps', label: 'Sit-ups' },
   { group: 'type', key: 'planks', label: 'Planks' },
   { group: 'type', key: 'holds', label: 'Holds' },
+  { group: 'type', key: 'squats', label: 'Squats' },
+  { group: 'type', key: 'jumps', label: 'Jumps' },
+  { group: 'type', key: 'cardioMoves', label: 'Cardio moves' },
   { group: 'type', key: 'plyometric', label: 'Plyometric' },
   { group: 'type', key: 'mobility', label: 'Mobility / Stretching' },
   { group: 'type', key: 'warmup', label: 'Warm-up' },
@@ -66,5 +69,6 @@ export const EQUIPMENT_SEEDS: EquipmentSeed[] = [
   { key: 'medball', label: 'Medicine ball', icon: 'MB' },
   { key: 'trx', label: 'TRX', icon: 'TX' },
   { key: 'stabilityBall', label: 'Stability ball', icon: 'SB' },
+  { key: 'jumpRope', label: 'Jump rope', icon: 'JR' },
   { key: 'cardioMachine', label: 'Rower / Bike / Treadmill', icon: 'CM' },
 ];

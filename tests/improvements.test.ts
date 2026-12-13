@@ -98,3 +98,15 @@ describe('lunges, sit-ups, planks, holds', () => {
     expect(byId.get('ex_plank')!.aliases).toContain('standard forearm plank');
   });
 });
+
+describe('squats, jumps, cardio moves', () => {
+  const tagged = (k: string) => EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes(k));
+  it('each list has its own type', () => {
+    expect(tagged('squats').length).toBe(25);
+    expect(tagged('jumps').length).toBe(22);
+    expect(tagged('cardioMoves').length).toBe(24);
+  });
+  it('no exercise carries the same type twice', () => {
+    for (const x of EXERCISE_SEEDS) expect(new Set(x.categoryKeys).size).toBe(x.categoryKeys.length);
+  });
+});

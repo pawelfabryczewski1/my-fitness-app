@@ -5,6 +5,7 @@ import { UPPER } from './upper';
 import { PUSHUPS, PUSHUP_IDS } from './pushups';
 import { CRUNCHES, CRUNCH_IDS } from './crunches';
 import { COLLECTION_IDS, EXTRA_ALIASES, HOLDS, LUNGES, PLANKS, SITUPS } from './collections';
+import { CARDIO_MOVES, COLLECTION2_IDS, EXTRA2_ALIASES, JUMPS, SQUATS } from './collections2';
 import type { ExerciseSeed } from './build';
 
 export type { ExerciseSeed } from './build';
@@ -12,15 +13,16 @@ export type { ExerciseSeed } from './build';
 const HIIT_TYPES = ['plyometric', 'cardio'];
 
 /** Plyometric and conditioning moves also count as HIIT (added in seed v2). */
-export const EXERCISE_SEEDS: ExerciseSeed[] = [...UPPER, ...LOWER, ...CORE_CARDIO, ...MOBILITY, ...PUSHUPS, ...CRUNCHES, ...LUNGES, ...SITUPS, ...PLANKS, ...HOLDS]
+export const EXERCISE_SEEDS: ExerciseSeed[] = [...UPPER, ...LOWER, ...CORE_CARDIO, ...MOBILITY, ...PUSHUPS, ...CRUNCHES, ...LUNGES, ...SITUPS, ...PLANKS, ...HOLDS, ...SQUATS, ...JUMPS, ...CARDIO_MOVES]
   .map((e) => (e.categoryKeys.some((k) => HIIT_TYPES.includes(k)) && !e.equipmentKeys.includes('cardioMachine') ? { ...e, categoryKeys: [...e.categoryKeys, 'hiit'] } : e))
   .map((e) => (PUSHUP_IDS.includes(e.id) ? { ...e, categoryKeys: [...e.categoryKeys, 'pushups'] } : e))
   .map((e) => (CRUNCH_IDS.includes(e.id) ? { ...e, categoryKeys: [...e.categoryKeys, 'crunches'] } : e))
   .map((e) => {
-    const extra = Object.entries(COLLECTION_IDS).filter(([, ids]) => ids.includes(e.id)).map(([k]) => k);
-    const aliases = EXTRA_ALIASES[e.id] ?? [];
+    const extra = [...Object.entries(COLLECTION_IDS), ...Object.entries(COLLECTION2_IDS)]
+      .filter(([k, ids]) => ids.includes(e.id) && !e.categoryKeys.includes(k)).map(([k]) => k);
+    const aliases = [...(EXTRA_ALIASES[e.id] ?? []), ...(EXTRA2_ALIASES[e.id] ?? [])];
     return extra.length || aliases.length ? { ...e, categoryKeys: [...e.categoryKeys, ...extra], aliases: [...e.aliases, ...aliases] } : e;
   });
 
 /** Bump when seed content changes; existing installs get updated seeds on next launch. */
-export const SEED_VERSION = 5;
+export const SEED_VERSION = 6;
