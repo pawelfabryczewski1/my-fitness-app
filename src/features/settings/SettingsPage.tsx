@@ -9,6 +9,7 @@ import { speak, unlockSpeech, voiceStatus } from '../../cues/speech';
 import type { Equipment } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { LibraryTransfer } from './LibraryTransfer';
+import { CircuitTransfer } from './CircuitTransfer';
 import { BackupSection } from './BackupSection';
 
 function EquipmentRow({ item, usedBy }: { item: Equipment; usedBy: number }) {
@@ -187,6 +188,7 @@ export function SettingsPage() {
       )}
 
       <Collapsible id="library" title={t.settings.library}><LibraryTransfer /></Collapsible>
+      <Collapsible id="circuit-transfer" title={t.circuitTransfer.title}><CircuitTransfer /></Collapsible>
       <Collapsible id="backup" title={t.backup.title}><BackupSection /></Collapsible>
 
       <section className="px-4 pt-8">

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { exportLibrary, importLibrary } from '../../data/libraryTransfer';
 import { t } from '../../i18n/en';
+import { shareOrDownload } from '../../ui/shareFile';
 
 export function LibraryTransfer() {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -8,17 +9,7 @@ export function LibraryTransfer() {
 
   const doExport = async () => {
     const { file, count } = await exportLibrary();
-    const blob = new Blob([JSON.stringify(file)], { type: 'application/json' });
-    const name = `fitness-library-${new Date().toISOString().slice(0, 10)}.json`;
-    // iPhone: the share sheet lets you save to Files or AirDrop it.
-    const asFile = new File([blob], name, { type: 'application/json' });
-    if (navigator.canShare?.({ files: [asFile] })) {
-      try { await navigator.share({ files: [asFile] }); setMsg({ ok: true, text: t.settings.exported(count) }); return; } catch { /* cancelled: fall back to download */ }
-    }
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = name; a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    await shareOrDownload(file, `fitness-library-${new Date().toISOString().slice(0, 10)}.json`);
     setMsg({ ok: true, text: t.settings.exported(count) });
   };
 
