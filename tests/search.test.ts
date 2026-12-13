@@ -58,6 +58,6 @@ describe('filters', () => {
 
 describe('short abbreviations', () => {
   it('do not pull in unrelated fuzzy matches', () => {
-    expect(names('rdl')).toEqual(['Barbell Romanian Deadlift', 'Dumbbell Romanian Deadlift', 'Single-leg Romanian Deadlift']);
+    expect(names('rdl')).toEqual(['Barbell Romanian Deadlift', 'Dumbbell Romanian Deadlift', 'Kettlebell Single-leg Deadlift', 'Single-leg Romanian Deadlift']);
   });
 });

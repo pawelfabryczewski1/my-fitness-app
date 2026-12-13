@@ -87,7 +87,7 @@ describe('crunches', () => {
 describe('lunges, sit-ups, planks, holds', () => {
   const tagged = (k: string) => EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes(k));
   it('each list has its own type with the new and tagged exercises', () => {
-    expect(tagged('lunges').length).toBe(23); // + Dumbbell Lunge
+    expect(tagged('lunges').length).toBe(24); // + Dumbbell Lunge, Kettlebell Lateral Lunge
     expect(tagged('situps').length).toBe(25);
     expect(tagged('planks').length).toBe(24);
     expect(tagged('holds').length).toBe(44); // + Horse Stance, Crow Pose, isometric list, 2 band holds
@@ -113,7 +113,7 @@ describe('squats, jumps, cardio moves', () => {
 
 describe('abs list', () => {
   it('tags 49 exercises with the Abs type (Straight-Leg Raises = Lying Leg Raise)', () => {
-    expect(EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('abs')).length).toBe(52); // + Dumbbell Russian Twist, Side Bend, Woodchopper
+    expect(EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('abs')).length).toBe(54); // + Dumbbell and Kettlebell Russian Twist, Side Bend; Dumbbell Woodchopper
   });
 });
 
@@ -164,5 +164,16 @@ describe('dumbbell list', () => {
     const find = (q: string) => EXERCISE_SEEDS.find((x) => x.aliases.includes(q));
     expect(find('dumbbell chest press')?.id).toBe('ex_dumbbell-bench-press');
     expect(find('dumbbell farmers walk')?.id).toBe('ex_farmer-carry');
+  });
+});
+
+describe('kettlebell list', () => {
+  it('30 lines: 12 already existed and got tagged, 18 new', () => {
+    const kb = EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('kettlebells'));
+    expect(kb).toHaveLength(30);
+    expect(kb.every((x) => x.equipmentKeys.includes('kettlebell'))).toBe(true);
+    const find = (q: string) => EXERCISE_SEEDS.find((x) => x.aliases.includes(q));
+    expect(find('kettlebell overhead press')?.id).toBe('ex_single-arm-kettlebell-press');
+    expect(find('kettlebell farmers walk')?.id).toBe('ex_farmer-carry');
   });
 });
