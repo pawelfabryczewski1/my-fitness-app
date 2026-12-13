@@ -90,7 +90,7 @@ describe('lunges, sit-ups, planks, holds', () => {
     expect(tagged('lunges').length).toBe(22);
     expect(tagged('situps').length).toBe(25);
     expect(tagged('planks').length).toBe(24);
-    expect(tagged('holds').length).toBe(25); // + Horse Stance Hold, Crow Pose
+    expect(tagged('holds').length).toBe(42); // + Horse Stance, Crow Pose, isometric list
   });
   it('merged names are searchable as aliases', () => {
     const byId = new Map(EXERCISE_SEEDS.map((x) => [x.id, x]));
@@ -122,5 +122,13 @@ describe('cardio combos', () => {
     const ids = new Set(EXERCISE_SEEDS.map((x) => x.id));
     expect(ids.has('ex_squat-to-jumping-jack')).toBe(true);
     expect(EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('cardioMoves')).length).toBe(62); // 24 earlier + 28 new + 10 newly tagged (knee-drive lunge was already one)
+  });
+});
+
+describe('isometric list', () => {
+  it('tags all 30 with Isometric and Holds', () => {
+    const iso = EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('isometric'));
+    expect(iso).toHaveLength(30);
+    expect(iso.every((x) => x.categoryKeys.includes('holds'))).toBe(true);
   });
 });
