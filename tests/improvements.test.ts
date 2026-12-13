@@ -87,7 +87,7 @@ describe('crunches', () => {
 describe('lunges, sit-ups, planks, holds', () => {
   const tagged = (k: string) => EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes(k));
   it('each list has its own type with the new and tagged exercises', () => {
-    expect(tagged('lunges').length).toBe(22);
+    expect(tagged('lunges').length).toBe(23); // + Dumbbell Lunge
     expect(tagged('situps').length).toBe(25);
     expect(tagged('planks').length).toBe(24);
     expect(tagged('holds').length).toBe(44); // + Horse Stance, Crow Pose, isometric list, 2 band holds
@@ -113,7 +113,7 @@ describe('squats, jumps, cardio moves', () => {
 
 describe('abs list', () => {
   it('tags 49 exercises with the Abs type (Straight-Leg Raises = Lying Leg Raise)', () => {
-    expect(EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('abs')).length).toBe(49);
+    expect(EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('abs')).length).toBe(52); // + Dumbbell Russian Twist, Side Bend, Woodchopper
   });
 });
 
@@ -153,5 +153,16 @@ describe('resistance band list', () => {
     const find = (q: string) => EXERCISE_SEEDS.find((x) => x.aliases.includes(q));
     expect(find('banded standing row')?.id).toBe('ex_banded-row');
     expect(find('banded chest press')?.id).toBe('ex_band-chest-press');
+  });
+});
+
+describe('dumbbell list', () => {
+  it('30 lines: 21 already existed and got tagged, 9 new', () => {
+    const db = EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('dumbbells'));
+    expect(db).toHaveLength(30);
+    expect(db.every((x) => x.equipmentKeys.includes('dumbbell'))).toBe(true);
+    const find = (q: string) => EXERCISE_SEEDS.find((x) => x.aliases.includes(q));
+    expect(find('dumbbell chest press')?.id).toBe('ex_dumbbell-bench-press');
+    expect(find('dumbbell farmers walk')?.id).toBe('ex_farmer-carry');
   });
 });
