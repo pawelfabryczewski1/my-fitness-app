@@ -1,0 +1,98 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
+import { useEquipment, useExercise } from '../../data/hooks';
+import { exercisesRepo } from '../../data/repositories';
+import { useLibraryStore } from '../../state/libraryStore';
+import { Tag } from '../../ui/Chip';
+import { muscleLabel } from '../../ui/labels';
+import { t } from '../../i18n/en';
+
+const SPEEDS = [0.5, 1, 1.5];
+
+export function ExerciseDetailPage() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const ex = useExercise(id);
+  const equipment = useEquipment();
+  const markViewed = useLibraryStore((s) => s.markViewed);
+  const [paused, setPaused] = useState(false);
+  const [speed, setSpeed] = useState(1);
+
+  useEffect(() => {
+    if (id) markViewed(id);
+  }, [id, markViewed]);
+
+  const back = () => (history.length > 1 ? navigate(-1) : navigate('/library'));
+
+  if (ex === undefined && id) {
+    return <div className="p-6 text-muted">…</div>;
+  }
+  if (!ex) return <div className="p-6">{t.detail.notFound}</div>;
+
+  const eqLabels = ex.equipmentKeys.map((k) => equipment?.find((e) => e.key === k)?.label ?? k);
+  const dose = ex.defaultMode === 'time' ? t.detail.seconds(ex.defaultDurationSec ?? 30) : t.detail.reps(ex.defaultReps ?? 10);
+
+  return (
+    <div className="h-full overflow-y-auto pb-8">
+      <header className="pt-safe sticky top-0 z-10 flex items-center justify-between bg-bg/95 px-2 pb-2 backdrop-blur">
+        <button onClick={back} className="min-h-12 min-w-12 px-3 text-lg text-accent">‹ {t.detail.back}</button>
+        <button
+          onClick={() => exercisesRepo.toggleFavorite(ex.id)}
+          className={`min-h-12 rounded-full px-4 text-base font-semibold ${ex.isFavorite ? 'text-accent' : 'text-muted'}`}
+          aria-pressed={ex.isFavorite}
+        >
+          {ex.isFavorite ? `★ ${t.detail.unfavorite}` : `☆ ${t.detail.favorite}`}
+        </button>
+      </header>
+
+      <div className="mx-4 rounded-3xl bg-surface p-4">
+        <button className="block w-full" onClick={() => setPaused((p) => !p)} aria-label={paused ? t.detail.play : t.detail.pause}>
+          <ExerciseAnimation exercise={ex} paused={paused} speed={speed} className="mx-auto aspect-square w-full max-w-80" />
+        </button>
+        <div className="mt-3 flex items-center justify-between gap-2">
+          <button onClick={() => setPaused((p) => !p)} className="min-h-12 rounded-xl bg-surface-2 px-5 font-semibold">
+            {paused ? `▶ ${t.detail.play}` : `❚❚ ${t.detail.pause}`}
+          </button>
+          <div className="flex gap-1">
+            {SPEEDS.map((s) => (
+              <button key={s} onClick={() => setSpeed(s)} className={`min-h-12 min-w-14 rounded-xl font-semibold ${speed === s ? 'bg-accent text-black' : 'bg-surface-2'}`}>
+                {s}x
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="mt-2 text-center text-xs text-muted">{t.detail.placeholderNote}</p>
+      </div>
+
+      <div className="px-4 pt-5">
+        <h1 className="text-3xl font-bold leading-tight">{ex.name}</h1>
+        <div className="mt-2 flex flex-wrap gap-2 text-sm">
+          <Tag strong>{t.difficulty[ex.difficulty]}</Tag>
+          <Tag strong>{dose}{ex.isUnilateral ? ` · ${t.detail.perSide}` : ''}</Tag>
+          {eqLabels.map((l) => <Tag key={l}>{l}</Tag>)}
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {ex.primaryMuscles.map((m) => <Tag key={m} strong>{muscleLabel(m)}</Tag>)}
+          {ex.secondaryMuscles.map((m) => <Tag key={m}>{muscleLabel(m)}</Tag>)}
+        </div>
+
+        <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.steps}</h2>
+        <ol className="list-decimal space-y-2 pl-6 text-[17px] leading-snug">
+          {ex.instructions.map((s, i) => <li key={i}>{s}</li>)}
+        </ol>
+
+        <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.cues}</h2>
+        <ul className="space-y-2 text-[17px]">
+          {ex.formCues.map((s, i) => <li key={i} className="before:mr-2 before:text-done before:content-['✓']">{s}</li>)}
+        </ul>
+
+        <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.mistakes}</h2>
+        <ul className="space-y-2 text-[17px]">
+          {ex.commonMistakes.map((s, i) => <li key={i} className="before:mr-2 before:text-red-400 before:content-['✕']">{s}</li>)}
+        </ul>
+      </div>
+    </div>
+  );
+}

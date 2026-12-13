@@ -1,0 +1,24 @@
+import type { ReactNode } from 'react';
+
+export function Chip({ active, onClick, children }: { active?: boolean; onClick?: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`shrink-0 rounded-full border px-4 min-h-11 text-[15px] font-medium transition-colors ${
+        active ? 'border-accent bg-accent text-black' : 'border-line bg-surface text-text'
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+export function Tag({ children, strong }: { children: ReactNode; strong?: boolean }) {
+  return (
+    <span className={`inline-block rounded-md px-2 py-1 text-[13px] ${strong ? 'bg-surface-2 text-text font-semibold' : 'bg-surface text-muted'}`}>
+      {children}
+    </span>
+  );
+}

@@ -1,0 +1,225 @@
+// Domain model for My Fitness App.
+// Pure TypeScript: no React, no Dexie. See DECISIONS.md D4, D8.
+
+// ---------- shared ----------
+export type ID = string; // ULID for user records, stable slugs for seed records
+
+export interface SyncMeta {
+  id: ID;
+  createdAt: number; // epoch ms
+  updatedAt: number;
+  deletedAt?: number; // soft delete, ready for future cloud sync
+}
+
+export type Difficulty = 'beginner' | 'intermediate' | 'advanced';
+export type ExerciseMode = 'time' | 'reps';
+export type Side = 'both' | 'left' | 'right';
+
+// ---------- taxonomy ----------
+export type CategoryGroup = 'bodyRegion' | 'type';
+
+export interface Category extends SyncMeta {
+  group: CategoryGroup;
+  key: string; // 'chest', 'cardio', ...
+  label: string;
+  sortOrder: number;
+}
+
+export interface Equipment extends SyncMeta {
+  key: string; // 'kettlebell'
+  label: string;
+  icon: string; // short emoji-free glyph id, see ui/EquipmentIcon
+  available: boolean; // "in my gym"
+  isCustom: boolean;
+  sortOrder: number;
+}
+
+export const MUSCLES = [
+  'chest',
+  'upperBack',
+  'lats',
+  'traps',
+  'frontDelts',
+  'sideDelts',
+  'rearDelts',
+  'biceps',
+  'triceps',
+  'forearms',
+  'abs',
+  'obliques',
+  'lowerBack',
+  'glutes',
+  'quads',
+  'hamstrings',
+  'adductors',
+  'abductors',
+  'calves',
+  'hipFlexors',
+] as const;
+export type Muscle = (typeof MUSCLES)[number];
+
+// ---------- media and animation ----------
+export interface MotionArrow {
+  from: [number, number];
+  to: [number, number];
+  curve?: number;
+}
+
+export type MediaSource =
+  | { kind: 'rig'; animationId: string } // built-in stick-figure clip (M4)
+  | { kind: 'lottie'; assetId: ID }
+  | { kind: 'video'; assetId: ID }
+  | { kind: 'gif'; assetId: ID }
+  | { kind: 'image'; assetId: ID; arrows?: MotionArrow[] };
+
+export interface AssetLicense {
+  type: 'original' | 'own-upload' | 'CC0' | 'CC-BY' | 'CC-BY-SA' | 'other';
+  author?: string;
+  sourceUrl?: string;
+  notes?: string;
+}
+
+export interface MediaAsset extends SyncMeta {
+  mime: string;
+  blob: Blob;
+  width?: number;
+  height?: number;
+  durationMs?: number;
+  license: AssetLicense;
+}
+
+// ---------- exercise ----------
+export interface Exercise extends SyncMeta {
+  name: string;
+  aliases: string[];
+  categoryKeys: string[]; // bodyRegion + type keys
+  primaryMuscles: Muscle[];
+  secondaryMuscles: Muscle[];
+  equipmentKeys: string[]; // everything required
+  difficulty: Difficulty;
+  defaultMode: ExerciseMode;
+  defaultDurationSec?: number;
+  defaultReps?: number;
+  isUnilateral: boolean;
+  instructions: string[]; // 3 to 5 steps
+  formCues: string[];
+  commonMistakes: string[];
+  media: MediaSource[]; // priority order, first playable wins
+  thumbnailAssetId?: ID;
+  isCustom: boolean;
+  isFavorite: boolean;
+  lastUsedAt?: number;
+  basedOnId?: ID;
+}
+
+// ---------- circuit (used from M2) ----------
+export interface CircuitExercise {
+  id: ID;
+  exerciseId: ID;
+  mode: ExerciseMode;
+  durationSec?: number;
+  reps?: number;
+  weightKg?: number;
+  splitSides: boolean;
+  notes?: string;
+}
+
+export type BlockKind = 'warmup' | 'main' | 'cooldown';
+
+export type BlockFormat =
+  | { type: 'circuit' }
+  | { type: 'tabata' }
+  | { type: 'emom'; minuteSec: number; minutes: number }
+  | { type: 'amrap'; capSec: number }
+  | { type: 'superset' }
+  | { type: 'straightSets'; sets: number };
+
+export interface Block {
+  id: ID;
+  name: string;
+  kind: BlockKind;
+  rounds: number;
+  restBetweenExercisesSec: number;
+  restBetweenRoundsSec: number;
+  format?: BlockFormat;
+  exercises: CircuitExercise[];
+}
+
+export interface Circuit extends SyncMeta {
+  name: string;
+  description?: string;
+  tags: string[];
+  folderId?: ID;
+  isFavorite: boolean;
+  getReadySec: number;
+  restBetweenBlocksSec: number;
+  blocks: Block[];
+  templateKey?: string;
+}
+
+export interface Folder extends SyncMeta {
+  name: string;
+  sortOrder: number;
+}
+
+// ---------- timer engine (M3) ----------
+export type PhaseKind = 'getReady' | 'work' | 'rest' | 'roundRest' | 'blockRest';
+
+export interface Phase {
+  index: number;
+  kind: PhaseKind;
+  blockIndex: number;
+  round: number;
+  exerciseIndex?: number;
+  circuitExerciseId?: ID;
+  side?: Side;
+  durationMs: number | null; // null = reps, wait for Done
+  targetReps?: number;
+  nextWorkPhaseIndex?: number;
+}
+
+export interface Timeline {
+  phases: Phase[];
+  totalTimedMs: number;
+}
+
+// ---------- history (M5) ----------
+export interface SetLog {
+  circuitExerciseId: ID;
+  exerciseId: ID;
+  blockIndex: number;
+  round: number;
+  side?: Side;
+  status: 'completed' | 'skipped';
+  actualDurationMs?: number;
+  reps?: number;
+  weightKg?: number;
+}
+
+export interface WorkoutSession extends SyncMeta {
+  circuitId: ID;
+  circuitSnapshot: Circuit;
+  startedAt: number;
+  endedAt: number;
+  activeDurationMs: number;
+  endedEarly: boolean;
+  sets: SetLog[];
+  rpe?: number;
+  notes?: string;
+}
+
+// ---------- settings ----------
+export interface Settings {
+  id: 'settings';
+  units: 'kg';
+  language: 'en';
+  sound: boolean;
+  voice: boolean;
+  vibration: boolean; // Android only, iPhone has no web vibration
+  countdownBeeps: 0 | 3 | 5;
+  voiceName?: string;
+  animationSpeed: number;
+  syncAnimationToTempo: boolean;
+  onlyAvailableEquipment: boolean;
+  seedVersion: number;
+}

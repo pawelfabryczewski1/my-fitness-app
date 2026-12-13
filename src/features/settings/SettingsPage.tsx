@@ -1,0 +1,107 @@
+import { useEffect, useMemo, useState } from 'react';
+import { useEquipment, useExercises } from '../../data/hooks';
+import { equipmentRepo } from '../../data/repositories';
+import type { Equipment } from '../../domain/types';
+import { t } from '../../i18n/en';
+
+function EquipmentRow({ item, usedBy }: { item: Equipment; usedBy: number }) {
+  const [editing, setEditing] = useState(false);
+  const [label, setLabel] = useState(item.label);
+  return (
+    <li className="flex min-h-16 items-center gap-3 border-b border-line px-4 py-2">
+      <label className="flex min-h-12 min-w-12 items-center justify-center">
+        <input
+          type="checkbox"
+          checked={item.available}
+          onChange={(e) => equipmentRepo.setAvailable(item.id, e.target.checked)}
+          className="size-7 accent-[var(--color-accent)]"
+          aria-label={item.label}
+        />
+      </label>
+      {editing ? (
+        <form
+          className="flex flex-1 gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            equipmentRepo.rename(item.id, label);
+            setEditing(false);
+          }}
+        >
+          <input autoFocus value={label} onChange={(e) => setLabel(e.target.value)} className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3" />
+          <button className="min-h-12 rounded-xl bg-accent px-4 font-semibold text-black">{t.settings.save}</button>
+        </form>
+      ) : (
+        <>
+          <div className="min-w-0 flex-1">
+            <div className={`text-[17px] font-medium ${item.available ? '' : 'text-muted line-through'}`}>{item.label}</div>
+            <div className="text-sm text-muted">{t.settings.usedBy(usedBy)}</div>
+          </div>
+          <button onClick={() => setEditing(true)} className="min-h-12 px-3 text-accent">{t.settings.rename}</button>
+          {item.isCustom && (
+            <button onClick={() => equipmentRepo.remove(item.id)} className="min-h-12 px-3 text-red-400">{t.settings.remove}</button>
+          )}
+        </>
+      )}
+    </li>
+  );
+}
+
+export function SettingsPage() {
+  const equipment = useEquipment();
+  const exercises = useExercises();
+  const [newLabel, setNewLabel] = useState('');
+  const [persisted, setPersisted] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    navigator.storage?.persisted?.().then(setPersisted).catch(() => setPersisted(null));
+  }, []);
+
+  const usage = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const ex of exercises ?? []) if (!ex.deletedAt) for (const k of ex.equipmentKeys) m.set(k, (m.get(k) ?? 0) + 1);
+    return m;
+  }, [exercises]);
+
+  return (
+    <div className="h-full overflow-y-auto pb-8">
+      <header className="pt-safe px-4 pb-3">
+        <h1 className="text-2xl font-bold">{t.settings.title}</h1>
+      </header>
+
+      <section>
+        <h2 className="px-4 pt-2 text-lg font-semibold">{t.settings.equipment}</h2>
+        <p className="px-4 pb-3 text-sm text-muted">{t.settings.equipmentHelp}</p>
+        <ul className="border-t border-line">
+          {(equipment ?? []).map((item) => <EquipmentRow key={item.id} item={item} usedBy={usage.get(item.key) ?? 0} />)}
+        </ul>
+        <form
+          className="flex gap-2 px-4 pt-4"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            await equipmentRepo.add(newLabel);
+            setNewLabel('');
+          }}
+        >
+          <input
+            value={newLabel}
+            onChange={(e) => setNewLabel(e.target.value)}
+            placeholder={t.settings.newEquipmentPlaceholder}
+            aria-label={t.settings.addEquipment}
+            className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 placeholder:text-muted"
+          />
+          <button disabled={!newLabel.trim()} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-black disabled:opacity-40">{t.settings.add}</button>
+        </form>
+      </section>
+
+      <section className="px-4 pt-8">
+        <h2 className="text-lg font-semibold">{t.settings.storage}</h2>
+        <p className="text-sm text-muted">{persisted ? t.settings.storagePersisted : t.settings.storageNotPersisted}</p>
+      </section>
+
+      <section className="px-4 pt-6">
+        <h2 className="text-lg font-semibold">{t.settings.about}</h2>
+        <p className="text-sm text-muted">{t.settings.version} {__APP_VERSION__} · {t.settings.exercisesCount(exercises?.filter((e) => !e.deletedAt).length ?? 0)}</p>
+      </section>
+    </div>
+  );
+}

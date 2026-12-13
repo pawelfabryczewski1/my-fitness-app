@@ -1,0 +1,58 @@
+import type { CategoryGroup } from '../../domain/types';
+
+export interface CategorySeed {
+  group: CategoryGroup;
+  key: string;
+  label: string;
+}
+
+export const BODY_REGIONS: CategorySeed[] = [
+  { group: 'bodyRegion', key: 'chest', label: 'Chest' },
+  { group: 'bodyRegion', key: 'back', label: 'Back' },
+  { group: 'bodyRegion', key: 'shoulders', label: 'Shoulders' },
+  { group: 'bodyRegion', key: 'biceps', label: 'Biceps' },
+  { group: 'bodyRegion', key: 'triceps', label: 'Triceps' },
+  { group: 'bodyRegion', key: 'forearms', label: 'Forearms' },
+  { group: 'bodyRegion', key: 'core', label: 'Core / Abs' },
+  { group: 'bodyRegion', key: 'glutes', label: 'Glutes' },
+  { group: 'bodyRegion', key: 'quads', label: 'Quads' },
+  { group: 'bodyRegion', key: 'hamstrings', label: 'Hamstrings' },
+  { group: 'bodyRegion', key: 'calves', label: 'Calves' },
+  { group: 'bodyRegion', key: 'fullBody', label: 'Full Body' },
+];
+
+export const TYPES: CategorySeed[] = [
+  { group: 'type', key: 'strength', label: 'Strength' },
+  { group: 'type', key: 'hypertrophy', label: 'Hypertrophy' },
+  { group: 'type', key: 'cardio', label: 'Cardio / Conditioning' },
+  { group: 'type', key: 'plyometric', label: 'Plyometric' },
+  { group: 'type', key: 'mobility', label: 'Mobility / Stretching' },
+  { group: 'type', key: 'warmup', label: 'Warm-up' },
+  { group: 'type', key: 'cooldown', label: 'Cool-down' },
+];
+
+export const CATEGORY_SEEDS: CategorySeed[] = [...BODY_REGIONS, ...TYPES];
+
+export interface EquipmentSeed {
+  key: string;
+  label: string;
+  icon: string;
+}
+
+// Pawel's gym: everything on by default; editable in Settings.
+export const EQUIPMENT_SEEDS: EquipmentSeed[] = [
+  { key: 'bodyweight', label: 'Bodyweight', icon: 'BW' },
+  { key: 'dumbbell', label: 'Dumbbell', icon: 'DB' },
+  { key: 'barbell', label: 'Barbell', icon: 'BB' },
+  { key: 'plates', label: 'Weight plates', icon: 'PL' },
+  { key: 'kettlebell', label: 'Kettlebell', icon: 'KB' },
+  { key: 'cable', label: 'Cable', icon: 'CB' },
+  { key: 'machine', label: 'Machine', icon: 'MC' },
+  { key: 'band', label: 'Resistance band', icon: 'RB' },
+  { key: 'pullupBar', label: 'Pull-up bar', icon: 'PB' },
+  { key: 'bench', label: 'Bench', icon: 'BN' },
+  { key: 'box', label: 'Box', icon: 'BX' },
+  { key: 'medball', label: 'Medicine ball', icon: 'MB' },
+  { key: 'trx', label: 'TRX', icon: 'TX' },
+  { key: 'cardioMachine', label: 'Rower / Bike / Treadmill', icon: 'CM' },
+];
