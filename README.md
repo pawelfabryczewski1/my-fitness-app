@@ -4,13 +4,13 @@ A personal, offline-first gym app: exercise library, circuit builder and a hands
 Built as an installable web app (PWA) for iPhone.
 
 ## Status
-- **M1 (this version):** exercise library with 444 exercises, fuzzy search with aliases, filters, favourites,
+- **M1 (this version):** exercise library with 494 exercises, fuzzy search with aliases, filters, favourites,
   recently viewed, exercise detail with a placeholder stick figure, editable equipment list, installable and offline.
 - **M2:** circuit builder with blocks, rounds, rests, warm-up/cool-down, time or reps, kg, L/R split, drag to reorder,
   7 templates, live summary with body map, tags, folders and favourites.
 - **M3:** workout player: pre-start checklist, get ready, big ring clock, phase colours, Next up, Done for reps,
   EMOM/AMRAP, beeps, voice, wake lock, resume after interruption, finish screen with RPE and notes.
-- **M4:** original animated stick figure with equipment for all 444 exercises, reduced-motion stills,
+- **M4:** original animated stick figure with equipment for all 494 exercises, reduced-motion stills,
   animation speed and rep-tempo setting, your own exercises (new, edit, copy a built-in, delete) with your own
   photo/GIF/video and licence, library export/import.
 - **M5:** history with calendar, week streak and totals, workout detail, "last time" kg × reps hints,

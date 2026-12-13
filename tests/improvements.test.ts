@@ -90,7 +90,7 @@ describe('lunges, sit-ups, planks, holds', () => {
     expect(tagged('lunges').length).toBe(22);
     expect(tagged('situps').length).toBe(25);
     expect(tagged('planks').length).toBe(24);
-    expect(tagged('holds').length).toBe(42); // + Horse Stance, Crow Pose, isometric list
+    expect(tagged('holds').length).toBe(44); // + Horse Stance, Crow Pose, isometric list, 2 band holds
   });
   it('merged names are searchable as aliases', () => {
     const byId = new Map(EXERCISE_SEEDS.map((x) => [x.id, x]));
@@ -128,7 +128,7 @@ describe('cardio combos', () => {
 describe('isometric list', () => {
   it('tags all 30 with Isometric and Holds', () => {
     const iso = EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('isometric'));
-    expect(iso).toHaveLength(30);
+    expect(iso).toHaveLength(32); // 30 + Banded Wall Sit, Banded Bear Plank Hold
     expect(iso.every((x) => x.categoryKeys.includes('holds'))).toBe(true);
   });
 });
@@ -142,5 +142,16 @@ describe('explosive HIIT list', () => {
 describe('cardio transitions', () => {
   it('the 39 cardio combos carry the Cardio transitions type', () => {
     expect(EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('transitions'))).toHaveLength(39);
+  });
+});
+
+describe('resistance band list', () => {
+  it('60 lines give 59 band exercises (1 merged), 50 new; plus 2 older band moves tagged', () => {
+    const band = EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('bands'));
+    expect(band).toHaveLength(61);
+    expect(band.filter((x) => x.id.startsWith('ex_banded-') && x.id !== 'ex_banded-glute-bridge' && x.id !== 'ex_banded-lateral-walk')).toHaveLength(50);
+    const find = (q: string) => EXERCISE_SEEDS.find((x) => x.aliases.includes(q));
+    expect(find('banded standing row')?.id).toBe('ex_banded-row');
+    expect(find('banded chest press')?.id).toBe('ex_band-chest-press');
   });
 });

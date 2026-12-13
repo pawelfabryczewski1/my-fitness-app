@@ -41,6 +41,7 @@ export const TYPES: CategorySeed[] = [
   { group: 'type', key: 'isometric', label: 'Isometric' },
   { group: 'type', key: 'explosiveHiit', label: 'Explosive HIIT' },
   { group: 'type', key: 'transitions', label: 'Cardio transitions' },
+  { group: 'type', key: 'bands', label: 'Resistance bands' },
   { group: 'type', key: 'plyometric', label: 'Plyometric' },
   { group: 'type', key: 'mobility', label: 'Mobility / Stretching' },
   { group: 'type', key: 'warmup', label: 'Warm-up' },
