@@ -6,7 +6,9 @@ Built as an installable web app (PWA) for iPhone.
 ## Status
 - **M1 (this version):** exercise library with 197 exercises, fuzzy search with aliases, filters, favourites,
   recently viewed, exercise detail with a placeholder stick figure, editable equipment list, installable and offline.
-- Next: M2 circuit builder, M3 workout player, M4 real animations and custom media, M5 history.
+- **M2:** circuit builder with blocks, rounds, rests, warm-up/cool-down, time or reps, kg, L/R split, drag to reorder,
+  7 templates, live summary with body map, tags, folders and favourites.
+- Next: M3 workout player, M4 real animations and custom media, M5 history.
 
 ## Install on iPhone
 1. Open the app link in **Safari** (not Chrome).

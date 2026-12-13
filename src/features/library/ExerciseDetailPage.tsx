@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
-import { useEquipment, useExercise } from '../../data/hooks';
-import { exercisesRepo } from '../../data/repositories';
+import { useCircuits, useEquipment, useExercise } from '../../data/hooks';
+import { circuitsRepo, exercisesRepo } from '../../data/repositories';
+import { createBlock, createCircuitExercise } from '../../domain/circuit/factory';
+import { Sheet, SheetButton } from '../../ui/Sheet';
 import { useLibraryStore } from '../../state/libraryStore';
 import { Tag } from '../../ui/Chip';
 import { muscleLabel } from '../../ui/labels';
@@ -18,6 +20,9 @@ export function ExerciseDetailPage() {
   const markViewed = useLibraryStore((s) => s.markViewed);
   const [paused, setPaused] = useState(false);
   const [speed, setSpeed] = useState(1);
+  const circuits = useCircuits();
+  const [addOpen, setAddOpen] = useState(false);
+  const [addedTo, setAddedTo] = useState<string | null>(null);
 
   useEffect(() => {
     if (id) markViewed(id);
@@ -78,6 +83,11 @@ export function ExerciseDetailPage() {
           {ex.secondaryMuscles.map((m) => <Tag key={m}>{muscleLabel(m)}</Tag>)}
         </div>
 
+        <button onClick={() => setAddOpen(true)} className="mt-5 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-black">
+          + {t.detail.addToCircuit}
+        </button>
+        {addedTo && <p className="mt-2 text-center text-done" role="status">{t.detail.addedTo(addedTo)}</p>}
+
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.steps}</h2>
         <ol className="list-decimal space-y-2 pl-6 text-[17px] leading-snug">
           {ex.instructions.map((s, i) => <li key={i}>{s}</li>)}
@@ -93,6 +103,32 @@ export function ExerciseDetailPage() {
           {ex.commonMistakes.map((s, i) => <li key={i} className="before:mr-2 before:text-red-400 before:content-['✕']">{s}</li>)}
         </ul>
       </div>
+
+      {addOpen && (
+        <Sheet title={t.detail.addToCircuit} onClose={() => setAddOpen(false)}>
+          {(circuits ?? []).length === 0 && <p className="pb-4 text-muted">{t.workouts.empty}</p>}
+          {(circuits ?? []).map((c) => (
+            <SheetButton
+              key={c.id}
+              onClick={async () => {
+                // Append to the last main block, creating one if the circuit has none.
+                const blocks = [...c.blocks];
+                let i = blocks.map((b) => b.kind).lastIndexOf('main');
+                if (i < 0) {
+                  blocks.splice(blocks.findIndex((b) => b.kind === 'cooldown') >>> 0, 0, createBlock('main'));
+                  i = blocks.findIndex((b) => b.kind === 'main');
+                }
+                blocks[i] = { ...blocks[i], exercises: [...blocks[i].exercises, createCircuitExercise(ex)] };
+                await circuitsRepo.save({ ...c, blocks });
+                setAddOpen(false);
+                setAddedTo(c.name);
+              }}
+            >
+              {c.name}
+            </SheetButton>
+          ))}
+        </Sheet>
+      )}
     </div>
   );
 }

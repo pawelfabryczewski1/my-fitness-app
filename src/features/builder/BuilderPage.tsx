@@ -1,0 +1,172 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { db } from '../../data/db';
+import { useEquipment, useExerciseMap, useFolders } from '../../data/hooks';
+import { circuitsRepo } from '../../data/repositories';
+import { createBlock, createCircuitExercise, moveItem, orderBlocks, renumberBlocks } from '../../domain/circuit/factory';
+import { summarizeCircuit } from '../../domain/summary/summary';
+import type { Block, BlockKind, Circuit, Exercise } from '../../domain/types';
+import { Chip } from '../../ui/Chip';
+import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
+import { Stepper, secs } from '../../ui/Stepper';
+import { BlockCard } from './BlockCard';
+import { ExercisePicker } from './ExercisePicker';
+import { SummaryBar } from './SummaryBar';
+import { t } from '../../i18n/en';
+
+export function BuilderPage() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const exMap = useExerciseMap();
+  const equipment = useEquipment();
+  const folders = useFolders();
+  const [circuit, setCircuit] = useState<Circuit | null | undefined>(undefined);
+  const [pickerFor, setPickerFor] = useState<string | null>(null);
+  const [menu, setMenu] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [tagInput, setTagInput] = useState('');
+  const saveTimer = useRef<number | undefined>(undefined);
+  const pending = useRef<Circuit | null>(null);
+
+  // Load once; after that the page owns the draft and autosaves it.
+  useEffect(() => {
+    if (!id) return;
+    db.circuits.get(id).then((c) => setCircuit(c && !c.deletedAt ? c : null));
+  }, [id]);
+
+  const flush = () => {
+    window.clearTimeout(saveTimer.current);
+    if (pending.current) circuitsRepo.save(pending.current);
+    pending.current = null;
+  };
+  useEffect(() => flush, []);
+
+  const update = (fn: (c: Circuit) => Circuit) =>
+    setCircuit((prev) => {
+      if (!prev) return prev;
+      const next = fn(prev);
+      pending.current = next;
+      window.clearTimeout(saveTimer.current);
+      saveTimer.current = window.setTimeout(flush, 400);
+      return next;
+    });
+
+  const eqByKey = useMemo(() => new Map((equipment ?? []).map((e) => [e.key, e])), [equipment]);
+  const summary = useMemo(() => (circuit && exMap ? summarizeCircuit(circuit, (x) => exMap.get(x)) : null), [circuit, exMap]);
+
+  if (circuit === undefined || !exMap) return <div className="p-6 text-muted">Loading…</div>;
+  if (circuit === null) return <div className="pt-safe p-6">Circuit not found.</div>;
+
+  const setBlock = (b: Block) => update((c) => ({ ...c, blocks: c.blocks.map((x) => (x.id === b.id ? b : x)) }));
+  const addBlock = (kind: BlockKind) =>
+    update((c) => ({ ...c, blocks: renumberBlocks(orderBlocks([...c.blocks, createBlock(kind, { name: kind === 'main' ? `Block ${c.blocks.length + 1}` : undefined })])) }));
+  const addExercises = (blockId: string, list: Exercise[]) => {
+    update((c) => ({
+      ...c,
+      blocks: c.blocks.map((b) => (b.id === blockId ? { ...b, exercises: [...b.exercises, ...list.map((ex) => createCircuitExercise(ex))] } : b)),
+    }));
+    setPickerFor(null);
+  };
+  const moveBlock = (i: number, dir: -1 | 1) => update((c) => ({ ...c, blocks: renumberBlocks(orderBlocks(moveItem(c.blocks, i, i + dir))) }));
+  const hasWarmup = circuit.blocks.some((b) => b.kind === 'warmup');
+  const hasCooldown = circuit.blocks.some((b) => b.kind === 'cooldown');
+  const addTag = (tag: string) => {
+    const clean = tag.trim();
+    if (clean && !circuit.tags.includes(clean)) update((c) => ({ ...c, tags: [...c.tags, clean] }));
+    setTagInput('');
+  };
+
+  return (
+    <div className="flex h-full flex-col">
+      <header className="pt-safe flex items-center gap-1 border-b border-line bg-bg px-2 pb-2">
+        <button onClick={() => { flush(); navigate('/workouts'); }} className="min-h-12 shrink-0 px-2 text-lg text-accent">‹ {t.builder.back}</button>
+        <input value={circuit.name} onChange={(e) => update((c) => ({ ...c, name: e.target.value }))} placeholder={t.builder.namePlaceholder}
+          aria-label={t.builder.namePlaceholder} className="h-12 min-w-0 flex-1 rounded-xl bg-transparent px-2 text-xl font-bold outline-none focus:bg-surface" />
+        <button onClick={() => setMenu(true)} className="size-12 shrink-0 text-2xl" aria-label={t.builder.actions}>⋯</button>
+      </header>
+      {summary && <SummaryBar summary={summary} eqByKey={eqByKey} />}
+
+      <div className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
+        <div className="space-y-2 rounded-3xl bg-surface p-3">
+          <Stepper label={t.builder.getReady} value={circuit.getReadySec} step={5} min={0} max={60} format={secs} onChange={(v) => update((c) => ({ ...c, getReadySec: v }))} />
+          {circuit.blocks.length > 1 && (
+            <Stepper label={t.builder.restBetweenBlocks} value={circuit.restBetweenBlocksSec} step={15} min={0} max={900} format={secs}
+              onChange={(v) => update((c) => ({ ...c, restBetweenBlocksSec: v }))} />
+          )}
+        </div>
+
+        {circuit.blocks.map((b, i) => (
+          <div key={b.id}>
+            {i > 0 && (
+              <div className="mb-4 flex justify-center">
+                <span className="rounded-full bg-rest/15 px-4 py-2 text-sm font-semibold text-rest">Rest {secs(circuit.restBetweenBlocksSec)}</span>
+              </div>
+            )}
+            <BlockCard
+              block={b}
+              exMap={exMap}
+              canMoveUp={i > 0 && b.kind === 'main' && circuit.blocks[i - 1].kind === 'main'}
+              canMoveDown={i < circuit.blocks.length - 1 && b.kind === 'main' && circuit.blocks[i + 1].kind === 'main'}
+              onChange={setBlock}
+              onRemove={() => update((c) => ({ ...c, blocks: renumberBlocks(c.blocks.filter((x) => x.id !== b.id)) }))}
+              onMove={(dir) => moveBlock(i, dir)}
+              onAddExercises={() => setPickerFor(b.id)}
+            />
+          </div>
+        ))}
+
+        <div className="flex flex-wrap gap-2">
+          <Chip onClick={() => addBlock('main')}>{t.builder.addBlock}</Chip>
+          {!hasWarmup && <Chip onClick={() => addBlock('warmup')}>{t.builder.addWarmup}</Chip>}
+          {!hasCooldown && <Chip onClick={() => addBlock('cooldown')}>{t.builder.addCooldown}</Chip>}
+        </div>
+
+        <section className="rounded-3xl bg-surface p-3">
+          <h2 className="px-1 pb-2 text-lg font-semibold">{t.builder.tags}</h2>
+          <div className="flex flex-wrap gap-2">
+            {circuit.tags.map((tag) => (
+              <Chip key={tag} active onClick={() => update((c) => ({ ...c, tags: c.tags.filter((x) => x !== tag) }))}>{tag} ✕</Chip>
+            ))}
+            {t.builder.suggestedTags.filter((s) => !circuit.tags.includes(s)).map((s) => (
+              <Chip key={s} onClick={() => addTag(s)}>+ {s}</Chip>
+            ))}
+          </div>
+          <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); addTag(tagInput); }}>
+            <input value={tagInput} onChange={(e) => setTagInput(e.target.value)} placeholder={t.builder.tagPlaceholder} aria-label={t.builder.addTag}
+              className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-bg px-3 placeholder:text-muted" />
+            <button disabled={!tagInput.trim()} className="min-h-12 rounded-xl bg-accent px-4 font-semibold text-black disabled:opacity-40">{t.settings.add}</button>
+          </form>
+        </section>
+
+        <div className="rounded-2xl border border-dashed border-line p-4 text-center text-muted">{t.workouts.startSoon}</div>
+      </div>
+
+      {pickerFor && <ExercisePicker onCancel={() => setPickerFor(null)} onAdd={(list) => addExercises(pickerFor, list)} />}
+
+      {menu && (
+        <Sheet title={circuit.name || t.builder.actions} onClose={() => setMenu(false)}>
+          <SheetButton onClick={() => { update((c) => ({ ...c, isFavorite: !c.isFavorite })); setMenu(false); }}>
+            {circuit.isFavorite ? `☆ ${t.builder.unfavorite}` : `★ ${t.builder.favorite}`}
+          </SheetButton>
+          <SheetButton onClick={async () => { flush(); const copy = await circuitsRepo.duplicate(circuit.id); setMenu(false); if (copy) { navigate(`/circuits/${copy.id}`, { replace: true }); setCircuit(copy); } }}>
+            ⧉ {t.builder.duplicate}
+          </SheetButton>
+          <h3 className="mt-3 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.builder.moveToFolder}</h3>
+          <div className="mb-3 flex flex-wrap gap-2">
+            <Chip active={!circuit.folderId} onClick={() => update((c) => ({ ...c, folderId: undefined }))}>{t.builder.noFolder}</Chip>
+            {(folders ?? []).map((f) => (
+              <Chip key={f.id} active={circuit.folderId === f.id} onClick={() => update((c) => ({ ...c, folderId: f.id }))}>{f.name}</Chip>
+            ))}
+          </div>
+          <SheetButton danger onClick={() => { setMenu(false); setConfirmDelete(true); }}>🗑 {t.builder.delete}</SheetButton>
+        </Sheet>
+      )}
+
+      {confirmDelete && (
+        <ConfirmDialog title={t.builder.deleteConfirm} body={t.builder.deleteBody} confirmLabel={t.builder.remove}
+          onCancel={() => setConfirmDelete(false)}
+          onConfirm={async () => { pending.current = null; await circuitsRepo.remove(circuit.id); navigate('/workouts', { replace: true }); }} />
+      )}
+    </div>
+  );
+}

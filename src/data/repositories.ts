@@ -1,6 +1,7 @@
 import { ulid } from 'ulid';
 import { db } from './db';
-import type { Equipment } from '../domain/types';
+import type { Circuit, Equipment, Folder } from '../domain/types';
+import { duplicateCircuit } from '../domain/circuit/factory';
 import { slugify } from './seed/exercises/build';
 
 export const exercisesRepo = {
@@ -43,5 +44,48 @@ export const equipmentRepo = {
   async remove(id: string) {
     const item = await db.equipment.get(id);
     if (item?.isCustom) await db.equipment.update(id, { deletedAt: Date.now(), available: false, updatedAt: Date.now() });
+  },
+};
+
+// ---------- circuits ----------
+
+export const circuitsRepo = {
+  async save(c: Circuit) {
+    await db.circuits.put({ ...c, updatedAt: Date.now() });
+  },
+  async duplicate(id: string): Promise<Circuit | undefined> {
+    const c = await db.circuits.get(id);
+    if (!c) return;
+    const copy = duplicateCircuit(c);
+    await db.circuits.add(copy);
+    return copy;
+  },
+  async remove(id: string) {
+    await db.circuits.update(id, { deletedAt: Date.now(), updatedAt: Date.now() });
+  },
+  async toggleFavorite(id: string) {
+    const c = await db.circuits.get(id);
+    if (c) await db.circuits.update(id, { isFavorite: !c.isFavorite, updatedAt: Date.now() });
+  },
+};
+
+export const foldersRepo = {
+  async add(name: string): Promise<Folder | undefined> {
+    const clean = name.trim();
+    if (!clean) return;
+    const now = Date.now();
+    const f: Folder = { id: ulid(), name: clean, sortOrder: await db.folders.count(), createdAt: now, updatedAt: now };
+    await db.folders.add(f);
+    return f;
+  },
+  async rename(id: string, name: string) {
+    if (name.trim()) await db.folders.update(id, { name: name.trim(), updatedAt: Date.now() });
+  },
+  /** Removes the folder; its circuits move back to "All". */
+  async remove(id: string) {
+    await db.transaction('rw', db.folders, db.circuits, async () => {
+      await db.folders.update(id, { deletedAt: Date.now(), updatedAt: Date.now() });
+      await db.circuits.where('folderId').equals(id).modify({ folderId: undefined });
+    });
   },
 };

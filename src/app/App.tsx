@@ -3,6 +3,7 @@ import { LibraryPage } from '../features/library/LibraryPage';
 import { ExerciseDetailPage } from '../features/library/ExerciseDetailPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { WorkoutsPage } from '../features/workouts/WorkoutsPage';
+import { BuilderPage } from '../features/builder/BuilderPage';
 import { HistoryPage } from '../features/history/HistoryPage';
 import { t } from '../i18n/en';
 
@@ -18,8 +19,9 @@ export function App() {
     <div className="flex h-full flex-col">
       <main className="min-h-0 flex-1">
         <Routes>
-          <Route path="/" element={<Navigate to="/library" replace />} />
+          <Route path="/" element={<Navigate to="/workouts" replace />} />
           <Route path="/workouts" element={<WorkoutsPage />} />
+          <Route path="/circuits/:id" element={<BuilderPage />} />
           <Route path="/library" element={<LibraryPage />} />
           <Route path="/library/:id" element={<ExerciseDetailPage />} />
           <Route path="/history" element={<HistoryPage />} />

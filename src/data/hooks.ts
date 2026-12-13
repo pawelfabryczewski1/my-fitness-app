@@ -6,3 +6,13 @@ export const useExercise = (id: string | undefined) => useLiveQuery(() => (id ? 
 export const useEquipment = () =>
   useLiveQuery(async () => (await db.equipment.orderBy('id').toArray()).filter((e) => !e.deletedAt).sort((a, b) => a.sortOrder - b.sortOrder), [], undefined);
 export const useCategories = () => useLiveQuery(() => db.categories.toArray(), [], undefined);
+
+export const useCircuits = () =>
+  useLiveQuery(async () => (await db.circuits.orderBy('updatedAt').reverse().toArray()).filter((c) => !c.deletedAt), [], undefined);
+export const useCircuit = (id: string | undefined) => useLiveQuery(() => (id ? db.circuits.get(id) : undefined), [id]);
+export const useFolders = () =>
+  useLiveQuery(async () => (await db.folders.orderBy('sortOrder').toArray()).filter((f) => !f.deletedAt), [], undefined);
+
+/** Map of all exercises by id, for builders and summaries. */
+export const useExerciseMap = () =>
+  useLiveQuery(async () => new Map((await db.exercises.toArray()).map((e) => [e.id, e])), [], undefined);

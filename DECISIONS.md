@@ -14,3 +14,9 @@
 | D10 | 2026-12-13 | "Only what I have" hides an exercise unless all of its equipment is ticked; an exercise lists everything it needs | Simple, predictable filter | Done in M1 |
 | D11 | 2026-12-13 | Built-in equipment can be unticked and renamed but not removed; custom equipment can be removed | Seed exercises reference built-in keys | Done in M1 |
 | D12 | 2026-12-13 | Search: direct name/alias matches first, then fuzzy (Fuse.js) for queries of 4+ characters | Abbreviations like "rdl" stay precise, typos still work | Done in M1 |
+| D13 | 2026-12-13 | Builder autosaves (400 ms after the last change); no Save button | Fewer taps, nothing lost if the phone locks | Done in M2 |
+| D14 | 2026-12-13 | Time estimates count rep-based work as 3 s per rep and show "≈" | Reps have no fixed duration until the player measures them | Done in M2 |
+| D15 | 2026-12-13 | One "rest between blocks" value per circuit; rest between exercises and rounds per block | Matches the brief, keeps the builder short | Done in M2 |
+| D16 | 2026-12-13 | EMOM and AMRAP are block formats with their own time (minutes / cap); rounds are hidden for them | They are time-boxed, not round-based | Done in M2 |
+| D17 | 2026-12-13 | Templates come pre-filled with example exercises you can swap | A template is usable straight away | Done in M2 |
+| D18 | 2026-12-13 | Warm-up is always first and cool-down always last; main blocks reorder with arrows, exercises with drag handles | Drag only where it matters, safe for scrolling | Done in M2 |

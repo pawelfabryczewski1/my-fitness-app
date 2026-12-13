@@ -1,0 +1,77 @@
+import { useState } from 'react';
+import { useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
+import type { CircuitExercise, Exercise } from '../../domain/types';
+import { Stepper, secs } from '../../ui/Stepper';
+import { t } from '../../i18n/en';
+
+interface Props {
+  item: CircuitExercise;
+  exercise: Exercise | undefined;
+  hideDose?: boolean; // AMRAP/EMOM still use reps; kept for future formats
+  onChange: (next: CircuitExercise) => void;
+  onRemove: () => void;
+}
+
+export function ExerciseItem({ item, exercise, onChange, onRemove }: Props) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: item.id });
+  const [open, setOpen] = useState(false);
+  const style = { transform: CSS.Transform.toString(transform), transition, zIndex: isDragging ? 20 : undefined };
+
+  const setMode = (mode: CircuitExercise['mode']) =>
+    onChange({
+      ...item,
+      mode,
+      durationSec: mode === 'time' ? (item.durationSec ?? exercise?.defaultDurationSec ?? 40) : undefined,
+      reps: mode === 'reps' ? (item.reps ?? exercise?.defaultReps ?? 10) : undefined,
+    });
+
+  const dose = item.mode === 'time' ? secs(item.durationSec ?? 0) : `${item.reps ?? 0} reps`;
+
+  return (
+    <li ref={setNodeRef} style={style} className={`rounded-2xl bg-surface-2 ${isDragging ? 'shadow-2xl ring-2 ring-accent' : ''}`}>
+      <div className="flex items-center gap-2 p-2">
+        <button {...attributes} {...listeners} className="flex h-14 w-10 shrink-0 touch-none items-center justify-center text-2xl text-muted" aria-label="Drag to reorder">⠿</button>
+        <div className="size-12 shrink-0 rounded-lg bg-bg p-0.5">{exercise && <ExerciseAnimation exercise={exercise} size="thumb" className="size-full" />}</div>
+        <button className="min-w-0 flex-1 text-left" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+          <div className="truncate text-[17px] font-semibold">{exercise?.name ?? 'Missing exercise'}</div>
+          <div className="truncate text-sm text-muted">
+            {dose}
+            {item.splitSides ? ` ${t.builder.perSide}` : ''}
+            {item.weightKg ? ` · ${item.weightKg} kg` : ''}
+            {item.notes ? ` · ${item.notes}` : ''}
+          </div>
+        </button>
+        <button onClick={() => setOpen((o) => !o)} className="flex size-12 shrink-0 items-center justify-center text-xl text-muted" aria-label="Edit">{open ? '▴' : '▾'}</button>
+      </div>
+      {open && (
+        <div className="space-y-3 border-t border-line px-3 pt-3 pb-3">
+          <div className="grid grid-cols-2 gap-2 rounded-xl bg-bg p-1">
+            {(['time', 'reps'] as const).map((m) => (
+              <button key={m} onClick={() => setMode(m)} className={`min-h-11 rounded-lg font-semibold ${item.mode === m ? 'bg-accent text-black' : 'text-muted'}`}>
+                {m === 'time' ? t.builder.time : t.builder.reps}
+              </button>
+            ))}
+          </div>
+          {item.mode === 'time' ? (
+            <Stepper label={t.builder.time} value={item.durationSec ?? 40} step={5} min={5} max={600} format={secs} onChange={(v) => onChange({ ...item, durationSec: v })} />
+          ) : (
+            <Stepper label={t.builder.reps} value={item.reps ?? 10} min={1} max={200} onChange={(v) => onChange({ ...item, reps: v })} />
+          )}
+          <Stepper label={t.builder.kg} value={item.weightKg ?? 0} step={2.5} min={0} max={500}
+            format={(v) => (v ? `${v} kg` : '—')} onChange={(v) => onChange({ ...item, weightKg: v || undefined })} />
+          {exercise?.isUnilateral && (
+            <label className="flex min-h-12 items-center justify-between">
+              <span className="text-[15px] text-muted">{t.builder.split} ({t.builder.perSide})</span>
+              <input type="checkbox" checked={item.splitSides} onChange={(e) => onChange({ ...item, splitSides: e.target.checked })} className="size-7 accent-[var(--color-accent)]" />
+            </label>
+          )}
+          <input value={item.notes ?? ''} onChange={(e) => onChange({ ...item, notes: e.target.value || undefined })} placeholder={t.builder.notesPlaceholder}
+            aria-label={t.builder.notes} className="h-12 w-full rounded-xl border border-line bg-bg px-3 placeholder:text-muted" />
+          <button onClick={onRemove} className="min-h-12 w-full rounded-xl text-red-400">{t.builder.remove}</button>
+        </div>
+      )}
+    </li>
+  );
+}
