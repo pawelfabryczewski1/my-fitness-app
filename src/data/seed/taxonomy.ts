@@ -46,6 +46,7 @@ export const TYPES: CategorySeed[] = [
   { group: 'type', key: 'kettlebells', label: 'Kettlebells' },
   { group: 'type', key: 'splits', label: 'Split prep' },
   { group: 'type', key: 'stretches', label: 'Stretches' },
+  { group: 'type', key: 'trxMoves', label: 'TRX / suspension' },
   { group: 'type', key: 'plyometric', label: 'Plyometric' },
   { group: 'type', key: 'mobility', label: 'Mobility / Stretching' },
   { group: 'type', key: 'warmup', label: 'Warm-up' },

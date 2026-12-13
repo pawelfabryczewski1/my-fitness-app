@@ -61,11 +61,11 @@ describe('same time for all exercises', () => {
 import { searchExercises, EMPTY_FILTERS } from '../src/domain/search/search';
 describe('push-ups', () => {
   const all = EXERCISE_SEEDS.map((e) => ({ ...e, isFavorite: false, createdAt: 0, updatedAt: 0 }));
-  it('has all 25 requested variations under #pushups', () => {
+  it('has all 25 requested variations (+ 2 TRX push-ups) under #pushups', () => {
     const names = searchExercises(all, '#pushups', EMPTY_FILTERS, new Set()).map((e) => e.name);
-    expect(names).toHaveLength(25);
+    expect(names).toHaveLength(27);
     for (const n of ['Push-up', 'Archer Push-up', 'Hindu Push-up', 'Medicine Ball Push-up', 'Plyo Push-up', 'Pike Push-up']) expect(names).toContain(n);
-    expect(searchExercises(all, '#push-ups', EMPTY_FILTERS, new Set())).toHaveLength(25);
+    expect(searchExercises(all, '#push-ups', EMPTY_FILTERS, new Set())).toHaveLength(27);
   });
   it('finds variations by their common names', () => {
     expect(searchExercises(all, 'standard push-up', EMPTY_FILTERS, new Set())[0].id).toBe('ex_push-up');
@@ -87,10 +87,10 @@ describe('crunches', () => {
 describe('lunges, sit-ups, planks, holds', () => {
   const tagged = (k: string) => EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes(k));
   it('each list has its own type with the new and tagged exercises', () => {
-    expect(tagged('lunges').length).toBe(24); // + Dumbbell Lunge, Kettlebell Lateral Lunge
+    expect(tagged('lunges').length).toBe(25); // + Dumbbell Lunge, Kettlebell Lateral Lunge, TRX Lunge
     expect(tagged('situps').length).toBe(25);
-    expect(tagged('planks').length).toBe(24);
-    expect(tagged('holds').length).toBe(44); // + Horse Stance, Crow Pose, isometric list, 2 band holds
+    expect(tagged('planks').length).toBe(26); // + TRX Plank, TRX Side Plank
+    expect(tagged('holds').length).toBe(46); // + Horse Stance, Crow Pose, isometric list, 2 band holds, 2 TRX planks
   });
   it('merged names are searchable as aliases', () => {
     const byId = new Map(EXERCISE_SEEDS.map((x) => [x.id, x]));
@@ -102,8 +102,8 @@ describe('lunges, sit-ups, planks, holds', () => {
 describe('squats, jumps, cardio moves', () => {
   const tagged = (k: string) => EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes(k));
   it('each list has its own type', () => {
-    expect(tagged('squats').length).toBe(25);
-    expect(tagged('jumps').length).toBe(22);
+    expect(tagged('squats').length).toBe(27); // + TRX Squat, TRX Pistol Squat
+    expect(tagged('jumps').length).toBe(23); // + TRX Squat Jump
     expect(tagged('cardioMoves').length).toBe(62);
   });
   it('no exercise carries the same type twice', () => {
@@ -198,5 +198,13 @@ describe('stretch list', () => {
     expect(find('doorway stretch')?.id).toBe('ex_chest-stretch');
     expect(find('standing wall lat stretch')?.id).toBe('ex_wall-lat-stretch');
     expect(find('seated neck stretch')?.id).toBe('ex_neck-tilts');
+  });
+});
+
+describe('TRX list', () => {
+  it('21 lines: 5 already existed, 16 new; the 2 older TRX moves are tagged too', () => {
+    const trx = EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('trxMoves'));
+    expect(trx).toHaveLength(23);
+    expect(trx.every((x) => x.equipmentKeys.includes('trx'))).toBe(true);
   });
 });
