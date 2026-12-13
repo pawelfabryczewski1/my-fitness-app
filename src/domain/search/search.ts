@@ -69,7 +69,8 @@ export function searchExercises(
   const scoreDirect = (ex: Exercise): number => {
     const texts = haystack(ex);
     if (texts.some((t) => t === q)) return 0; // exact name or alias
-    if (texts.some((t) => t.startsWith(q))) return 1;
+    if (texts[0].startsWith(q)) return 1; // name prefix beats alias prefix
+    if (texts.some((t) => t.startsWith(q))) return 1.5;
     if (texts.some((t) => words.every((w) => t.split(' ').some((tw) => tw.startsWith(w))))) return 2;
     if (texts.some((t) => t.includes(q))) return 3;
     return -1;

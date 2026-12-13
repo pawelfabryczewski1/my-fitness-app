@@ -83,3 +83,18 @@ describe('crunches', () => {
     expect(all.find((e) => e.id === 'ex_stability-ball-crunch')!.equipmentKeys).toEqual(['stabilityBall']);
   });
 });
+
+describe('lunges, sit-ups, planks, holds', () => {
+  const tagged = (k: string) => EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes(k));
+  it('each list has its own type with the new and tagged exercises', () => {
+    expect(tagged('lunges').length).toBe(22);
+    expect(tagged('situps').length).toBe(25);
+    expect(tagged('planks').length).toBe(24);
+    expect(tagged('holds').length).toBe(23);
+  });
+  it('merged names are searchable as aliases', () => {
+    const byId = new Map(EXERCISE_SEEDS.map((x) => [x.id, x]));
+    expect(byId.get('ex_lateral-lunge')!.aliases).toContain('side lunges');
+    expect(byId.get('ex_plank')!.aliases).toContain('standard forearm plank');
+  });
+});
