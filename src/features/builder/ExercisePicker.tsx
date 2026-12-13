@@ -63,6 +63,12 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
         })}
       </ul>
       <div className="pb-safe border-t border-line px-4 pt-3">
+        <div className="mb-2 flex gap-2">
+          <button onClick={() => setSelected((s) => [...s, ...results.map((x) => x.id).filter((id) => !s.includes(id))])} disabled={!results.length}
+            className="min-h-12 flex-1 rounded-xl bg-surface-2 font-semibold text-accent disabled:opacity-40">{t.multi.selectAll(results.length)}</button>
+          <button onClick={() => setSelected([])} disabled={!selected.length}
+            className="min-h-12 rounded-xl bg-surface-2 px-5 font-semibold text-muted disabled:opacity-40">{t.multi.clear}</button>
+        </div>
         <button disabled={!selected.length} onClick={() => onAdd(selected.map((id) => exercises!.find((e) => e.id === id)!))}
           className="min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent disabled:opacity-40">
           {t.picker.add(selected.length)}

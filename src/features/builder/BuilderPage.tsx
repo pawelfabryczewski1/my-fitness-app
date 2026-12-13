@@ -4,7 +4,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { db } from '../../data/db';
 import { useEquipment, useExerciseMap, useFolders } from '../../data/hooks';
 import { circuitsRepo } from '../../data/repositories';
-import { addOverrides, applyDefaultWork, createBlock, createCircuitExercise, moveItem, orderBlocks, renumberBlocks } from '../../domain/circuit/factory';
+import { addOverrides, appendItems, applyDefaultWork, createBlock, createCircuitExercise, duplicateItems, moveItem, moveItems, orderBlocks, pickItems, removeItems, renumberBlocks } from '../../domain/circuit/factory';
+import { AddToWorkoutSheet } from '../workouts/AddToWorkoutSheet';
 import { summarizeCircuit } from '../../domain/summary/summary';
 import type { Block, BlockKind, Circuit, Exercise } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
@@ -29,6 +30,9 @@ export function BuilderPage() {
   const [tagInput, setTagInput] = useState('');
   const [leaveDraft, setLeaveDraft] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
+  const [selectMode, setSelectMode] = useState(false);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [multiSheet, setMultiSheet] = useState<'move' | 'copy' | 'remove' | null>(null);
   const saveTimer = useRef<number | undefined>(undefined);
   const pending = useRef<Circuit | null>(null);
 
@@ -82,6 +86,8 @@ export function BuilderPage() {
     }));
     setPickerFor(null);
   };
+  const exitSelect = () => { setSelectMode(false); setSelected([]); setMultiSheet(null); };
+  const toggleSelected = (itemId: string) => setSelected((s) => (s.includes(itemId) ? s.filter((x) => x !== itemId) : [...s, itemId]));
   const moveBlock = (i: number, dir: -1 | 1) => update((c) => ({ ...c, blocks: renumberBlocks(orderBlocks(moveItem(c.blocks, i, i + dir))) }));
   const hasWarmup = circuit.blocks.some((b) => b.kind === 'warmup');
   const hasCooldown = circuit.blocks.some((b) => b.kind === 'cooldown');
@@ -98,7 +104,14 @@ export function BuilderPage() {
         <button onClick={() => { if (circuit.isDraft) setLeaveDraft(true); else { flush(); navigate('/workouts'); } }} className="min-h-12 shrink-0 px-2 text-lg text-accent">‹ {t.builder.back}</button>
         <input value={circuit.name} onChange={(e) => update((c) => ({ ...c, name: e.target.value }))} placeholder={t.builder.namePlaceholder}
           aria-label={t.builder.namePlaceholder} className="h-12 min-w-0 flex-1 rounded-xl bg-transparent px-2 text-xl font-bold outline-none focus:bg-surface" />
-        <button onClick={() => setMenu(true)} className="size-12 shrink-0 text-2xl" aria-label={t.builder.actions}>⋯</button>
+        {selectMode ? (
+          <button onClick={exitSelect} className="min-h-12 shrink-0 rounded-xl bg-surface-2 px-3 font-semibold text-accent">{t.multi.cancel}</button>
+        ) : (
+          <>
+            <button onClick={() => setSelectMode(true)} className="size-12 shrink-0 text-2xl text-accent" aria-label={t.multi.select}>☑</button>
+            <button onClick={() => setMenu(true)} className="size-12 shrink-0 text-2xl" aria-label={t.builder.actions}>⋯</button>
+          </>
+        )}
       </header>
       {summary && <SummaryBar summary={summary} eqByKey={eqByKey} />}
 
@@ -138,6 +151,7 @@ export function BuilderPage() {
               onRemove={() => update((c) => ({ ...c, blocks: renumberBlocks(c.blocks.filter((x) => x.id !== b.id)) }))}
               onMove={(dir) => moveBlock(i, dir)}
               onAddExercises={() => setPickerFor(b.id)}
+              selection={selectMode ? { ids: selected, toggle: toggleSelected } : undefined}
             />
           </div>
         ))}
@@ -176,6 +190,37 @@ export function BuilderPage() {
           </>
         )}
       </div>
+
+      {selectMode && (
+        <div className="pb-safe border-t border-line bg-bg px-3 pt-2">
+          <p className="mb-2 text-center text-sm font-semibold text-muted">{selected.length ? t.multi.selected(selected.length) : t.multi.hint.split('.')[0] + '.'}</p>
+          <div className="grid grid-cols-4 gap-2 pb-2">
+            <button disabled={!selected.length} onClick={() => { update((c) => duplicateItems(c, selected)); setSelected([]); }}
+              className="min-h-14 rounded-2xl bg-surface-2 text-sm font-semibold disabled:opacity-40">⧉<br />{t.multi.duplicate}</button>
+            <button disabled={!selected.length || circuit.blocks.length < 2} onClick={() => setMultiSheet('move')}
+              className="min-h-14 rounded-2xl bg-surface-2 text-sm font-semibold disabled:opacity-40">⇄<br />{t.multi.moveTo}</button>
+            <button disabled={!selected.length} onClick={() => { flush(); setMultiSheet('copy'); }}
+              className="min-h-14 rounded-2xl bg-surface-2 text-sm font-semibold disabled:opacity-40">⇪<br />{t.multi.copyTo}</button>
+            <button disabled={!selected.length} onClick={() => setMultiSheet('remove')}
+              className="min-h-14 rounded-2xl bg-surface-2 text-sm font-semibold text-danger disabled:opacity-40">🗑<br />{t.multi.remove}</button>
+          </div>
+        </div>
+      )}
+      {multiSheet === 'move' && (
+        <Sheet title={t.multi.moveTitle(selected.length)} onClose={() => setMultiSheet(null)}>
+          {circuit.blocks.map((b) => (
+            <SheetButton key={b.id} onClick={() => { update((c) => moveItems(c, selected, b.id)); exitSelect(); }}>{b.name}</SheetButton>
+          ))}
+        </Sheet>
+      )}
+      {multiSheet === 'copy' && (
+        <AddToWorkoutSheet count={selected.length} excludeId={circuit.id} onClose={exitSelect}
+          apply={(c, blockId) => appendItems(c, pickItems(circuit, selected), blockId)} />
+      )}
+      {multiSheet === 'remove' && (
+        <ConfirmDialog title={t.multi.removeConfirm(selected.length)} confirmLabel={t.multi.remove}
+          onCancel={() => setMultiSheet(null)} onConfirm={() => { update((c) => removeItems(c, selected)); exitSelect(); }} />
+      )}
 
       {pickerFor && <ExercisePicker onCancel={() => setPickerFor(null)} onAdd={(list) => addExercises(pickerFor, list)} />}
 

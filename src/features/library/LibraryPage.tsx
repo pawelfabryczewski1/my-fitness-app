@@ -5,7 +5,9 @@ import { activeFilterCount, searchExercises } from '../../domain/search/search';
 import { useLibraryStore } from '../../state/libraryStore';
 import { Chip } from '../../ui/Chip';
 import { t } from '../../i18n/en';
-import { ExerciseRow } from './ExerciseRow';
+import { ExerciseRow, SelectableExerciseRow } from './ExerciseRow';
+import { AddToWorkoutSheet } from '../workouts/AddToWorkoutSheet';
+import { appendExercises } from '../../domain/circuit/factory';
 import { FilterSheet } from './FilterSheet';
 
 export function LibraryPage() {
@@ -15,6 +17,11 @@ export function LibraryPage() {
   const { query, setQuery, filters, setFilters, toggle, recentIds } = useLibraryStore();
   const deferredQuery = useDeferredValue(query);
   const [showFilters, setShowFilters] = useState(false);
+  const [selectMode, setSelectMode] = useState(false);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [showAdd, setShowAdd] = useState(false);
+  const toggleSelected = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
+  const exitSelect = () => { setSelectMode(false); setSelected([]); setShowAdd(false); };
 
   const available = useMemo(() => new Set((equipment ?? []).filter((e) => e.available).map((e) => e.key)), [equipment]);
   const equipmentByKey = useMemo(() => new Map((equipment ?? []).map((e) => [e.key, e])), [equipment]);
@@ -28,7 +35,7 @@ export function LibraryPage() {
     [recentIds, exercises],
   );
   const count = activeFilterCount(filters);
-  const showRecent = !query && count === 0 && recent.length > 0;
+  const showRecent = !selectMode && !query && count === 0 && recent.length > 0;
 
   if (!exercises || !equipment || !categories) return <div className="p-6 text-muted">Loading…</div>;
 
@@ -43,8 +50,17 @@ export function LibraryPage() {
     <div className="flex h-full flex-col">
       <header className="pt-safe sticky top-0 z-10 border-b border-line bg-bg/95 px-4 pb-3 backdrop-blur">
         <div className="mb-3 flex items-center justify-between">
-          <h1 className="text-2xl font-bold">{t.library.title}</h1>
-          <Link to="/library/new" className="flex min-h-11 items-center rounded-xl bg-surface-2 px-4 font-semibold text-accent">+ {t.library.newExercise}</Link>
+          <h1 className="text-2xl font-bold">{selectMode ? t.multi.selected(selected.length) : t.library.title}</h1>
+          <div className="flex gap-2">
+            {selectMode ? (
+              <button onClick={exitSelect} className="flex min-h-11 items-center rounded-xl bg-surface-2 px-4 font-semibold text-accent">{t.multi.cancel}</button>
+            ) : (
+              <>
+                <button onClick={() => setSelectMode(true)} className="flex min-h-11 items-center rounded-xl bg-surface-2 px-4 font-semibold text-accent">☑ {t.multi.select}</button>
+                <Link to="/library/new" className="flex min-h-11 items-center rounded-xl bg-surface-2 px-4 font-semibold text-accent">+ {t.library.newExercise}</Link>
+              </>
+            )}
+          </div>
         </div>
         <input
           type="search"
@@ -78,9 +94,29 @@ export function LibraryPage() {
         {results.length === 0 ? (
           <p className="px-4 py-8 text-muted">{t.library.noResults}</p>
         ) : (
-          <ul>{results.map((ex) => <ExerciseRow key={ex.id} ex={ex} equipmentByKey={equipmentByKey} />)}</ul>
+          <ul>{results.map((ex) => (selectMode
+            ? <SelectableExerciseRow key={ex.id} ex={ex} equipmentByKey={equipmentByKey} order={selected.indexOf(ex.id)} onToggle={() => toggleSelected(ex.id)} />
+            : <ExerciseRow key={ex.id} ex={ex} equipmentByKey={equipmentByKey} />))}</ul>
         )}
       </div>
+
+      {selectMode && (
+        <div className="border-t border-line bg-bg px-4 pt-3 pb-3">
+          {selected.length === 0 && <p className="mb-2 text-sm text-muted">{t.multi.hint}</p>}
+          <div className="mb-2 flex gap-2">
+            <button onClick={() => setSelected((s) => [...s, ...results.map((x) => x.id).filter((id) => !s.includes(id))])} disabled={!results.length}
+              className="min-h-12 flex-1 rounded-xl bg-surface-2 font-semibold text-accent disabled:opacity-40">{t.multi.selectAll(results.length)}</button>
+            <button onClick={() => setSelected([])} disabled={!selected.length}
+              className="min-h-12 rounded-xl bg-surface-2 px-5 font-semibold text-muted disabled:opacity-40">{t.multi.clear}</button>
+          </div>
+          <button onClick={() => setShowAdd(true)} disabled={!selected.length}
+            className="min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent disabled:opacity-40">{t.multi.addTo(selected.length)}</button>
+        </div>
+      )}
+      {showAdd && (
+        <AddToWorkoutSheet count={selected.length} onClose={exitSelect}
+          apply={(c, blockId) => appendExercises(c, selected.map((id) => exercises.find((e) => e.id === id)!).filter(Boolean), blockId)} />
+      )}
 
       {showFilters && (
         <FilterSheet categories={categories} equipment={equipment} onClose={() => setShowFilters(false)} resultCount={results.length} />

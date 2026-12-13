@@ -15,6 +15,8 @@ interface Props {
   onRemove: () => void;
   onMove: (dir: -1 | 1) => void;
   onAddExercises: () => void;
+  /** Set while the workout is in select mode. */
+  selection?: { ids: string[]; toggle: (itemId: string) => void };
 }
 
 const KIND_STYLE: Record<Block['kind'], string> = {
@@ -23,7 +25,7 @@ const KIND_STYLE: Record<Block['kind'], string> = {
   cooldown: 'border-rest/50',
 };
 
-export function BlockCard({ block, exMap, canMoveUp, canMoveDown, onChange, onRemove, onMove, onAddExercises }: Props) {
+export function BlockCard({ block, exMap, canMoveUp, canMoveDown, onChange, onRemove, onMove, onAddExercises, selection }: Props) {
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 120, tolerance: 6 } }),
@@ -78,17 +80,18 @@ export function BlockCard({ block, exMap, canMoveUp, canMoveDown, onChange, onRe
             {block.exercises.map((x) => (
               <ExerciseItem key={x.id} item={x} exercise={exMap.get(x.exerciseId)}
                 onChange={(next) => onChange({ ...block, exercises: block.exercises.map((y) => (y.id === x.id ? next : y)) })}
-                onRemove={() => onChange({ ...block, exercises: block.exercises.filter((y) => y.id !== x.id) })} />
+                onRemove={() => onChange({ ...block, exercises: block.exercises.filter((y) => y.id !== x.id) })}
+                selected={selection?.ids.includes(x.id)} onToggleSelect={selection ? () => selection.toggle(x.id) : undefined} />
             ))}
           </ul>
         </SortableContext>
       </DndContext>
       {block.exercises.length === 0 && <p className="px-2 pt-3 text-muted">{t.builder.emptyBlock}</p>}
 
-      <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
+      {!selection && <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
         <button onClick={onAddExercises} className="min-h-14 rounded-2xl bg-accent/15 text-lg font-semibold text-accent">{t.builder.addExercises}</button>
         <button onClick={onRemove} className="min-h-14 rounded-2xl px-4 text-danger" aria-label={t.builder.removeBlock}>✕</button>
-      </div>
+      </div>}
     </section>
   );
 }

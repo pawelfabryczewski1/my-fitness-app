@@ -23,3 +23,29 @@ export function ExerciseRow({ ex, equipmentByKey }: { ex: Exercise; equipmentByK
     </li>
   );
 }
+
+/** Row in select mode: tap toggles; the badge shows the order picked. */
+export function SelectableExerciseRow({ ex, equipmentByKey, order, onToggle }: { ex: Exercise; equipmentByKey: Map<string, Equipment>; order: number; onToggle: () => void }) {
+  const eq = ex.equipmentKeys.map((k) => equipmentByKey.get(k)?.label ?? k).join(' · ');
+  const on = order >= 0;
+  return (
+    <li>
+      <button onClick={onToggle} aria-pressed={on}
+        className={`flex min-h-[76px] w-full items-center gap-3 border-b border-line px-4 py-2 text-left ${on ? 'bg-surface' : ''}`}>
+        <div className="size-16 shrink-0 rounded-xl bg-surface p-1">
+          <ExerciseAnimation exercise={ex} size="thumb" className="size-full" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-[17px] font-semibold">{ex.name}</div>
+          <div className="truncate text-sm text-muted">
+            {ex.primaryMuscles.slice(0, 2).map(muscleLabel).join(', ')}
+            {eq ? ` · ${eq}` : ''}
+          </div>
+        </div>
+        <span className={`flex size-10 shrink-0 items-center justify-center rounded-full border-2 text-lg font-bold ${on ? 'border-accent bg-accent text-on-accent' : 'border-line'}`}>
+          {on ? order + 1 : ''}
+        </span>
+      </button>
+    </li>
+  );
+}

@@ -14,9 +14,12 @@ interface Props {
   hideDose?: boolean; // AMRAP/EMOM still use reps; kept for future formats
   onChange: (next: CircuitExercise) => void;
   onRemove: () => void;
+  /** Select mode: tap selects instead of opening, no drag handle. */
+  selected?: boolean;
+  onToggleSelect?: () => void;
 }
 
-export function ExerciseItem({ item, exercise, onChange, onRemove }: Props) {
+export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onToggleSelect }: Props) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: item.id });
   const [open, setOpen] = useState(false);
   const lastText = formatLast(useLastPerformance(item.exerciseId));
@@ -31,6 +34,21 @@ export function ExerciseItem({ item, exercise, onChange, onRemove }: Props) {
     });
 
   const dose = item.mode === 'time' ? secs(item.durationSec ?? 0) : `${item.reps ?? 0} reps`;
+
+  if (onToggleSelect) {
+    return (
+      <li ref={setNodeRef} className={`rounded-2xl ${selected ? 'bg-accent/15 ring-2 ring-accent' : 'bg-surface-2'}`}>
+        <button onClick={onToggleSelect} aria-pressed={!!selected} className="flex w-full items-center gap-2 p-2 text-left">
+          <span className={`flex size-10 shrink-0 items-center justify-center rounded-full border-2 text-lg font-bold ${selected ? 'border-accent bg-accent text-on-accent' : 'border-line'}`}>{selected ? '✓' : ''}</span>
+          <div className="size-12 shrink-0 rounded-lg bg-bg p-0.5">{exercise && <ExerciseAnimation exercise={exercise} size="thumb" className="size-full" />}</div>
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-[17px] font-semibold">{exercise?.name ?? 'Missing exercise'}</div>
+            <div className="truncate text-sm text-muted">{dose}{item.splitSides ? ` ${t.builder.perSide}` : ''}{item.weightKg ? ` · ${item.weightKg} kg` : ''}</div>
+          </div>
+        </button>
+      </li>
+    );
+  }
 
   return (
     <li ref={setNodeRef} style={style} className={`rounded-2xl bg-surface-2 ${isDragging ? 'shadow-2xl ring-2 ring-accent' : ''}`}>
