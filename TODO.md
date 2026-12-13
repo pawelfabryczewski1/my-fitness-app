@@ -48,6 +48,7 @@
 - [ ] History list, calendar and streak, last kg/reps hints, full backup, polish
 
 ## Backlog (not v1)
+- [ ] Cues over Spotify: confirm beeps mix with music in Mix mode; replace speech with recorded phrases that mix (speech pauses music on iPhone)
 - [ ] Polish language
 - [ ] Cloud sync
 - [ ] Expo port if vibration or background cues become essential
