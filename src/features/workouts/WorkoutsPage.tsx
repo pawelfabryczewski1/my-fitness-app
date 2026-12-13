@@ -28,7 +28,8 @@ function CircuitCard({ c, exMap, eqByKey }: { c: Circuit; exMap: Map<string, Exe
           </div>
         )}
       </Link>
-      {s.exerciseCount > 0 && (
+      {c.isDraft && <span className="absolute right-3 bottom-3 rounded-lg bg-ready/20 px-2 py-1 text-sm font-semibold text-ready">{t.builder.draft}</span>}
+      {!c.isDraft && s.exerciseCount > 0 && (
         <Link to={`/circuits/${c.id}/play`} className="absolute right-2 bottom-2 flex size-14 items-center justify-center rounded-full bg-done text-2xl text-black" aria-label={`${t.player.start} ${c.name}`}>▶</Link>
       )}
       <button
@@ -67,7 +68,7 @@ export function WorkoutsPage() {
   );
 
   const createAndOpen = async (c: Circuit) => {
-    await db.circuits.add(c);
+    await db.circuits.add({ ...c, isDraft: true });
     setShowNew(false);
     navigate(`/circuits/${c.id}`);
   };

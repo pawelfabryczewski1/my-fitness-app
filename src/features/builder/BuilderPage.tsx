@@ -27,6 +27,8 @@ export function BuilderPage() {
   const [menu, setMenu] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [tagInput, setTagInput] = useState('');
+  const [leaveDraft, setLeaveDraft] = useState(false);
+  const [justSaved, setJustSaved] = useState(false);
   const saveTimer = useRef<number | undefined>(undefined);
   const pending = useRef<Circuit | null>(null);
 
@@ -52,6 +54,17 @@ export function BuilderPage() {
       saveTimer.current = window.setTimeout(flush, 400);
       return next;
     });
+
+  /** First save of a new workout: it stops being a draft and Start appears. */
+  const save = async () => {
+    if (!circuit) return;
+    window.clearTimeout(saveTimer.current);
+    const next = { ...(pending.current ?? circuit), isDraft: false, name: (pending.current ?? circuit).name.trim() || t.builder.untitled };
+    pending.current = null;
+    await circuitsRepo.save(next);
+    setCircuit(next);
+    setJustSaved(true);
+  };
 
   const eqByKey = useMemo(() => new Map((equipment ?? []).map((e) => [e.key, e])), [equipment]);
   const summary = useMemo(() => (circuit && exMap ? summarizeCircuit(circuit, (x) => exMap.get(x)) : null), [circuit, exMap]);
@@ -82,7 +95,7 @@ export function BuilderPage() {
     <LastPerformanceContext.Provider value={lastPerf}>
     <div className="flex h-full flex-col">
       <header className="pt-safe flex items-center gap-1 border-b border-line bg-bg px-2 pb-2">
-        <button onClick={() => { flush(); navigate('/workouts'); }} className="min-h-12 shrink-0 px-2 text-lg text-accent">‹ {t.builder.back}</button>
+        <button onClick={() => { if (circuit.isDraft) setLeaveDraft(true); else { flush(); navigate('/workouts'); } }} className="min-h-12 shrink-0 px-2 text-lg text-accent">‹ {t.builder.back}</button>
         <input value={circuit.name} onChange={(e) => update((c) => ({ ...c, name: e.target.value }))} placeholder={t.builder.namePlaceholder}
           aria-label={t.builder.namePlaceholder} className="h-12 min-w-0 flex-1 rounded-xl bg-transparent px-2 text-xl font-bold outline-none focus:bg-surface" />
         <button onClick={() => setMenu(true)} className="size-12 shrink-0 text-2xl" aria-label={t.builder.actions}>⋯</button>
@@ -152,8 +165,16 @@ export function BuilderPage() {
           </form>
         </section>
 
-        <button onClick={() => { flush(); navigate(`/circuits/${circuit.id}/play`); }} disabled={!summary?.exerciseCount}
-          className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-black disabled:opacity-40">▶ {t.player.start}</button>
+        {circuit.isDraft ? (
+          <button onClick={save} className="min-h-16 w-full rounded-3xl bg-accent text-2xl font-black text-black">✓ {t.builder.save}</button>
+        ) : (
+          <>
+            {justSaved && <p className="text-center font-semibold text-done" role="status">✓ {t.builder.saved}</p>}
+            <button onClick={() => { flush(); navigate(`/circuits/${circuit.id}/play`); }} disabled={!summary?.exerciseCount}
+              className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-black disabled:opacity-40">▶ {t.player.start}</button>
+            <p className="text-center text-sm text-muted">{t.builder.autosaved}</p>
+          </>
+        )}
       </div>
 
       {pickerFor && <ExercisePicker onCancel={() => setPickerFor(null)} onAdd={(list) => addExercises(pickerFor, list)} />}
@@ -177,6 +198,20 @@ export function BuilderPage() {
         </Sheet>
       )}
 
+      {leaveDraft && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 px-6" role="alertdialog" aria-modal="true" aria-label={t.builder.leaveTitle}>
+          <div className="w-full max-w-sm rounded-3xl bg-surface p-5">
+            <h2 className="text-xl font-bold">{t.builder.leaveTitle}</h2>
+            <p className="mt-2 text-muted">{t.builder.leaveBody}</p>
+            <div className="mt-5 grid gap-3">
+              <button onClick={async () => { await save(); navigate('/workouts'); }} className="min-h-14 rounded-2xl bg-accent font-bold text-black">{t.builder.save}</button>
+              <button onClick={async () => { pending.current = null; window.clearTimeout(saveTimer.current); await db.circuits.delete(circuit.id); navigate('/workouts', { replace: true }); }}
+                className="min-h-14 rounded-2xl bg-surface-2 font-semibold text-red-400">{t.builder.discard}</button>
+              <button onClick={() => setLeaveDraft(false)} className="min-h-12 rounded-2xl font-semibold text-muted">{t.builder.keepEditing}</button>
+            </div>
+          </div>
+        </div>
+      )}
       {confirmDelete && (
         <ConfirmDialog title={t.builder.deleteConfirm} body={t.builder.deleteBody} confirmLabel={t.builder.remove}
           onCancel={() => setConfirmDelete(false)}

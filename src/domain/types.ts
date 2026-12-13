@@ -160,6 +160,8 @@ export interface Circuit extends SyncMeta {
   defaultWorkSec?: number;
   blocks: Block[];
   templateKey?: string;
+  /** New and not saved yet: no Start button, shown as Draft. */
+  isDraft?: boolean;
 }
 
 export interface Folder extends SyncMeta {
