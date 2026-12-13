@@ -8,7 +8,7 @@
 | D4 | 2026-12-13 | Equipment and categories are editable database records, not fixed enums | Pawel wants to add/remove equipment | Agreed |
 | D5 | 2026-12-13 | kg only, English only; all strings in `src/i18n/en.ts` | Polish later | Agreed |
 | D6 | 2026-12-13 | Timer derived from timestamps; pure timeline engine with unit tests | No drift, survives backgrounding | Agreed (brief) |
-| D7 | 2026-12-13 | Private GitHub repo + Cloudflare Pages hosting | GitHub Pages needs a paid plan for private repos | Proposed |
+| D7 | 2026-12-13 | Public GitHub repo + GitHub Pages, deployed by GitHub Actions after tests pass | No extra accounts; code has no secrets; user data stays on the phone | Agreed by Pawel |
 | D8 | 2026-12-13 | All records have id, timestamps, soft delete; sessions keep a circuit snapshot | Ready for cloud sync later | Agreed |
 | D9 | 2026-12-13 | Seed exercises have stable ids (`ex_<slug>`) and a `SEED_VERSION`; re-seeding keeps favourites and equipment choices | Library can be improved without wiping user data | Done in M1 |
 | D10 | 2026-12-13 | "Only what I have" hides an exercise unless all of its equipment is ticked; an exercise lists everything it needs | Simple, predictable filter | Done in M1 |
@@ -20,3 +20,10 @@
 | D16 | 2026-12-13 | EMOM and AMRAP are block formats with their own time (minutes / cap); rounds are hidden for them | They are time-boxed, not round-based | Done in M2 |
 | D17 | 2026-12-13 | Templates come pre-filled with example exercises you can swap | A template is usable straight away | Done in M2 |
 | D18 | 2026-12-13 | Warm-up is always first and cool-down always last; main blocks reorder with arrows, exercises with drag handles | Drag only where it matters, safe for scrolling | Done in M2 |
+| D19 | 2026-12-13 | Timer state is plain data from `Date.now()` timestamps; a 100 ms interval only re-renders. After backgrounding, `tick` replays missed phases from their exact end times | No drift; survives the phone sleeping or the app being swapped out | Done in M3 |
+| D20 | 2026-12-13 | Unilateral exercises run left, 5 s switch, right | Hands-free side change | Done in M3 |
+| D21 | 2026-12-13 | EMOM = one timed minute per exercise in rotation; AMRAP = one capped phase with a "+1 round" counter | Matches how these formats are trained | Done in M3 |
+| D22 | 2026-12-13 | Cue sounds are synthesized with Web Audio (no files); `navigator.audioSession.type = 'ambient'` to mix with music | Original sounds, tiny, mixes with Spotify/Apple Music | Done in M3 (verify on iPhone) |
+| D23 | 2026-12-13 | The running workout is saved to localStorage and offered for resume (paused) for 4 h | iPhone may close a background web app | Done in M3 |
+| D24 | 2026-12-13 | "Previous" restarts the current phase after 3 s, otherwise goes to the previous exercise | Same as music players | Done in M3 |
+| D25 | 2026-12-13 | Finish screen with RPE and notes saves the session now; history views come in M5 | No workout is lost before M5 | Done in M3 |

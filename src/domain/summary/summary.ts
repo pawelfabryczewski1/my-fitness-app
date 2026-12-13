@@ -1,11 +1,12 @@
 import type { Block, Circuit, CircuitExercise, Exercise, Muscle } from '../types';
+import { SIDE_SWITCH_SEC } from '../timeline/buildTimeline';
 
 /** Rough time per rep, used only for estimates of rep-based work. */
 export const SEC_PER_REP = 3;
 
 export function workSec(x: CircuitExercise): number {
   const one = x.mode === 'time' ? (x.durationSec ?? 0) : (x.reps ?? 0) * SEC_PER_REP;
-  return x.splitSides ? one * 2 : one;
+  return x.splitSides ? one * 2 + SIDE_SWITCH_SEC : one;
 }
 
 export interface BlockEstimate {
@@ -20,7 +21,7 @@ export function estimateBlock(b: Block): BlockEstimate {
   if (f?.type === 'emom') return { totalSec: f.minutes * f.minuteSec, approximate: false };
   if (b.exercises.length === 0) return { totalSec: 0, approximate: false };
   const n = b.exercises.length;
-  // Unilateral exercises get a short switch between sides, counted as rest between exercises.
+  // Unilateral exercises include the short switch between sides (see workSec).
   const perRound = b.exercises.reduce((s, x) => s + workSec(x), 0) + (n - 1) * b.restBetweenExercisesSec;
   const total = b.rounds * perRound + (b.rounds - 1) * b.restBetweenRoundsSec;
   return { totalSec: total, approximate };

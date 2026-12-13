@@ -16,3 +16,5 @@ export const useFolders = () =>
 /** Map of all exercises by id, for builders and summaries. */
 export const useExerciseMap = () =>
   useLiveQuery(async () => new Map((await db.exercises.toArray()).map((e) => [e.id, e])), [], undefined);
+
+export const useSettings = () => useLiveQuery(() => db.settings.get('settings'), []);

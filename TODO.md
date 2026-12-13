@@ -1,9 +1,8 @@
 # TODO.md
 
 ## Waiting on Pawel
-- [ ] Create a GitHub account and connect it to Claude (https://claude.ai/connect-github)
-- [ ] Create a Cloudflare account and connect the repo with Cloudflare Pages (steps in the thread)
-- [ ] Install on iPhone and test M1 + M2
+- [x] Install on iPhone
+- [ ] Test M3 at the gym
 
 ## M1 Setup and library (done)
 - [x] Vite + React + TS + Tailwind, PWA manifest, service worker, icons
@@ -25,7 +24,14 @@
 - [ ] Later: move an exercise between blocks by drag (currently remove + add)
 
 ## Later milestones
-- [ ] M3 Timer engine, player, cues, wake lock (verify music mixing on iOS 27)
+## M3 Timer engine and player (done)
+- [x] Pure timeline builder and timestamp clock, unit-tested (pause, skip, previous, ±10 s, Done, catch-up)
+- [x] Pre-start with equipment checklist and overview; 10 s get ready
+- [x] Player: phase colours, ring clock, looping animation, Next up, reps Done + stopwatch, EMOM, AMRAP
+- [x] Beeps 3-2-1, phase sounds, voice, vibration (Android), wake lock, resume after interruption
+- [x] Finish screen with RPE and notes, session saved
+- [ ] Pawel to verify at the gym: sounds mix with music, voice is clear, screen stays on
+- [ ] Later: kg/reps log for supersets with no rest (log on finish screen in M5)
 - [ ] M4 Rig animations, custom exercises and media upload, JSON import/export
 - [ ] M5 History, finish screen, offline polish
 

@@ -1,9 +1,10 @@
-import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
+import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { LibraryPage } from '../features/library/LibraryPage';
 import { ExerciseDetailPage } from '../features/library/ExerciseDetailPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { WorkoutsPage } from '../features/workouts/WorkoutsPage';
 import { BuilderPage } from '../features/builder/BuilderPage';
+import { PlayerPage } from '../features/player/PlayerPage';
 import { HistoryPage } from '../features/history/HistoryPage';
 import { t } from '../i18n/en';
 
@@ -15,6 +16,7 @@ const TABS = [
 ];
 
 export function App() {
+  const inPlayer = useLocation().pathname.endsWith('/play');
   return (
     <div className="flex h-full flex-col">
       <main className="min-h-0 flex-1">
@@ -22,6 +24,7 @@ export function App() {
           <Route path="/" element={<Navigate to="/workouts" replace />} />
           <Route path="/workouts" element={<WorkoutsPage />} />
           <Route path="/circuits/:id" element={<BuilderPage />} />
+          <Route path="/circuits/:id/play" element={<PlayerPage />} />
           <Route path="/library" element={<LibraryPage />} />
           <Route path="/library/:id" element={<ExerciseDetailPage />} />
           <Route path="/history" element={<HistoryPage />} />
@@ -29,7 +32,7 @@ export function App() {
           <Route path="*" element={<Navigate to="/library" replace />} />
         </Routes>
       </main>
-      <nav className="pb-safe grid grid-cols-4 border-t border-line bg-surface">
+      {!inPlayer && <nav className="pb-safe grid grid-cols-4 border-t border-line bg-surface">
         {TABS.map((tab) => (
           <NavLink
             key={tab.to}
@@ -40,7 +43,7 @@ export function App() {
             {tab.label}
           </NavLink>
         ))}
-      </nav>
+      </nav>}
     </div>
   );
 }

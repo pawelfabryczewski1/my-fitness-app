@@ -1,6 +1,6 @@
 import { ulid } from 'ulid';
 import { db } from './db';
-import type { Circuit, Equipment, Folder } from '../domain/types';
+import type { Circuit, Equipment, Folder, Settings, WorkoutSession } from '../domain/types';
 import { duplicateCircuit } from '../domain/circuit/factory';
 import { slugify } from './seed/exercises/build';
 
@@ -86,6 +86,24 @@ export const foldersRepo = {
     await db.transaction('rw', db.folders, db.circuits, async () => {
       await db.folders.update(id, { deletedAt: Date.now(), updatedAt: Date.now() });
       await db.circuits.where('folderId').equals(id).modify({ folderId: undefined });
+    });
+  },
+};
+
+// ---------- settings & sessions ----------
+
+export const settingsRepo = {
+  async update(patch: Partial<Omit<Settings, 'id'>>) {
+    await db.settings.update('settings', patch);
+  },
+};
+
+export const sessionsRepo = {
+  async save(s: WorkoutSession) {
+    await db.transaction('rw', db.sessions, db.exercises, async () => {
+      await db.sessions.put(s);
+      const used = [...new Set(s.sets.filter((x) => x.status === 'completed').map((x) => x.exerciseId))];
+      for (const id of used) await db.exercises.update(id, { lastUsedAt: s.endedAt });
     });
   },
 };

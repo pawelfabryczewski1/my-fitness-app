@@ -28,6 +28,9 @@ function CircuitCard({ c, exMap, eqByKey }: { c: Circuit; exMap: Map<string, Exe
           </div>
         )}
       </Link>
+      {s.exerciseCount > 0 && (
+        <Link to={`/circuits/${c.id}/play`} className="absolute right-2 bottom-2 flex size-14 items-center justify-center rounded-full bg-done text-2xl text-black" aria-label={`${t.player.start} ${c.name}`}>▶</Link>
+      )}
       <button
         onClick={() => circuitsRepo.toggleFavorite(c.id)}
         className={`absolute top-2 right-2 flex size-12 items-center justify-center text-2xl ${c.isFavorite ? 'text-accent' : 'text-muted'}`}

@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useEquipment, useExercises } from '../../data/hooks';
-import { equipmentRepo } from '../../data/repositories';
+import { useEquipment, useExercises, useSettings } from '../../data/hooks';
+import { equipmentRepo, settingsRepo } from '../../data/repositories';
+import { canVibrate } from '../../cues/vibration';
+import { unlockAudio, sounds } from '../../cues/audio';
+import { speak, unlockSpeech } from '../../cues/speech';
 import type { Equipment } from '../../domain/types';
 import { t } from '../../i18n/en';
 
@@ -51,6 +54,7 @@ export function SettingsPage() {
   const exercises = useExercises();
   const [newLabel, setNewLabel] = useState('');
   const [persisted, setPersisted] = useState<boolean | null>(null);
+  const settings = useSettings();
 
   useEffect(() => {
     navigator.storage?.persisted?.().then(setPersisted).catch(() => setPersisted(null));
@@ -92,6 +96,33 @@ export function SettingsPage() {
           <button disabled={!newLabel.trim()} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-black disabled:opacity-40">{t.settings.add}</button>
         </form>
       </section>
+
+      {settings && (
+        <section className="px-4 pt-8">
+          <h2 className="text-lg font-semibold">{t.settings.cues}</h2>
+          {([
+            ['sound', t.player.soundOn],
+            ['voice', t.player.voiceOn],
+            ['vibration', `${t.player.vibrationOn}${canVibrate() ? '' : ` (${t.player.vibrationIphone})`}`],
+          ] as const).map(([key, label]) => (
+            <label key={key} className="flex min-h-14 items-center justify-between border-b border-line">
+              <span className="text-[17px]">{label}</span>
+              <input type="checkbox" checked={settings[key]} onChange={(e) => settingsRepo.update({ [key]: e.target.checked })} className="size-7 accent-[var(--color-accent)]" />
+            </label>
+          ))}
+          <div className="flex min-h-14 items-center justify-between border-b border-line">
+            <span className="text-[17px]">{t.settings.countdownBeeps}</span>
+            <div className="flex gap-1">
+              {([0, 3, 5] as const).map((n) => (
+                <button key={n} onClick={() => settingsRepo.update({ countdownBeeps: n })}
+                  className={`min-h-11 min-w-12 rounded-xl font-semibold ${settings.countdownBeeps === n ? 'bg-accent text-black' : 'bg-surface-2'}`}>{n === 0 ? t.settings.off : `${n} s`}</button>
+              ))}
+            </div>
+          </div>
+          <button onClick={() => { unlockAudio(); unlockSpeech(); sounds.go(); setTimeout(() => speak(t.settings.testPhrase), 600); }}
+            className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{t.settings.testCues}</button>
+        </section>
+      )}
 
       <section className="px-4 pt-8">
         <h2 className="text-lg font-semibold">{t.settings.storage}</h2>

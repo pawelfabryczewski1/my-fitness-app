@@ -138,7 +138,8 @@ export function BuilderPage() {
           </form>
         </section>
 
-        <div className="rounded-2xl border border-dashed border-line p-4 text-center text-muted">{t.workouts.startSoon}</div>
+        <button onClick={() => { flush(); navigate(`/circuits/${circuit.id}/play`); }} disabled={!summary?.exerciseCount}
+          className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-black disabled:opacity-40">▶ {t.player.start}</button>
       </div>
 
       {pickerFor && <ExercisePicker onCancel={() => setPickerFor(null)} onAdd={(list) => addExercises(pickerFor, list)} />}

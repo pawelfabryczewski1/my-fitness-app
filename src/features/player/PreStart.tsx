@@ -1,0 +1,90 @@
+import { useState } from 'react';
+import type { Circuit, Equipment, Exercise, Settings } from '../../domain/types';
+import { formatDuration, type CircuitSummary } from '../../domain/summary/summary';
+import { canVibrate } from '../../cues/vibration';
+import { settingsRepo } from '../../data/repositories';
+import { t } from '../../i18n/en';
+
+interface Props {
+  circuit: Circuit;
+  summary: CircuitSummary;
+  exMap: Map<string, Exercise>;
+  eqByKey: Map<string, Equipment>;
+  settings: Settings;
+  onStart: () => void;
+  onBack: () => void;
+}
+
+function Toggle({ label, on, onChange, note }: { label: string; on: boolean; onChange: (v: boolean) => void; note?: string }) {
+  return (
+    <button onClick={() => onChange(!on)} aria-pressed={on}
+      className={`flex min-h-14 flex-1 flex-col items-center justify-center rounded-2xl px-2 font-semibold ${on ? 'bg-accent text-black' : 'bg-surface-2 text-muted'}`}>
+      {label}
+      {note && <span className="text-[11px] font-normal">{note}</span>}
+    </button>
+  );
+}
+
+export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, onBack }: Props) {
+  const [checked, setChecked] = useState<string[]>([]);
+  return (
+    <div className="flex h-full flex-col">
+      <header className="pt-safe flex items-center px-2 pb-2">
+        <button onClick={onBack} className="min-h-12 px-2 text-lg text-accent">‹ {t.builder.back}</button>
+      </header>
+      <div className="flex-1 overflow-y-auto px-4">
+        <h1 className="text-3xl font-black leading-tight">{circuit.name}</h1>
+        <p className="mt-1 text-lg text-muted">
+          {summary.approximate ? t.builder.approx : ''}{formatDuration(summary.totalSec)} · {t.workouts.exercises(summary.exerciseCount)}
+        </p>
+
+        <h2 className="mt-5 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.player.equipmentCheck}</h2>
+        {summary.equipmentKeys.length === 0 ? (
+          <p className="text-[17px]">{t.player.noEquipment}</p>
+        ) : (
+          <ul className="space-y-2">
+            {summary.equipmentKeys.map((k) => {
+              const on = checked.includes(k);
+              return (
+                <li key={k}>
+                  <button onClick={() => setChecked((c) => (on ? c.filter((x) => x !== k) : [...c, k]))} aria-pressed={on}
+                    className="flex min-h-14 w-full items-center gap-3 rounded-2xl bg-surface px-4 text-left text-[17px]">
+                    <span className={`flex size-8 items-center justify-center rounded-lg border-2 ${on ? 'border-done bg-done text-black' : 'border-line'}`}>{on ? '✓' : ''}</span>
+                    <span className={on ? 'text-muted line-through' : ''}>{eqByKey.get(k)?.label ?? k}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        <h2 className="mt-5 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.player.overview}</h2>
+        <ol className="space-y-3 pb-4">
+          {circuit.blocks.filter((b) => b.exercises.length).map((b) => (
+            <li key={b.id} className="rounded-2xl bg-surface p-3">
+              <div className="font-semibold">
+                {b.name}
+                <span className="font-normal text-muted">
+                  {b.format?.type === 'amrap' ? ` · AMRAP ${formatDuration(b.format.capSec)}` : b.format?.type === 'emom' ? ` · EMOM ${b.format.minutes} min` : ` · ${b.rounds}×`}
+                </span>
+              </div>
+              <div className="text-[15px] text-muted">
+                {b.exercises.map((x) => `${exMap.get(x.exerciseId)?.name ?? '?'} ${x.mode === 'time' ? `${x.durationSec}s` : `×${x.reps}`}${x.weightKg ? ` @${x.weightKg}kg` : ''}`).join(' · ')}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="pb-safe space-y-3 border-t border-line px-4 pt-3">
+        <div className="flex gap-2">
+          <Toggle label={t.player.soundOn} on={settings.sound} onChange={(v) => settingsRepo.update({ sound: v })} />
+          <Toggle label={t.player.voiceOn} on={settings.voice} onChange={(v) => settingsRepo.update({ voice: v })} />
+          <Toggle label={t.player.vibrationOn} on={settings.vibration && canVibrate()} onChange={(v) => settingsRepo.update({ vibration: v })}
+            note={canVibrate() ? undefined : t.player.vibrationIphone} />
+        </div>
+        <button onClick={onStart} disabled={summary.exerciseCount === 0}
+          className="min-h-20 w-full rounded-3xl bg-done text-3xl font-black text-black disabled:opacity-40">▶ {t.player.start}</button>
+      </div>
+    </div>
+  );
+}

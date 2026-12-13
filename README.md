@@ -8,7 +8,9 @@ Built as an installable web app (PWA) for iPhone.
   recently viewed, exercise detail with a placeholder stick figure, editable equipment list, installable and offline.
 - **M2:** circuit builder with blocks, rounds, rests, warm-up/cool-down, time or reps, kg, L/R split, drag to reorder,
   7 templates, live summary with body map, tags, folders and favourites.
-- Next: M3 workout player, M4 real animations and custom media, M5 history.
+- **M3:** workout player: pre-start checklist, get ready, big ring clock, phase colours, Next up, Done for reps,
+  EMOM/AMRAP, beeps, voice, wake lock, resume after interruption, finish screen with RPE and notes.
+- Next: M4 real animations and custom media, M5 history.
 
 ## Install on iPhone
 1. Open the app link in **Safari** (not Chrome).
@@ -24,7 +26,8 @@ npm run build      # production build in dist/
 npm run preview    # serve the production build
 ```
 
-Hosting: Cloudflare Pages, build command `npm run build`, output directory `dist`.
+Hosting: GitHub Pages at https://pawelfabryczewski1.github.io/my-fitness-app/, deployed by `.github/workflows/deploy.yml`
+on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-path.
 
 ## Project layout
 - `src/domain` pure TypeScript: types, search (and later the timer engine). No React.

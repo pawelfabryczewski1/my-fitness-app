@@ -163,24 +163,31 @@ export interface Folder extends SyncMeta {
 }
 
 // ---------- timer engine (M3) ----------
-export type PhaseKind = 'getReady' | 'work' | 'rest' | 'roundRest' | 'blockRest';
+export type PhaseKind = 'getReady' | 'work' | 'rest' | 'roundRest' | 'blockRest' | 'sideSwitch';
+/** How a work phase ends: by its timer, by a Done tap, or as a time-boxed EMOM minute / AMRAP cap. */
+export type WorkStyle = 'timed' | 'reps' | 'emom' | 'amrap';
 
 export interface Phase {
   index: number;
   kind: PhaseKind;
   blockIndex: number;
-  round: number;
-  exerciseIndex?: number;
+  round: number; // 1-based (EMOM: minute number)
+  roundsInBlock: number;
+  exerciseIndex?: number; // 0-based within the block
+  exercisesInBlock: number;
   circuitExerciseId?: ID;
+  exerciseId?: ID;
   side?: Side;
+  style?: WorkStyle; // work phases only
   durationMs: number | null; // null = reps, wait for Done
   targetReps?: number;
-  nextWorkPhaseIndex?: number;
+  weightKg?: number;
+  nextWorkPhaseIndex?: number; // for the Next-up preview
 }
 
 export interface Timeline {
   phases: Phase[];
-  totalTimedMs: number;
+  totalTimedMs: number; // sum of all timed phases (reps excluded)
 }
 
 // ---------- history (M5) ----------

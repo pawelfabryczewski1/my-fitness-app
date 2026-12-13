@@ -43,8 +43,8 @@ describe('estimates', () => {
       createCircuitExercise(lookup('ex_bulgarian-split-squat')!, { mode: 'time', durationSec: 30 }),
     ];
     expect(b.exercises[1].splitSides).toBe(true);
-    // per round: 30 + 60 + 10 = 100; 2 rounds + 60 = 260
-    expect(estimateBlock(b).totalSec).toBe(260);
+    // per round: 30 + (30 + 5 switch + 30) + 10 = 105; 2 rounds + 60 = 270
+    expect(estimateBlock(b).totalSec).toBe(270);
   });
 
   it('summarises muscles and equipment', () => {

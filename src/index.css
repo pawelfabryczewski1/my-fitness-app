@@ -26,4 +26,6 @@ body {
 /* iPhone safe areas (notch, home indicator) */
 .pt-safe { padding-top: max(env(safe-area-inset-top), 12px); }
 .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 8px); }
-input, button { font: inherit; }
+@layer base {
+  input, button, textarea { font: inherit; }
+}
