@@ -76,9 +76,11 @@ export function searchExercises(
     return -1;
   };
 
-  const direct = pool
-    .map((ex) => ({ ex, s: scoreDirect(ex) }))
-    .filter((x) => x.s >= 0)
+  const scored = pool.map((ex) => ({ ex, s: scoreDirect(ex) })).filter((x) => x.s >= 0);
+  // A short query found in the middle of a word ("rdl" in "hurdle") is noise when word matches exist.
+  const shortAndWordHits = q.length < 4 && scored.some((x) => x.s < 3);
+  const direct = scored
+    .filter((x) => !shortAndWordHits || x.s < 3)
     .sort((a, b) => a.s - b.s || a.ex.name.localeCompare(b.ex.name))
     .map((x) => x.ex);
 

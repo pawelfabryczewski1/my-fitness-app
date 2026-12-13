@@ -222,3 +222,15 @@ describe('big mixed list (seed v19)', () => {
     expect(EXERCISE_SEEDS.find((x) => x.id === 'ex_goblet-lunge')?.equipmentKeys).toEqual(['kettlebell', 'dumbbell']);
   });
 });
+
+describe('plyometric, fast feet and agility ladder lists (seed v20)', () => {
+  it('fast feet and ladder types cover their lists; ladder drills need the ladder', () => {
+    const tagged = (k: string) => EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes(k));
+    expect(tagged('fastFeet')).toHaveLength(24); // 25 lines, Quick Heel Flicks = Butt-Kick Runs = Butt Kicks
+    expect(tagged('ladder')).toHaveLength(25);
+    expect(tagged('ladder').every((x) => x.equipmentKeys.includes('agilityLadder'))).toBe(true);
+    const find = (q: string) => EXERCISE_SEEDS.find((x) => x.aliases.includes(q));
+    expect(find('jumping lunges')?.id).toBe('ex_split-squat-jump');
+    expect(find('medicine ball overhead slam')?.id).toBe('ex_medicine-ball-slam');
+  });
+});
