@@ -19,6 +19,9 @@ const FULL_B = ['seal-jack', 'sumo-squat', 'inchworm', 'lateral-squat', 'frogger
 const FULL_C = ['jumping-jack', 'bodyweight-squat', 'push-up', 'alternating-lunge', 'burpee', 'glute-bridge', 'high-knees', 'inchworm', 'squat-thrust', 'skater-jumps'];
 const FULL_D = ['star-jump', 'prisoner-squat', 'wide-push-up', 'squat-thrust', 'frogger', 'superman-hold', 'bear-crawl', 'jump-squat', 'lateral-shuffle', 'butt-kicks'];
 
+const CARDIO_A = ['squat-to-jumping-jack', 'lunge-to-jump', 'squat-to-punch', 'jumping-lunge-to-squat', 'squat-to-elbow-touch', 'side-lunge-to-hop', 'squat-to-knee-drive', 'lunge-to-jumping-jack', 'squat-to-twist', 'squat-to-tuck-jump'];
+const CARDIO_B = ['jumping-jack-to-cross-punch', 'squat-to-cross-punch', 'lunge-to-back-kick', 'squat-to-lateral-shuffle', 'lunge-to-cross-body-punch', 'jump-squat-to-jumping-lunge', 'squat-to-back-kick', 'lunge-to-side-crunch', 'squat-to-heel-tap', 'jumping-side-kick'];
+
 export const PRESET_TEMPLATES: TemplateDef[] = [
   { key: 'abs-01', name: 'ABS-01', summary: SUMMARY, tags: ['Abs'], getReadySec: 30, blocks: [round('Abs', 2, ABS_A)] },
   { key: 'abs-02', name: 'ABS-02', summary: SUMMARY, tags: ['Abs'], getReadySec: 30, blocks: [round('Abs', 2, ABS_B)] },
@@ -28,4 +31,6 @@ export const PRESET_TEMPLATES: TemplateDef[] = [
     blocks: [round('Round 1: Abs', 1, ABS_C), round('Round 2: Full body', 1, FULL_C)] },
   { key: 'mix-02', name: 'MIX-02', summary: '30 s ready, 40/20, round 1 abs, 2 min rest, round 2 full body', tags: ['Abs', 'Full body'], getReadySec: 30, restBetweenBlocksSec: 120,
     blocks: [round('Round 1: Abs', 1, ABS_D), round('Round 2: Full body', 1, FULL_D)] },
+  { key: 'cardio-01', name: 'CARDIO-01', summary: SUMMARY, tags: ['Cardio'], getReadySec: 30, blocks: [round('Cardio', 2, CARDIO_A)] },
+  { key: 'cardio-02', name: 'CARDIO-02', summary: SUMMARY, tags: ['Cardio'], getReadySec: 30, blocks: [round('Cardio', 2, CARDIO_B)] },
 ];

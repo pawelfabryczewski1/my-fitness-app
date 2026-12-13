@@ -104,7 +104,7 @@ describe('squats, jumps, cardio moves', () => {
   it('each list has its own type', () => {
     expect(tagged('squats').length).toBe(25);
     expect(tagged('jumps').length).toBe(22);
-    expect(tagged('cardioMoves').length).toBe(24);
+    expect(tagged('cardioMoves').length).toBe(62);
   });
   it('no exercise carries the same type twice', () => {
     for (const x of EXERCISE_SEEDS) expect(new Set(x.categoryKeys).size).toBe(x.categoryKeys.length);
@@ -114,5 +114,13 @@ describe('squats, jumps, cardio moves', () => {
 describe('abs list', () => {
   it('tags 49 exercises with the Abs type (Straight-Leg Raises = Lying Leg Raise)', () => {
     expect(EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('abs')).length).toBe(49);
+  });
+});
+
+describe('cardio combos', () => {
+  it('adds 28 new and tags 11 existing as Cardio moves', () => {
+    const ids = new Set(EXERCISE_SEEDS.map((x) => x.id));
+    expect(ids.has('ex_squat-to-jumping-jack')).toBe(true);
+    expect(EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('cardioMoves')).length).toBe(62); // 24 earlier + 28 new + 10 newly tagged (knee-drive lunge was already one)
   });
 });

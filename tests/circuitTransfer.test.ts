@@ -16,13 +16,13 @@ beforeEach(async () => {
 describe('workouts export / import', () => {
   it('round-trips: imported copies get new ids, unique names and their folder', async () => {
     const { file, count } = await exportCircuits();
-    expect(count).toBe(6);
+    expect(count).toBe(8);
     const before = await db.circuits.count();
     const r = await importCircuits(JSON.parse(JSON.stringify(file)));
-    expect(r.added).toBe(6);
+    expect(r.added).toBe(8);
     expect(r.names).toContain('ABS-01 (2)');
     const all = await db.circuits.toArray();
-    expect(all).toHaveLength(before + 6);
+    expect(all).toHaveLength(before + 8);
     expect(new Set(all.map((c) => c.id)).size).toBe(all.length);
     expect(await db.folders.count()).toBe(1); // reused "Ready-made"
   });
@@ -31,7 +31,7 @@ describe('workouts export / import', () => {
     const abs = (await db.circuits.toArray()).find((c) => c.name === 'ABS-01')!;
     await db.circuits.update(abs.id, { isDraft: true });
     const { count } = await exportCircuits();
-    expect(count).toBe(5);
+    expect(count).toBe(7);
     const mix = (await db.circuits.toArray()).find((c) => c.name === 'MIX-01')!;
     expect((await exportCircuits([mix.id])).count).toBe(1);
   });

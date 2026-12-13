@@ -17,7 +17,7 @@ describe('folders', () => {
     const f = (await db.folders.toArray())[0];
     await foldersRepo.rename(f.id, '  Core days ');
     expect((await db.folders.get(f.id))!.name).toBe('Core days');
-    expect((await db.circuits.where('folderId').equals(f.id).count())).toBe(6);
+    expect((await db.circuits.where('folderId').equals(f.id).count())).toBe(8);
   });
 
   it('delete moves workouts to No folder and deletes none', async () => {
@@ -25,7 +25,7 @@ describe('folders', () => {
     await foldersRepo.remove(f.id);
     expect((await db.folders.get(f.id))!.deletedAt).toBeDefined();
     const cs = await db.circuits.toArray();
-    expect(cs).toHaveLength(6);
+    expect(cs).toHaveLength(8);
     expect(cs.every((c) => c.folderId === undefined && !c.deletedAt)).toBe(true);
   });
 });

@@ -31,7 +31,7 @@ describe('ready-made circuits', () => {
     await ensurePresetCircuits(db);
     await ensurePresetCircuits(db);
     const cs = await db.circuits.toArray();
-    expect(cs.map((c) => c.name).sort()).toEqual(['ABS-01', 'ABS-02', 'FULL-01', 'FULL-02', 'MIX-01', 'MIX-02']);
+    expect(cs.map((c) => c.name).sort()).toEqual(['ABS-01', 'ABS-02', 'CARDIO-01', 'CARDIO-02', 'FULL-01', 'FULL-02', 'MIX-01', 'MIX-02']);
     const folders = await db.folders.toArray();
     expect(folders).toHaveLength(1);
     for (const c of cs) {
