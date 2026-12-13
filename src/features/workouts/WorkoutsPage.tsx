@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { DndContext, DragOverlay, PointerSensor, TouchSensor, pointerWithin, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { Link, useNavigate } from 'react-router-dom';
 import { db } from '../../data/db';
 import { useCircuits, useEquipment, useExerciseMap, useFolders } from '../../data/hooks';
@@ -11,12 +12,23 @@ import { Chip } from '../../ui/Chip';
 import { Sheet, SheetButton } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
 
+function DropTarget({ id, active, onClick, children }: { id: string; active?: boolean; onClick?: () => void; children: ReactNode }) {
+  const { setNodeRef, isOver } = useDroppable({ id });
+  return (
+    <div ref={setNodeRef} className={`rounded-full ${isOver ? 'scale-110 ring-4 ring-done' : ''} transition-transform`}>
+      <Chip active={active || isOver} onClick={onClick}>{children}</Chip>
+    </div>
+  );
+}
+
 function CircuitCard({ c, exMap, eqByKey }: { c: Circuit; exMap: Map<string, Exercise>; eqByKey: Map<string, Equipment> }) {
   const s = summarizeCircuit(c, (id) => exMap.get(id));
   const eq = s.equipmentKeys.map((k) => eqByKey.get(k)?.label ?? k);
+  const { setNodeRef, attributes, listeners, isDragging } = useDraggable({ id: c.id });
   return (
-    <li className="relative">
-      <Link to={`/circuits/${c.id}`} className="block rounded-2xl border border-line bg-surface p-4 pr-14 active:bg-surface-2">
+    <li ref={setNodeRef} className={`relative ${isDragging ? 'opacity-30' : ''}`}>
+      <button {...attributes} {...listeners} className="absolute top-0 left-0 z-10 flex h-full w-11 touch-none items-center justify-center text-2xl text-muted" aria-label={t.workouts.dragToFolder}>⠿</button>
+      <Link to={`/circuits/${c.id}`} className="block rounded-2xl border border-line bg-surface p-4 pr-14 pl-12 active:bg-surface-2">
         <div className="text-xl font-bold leading-tight">{c.name || 'Untitled'}</div>
         <div className="mt-1 text-[15px] text-muted">
           {s.approximate ? t.builder.approx : ''}{formatDuration(s.totalSec)} · {t.workouts.exercises(s.exerciseCount)}
@@ -58,6 +70,12 @@ export function WorkoutsPage() {
 
   const eqByKey = useMemo(() => new Map((equipment ?? []).map((e) => [e.key, e])), [equipment]);
   const allTags = useMemo(() => [...new Set((circuits ?? []).flatMap((c) => c.tags))].sort(), [circuits]);
+  const [dragging, setDragging] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 120, tolerance: 6 } }),
+  );
   const visible = useMemo(
     () =>
       (circuits ?? []).filter(
@@ -75,7 +93,20 @@ export function WorkoutsPage() {
 
   if (!circuits || !folders || !exMap) return <div className="p-6 text-muted">Loading…</div>;
 
+  const onDragEnd = async (e: DragEndEvent) => {
+    setDragging(null);
+    const target = e.over?.id ? String(e.over.id) : null;
+    const c = circuits.find((x) => x.id === e.active.id);
+    if (!target || !c) return;
+    if (target === 'fav') { if (!c.isFavorite) await circuitsRepo.toggleFavorite(c.id); setToast(t.workouts.addedToFavorites(c.name)); return; }
+    const fid = target === 'folder:none' ? undefined : target.slice('folder:'.length);
+    if (c.folderId === fid) return;
+    await circuitsRepo.save({ ...c, folderId: fid });
+    setToast(fid ? t.workouts.movedTo(c.name, folders.find((f) => f.id === fid)?.name ?? '') : t.workouts.removedFromFolder(c.name));
+  };
+
   return (
+    <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={(e) => { setToast(null); setDragging(String(e.active.id)); }} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
     <div className="flex h-full flex-col">
       <header className="pt-safe border-b border-line px-4 pb-3">
         <div className="flex items-center justify-between">
@@ -83,13 +114,25 @@ export function WorkoutsPage() {
           <button onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-black">+ {t.workouts.new}</button>
         </div>
         <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
-          <Chip active={folderId === 'all'} onClick={() => setFolderId('all')}>{t.workouts.all}</Chip>
-          <Chip active={folderId === 'fav'} onClick={() => setFolderId('fav')}>★ {t.workouts.favorites}</Chip>
-          {folders.map((f) => (
-            <Chip key={f.id} active={folderId === f.id} onClick={() => setFolderId(f.id)}>{f.name}</Chip>
-          ))}
-          <Chip onClick={() => setShowFolder(true)}>{t.workouts.newFolder}</Chip>
+          {dragging ? null : <>
+            <Chip active={folderId === 'all'} onClick={() => setFolderId('all')}>{t.workouts.all}</Chip>
+            <Chip active={folderId === 'fav'} onClick={() => setFolderId('fav')}>★ {t.workouts.favorites}</Chip>
+            {folders.map((f) => (
+              <DropTarget key={f.id} id={`folder:${f.id}`} active={folderId === f.id} onClick={() => setFolderId(f.id)}>{f.name}</DropTarget>
+            ))}
+            <Chip onClick={() => setShowFolder(true)}>{t.workouts.newFolder}</Chip>
+          </>}
         </div>
+        {dragging && (
+          <div className="mt-1 rounded-2xl border-2 border-dashed border-accent p-3">
+            <p className="mb-2 text-sm font-semibold text-accent">{t.workouts.dropOnFolder}</p>
+            <div className="flex flex-wrap gap-2">
+              <DropTarget id="folder:none">{t.builder.noFolder}</DropTarget>
+              <DropTarget id="fav">★ {t.workouts.favorites}</DropTarget>
+              {folders.map((f) => <DropTarget key={f.id} id={`folder:${f.id}`}>{f.name}</DropTarget>)}
+            </div>
+          </div>
+        )}
         {allTags.length > 0 && (
           <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
             {allTags.map((tg) => (
@@ -99,6 +142,7 @@ export function WorkoutsPage() {
         )}
       </header>
 
+      {toast && <p className="px-4 pt-3 text-center font-semibold text-done" role="status">{toast}</p>}
       <div className="flex-1 overflow-y-auto px-4 py-4">
         {visible.length === 0 ? (
           <p className="py-8 text-center text-muted">{t.workouts.empty}</p>
@@ -147,6 +191,10 @@ export function WorkoutsPage() {
           </form>
         </Sheet>
       )}
+      <DragOverlay dropAnimation={null}>
+        {dragging && <div className="inline-block max-w-60 truncate rounded-2xl border-2 border-accent bg-surface-2 px-4 py-3 text-lg font-bold shadow-2xl">{circuits.find((x) => x.id === dragging)?.name}</div>}
+      </DragOverlay>
     </div>
+    </DndContext>
   );
 }

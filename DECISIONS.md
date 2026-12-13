@@ -44,3 +44,4 @@
 | D40 | 2026-12-13 | Workout picture mode is one app setting (Animation / Still picture / Name only), switchable on the pre-start screen | Read "option for workouts" as a setting you can flip before each workout | Done |
 | D41 | 2026-12-13 | "Same time for all exercises" per workout: sets every timed exercise and makes new ones timed; rep exercises are left alone; each exercise can still be changed | Pawel's request | Done |
 | D42 | 2026-12-13 | New workouts start as drafts: the builder shows Save instead of Start; leaving asks Save / Discard / Keep editing; unsaved drafts stay in the list marked Draft so nothing is lost if the app closes. Saved workouts keep autosaving | Pawel's request | Done |
+| D43 | 2026-12-13 | Workouts move to folders by dragging the ⠿ handle onto a folder (also No folder, Favourites); drop is decided by the finger position | Pawel's request; the handle keeps scrolling and tapping unchanged | Done |

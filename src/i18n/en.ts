@@ -140,6 +140,11 @@ export const en = {
     exercisesCount: (n: number) => `${n} exercises in your library`,
   },
   workouts: {
+    dragToFolder: 'Drag to a folder',
+    dropOnFolder: 'Drop on a folder',
+    movedTo: (name: string, folder: string) => `Moved ${name} to ${folder}`,
+    removedFromFolder: (name: string) => `${name} is no longer in a folder`,
+    addedToFavorites: (name: string) => `${name} is a favourite`,
     title: 'Workouts',
     new: 'New',
     newTitle: 'New workout',
