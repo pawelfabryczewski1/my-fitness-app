@@ -4,7 +4,7 @@
 |---|------|----------|-----|--------|
 | D1 | 2026-12-13 | Build as a PWA: React 19 + TypeScript + Vite, Tailwind CSS 4, Zustand, Dexie (IndexedDB), vite-plugin-pwa (Workbox) | Free install on iPhone, automatic updates, offline; Expo needs a paid Apple account | Agreed by Pawel |
 | D2 | 2026-12-13 | No vibration on iPhone; audio and voice carry every cue; vibration kept for Android | iOS Safari has no Vibration API | Agreed (part of D1) |
-| D3 | 2026-12-13 | Original SVG stick-figure rig is the main animation source; Lottie optional | Tiny, consistent, cheap to add exercises, no licence risk | Proposed (deviation from "Lottie first") |
+| D3 | 2026-12-13 | Original SVG stick-figure rig is the main animation source; Lottie optional | Tiny, consistent, cheap to add exercises, no licence risk | Done in M4 (deviation from "Lottie first"; Pawel to confirm) |
 | D4 | 2026-12-13 | Equipment and categories are editable database records, not fixed enums | Pawel wants to add/remove equipment | Agreed |
 | D5 | 2026-12-13 | kg only, English only; all strings in `src/i18n/en.ts` | Polish later | Agreed |
 | D6 | 2026-12-13 | Timer derived from timestamps; pure timeline engine with unit tests | No drift, survives backgrounding | Agreed (brief) |
@@ -27,3 +27,9 @@
 | D23 | 2026-12-13 | The running workout is saved to localStorage and offered for resume (paused) for 4 h | iPhone may close a background web app | Done in M3 |
 | D24 | 2026-12-13 | "Previous" restarts the current phase after 3 s, otherwise goes to the previous exercise | Same as music players | Done in M3 |
 | D25 | 2026-12-13 | Finish screen with RPE and notes saves the session now; history views come in M5 | No workout is lost before M5 | Done in M3 |
+| D26 | 2026-12-13 | Rig clips use absolute joint angles, 2 to 4 key poses each, eased; one clip can serve several exercises (e.g. all curls), each exercise adds its own props (dumbbells, bench, bar, cable...) | About 150 clips cover 197 exercises; adding an exercise is one line in `exerciseClips.ts` | Done in M4 |
+| D27 | 2026-12-13 | Every rig animation is original work (licence: original). Uploaded media stores its licence (I made it / CC0 / CC BY / CC BY-SA / other) with author and source link | Brief: record the licence per asset | Done in M4 |
+| D28 | 2026-12-13 | Built-in exercises are read-only; "Make my version" copies one into an editable custom exercise. Custom exercises are soft-deleted | Seed upgrades can never overwrite your edits | Done in M4 |
+| D29 | 2026-12-13 | Uploads (photo, GIF/WebP, video, max 25 MB) live in IndexedDB on the phone and are shown before the rig; the rig stays as fallback | Works offline, no server | Done in M4 |
+| D30 | 2026-12-13 | Reduced motion (iPhone setting) shows the key pose, a faint start pose and a yellow arrow instead of a loop | Accessibility, and a clearer still image | Done in M4 |
+| D31 | 2026-12-13 | Library export is a versioned JSON file with custom exercises, favourites and media (base64). Import adds new ones, updates only if newer, never touches built-ins | Safe to import the same file twice | Done in M4 |

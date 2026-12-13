@@ -1,6 +1,7 @@
 import { ulid } from 'ulid';
 import { db } from './db';
-import type { Circuit, Equipment, Folder, Settings, WorkoutSession } from '../domain/types';
+import type { AssetLicense, Circuit, Equipment, Exercise, Folder, Settings, WorkoutSession } from '../domain/types';
+import { duplicateExercise, newMediaAsset, uploadedAssetId, withUpload, withoutUploads } from '../domain/exercise/custom';
 import { duplicateCircuit } from '../domain/circuit/factory';
 import { slugify } from './seed/exercises/build';
 
@@ -8,6 +9,45 @@ export const exercisesRepo = {
   async toggleFavorite(id: string) {
     const ex = await db.exercises.get(id);
     if (ex) await db.exercises.update(id, { isFavorite: !ex.isFavorite, updatedAt: Date.now() });
+  },
+  /** Save a custom exercise. Built-ins are never overwritten: duplicate them first. */
+  async saveCustom(ex: Exercise) {
+    if (!ex.isCustom) throw new Error('Only custom exercises can be edited');
+    await db.exercises.put({ ...ex, name: ex.name.trim(), updatedAt: Date.now() });
+  },
+  async duplicate(id: string): Promise<Exercise | undefined> {
+    const ex = await db.exercises.get(id);
+    if (!ex) return;
+    const copy = duplicateExercise(ex);
+    await db.exercises.add(copy);
+    return copy;
+  },
+  /** Soft delete a custom exercise and its uploaded media. Circuits that use it show it as missing. */
+  async remove(id: string) {
+    const ex = await db.exercises.get(id);
+    if (!ex?.isCustom) return;
+    const now = Date.now();
+    await db.transaction('rw', [db.exercises, db.media], async () => {
+      await db.exercises.update(id, { deletedAt: now, updatedAt: now });
+      const assetId = uploadedAssetId(ex);
+      if (assetId) await db.media.delete(assetId);
+    });
+  },
+  /** Store an upload on the phone and make it the exercise's first media source. */
+  async attachMedia(ex: Exercise, blob: Blob, license: AssetLicense): Promise<Exercise> {
+    const asset = newMediaAsset(blob, license);
+    const old = uploadedAssetId(ex);
+    const next = withUpload(ex, asset);
+    await db.transaction('rw', [db.media], async () => {
+      await db.media.add(asset);
+      if (old) await db.media.delete(old);
+    });
+    return next;
+  },
+  async detachMedia(ex: Exercise): Promise<Exercise> {
+    const old = uploadedAssetId(ex);
+    if (old) await db.media.delete(old);
+    return withoutUploads(ex);
   },
 };
 

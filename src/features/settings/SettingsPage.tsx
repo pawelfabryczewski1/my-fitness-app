@@ -6,6 +6,7 @@ import { unlockAudio, sounds } from '../../cues/audio';
 import { speak, unlockSpeech } from '../../cues/speech';
 import type { Equipment } from '../../domain/types';
 import { t } from '../../i18n/en';
+import { LibraryTransfer } from './LibraryTransfer';
 
 function EquipmentRow({ item, usedBy }: { item: Equipment; usedBy: number }) {
   const [editing, setEditing] = useState(false);
@@ -123,6 +124,27 @@ export function SettingsPage() {
             className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{t.settings.testCues}</button>
         </section>
       )}
+
+      {settings && (
+        <section className="px-4 pt-8">
+          <h2 className="text-lg font-semibold">{t.settings.animations}</h2>
+          <div className="flex min-h-14 items-center justify-between border-b border-line">
+            <span className="text-[17px]">{t.settings.animationSpeed}</span>
+            <div className="flex gap-1">
+              {[0.5, 0.75, 1, 1.5].map((n) => (
+                <button key={n} onClick={() => settingsRepo.update({ animationSpeed: n })}
+                  className={`min-h-11 min-w-12 rounded-xl font-semibold ${settings.animationSpeed === n ? 'bg-accent text-black' : 'bg-surface-2'}`}>{n}x</button>
+              ))}
+            </div>
+          </div>
+          <label className="flex min-h-14 items-center justify-between gap-3 border-b border-line">
+            <span className="text-[17px]">{t.settings.syncTempo}</span>
+            <input type="checkbox" checked={settings.syncAnimationToTempo} onChange={(e) => settingsRepo.update({ syncAnimationToTempo: e.target.checked })} className="size-7 shrink-0 accent-[var(--color-accent)]" />
+          </label>
+        </section>
+      )}
+
+      <LibraryTransfer />
 
       <section className="px-4 pt-8">
         <h2 className="text-lg font-semibold">{t.settings.storage}</h2>

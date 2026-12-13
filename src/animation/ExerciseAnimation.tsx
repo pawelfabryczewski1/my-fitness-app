@@ -1,64 +1,73 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Exercise } from '../domain/types';
-import { PATTERNS, interpolate, patternFor, pingPong, type Pose } from './placeholderRig';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { useEffect, useState } from 'react';
+import { db } from '../data/db';
+import type { Exercise, MediaSource } from '../domain/types';
+import { EXERCISE_RIG, guessRig, type ExerciseRig } from './rig/exerciseClips';
+import { RigFigure } from './rig/RigFigure';
 
 interface Props {
-  exercise: Pick<Exercise, 'name' | 'categoryKeys' | 'media'>;
+  exercise: Pick<Exercise, 'name' | 'categoryKeys' | 'media'> & Partial<Pick<Exercise, 'equipmentKeys'>>;
   paused?: boolean;
-  speed?: number; // 1 = one loop per 2 s
+  speed?: number;
+  /** Seconds per movement loop, e.g. to match rep tempo. */
+  periodSec?: number;
   size?: 'thumb' | 'large';
   className?: string;
 }
 
 const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+export function rigFor(exercise: Props['exercise']): ExerciseRig {
+  const src = exercise.media.find((m): m is Extract<MediaSource, { kind: 'rig' }> => m.kind === 'rig');
+  if (src && EXERCISE_RIG[src.animationId]) return EXERCISE_RIG[src.animationId];
+  return guessRig(exercise.categoryKeys, exercise.equipmentKeys);
+}
 
 /**
- * Picks the best playable source for an exercise. In M1 every exercise uses the
- * placeholder stick figure; M4 adds the full rig, uploads, Lottie and images.
+ * Picks the best source for an exercise, in the order of `exercise.media`:
+ * your own video / GIF / photo first if attached, otherwise the built-in rig.
  */
-export function ExerciseAnimation({ exercise, paused = false, speed = 1, size = 'large', className = '' }: Props) {
-  const [a, b] = PATTERNS[useMemo(() => patternFor(exercise), [exercise])];
-  const animate = size === 'large' && !paused && !prefersReducedMotion();
-  const [pose, setPose] = useState<Pose>(size === 'thumb' ? b : a);
-  const phaseRef = useRef(0);
-
-  useEffect(() => {
-    if (!animate) {
-      if (size === 'thumb' || prefersReducedMotion()) setPose(b);
-      return;
-    }
-    let raf = 0;
-    let last = performance.now();
-    const loopMs = 2000 / speed;
-    const tick = (now: number) => {
-      phaseRef.current = (phaseRef.current + (now - last) / loopMs) % 1;
-      last = now;
-      setPose(interpolate(a, b, pingPong(phaseRef.current)));
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [animate, a, b, speed, size]);
-
-  const line = (p: [number, number], q: [number, number], key: string, accent = false) => (
-    <line key={key} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={accent ? 'var(--color-accent)' : 'var(--color-figure)'} />
-  );
+export function ExerciseAnimation({ exercise, paused = false, speed = 1, periodSec, size = 'large', className = '' }: Props) {
+  const upload = exercise.media.find((m) => m.kind === 'video' || m.kind === 'gif' || m.kind === 'image');
+  const reduced = prefersReducedMotion();
+  if (upload && 'assetId' in upload) {
+    return <UploadedMedia assetId={upload.assetId} kind={upload.kind} paused={paused} label={exercise.name} className={className} fallback={exercise} size={size} />;
+  }
   return (
-    <svg viewBox="0 0 100 100" className={className} role="img" aria-label={`${exercise.name} demonstration`}>
-      <line x1="8" y1="93" x2="92" y2="93" stroke="var(--color-floor)" strokeWidth="1.5" strokeLinecap="round" />
-      <g strokeWidth={size === 'thumb' ? 6 : 4.5} strokeLinecap="round" fill="none">
-        {line(pose.neck, pose.hip, 'torso')}
-        {line(pose.hip, pose.lKnee, 'lt')}
-        {line(pose.lKnee, pose.lFoot, 'ls')}
-        {line(pose.hip, pose.rKnee, 'rt')}
-        {line(pose.rKnee, pose.rFoot, 'rs')}
-        {line(pose.neck, pose.lElbow, 'lu', true)}
-        {line(pose.lElbow, pose.lHand, 'lf', true)}
-        {line(pose.neck, pose.rElbow, 'ru', true)}
-        {line(pose.rElbow, pose.rHand, 'rf', true)}
-      </g>
-      <circle cx={pose.head[0]} cy={pose.head[1]} r="6" fill="var(--color-figure)" />
-    </svg>
+    <RigFigure
+      rig={rigFor(exercise)}
+      label={exercise.name}
+      playing={size === 'large' && !paused && !reduced}
+      speed={speed}
+      periodSec={periodSec}
+      showMotionHint={size === 'large' && reduced}
+      thick={size === 'thumb'}
+      className={className}
+    />
   );
+}
+
+function UploadedMedia({ assetId, kind, paused, label, className, fallback, size }: { assetId: string; kind: MediaSource['kind']; paused: boolean; label: string; className: string; fallback: Props['exercise']; size: 'thumb' | 'large' }) {
+  const asset = useLiveQuery(async () => (await db.media.get(assetId)) ?? null, [assetId]);
+  const [url, setUrl] = useState<string>();
+  const [videoEl, setVideoEl] = useState<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    if (!asset?.blob) return;
+    const u = URL.createObjectURL(asset.blob);
+    setUrl(u);
+    return () => URL.revokeObjectURL(u);
+  }, [asset]);
+  useEffect(() => {
+    if (!videoEl) return;
+    if (paused || size === 'thumb') videoEl.pause();
+    else void videoEl.play().catch(() => undefined);
+  }, [videoEl, paused, size]);
+  if (asset === null || (asset && asset.deletedAt)) {
+    return <RigFigure rig={rigFor({ ...fallback, media: [] })} label={label} playing={false} className={className} />;
+  }
+  if (!url) return <div className={className} />;
+  const fit = `${className} object-contain rounded-xl`;
+  if (kind === 'video') return <video ref={setVideoEl} src={url} className={fit} muted loop playsInline autoPlay={!paused && size === 'large'} aria-label={`${label} video`} />;
+  return <img src={url} alt={`${label} demonstration`} className={fit} />;
 }

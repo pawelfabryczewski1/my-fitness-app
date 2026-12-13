@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useCategories, useEquipment, useExercises } from '../../data/hooks';
 import { activeFilterCount, searchExercises } from '../../domain/search/search';
@@ -41,7 +42,10 @@ export function LibraryPage() {
   return (
     <div className="flex h-full flex-col">
       <header className="pt-safe sticky top-0 z-10 border-b border-line bg-bg/95 px-4 pb-3 backdrop-blur">
-        <h1 className="mb-3 text-2xl font-bold">{t.library.title}</h1>
+        <div className="mb-3 flex items-center justify-between">
+          <h1 className="text-2xl font-bold">{t.library.title}</h1>
+          <Link to="/library/new" className="flex min-h-11 items-center rounded-xl bg-surface-2 px-4 font-semibold text-accent">+ {t.library.newExercise}</Link>
+        </div>
         <input
           type="search"
           inputMode="search"

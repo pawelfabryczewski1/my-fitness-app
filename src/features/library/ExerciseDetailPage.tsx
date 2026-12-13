@@ -4,7 +4,10 @@ import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
 import { useCircuits, useEquipment, useExercise } from '../../data/hooks';
 import { circuitsRepo, exercisesRepo } from '../../data/repositories';
 import { createBlock, createCircuitExercise } from '../../domain/circuit/factory';
-import { Sheet, SheetButton } from '../../ui/Sheet';
+import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../../data/db';
+import { uploadedAssetId } from '../../domain/exercise/custom';
 import { useLibraryStore } from '../../state/libraryStore';
 import { Tag } from '../../ui/Chip';
 import { muscleLabel } from '../../ui/labels';
@@ -23,6 +26,9 @@ export function ExerciseDetailPage() {
   const circuits = useCircuits();
   const [addOpen, setAddOpen] = useState(false);
   const [addedTo, setAddedTo] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const assetId = ex ? uploadedAssetId(ex) : undefined;
+  const license = useLiveQuery(async () => (assetId ? (await db.media.get(assetId))?.license : undefined), [assetId]);
 
   useEffect(() => {
     if (id) markViewed(id);
@@ -33,7 +39,7 @@ export function ExerciseDetailPage() {
   if (ex === undefined && id) {
     return <div className="p-6 text-muted">…</div>;
   }
-  if (!ex) return <div className="p-6">{t.detail.notFound}</div>;
+  if (!ex || ex.deletedAt) return <div className="p-6">{t.detail.notFound} <button onClick={() => navigate('/library')} className="text-accent">{t.detail.back}</button></div>;
 
   const eqLabels = ex.equipmentKeys.map((k) => equipment?.find((e) => e.key === k)?.label ?? k);
   const dose = ex.defaultMode === 'time' ? t.detail.seconds(ex.defaultDurationSec ?? 30) : t.detail.reps(ex.defaultReps ?? 10);
@@ -67,12 +73,13 @@ export function ExerciseDetailPage() {
             ))}
           </div>
         </div>
-        <p className="mt-2 text-center text-xs text-muted">{t.detail.placeholderNote}</p>
+        <p className="mt-2 text-center text-xs text-muted">{license ? t.detail.uploadNote(t.editor.licenses[license.type]) : t.detail.rigNote}</p>
       </div>
 
       <div className="px-4 pt-5">
         <h1 className="text-3xl font-bold leading-tight">{ex.name}</h1>
         <div className="mt-2 flex flex-wrap gap-2 text-sm">
+          {ex.isCustom && <Tag strong>{t.detail.custom}</Tag>}
           <Tag strong>{t.difficulty[ex.difficulty]}</Tag>
           <Tag strong>{dose}{ex.isUnilateral ? ` · ${t.detail.perSide}` : ''}</Tag>
           {eqLabels.map((l) => <Tag key={l}>{l}</Tag>)}
@@ -87,6 +94,14 @@ export function ExerciseDetailPage() {
           + {t.detail.addToCircuit}
         </button>
         {addedTo && <p className="mt-2 text-center text-done" role="status">{t.detail.addedTo(addedTo)}</p>}
+        <div className={`mt-3 grid gap-2 ${ex.isCustom ? 'grid-cols-3' : 'grid-cols-1'}`}>
+          {ex.isCustom && <button onClick={() => navigate(`/library/${ex.id}/edit`)} className="min-h-12 rounded-xl bg-surface-2 font-semibold">✎ {t.detail.edit}</button>}
+          <button
+            onClick={async () => { const copy = await exercisesRepo.duplicate(ex.id); if (copy) navigate(`/library/${copy.id}/edit`); }}
+            className="min-h-12 rounded-xl bg-surface-2 font-semibold"
+          >⧉ {t.detail.duplicate}</button>
+          {ex.isCustom && <button onClick={() => setConfirmDelete(true)} className="min-h-12 rounded-xl bg-surface-2 font-semibold text-red-400">{t.detail.delete}</button>}
+        </div>
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.steps}</h2>
         <ol className="list-decimal space-y-2 pl-6 text-[17px] leading-snug">
@@ -104,6 +119,15 @@ export function ExerciseDetailPage() {
         </ul>
       </div>
 
+      {confirmDelete && (
+        <ConfirmDialog
+          title={t.detail.deleteTitle(ex.name)}
+          body={t.detail.deleteBody}
+          confirmLabel={t.detail.delete}
+          onCancel={() => setConfirmDelete(false)}
+          onConfirm={async () => { await exercisesRepo.remove(ex.id); navigate('/library', { replace: true }); }}
+        />
+      )}
       {addOpen && (
         <Sheet title={t.detail.addToCircuit} onClose={() => setAddOpen(false)}>
           {(circuits ?? []).length === 0 && <p className="pb-4 text-muted">{t.workouts.empty}</p>}

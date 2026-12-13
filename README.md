@@ -10,7 +10,10 @@ Built as an installable web app (PWA) for iPhone.
   7 templates, live summary with body map, tags, folders and favourites.
 - **M3:** workout player: pre-start checklist, get ready, big ring clock, phase colours, Next up, Done for reps,
   EMOM/AMRAP, beeps, voice, wake lock, resume after interruption, finish screen with RPE and notes.
-- Next: M4 real animations and custom media, M5 history.
+- **M4:** original animated stick figure with equipment for all 197 exercises, reduced-motion stills,
+  animation speed and rep-tempo setting, your own exercises (new, edit, copy a built-in, delete) with your own
+  photo/GIF/video and licence, library export/import.
+- Next: M5 history.
 
 ## Install on iPhone
 1. Open the app link in **Safari** (not Chrome).
@@ -32,10 +35,13 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
 ## Project layout
 - `src/domain` pure TypeScript: types, search (and later the timer engine). No React.
 - `src/data` Dexie database, repositories, seed data (`seed/exercises/*.ts`).
-- `src/animation` exercise animation (placeholder rig now, full rig in M4).
+- `src/animation` exercise animation. `rig/rig.ts` (skeleton maths), `rig/clips.ts` (movements),
+  `rig/exerciseClips.ts` (exercise → movement + props), `rig/props.tsx`, `rig/RigFigure.tsx`.
+  In `npm run dev`, open `/dev/rig` for a sheet of every exercise's pose.
 - `src/features` screens: library, settings, workouts, history.
 - `src/i18n/en.ts` every user-facing string (Polish later).
 
 ## Adding exercises
 Add a line to one of `src/data/seed/exercises/*.ts` using the compact `e(...)` format documented in
-`build.ts`, then bump `SEED_VERSION` in `src/data/seed/exercises/index.ts`. `npm test` checks every entry.
+`build.ts`, then bump `SEED_VERSION` in `src/data/seed/exercises/index.ts`, and add its movement to
+`src/animation/rig/exerciseClips.ts`. `npm test` checks every entry.

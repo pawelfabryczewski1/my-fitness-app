@@ -1,12 +1,16 @@
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { LibraryPage } from '../features/library/LibraryPage';
 import { ExerciseDetailPage } from '../features/library/ExerciseDetailPage';
+import { ExerciseEditorPage } from '../features/library/ExerciseEditorPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { WorkoutsPage } from '../features/workouts/WorkoutsPage';
 import { BuilderPage } from '../features/builder/BuilderPage';
 import { PlayerPage } from '../features/player/PlayerPage';
 import { HistoryPage } from '../features/history/HistoryPage';
+import { lazy, Suspense } from 'react';
 import { t } from '../i18n/en';
+
+const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
 const TABS = [
   { to: '/workouts', label: t.tabs.workouts, icon: '▶' },
@@ -16,7 +20,8 @@ const TABS = [
 ];
 
 export function App() {
-  const inPlayer = useLocation().pathname.endsWith('/play');
+  const path = useLocation().pathname;
+  const inPlayer = path.endsWith('/play') || path.startsWith('/dev');
   return (
     <div className="flex h-full flex-col">
       <main className="min-h-0 flex-1">
@@ -26,9 +31,12 @@ export function App() {
           <Route path="/circuits/:id" element={<BuilderPage />} />
           <Route path="/circuits/:id/play" element={<PlayerPage />} />
           <Route path="/library" element={<LibraryPage />} />
+          <Route path="/library/new" element={<ExerciseEditorPage />} />
           <Route path="/library/:id" element={<ExerciseDetailPage />} />
+          <Route path="/library/:id/edit" element={<ExerciseEditorPage />} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          {RigGallery && <Route path="/dev/rig" element={<Suspense><RigGallery /></Suspense>} />}
           <Route path="*" element={<Navigate to="/library" replace />} />
         </Routes>
       </main>

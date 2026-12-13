@@ -1,3 +1,5 @@
+import { useSettings } from '../../data/hooks';
+import { SEC_PER_REP } from '../../domain/summary/summary';
 import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
 import { elapsedMs, isPaused, phaseLengthMs, progress, remainingMs, type PlayerState } from '../../domain/clock/playerClock';
 import type { Circuit, Exercise, Phase, Timeline } from '../../domain/types';
@@ -53,6 +55,7 @@ interface Props {
 }
 
 export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: Props) {
+  const settings = useSettings();
   const p = timeline.phases[state.phaseIndex];
   const paused = isPaused(state);
   const color = COLORS[p.kind];
@@ -106,7 +109,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
       <button className="flex min-h-0 flex-1 flex-col items-center px-4" onClick={actions.togglePause} aria-label={paused ? t.player.play : t.player.pause}>
         {isRest && ex && <div className="mt-1 text-sm font-semibold uppercase tracking-wide text-muted">{state.phaseIndex === 0 ? t.player.firstUp : t.player.nextUp}</div>}
         <div className={`min-h-0 w-full flex-1 ${isRest ? 'opacity-80' : ''}`}>
-          {ex && <ExerciseAnimation exercise={ex} paused={paused} className="mx-auto h-full max-h-full w-auto" />}
+          {ex && <ExerciseAnimation exercise={ex} paused={paused} speed={settings?.animationSpeed ?? 1} periodSec={settings?.syncAnimationToTempo && shown?.style === 'reps' ? SEC_PER_REP : undefined} className="mx-auto h-full max-h-full w-auto" />}
         </div>
         {shown?.style === 'amrap' ? (
           <div className="w-full text-left">
