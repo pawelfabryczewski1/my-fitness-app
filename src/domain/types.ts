@@ -240,4 +240,6 @@ export interface Settings {
   syncAnimationToTempo: boolean;
   onlyAvailableEquipment: boolean;
   seedVersion: number;
+  /** Ready-made circuits already added once (never re-added after you delete one). */
+  presetsAdded?: string[];
 }

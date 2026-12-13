@@ -2,7 +2,7 @@ import type { Block, BlockFormat, Circuit, CircuitExercise } from '../types';
 import { createBlock, createCircuit, createCircuitExercise, type ExerciseDefaults } from '../circuit/factory';
 
 type Item = { id: string } & Partial<Pick<CircuitExercise, 'mode' | 'durationSec' | 'reps'>>;
-interface BlockSpec {
+export interface BlockSpec {
   kind?: Block['kind'];
   name?: string;
   rounds: number;
@@ -17,6 +17,7 @@ export interface TemplateDef {
   summary: string;
   tags: string[];
   restBetweenBlocksSec?: number;
+  getReadySec?: number;
   blocks: BlockSpec[];
 }
 
@@ -32,7 +33,7 @@ const COOLDOWN: BlockSpec = {
   items: [t('standing-hamstring-stretch', 30), t('hip-flexor-stretch', 30), t('childs-pose', 45)],
 };
 
-export const TEMPLATES: TemplateDef[] = [
+export const BASE_TEMPLATES: TemplateDef[] = [
   {
     key: 'tabata', name: 'Tabata', summary: '20 s work / 10 s rest × 8 intervals, 2 moves alternating, 4 minutes', tags: ['Finisher'],
     blocks: [{ rounds: 4, restBetweenExercisesSec: 10, restBetweenRoundsSec: 10, format: { type: 'tabata' }, items: [t('jump-squat', 20), t('mountain-climber', 20)] }],
@@ -91,6 +92,7 @@ export function circuitFromTemplate(def: TemplateDef, lookup: (id: string) => Ex
   c.templateKey = def.key;
   c.tags = [...def.tags];
   if (def.restBetweenBlocksSec !== undefined) c.restBetweenBlocksSec = def.restBetweenBlocksSec;
+  if (def.getReadySec !== undefined) c.getReadySec = def.getReadySec;
   c.blocks = def.blocks.map((spec) => {
     const kind = spec.kind ?? 'main';
     if (kind === 'main') n += 1;
@@ -108,3 +110,6 @@ export function circuitFromTemplate(def: TemplateDef, lookup: (id: string) => Ex
   });
   return c;
 }
+
+import { PRESET_TEMPLATES } from './presets';
+export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...PRESET_TEMPLATES];

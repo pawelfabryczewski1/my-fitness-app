@@ -8,6 +8,7 @@ import { App } from './app/App';
 import { db } from './data/db';
 import { ensureSeeded } from './data/seed/seedDb';
 import { liveQuery } from 'dexie';
+import { ensurePresetCircuits } from './data/seed/presetCircuits';
 import { installTapUnlock, setCueAudioMode } from './cues/audio';
 import { unlockSpeech } from './cues/speech';
 import { setMuscleLabels } from './ui/labels';
@@ -16,6 +17,7 @@ startUpdateChecks();
 
 async function start() {
   await ensureSeeded(db);
+  await ensurePresetCircuits(db).catch((e) => console.error('ready-made circuits', e));
   liveQuery(() => db.settings.get('settings')).subscribe((st) => setCueAudioMode(st?.cueAudioMode ?? 'mix'));
   installTapUnlock(unlockSpeech);
   liveQuery(() => db.categories.where('group').equals('muscle').toArray()).subscribe((cs) => setMuscleLabels(new Map(cs.filter((c) => !c.deletedAt).map((c) => [categoryValue(c), c.label]))));
