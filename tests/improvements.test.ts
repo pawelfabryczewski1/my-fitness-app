@@ -177,3 +177,15 @@ describe('kettlebell list', () => {
     expect(find('kettlebell farmers walk')?.id).toBe('ex_farmer-carry');
   });
 });
+
+describe('split preparation list', () => {
+  it('30 lines: 15 already existed and got tagged, 15 new; static moves are cool-down, dynamic are warm-up', () => {
+    const sp = EXERCISE_SEEDS.filter((x) => x.categoryKeys.includes('splits'));
+    expect(sp).toHaveLength(30);
+    expect(sp.every((x) => x.categoryKeys.includes('mobility'))).toBe(true);
+    const find = (q: string) => EXERCISE_SEEDS.find((x) => x.aliases.includes(q));
+    expect(find('full split hold')?.id).toBe('ex_front-split-hold');
+    expect(find('dynamic frog rock')?.id).toBe('ex_frog-stretch');
+    expect(EXERCISE_SEEDS.find((x) => x.id === 'ex_dynamic-hamstring-kicks')?.categoryKeys).toContain('warmup');
+  });
+});
