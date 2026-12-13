@@ -1,3 +1,4 @@
+import { LastPerformanceContext, useLastPerformanceMap } from '../../data/lastPerformance';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { db } from '../../data/db';
@@ -15,6 +16,7 @@ import { SummaryBar } from './SummaryBar';
 import { t } from '../../i18n/en';
 
 export function BuilderPage() {
+  const lastPerf = useLastPerformanceMap();
   const { id } = useParams();
   const navigate = useNavigate();
   const exMap = useExerciseMap();
@@ -77,6 +79,7 @@ export function BuilderPage() {
   };
 
   return (
+    <LastPerformanceContext.Provider value={lastPerf}>
     <div className="flex h-full flex-col">
       <header className="pt-safe flex items-center gap-1 border-b border-line bg-bg px-2 pb-2">
         <button onClick={() => { flush(); navigate('/workouts'); }} className="min-h-12 shrink-0 px-2 text-lg text-accent">‹ {t.builder.back}</button>
@@ -169,5 +172,6 @@ export function BuilderPage() {
           onConfirm={async () => { pending.current = null; await circuitsRepo.remove(circuit.id); navigate('/workouts', { replace: true }); }} />
       )}
     </div>
+    </LastPerformanceContext.Provider>
   );
 }

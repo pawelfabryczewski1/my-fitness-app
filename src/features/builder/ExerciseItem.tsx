@@ -1,3 +1,5 @@
+import { useLastPerformance } from '../../data/lastPerformance';
+import { formatLast } from '../../domain/history/stats';
 import { useState } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -17,6 +19,7 @@ interface Props {
 export function ExerciseItem({ item, exercise, onChange, onRemove }: Props) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: item.id });
   const [open, setOpen] = useState(false);
+  const lastText = formatLast(useLastPerformance(item.exerciseId));
   const style = { transform: CSS.Transform.toString(transform), transition, zIndex: isDragging ? 20 : undefined };
 
   const setMode = (mode: CircuitExercise['mode']) =>
@@ -42,6 +45,7 @@ export function ExerciseItem({ item, exercise, onChange, onRemove }: Props) {
             {item.weightKg ? ` · ${item.weightKg} kg` : ''}
             {item.notes ? ` · ${item.notes}` : ''}
           </div>
+          {lastText && <div className="truncate text-sm text-rest">{t.history.last(lastText)}</div>}
         </button>
         <button onClick={() => setOpen((o) => !o)} className="flex size-12 shrink-0 items-center justify-center text-xl text-muted" aria-label="Edit">{open ? '▴' : '▾'}</button>
       </div>

@@ -44,8 +44,13 @@
 - [ ] Pawel to check: do the animations read well at 1 to 2 m? Flag any that look wrong
 - [ ] Later: a few floor and seated stretches (90/90, butterfly, figure 4) could be clearer
 
-## M5 History and polish
-- [ ] History list, calendar and streak, last kg/reps hints, full backup, polish
+## M5 History and polish (done)
+- [x] History list and workout detail (sets, kg × reps, volume, effort, notes, repeat, delete)
+- [x] Month calendar, week streak, this week / this month totals
+- [x] "Last time" kg × reps in the builder and the player
+- [x] Full backup and restore in Settings
+- [x] Update banner instead of surprise reloads
+- [ ] Later: charts per exercise (weight over time), personal records list
 
 ## Backlog (not v1)
 - [ ] Cues over Spotify: confirm beeps mix with music in Mix mode; replace speech with recorded phrases that mix (speech pauses music on iPhone)

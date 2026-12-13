@@ -1,3 +1,5 @@
+import { useLastPerformanceMap } from '../../data/lastPerformance';
+import { formatLast } from '../../domain/history/stats';
 import { useSettings } from '../../data/hooks';
 import { SEC_PER_REP } from '../../domain/summary/summary';
 import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
@@ -56,6 +58,7 @@ interface Props {
 
 export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: Props) {
   const settings = useSettings();
+  const lastPerf = useLastPerformanceMap();
   const p = timeline.phases[state.phaseIndex];
   const paused = isPaused(state);
   const color = COLORS[p.kind];
@@ -85,6 +88,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
 
   const doseText = shown?.style === 'amrap' ? '' : shown?.durationMs != null && shown.style !== 'emom' ? `${Math.round(shown.durationMs / 1000)} s` : shown?.targetReps ? t.player.reps(shown.targetReps) : '';
   const kgText = shown?.weightKg ? ` @ ${shown.weightKg} kg` : '';
+  const lastText = shown?.style === 'reps' && shown.exerciseId ? formatLast(lastPerf.get(shown.exerciseId)) : undefined;
 
   return (
     <div className="pt-safe pb-safe flex h-full flex-col select-none" style={{ background: isRest && p.kind !== 'getReady' ? 'color-mix(in srgb, var(--color-rest) 14%, var(--color-bg))' : undefined }}>
@@ -122,6 +126,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
           <>
             <div className="w-full text-center text-[clamp(28px,8vw,44px)] font-black leading-tight">{ex?.name}</div>
             <div className="text-xl font-semibold text-muted">{doseText}{kgText}</div>
+            {lastText && <div className="text-[17px] font-semibold text-rest">{t.history.lastTime(lastText)}</div>}
             {!isRest && ex?.formCues[0] && <div className="mt-1 text-center text-[17px] text-muted">{ex.formCues.slice(0, 2).join(' · ')}</div>}
             {!isRest && cx?.notes && <div className="text-center text-[15px] text-ready">{cx.notes}</div>}
           </>

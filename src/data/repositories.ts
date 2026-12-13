@@ -146,4 +146,10 @@ export const sessionsRepo = {
       for (const id of used) await db.exercises.update(id, { lastUsedAt: s.endedAt });
     });
   },
+  async update(id: string, patch: Partial<Pick<WorkoutSession, 'rpe' | 'notes'>>) {
+    await db.sessions.update(id, { ...patch, updatedAt: Date.now() });
+  },
+  async remove(id: string) {
+    await db.sessions.update(id, { deletedAt: Date.now(), updatedAt: Date.now() });
+  },
 };

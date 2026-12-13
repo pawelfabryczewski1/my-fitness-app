@@ -1,0 +1,83 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useCircuit, useExerciseMap, useSession } from '../../data/hooks';
+import { sessionsRepo } from '../../data/repositories';
+import { byExercise, completed, volume } from '../../domain/history/stats';
+import { formatDuration } from '../../domain/summary/summary';
+import { ConfirmDialog } from '../../ui/Sheet';
+import { t } from '../../i18n/en';
+
+const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+export function HistoryDetailPage() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const s = useSession(id);
+  const exMap = useExerciseMap();
+  const circuit = useCircuit(s?.circuitId);
+  const [notes, setNotes] = useState('');
+  const [confirm, setConfirm] = useState(false);
+  useEffect(() => { if (s) setNotes(s.notes ?? ''); }, [s?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (s === undefined && id) return <div className="p-6 text-muted">…</div>;
+  if (!s || s.deletedAt) return <div className="p-6">—</div>;
+  const vol = Math.round(volume(s.sets));
+  const canRepeat = circuit && !circuit.deletedAt;
+
+  return (
+    <div className="h-full overflow-y-auto pb-10">
+      <header className="pt-safe sticky top-0 z-10 bg-bg/95 px-2 pb-2 backdrop-blur">
+        <button onClick={() => navigate('/history')} className="min-h-12 px-3 text-lg text-accent">‹ {t.history.back}</button>
+      </header>
+      <div className="px-4">
+        <h1 className="text-3xl font-bold leading-tight">{s.circuitSnapshot?.name}</h1>
+        <p className="mt-1 text-muted">{fmt.format(s.startedAt)}</p>
+        <div className="mt-3 flex flex-wrap gap-2 text-sm">
+          <span className="rounded-md bg-surface-2 px-2 py-1 font-semibold">{formatDuration(s.activeDurationMs / 1000)}</span>
+          <span className="rounded-md bg-surface-2 px-2 py-1 font-semibold">{t.history.sets(completed(s.sets).length)}</span>
+          {vol > 0 && <span className="rounded-md bg-surface-2 px-2 py-1 font-semibold">{t.history.volume(vol)}</span>}
+          {s.endedEarly && <span className="rounded-md bg-surface px-2 py-1 text-muted">{t.history.endedEarly}</span>}
+        </div>
+
+        <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.rpe}</h2>
+        <div className="grid grid-cols-10 gap-1">
+          {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+            <button key={n} onClick={() => sessionsRepo.update(s.id, { rpe: s.rpe === n ? undefined : n })}
+              className={`min-h-11 rounded-lg font-semibold ${s.rpe === n ? 'bg-accent text-black' : 'bg-surface-2'}`}>{n}</button>
+          ))}
+        </div>
+
+        <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.exercises}</h2>
+        <ul className="space-y-2">
+          {byExercise(s).map((line) => (
+            <li key={line.exerciseId} className="rounded-2xl bg-surface p-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[17px] font-semibold">{exMap?.get(line.exerciseId)?.name ?? '—'}</span>
+                {line.skipped > 0 && <span className="text-sm text-muted">{t.history.skipped(line.skipped)}</span>}
+              </div>
+              <div className="mt-1 flex flex-wrap gap-1.5">
+                {line.sets.filter((x) => x.status === 'completed').map((x, i) => (
+                  <span key={i} className="rounded-md bg-surface-2 px-2 py-0.5 text-sm tabular-nums">
+                    {x.side && x.side !== 'both' ? `${x.side === 'left' ? 'L' : 'R'} ` : ''}
+                    {x.weightKg ? `${x.weightKg} kg × ` : ''}{x.reps ? `${x.reps}` : x.actualDurationMs ? `${Math.round(x.actualDurationMs / 1000)} s` : '✓'}
+                  </span>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.notes}</h2>
+        <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => sessionsRepo.update(s.id, { notes: notes.trim() || undefined })}
+          className="w-full rounded-xl border border-line bg-surface p-3 text-[17px] outline-none focus:border-accent" />
+
+        {canRepeat
+          ? <button onClick={() => navigate(`/circuits/${circuit.id}/play`)} className="mt-6 min-h-14 w-full rounded-2xl bg-done text-lg font-bold text-black">▶ {t.history.repeat}</button>
+          : <p className="mt-6 text-sm text-muted">{t.history.circuitGone}</p>}
+        <button onClick={() => setConfirm(true)} className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold text-red-400">{t.history.delete}</button>
+      </div>
+      {confirm && <ConfirmDialog title={t.history.deleteTitle} body={t.history.deleteBody} confirmLabel={t.history.delete}
+        onCancel={() => setConfirm(false)} onConfirm={async () => { await sessionsRepo.remove(s.id); navigate('/history', { replace: true }); }} />}
+    </div>
+  );
+}

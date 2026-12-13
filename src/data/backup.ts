@@ -1,0 +1,60 @@
+import { db } from './db';
+import { ensureSeeded } from './seed/seedDb';
+import { blobToDataUrl, dataUrlToBlob } from '../domain/exercise/libraryFile';
+import type { Circuit, Equipment, Exercise, Folder, MediaAsset, Settings, WorkoutSession } from '../domain/types';
+
+/** Everything on the phone in one file. Versioned so later builds can read old backups. */
+export interface BackupFile {
+  app: 'my-fitness-app';
+  kind: 'backup';
+  version: 1;
+  exportedAt: string;
+  exercises: Exercise[];
+  equipment: Equipment[];
+  circuits: Circuit[];
+  folders: Folder[];
+  sessions: WorkoutSession[];
+  settings: Settings[];
+  media: (Omit<MediaAsset, 'blob'> & { dataUrl: string })[];
+}
+
+export function isBackupFile(x: unknown): x is BackupFile {
+  const f = x as BackupFile;
+  return !!f && f.app === 'my-fitness-app' && f.kind === 'backup' && f.version === 1
+    && ['exercises', 'equipment', 'circuits', 'folders', 'sessions', 'settings', 'media'].every((k) => Array.isArray((f as unknown as Record<string, unknown>)[k]));
+}
+
+export async function createBackup(): Promise<BackupFile> {
+  const media = await db.media.toArray();
+  return {
+    app: 'my-fitness-app',
+    kind: 'backup',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    exercises: await db.exercises.toArray(),
+    equipment: await db.equipment.toArray(),
+    circuits: await db.circuits.toArray(),
+    folders: await db.folders.toArray(),
+    sessions: await db.sessions.toArray(),
+    settings: await db.settings.toArray(),
+    media: await Promise.all(media.map(async ({ blob, ...rest }) => ({ ...rest, dataUrl: await blobToDataUrl(blob) }))),
+  };
+}
+
+/** Replaces everything on this phone with the backup, then tops up built-in data. */
+export async function restoreBackup(data: unknown): Promise<{ circuits: number; sessions: number }> {
+  if (!isBackupFile(data)) throw new Error('not a backup file');
+  const media: MediaAsset[] = data.media.map(({ dataUrl, ...rest }) => ({ ...rest, blob: dataUrlToBlob(dataUrl) }));
+  await db.transaction('rw', [db.exercises, db.equipment, db.circuits, db.folders, db.sessions, db.settings, db.media], async () => {
+    await Promise.all([db.exercises.clear(), db.equipment.clear(), db.circuits.clear(), db.folders.clear(), db.sessions.clear(), db.settings.clear(), db.media.clear()]);
+    await db.exercises.bulkPut(data.exercises);
+    await db.equipment.bulkPut(data.equipment);
+    await db.circuits.bulkPut(data.circuits);
+    await db.folders.bulkPut(data.folders);
+    await db.sessions.bulkPut(data.sessions);
+    await db.settings.bulkPut(data.settings);
+    await db.media.bulkPut(media);
+  });
+  await ensureSeeded(db);
+  return { circuits: data.circuits.filter((c) => !c.deletedAt).length, sessions: data.sessions.filter((s) => !s.deletedAt).length };
+}

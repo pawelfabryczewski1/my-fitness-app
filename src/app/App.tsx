@@ -7,8 +7,10 @@ import { WorkoutsPage } from '../features/workouts/WorkoutsPage';
 import { BuilderPage } from '../features/builder/BuilderPage';
 import { PlayerPage } from '../features/player/PlayerPage';
 import { HistoryPage } from '../features/history/HistoryPage';
+import { HistoryDetailPage } from '../features/history/HistoryDetailPage';
 import { lazy, Suspense } from 'react';
 import { t } from '../i18n/en';
+import { UpdateBanner } from './UpdateBanner';
 
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
@@ -35,11 +37,13 @@ export function App() {
           <Route path="/library/:id" element={<ExerciseDetailPage />} />
           <Route path="/library/:id/edit" element={<ExerciseEditorPage />} />
           <Route path="/history" element={<HistoryPage />} />
+          <Route path="/history/:id" element={<HistoryDetailPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           {RigGallery && <Route path="/dev/rig" element={<Suspense><RigGallery /></Suspense>} />}
           <Route path="*" element={<Navigate to="/library" replace />} />
         </Routes>
       </main>
+      {!inPlayer && <UpdateBanner />}
       {!inPlayer && <nav className="pb-safe grid grid-cols-4 border-t border-line bg-surface">
         {TABS.map((tab) => (
           <NavLink

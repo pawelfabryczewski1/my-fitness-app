@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { registerSW } from 'virtual:pwa-register';
+import { startUpdateChecks } from './app/updates';
 import './index.css';
 import { App } from './app/App';
 import { db } from './data/db';
@@ -10,7 +10,7 @@ import { liveQuery } from 'dexie';
 import { installTapUnlock, setCueAudioMode } from './cues/audio';
 import { unlockSpeech } from './cues/speech';
 
-registerSW({ immediate: true });
+startUpdateChecks();
 
 async function start() {
   await ensureSeeded(db);

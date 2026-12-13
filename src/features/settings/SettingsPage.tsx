@@ -7,6 +7,7 @@ import { speak, unlockSpeech, voiceStatus } from '../../cues/speech';
 import type { Equipment } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { LibraryTransfer } from './LibraryTransfer';
+import { BackupSection } from './BackupSection';
 
 function EquipmentRow({ item, usedBy }: { item: Equipment; usedBy: number }) {
   const [editing, setEditing] = useState(false);
@@ -160,6 +161,7 @@ export function SettingsPage() {
       )}
 
       <LibraryTransfer />
+      <BackupSection />
 
       <section className="px-4 pt-8">
         <h2 className="text-lg font-semibold">{t.settings.storage}</h2>

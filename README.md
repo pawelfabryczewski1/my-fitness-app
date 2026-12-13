@@ -13,7 +13,8 @@ Built as an installable web app (PWA) for iPhone.
 - **M4:** original animated stick figure with equipment for all 197 exercises, reduced-motion stills,
   animation speed and rep-tempo setting, your own exercises (new, edit, copy a built-in, delete) with your own
   photo/GIF/video and licence, library export/import.
-- Next: M5 history.
+- **M5:** history with calendar, week streak and totals, workout detail, "last time" kg × reps hints,
+  full backup and restore, update banner.
 
 ## Install on iPhone
 1. Open the app link in **Safari** (not Chrome).

@@ -18,3 +18,7 @@ export const useExerciseMap = () =>
   useLiveQuery(async () => new Map((await db.exercises.toArray()).map((e) => [e.id, e])), [], undefined);
 
 export const useSettings = () => useLiveQuery(() => db.settings.get('settings'), []);
+
+export const useSessions = () =>
+  useLiveQuery(async () => (await db.sessions.orderBy('startedAt').reverse().toArray()).filter((s) => !s.deletedAt), [], undefined);
+export const useSession = (id: string | undefined) => useLiveQuery(() => (id ? db.sessions.get(id) : undefined), [id]);
