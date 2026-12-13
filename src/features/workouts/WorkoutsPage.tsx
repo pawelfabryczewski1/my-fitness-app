@@ -65,7 +65,9 @@ export function WorkoutsPage() {
   const [showNew, setShowNew] = useState(false);
   const [showFolder, setShowFolder] = useState(false);
   const [folderName, setFolderName] = useState('');
-  const [folderId, setFolderId] = useState<string | 'all' | 'fav'>('all');
+  const [folderId, setFolderId] = useState<string | 'all' | 'fav' | 'none'>('all');
+  const [folderSheet, setFolderSheet] = useState<'rename' | 'delete' | null>(null);
+  const [renameTo, setRenameTo] = useState('');
   const [tag, setTag] = useState<string | null>(null);
 
   const eqByKey = useMemo(() => new Map((equipment ?? []).map((e) => [e.key, e])), [equipment]);
@@ -80,9 +82,9 @@ export function WorkoutsPage() {
     () =>
       (circuits ?? []).filter(
         (c) =>
-          (folderId === 'all' || (folderId === 'fav' ? c.isFavorite : c.folderId === folderId)) && (!tag || c.tags.includes(tag)),
+          (folderId === 'all' || (folderId === 'fav' ? c.isFavorite : folderId === 'none' ? !c.folderId || !(folders ?? []).some((f) => f.id === c.folderId) : c.folderId === folderId)) && (!tag || c.tags.includes(tag)),
       ),
-    [circuits, folderId, tag],
+    [circuits, folders, folderId, tag],
   );
 
   const createAndOpen = async (c: Circuit) => {
@@ -92,6 +94,9 @@ export function WorkoutsPage() {
   };
 
   if (!circuits || !folders || !exMap) return <div className="p-6 text-muted">Loading…</div>;
+
+  const activeFolder = folders.find((f) => f.id === folderId);
+  const inActive = activeFolder ? circuits.filter((c) => c.folderId === activeFolder.id).length : 0;
 
   const onDragEnd = async (e: DragEndEvent) => {
     setDragging(null);
@@ -117,12 +122,20 @@ export function WorkoutsPage() {
           {dragging ? null : <>
             <Chip active={folderId === 'all'} onClick={() => setFolderId('all')}>{t.workouts.all}</Chip>
             <Chip active={folderId === 'fav'} onClick={() => setFolderId('fav')}>★ {t.workouts.favorites}</Chip>
+            <DropTarget id="folder:none" active={folderId === 'none'} onClick={() => setFolderId('none')}>{t.builder.noFolder}</DropTarget>
             {folders.map((f) => (
               <DropTarget key={f.id} id={`folder:${f.id}`} active={folderId === f.id} onClick={() => setFolderId(f.id)}>{f.name}</DropTarget>
             ))}
             <Chip onClick={() => setShowFolder(true)}>{t.workouts.newFolder}</Chip>
           </>}
         </div>
+        {activeFolder && !dragging && (
+          <div className="mt-2 flex items-center gap-2">
+            <span className="min-w-0 flex-1 truncate text-sm text-muted">{t.workouts.folderInfo(activeFolder.name, inActive)}</span>
+            <button onClick={() => { setRenameTo(activeFolder.name); setFolderSheet('rename'); }} className="min-h-11 rounded-xl bg-surface-2 px-4 font-semibold">{t.workouts.renameFolder}</button>
+            <button onClick={() => setFolderSheet('delete')} className="min-h-11 rounded-xl bg-surface-2 px-4 font-semibold text-red-400">{t.workouts.deleteFolder}</button>
+          </div>
+        )}
         {dragging && (
           <div className="mt-1 rounded-2xl border-2 border-dashed border-accent p-3">
             <p className="mb-2 text-sm font-semibold text-accent">{t.workouts.dropOnFolder}</p>
@@ -189,6 +202,41 @@ export function WorkoutsPage() {
               className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-bg px-3" />
             <button disabled={!folderName.trim()} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-black disabled:opacity-40">{t.settings.add}</button>
           </form>
+        </Sheet>
+      )}
+      {activeFolder && folderSheet === 'rename' && (
+        <Sheet title={t.workouts.renameFolderTitle} onClose={() => setFolderSheet(null)}>
+          <form
+            className="flex gap-2 pb-4"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              await foldersRepo.rename(activeFolder.id, renameTo);
+              setFolderSheet(null);
+              setToast(t.workouts.folderRenamed(renameTo.trim()));
+            }}
+          >
+            <input autoFocus value={renameTo} onChange={(e) => setRenameTo(e.target.value)} placeholder={t.workouts.folderName}
+              className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-bg px-3" />
+            <button disabled={!renameTo.trim() || renameTo.trim() === activeFolder.name} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-black disabled:opacity-40">{t.workouts.renameSave}</button>
+          </form>
+        </Sheet>
+      )}
+      {activeFolder && folderSheet === 'delete' && (
+        <Sheet title={t.workouts.deleteFolderTitle(activeFolder.name)} onClose={() => setFolderSheet(null)}>
+          <p className="pb-4 text-muted">{t.workouts.deleteFolderBody(inActive)}</p>
+          <div className="grid grid-cols-2 gap-2 pb-4">
+            <button onClick={() => setFolderSheet(null)} className="min-h-12 rounded-xl bg-surface-2 font-semibold">{t.workouts.cancel}</button>
+            <button
+              onClick={async () => {
+                const name = activeFolder.name;
+                await foldersRepo.remove(activeFolder.id);
+                setFolderSheet(null);
+                setFolderId(inActive ? 'none' : 'all');
+                setToast(t.workouts.folderDeleted(name, inActive));
+              }}
+              className="min-h-12 rounded-xl bg-red-500 font-semibold text-white"
+            >{t.workouts.deleteFolder}</button>
+          </div>
         </Sheet>
       )}
       <DragOverlay dropAnimation={null}>

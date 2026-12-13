@@ -151,7 +151,7 @@ export const foldersRepo = {
   async remove(id: string) {
     await db.transaction('rw', db.folders, db.circuits, async () => {
       await db.folders.update(id, { deletedAt: Date.now(), updatedAt: Date.now() });
-      await db.circuits.where('folderId').equals(id).modify({ folderId: undefined });
+      await db.circuits.where('folderId').equals(id).modify((c) => { delete c.folderId; c.updatedAt = Date.now(); });
     });
   },
 };
