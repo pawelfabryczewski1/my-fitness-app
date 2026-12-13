@@ -161,17 +161,17 @@ export function BuilderPage() {
           <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); addTag(tagInput); }}>
             <input value={tagInput} onChange={(e) => setTagInput(e.target.value)} placeholder={t.builder.tagPlaceholder} aria-label={t.builder.addTag}
               className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-bg px-3 placeholder:text-muted" />
-            <button disabled={!tagInput.trim()} className="min-h-12 rounded-xl bg-accent px-4 font-semibold text-black disabled:opacity-40">{t.settings.add}</button>
+            <button disabled={!tagInput.trim()} className="min-h-12 rounded-xl bg-accent px-4 font-semibold text-on-accent disabled:opacity-40">{t.settings.add}</button>
           </form>
         </section>
 
         {circuit.isDraft ? (
-          <button onClick={save} className="min-h-16 w-full rounded-3xl bg-accent text-2xl font-black text-black">✓ {t.builder.save}</button>
+          <button onClick={save} className="min-h-16 w-full rounded-3xl bg-accent text-2xl font-black text-on-accent">✓ {t.builder.save}</button>
         ) : (
           <>
             {justSaved && <p className="text-center font-semibold text-done" role="status">✓ {t.builder.saved}</p>}
             <button onClick={() => { flush(); navigate(`/circuits/${circuit.id}/play`); }} disabled={!summary?.exerciseCount}
-              className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-black disabled:opacity-40">▶ {t.player.start}</button>
+              className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-on-done disabled:opacity-40">▶ {t.player.start}</button>
             <p className="text-center text-sm text-muted">{t.builder.autosaved}</p>
           </>
         )}
@@ -199,14 +199,14 @@ export function BuilderPage() {
       )}
 
       {leaveDraft && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 px-6" role="alertdialog" aria-modal="true" aria-label={t.builder.leaveTitle}>
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-scrim/70 px-6" role="alertdialog" aria-modal="true" aria-label={t.builder.leaveTitle}>
           <div className="w-full max-w-sm rounded-3xl bg-surface p-5">
             <h2 className="text-xl font-bold">{t.builder.leaveTitle}</h2>
             <p className="mt-2 text-muted">{t.builder.leaveBody}</p>
             <div className="mt-5 grid gap-3">
-              <button onClick={async () => { await save(); navigate('/workouts'); }} className="min-h-14 rounded-2xl bg-accent font-bold text-black">{t.builder.save}</button>
+              <button onClick={async () => { await save(); navigate('/workouts'); }} className="min-h-14 rounded-2xl bg-accent font-bold text-on-accent">{t.builder.save}</button>
               <button onClick={async () => { pending.current = null; window.clearTimeout(saveTimer.current); await db.circuits.delete(circuit.id); navigate('/workouts', { replace: true }); }}
-                className="min-h-14 rounded-2xl bg-surface-2 font-semibold text-red-400">{t.builder.discard}</button>
+                className="min-h-14 rounded-2xl bg-surface-2 font-semibold text-danger">{t.builder.discard}</button>
               <button onClick={() => setLeaveDraft(false)} className="min-h-12 rounded-2xl font-semibold text-muted">{t.builder.keepEditing}</button>
             </div>
           </div>

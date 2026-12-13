@@ -42,6 +42,12 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
 - `src/features` screens: library, settings, workouts, history.
 - `src/i18n/en.ts` every user-facing string (Polish later).
 
+## Themes and journeys
+
+- Themes: `src/theme/themes.ts` holds every colour as tokens; `npx vitest run tests/themes.test.ts` checks WCAG AA for all of them.
+- Journeys: `src/domain/journey/journey.ts` (progress maths, templates), screens in `src/features/journeys/`.
+- Manual test checklist: `docs/TEST-themes-journeys.md`.
+
 ## Adding exercises
 Add a line to one of `src/data/seed/exercises/*.ts` using the compact `e(...)` format documented in
 `build.ts`, then bump `SEED_VERSION` in `src/data/seed/exercises/index.ts`, and add its movement to

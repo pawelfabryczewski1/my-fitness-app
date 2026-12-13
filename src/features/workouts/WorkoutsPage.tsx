@@ -2,12 +2,14 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { DndContext, DragOverlay, PointerSensor, TouchSensor, pointerWithin, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { Link, useNavigate } from 'react-router-dom';
 import { db } from '../../data/db';
-import { useCircuits, useEquipment, useExerciseMap, useFolders } from '../../data/hooks';
-import { circuitsRepo, foldersRepo } from '../../data/repositories';
+import { useCircuits, useEquipment, useExerciseMap, useFolders, useJourneys } from '../../data/hooks';
+import { circuitsRepo, foldersRepo, journeysRepo } from '../../data/repositories';
+import { matchesJourneyFilter } from '../../domain/journey/journey';
+import { JourneyBadge } from '../journeys/parts';
 import { createCircuit } from '../../domain/circuit/factory';
 import { formatDuration, summarizeCircuit } from '../../domain/summary/summary';
 import { TEMPLATES, circuitFromTemplate } from '../../domain/templates/templates';
-import type { Circuit, Equipment, Exercise } from '../../domain/types';
+import type { Circuit, Equipment, Exercise, Journey } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
 import { Sheet, SheetButton } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
@@ -21,29 +23,32 @@ function DropTarget({ id, active, onClick, children }: { id: string; active?: bo
   );
 }
 
-function CircuitCard({ c, exMap, eqByKey }: { c: Circuit; exMap: Map<string, Exercise>; eqByKey: Map<string, Equipment> }) {
+function CircuitCard({ c, exMap, eqByKey, journeys, onAddToJourney }: { c: Circuit; exMap: Map<string, Exercise>; eqByKey: Map<string, Equipment>; journeys: Journey[]; onAddToJourney: () => void }) {
+  const mine = journeys.filter((j) => j.workoutIds.includes(c.id));
   const s = summarizeCircuit(c, (id) => exMap.get(id));
   const eq = s.equipmentKeys.map((k) => eqByKey.get(k)?.label ?? k);
   const { setNodeRef, attributes, listeners, isDragging } = useDraggable({ id: c.id });
   return (
     <li ref={setNodeRef} className={`relative ${isDragging ? 'opacity-30' : ''}`}>
       <button {...attributes} {...listeners} className="absolute top-0 left-0 z-10 flex h-full w-11 touch-none items-center justify-center text-2xl text-muted" aria-label={t.workouts.dragToFolder}>⠿</button>
-      <Link to={`/circuits/${c.id}`} className="block rounded-2xl border border-line bg-surface p-4 pr-14 pl-12 active:bg-surface-2">
-        <div className="text-xl font-bold leading-tight">{c.name || 'Untitled'}</div>
+      <Link to={`/circuits/${c.id}`} className="block rounded-2xl border border-line bg-surface p-4 pr-16 pl-12 active:bg-surface-2">
+        <div className="mr-12 text-xl font-bold leading-tight">{c.name || 'Untitled'}</div>
         <div className="mt-1 text-[15px] text-muted">
           {s.approximate ? t.builder.approx : ''}{formatDuration(s.totalSec)} · {t.workouts.exercises(s.exerciseCount)}
         </div>
         <div className="mt-1 truncate text-sm text-muted">{eq.length ? eq.join(' · ') : t.builder.bodyweightOnly}</div>
-        {c.tags.length > 0 && (
+        {(c.tags.length > 0 || mine.length > 0) && (
           <div className="mt-2 flex flex-wrap gap-1.5">
+            {mine.map((j) => <JourneyBadge key={j.id} j={j} />)}
             {c.tags.map((tag) => <span key={tag} className="rounded-md bg-surface-2 px-2 py-0.5 text-[13px]">{tag}</span>)}
           </div>
         )}
       </Link>
       {c.isDraft && <span className="absolute right-3 bottom-3 rounded-lg bg-ready/20 px-2 py-1 text-sm font-semibold text-ready">{t.builder.draft}</span>}
       {!c.isDraft && s.exerciseCount > 0 && (
-        <Link to={`/circuits/${c.id}/play`} className="absolute right-2 bottom-2 flex size-14 items-center justify-center rounded-full bg-done text-2xl text-black" aria-label={`${t.player.start} ${c.name}`}>▶</Link>
+        <Link to={`/circuits/${c.id}/play`} className="absolute right-2 bottom-2 flex size-14 items-center justify-center rounded-full bg-done text-2xl text-on-done" aria-label={`${t.player.start} ${c.name}`}>▶</Link>
       )}
+      <button onClick={onAddToJourney} className="absolute top-2 right-14 flex size-12 items-center justify-center rounded-xl text-[15px] font-bold text-muted" aria-label={`${t.journeys.addToJourney}: ${c.name}`}>◎+</button>
       <button
         onClick={() => circuitsRepo.toggleFavorite(c.id)}
         className={`absolute top-2 right-2 flex size-12 items-center justify-center text-2xl ${c.isFavorite ? 'text-accent' : 'text-muted'}`}
@@ -59,6 +64,11 @@ function CircuitCard({ c, exMap, eqByKey }: { c: Circuit; exMap: Map<string, Exe
 export function WorkoutsPage() {
   const circuits = useCircuits();
   const folders = useFolders();
+  const allJourneys = useJourneys();
+  const journeys = useMemo(() => (allJourneys ?? []).filter((j) => j.status !== 'archived'), [allJourneys]);
+  const [journeyFilter, setJourneyFilter] = useState<Set<string>>(new Set());
+  const [query, setQuery] = useState('');
+  const [journeyFor, setJourneyFor] = useState<Circuit | null>(null);
   const exMap = useExerciseMap();
   const equipment = useEquipment();
   const navigate = useNavigate();
@@ -82,9 +92,11 @@ export function WorkoutsPage() {
     () =>
       (circuits ?? []).filter(
         (c) =>
-          (folderId === 'all' || (folderId === 'fav' ? c.isFavorite : folderId === 'none' ? !c.folderId || !(folders ?? []).some((f) => f.id === c.folderId) : c.folderId === folderId)) && (!tag || c.tags.includes(tag)),
+          (folderId === 'all' || (folderId === 'fav' ? c.isFavorite : folderId === 'none' ? !c.folderId || !(folders ?? []).some((f) => f.id === c.folderId) : c.folderId === folderId)) && (!tag || c.tags.includes(tag))
+          && matchesJourneyFilter(c.id, journeyFilter, journeys)
+          && (!query.trim() || c.name.toLowerCase().includes(query.trim().toLowerCase())),
       ),
-    [circuits, folders, folderId, tag],
+    [circuits, folders, folderId, tag, journeyFilter, journeys, query],
   );
 
   const createAndOpen = async (c: Circuit) => {
@@ -116,7 +128,7 @@ export function WorkoutsPage() {
       <header className="pt-safe border-b border-line px-4 pb-3">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">{t.workouts.title}</h1>
-          <button onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-black">+ {t.workouts.new}</button>
+          <button onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {t.workouts.new}</button>
         </div>
         <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
           {dragging ? null : <>
@@ -133,7 +145,7 @@ export function WorkoutsPage() {
           <div className="mt-2 flex items-center gap-2">
             <span className="min-w-0 flex-1 truncate text-sm text-muted">{t.workouts.folderInfo(activeFolder.name, inActive)}</span>
             <button onClick={() => { setRenameTo(activeFolder.name); setFolderSheet('rename'); }} className="min-h-11 rounded-xl bg-surface-2 px-4 font-semibold">{t.workouts.renameFolder}</button>
-            <button onClick={() => setFolderSheet('delete')} className="min-h-11 rounded-xl bg-surface-2 px-4 font-semibold text-red-400">{t.workouts.deleteFolder}</button>
+            <button onClick={() => setFolderSheet('delete')} className="min-h-11 rounded-xl bg-surface-2 px-4 font-semibold text-danger">{t.workouts.deleteFolder}</button>
           </div>
         )}
         {dragging && (
@@ -145,6 +157,19 @@ export function WorkoutsPage() {
               {folders.map((f) => <DropTarget key={f.id} id={`folder:${f.id}`}>{f.name}</DropTarget>)}
             </div>
           </div>
+        )}
+        {journeys.length > 0 && !dragging && (
+          <div className="-mx-4 mt-2 flex items-center gap-2 overflow-x-auto px-4 pb-1">
+            <span className="shrink-0 text-sm font-semibold text-muted">{t.journeys.filter}:</span>
+            {journeys.map((j) => (
+              <Chip key={j.id} active={journeyFilter.has(j.id)} onClick={() => setJourneyFilter((f) => { const n = new Set(f); if (n.has(j.id)) n.delete(j.id); else n.add(j.id); return n; })}>{j.icon} {j.name}</Chip>
+            ))}
+            <Chip active={journeyFilter.has('none')} onClick={() => setJourneyFilter((f) => { const n = new Set(f); if (n.has('none')) n.delete('none'); else n.add('none'); return n; })}>{t.journeys.noJourney}</Chip>
+          </div>
+        )}
+        {circuits.length > 5 && !dragging && (
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.journeys.search}
+            className="mt-2 h-11 w-full rounded-xl border border-line bg-bg px-3" />
         )}
         {allTags.length > 0 && (
           <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
@@ -161,7 +186,7 @@ export function WorkoutsPage() {
           <p className="py-8 text-center text-muted">{t.workouts.empty}</p>
         ) : (
           <ul className="space-y-3">
-            {visible.map((c) => <CircuitCard key={c.id} c={c} exMap={exMap} eqByKey={eqByKey} />)}
+            {visible.map((c) => <CircuitCard key={c.id} c={c} exMap={exMap} eqByKey={eqByKey} journeys={journeys} onAddToJourney={() => setJourneyFor(c)} />)}
           </ul>
         )}
       </div>
@@ -200,7 +225,7 @@ export function WorkoutsPage() {
           >
             <input autoFocus value={folderName} onChange={(e) => setFolderName(e.target.value)} placeholder={t.workouts.folderName}
               className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-bg px-3" />
-            <button disabled={!folderName.trim()} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-black disabled:opacity-40">{t.settings.add}</button>
+            <button disabled={!folderName.trim()} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-on-accent disabled:opacity-40">{t.settings.add}</button>
           </form>
         </Sheet>
       )}
@@ -217,7 +242,7 @@ export function WorkoutsPage() {
           >
             <input autoFocus value={renameTo} onChange={(e) => setRenameTo(e.target.value)} placeholder={t.workouts.folderName}
               className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-bg px-3" />
-            <button disabled={!renameTo.trim() || renameTo.trim() === activeFolder.name} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-black disabled:opacity-40">{t.workouts.renameSave}</button>
+            <button disabled={!renameTo.trim() || renameTo.trim() === activeFolder.name} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-on-accent disabled:opacity-40">{t.workouts.renameSave}</button>
           </form>
         </Sheet>
       )}
@@ -234,9 +259,28 @@ export function WorkoutsPage() {
                 setFolderId(inActive ? 'none' : 'all');
                 setToast(t.workouts.folderDeleted(name, inActive));
               }}
-              className="min-h-12 rounded-xl bg-red-500 font-semibold text-white"
+              className="min-h-12 rounded-xl bg-danger font-semibold text-on-danger"
             >{t.workouts.deleteFolder}</button>
           </div>
+        </Sheet>
+      )}
+      {journeyFor && (
+        <Sheet title={`${t.journeys.addToJourney}: ${journeyFor.name}`} onClose={() => setJourneyFor(null)}>
+          <p className="mb-3 text-muted">{journeys.length ? t.journeys.addToJourneyHint : t.journeys.noJourneysYet}</p>
+          <ul className="mb-4 space-y-2">
+            {journeys.map((j) => {
+              const on = j.workoutIds.includes(journeyFor.id);
+              return (
+                <li key={j.id}>
+                  <label className="flex min-h-14 items-center gap-3 rounded-2xl bg-surface-2 px-4">
+                    <input type="checkbox" className="size-6 accent-[var(--color-accent)]" checked={on} onChange={() => journeysRepo.toggleWorkout(j.id, journeyFor.id)} />
+                    <span className="text-xl" aria-hidden>{j.icon}</span>
+                    <span className="min-w-0 flex-1 truncate text-[17px] font-medium">{j.name}</span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
         </Sheet>
       )}
       <DragOverlay dropAnimation={null}>

@@ -7,7 +7,7 @@ export function Chip({ active, onClick, children }: { active?: boolean; onClick?
       onClick={onClick}
       aria-pressed={active}
       className={`shrink-0 whitespace-nowrap rounded-full border px-4 min-h-11 text-[15px] font-medium transition-colors ${
-        active ? 'border-accent bg-accent text-black' : 'border-line bg-surface text-text'
+        active ? 'border-accent bg-accent text-on-accent' : 'border-line bg-surface text-text'
       }`}
     >
       {children}

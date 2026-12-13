@@ -5,6 +5,10 @@ import { categoryKey } from '../domain/categories';
 import { duplicateExercise, newMediaAsset, uploadedAssetId, withUpload, withoutUploads } from '../domain/exercise/custom';
 import { duplicateCircuit } from '../domain/circuit/factory';
 import { slugify } from './seed/exercises/build';
+import type { Journey, JourneyStatus } from '../domain/types';
+import { createJourney, duplicateJourney, addDays, type JourneyTemplate } from '../domain/journey/journey';
+import { TEMPLATES, circuitFromTemplate } from '../domain/templates/templates';
+import { dayKey } from '../domain/history/stats';
 
 export const exercisesRepo = {
   async toggleFavorite(id: string) {
@@ -177,5 +181,75 @@ export const sessionsRepo = {
   },
   async remove(id: string) {
     await db.sessions.update(id, { deletedAt: Date.now(), updatedAt: Date.now() });
+  },
+};
+
+// ---------- journeys ----------
+
+const touch = async (id: string, patch: Partial<Journey>) => { await db.journeys.update(id, { ...patch, updatedAt: Date.now() }); };
+
+export const journeysRepo = {
+  async save(j: Journey) {
+    await db.journeys.put({ ...j, updatedAt: Date.now() });
+  },
+  async duplicate(id: string): Promise<Journey | undefined> {
+    const j = await db.journeys.get(id);
+    if (!j) return;
+    const copy = duplicateJourney(j);
+    await db.journeys.add(copy);
+    return copy;
+  },
+  /** Soft delete. Workouts and session history stay. */
+  async remove(id: string) { await touch(id, { deletedAt: Date.now() }); },
+  async setStatus(id: string, status: JourneyStatus) { await touch(id, { status }); },
+  async addWorkouts(id: string, circuitIds: string[]) {
+    const j = await db.journeys.get(id);
+    if (!j) return;
+    await touch(id, { workoutIds: [...j.workoutIds, ...circuitIds.filter((c) => !j.workoutIds.includes(c))] });
+  },
+  async removeWorkout(id: string, circuitId: string) {
+    const j = await db.journeys.get(id);
+    if (!j) return;
+    const perWeek = { ...j.perWeek };
+    delete perWeek[circuitId];
+    await touch(id, { workoutIds: j.workoutIds.filter((c) => c !== circuitId), perWeek });
+  },
+  async reorder(id: string, workoutIds: string[]) { await touch(id, { workoutIds }); },
+  async setPerWeek(id: string, circuitId: string, n: number) {
+    const j = await db.journeys.get(id);
+    if (j) await touch(id, { perWeek: { ...j.perWeek, [circuitId]: Math.max(0, Math.min(7, n)) } });
+  },
+  /** For "Add to journey" on a workout card. */
+  async toggleWorkout(id: string, circuitId: string) {
+    const j = await db.journeys.get(id);
+    if (!j) return;
+    if (j.workoutIds.includes(circuitId)) await journeysRepo.removeWorkout(id, circuitId);
+    else await journeysRepo.addWorkouts(id, [circuitId]);
+  },
+  /** Creates a journey from a starter template; reuses your ready-made workouts, or adds them if missing. */
+  async fromTemplate(tpl: JourneyTemplate, now = Date.now()): Promise<Journey> {
+    return db.transaction('rw', [db.journeys, db.circuits, db.exercises], async () => {
+      const circuits = (await db.circuits.toArray()).filter((c) => !c.deletedAt && !c.isDraft);
+      const exercises = new Map((await db.exercises.toArray()).map((e) => [e.id, e]));
+      const ids: string[] = [];
+      const perWeek: Record<string, number> = {};
+      for (const [i, w] of tpl.workouts.entries()) {
+        let c = circuits.find((x) => x.templateKey === w.templateKey);
+        if (!c) {
+          const def = TEMPLATES.find((d) => d.key === w.templateKey);
+          if (!def) continue;
+          c = circuitFromTemplate(def, (id) => exercises.get(id), now + i);
+          await db.circuits.add(c);
+          circuits.push(c);
+        }
+        ids.push(c.id);
+        perWeek[c.id] = w.perWeek;
+      }
+      const start = dayKey(now);
+      const j = createJourney({ name: tpl.name, objective: tpl.objective, goal: tpl.goal, color: tpl.color, icon: tpl.icon, target: tpl.target,
+        startDate: start, endDate: addDays(start, tpl.weeks * 7 - 1), workoutIds: ids, perWeek, templateKey: tpl.key }, now);
+      await db.journeys.add(j);
+      return j;
+    });
   },
 };

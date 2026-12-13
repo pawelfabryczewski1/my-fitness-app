@@ -43,7 +43,7 @@ export function HistoryDetailPage() {
         <div className="grid grid-cols-10 gap-1">
           {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
             <button key={n} onClick={() => sessionsRepo.update(s.id, { rpe: s.rpe === n ? undefined : n })}
-              className={`min-h-11 rounded-lg font-semibold ${s.rpe === n ? 'bg-accent text-black' : 'bg-surface-2'}`}>{n}</button>
+              className={`min-h-11 rounded-lg font-semibold ${s.rpe === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n}</button>
           ))}
         </div>
 
@@ -72,9 +72,9 @@ export function HistoryDetailPage() {
           className="w-full rounded-xl border border-line bg-surface p-3 text-[17px] outline-none focus:border-accent" />
 
         {canRepeat
-          ? <button onClick={() => navigate(`/circuits/${circuit.id}/play`)} className="mt-6 min-h-14 w-full rounded-2xl bg-done text-lg font-bold text-black">▶ {t.history.repeat}</button>
+          ? <button onClick={() => navigate(`/circuits/${circuit.id}/play`)} className="mt-6 min-h-14 w-full rounded-2xl bg-done text-lg font-bold text-on-done">▶ {t.history.repeat}</button>
           : <p className="mt-6 text-sm text-muted">{t.history.circuitGone}</p>}
-        <button onClick={() => setConfirm(true)} className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold text-red-400">{t.history.delete}</button>
+        <button onClick={() => setConfirm(true)} className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold text-danger">{t.history.delete}</button>
       </div>
       {confirm && <ConfirmDialog title={t.history.deleteTitle} body={t.history.deleteBody} confirmLabel={t.history.delete}
         onCancel={() => setConfirm(false)} onConfirm={async () => { await sessionsRepo.remove(s.id); navigate('/history', { replace: true }); }} />}

@@ -67,7 +67,7 @@ export function ExerciseDetailPage() {
           </button>
           <div className="flex gap-1">
             {SPEEDS.map((s) => (
-              <button key={s} onClick={() => setSpeed(s)} className={`min-h-12 min-w-14 rounded-xl font-semibold ${speed === s ? 'bg-accent text-black' : 'bg-surface-2'}`}>
+              <button key={s} onClick={() => setSpeed(s)} className={`min-h-12 min-w-14 rounded-xl font-semibold ${speed === s ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>
                 {s}x
               </button>
             ))}
@@ -90,7 +90,7 @@ export function ExerciseDetailPage() {
           {ex.secondaryMuscles.map((m) => <Tag key={m}>{muscleLabel(m)}</Tag>)}
         </div>
 
-        <button onClick={() => setAddOpen(true)} className="mt-5 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-black">
+        <button onClick={() => setAddOpen(true)} className="mt-5 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">
           + {t.detail.addToCircuit}
         </button>
         {addedTo && <p className="mt-2 text-center text-done" role="status">{t.detail.addedTo(addedTo)}</p>}
@@ -100,7 +100,7 @@ export function ExerciseDetailPage() {
             onClick={async () => { const copy = await exercisesRepo.duplicate(ex.id); if (copy) navigate(`/library/${copy.id}/edit`); }}
             className="min-h-12 rounded-xl bg-surface-2 font-semibold"
           >⧉ {t.detail.duplicate}</button>
-          {ex.isCustom && <button onClick={() => setConfirmDelete(true)} className="min-h-12 rounded-xl bg-surface-2 font-semibold text-red-400">{t.detail.delete}</button>}
+          {ex.isCustom && <button onClick={() => setConfirmDelete(true)} className="min-h-12 rounded-xl bg-surface-2 font-semibold text-danger">{t.detail.delete}</button>}
         </div>
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.steps}</h2>
@@ -115,7 +115,7 @@ export function ExerciseDetailPage() {
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.mistakes}</h2>
         <ul className="space-y-2 text-[17px]">
-          {ex.commonMistakes.map((s, i) => <li key={i} className="before:mr-2 before:text-red-400 before:content-['✕']">{s}</li>)}
+          {ex.commonMistakes.map((s, i) => <li key={i} className="before:mr-2 before:text-danger before:content-['✕']">{s}</li>)}
         </ul>
       </div>
 

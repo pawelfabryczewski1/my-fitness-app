@@ -53,7 +53,7 @@ export function ExerciseItem({ item, exercise, onChange, onRemove }: Props) {
         <div className="space-y-3 border-t border-line px-3 pt-3 pb-3">
           <div className="grid grid-cols-2 gap-2 rounded-xl bg-bg p-1">
             {(['time', 'reps'] as const).map((m) => (
-              <button key={m} onClick={() => setMode(m)} className={`min-h-11 rounded-lg font-semibold ${item.mode === m ? 'bg-accent text-black' : 'text-muted'}`}>
+              <button key={m} onClick={() => setMode(m)} className={`min-h-11 rounded-lg font-semibold ${item.mode === m ? 'bg-accent text-on-accent' : 'text-muted'}`}>
                 {m === 'time' ? t.builder.time : t.builder.reps}
               </button>
             ))}
@@ -73,7 +73,7 @@ export function ExerciseItem({ item, exercise, onChange, onRemove }: Props) {
           )}
           <input value={item.notes ?? ''} onChange={(e) => onChange({ ...item, notes: e.target.value || undefined })} placeholder={t.builder.notesPlaceholder}
             aria-label={t.builder.notes} className="h-12 w-full rounded-xl border border-line bg-bg px-3 placeholder:text-muted" />
-          <button onClick={onRemove} className="min-h-12 w-full rounded-xl text-red-400">{t.builder.remove}</button>
+          <button onClick={onRemove} className="min-h-12 w-full rounded-xl text-danger">{t.builder.remove}</button>
         </div>
       )}
     </li>

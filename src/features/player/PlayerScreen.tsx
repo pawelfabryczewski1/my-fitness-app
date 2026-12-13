@@ -97,7 +97,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
       <div className="px-4">
         <div className="flex items-center justify-between gap-2">
           <span className="truncate text-[15px] font-semibold text-muted">{progressText}</span>
-          <button onClick={actions.end} className="min-h-12 shrink-0 rounded-xl px-3 font-semibold text-red-400">{t.player.end}</button>
+          <button onClick={actions.end} className="min-h-12 shrink-0 rounded-xl px-3 font-semibold text-danger">{t.player.end}</button>
         </div>
         <div className="mt-1 h-2 overflow-hidden rounded-full bg-line">
           <div className="h-full rounded-full" style={{ width: `${progress(timeline, state, now) * 100}%`, background: color }} />
@@ -151,14 +151,14 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
           <div className="flex w-full flex-col items-center gap-2">
             <div className="text-[13vh] font-black leading-none tabular-nums">{p.targetReps ?? ''}<span className="text-[5vh] text-muted"> reps</span></div>
             <div className="text-lg text-muted tabular-nums">{formatClock(elapsedMs(state, now) + 999).padStart(1, '0')}{elapsedMs(state, now) < 60000 ? ' s' : ''}</div>
-            <button onClick={(e) => { e.stopPropagation(); actions.done(); }} className="min-h-24 w-full rounded-3xl bg-done text-4xl font-black text-black">✓ {t.player.done}</button>
+            <button onClick={(e) => { e.stopPropagation(); actions.done(); }} className="min-h-24 w-full rounded-3xl bg-done text-4xl font-black text-on-done">✓ {t.player.done}</button>
           </div>
         ) : (
           <>
             <RingClock fraction={len ? (rem ?? 0) / len : 0} color={color} label={formatClock(rem ?? 0)}
               caption={p.style === 'amrap' ? `${t.player.amrapRounds}: ${state.results[p.index]?.amrapRounds ?? 0}` : undefined} />
             {p.style === 'amrap' && (
-              <button onClick={(e) => { e.stopPropagation(); actions.amrapRound(1); }} className="min-h-24 rounded-3xl bg-accent px-5 text-2xl font-black text-black">{t.player.amrapAdd}</button>
+              <button onClick={(e) => { e.stopPropagation(); actions.amrapRound(1); }} className="min-h-24 rounded-3xl bg-accent px-5 text-2xl font-black text-on-accent">{t.player.amrapAdd}</button>
             )}
           </>
         )}

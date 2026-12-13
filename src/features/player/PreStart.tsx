@@ -13,26 +13,28 @@ interface Props {
   settings: Settings;
   onStart: () => void;
   onBack: () => void;
+  journeyName?: string;
 }
 
 function Toggle({ label, on, onChange, note }: { label: string; on: boolean; onChange: (v: boolean) => void; note?: string }) {
   return (
     <button onClick={() => onChange(!on)} aria-pressed={on}
-      className={`flex min-h-14 flex-1 flex-col items-center justify-center rounded-2xl px-2 font-semibold ${on ? 'bg-accent text-black' : 'bg-surface-2 text-muted'}`}>
+      className={`flex min-h-14 flex-1 flex-col items-center justify-center rounded-2xl px-2 font-semibold ${on ? 'bg-accent text-on-accent' : 'bg-surface-2 text-muted'}`}>
       {label}
       {note && <span className="text-[11px] font-normal">{note}</span>}
     </button>
   );
 }
 
-export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, onBack }: Props) {
+export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, onBack, journeyName }: Props) {
   const [checked, setChecked] = useState<string[]>([]);
   return (
     <div className="flex h-full flex-col">
       <header className="pt-safe flex items-center px-2 pb-2">
-        <button onClick={onBack} className="min-h-12 px-2 text-lg text-accent">‹ {t.builder.back}</button>
+        <button onClick={onBack} className="min-h-12 px-2 text-lg text-accent">‹ {journeyName ? t.journeys.back : t.builder.back}</button>
       </header>
       <div className="flex-1 overflow-y-auto px-4">
+        {journeyName && <div className="mb-1 text-[15px] font-semibold text-accent">{t.journeys.startedFrom(journeyName)}</div>}
         <h1 className="text-3xl font-black leading-tight">{circuit.name}</h1>
         <p className="mt-1 text-lg text-muted">
           {summary.approximate ? t.builder.approx : ''}{formatDuration(summary.totalSec)} · {t.workouts.exercises(summary.exerciseCount)}
@@ -49,7 +51,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
                 <li key={k}>
                   <button onClick={() => setChecked((c) => (on ? c.filter((x) => x !== k) : [...c, k]))} aria-pressed={on}
                     className="flex min-h-14 w-full items-center gap-3 rounded-2xl bg-surface px-4 text-left text-[17px]">
-                    <span className={`flex size-8 items-center justify-center rounded-lg border-2 ${on ? 'border-done bg-done text-black' : 'border-line'}`}>{on ? '✓' : ''}</span>
+                    <span className={`flex size-8 items-center justify-center rounded-lg border-2 ${on ? 'border-done bg-done text-on-done' : 'border-line'}`}>{on ? '✓' : ''}</span>
                     <span className={on ? 'text-muted line-through' : ''}>{eqByKey.get(k)?.label ?? k}</span>
                   </button>
                 </li>
@@ -85,12 +87,12 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
         <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface p-1">
           {(['animated', 'still', 'none'] as const).map((m) => (
             <button key={m} onClick={() => settingsRepo.update({ workoutPicture: m })}
-              className={`min-h-11 rounded-lg text-[15px] font-semibold ${(settings.workoutPicture ?? 'animated') === m ? 'bg-accent text-black' : 'text-muted'}`}>{t.settings.picture[m]}</button>
+              className={`min-h-11 rounded-lg text-[15px] font-semibold ${(settings.workoutPicture ?? 'animated') === m ? 'bg-accent text-on-accent' : 'text-muted'}`}>{t.settings.picture[m]}</button>
           ))}
         </div>
         {(settings.sound || settings.voice) && (settings.cueAudioMode ?? 'mix') === 'mix' && <p className="text-center text-sm text-muted">{t.player.silentHint}</p>}
         <button onClick={onStart} disabled={summary.exerciseCount === 0}
-          className="min-h-20 w-full rounded-3xl bg-done text-3xl font-black text-black disabled:opacity-40">▶ {t.player.start}</button>
+          className="min-h-20 w-full rounded-3xl bg-done text-3xl font-black text-on-done disabled:opacity-40">▶ {t.player.start}</button>
       </div>
     </div>
   );

@@ -68,7 +68,7 @@ export function CircuitTransfer() {
       </div>
       <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => doImport(e.target.files?.[0])} />
       {msg && (
-        <div role="status" className={`mt-2 ${msg.ok ? 'text-done' : 'rounded-xl border border-red-400/60 p-3 text-red-400'}`}>
+        <div role="status" className={`mt-2 ${msg.ok ? 'text-done' : 'rounded-xl border border-danger/60 p-3 text-danger'}`}>
           <p className={msg.ok ? '' : 'font-semibold'}>{msg.text}</p>
           {!msg.ok && msg.missing && (
             <>

@@ -102,12 +102,12 @@ export function ExerciseEditorPage() {
       <header className="pt-safe sticky top-0 z-10 flex items-center justify-between border-b border-line bg-bg/95 px-2 pb-2 backdrop-blur">
         <button onClick={() => navigate(-1)} className="min-h-12 px-3 text-lg text-muted">{t.editor.cancel}</button>
         <h1 className="text-lg font-bold">{id ? t.editor.editTitle : t.editor.newTitle}</h1>
-        <button onClick={save} className="min-h-12 rounded-xl bg-accent px-5 font-bold text-black">{t.editor.save}</button>
+        <button onClick={save} className="min-h-12 rounded-xl bg-accent px-5 font-bold text-on-accent">{t.editor.save}</button>
       </header>
 
       <div className="px-4">
         {errors.length > 0 && (
-          <ul className="mt-4 rounded-xl border border-red-500/50 bg-red-500/10 p-3 text-red-300" role="alert">
+          <ul className="mt-4 rounded-xl border border-danger/50 bg-danger/10 p-3 text-danger" role="alert">
             {errors.map((e) => <li key={e}>{t.editor.missing[e]}</li>)}
           </ul>
         )}
@@ -131,9 +131,9 @@ export function ExerciseEditorPage() {
             <input ref={fileRef} type="file" accept="image/*,video/*" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
             <div className="mt-3 grid grid-cols-2 gap-2">
               <button type="button" onClick={() => fileRef.current?.click()} className="min-h-12 rounded-xl bg-surface-2 font-semibold">{hasUpload ? t.editor.replaceFile : t.editor.chooseFile}</button>
-              {hasUpload && <button type="button" onClick={() => { setPending(null); setRemoveUpload(true); }} className="min-h-12 rounded-xl bg-surface-2 font-semibold text-red-400">{t.editor.removeFile}</button>}
+              {hasUpload && <button type="button" onClick={() => { setPending(null); setRemoveUpload(true); }} className="min-h-12 rounded-xl bg-surface-2 font-semibold text-danger">{t.editor.removeFile}</button>}
             </div>
-            {fileError && <p className="mt-2 text-red-400" role="alert">{fileError}</p>}
+            {fileError && <p className="mt-2 text-danger" role="alert">{fileError}</p>}
             {hasUpload && (
               <div className="mt-3 space-y-2">
                 <label className="block text-sm text-muted">{t.editor.license}
@@ -204,7 +204,7 @@ export function ExerciseEditorPage() {
         <Field label={t.editor.mistakes}>
           <textarea rows={3} className={area} value={text.mistakes} onChange={(e) => setText({ ...text, mistakes: e.target.value })} />
         </Field>
-        <button onClick={save} className="mt-8 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-black">{t.editor.save}</button>
+        <button onClick={save} className="mt-8 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.editor.save}</button>
       </div>
     </div>
   );

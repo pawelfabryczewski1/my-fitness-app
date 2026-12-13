@@ -6,13 +6,19 @@
   --color-surface-2: #1e252d;
   --color-line: #2a323c;
   --color-text: #f3f5f7;
-  --color-muted: #9aa5b1;
+  --color-muted: #a3adb8;
   --color-accent: #ff8a1f;      /* work */
-  --color-rest: #2f8cff;        /* rest */
+  --color-on-accent: #0b0d10;
+  --color-rest: #4b9dff;        /* rest */
   --color-ready: #ffd21f;       /* get ready */
   --color-done: #2fd27a;        /* done */
+  --color-on-done: #0b0d10;
+  --color-danger: #ff7a7a;
+  --color-on-danger: #0b0d10;
   --color-figure: #e6eaee;
   --color-floor: #3a4450;
+  --color-scrim: #000000;
+  /* Defaults = Midnight. The chosen theme overrides these at runtime (src/theme). */
 }
 
 html, body, #root { height: 100%; }

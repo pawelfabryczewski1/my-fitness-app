@@ -32,7 +32,7 @@ export function LibraryTransfer() {
         <button onClick={() => fileRef.current?.click()} className="min-h-12 rounded-xl bg-surface-2 font-semibold">{t.settings.importLibrary}</button>
       </div>
       <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => doImport(e.target.files?.[0])} />
-      {msg && <p className={`mt-2 ${msg.ok ? 'text-done' : 'text-red-400'}`} role="status">{msg.text}</p>}
+      {msg && <p className={`mt-2 ${msg.ok ? 'text-done' : 'text-danger'}`} role="status">{msg.text}</p>}
     </div>
   );
 }

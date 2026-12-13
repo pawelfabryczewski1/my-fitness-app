@@ -13,7 +13,7 @@ function Row({ item, usedBy }: { item: Category; usedBy: number }) {
       {editing ? (
         <form className="flex flex-1 gap-2" onSubmit={(e) => { e.preventDefault(); categoriesRepo.rename(item.id, label); setEditing(false); }}>
           <input autoFocus value={label} onChange={(e) => setLabel(e.target.value)} className="h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3" />
-          <button className="min-h-11 rounded-xl bg-accent px-4 font-semibold text-black">{t.settings.save}</button>
+          <button className="min-h-11 rounded-xl bg-accent px-4 font-semibold text-on-accent">{t.settings.save}</button>
         </form>
       ) : (
         <>
@@ -22,7 +22,7 @@ function Row({ item, usedBy }: { item: Category; usedBy: number }) {
             <div className="text-sm text-muted">{t.settings.usedBy(usedBy)}</div>
           </div>
           <button onClick={() => setEditing(true)} className="min-h-11 rounded-xl px-3 text-accent">{t.settings.rename}</button>
-          {item.isCustom && <button onClick={() => categoriesRepo.remove(item.id)} className="min-h-11 rounded-xl px-3 text-red-400">{t.settings.remove}</button>}
+          {item.isCustom && <button onClick={() => categoriesRepo.remove(item.id)} className="min-h-11 rounded-xl px-3 text-danger">{t.settings.remove}</button>}
         </>
       )}
     </li>
@@ -50,7 +50,7 @@ export function CategoryListEditor({ group, placeholder }: { group: CategoryGrou
       <form className="flex gap-2 px-4 pt-4" onSubmit={async (e) => { e.preventDefault(); await categoriesRepo.add(group, label); setLabel(''); }}>
         <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder={placeholder} aria-label={placeholder}
           className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 placeholder:text-muted" />
-        <button disabled={!label.trim()} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-black disabled:opacity-40">{t.settings.add}</button>
+        <button disabled={!label.trim()} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-on-accent disabled:opacity-40">{t.settings.add}</button>
       </form>
     </div>
   );

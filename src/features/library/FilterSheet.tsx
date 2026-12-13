@@ -56,7 +56,7 @@ export function FilterSheet({ categories, equipment, onClose, resultCount }: {
         </Section>
       </div>
       <div className="pb-safe border-t border-line px-4 pt-3">
-        <button className="min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-black" onClick={onClose}>
+        <button className="min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent" onClick={onClose}>
           {t.library.done} ({resultCount})
         </button>
       </div>

@@ -70,7 +70,7 @@ export function renderProps(kinds: PropKind[], s: Skeleton, view: View, clip: st
         if (clip === 'trxPike' || clip === 'trxTuck' || clip === 'bridgeWalkout') front.push(<line key="trx-f" x1={78} y1={3} x2={s.footN[0]} y2={s.footN[1]} stroke={metal} strokeWidth={1.1} />);
         break;
       case 'band':
-        front.push(<path key={k} d={`M${s.handN[0]} ${s.handN[1]} Q ${(s.handN[0] + s.footN[0]) / 2 + 4} ${(s.handN[1] + s.footN[1]) / 2} ${s.footN[0]} ${s.footN[1]}`} stroke="#3fb68b" strokeWidth={1.2} fill="none" />);
+        front.push(<path key={k} d={`M${s.handN[0]} ${s.handN[1]} Q ${(s.handN[0] + s.footN[0]) / 2 + 4} ${(s.handN[1] + s.footN[1]) / 2} ${s.footN[0]} ${s.footN[1]}`} stroke="var(--color-done)" strokeWidth={1.2} fill="none" />);
         break;
       case 'dumbbells':
         front.push(dumbbell(s.handN, 'dbN'), dumbbell(s.handF, 'dbF', 0.6));
@@ -93,7 +93,7 @@ export function renderProps(kinds: PropKind[], s: Skeleton, view: View, clip: st
         front.push(<circle key={k} cx={hands[0]} cy={hands[1]} r={5.5} fill="var(--color-surface-2)" stroke={metal} strokeWidth={1.4} />);
         break;
       case 'medball':
-        front.push(<circle key={k} cx={hands[0]} cy={hands[1] - 1} r={4.8} fill="#7a5cff" stroke="#bfb0ff" strokeWidth={0.8} />);
+        front.push(<circle key={k} cx={hands[0]} cy={hands[1] - 1} r={4.8} fill="var(--color-rest)" stroke="var(--color-figure)" strokeWidth={0.8} />);
         break;
       case 'rower':
         back.push(<g key={k} stroke={ink} strokeWidth={2.2} strokeLinecap="round" fill="none"><line x1={14} y1={FLOOR - 1} x2={84} y2={FLOOR - 1} /><circle cx={86} cy={FLOOR - 8} r={6} /></g>, seat(s.pelvis, 'rseat'));

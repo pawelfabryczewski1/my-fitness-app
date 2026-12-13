@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ulid } from 'ulid';
 import { unlockAudio } from '../../cues/audio';
 import { unlockSpeech } from '../../cues/speech';
 import { useWakeLock } from '../../cues/useWakeLock';
-import { useCircuit, useEquipment, useExerciseMap, useSettings } from '../../data/hooks';
+import { useCircuit, useEquipment, useExerciseMap, useJourney, useSettings } from '../../data/hooks';
 import { sessionsRepo } from '../../data/repositories';
 import * as clock from '../../domain/clock/playerClock';
 import type { PlayerEvent, PlayerState } from '../../domain/clock/playerClock';
@@ -30,6 +30,10 @@ interface Saved {
 export function PlayerPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  // Started from a journey: the session counts towards it.
+  const journeyId = useSearchParams()[0].get('journey') ?? undefined;
+  const journey = useJourney(journeyId);
+  const exitTo = journeyId ? `/journeys/${journeyId}` : '/workouts';
   const circuit = useCircuit(id);
   const exMap = useExerciseMap();
   const equipment = useEquipment();
@@ -137,7 +141,8 @@ export function PlayerPage() {
 
   if (!state) {
     return <PreStart circuit={circuit} summary={summary} exMap={exMap} eqByKey={eqByKey} settings={settings} onStart={start}
-      onBack={() => navigate(`/circuits/${circuit.id}`)} />;
+      journeyName={journey && !journey.deletedAt ? journey.name : undefined}
+      onBack={() => (journeyId ? navigate(exitTo) : navigate(`/circuits/${circuit.id}`))} />;
   }
 
   if (clock.isFinished(state)) {
@@ -155,16 +160,16 @@ export function PlayerPage() {
     return (
       <FinishScreen endedEarly={endedEarly} activeMs={clock.activeMs(state, now)} completed={completed} skipped={sets.length - completed}
         rounds={amrapRounds || (lastDone ? lastDone.round : 0)}
-        onDiscard={() => { localStorage.removeItem(SAVE_KEY); navigate('/workouts'); }}
+        onDiscard={() => { localStorage.removeItem(SAVE_KEY); navigate(exitTo); }}
         onSave={async (rpe, notes) => {
           const n = Date.now();
           const session: WorkoutSession = {
-            id: ulid(), circuitId: active.id, circuitSnapshot: active, startedAt: state.startedAt, endedAt: state.finishedAt ?? n,
+            id: ulid(), circuitId: active.id, journeyId: journey && !journey.deletedAt ? journey.id : undefined, circuitSnapshot: active, startedAt: state.startedAt, endedAt: state.finishedAt ?? n,
             activeDurationMs: clock.activeMs(state, n), endedEarly, sets, rpe, notes: notes.trim() || undefined, createdAt: n, updatedAt: n,
           };
           await sessionsRepo.save(session);
           localStorage.removeItem(SAVE_KEY);
-          navigate('/workouts');
+          navigate(exitTo);
         }} />
     );
   }

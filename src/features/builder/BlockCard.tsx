@@ -87,7 +87,7 @@ export function BlockCard({ block, exMap, canMoveUp, canMoveDown, onChange, onRe
 
       <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
         <button onClick={onAddExercises} className="min-h-14 rounded-2xl bg-accent/15 text-lg font-semibold text-accent">{t.builder.addExercises}</button>
-        <button onClick={onRemove} className="min-h-14 rounded-2xl px-4 text-red-400" aria-label={t.builder.removeBlock}>✕</button>
+        <button onClick={onRemove} className="min-h-14 rounded-2xl px-4 text-danger" aria-label={t.builder.removeBlock}>✕</button>
       </div>
     </section>
   );

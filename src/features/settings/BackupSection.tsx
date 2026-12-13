@@ -50,7 +50,7 @@ export function BackupSection() {
         <button onClick={() => fileRef.current?.click()} className="min-h-12 rounded-xl bg-surface-2 font-semibold">{t.backup.restore}</button>
       </div>
       <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
-      {msg && <p className={`mt-2 ${msg.ok ? 'text-done' : 'text-red-400'}`} role="status">{msg.text}</p>}
+      {msg && <p className={`mt-2 ${msg.ok ? 'text-done' : 'text-danger'}`} role="status">{msg.text}</p>}
       {pending !== null && (
         <ConfirmDialog title={t.backup.confirmTitle} body={t.backup.confirmBody} confirmLabel={t.backup.restore}
           onCancel={() => setPending(null)}

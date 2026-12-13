@@ -54,7 +54,7 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
                   <div className="truncate text-[17px] font-semibold">{ex.name}</div>
                   <div className="truncate text-sm text-muted">{ex.primaryMuscles.slice(0, 2).map(muscleLabel).join(', ')}</div>
                 </div>
-                <span className={`flex size-9 shrink-0 items-center justify-center rounded-full border-2 font-bold ${idx >= 0 ? 'border-accent bg-accent text-black' : 'border-line'}`}>
+                <span className={`flex size-9 shrink-0 items-center justify-center rounded-full border-2 font-bold ${idx >= 0 ? 'border-accent bg-accent text-on-accent' : 'border-line'}`}>
                   {idx >= 0 ? idx + 1 : ''}
                 </span>
               </button>
@@ -64,7 +64,7 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
       </ul>
       <div className="pb-safe border-t border-line px-4 pt-3">
         <button disabled={!selected.length} onClick={() => onAdd(selected.map((id) => exercises!.find((e) => e.id === id)!))}
-          className="min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-black disabled:opacity-40">
+          className="min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent disabled:opacity-40">
           {t.picker.add(selected.length)}
         </button>
       </div>

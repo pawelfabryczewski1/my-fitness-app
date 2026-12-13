@@ -34,14 +34,14 @@ export function FinishScreen({ endedEarly, activeMs, completed, skipped, rounds,
       <div className="grid grid-cols-5 gap-2">
         {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
           <button key={n} onClick={() => setRpe(rpe === n ? undefined : n)} aria-pressed={rpe === n}
-            className={`min-h-14 rounded-xl text-xl font-bold ${rpe === n ? 'bg-accent text-black' : 'bg-surface-2'}`}>{n}</button>
+            className={`min-h-14 rounded-xl text-xl font-bold ${rpe === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n}</button>
         ))}
       </div>
       <h2 className="mt-6 mb-2 font-semibold">{t.finish.notes}</h2>
       <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t.finish.notesPlaceholder} rows={3}
         className="w-full rounded-2xl border border-line bg-surface p-3 text-[17px] placeholder:text-muted" />
       <div className="mt-auto space-y-2 pt-6">
-        <button onClick={() => onSave(rpe, notes)} className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-black">{t.finish.save}</button>
+        <button onClick={() => onSave(rpe, notes)} className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-on-done">{t.finish.save}</button>
         <button onClick={onDiscard} className="min-h-12 w-full text-muted">{t.finish.discard}</button>
       </div>
     </div>

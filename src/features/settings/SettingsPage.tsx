@@ -11,6 +11,8 @@ import { t } from '../../i18n/en';
 import { LibraryTransfer } from './LibraryTransfer';
 import { CircuitTransfer } from './CircuitTransfer';
 import { BackupSection } from './BackupSection';
+import { ThemePicker } from './ThemePicker';
+import { themeById } from '../../theme/themes';
 
 function EquipmentRow({ item, usedBy }: { item: Equipment; usedBy: number }) {
   const [editing, setEditing] = useState(false);
@@ -36,7 +38,7 @@ function EquipmentRow({ item, usedBy }: { item: Equipment; usedBy: number }) {
           }}
         >
           <input autoFocus value={label} onChange={(e) => setLabel(e.target.value)} className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3" />
-          <button className="min-h-12 rounded-xl bg-accent px-4 font-semibold text-black">{t.settings.save}</button>
+          <button className="min-h-12 rounded-xl bg-accent px-4 font-semibold text-on-accent">{t.settings.save}</button>
         </form>
       ) : (
         <>
@@ -46,7 +48,7 @@ function EquipmentRow({ item, usedBy }: { item: Equipment; usedBy: number }) {
           </div>
           <button onClick={() => setEditing(true)} className="min-h-12 px-3 text-accent">{t.settings.rename}</button>
           {item.isCustom && (
-            <button onClick={() => equipmentRepo.remove(item.id)} className="min-h-12 px-3 text-red-400">{t.settings.remove}</button>
+            <button onClick={() => equipmentRepo.remove(item.id)} className="min-h-12 px-3 text-danger">{t.settings.remove}</button>
           )}
         </>
       )}
@@ -101,7 +103,7 @@ export function SettingsPage() {
             aria-label={t.settings.addEquipment}
             className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 placeholder:text-muted"
           />
-          <button disabled={!newLabel.trim()} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-black disabled:opacity-40">{t.settings.add}</button>
+          <button disabled={!newLabel.trim()} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-on-accent disabled:opacity-40">{t.settings.add}</button>
         </form>
       </Collapsible>
       <Collapsible id="regions" title={t.settings.bodyRegions} summary={count('bodyRegion')}>
@@ -115,6 +117,12 @@ export function SettingsPage() {
       </Collapsible>
 
       <h2 className="px-4 pt-6 pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{t.settings.app}</h2>
+
+      {settings && (
+        <Collapsible id="appearance" title={t.appearance.title} summary={themeById(settings.themeId).name}>
+          <ThemePicker current={settings.themeId} />
+        </Collapsible>
+      )}
 
       {settings && (
         <Collapsible id="cues" title={t.settings.cues} summary={[settings.sound && t.player.soundOn, settings.voice && t.player.voiceOn].filter(Boolean).join(' · ') || t.settings.off}>
@@ -134,7 +142,7 @@ export function SettingsPage() {
             <div className="flex gap-1">
               {([0, 3, 5] as const).map((n) => (
                 <button key={n} onClick={() => settingsRepo.update({ countdownBeeps: n })}
-                  className={`min-h-11 min-w-12 rounded-xl font-semibold ${settings.countdownBeeps === n ? 'bg-accent text-black' : 'bg-surface-2'}`}>{n === 0 ? t.settings.off : `${n} s`}</button>
+                  className={`min-h-11 min-w-12 rounded-xl font-semibold ${settings.countdownBeeps === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n === 0 ? t.settings.off : `${n} s`}</button>
               ))}
             </div>
           </div>
@@ -143,7 +151,7 @@ export function SettingsPage() {
             <div className="mt-2 grid grid-cols-2 gap-2">
               {(['mix', 'loud'] as const).map((m) => (
                 <button key={m} onClick={() => { settingsRepo.update({ cueAudioMode: m }); setCueAudioMode(m); unlockAudio(); }}
-                  className={`min-h-12 rounded-xl font-semibold ${(settings.cueAudioMode ?? 'mix') === m ? 'bg-accent text-black' : 'bg-surface-2'}`}>{m === 'mix' ? t.settings.cueModeMix : t.settings.cueModeLoud}</button>
+                  className={`min-h-12 rounded-xl font-semibold ${(settings.cueAudioMode ?? 'mix') === m ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{m === 'mix' ? t.settings.cueModeMix : t.settings.cueModeLoud}</button>
               ))}
             </div>
             <p className="mt-2 text-sm text-muted">{(settings.cueAudioMode ?? 'mix') === 'mix' ? t.settings.cueModeMixHelp : t.settings.cueModeLoudHelp}</p>
@@ -166,7 +174,7 @@ export function SettingsPage() {
             <div className="mt-2 grid grid-cols-3 gap-2">
               {(['animated', 'still', 'none'] as const).map((m) => (
                 <button key={m} onClick={() => settingsRepo.update({ workoutPicture: m })}
-                  className={`min-h-12 rounded-xl font-semibold ${(settings.workoutPicture ?? 'animated') === m ? 'bg-accent text-black' : 'bg-surface-2'}`}>{t.settings.picture[m]}</button>
+                  className={`min-h-12 rounded-xl font-semibold ${(settings.workoutPicture ?? 'animated') === m ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{t.settings.picture[m]}</button>
               ))}
             </div>
           </div>
@@ -175,7 +183,7 @@ export function SettingsPage() {
             <div className="flex gap-1">
               {[0.5, 0.75, 1, 1.5].map((n) => (
                 <button key={n} onClick={() => settingsRepo.update({ animationSpeed: n })}
-                  className={`min-h-11 min-w-12 rounded-xl font-semibold ${settings.animationSpeed === n ? 'bg-accent text-black' : 'bg-surface-2'}`}>{n}x</button>
+                  className={`min-h-11 min-w-12 rounded-xl font-semibold ${settings.animationSpeed === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n}x</button>
               ))}
             </div>
           </div>

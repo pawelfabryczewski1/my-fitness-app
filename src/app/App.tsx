@@ -8,6 +8,9 @@ import { BuilderPage } from '../features/builder/BuilderPage';
 import { PlayerPage } from '../features/player/PlayerPage';
 import { HistoryPage } from '../features/history/HistoryPage';
 import { HistoryDetailPage } from '../features/history/HistoryDetailPage';
+import { JourneysPage } from '../features/journeys/JourneysPage';
+import { JourneyDetailPage } from '../features/journeys/JourneyDetailPage';
+import { JourneyEditorPage } from '../features/journeys/JourneyEditorPage';
 import { lazy, Suspense } from 'react';
 import { t } from '../i18n/en';
 import { UpdateBanner } from './UpdateBanner';
@@ -16,6 +19,7 @@ const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery'))
 
 const TABS = [
   { to: '/workouts', label: t.tabs.workouts, icon: '▶' },
+  { to: '/journeys', label: t.tabs.journeys, icon: '◎' },
   { to: '/library', label: t.tabs.library, icon: '☰' },
   { to: '/history', label: t.tabs.history, icon: '◷' },
   { to: '/settings', label: t.tabs.settings, icon: '⚙' },
@@ -32,6 +36,10 @@ export function App() {
           <Route path="/workouts" element={<WorkoutsPage />} />
           <Route path="/circuits/:id" element={<BuilderPage />} />
           <Route path="/circuits/:id/play" element={<PlayerPage />} />
+          <Route path="/journeys" element={<JourneysPage />} />
+          <Route path="/journeys/new" element={<JourneyEditorPage />} />
+          <Route path="/journeys/:id" element={<JourneyDetailPage />} />
+          <Route path="/journeys/:id/edit" element={<JourneyEditorPage />} />
           <Route path="/library" element={<LibraryPage />} />
           <Route path="/library/new" element={<ExerciseEditorPage />} />
           <Route path="/library/:id" element={<ExerciseDetailPage />} />
@@ -44,7 +52,7 @@ export function App() {
         </Routes>
       </main>
       {!inPlayer && <UpdateBanner />}
-      {!inPlayer && <nav className="pb-safe grid grid-cols-4 border-t border-line bg-surface">
+      {!inPlayer && <nav className="pb-safe grid grid-cols-5 border-t border-line bg-surface">
         {TABS.map((tab) => (
           <NavLink
             key={tab.to}

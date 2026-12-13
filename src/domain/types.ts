@@ -212,6 +212,8 @@ export interface SetLog {
 
 export interface WorkoutSession extends SyncMeta {
   circuitId: ID;
+  /** Set when the workout was started from a journey; counts towards its progress. */
+  journeyId?: ID;
   circuitSnapshot: Circuit;
   startedAt: number;
   endedAt: number;
@@ -242,4 +244,30 @@ export interface Settings {
   seedVersion: number;
   /** Ready-made circuits already added once (never re-added after you delete one). */
   presetsAdded?: string[];
+  /** Colour theme id (src/theme/themes.ts). Missing = Midnight. */
+  themeId?: string;
+}
+
+// ---------- journeys ----------
+export type JourneyGoal = 'strength' | 'fatLoss' | 'endurance' | 'mobility' | 'skill' | 'custom';
+export type JourneyStatus = 'active' | 'paused' | 'completed' | 'archived';
+/** Theme colour token, so journey colours follow the theme and keep their contrast. */
+export type JourneyColor = 'accent' | 'rest' | 'ready' | 'done' | 'danger' | 'muted';
+export interface JourneyTarget { metric: string; value: number; unit?: string }
+
+export interface Journey extends SyncMeta {
+  name: string;
+  objective: string;
+  goal: JourneyGoal;
+  target?: JourneyTarget;
+  startDate: string; // YYYY-MM-DD, local
+  endDate?: string; // YYYY-MM-DD, inclusive; missing = open-ended
+  color: JourneyColor;
+  icon: string;
+  status: JourneyStatus;
+  /** Ordered. Many-to-many: a workout can be in several journeys. */
+  workoutIds: ID[];
+  /** Planned sessions per week for a workout; missing = 1. */
+  perWeek?: Record<ID, number>;
+  templateKey?: string;
 }

@@ -23,3 +23,7 @@ export const useSettings = () => useLiveQuery(() => db.settings.get('settings'),
 export const useSessions = () =>
   useLiveQuery(async () => (await db.sessions.orderBy('startedAt').reverse().toArray()).filter((s) => !s.deletedAt), [], undefined);
 export const useSession = (id: string | undefined) => useLiveQuery(() => (id ? db.sessions.get(id) : undefined), [id]);
+
+export const useJourneys = () =>
+  useLiveQuery(async () => (await db.journeys.orderBy('updatedAt').reverse().toArray()).filter((j) => !j.deletedAt), [], undefined);
+export const useJourney = (id: string | undefined) => useLiveQuery(() => (id ? db.journeys.get(id) : undefined), [id]);
