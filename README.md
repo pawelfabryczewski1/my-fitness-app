@@ -1,4 +1,6 @@
-# My Fitness App
+# LevelApp
+
+_Formerly "My Fitness App". Gym circuits & interval timer. Brand brief: [docs/brand/LevelApp-brand.md](docs/brand/LevelApp-brand.md)._
 
 A personal, offline-first gym app: exercise library, circuit builder and a hands-free interval player.
 Built as an installable web app (PWA) for iPhone.

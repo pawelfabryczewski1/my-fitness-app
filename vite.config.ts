@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
+import { SPLASH_CSS, SPLASH_MARKUP, bootScript } from './src/app/launch/splashHtml.ts';
 
 // BASE_PATH lets the same build run at / (Cloudflare, local) or /my-fitness-app/ (GitHub Pages).
 const base = process.env.BASE_PATH ?? '/';
@@ -12,14 +13,23 @@ export default defineConfig({
   base,
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   plugins: [
+    {
+      // Splash + theme colours inline in index.html, so they paint with the very first frame.
+      name: 'launch-splash',
+      transformIndexHtml: () => [
+        { tag: 'style', children: SPLASH_CSS, injectTo: 'head' },
+        { tag: 'script', children: bootScript(), injectTo: 'head' },
+        { tag: 'div', attrs: { 'data-splash-host': '' }, children: SPLASH_MARKUP, injectTo: 'body-prepend' },
+      ],
+    },
     react(),
     tailwindcss(),
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['icons/apple-touch-icon.png', 'favicon.svg'],
       manifest: {
-        name: 'My Fitness App',
-        short_name: 'Fitness',
+        name: 'LevelApp – Gym Circuits & Interval Timer',
+        short_name: 'LevelApp',
         description: 'Gym circuit builder and hands-free interval trainer',
         start_url: base,
         scope: base,
@@ -35,6 +45,14 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,mp3,wav,json,woff2}'],
+        // iPhone reads launch screens when the app is added to the home screen; no need to precache them.
+        globIgnores: ['splash/**'],
+        // Intro clips (if added) are cached the first time they play, never precached.
+        runtimeCaching: [{
+          urlPattern: /\/intro\/.*\.(?:webm|mp4|jpg|webp)$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'intro-media', rangeRequests: true, cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 6 } },
+        }],
         navigateFallback: `${base}index.html`,
       },
     }),
