@@ -44,4 +44,19 @@ export const MOBILITY_TEMPLATES: TemplateDef[] = [
     set(2, ['standing-partner-pnf-straddle', 'prone-internal-rotation-with-adductor-squeeze', 'kneeling-adductor-pnf-stretch', ['single-leg-rdl-to-lateral-step', 8], 'seated-adductor-iso-hold', 'kneeling-banded-abduction-pulse', ['supine-butterfly-rockers', null, 'With ankle weights'], 'partner-pnf-frog-stretch']),
     set(3, [['wide-leg-jefferson-curl', 6], ['kettlebell-cossack-flow', 6], 'partner-vertical-split', ['wide-leg-glute-bridge-with-band', 12], 'seated-straddle-leg-lift-with-twist', ['banded-clamshell-kick', 10], 'partner-supine-90-90-pnf', 'wide-stance-lunge-to-adductor-slide']),
   ] },
+  { ...base, key: 'mob-hamstring', name: 'Hamstring Mobility', blocks: [
+    set(1, ['standing-hamstring-stretch', 'seated-forward-fold', ['reclined-hamstring-stretch', null, 'Use a strap around the foot'], '90-90-hamstring-flush', 'standing-figure-four', ['inchworm', 6], 'half-split-stretch', 'supine-leg-lowering']),
+    set(2, ['standing-toe-touch-pnf', 'pancake-stretch', 'active-straight-leg-raise-hold', ['bodyweight-good-morning', 12, 'Dynamic, smooth tempo'], 'runners-hamstring-glide', 'wall-hamstring-stretch', 'seated-pnf-hamstring-stretch', 'standing-figure-4-dynamic-stretch']),
+    set(3, ['seated-pnf-hamstring-stretch', 'standing-wide-leg-fold', 'supine-leg-circles', ['bodyweight-good-morning', 10, 'Weighted: hold a plate or dumbbell at the chest'], 'half-kneeling-hamstring-glide-pnf', 'wall-slide-hamstring-stretch', ['pancake-stretch', null, 'Reach with a strap around the feet'], 'standing-figure-four']),
+  ] },
+  { ...base, key: 'mob-hip-external-rotation', name: 'Hip External Rotation Mobility', blocks: [
+    set(1, ['seated-figure-4-stretch', ['90-90-hip-switch', null, 'Rotate slowly between internal and external rotation'], 'supine-clamshell', 'kneeling-adductor-rock-back-with-rotation', 'butterfly-stretch', 'prone-frog-press', 'standing-hip-external-rotation-pnf', ['figure-4-glute-stretch', null, 'Use a strap to pull the legs in']]),
+    set(2, ['lying-piriformis-pnf', '90-90-pnf-rotation', ['clamshell', null, 'With a band; hold 3 s at the top'], 'kneeling-adductor-pnf-stretch', 'seated-straddle-pnf', 'prone-internal-rotation-mobilization', 'standing-figure-4-pnf-stretch', ['figure-4-glute-stretch', null, 'Pull with a band; press the knee out 5 s, relax, go deeper']]),
+    set(3, ['lying-piriformis-pnf', ['90-90-hip-switch', null, 'Press the front knee down with your hand at each end'], 'prone-clamshell-with-ankle-lift', 'kneeling-hip-rotation-pnf', 'seated-straddle-pnf-with-rotation', ['prone-internal-rotation-mobilization', null, 'Gravity assisted: let the feet hang and relax'], 'standing-figure-4-dynamic-stretch', ['figure-4-glute-stretch', null, 'Partner presses gently; no partner? use a strap']]),
+  ] },
+  { ...base, key: 'mob-hip-glute', name: 'Hip Flexor & Glute Mobility', blocks: [
+    set(1, ['hip-flexor-stretch', ['glute-bridge', 15], 'couch-stretch', 'bird-dog', 'standing-figure-four', 'clamshell', 'hip-gate-opener', ['prone-single-leg-hip-extension', 12, 'Ankle weight optional']]),
+    set(2, ['half-kneeling-hip-flexor-reach', ['single-leg-glute-bridge', 10], ['couch-stretch', null, 'Back foot on a bench'], 'clamshell', 'pigeon-stretch', 'glute-band-monster-walk', 'frog-stretch', 'figure-4-glute-stretch']),
+    set(3, ['kneeling-hip-flexor-reach-with-rotation', ['weighted-glute-bridge', 12], 'worlds-greatest-stretch', 'banded-lateral-walk', ['pigeon-stretch', null, 'Front shin on a bench'], 'fire-hydrant', ['frog-pump', 20], 'scorpion-stretch']),
+  ] },
 ];

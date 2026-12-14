@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { EXERCISE_SEEDS } from '../src/data/seed/exercises';
-import { MOBILITY_SETS } from '../src/data/seed/exercises/mobilitySets';
+import { MOBILITY_SETS, MOBILITY_SET_ALIASES, MOBILITY_SET_EXISTING } from '../src/data/seed/exercises/mobilitySets';
 import { MOBILITY_TEMPLATES } from '../src/domain/templates/mobility';
 import { TEMPLATES, circuitFromTemplate } from '../src/domain/templates/templates';
 import { EQUIPMENT_SEEDS, CATEGORY_SEEDS } from '../src/data/seed/taxonomy';
@@ -11,7 +11,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 describe('mobility sets (seed v21)', () => {
   it('adds the new exercises with valid ids, types and equipment', () => {
-    expect(MOBILITY_SETS.length).toBe(84);
+    expect(MOBILITY_SETS.length).toBe(108);
     const types = new Set(CATEGORY_SEEDS.map((c) => c.key));
     const eq = new Set(EQUIPMENT_SEEDS.map((x) => x.key));
     for (const e of MOBILITY_SETS) {
@@ -21,8 +21,8 @@ describe('mobility sets (seed v21)', () => {
     expect(new Set(EXERCISE_SEEDS.map((e) => e.id)).size).toBe(EXERCISE_SEEDS.length);
   });
 
-  it('builds 5 workouts of 3 sets × 8 exercises, all found in the library', () => {
-    expect(MOBILITY_TEMPLATES).toHaveLength(5);
+  it('builds 8 workouts of 3 sets × 8 exercises, all found in the library', () => {
+    expect(MOBILITY_TEMPLATES).toHaveLength(8);
     for (const t of MOBILITY_TEMPLATES) {
       expect(TEMPLATES).toContain(t);
       const c = circuitFromTemplate(t, (id) => byId.get(id));
@@ -40,6 +40,10 @@ describe('mobility sets (seed v21)', () => {
         for (const x of b.exercises.filter((x) => x.mode === 'time')) expect(x.durationSec * (x.splitSides ? 2 : 1)).toBe(40);
       }
     }
+  });
+
+  it('aliases and tags point at real exercises', () => {
+    for (const id of [...Object.keys(MOBILITY_SET_ALIASES), ...MOBILITY_SET_EXISTING]) expect(byId.has(id), id).toBe(true);
   });
 
   it('every line of the source list resolves to an exercise name or alias', () => {
