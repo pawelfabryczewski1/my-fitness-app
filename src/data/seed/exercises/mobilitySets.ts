@@ -235,6 +235,9 @@ export const MOBILITY_SETS: ExerciseSeed[] = [
     'Lie on your back with a dumbbell or plate on the hips;Drive the hips up and squeeze the glutes;Lower slowly', 'Squeeze at the top;Ribs down;Push through the heels', 'Arching the back;Dropping fast;Pushing with the toes'),
   e('Frog Pump', 'frog pumps;butterfly glute bridge', 'glutes|strength', 'glutes|abductors', 'bodyweight', 'b', 'r20', 0,
     'Lie on your back with soles together and knees open;Drive the hips up, squeezing the glutes;Lower and repeat quickly', 'Knees wide;Squeeze hard at the top;Ribs down', 'Arching the back;Knees closing;Rushing the squeeze'),
+  // Round 3 (seed v23)
+  e('Foam Roller T-spine Opener', 'foam roller thoracic extension;t-spine extension on roller', `back|${MOB} foamRoll`, 'upperBack|lats chest', 'foamRoller', 'b', 't40', 0,
+    'Lie back over a foam roller placed across the mid back, hands behind the head, hips on the floor;Let the upper back extend over the roller, then curl back up;Move the roller up a few centimetres and repeat (stay off the lower back)', 'Support the head;Ribs down;Breathe out as you open', 'Rolling onto the lower back;Pulling on the neck;Arching from the lower back'),
 ];
 
 export const MOBILITY_SET_ALIASES: Record<string, string[]> = {
@@ -251,6 +254,11 @@ export const MOBILITY_SET_ALIASES: Record<string, string[]> = {
   'ex_pike-hold': ['sitting pike reach and active hold'],
   'ex_leg-swings': ['standing forward leg swings'],
   'ex_dumbbell-jefferson-curl': ['barbell jefferson curl'],
+  'ex_bicycle-crunch': ['bicycle crunches'],
+  'ex_prone-diagonal-arm-leg-raise': ['diagonal leg & arm raises'],
+  'ex_standing-calf-raise': ['calf raises & heel raises'],
+  'ex_arm-windmill': ['windmill forward & backward'],
+  'ex_dumbbell-kickback': ['dumbbell tricep kickbacks/extensions'],
   'ex_reclined-hamstring-stretch': ['lying hamstring stretch with strap'],
   'ex_standing-figure-four': ['standing figure-4 fold'],
   'ex_inchworm': ['inchworm stretch'],
@@ -270,7 +278,7 @@ export const MOBILITY_SET_ALIASES: Record<string, string[]> = {
   'ex_couch-stretch': ['elevated couch stretch'],
   'ex_glute-band-monster-walk': ['banded monster walks'],
   'ex_worlds-greatest-stretch': ['spiderman stretch with rotation'],
-  'ex_pigeon-stretch': ['elevated pigeon stretch'],
+  'ex_pigeon-stretch': ['elevated pigeon stretch', 'pigeon'],
   'ex_banded-lateral-walk': ['banded lateral walks'],
   'ex_fire-hydrant': ['fire hydrants'],
   'ex_scorpion-stretch': ['prone scorpion stretch'],

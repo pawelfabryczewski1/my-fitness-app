@@ -666,6 +666,7 @@ export const EXERCISE_RIG: Record<string, ExerciseRig> = {
   'kneeling-hip-flexor-reach-with-rotation': r('worldsGreatest'),
   'weighted-glute-bridge': r('glueBridge', 'dumbbell1'),
   'frog-pump': r('glueBridge'),
+  'foam-roller-t-spine-opener': r('superman'),
   // back
   'pull-up': r('pullup', 'bar'),
   'chin-up': r('pullup', 'bar'),

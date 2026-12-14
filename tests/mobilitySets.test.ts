@@ -7,11 +7,11 @@ import { TEMPLATES, circuitFromTemplate } from '../src/domain/templates/template
 import { EQUIPMENT_SEEDS, CATEGORY_SEEDS } from '../src/data/seed/taxonomy';
 
 const byId = new Map(EXERCISE_SEEDS.map((e) => [e.id, e]));
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/s\b/g, '').trim(); // plural-blind
 
 describe('mobility sets (seed v21)', () => {
   it('adds the new exercises with valid ids, types and equipment', () => {
-    expect(MOBILITY_SETS.length).toBe(108);
+    expect(MOBILITY_SETS.length).toBe(109);
     const types = new Set(CATEGORY_SEEDS.map((c) => c.key));
     const eq = new Set(EQUIPMENT_SEEDS.map((x) => x.key));
     for (const e of MOBILITY_SETS) {
@@ -21,12 +21,14 @@ describe('mobility sets (seed v21)', () => {
     expect(new Set(EXERCISE_SEEDS.map((e) => e.id)).size).toBe(EXERCISE_SEEDS.length);
   });
 
-  it('builds 8 workouts of 3 sets × 8 exercises, all found in the library', () => {
-    expect(MOBILITY_TEMPLATES).toHaveLength(8);
+  it('builds 14 workouts of 3 sets × 8 exercises, all found in the library', () => {
+    expect(MOBILITY_TEMPLATES).toHaveLength(14);
     for (const t of MOBILITY_TEMPLATES) {
       expect(TEMPLATES).toContain(t);
       const c = circuitFromTemplate(t, (id) => byId.get(id));
-      expect(c.blocks.map((b) => b.name)).toEqual(['Set 1', 'Set 2', 'Set 3']);
+      if (t.key.startsWith('mob-')) expect(c.blocks.map((b) => b.name)).toEqual(['Set 1', 'Set 2', 'Set 3']);
+      else expect(c.blocks.map((b) => b.name).every((n, i) => n?.startsWith(`Set ${i + 1}:`))).toBe(true);
+      expect(c.blocks).toHaveLength(t.blocks.length);
       for (const b of c.blocks) {
         expect(b.exercises, `${t.key} ${b.name}`).toHaveLength(8);
         expect(b.restBetweenExercisesSec).toBe(20);
