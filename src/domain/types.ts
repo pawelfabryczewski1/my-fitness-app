@@ -321,6 +321,10 @@ export interface Settings {
   infoPausesTimer?: boolean;
   /** Admin mode: edit explainers of built-in exercises and review suggestions (until accounts exist). */
   adminMode?: boolean;
+  /** Training calendar preferences. Missing = defaults (calendarDefaults). */
+  calendar?: CalendarSettings;
+  /** Phone calendar feed and push reminders; missing = off. */
+  calendarSync?: CalendarSync;
 }
 
 // ---------- journeys ----------
@@ -345,4 +349,72 @@ export interface Journey extends SyncMeta {
   /** Planned sessions per week for a workout; missing = 1. */
   perWeek?: Record<ID, number>;
   templateKey?: string;
+  /** Set by "Plan this journey". */
+  plan?: JourneyPlan;
+}
+
+// ---------- training calendar ----------
+/** Stored status. "missed" is worked out on the fly (planned + day passed), see domain/calendar/schedule.ts. */
+export type ScheduleStatus = 'planned' | 'completed' | 'skipped' | 'missed';
+
+/**
+ * One workout on one day. Recurring plans are stored as one row per occurrence that share a
+ * seriesId and keep the RRULE they came from, so each day can be moved, completed or skipped on its own.
+ */
+export interface ScheduledWorkout extends SyncMeta {
+  /** 'local' until accounts exist. */
+  userId: string;
+  workoutId: ID;
+  journeyId?: ID;
+  /** YYYY-MM-DD in timeZone. */
+  date: string;
+  /** HH:mm in timeZone; missing = anytime that day. */
+  startTime?: string;
+  /** UTC instant of date + startTime in timeZone (DST-safe); missing when allDay. */
+  startUtc?: number;
+  timeZone: string;
+  durationMin: number;
+  allDay: boolean;
+  /** RRULE of the series this occurrence came from, e.g. FREQ=WEEKLY;BYDAY=MO,WE,FR;COUNT=12. */
+  recurrenceRule?: string;
+  seriesId?: ID;
+  /** Minutes before the start; -1 = the evening before (20:00). */
+  reminderOffsets: number[];
+  status: ScheduleStatus;
+  completedSessionId?: ID;
+  note?: string;
+  /** Position in a planned journey (1-based), for "shift the remaining plan forward". */
+  journeySlot?: number;
+}
+
+/** How a journey was laid out on the calendar ("Plan this journey"). */
+export interface JourneyPlan {
+  startDate: string;
+  daysPerWeek: number;
+  /** 0 = Monday … 6 = Sunday. */
+  weekdays: number[];
+  startTime?: string;
+  weeks: number;
+}
+
+export interface CalendarSettings {
+  timeZone: string;
+  defaultTime: string;
+  /** Minutes before; -1 = evening before. */
+  defaultReminders: number[];
+  quietHours?: { start: string; end: string };
+  /** What the phone calendar feed shows. */
+  feedPrivacy: 'full' | 'minimal';
+  /** Warn when the same body region is trained on back-to-back days. */
+  muscleWarning: boolean;
+}
+
+/** Phone calendar subscription + web push (Supabase). The secret only lives on this phone and in backups. */
+export interface CalendarSync {
+  secret: string;
+  createdAt: number;
+  lastUploadAt?: number;
+  /** Upload waiting for a connection. */
+  dirty?: boolean;
+  push?: boolean;
 }

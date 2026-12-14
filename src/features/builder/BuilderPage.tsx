@@ -15,6 +15,7 @@ import { BlockCard } from './BlockCard';
 import { ExercisePicker } from './ExercisePicker';
 import { SummaryBar } from './SummaryBar';
 import { t } from '../../i18n/en';
+import { useScheduleUI } from '../calendar/calendarUI';
 
 export function BuilderPage() {
   const lastPerf = useLastPerformanceMap();
@@ -232,6 +233,9 @@ export function BuilderPage() {
           <SheetButton onClick={async () => { flush(); const copy = await circuitsRepo.duplicate(circuit.id); setMenu(false); if (copy) { navigate(`/circuits/${copy.id}`, { replace: true }); setCircuit(copy); } }}>
             ⧉ {t.builder.duplicate}
           </SheetButton>
+          {!circuit.isDraft && (
+            <SheetButton onClick={() => { flush(); setMenu(false); useScheduleUI.getState().open({ workoutId: circuit.id }); }}>▦ {t.calendar.addToCalendar}</SheetButton>
+          )}
           <h3 className="mt-3 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.builder.moveToFolder}</h3>
           <div className="mb-3 flex flex-wrap gap-2">
             <Chip active={!circuit.folderId} onClick={() => update((c) => ({ ...c, folderId: undefined }))}>{t.builder.noFolder}</Chip>

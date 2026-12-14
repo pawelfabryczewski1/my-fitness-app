@@ -27,3 +27,6 @@ export const useSession = (id: string | undefined) => useLiveQuery(() => (id ? d
 export const useJourneys = () =>
   useLiveQuery(async () => (await db.journeys.orderBy('updatedAt').reverse().toArray()).filter((j) => !j.deletedAt), [], undefined);
 export const useJourney = (id: string | undefined) => useLiveQuery(() => (id ? db.journeys.get(id) : undefined), [id]);
+
+/** Every scheduled workout that isn't removed. */
+export const useSchedule = () => useLiveQuery(() => db.schedule.filter((e) => !e.deletedAt).toArray(), []);

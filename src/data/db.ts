@@ -1,5 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Category, Circuit, Equipment, Exercise, ExplainerEdit, ExplainerSuggestion, Folder, Journey, MediaAsset, Settings, WorkoutSession } from '../domain/types';
+import type { Category, Circuit, Equipment, Exercise, ExplainerEdit, ExplainerSuggestion, Folder, Journey, MediaAsset, ScheduledWorkout, Settings, WorkoutSession } from '../domain/types';
 import { fromLegacy } from '../domain/explainer/explainer';
 
 export class FitnessDB extends Dexie {
@@ -14,6 +14,7 @@ export class FitnessDB extends Dexie {
   journeys!: EntityTable<Journey, 'id'>;
   explainerEdits!: EntityTable<ExplainerEdit, 'id'>;
   explainerSuggestions!: EntityTable<ExplainerSuggestion, 'id'>;
+  schedule!: EntityTable<ScheduledWorkout, 'id'>;
 
   constructor(name = 'my-fitness-app') {
     super(name);
@@ -44,6 +45,10 @@ export class FitnessDB extends Dexie {
           if (ex.isCustom && !ex.explainer) ex.explainer = { ...fromLegacy(ex, {}, 'me'), updatedAt: ex.updatedAt };
         });
       });
+    // v4 (training calendar): one new table, nothing else changes.
+    this.version(4).stores({
+      schedule: 'id, date, workoutId, journeyId, seriesId, status, completedSessionId, updatedAt',
+    });
   }
 }
 

@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { DndContext, KeyboardSensor, PointerSensor, TouchSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -14,6 +14,11 @@ import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
 import { Stepper } from '../../ui/Stepper';
 import { colorVar, ProgressBar, WorkoutPicker } from './parts';
 import { t } from '../../i18n/en';
+import { PlanJourneySheet } from '../calendar/PlanJourneySheet';
+import { useSchedule } from '../../data/hooks';
+import { exportIcs } from '../calendar/icsExport';
+import { calendarDefaults } from '../../domain/calendar/schedule';
+import { useSettings } from '../../data/hooks';
 
 function WorkoutRow({ j, c, exMap }: { j: Journey; c: Circuit; exMap: Map<string, Exercise> }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: c.id });
@@ -50,6 +55,14 @@ export function JourneyDetailPage() {
   const [menu, setMenu] = useState(false);
   const [picker, setPicker] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [params, setParams] = useSearchParams();
+  // Offered right after creating or editing a journey (?plan=1).
+  const [planning, setPlanning] = useState(() => params.get('plan') === '1');
+  useEffect(() => { if (params.has('plan')) { params.delete('plan'); setParams(params, { replace: true }); } }, [params, setParams]);
+  const [planToast, setPlanToast] = useState<string | null>(null);
+  const schedule = useSchedule();
+  const settings = useSettings();
+  const journeys = useMemo(() => (j ? new Map([[j.id, j]]) : new Map()), [j]);
   const byId = useMemo(() => new Map((circuits ?? []).map((c) => [c.id, c])), [circuits]);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
@@ -97,9 +110,23 @@ export function JourneyDetailPage() {
             </div>
             {j.objective && <p className="mt-3 text-[17px]">{j.objective}</p>}
             {j.status === 'paused' && done.length === 0 && (
-              <button onClick={() => journeysRepo.setStatus(j.id, 'active')} className="mt-4 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.journeys.startJourney}</button>
+              <button onClick={async () => { await journeysRepo.setStatus(j.id, 'active'); setPlanning(true); }} className="mt-4 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.journeys.startJourney}</button>
             )}
             <div className="mt-4"><ProgressBar p={p} color={j.color} /></div>
+            {(() => {
+              const upcoming = (schedule ?? []).filter((e) => e.journeyId === j.id && e.status === 'planned').sort((a, b) => a.date.localeCompare(b.date));
+              return (
+                <div className="mt-3">
+                  <div className="grid grid-cols-2 gap-2">
+                    <button onClick={() => setPlanning(true)} className="min-h-12 rounded-2xl bg-surface-2 font-semibold">▦ {t.calendar.planJourney}</button>
+                    <button disabled={!upcoming.length || !exMap} onClick={() => exportIcs(upcoming, { circuits: byId, journeys, exMap: exMap! }, calendarDefaults(settings?.calendar).feedPrivacy, 'levelapp-journey.ics')}
+                      className="min-h-12 rounded-2xl bg-surface-2 font-semibold disabled:opacity-40">{t.calendar.exportJourney}</button>
+                  </div>
+                  {planToast && <p className="mt-2 font-semibold text-done" role="status">{planToast} · <Link className="text-accent" to="/calendar">{t.calendar.title} ›</Link></p>}
+                  {upcoming[0] && !planToast && <p className="mt-2 text-sm text-muted">{t.calendar.nextUp}: {new Date(`${upcoming[0].date}T12:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}{upcoming[0].startTime ? ` ${upcoming[0].startTime}` : ''} · {byId.get(upcoming[0].workoutId)?.name}</p>}
+                </div>
+              );
+            })()}
             <dl className="mt-3 grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-surface-2 p-3"><dt className="text-sm text-muted">{t.journeys.workouts}</dt><dd className="text-xl font-bold">{t.journeys.progress(p.done, p.planned)}</dd></div>
               <div className="rounded-xl bg-surface-2 p-3"><dt className="text-sm text-muted">{t.journeys.dayLabel}</dt><dd className="text-xl font-bold">{t.journeys.day(p.day, p.totalDays)}</dd></div>
@@ -139,11 +166,13 @@ export function JourneyDetailPage() {
         )}
       </div>
 
+      {planning && <PlanJourneySheet j={j} onClose={() => setPlanning(false)} onDone={(n) => { setPlanning(false); setPlanToast(t.calendar.planned(n)); }} />}
       {picker && <WorkoutPicker circuits={circuits} exclude={j.workoutIds} onClose={() => setPicker(false)}
         onAdd={async (ids) => { await journeysRepo.addWorkouts(j.id, ids); setPicker(false); }} />}
       {menu && (
         <Sheet title={t.journeys.actions} onClose={() => setMenu(false)}>
           <SheetButton onClick={() => navigate(`/journeys/${j.id}/edit`)}>{t.journeys.edit}</SheetButton>
+          <SheetButton onClick={() => { setMenu(false); setPlanning(true); }}>▦ {t.calendar.planJourney}</SheetButton>
           <SheetButton onClick={() => act(async () => { const c = await journeysRepo.duplicate(j.id); if (c) navigate(`/journeys/${c.id}`); })}>{t.journeys.duplicate}</SheetButton>
           {j.status === 'active' && <SheetButton onClick={() => act(() => journeysRepo.setStatus(j.id, 'paused'))}>{t.journeys.pause}</SheetButton>}
           {j.status !== 'active' && <SheetButton onClick={() => act(() => journeysRepo.setStatus(j.id, 'active'))}>{j.status === 'archived' ? t.journeys.unarchive : t.journeys.resume}</SheetButton>}

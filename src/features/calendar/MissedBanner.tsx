@@ -1,0 +1,30 @@
+import { useState } from 'react';
+import { scheduleRepo } from '../../data/scheduleRepo';
+import { displayStatus } from '../../domain/calendar/schedule';
+import { plusDays } from '../../domain/calendar/time';
+import { t } from '../../i18n/en';
+import { fmtDay, type CalendarData } from './calendarUI';
+
+/** A gentle nudge for workouts that slipped by in the last two weeks. No streak talk, no guilt. */
+export function MissedBanner({ data, onOpen }: { data: CalendarData; onOpen: (id: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const from = plusDays(data.today, -14);
+  const missed = data.schedule.filter((e) => e.date >= from && displayStatus(e, data.today) === 'missed').sort((a, b) => b.date.localeCompare(a.date));
+  if (!missed.length) return null;
+  const e = missed[0];
+  const name = data.circuits.get(e.workoutId)?.name ?? '';
+  const act = async (fn: () => Promise<unknown>) => { setBusy(true); try { await fn(); } finally { setBusy(false); } };
+  return (
+    <section className="mb-3 rounded-2xl border border-ready/40 bg-ready/10 px-3 py-2.5" aria-live="polite">
+      <h2 className="text-[15px] font-bold">{t.calendar.gentleTitle(missed.length)}</h2>
+      <button onClick={() => onOpen(e.id)} className="mt-0.5 block text-left text-sm text-muted underline-offset-2 hover:underline">
+        {name} · {fmtDay(e.date)}. {t.calendar.gentleBody}
+      </button>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <button disabled={busy} onClick={() => act(() => scheduleRepo.move(e.id, data.today))} className="min-h-10 rounded-xl bg-accent px-3 text-[15px] font-semibold text-on-accent">{t.calendar.moveToday}</button>
+        {e.journeyId && <button disabled={busy} onClick={() => act(() => scheduleRepo.shiftJourney(e))} className="min-h-10 rounded-xl bg-surface-2 px-3 text-[15px] font-semibold">{t.calendar.shiftShort}</button>}
+        <button disabled={busy} onClick={() => act(() => scheduleRepo.setStatus(e.id, 'skipped'))} className="min-h-10 rounded-xl bg-surface-2 px-3 text-[15px] font-semibold">{t.calendar.letGo}</button>
+      </div>
+    </section>
+  );
+}

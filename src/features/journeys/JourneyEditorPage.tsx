@@ -25,7 +25,7 @@ export function JourneyEditorPage() {
   const save = async () => {
     await journeysRepo.save({ ...j, name: j.name.trim() || t.journeys.namePlaceholder.replace('e.g. ', ''), objective: j.objective.trim(),
       target: j.target?.metric.trim() ? { ...j.target, metric: j.target.metric.trim() } : undefined });
-    navigate(`/journeys/${j.id}`, { replace: true });
+    navigate(`/journeys/${j.id}${j.workoutIds.length ? '?plan=1' : ''}`, { replace: true });
   };
 
   return (

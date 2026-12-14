@@ -15,6 +15,7 @@ import { getLaunchPrefs, launchHandle, trackActivity } from './app/launch/prefs'
 import { unlockSpeech } from './cues/speech';
 import { setMuscleLabels } from './ui/labels';
 import { preloadExplainers } from './data/explainers';
+import { startAutoSync } from './data/calendarSync';
 
 applyCachedTheme();
 startUpdateChecks();
@@ -39,6 +40,8 @@ async function start() {
   // Ask the browser to keep our data; installed iPhone home-screen apps are exempt from Safari's clean-up.
   navigator.storage?.persist?.().catch(() => undefined);
   preloadExplainers();
+  // Phone calendar feed and push reminders (only when turned on in Settings).
+  startAutoSync();
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>

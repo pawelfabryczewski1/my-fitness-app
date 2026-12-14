@@ -32,9 +32,12 @@ export function PlayerPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   // Started from a journey: the session counts towards it.
-  const journeyId = useSearchParams()[0].get('journey') ?? undefined;
+  const [params] = useSearchParams();
+  const journeyId = params.get('journey') ?? undefined;
+  // Started from the calendar: this entry is the one marked done.
+  const scheduleId = params.get('schedule') ?? undefined;
   const journey = useJourney(journeyId);
-  const exitTo = journeyId ? `/journeys/${journeyId}` : '/workouts';
+  const exitTo = scheduleId ? '/calendar' : journeyId ? `/journeys/${journeyId}` : '/workouts';
   const circuit = useCircuit(id);
   const exMap = useExerciseMap();
   const equipment = useEquipment();
@@ -166,7 +169,7 @@ export function PlayerPage() {
   if (!state) {
     return <PreStart circuit={circuit} summary={summary} exMap={exMap} eqByKey={eqByKey} settings={settings} onStart={start}
       journeyName={journey && !journey.deletedAt ? journey.name : undefined}
-      onBack={() => (journeyId ? navigate(exitTo) : navigate(`/circuits/${circuit.id}`))} />;
+      onBack={() => (journeyId || scheduleId ? navigate(exitTo) : navigate(`/circuits/${circuit.id}`))} />;
   }
 
   if (clock.isFinished(state)) {
@@ -193,7 +196,7 @@ export function PlayerPage() {
           };
           // First workout of a journey that was waiting: start it now.
           if (session.journeyId && journey?.status === 'paused') await journeysRepo.setStatus(journey.id, 'active');
-          await sessionsRepo.save(session);
+          await sessionsRepo.save(session, scheduleId);
           localStorage.removeItem(SAVE_KEY);
           navigate(exitTo);
         }} />

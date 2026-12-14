@@ -10,6 +10,7 @@ import type { Journey, JourneyStatus } from '../domain/types';
 import { createJourney, duplicateJourney, addDays, daysBetween, type JourneyTemplate } from '../domain/journey/journey';
 import { TEMPLATES, circuitFromTemplate } from '../domain/templates/templates';
 import { dayKey } from '../domain/history/stats';
+import { scheduleRepo } from './scheduleRepo';
 
 export const exercisesRepo = {
   async toggleFavorite(id: string) {
@@ -172,18 +173,21 @@ export const settingsRepo = {
 };
 
 export const sessionsRepo = {
-  async save(s: WorkoutSession) {
+  /** Saves a finished workout and marks its calendar entry done (scheduleId = started from the calendar). */
+  async save(s: WorkoutSession, scheduleId?: string) {
     await db.transaction('rw', db.sessions, db.exercises, async () => {
       await db.sessions.put(s);
       const used = [...new Set(s.sets.filter((x) => x.status === 'completed').map((x) => x.exerciseId))];
       for (const id of used) await db.exercises.update(id, { lastUsedAt: s.endedAt });
     });
+    await scheduleRepo.linkSession(s, scheduleId);
   },
   async update(id: string, patch: Partial<Pick<WorkoutSession, 'rpe' | 'notes'>>) {
     await db.sessions.update(id, { ...patch, updatedAt: Date.now() });
   },
   async remove(id: string) {
     await db.sessions.update(id, { deletedAt: Date.now(), updatedAt: Date.now() });
+    await scheduleRepo.unlinkSession(id);
   },
 };
 

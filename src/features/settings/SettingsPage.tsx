@@ -16,6 +16,8 @@ import { ThemePicker } from './ThemePicker';
 import { themeById } from '../../theme/themes';
 import { setLaunchPrefs, useLaunchPrefs, type LaunchPrefs } from '../../app/launch/prefs';
 import { replayIntro } from '../intro/introState';
+import { CalendarPrefs, PhoneSync } from '../calendar/CalendarSettings';
+import { calendarDefaults } from '../../domain/calendar/schedule';
 
 function LaunchSettings() {
   const p = useLaunchPrefs();
@@ -231,6 +233,17 @@ export function SettingsPage() {
             <input type="checkbox" checked={settings.syncAnimationToTempo} onChange={(e) => settingsRepo.update({ syncAnimationToTempo: e.target.checked })} className="size-7 shrink-0 accent-[var(--color-accent)]" />
           </label>
         </div>
+        </Collapsible>
+      )}
+
+      {settings && (
+        <Collapsible id="calendar" title={t.calendar.settingsTitle} summary={`${calendarDefaults(settings.calendar).timeZone} · ${calendarDefaults(settings.calendar).defaultTime}`}>
+          <CalendarPrefs settings={settings} />
+        </Collapsible>
+      )}
+      {settings && (
+        <Collapsible id="phone-sync" title={t.calendar.syncTitle} summary={settings.calendarSync ? (settings.calendarSync.push ? '✓ Feed · ✓ Push' : '✓ Feed') : t.settings.off}>
+          <PhoneSync settings={settings} />
         </Collapsible>
       )}
 

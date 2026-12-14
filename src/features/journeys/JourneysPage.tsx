@@ -79,7 +79,7 @@ export function JourneysPage() {
           </SheetButton>
           <h3 className="mt-4 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.journeys.templates}</h3>
           {[...ROAD_JOURNEYS, ...JOURNEY_TEMPLATES].map((tpl) => (
-            <SheetButton key={tpl.key} onClick={async () => { const j = await journeysRepo.fromTemplate(tpl); setShowNew(false); navigate(`/journeys/${j.id}`); }}>
+            <SheetButton key={tpl.key} onClick={async () => { const j = await journeysRepo.fromTemplate(tpl); setShowNew(false); navigate(`/journeys/${j.id}?plan=1`); }}>
               <span className="mr-3 text-2xl" aria-hidden>{tpl.icon}</span>
               <span>
                 <span className="block font-semibold">{tpl.name}</span>

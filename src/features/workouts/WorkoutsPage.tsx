@@ -13,6 +13,9 @@ import type { Circuit, Equipment, Exercise, Journey } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
 import { Sheet, SheetButton } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
+import { TodayCard } from '../calendar/TodayCard';
+import { useScheduleUI } from '../calendar/calendarUI';
+import { useLongPress } from '../../ui/useLongPress';
 
 function DropTarget({ id, active, onClick, children }: { id: string; active?: boolean; onClick?: () => void; children: ReactNode }) {
   const { setNodeRef, isOver } = useDroppable({ id });
@@ -28,10 +31,13 @@ function CircuitCard({ c, exMap, eqByKey, journeys, onAddToJourney }: { c: Circu
   const s = summarizeCircuit(c, (id) => exMap.get(id));
   const eq = s.equipmentKeys.map((k) => eqByKey.get(k)?.label ?? k);
   const { setNodeRef, attributes, listeners, isDragging } = useDraggable({ id: c.id });
+  const openSchedule = useScheduleUI((st) => st.open);
+  // Long-press a workout to put it on the calendar.
+  const longPress = useLongPress(() => { if (!c.isDraft) openSchedule({ workoutId: c.id }); });
   return (
     <li ref={setNodeRef} className={`relative ${isDragging ? 'opacity-30' : ''}`}>
       <button {...attributes} {...listeners} className="absolute top-0 left-0 z-10 flex h-full w-11 touch-none items-center justify-center text-2xl text-muted" aria-label={t.workouts.dragToFolder}>⠿</button>
-      <Link to={`/circuits/${c.id}`} className="block rounded-2xl border border-line bg-surface p-4 pr-16 pl-12 active:bg-surface-2">
+      <Link to={`/circuits/${c.id}`} {...longPress} className="block rounded-2xl border border-line bg-surface p-4 pr-16 pl-12 select-none [-webkit-touch-callout:none] active:bg-surface-2">
         <div className="mr-12 text-xl font-bold leading-tight">{c.name || 'Untitled'}</div>
         <div className="mt-1 text-[15px] text-muted">
           {s.approximate ? t.builder.approx : ''}{formatDuration(s.totalSec)} · {t.workouts.exercises(s.exerciseCount)}
@@ -182,6 +188,7 @@ export function WorkoutsPage() {
 
       {toast && <p className="px-4 pt-3 text-center font-semibold text-done" role="status">{toast}</p>}
       <div className="flex-1 overflow-y-auto px-4 py-4">
+        {!dragging && <TodayCard />}
         {visible.length === 0 ? (
           <p className="py-8 text-center text-muted">{t.workouts.empty}</p>
         ) : (
