@@ -19,7 +19,7 @@ import { decideLaunch } from './decide.ts';
  */
 
 /** Bump to show the intro again to everyone after a big update. */
-export const INTRO_VERSION = 1;
+export const INTRO_VERSION = 2; // 2: intro background video added
 
 const WORD_SCALE = 0.4;
 const wordW = +(WORD_UPPER.width * WORD_SCALE + 2).toFixed(1);

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LogoLockup } from '../../brand/Logo';
 import { MARK_DOT, MARK_POINTS } from '../../brand/brand';
@@ -46,13 +46,24 @@ function BackgroundVideo({ onPlaying }: { onPlaying: (on: boolean) => void }) {
       if (idle) idle(() => setLoad(true)); else setTimeout(() => setLoad(true), 200);
     });
   }, []);
+  // React sets `muted` only as a property, but iPhone Safari checks the attribute before it allows
+  // autoplay, so set both and start playback by hand. If autoplay is still refused (Low Power Mode),
+  // the poster shows instead of a blank screen.
+  const ref = useCallback((v: HTMLVideoElement | null) => {
+    if (!v) return;
+    v.muted = true;
+    v.setAttribute('muted', '');
+    void v.play().catch(() => undefined);
+  }, []);
   if (!load || !INTRO_VIDEO) return null;
+  const show = () => { setPlaying(true); onPlaying(true); };
   return (
-    <video className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? 'opacity-100' : 'opacity-0'}`}
+    <video ref={ref} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? 'opacity-100' : 'opacity-0'}`}
       autoPlay muted loop playsInline preload="auto" poster={INTRO_VIDEO.poster} aria-hidden
-      onPlaying={() => { setPlaying(true); onPlaying(true); }} onError={() => { setPlaying(false); onPlaying(false); }}>
-      <source src={INTRO_VIDEO.webm} type="video/webm" />
+      onLoadedData={show} onPlaying={show} onError={() => { setPlaying(false); onPlaying(false); }}>
+      {/* H.264 first: every browser plays it, while some iPhones pick WebM and then fail to decode it. */}
       <source src={INTRO_VIDEO.mp4} type="video/mp4" />
+      <source src={INTRO_VIDEO.webm} type="video/webm" />
     </video>
   );
 }
