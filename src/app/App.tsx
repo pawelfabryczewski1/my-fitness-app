@@ -17,6 +17,8 @@ import { t } from '../i18n/en';
 import { UpdateBanner } from './UpdateBanner';
 import { IntroPage } from '../features/intro/IntroPage';
 import { useIntroOpen } from '../features/intro/introState';
+import { ExplainerHost } from '../features/explainer/ExplainerPanel';
+import { ExplainerEditorPage } from '../features/explainer/ExplainerEditorPage';
 
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
@@ -50,6 +52,8 @@ export function App() {
           <Route path="/library/new" element={<ExerciseEditorPage />} />
           <Route path="/library/:id" element={<ExerciseDetailPage />} />
           <Route path="/library/:id/edit" element={<ExerciseEditorPage />} />
+          <Route path="/library/:id/explainer" element={<ExplainerEditorPage mode="mine" />} />
+          <Route path="/admin/explainers/:id" element={<ExplainerEditorPage mode="admin" />} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/history/:id" element={<HistoryDetailPage />} />
           <Route path="/settings" element={<SettingsPage />} />
@@ -70,6 +74,7 @@ export function App() {
           </NavLink>
         ))}
       </nav>}
+      <ExplainerHost />
       {/* The app renders underneath, so it is ready the moment the intro closes. */}
       {introOpen && <IntroPage />}
     </div>

@@ -113,6 +113,73 @@ export interface Exercise extends SyncMeta {
   isFavorite: boolean;
   lastUsedAt?: number;
   basedOnId?: ID;
+  /** Explainer for your own exercises. Built-ins get theirs from the seed (src/data/seed/explainers) plus explainerEdits. */
+  explainer?: ExerciseExplainer;
+}
+
+// ---------- explainers ("i" info panel) ----------
+export interface ExplainerMistake {
+  mistake: string;
+  fix: string;
+}
+
+/** One of the three diagram steps. Missing frames are drawn from the animation. */
+export interface DiagramFrame {
+  source: { kind: 'rig'; pose: DiagramPose } | { kind: 'upload'; assetId: ID };
+  caption: string;
+  alt?: string;
+  /** Arrow on the joint that moves the most (rig frames only). Default true. */
+  arrows?: boolean;
+}
+export type DiagramPose = 'start' | 'peak' | 'end';
+
+export interface ExplainerVideo {
+  youtubeId: string;
+  url: string;
+  title: string;
+  channel: string;
+  startSec?: number;
+  endSec?: number;
+  isRecommended: boolean;
+}
+
+export interface ExerciseExplainer {
+  summary?: string;
+  steps: string[];
+  cues: string[];
+  mistakes: ExplainerMistake[];
+  breathing?: string;
+  tempo?: string; // "3-1-1" = lower-pause-lift seconds
+  safetyNote?: string;
+  regressionId?: ID;
+  progressionId?: ID;
+  /** Exactly 3 when set (start, peak, end). */
+  diagramFrames?: DiagramFrame[];
+  /** At most 3: one recommended and up to 2 alternatives. */
+  videos: ExplainerVideo[];
+  updatedAt: number;
+  /** 'seed' = built in, 'admin' = edited in admin mode, 'me' = your own exercise. A user id once accounts exist. */
+  updatedBy: string;
+}
+
+/** Admin edit of a built-in exercise's explainer; replaces the seed version. id = exercise id. */
+export interface ExplainerEdit {
+  id: ID;
+  explainer: ExerciseExplainer;
+}
+
+export type SuggestionStatus = 'submitted' | 'approved' | 'rejected';
+export interface ExplainerSuggestion extends SyncMeta {
+  exerciseId: ID;
+  /** Shown in the review queue even if the exercise is missing on the admin's phone. */
+  exerciseName: string;
+  kind: 'video' | 'correction';
+  video?: ExplainerVideo;
+  text?: string;
+  status: SuggestionStatus;
+  reviewNote?: string;
+  /** True for suggestions imported from someone else's file (admin side). */
+  received?: boolean;
 }
 
 // ---------- circuit (used from M2) ----------
@@ -250,6 +317,10 @@ export interface Settings {
   journeyUpdatesDone?: string[];
   /** Colour theme id (src/theme/themes.ts). Missing = Midnight. */
   themeId?: string;
+  /** Opening the info panel during a work interval pauses the timer. Missing = true. */
+  infoPausesTimer?: boolean;
+  /** Admin mode: edit explainers of built-in exercises and review suggestions (until accounts exist). */
+  adminMode?: boolean;
 }
 
 // ---------- journeys ----------

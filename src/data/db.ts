@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Category, Circuit, Equipment, Exercise, Folder, Journey, MediaAsset, Settings, WorkoutSession } from '../domain/types';
+import type { Category, Circuit, Equipment, Exercise, ExplainerEdit, ExplainerSuggestion, Folder, Journey, MediaAsset, Settings, WorkoutSession } from '../domain/types';
+import { fromLegacy } from '../domain/explainer/explainer';
 
 export class FitnessDB extends Dexie {
   exercises!: EntityTable<Exercise, 'id'>;
@@ -11,6 +12,8 @@ export class FitnessDB extends Dexie {
   media!: EntityTable<MediaAsset, 'id'>;
   settings!: EntityTable<Settings, 'id'>;
   journeys!: EntityTable<Journey, 'id'>;
+  explainerEdits!: EntityTable<ExplainerEdit, 'id'>;
+  explainerSuggestions!: EntityTable<ExplainerSuggestion, 'id'>;
 
   constructor(name = 'my-fitness-app') {
     super(name);
@@ -29,6 +32,18 @@ export class FitnessDB extends Dexie {
       sessions: 'id, circuitId, startedAt, journeyId',
       journeys: 'id, status, *workoutIds, updatedAt',
     });
+    // v3 (explainers): two new tables; your own exercises get an explainer built from
+    // their steps, cues and mistakes. Built-ins read theirs from the seed, so they are untouched.
+    this.version(3)
+      .stores({
+        explainerEdits: 'id',
+        explainerSuggestions: 'id, exerciseId, status, updatedAt',
+      })
+      .upgrade(async (tx) => {
+        await tx.table<Exercise, string>('exercises').toCollection().modify((ex) => {
+          if (ex.isCustom && !ex.explainer) ex.explainer = { ...fromLegacy(ex, {}, 'me'), updatedAt: ex.updatedAt };
+        });
+      });
   }
 }
 

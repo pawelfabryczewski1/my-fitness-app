@@ -7,6 +7,7 @@ import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
 import type { CircuitExercise, Exercise } from '../../domain/types';
 import { Stepper, secs } from '../../ui/Stepper';
 import { t } from '../../i18n/en';
+import { InfoButton } from '../explainer/InfoButton';
 
 interface Props {
   item: CircuitExercise;
@@ -65,6 +66,7 @@ export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onT
           </div>
           {lastText && <div className="truncate text-sm text-rest">{t.history.last(lastText)}</div>}
         </button>
+        {exercise && <InfoButton exerciseId={exercise.id} name={exercise.name} />}
         <button onClick={() => setOpen((o) => !o)} className="flex size-12 shrink-0 items-center justify-center text-xl text-muted" aria-label="Edit">{open ? '▴' : '▾'}</button>
       </div>
       {open && (

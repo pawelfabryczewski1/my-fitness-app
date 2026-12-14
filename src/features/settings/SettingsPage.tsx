@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useCategories, useEquipment, useExercises, useSettings } from '../../data/hooks';
 import { Collapsible } from '../../ui/Collapsible';
+import { AdminSection, MySuggestions } from './ExplainerSettings';
 import { CategoryListEditor } from './CategoryListEditor';
 import { equipmentRepo, settingsRepo } from '../../data/repositories';
 import { canVibrate } from '../../cues/vibration';
@@ -184,6 +185,16 @@ export function SettingsPage() {
             </div>
             <p className="mt-2 text-sm text-muted">{(settings.cueAudioMode ?? 'mix') === 'mix' ? t.settings.cueModeMixHelp : t.settings.cueModeLoudHelp}</p>
           </div>
+          <div className="border-b border-line py-3">
+            <div className="text-[17px]">{t.settings.infoPause}</div>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              {([true, false] as const).map((v) => (
+                <button key={String(v)} onClick={() => settingsRepo.update({ infoPausesTimer: v })}
+                  className={`min-h-12 rounded-xl font-semibold ${(settings.infoPausesTimer ?? true) === v ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{v ? t.settings.infoPauseOn : t.settings.infoPauseOff}</button>
+              ))}
+            </div>
+            <p className="mt-2 text-sm text-muted">{t.settings.infoPauseHelp}</p>
+          </div>
           <button onClick={() => {
             setCueAudioMode(settings.cueAudioMode ?? 'mix'); unlockAudio(); unlockSpeech(); sounds.go(); setTimeout(() => speak(t.settings.testPhrase), 600);
             setTimeout(() => { const a = audioStatus(); const v = voiceStatus(); setDiag(`audio ${a.context} · ${a.path} · session ${a.session} · ${v.voices} voices · ${v.voice}`); }, 1200);
@@ -226,6 +237,8 @@ export function SettingsPage() {
       <Collapsible id="library" title={t.settings.library}><LibraryTransfer /></Collapsible>
       <Collapsible id="circuit-transfer" title={t.circuitTransfer.title}><CircuitTransfer /></Collapsible>
       <Collapsible id="backup" title={t.backup.title}><BackupSection /></Collapsible>
+      <Collapsible id="suggestions" title={t.suggest.mine}><MySuggestions /></Collapsible>
+      {settings && <Collapsible id="admin" title={t.admin.section} summary={settings.adminMode ? t.admin.mode : undefined}><AdminSection settings={settings} /></Collapsible>}
 
       <section className="px-4 pt-8">
         <h2 className="text-lg font-semibold">{t.settings.storage}</h2>

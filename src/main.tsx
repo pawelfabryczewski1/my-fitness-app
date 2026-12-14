@@ -14,6 +14,7 @@ import { installTapUnlock, playSplashCue, setCueAudioMode } from './cues/audio';
 import { getLaunchPrefs, launchHandle, trackActivity } from './app/launch/prefs';
 import { unlockSpeech } from './cues/speech';
 import { setMuscleLabels } from './ui/labels';
+import { preloadExplainers } from './data/explainers';
 
 applyCachedTheme();
 startUpdateChecks();
@@ -37,6 +38,7 @@ async function start() {
   liveQuery(() => db.categories.where('group').equals('muscle').toArray()).subscribe((cs) => setMuscleLabels(new Map(cs.filter((c) => !c.deletedAt).map((c) => [categoryValue(c), c.label]))));
   // Ask the browser to keep our data; installed iPhone home-screen apps are exempt from Safari's clean-up.
   navigator.storage?.persist?.().catch(() => undefined);
+  preloadExplainers();
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>

@@ -149,3 +149,17 @@ export function poseAt(clip: Clip, phase: number): Pose {
 export function keyFrame(clip: Clip): Pose {
   return clip.frames[Math.min(1, clip.frames.length - 1)];
 }
+
+/**
+ * The three diagram steps of a clip: start (frame 0), peak (the key frame) and end.
+ * Ping-pong clips return to their start; cycle clips end on their last frame.
+ * The previous step is returned too, so a still can draw a ghost and an arrow from it.
+ */
+export function diagramPose(clip: Clip, step: 'start' | 'peak' | 'end'): { pose: Pose; from?: Pose } {
+  const start = clip.frames[0];
+  const peak = keyFrame(clip);
+  if (step === 'start') return { pose: start };
+  if (step === 'peak') return { pose: peak, from: start };
+  const end = clip.loop === 'cycle' ? clip.frames[clip.frames.length - 1] : start;
+  return { pose: end, from: end === peak ? start : peak };
+}

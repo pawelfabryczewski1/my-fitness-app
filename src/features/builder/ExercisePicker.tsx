@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
+import { InfoButton } from '../explainer/InfoButton';
 import { useCategories, useEquipment, useExercises } from '../../data/hooks';
 import { EMPTY_FILTERS, searchExercises, type LibraryFilters } from '../../domain/search/search';
 import type { Exercise } from '../../domain/types';
@@ -46,9 +47,9 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
         {results.map((ex) => {
           const idx = selected.indexOf(ex.id);
           return (
-            <li key={ex.id}>
+            <li key={ex.id} className={`flex items-center border-b border-line pr-2 ${idx >= 0 ? 'bg-surface' : ''}`}>
               <button onClick={() => toggle(ex.id)} aria-pressed={idx >= 0}
-                className={`flex min-h-[76px] w-full items-center gap-3 border-b border-line px-4 py-2 text-left ${idx >= 0 ? 'bg-surface' : ''}`}>
+                className="flex min-h-[76px] min-w-0 flex-1 items-center gap-3 py-2 pl-4 text-left">
                 <div className="size-14 shrink-0 rounded-xl bg-surface p-1"><ExerciseAnimation exercise={ex} size="thumb" className="size-full" /></div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[17px] font-semibold">{ex.name}</div>
@@ -58,6 +59,7 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
                   {idx >= 0 ? idx + 1 : ''}
                 </span>
               </button>
+              <InfoButton exerciseId={ex.id} name={ex.name} />
             </li>
           );
         })}
