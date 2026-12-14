@@ -20,12 +20,12 @@ First reopen the app and tap the update banner, so you are on the new version.
 - [ ] In **+ Add exercises**, each row has an **i**. Tapping it opens the panel and does not tick the row.
 
 ## Workout player
-- [ ] The exercise name has a large **i** next to it.
+- [ ] A large **i** sits in the top-right corner of the picture during Get ready and Work; the exercise name stays centred.
 - [ ] During **Work**, tap **i**. The timer stops and the panel shows "Timer paused", big form cues first, the three steps, breathing and tempo, and "Full guide" folded below.
 - [ ] Open **Full guide**: the full text guide and video are there.
 - [ ] Tap **Resume · 3-2-1**. A big 3, 2, 1 counts down (with beeps if beeps are on) and the timer continues where it stopped.
 - [ ] Open the panel again during Work and close it with ✕. You are offered **Resume · 3-2-1** or **Stay paused**. Stay paused keeps the timer stopped.
-- [ ] During **Rest**, there is a "How to do the next exercise" button. It opens the next exercise's explainer and the rest timer keeps running (no pause, no countdown).
+- [ ] During **Rest**, there is no **i**; a "How to do the next exercise" button does the job. It opens the next exercise's explainer and the rest timer keeps running (no pause, no countdown).
 - [ ] Settings → Workout cues → **Info panel during work: Keep running**. Now opening the panel during Work does not pause, and closing it does not count down.
 - [ ] Set it back to **Pause**.
 
