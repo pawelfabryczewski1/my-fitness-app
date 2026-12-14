@@ -1,7 +1,10 @@
 import type { Block, BlockFormat, Circuit, CircuitExercise } from '../types';
 import { createBlock, createCircuit, createCircuitExercise, type ExerciseDefaults } from '../circuit/factory';
 
-type Item = { id: string } & Partial<Pick<CircuitExercise, 'mode' | 'durationSec' | 'reps'>>;
+type Item = { id: string } & Partial<Pick<CircuitExercise, 'mode' | 'durationSec' | 'reps' | 'notes'>> & {
+  /** Timed one-side moves: share durationSec between the two sides (40 s → 20 s per side). */
+  halvePerSide?: boolean;
+};
 export interface BlockSpec {
   kind?: Block['kind'];
   name?: string;
@@ -106,7 +109,9 @@ export function circuitFromTemplate(def: TemplateDef, lookup: (id: string) => Ex
       format: spec.format,
       exercises: spec.items.flatMap((it) => {
         const ex = lookup(it.id);
-        return ex ? [createCircuitExercise(ex, { mode: it.mode, durationSec: it.durationSec, reps: it.reps })] : [];
+        if (!ex) return [];
+        const durationSec = it.halvePerSide && ex.isUnilateral && it.durationSec ? Math.round(it.durationSec / 2) : it.durationSec;
+        return [createCircuitExercise(ex, { mode: it.mode, durationSec, reps: it.reps, notes: it.notes })];
       }),
     });
   });
@@ -115,4 +120,5 @@ export function circuitFromTemplate(def: TemplateDef, lookup: (id: string) => Ex
 
 import { PRESET_TEMPLATES } from './presets';
 import { ROAD_TEMPLATES } from './roads';
-export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...PRESET_TEMPLATES, ...ROAD_TEMPLATES];
+import { MOBILITY_TEMPLATES } from './mobility';
+export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES];

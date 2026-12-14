@@ -1,0 +1,47 @@
+import type { BlockSpec, TemplateDef } from './templates';
+
+/**
+ * Pawel's mobility sets (D70): each topic's Set 1, 2 and 3 become the three blocks of one workout.
+ * 40 s work / 20 s rest; one-side timed moves get 20 s per side (40 s in total).
+ * Strength moves that work better for a set number of reps use reps (per side for one-side moves).
+ */
+type Entry = string | [string, number] | [string, number | null, string];
+const item = (x: Entry) => {
+  const [id, reps, notes] = typeof x === 'string' ? [x, null, undefined] : [x[0], x[1] ?? null, x[2]];
+  return reps
+    ? { id: `ex_${id}`, mode: 'reps' as const, reps, notes }
+    : { id: `ex_${id}`, mode: 'time' as const, durationSec: 40, halvePerSide: true, notes };
+};
+const set = (n: number, list: Entry[]): BlockSpec => ({
+  name: `Set ${n}`, rounds: 1, restBetweenExercisesSec: 20, restBetweenRoundsSec: 0, format: { type: 'circuit' }, items: list.map(item),
+});
+const SUMMARY = '3 sets of 8, 40 s work / 20 s rest (20 s per side), reps where they work better, 1 min between sets';
+const base = { tags: ['Mobility'], getReadySec: 30, restBetweenBlocksSec: 60, folder: 'Mobility sets', summary: SUMMARY };
+
+export const MOBILITY_TEMPLATES: TemplateDef[] = [
+  { ...base, key: 'mob-adductor', name: 'Adductor Mobility', blocks: [
+    set(1, ['butterfly-stretch', 'standing-wide-leg-fold', 'lying-adductor-slide', 'kneeling-adductor-stretch', 'pancake-stretch', 'cossack-squat', 'side-lying-inner-thigh-lift', 'frog-stretch']),
+    set(2, ['side-lunge-pulse', 'butterfly-pry', 'kneeling-adductor-slide', 'lateral-leg-swing', 'sumo-squat-pry', 'prone-frog-press', 'kneeling-adductor-stretch', 'seated-side-bend']),
+    set(3, ['side-lunge-stretch', 'kneeling-adductor-slide', 'pancake-stretch', 'lateral-lunge', 'side-lying-inner-thigh-circles', ['frog-stretch', null, 'Dynamic: rock slowly in and out of the stretch'], ['cossack-squat', null, 'Modified: hands on the floor or a box for support'], 'standing-wide-leg-fold']),
+  ] },
+  { ...base, key: 'mob-adductor-adv', name: 'Advanced Adductor Mobility', blocks: [
+    set(1, ['cossack-squat', ['wide-stance-eccentric-squat', 8], ['elevated-adductor-lift', 8], 'banded-standing-adduction', 'seated-straddle-pnf', ['hanging-leg-raise-with-adductor-squeeze', 8], 'kneeling-adductor-rock-back-with-rotation', 'reclined-wide-angle-leg-raise']),
+    set(2, [['squat-with-adductor-squeeze', 12], 'cossack-pulse', 'reclined-wide-angle-adductor-pulse', ['standing-adductor-slide-with-lateral-raise', 8], ['hanging-adductor-squeeze-with-rotation', 8], ['side-kneeling-adductor-lift', 10], 'banded-standing-adduction', ['single-leg-glute-bridge-with-adductor-squeeze', 10]]),
+    set(3, [['barbell-cossack-squat', 6], ['wide-stance-eccentric-squat-with-pause', 6], ['hanging-single-leg-adductor-raise', 8], ['cable-hip-adduction-with-rotation', 10], 'kneeling-adductor-pnf-stretch', ['reclined-wide-angle-leg-raise', null, 'With ankle weights'], 'partner-pnf-straddle-stretch', ['side-plank-clamshell', 10]]),
+  ] },
+  { ...base, key: 'mob-hamstring-adv', name: 'Advanced Hamstring Mobility', blocks: [
+    set(1, [['nordic-curl', 5], ['single-leg-romanian-deadlift', 8, 'Loaded'], ['slider-hamstring-curl', 8], ['good-morning', 10, 'Barbell'], 'staggered-stance-pnf-hamstring-stretch', 'sliding-pike-to-straddle-compression', 'active-standing-straddle-reach', 'active-straight-leg-raise-hold']),
+    set(2, [['dumbbell-jefferson-curl', 6, 'Barbell or dumbbell, very light'], ['deficit-single-leg-romanian-deadlift', 8], 'elevated-pnf-hamstring-stretch', ['nordic-razor-curl', 6], ['seated-straddle-good-morning', 10], ['slider-reverse-lunge-to-hamstring-extension', 8], 'prone-isometric-hamstring-hold', 'hanging-pike-hold']),
+    set(3, ['single-leg-glute-bridge-hold', 'seated-pike-fold-pulse', 'leg-swings', 'pike-hold', 'cossack-squat', 'seated-straddle-fold-with-twist', 'cross-legged-fold-pulse', 'standing-forward-fold-pulse']),
+  ] },
+  { ...base, key: 'mob-hip-glute-adv', name: 'Advanced Hip Flexor & Glute Mobility', blocks: [
+    set(1, [['bulgarian-split-squat-with-overhead-reach', 8], ['deficit-dumbbell-hip-thrust', 12], 'couch-stretch-pnf', ['banded-single-leg-glute-bridge', 10], ['kneeling-sissy-squat-to-hip-extension', 8], 'elevated-pigeon-pnf-stretch', 'dragon-lunge-to-hip-flexor-reach', ['prone-single-leg-hip-extension', 12]]),
+    set(2, ['standing-pnf-hip-flexor-stretch', ['kettlebell-swing', 15, 'Glute-bias: snap the hips, squeeze the glutes at the top'], 'prone-pnf-quad-stretch', ['single-leg-romanian-deadlift', 8], 'kneeling-pnf-hip-flexor-stretch', 'prone-active-hip-flexor-swings', ['goblet-squat', 10, 'Pause 2 s at the bottom, then drive up'], 'dynamic-pigeon-flow']),
+    set(3, ['couch-stretch-pnf', ['banded-single-leg-hip-thrust', 10], ['bulgarian-split-squat-to-hip-extension', 8], ['banded-single-leg-rdl-to-lateral-pull', 8], 'partner-hip-flexor-overpressure', ['kneeling-l-sit-hip-flexor-lift', 8], ['medicine-ball-glute-bridge-drive', 10], ['banded-clamshell-kick', 10]]),
+  ] },
+  { ...base, key: 'mob-straddle-adv', name: 'Advanced Straddle Widening', blocks: [
+    set(1, ['seated-straddle-pnf', 'low-cossack-pass', 'supine-partner-straddle-opener', 'kneeling-adductor-rock-back-with-rotation', 'active-straddle-leg-lift', ['explosive-banded-side-lying-abduction', 12], 'partner-pnf-butterfly-stretch', ['frog-stretch', null, 'Dynamic rockers; add a light weight on the lower back if comfortable']]),
+    set(2, ['standing-partner-pnf-straddle', 'prone-internal-rotation-with-adductor-squeeze', 'kneeling-adductor-pnf-stretch', ['single-leg-rdl-to-lateral-step', 8], 'seated-adductor-iso-hold', 'kneeling-banded-abduction-pulse', ['supine-butterfly-rockers', null, 'With ankle weights'], 'partner-pnf-frog-stretch']),
+    set(3, [['wide-leg-jefferson-curl', 6], ['kettlebell-cossack-flow', 6], 'partner-vertical-split', ['wide-leg-glute-bridge-with-band', 12], 'seated-straddle-leg-lift-with-twist', ['banded-clamshell-kick', 10], 'partner-supine-90-90-pnf', 'wide-stance-lunge-to-adductor-slide']),
+  ] },
+];

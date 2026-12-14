@@ -1,6 +1,7 @@
 import type { FitnessDB } from '../db';
 import { PRESET_TEMPLATES } from '../../domain/templates/presets';
 import { ROAD_TEMPLATES } from '../../domain/templates/roads';
+import { MOBILITY_TEMPLATES } from '../../domain/templates/mobility';
 import { circuitFromTemplate } from '../../domain/templates/templates';
 import { ROAD_JOURNEYS } from '../../domain/journey/roads';
 import { addDays, createJourney } from '../../domain/journey/journey';
@@ -8,7 +9,7 @@ import { dayKey } from '../../domain/history/stats';
 import { DEFAULT_SETTINGS } from './seedDb';
 
 export const PRESET_FOLDER = 'Ready-made';
-const ALL_PRESETS = [...PRESET_TEMPLATES, ...ROAD_TEMPLATES];
+const ALL_PRESETS = [...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES];
 
 /**
  * Adds each ready-made workout once (into its folder) and each ready-made journey once (paused until you start it).

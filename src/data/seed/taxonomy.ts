@@ -51,6 +51,7 @@ export const TYPES: CategorySeed[] = [
   { group: 'type', key: 'foamRoll', label: 'Foam rolling' },
   { group: 'type', key: 'fastFeet', label: 'Fast feet' },
   { group: 'type', key: 'ladder', label: 'Agility ladder' },
+  { group: 'type', key: 'mobilitySets', label: 'Mobility sets' },
   { group: 'type', key: 'plyometric', label: 'Plyometric' },
   { group: 'type', key: 'mobility', label: 'Mobility / Stretching' },
   { group: 'type', key: 'warmup', label: 'Warm-up' },
@@ -87,5 +88,7 @@ export const EQUIPMENT_SEEDS: EquipmentSeed[] = [
   { key: 'abWheel', label: 'Ab wheel', icon: 'AW' },
   { key: 'foamRoller', label: 'Foam roller', icon: 'FR' },
   { key: 'agilityLadder', label: 'Agility ladder', icon: 'AL' },
+  { key: 'sliders', label: 'Sliders / towel', icon: 'SL' },
+  { key: 'ankleWeights', label: 'Ankle weights', icon: 'AN' },
   { key: 'cardioMachine', label: 'Rower / Bike / Treadmill', icon: 'CM' },
 ];

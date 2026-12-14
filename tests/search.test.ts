@@ -58,6 +58,6 @@ describe('filters', () => {
 
 describe('short abbreviations', () => {
   it('do not pull in unrelated fuzzy matches', () => {
-    expect(names('rdl')).toEqual(['Barbell Romanian Deadlift', 'Dumbbell Romanian Deadlift', 'Kettlebell Single-leg Deadlift', 'Single-leg Romanian Deadlift']);
+    expect(names('rdl')).toEqual(['Barbell Romanian Deadlift', 'Banded Single-leg RDL to Lateral Pull', 'Deficit Single-leg Romanian Deadlift', 'Dumbbell Romanian Deadlift', 'Kettlebell Single-leg Deadlift', 'Single-leg RDL to Lateral Step', 'Single-leg Romanian Deadlift']);
   });
 });
