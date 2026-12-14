@@ -12,6 +12,9 @@ import { useLibraryStore } from '../../state/libraryStore';
 import { Tag } from '../../ui/Chip';
 import { muscleLabel } from '../../ui/labels';
 import { t } from '../../i18n/en';
+import { InfoButton } from '../explainer/InfoButton';
+import { openExplainer } from '../explainer/explainerStore';
+import { useExplainer } from '../../data/explainers';
 
 const SPEEDS = [0.5, 1, 1.5];
 
@@ -27,6 +30,7 @@ export function ExerciseDetailPage() {
   const [addOpen, setAddOpen] = useState(false);
   const [addedTo, setAddedTo] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const explainer = useExplainer(ex ?? undefined);
   const assetId = ex ? uploadedAssetId(ex) : undefined;
   const license = useLiveQuery(async () => (assetId ? (await db.media.get(assetId))?.license : undefined), [assetId]);
 
@@ -77,7 +81,10 @@ export function ExerciseDetailPage() {
       </div>
 
       <div className="px-4 pt-5">
-        <h1 className="text-3xl font-bold leading-tight">{ex.name}</h1>
+        <div className="flex items-start gap-1">
+          <h1 className="flex-1 text-3xl font-bold leading-tight">{ex.name}</h1>
+          <InfoButton exerciseId={ex.id} name={ex.name} />
+        </div>
         <div className="mt-2 flex flex-wrap gap-2 text-sm">
           {ex.isCustom && <Tag strong>{t.detail.custom}</Tag>}
           <Tag strong>{t.difficulty[ex.difficulty]}</Tag>
@@ -103,19 +110,15 @@ export function ExerciseDetailPage() {
           {ex.isCustom && <button onClick={() => setConfirmDelete(true)} className="min-h-12 rounded-xl bg-surface-2 font-semibold text-danger">{t.detail.delete}</button>}
         </div>
 
-        <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.steps}</h2>
-        <ol className="list-decimal space-y-2 pl-6 text-[17px] leading-snug">
-          {ex.instructions.map((s, i) => <li key={i}>{s}</li>)}
-        </ol>
-
+        {explainer?.summary && <p className="mt-6 text-[17px] leading-snug">{explainer.summary}</p>}
+        <button onClick={() => openExplainer(ex.id)} className="mt-4 flex min-h-14 w-full items-center gap-3 rounded-2xl bg-surface px-4 text-left text-[17px] font-semibold">
+          <span aria-hidden className="flex size-8 items-center justify-center rounded-full border-2 border-accent font-serif italic text-accent">i</span>
+          {t.explainer.howTo}
+          <span className="ml-auto text-muted" aria-hidden>›</span>
+        </button>
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.cues}</h2>
         <ul className="space-y-2 text-[17px]">
-          {ex.formCues.map((s, i) => <li key={i} className="before:mr-2 before:text-done before:content-['✓']">{s}</li>)}
-        </ul>
-
-        <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.mistakes}</h2>
-        <ul className="space-y-2 text-[17px]">
-          {ex.commonMistakes.map((s, i) => <li key={i} className="before:mr-2 before:text-danger before:content-['✕']">{s}</li>)}
+          {(explainer?.cues ?? ex.formCues).map((s, i) => <li key={i} className="before:mr-2 before:text-done before:content-['✓']">{s}</li>)}
         </ul>
       </div>
 

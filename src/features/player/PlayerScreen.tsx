@@ -8,6 +8,7 @@ import type { Circuit, Exercise, Phase, Timeline } from '../../domain/types';
 import { Stepper } from '../../ui/Stepper';
 import { RingClock, formatClock } from './RingClock';
 import { t } from '../../i18n/en';
+import { InfoButton } from '../explainer/InfoButton';
 
 export interface PlayerActions {
   togglePause: () => void;
@@ -18,6 +19,8 @@ export interface PlayerActions {
   end: () => void;
   logLast: (patch: { reps?: number; weightKg?: number }) => void;
   amrapRound: (delta: number) => void;
+  /** Opens an exercise's explainer (pauses during work if the setting says so). */
+  openInfo: (exerciseId: string) => void;
 }
 
 const COLORS: Record<Phase['kind'], string> = {
@@ -111,7 +114,8 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
       </div>
 
       {/* animation + name */}
-      <button className="flex min-h-0 flex-1 flex-col items-center px-4" onClick={actions.togglePause} aria-label={paused ? t.player.play : t.player.pause}>
+      {/* Tap anywhere here to pause (the ❚❚ control below is the accessible way). */}
+      <div className="flex min-h-0 flex-1 flex-col items-center px-4" onClick={actions.togglePause}>
         {isRest && ex && <div className="mt-1 text-sm font-semibold uppercase tracking-wide text-muted">{state.phaseIndex === 0 ? t.player.firstUp : t.player.nextUp}</div>}
         {picture === 'none' ? <div className="flex-1" /> : <div className={`min-h-0 w-full flex-1 ${isRest ? 'opacity-80' : ''}`}>
           {ex && <ExerciseAnimation exercise={ex} paused={paused} still={picture === 'still'} speed={settings?.animationSpeed ?? 1} periodSec={settings?.syncAnimationToTempo && shown?.style === 'reps' ? SEC_PER_REP : undefined} className="mx-auto h-full max-h-full w-auto" />}
@@ -125,14 +129,24 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
           </div>
         ) : (
           <>
-            <div className={`w-full text-center font-black leading-tight ${picture === 'none' ? 'text-[clamp(40px,12vw,64px)]' : 'text-[clamp(28px,8vw,44px)]'}`}>{ex?.name}</div>
+            <div className="flex w-full items-center justify-center gap-1">
+              <div className={`min-w-0 text-center font-black leading-tight ${picture === 'none' ? 'text-[clamp(40px,12vw,64px)]' : 'text-[clamp(28px,8vw,44px)]'}`}>{ex?.name}</div>
+              {ex && <InfoButton exerciseId={ex.id} name={ex.name} size="lg" onOpen={() => actions.openInfo(ex.id)} />}
+            </div>
             <div className="text-xl font-semibold text-muted">{doseText}{kgText}</div>
             {lastText && <div className="text-[17px] font-semibold text-rest">{t.history.lastTime(lastText)}</div>}
             {!isRest && ex?.formCues[0] && <div className="mt-1 text-center text-[17px] text-muted">{ex.formCues.slice(0, 2).join(' · ')}</div>}
             {!isRest && cx?.notes && <div className="text-center text-[15px] text-ready">{cx.notes}</div>}
+            {isRest && ex && p.kind !== 'getReady' && (
+              <button onClick={(e) => { e.stopPropagation(); actions.openInfo(ex.id); }}
+                className="mt-2 flex min-h-14 items-center gap-2 rounded-2xl bg-surface-2 px-4 text-[17px] font-semibold">
+                <span aria-hidden className="flex size-7 items-center justify-center rounded-full border-2 border-accent font-serif italic text-accent">i</span>
+                {t.explainer.nextHowTo}
+              </button>
+            )}
           </>
         )}
-      </button>
+      </div>
 
       {/* quick log during rest */}
       {showLog && (

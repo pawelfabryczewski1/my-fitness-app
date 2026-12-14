@@ -50,6 +50,14 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
 - Journeys: `src/domain/journey/journey.ts` (progress maths, templates), screens in `src/features/journeys/`.
 - Manual test checklist: `docs/TEST-themes-journeys.md`.
 
+## Exercise explainers
+- Tap **i** on any exercise (Library, Builder, Player) for Guide • Steps • Video. Component: `src/features/explainer/`.
+- Built-in text lives in `src/data/seed/explainers/` (summaries, mistake fixes, breathing/tempo/safety by family, easier/harder links).
+  Regenerate links with `npm run explainers:links`.
+- Admin mode (Settings → Admin) edits built-in explainers on the phone. To ship those edits to everyone:
+  Settings → Admin → Export explainer edits, then `npm run explainers:ship -- <file>` and commit.
+- Manual test checklist: `docs/TEST-explainers.md`.
+
 ## Adding exercises
 Add a line to one of `src/data/seed/exercises/*.ts` using the compact `e(...)` format documented in
 `build.ts`, then bump `SEED_VERSION` in `src/data/seed/exercises/index.ts`, and add its movement to

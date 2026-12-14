@@ -10,6 +10,7 @@ import { MAX_UPLOAD_BYTES, blankExercise, lines, rigAnimationId, uploadKind, upl
 import type { AssetLicense, Difficulty, Exercise, MuscleKey } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
 import { t } from '../../i18n/en';
+import { syncFromLegacy } from '../../domain/explainer/explainer';
 
 const LICENSES: AssetLicense['type'][] = ['own-upload', 'CC0', 'CC-BY', 'CC-BY-SA', 'other'];
 
@@ -87,6 +88,7 @@ export function ExerciseEditorPage() {
       formCues: lines(text.cues),
       commonMistakes: lines(text.mistakes),
     };
+    next = { ...next, explainer: syncFromLegacy(next) };
     const errs = validateExercise(next);
     setErrors(errs);
     if (errs.length) { window.scrollTo({ top: 0 }); return; }

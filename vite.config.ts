@@ -52,6 +52,11 @@ export default defineConfig({
           urlPattern: /\/intro\/.*\.(?:webm|mp4|jpg|webp)$/,
           handler: 'CacheFirst',
           options: { cacheName: 'intro-media', rangeRequests: true, cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 6 } },
+        }, {
+          // YouTube thumbnails for explainer videos: cached once seen, so they also show offline.
+          urlPattern: /^https:\/\/i\.ytimg\.com\/vi\//,
+          handler: 'CacheFirst',
+          options: { cacheName: 'video-thumbnails', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 90 } },
         }],
         navigateFallback: `${base}index.html`,
       },

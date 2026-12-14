@@ -1,3 +1,4 @@
+import { currentExplainer } from './explainers';
 import { ulid } from 'ulid';
 import { db } from './db';
 import type { AssetLicense, Category, CategoryGroup, Circuit, Equipment, Exercise, Folder, Settings, WorkoutSession } from '../domain/types';
@@ -23,7 +24,9 @@ export const exercisesRepo = {
   async duplicate(id: string): Promise<Exercise | undefined> {
     const ex = await db.exercises.get(id);
     if (!ex) return;
-    const copy = duplicateExercise(ex);
+    // Your copy keeps the whole explainer (summary, fixes, videos), now yours to edit.
+    const explainer = { ...(await currentExplainer(ex)), updatedAt: Date.now(), updatedBy: 'me' };
+    const copy = { ...duplicateExercise(ex), explainer };
     await db.exercises.add(copy);
     return copy;
   },

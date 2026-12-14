@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CLIPS } from './clips';
 import { renderProps } from './props';
-import { keyFrame, poseAt, solve, type Clip, type Pose, type Pt, type Skeleton } from './rig';
+import { diagramPose, keyFrame, poseAt, solve, type Clip, type Pose, type Pt, type Skeleton } from './rig';
 import type { ExerciseRig } from './exerciseClips';
 
 interface Props {
@@ -55,6 +55,25 @@ export function RigFigure({ rig, label, playing, speed = 1, periodSec, showMotio
       {props.back}
       {ghost && <Figure s={ghost} w={w} accent={clip.accent} ghost />}
       <Figure s={s} w={w} accent={clip.accent} />
+      {props.front}
+      {ghost && <MotionArrow from={ghost} to={s} />}
+    </svg>
+  );
+}
+
+/** One diagram step (start / peak / end) as a still, with a faint previous pose and an arrow. */
+export function RigStill({ rig, step, label, arrows = true, className = '' }: { rig: ExerciseRig; step: 'start' | 'peak' | 'end'; label: string; arrows?: boolean; className?: string }) {
+  const clip = clipFor(rig);
+  const { pose, from } = diagramPose(clip, step);
+  const s = solve(pose, clip.view);
+  const ghost = arrows && from ? solve(from, clip.view) : null;
+  const props = renderProps(rig.props ?? [], s, clip.view, rig.clip);
+  return (
+    <svg viewBox="0 0 100 100" className={className} role="img" aria-label={label}>
+      <line x1="4" y1="94" x2="96" y2="94" stroke="var(--color-floor)" strokeWidth="1.5" strokeLinecap="round" />
+      {props.back}
+      {ghost && <Figure s={ghost} w={4.2} accent={clip.accent} ghost />}
+      <Figure s={s} w={4.2} accent={clip.accent} />
       {props.front}
       {ghost && <MotionArrow from={ghost} to={s} />}
     </svg>

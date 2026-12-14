@@ -17,6 +17,7 @@ import { FinishScreen } from './FinishScreen';
 import { PlayerScreen } from './PlayerScreen';
 import { PreStart } from './PreStart';
 import { t } from '../../i18n/en';
+import { useExplainerUI } from '../explainer/explainerStore';
 
 const SAVE_KEY = 'player-session';
 const MAX_RESUME_AGE_MS = 4 * 60 * 60 * 1000;
@@ -47,6 +48,9 @@ export function PlayerPage() {
   const [now, setNow] = useState(() => Date.now());
   const [confirmEnd, setConfirmEnd] = useState(false);
   const lastBeep = useRef('');
+  // Explainer: after an auto-pause, Resume runs a 3-2-1 countdown (resumeIn) or is offered (offerResume).
+  const [resumeIn, setResumeIn] = useState<number | null>(null);
+  const [offerResume, setOfferResume] = useState(false);
   const stateRef = useRef<PlayerState | null>(null);
   stateRef.current = state;
 
@@ -110,6 +114,26 @@ export function PlayerPage() {
     }, 100);
     return () => window.clearInterval(iv);
   }, [playing, timeline, settings, handleEvents]);
+
+  // Leaving the player closes an open explainer without running its callback.
+  useEffect(() => () => { useExplainerUI.setState({ exerciseId: undefined, onClose: undefined, autoPaused: false }); }, []);
+
+  // 3-2-1 before resuming after the info panel.
+  useEffect(() => {
+    if (resumeIn === null) return;
+    if (resumeIn > 0 && settings && settings.countdownBeeps > 0) cueCountdown(settings);
+    const id = window.setTimeout(() => {
+      if (resumeIn > 1) { setResumeIn(resumeIn - 1); return; }
+      setResumeIn(null);
+      const cur = stateRef.current;
+      if (cur && clock.isPaused(cur)) {
+        const n = Date.now();
+        setState(clock.resume(cur, n));
+        setNow(n);
+      }
+    }, 1000);
+    return () => window.clearTimeout(id);
+  }, [resumeIn, settings]);
 
   if (!circuit || !exMap || !equipment || !settings || !timeline || !active) {
     return <div className="p-6 text-muted">{circuit === null ? 'Circuit not found.' : 'Loading…'}</div>;
@@ -193,11 +217,38 @@ export function PlayerPage() {
             for (let i = s.phaseIndex - 1; i >= 0; i--) if (timeline.phases[i].kind === 'work') return clock.logResult(s, i, patch);
             return s;
           }),
+          openInfo: (exerciseId) => {
+            const phase = timeline.phases[state.phaseIndex];
+            const autoPause = phase.kind === 'work' && !clock.isPaused(state) && settings.infoPausesTimer !== false;
+            if (autoPause) apply((s, n) => clock.pause(s, n));
+            useExplainerUI.getState().open(exerciseId, {
+              variant: 'player',
+              autoPaused: autoPause,
+              onClose: (resume) => {
+                if (!autoPause) return;
+                if (resume) setResumeIn(3);
+                else setOfferResume(true);
+              },
+            });
+          },
           amrapRound: (d) => apply((s) => {
             const prev = s.results[s.phaseIndex] ?? { status: 'completed' as const, actualMs: 0 };
             return { ...s, results: { ...s.results, [s.phaseIndex]: { ...prev, amrapRounds: Math.max(0, (prev.amrapRounds ?? 0) + d) } } };
           }),
         }} />
+      {(resumeIn !== null || offerResume) && (
+        <div className="fixed inset-0 z-[55] flex flex-col items-center justify-center gap-3 bg-scrim/80 px-6 text-center" role="dialog" aria-modal="true" aria-label={t.explainer.resume}>
+          {resumeIn !== null ? (
+            <>
+              <div className="font-display text-[160px] leading-none text-ready tabular-nums" aria-live="assertive">{resumeIn}</div>
+              <div className="text-xl font-semibold">{t.explainer.resuming(exMap.get(timeline.phases[state.phaseIndex]?.exerciseId ?? '')?.name ?? '')}</div>
+            </>
+          ) : (
+            <button onClick={() => { setOfferResume(false); setResumeIn(3); }} className="min-h-20 w-full max-w-sm rounded-3xl bg-accent text-2xl font-black text-on-accent">▶ {t.explainer.resume321}</button>
+          )}
+          <button onClick={() => { setResumeIn(null); setOfferResume(false); }} className="mt-2 min-h-14 rounded-2xl bg-surface-2 px-6 text-lg font-semibold">{t.explainer.stayPaused}</button>
+        </div>
+      )}
       {confirmEnd && (
         <ConfirmDialog title={t.player.endConfirm} body={t.player.endBody} confirmLabel={t.player.endYes}
           onCancel={() => setConfirmEnd(false)}
