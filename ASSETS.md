@@ -11,7 +11,7 @@ Everything else in the app (logo, splash, icons, the intro's motion graphic, the
 
 ## Intro background video
 
-**Status: not added yet.** The intro uses the animated graphic (pulsing rings + heartbeat mark) until a clip is added. That graphic is also what shows when video is off, the connection is slow or on Data Saver, the clip isn't cached offline, or reduced motion is on.
+**Status: added** (Mixkit clip 52088, battle ropes). The animated graphic (pulsing rings + heartbeat mark) is drawn underneath and is what shows when video is off, the connection is slow or on Data Saver, the clip isn't cached offline, or reduced motion is on.
 
 Suggested clips (all from Mixkit, so one licence covers them):
 
@@ -27,13 +27,14 @@ Before adding a clip, check that **no frame shows a recognisable brand, logo or 
 
 How to add one:
 1. Download the 720p (or 1080p) file from the clip page.
-2. `scripts/encode-intro-video.sh <file> <start-s> <length-s>`. This picks a 6–12 s window and cross-fades the end into the start so it loops with no jump. It writes `public/intro/intro-720.webm`, `intro-720.mp4` (both muted, 720p, warns if over 3 MB) and `intro-poster.jpg`.
-3. In `src/features/intro/introMedia.ts`, set
+2. If any frame shows a logo, blur it first (see `scripts/blur-intro-logos.sh`, which holds the 52088 plate positions).
+3. `scripts/encode-intro-video.sh <file> <start-s> <length-s>`. This picks a 6–12 s window and cross-fades the end into the start so it loops with no jump. It writes `public/intro/intro-720.webm`, `intro-720.mp4` (both muted, 720p, warns if over 3 MB) and `intro-poster.jpg`.
+4. In `src/features/intro/introMedia.ts`, set
    `INTRO_VIDEO = { webm: \`${import.meta.env.BASE_URL}intro/intro-720.webm\`, mp4: …, poster: … }`.
-4. Fill in the row below.
+5. Fill in the row below.
 
 | File | Source clip | Licence | Checked for logos | Added |
 |---|---|---|---|---|
-| (none yet) | | | | |
+| `public/intro/intro-720.webm` (564 KB), `intro-720.mp4` (749 KB), `intro-poster.jpg` | [Mixkit 52088](https://mixkit.co/free-stock-video/a-shirtless-young-man-swings-the-battle-ropes-with-vigorous-52088/), 1080p, window 1–11 s, loop 9.5 s | Mixkit Stock Video Free License | Yes, 2026-12-14. The round plates on the wall rigs carry a gym logo ("X" / "PSC"); they are blurred with `scripts/blur-intro-logos.sh` before encoding. No other brands or readable text (shorts, shoes and floor markings are plain). | 2026-12-14 |
 
 The clip is never precached. It loads after the splash, only on a decent connection, and the service worker caches it the first time it plays.

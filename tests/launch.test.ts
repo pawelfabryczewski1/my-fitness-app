@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { decideLaunch, type LaunchState } from '../src/app/launch/decide';
 import { bootLaunch, type LaunchHandle } from '../src/app/launch/boot';
 import { bootScript, INTRO_VERSION, SPLASH_CSS, SPLASH_MARKUP } from '../src/app/launch/splashHtml';
-import { shouldTryVideo } from '../src/features/intro/introMedia';
+import { INTRO_VIDEO, shouldTryVideo } from '../src/features/intro/introMedia';
 
 const NOW = 1_800_000_000_000;
 const MIN = 60_000;
@@ -111,9 +111,17 @@ describe('splash html', () => {
 });
 
 describe('intro video', () => {
-  it('is skipped with no clip configured, reduced motion, Data Saver or slow networks', () => {
-    expect(shouldTryVideo({}, false)).toBe(false); // no clip yet (INTRO_VIDEO = null)
+  it('plays the configured clip on a decent connection with motion allowed', () => {
+    expect(INTRO_VIDEO).not.toBeNull();
+    expect(shouldTryVideo({}, false)).toBe(true);
+    expect(shouldTryVideo({ connection: { effectiveType: '4g' } }, false)).toBe(true);
+  });
+
+  it('is skipped with reduced motion, Data Saver or slow networks', () => {
+    expect(shouldTryVideo({}, true)).toBe(false);
     expect(shouldTryVideo({ connection: { saveData: true } }, false)).toBe(false);
-    expect(shouldTryVideo({ connection: { effectiveType: '3g' } }, true)).toBe(false);
+    for (const effectiveType of ['3g', '2g', 'slow-2g']) {
+      expect(shouldTryVideo({ connection: { effectiveType } }, false)).toBe(false);
+    }
   });
 });

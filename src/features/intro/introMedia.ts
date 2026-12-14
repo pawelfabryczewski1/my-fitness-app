@@ -9,7 +9,14 @@ export interface IntroVideo {
   poster: string;
 }
 
-export const INTRO_VIDEO: IntroVideo | null = null;
+const base = import.meta.env.BASE_URL;
+
+/** Mixkit clip 52088 (battle ropes), gym logos blurred; see ASSETS.md. */
+export const INTRO_VIDEO: IntroVideo | null = {
+  webm: `${base}intro/intro-720.webm`,
+  mp4: `${base}intro/intro-720.mp4`,
+  poster: `${base}intro/intro-poster.jpg`,
+};
 
 type NetInfo = { saveData?: boolean; effectiveType?: string };
 
