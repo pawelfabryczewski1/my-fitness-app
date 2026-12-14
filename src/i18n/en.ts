@@ -1,6 +1,6 @@
 // Every user-facing string lives here so Polish (pl.ts) can be added later.
 export const en = {
-  appName: 'My Fitness App',
+  appName: 'LevelApp',
   tabs: { workouts: 'Workouts', journeys: 'Journeys', library: 'Library', history: 'History', settings: 'Settings' },
   library: {
     title: 'Library',
@@ -165,6 +165,27 @@ export const en = {
     work: 'Work',
     rest: 'Rest',
     ready: 'Get ready',
+    launch: 'App launch',
+    showIntro: 'Show intro on launch',
+    showIntroHelp: 'The intro always shows on first launch and after big updates. Turn this on to see it every time.',
+    playSplash: 'Play splash animation',
+    playSplashHelp: 'Skipped anyway if you opened the app in the last 10 minutes.',
+    splashSound: 'Splash sound',
+    splashSoundHelp: 'Needs Sound on under Workout cues. iPhone may keep it silent until you tap.',
+    replayIntro: 'Replay intro',
+  },
+  intro: {
+    close: 'Close intro',
+    // Other taglines offered: "Build it. Run it. Own it." · "Your circuit. Your clock." ·
+    // "Hands off the phone. Hands on the bar." · "Train on the beat."
+    tagline: 'Every rep counts. So does every second.',
+    highlights: [
+      { title: 'Exercise library', text: 'Hundreds of moves, each with an animation.' },
+      { title: 'Build your own circuits', text: 'Blocks, rounds, work and rest, your way.' },
+      { title: 'Hands-free player & Journeys', text: 'Voice and beeps call it; journeys track the plan.' },
+    ],
+    start: 'Start training',
+    signIn: 'Sign in',
   },
   fileFormat: {
     label: 'File format',

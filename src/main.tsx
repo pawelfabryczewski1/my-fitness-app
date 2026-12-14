@@ -10,17 +10,29 @@ import { ensureSeeded } from './data/seed/seedDb';
 import { liveQuery } from 'dexie';
 import { applyCachedTheme, applyTheme } from './theme/applyTheme';
 import { ensurePresetCircuits } from './data/seed/presetCircuits';
-import { installTapUnlock, setCueAudioMode } from './cues/audio';
+import { installTapUnlock, playSplashCue, setCueAudioMode } from './cues/audio';
+import { getLaunchPrefs, launchHandle, trackActivity } from './app/launch/prefs';
 import { unlockSpeech } from './cues/speech';
 import { setMuscleLabels } from './ui/labels';
 
 applyCachedTheme();
 startUpdateChecks();
+trackActivity();
 
 async function start() {
   await ensureSeeded(db);
   await ensurePresetCircuits(db).catch((e) => console.error('ready-made circuits', e));
-  liveQuery(() => db.settings.get('settings')).subscribe((st) => { setCueAudioMode(st?.cueAudioMode ?? 'mix'); applyTheme(st?.themeId); });
+  let splashCueTried = false;
+  liveQuery(() => db.settings.get('settings')).subscribe((st) => {
+    setCueAudioMode(st?.cueAudioMode ?? 'mix');
+    applyTheme(st?.themeId);
+    // Optional splash sound: off by default and only with the global Sound setting on.
+    const launch = launchHandle();
+    if (!splashCueTried && launch?.plan.splash === 'full' && !launch.done && getLaunchPrefs().splashSound && st?.sound) {
+      splashCueTried = true;
+      setTimeout(playSplashCue, Math.max(0, 620 - (performance.now() - launch.t0)));
+    }
+  });
   installTapUnlock(unlockSpeech);
   liveQuery(() => db.categories.where('group').equals('muscle').toArray()).subscribe((cs) => setMuscleLabels(new Map(cs.filter((c) => !c.deletedAt).map((c) => [categoryValue(c), c.label]))));
   // Ask the browser to keep our data; installed iPhone home-screen apps are exempt from Safari's clean-up.

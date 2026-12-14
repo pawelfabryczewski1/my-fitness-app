@@ -67,6 +67,8 @@ const SOUNDS = {
   rest: [{ f: 660, d: 0.18, v: 0.4 }, { f: 440, d: 0.35, v: 0.4, at: 0.16 }],
   /** Single mid tone: switch sides. */
   switchSides: [{ f: 740, d: 0.3, v: 0.4, w: 'triangle' }],
+  /** Splash: soft low thump + bright tick as the logo dot pops. */
+  splash: [{ f: 98, d: 0.28, v: 0.55 }, { f: 1318, d: 0.12, v: 0.18, at: 0.05, w: 'triangle' }],
   /** Little fanfare. */
   finish: [{ f: 523, d: 0.2, v: 0.4, w: 'triangle' }, { f: 659, d: 0.2, v: 0.4, at: 0.18, w: 'triangle' }, { f: 784, d: 0.5, v: 0.45, at: 0.36, w: 'triangle' }],
 } satisfies Record<string, Tone[]>;
@@ -163,5 +165,13 @@ export const sounds = {
   switchSides: () => play('switchSides'),
   finish: () => play('finish'),
 };
+
+/** Best effort: browsers usually block sound before the first tap, so this may stay silent. */
+export function playSplashCue() {
+  try {
+    unlockAudio();
+    play('splash');
+  } catch { /* no audio */ }
+}
 
 export const lastSoundPath = () => lastPath;

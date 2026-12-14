@@ -11,9 +11,12 @@ import { HistoryDetailPage } from '../features/history/HistoryDetailPage';
 import { JourneysPage } from '../features/journeys/JourneysPage';
 import { JourneyDetailPage } from '../features/journeys/JourneyDetailPage';
 import { JourneyEditorPage } from '../features/journeys/JourneyEditorPage';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { launchHandle } from './launch/prefs';
 import { t } from '../i18n/en';
 import { UpdateBanner } from './UpdateBanner';
+import { IntroPage } from '../features/intro/IntroPage';
+import { useIntroOpen } from '../features/intro/introState';
 
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
@@ -28,6 +31,9 @@ const TABS = [
 export function App() {
   const path = useLocation().pathname;
   const inPlayer = path.endsWith('/play') || path.startsWith('/dev');
+  const introOpen = useIntroOpen();
+  // First screen is on the page: the splash may hand over now.
+  useEffect(() => { launchHandle()?.ready(); }, []);
   return (
     <div className="flex h-full flex-col">
       <main className="min-h-0 flex-1">
@@ -64,6 +70,8 @@ export function App() {
           </NavLink>
         ))}
       </nav>}
+      {/* The app renders underneath, so it is ready the moment the intro closes. */}
+      {introOpen && <IntroPage />}
     </div>
   );
 }

@@ -13,6 +13,33 @@ import { CircuitTransfer } from './CircuitTransfer';
 import { BackupSection } from './BackupSection';
 import { ThemePicker } from './ThemePicker';
 import { themeById } from '../../theme/themes';
+import { setLaunchPrefs, useLaunchPrefs, type LaunchPrefs } from '../../app/launch/prefs';
+import { replayIntro } from '../intro/introState';
+
+function LaunchSettings() {
+  const p = useLaunchPrefs();
+  const rows: [keyof LaunchPrefs & ('showIntro' | 'playSplash' | 'splashSound'), string, string][] = [
+    ['showIntro', t.appearance.showIntro, t.appearance.showIntroHelp],
+    ['playSplash', t.appearance.playSplash, t.appearance.playSplashHelp],
+    ['splashSound', t.appearance.splashSound, t.appearance.splashSoundHelp],
+  ];
+  return (
+    <div className="px-4 pt-5">
+      <h3 className="pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{t.appearance.launch}</h3>
+      {rows.map(([key, label, help]) => (
+        <label key={key} className="flex min-h-16 items-center justify-between gap-3 border-b border-line py-2">
+          <span className="min-w-0">
+            <span className="block text-[17px]">{label}</span>
+            <span className="block text-sm text-muted">{help}</span>
+          </span>
+          <input type="checkbox" checked={p[key]} onChange={(e) => setLaunchPrefs({ [key]: e.target.checked })}
+            disabled={key === 'splashSound' && !p.playSplash} className="size-7 shrink-0 accent-[var(--color-accent)] disabled:opacity-40" />
+        </label>
+      ))}
+      <button onClick={replayIntro} className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{t.appearance.replayIntro}</button>
+    </div>
+  );
+}
 
 function EquipmentRow({ item, usedBy }: { item: Equipment; usedBy: number }) {
   const [editing, setEditing] = useState(false);
@@ -121,6 +148,7 @@ export function SettingsPage() {
       {settings && (
         <Collapsible id="appearance" title={t.appearance.title} summary={themeById(settings.themeId).name}>
           <ThemePicker current={settings.themeId} />
+          <LaunchSettings />
         </Collapsible>
       )}
 
