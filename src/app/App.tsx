@@ -19,11 +19,14 @@ import { IntroPage } from '../features/intro/IntroPage';
 import { useIntroOpen } from '../features/intro/introState';
 import { ExplainerHost } from '../features/explainer/ExplainerPanel';
 import { ExplainerEditorPage } from '../features/explainer/ExplainerEditorPage';
+import { CalendarPage } from '../features/calendar/CalendarPage';
+import { ScheduleHost } from '../features/calendar/ScheduleSheet';
 
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
 const TABS = [
   { to: '/workouts', label: t.tabs.workouts, icon: '▶' },
+  { to: '/calendar', label: t.tabs.calendar, icon: '▦' },
   { to: '/journeys', label: t.tabs.journeys, icon: '◎' },
   { to: '/library', label: t.tabs.library, icon: '☰' },
   { to: '/history', label: t.tabs.history, icon: '◷' },
@@ -44,6 +47,7 @@ export function App() {
           <Route path="/workouts" element={<WorkoutsPage />} />
           <Route path="/circuits/:id" element={<BuilderPage />} />
           <Route path="/circuits/:id/play" element={<PlayerPage />} />
+          <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/journeys" element={<JourneysPage />} />
           <Route path="/journeys/new" element={<JourneyEditorPage />} />
           <Route path="/journeys/:id" element={<JourneyDetailPage />} />
@@ -62,7 +66,7 @@ export function App() {
         </Routes>
       </main>
       {!inPlayer && <UpdateBanner />}
-      {!inPlayer && <nav className="pb-safe grid grid-cols-5 border-t border-line bg-surface">
+      {!inPlayer && <nav className="pb-safe grid grid-cols-6 border-t border-line bg-surface">
         {TABS.map((tab) => (
           <NavLink
             key={tab.to}
@@ -75,6 +79,7 @@ export function App() {
         ))}
       </nav>}
       <ExplainerHost />
+      <ScheduleHost />
       {/* The app renders underneath, so it is ready the moment the intro closes. */}
       {introOpen && <IntroPage />}
     </div>

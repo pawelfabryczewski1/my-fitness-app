@@ -1,0 +1,13 @@
+# Supabase CLI config for LevelApp's calendar sync. See docs/SETUP-calendar-sync.md.
+project_id = "levelapp"
+
+# Calendar apps and the app itself call these without a Supabase login;
+# each function checks its own secret instead.
+[functions.calendar-sync]
+verify_jwt = false
+
+[functions.calendar-feed]
+verify_jwt = false
+
+[functions.send-reminders]
+verify_jwt = false

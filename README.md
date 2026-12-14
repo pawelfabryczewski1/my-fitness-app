@@ -58,6 +58,11 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
   Settings → Admin → Export explainer edits, then `npm run explainers:ship -- <file>` and commit.
 - Manual test checklist: `docs/TEST-explainers.md`.
 
+## Training calendar
+- Calendar tab (Month / Week / Agenda), Today card on Workouts, scheduling with repeats, journey planning. Logic in `src/domain/calendar/` (time zones, RRULE, scheduling, .ics), screens in `src/features/calendar/`.
+- Phone calendar subscription feed and push reminders run on Supabase (`supabase/`): setup in [docs/SETUP-calendar-sync.md](docs/SETUP-calendar-sync.md). Without it, .ics export still works.
+- Manual test checklist: `docs/TEST-calendar.md`.
+
 ## Adding exercises
 Add a line to one of `src/data/seed/exercises/*.ts` using the compact `e(...)` format documented in
 `build.ts`, then bump `SEED_VERSION` in `src/data/seed/exercises/index.ts`, and add its movement to

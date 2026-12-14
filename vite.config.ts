@@ -59,6 +59,8 @@ export default defineConfig({
           options: { cacheName: 'video-thumbnails', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 90 } },
         }],
         navigateFallback: `${base}index.html`,
+        // Push reminders for the training calendar.
+        importScripts: ['push-sw.js'],
       },
     }),
   ],

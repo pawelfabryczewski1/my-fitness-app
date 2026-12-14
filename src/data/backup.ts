@@ -1,7 +1,7 @@
 import { db } from './db';
 import { ensureSeeded } from './seed/seedDb';
 import { blobToDataUrl, dataUrlToBlob } from '../domain/exercise/libraryFile';
-import type { Circuit, Equipment, Exercise, ExplainerEdit, ExplainerSuggestion, Folder, Journey, MediaAsset, Settings, WorkoutSession } from '../domain/types';
+import type { Circuit, Equipment, Exercise, ExplainerEdit, ExplainerSuggestion, Folder, Journey, MediaAsset, ScheduledWorkout, Settings, WorkoutSession } from '../domain/types';
 
 /** Everything on the phone in one file. Versioned so later builds can read old backups. */
 export interface BackupFile {
@@ -21,6 +21,8 @@ export interface BackupFile {
   /** Added with explainers; older backups have none. */
   explainerEdits?: ExplainerEdit[];
   explainerSuggestions?: ExplainerSuggestion[];
+  /** Added with the training calendar; older backups have none. */
+  schedule?: ScheduledWorkout[];
 }
 
 export function isBackupFile(x: unknown): x is BackupFile {
@@ -45,6 +47,7 @@ export async function createBackup(): Promise<BackupFile> {
     journeys: await db.journeys.toArray(),
     explainerEdits: await db.explainerEdits.toArray(),
     explainerSuggestions: await db.explainerSuggestions.toArray(),
+    schedule: await db.schedule.toArray(),
     media: await Promise.all(media.map(async ({ blob, ...rest }) => ({ ...rest, dataUrl: await blobToDataUrl(blob) }))),
   };
 }
@@ -53,8 +56,9 @@ export async function createBackup(): Promise<BackupFile> {
 export async function restoreBackup(data: unknown): Promise<{ circuits: number; sessions: number }> {
   if (!isBackupFile(data)) throw new Error('not a backup file');
   const media: MediaAsset[] = data.media.map(({ dataUrl, ...rest }) => ({ ...rest, blob: dataUrlToBlob(dataUrl) }));
-  await db.transaction('rw', [db.exercises, db.equipment, db.circuits, db.folders, db.sessions, db.settings, db.media, db.journeys, db.explainerEdits, db.explainerSuggestions], async () => {
-    await Promise.all([db.exercises.clear(), db.equipment.clear(), db.circuits.clear(), db.folders.clear(), db.sessions.clear(), db.settings.clear(), db.media.clear(), db.journeys.clear(), db.explainerEdits.clear(), db.explainerSuggestions.clear()]);
+  await db.transaction('rw', [db.exercises, db.equipment, db.circuits, db.folders, db.sessions, db.settings, db.media, db.journeys, db.explainerEdits, db.explainerSuggestions, db.schedule], async () => {
+    await Promise.all([db.exercises.clear(), db.equipment.clear(), db.circuits.clear(), db.folders.clear(), db.sessions.clear(), db.settings.clear(), db.media.clear(), db.journeys.clear(), db.explainerEdits.clear(), db.explainerSuggestions.clear(), db.schedule.clear()]);
+    await db.schedule.bulkPut(data.schedule ?? []);
     await db.explainerEdits.bulkPut(data.explainerEdits ?? []);
     await db.explainerSuggestions.bulkPut(data.explainerSuggestions ?? []);
     await db.journeys.bulkPut(data.journeys ?? []);
