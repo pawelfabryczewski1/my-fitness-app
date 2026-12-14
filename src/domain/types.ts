@@ -246,6 +246,8 @@ export interface Settings {
   presetsAdded?: string[];
   /** Ready-made journeys already added once. */
   journeysAdded?: string[];
+  /** Journey updates (workouts added to ready-made journeys) already applied. */
+  journeyUpdatesDone?: string[];
   /** Colour theme id (src/theme/themes.ts). Missing = Midnight. */
   themeId?: string;
 }

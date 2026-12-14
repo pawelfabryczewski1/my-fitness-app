@@ -3,7 +3,7 @@ import { PRESET_TEMPLATES } from '../../domain/templates/presets';
 import { ROAD_TEMPLATES } from '../../domain/templates/roads';
 import { MOBILITY_TEMPLATES } from '../../domain/templates/mobility';
 import { circuitFromTemplate } from '../../domain/templates/templates';
-import { ROAD_JOURNEYS } from '../../domain/journey/roads';
+import { JOURNEY_UPDATES, ROAD_JOURNEYS } from '../../domain/journey/roads';
 import { addDays, createJourney } from '../../domain/journey/journey';
 import { dayKey } from '../../domain/history/stats';
 import { DEFAULT_SETTINGS } from './seedDb';
@@ -22,7 +22,9 @@ export async function ensurePresetCircuits(db: FitnessDB, now = Date.now()): Pro
     const journeysDone = new Set(settings.journeysAdded ?? []);
     const todo = ALL_PRESETS.filter((p) => !done.has(p.key));
     const todoJourneys = ROAD_JOURNEYS.filter((j) => !journeysDone.has(j.key));
-    if (!todo.length && !todoJourneys.length) return;
+    const updatesDone = new Set(settings.journeyUpdatesDone ?? []);
+    const todoUpdates = JOURNEY_UPDATES.filter((u) => !updatesDone.has(u.key));
+    if (!todo.length && !todoJourneys.length && !todoUpdates.length) return;
 
     const folders = (await db.folders.toArray()).filter((f) => !f.deletedAt);
     const folderId = async (name: string) => {
@@ -54,6 +56,20 @@ export async function ensurePresetCircuits(db: FitnessDB, now = Date.now()): Pro
         startDate: start, endDate: addDays(start, tpl.weeks * 7 - 1), workoutIds: ids, perWeek, templateKey: tpl.key, status: 'paused' }, now + todoJourneys.length - i));
       journeysDone.add(tpl.key);
     }
-    await db.settings.put({ ...DEFAULT_SETTINGS, ...settings, presetsAdded: [...done], journeysAdded: [...journeysDone] });
+    // Add new workouts to ready-made journeys you already have (never re-adds one you removed later).
+    const allCircuits = (await db.circuits.toArray()).filter((c) => !c.deletedAt);
+    for (const u of todoUpdates) {
+      for (const j of (await db.journeys.toArray()).filter((x) => x.templateKey === u.journeyKey && !x.deletedAt)) {
+        const ids = [...j.workoutIds];
+        const perWeek = { ...(j.perWeek ?? {}) };
+        for (const w of u.workouts) {
+          const c = allCircuits.find((x) => x.templateKey === w.templateKey);
+          if (c && !ids.includes(c.id)) { ids.push(c.id); perWeek[c.id] = w.perWeek; }
+        }
+        if (ids.length !== j.workoutIds.length) await db.journeys.update(j.id, { workoutIds: ids, perWeek, updatedAt: now });
+      }
+      updatesDone.add(u.key);
+    }
+    await db.settings.put({ ...DEFAULT_SETTINGS, ...settings, presetsAdded: [...done], journeysAdded: [...journeysDone], journeyUpdatesDone: [...updatesDone] });
   });
 }
