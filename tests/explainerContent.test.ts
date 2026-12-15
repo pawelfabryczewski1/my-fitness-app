@@ -6,7 +6,7 @@ import { EXERCISE_SEEDS } from '../src/data/seed/exercises';
 import { SHIPPED_EDITS } from '../src/data/seed/explainers/shippedEdits';
 import { validateExplainer } from '../src/domain/explainer/explainer';
 
-/** Content sprint (Dec 2026): hand-written explainers for every exercise in the ready-made workouts. */
+/** Content sprint (Dec 2026): hand-written explainers for every exercise in the library. */
 const words = (s: string) => s.trim().split(/\s+/).length;
 const shipped = new Map(SHIPPED_EDITS.map((e) => [e.id, e.explainer]));
 const ids = new Set(EXERCISE_SEEDS.map((s) => s.id));
@@ -15,6 +15,11 @@ describe('shipped explainer content', () => {
   it('covers every exercise used in a ready-made workout or journey workout', () => {
     const used = new Set([...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES].flatMap((t) => t.blocks.flatMap((b) => b.items.map((i) => i.id))));
     const missing = [...used].filter((id) => !shipped.has(id));
+    expect(missing).toEqual([]);
+  });
+
+  it('covers every exercise in the library', () => {
+    const missing = [...ids].filter((id) => !shipped.has(id));
     expect(missing).toEqual([]);
   });
 

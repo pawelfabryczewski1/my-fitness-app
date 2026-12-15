@@ -72,6 +72,132 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_360-jump",
+    "explainer": {
+      "summary": "Jumping and turning a full circle in the air, building power, coordination and control.",
+      "steps": [
+        "Squat a little and swing your arms.",
+        "Jump and turn a full circle.",
+        "Land softly.",
+        "Alternate the direction each rep."
+      ],
+      "cues": [
+        "Look over shoulder",
+        "Big jump",
+        "Soft landing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Landing off balance",
+          "fix": "Spot a point as you land."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Turning one way only",
+          "fix": "Alternate directions."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; clear the space and stop if you feel dizzy.",
+      "regressionId": "ex_180-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Dip and swing",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump and turn",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land facing forward",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800057,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_5-second-max-speed-footwork",
+    "explainer": {
+      "summary": "Pattering your feet as fast as possible for 5 seconds, then resting, to build foot speed.",
+      "steps": [
+        "Stand in a low athletic stance.",
+        "Patter your feet as fast as you can for 5 seconds.",
+        "Pump your arms with your feet.",
+        "Rest fully, then repeat."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Tiny, quick steps",
+        "Arms pump"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Feet lift too high",
+          "fix": "Keep them just off the floor."
+        },
+        {
+          "mistake": "Standing up tall",
+          "fix": "Stay in your athletic stance."
+        },
+        {
+          "mistake": "Short rests",
+          "fix": "Rest until you feel fresh."
+        }
+      ],
+      "breathing": "Breathe quickly and freely; recover during the rest.",
+      "regressionId": "ex_fast-feet",
+      "progressionId": "ex_quick-feet-to-sprint",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Athletic stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Max-speed patter",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Rest",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800048,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_90-90-hamstring-flush",
     "explainer": {
       "summary": "Straightening and bending the knee with the hip held at 90°, warming up the hamstring.",
@@ -134,6 +260,134 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_90-90-hip-lift",
+    "explainer": {
+      "summary": "Driving the hips up from a 90/90 sit, building glute strength and hip mobility.",
+      "steps": [
+        "Sit in a 90/90 position, hands behind you.",
+        "Squeeze the back glute.",
+        "Drive your hips up and towards the front leg.",
+        "Lower slowly; switch sides."
+      ],
+      "cues": [
+        "Squeeze back glute",
+        "Hips up and forward",
+        "Slow and controlled"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pushing with the arms",
+          "fix": "Drive from your glutes."
+        },
+        {
+          "mistake": "Arching the lower back",
+          "fix": "Tuck your pelvis as you lift."
+        },
+        {
+          "mistake": "Dropping down",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you lift, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_90-90-hip-switch",
+      "progressionId": "ex_shin-box-get-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated 90/90",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips drive up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800053,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_90-90-hip-opener",
+    "explainer": {
+      "summary": "Leaning your chest over the front shin in a 90/90 sit, stretching the outer hip and glute.",
+      "steps": [
+        "Sit with the front leg bent 90° in front.",
+        "Bend the back leg 90° to the side.",
+        "Sit tall and lean your chest over the front shin.",
+        "Hold, then switch sides."
+      ],
+      "cues": [
+        "Lead with the chest",
+        "Sit bones heavy",
+        "Flat back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Hinge forward with a flat back."
+        },
+        {
+          "mistake": "Lifting the back hip",
+          "fix": "Keep both sit bones down."
+        },
+        {
+          "mistake": "Forcing the lean",
+          "fix": "Sit on a cushion if needed."
+        }
+      ],
+      "breathing": "Breathe slowly; ease deeper on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_90-90-hip-switch",
+      "progressionId": "ex_pigeon-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated 90/90",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest over front shin",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold, then switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800054,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_90-90-hip-switch",
     "explainer": {
       "summary": "A seated switch of both bent knees from side to side that improves hip rotation.",
@@ -192,6 +446,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800021,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_90-90-overhead-reach",
+    "explainer": {
+      "summary": "Reaching one arm overhead from a 90/90 sit, stretching hips and the side body.",
+      "steps": [
+        "Sit in a 90/90 position.",
+        "Reach one arm overhead.",
+        "Lean towards the front leg.",
+        "Return and repeat; switch sides after the set."
+      ],
+      "cues": [
+        "Sit tall",
+        "Long reach",
+        "Smooth breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Collapsing the waist",
+          "fix": "Reach long before you lean."
+        },
+        {
+          "mistake": "Lifting the back hip",
+          "fix": "Keep both sit bones down."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Pause at the end of each reach."
+        }
+      ],
+      "breathing": "Exhale as you reach, inhale as you return.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_90-90-hip-opener",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated 90/90",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arm reaches over",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return to tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800054,
       "updatedBy": "admin"
     }
   },
@@ -319,6 +636,133 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800006,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_active-hamstring-slides",
+    "explainer": {
+      "summary": "Sliding the front heel forward into a split and pulling it back with your hamstring, building active flexibility.",
+      "steps": [
+        "Kneel in a half split, front heel on a towel.",
+        "Place your hands on blocks.",
+        "Slide the heel forward into a deeper stretch.",
+        "Pull it back with your hamstring; switch sides after the set."
+      ],
+      "cues": [
+        "Hands on blocks",
+        "Pull back actively",
+        "Hips square"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Sliding too far",
+          "fix": "Go only as far as you can pull back."
+        },
+        {
+          "mistake": "Hips twist",
+          "fix": "Keep them facing forward."
+        },
+        {
+          "mistake": "Bouncing",
+          "fix": "Slide slowly."
+        }
+      ],
+      "breathing": "Exhale as you slide out, inhale as you pull back.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_half-split-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Half split, heel on towel",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Slide forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Pull back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800056,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_active-split-pulses",
+    "explainer": {
+      "summary": "Small controlled pulses in a supported split, building strength at the end of your range.",
+      "steps": [
+        "Get into a supported half or front split.",
+        "Place your hands on the floor or blocks.",
+        "Pulse your hips down a little and back up.",
+        "Keep pulsing; switch sides after the set."
+      ],
+      "cues": [
+        "Tiny pulses",
+        "Hands take weight",
+        "Hips square"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Big bounces",
+          "fix": "Keep pulses tiny."
+        },
+        {
+          "mistake": "No hand support",
+          "fix": "Use blocks to take weight."
+        },
+        {
+          "mistake": "Hips twist",
+          "fix": "Keep them facing forward."
+        }
+      ],
+      "breathing": "Breathe steadily throughout.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_half-split-stretch",
+      "progressionId": "ex_front-split-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Supported split",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Small pulse down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800056,
       "updatedBy": "admin"
     }
   },
@@ -511,6 +955,196 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_adductor-roll",
+    "explainer": {
+      "summary": "Rolling your inner thigh on a foam roller to ease tight adductors.",
+      "steps": [
+        "Lie face down, one leg out to the side.",
+        "Bend that knee with the roller under your inner thigh.",
+        "Roll slowly from above the knee towards the groin.",
+        "Switch legs."
+      ],
+      "cues": [
+        "Slow rolls",
+        "Pause on tight spots",
+        "Forearms support"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rolling fast",
+          "fix": "Move 2–3 cm per second."
+        },
+        {
+          "mistake": "Rolling on the knee",
+          "fix": "Start above it."
+        },
+        {
+          "mistake": "Too much pressure",
+          "fix": "Take more weight on your arms."
+        }
+      ],
+      "breathing": "Breathe slowly; relax on each exhale.",
+      "safetyNote": "Use gentle pressure; avoid bones and stop if you feel sharp pain.",
+      "regressionId": "ex_butterfly-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Face down, leg out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Roll inner thigh",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch legs",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800093,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ali-shuffle",
+    "explainer": {
+      "summary": "Switching your feet front and back while moving up the ladder sideways, building foot speed and rhythm.",
+      "steps": [
+        "Stand side-on, one foot in the first box.",
+        "Switch your feet front and back quickly.",
+        "Move up one box with each switch.",
+        "Come back leading with the other side."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Eyes up",
+        "Clean first, then fast"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Looking down",
+          "fix": "Look ahead; glance with your eyes only."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Big steps",
+          "fix": "Keep the switches small."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_lateral-shuffle-through-ladder",
+      "progressionId": "ex_quick-scissor-steps",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on, split stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Feet switch",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Move up a box",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800087,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_alternating-bounds",
+    "explainer": {
+      "summary": "Long springy strides pushing hard off each foot, building leg power for running.",
+      "steps": [
+        "Run forward with long strides.",
+        "Push off hard from each foot.",
+        "Drive the opposite knee up.",
+        "Stay in the air as long as you can."
+      ],
+      "cues": [
+        "Push off hard",
+        "Drive the knee",
+        "Land softly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Short, quick steps",
+          "fix": "Make each stride long."
+        },
+        {
+          "mistake": "Landing on the heel",
+          "fix": "Land on the ball of your foot."
+        },
+        {
+          "mistake": "Arms still",
+          "fix": "Swing them powerfully."
+        }
+      ],
+      "breathing": "Exhale on each push-off.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_power-skip",
+      "progressionId": "ex_single-leg-lateral-bounds",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Push off one foot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "In the air, knee up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land, push again",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800057,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_alternating-lunge",
     "explainer": {
       "summary": "A forward lunge that switches legs each rep, building quads, glutes and balance.",
@@ -571,6 +1205,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800013,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_alternating-single-leg-hops",
+    "explainer": {
+      "summary": "Hopping forward from one leg to the other with short springy hops, building leg power and balance.",
+      "steps": [
+        "Stand on one leg.",
+        "Hop forward.",
+        "Land on the other leg.",
+        "Keep alternating with short hops."
+      ],
+      "cues": [
+        "Land softly",
+        "Knee over toes",
+        "Springy contacts"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee caves on landing",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Hops too long",
+          "fix": "Keep them short and quick."
+        },
+        {
+          "mistake": "Flat-footed landings",
+          "fix": "Land on the ball of your foot."
+        }
+      ],
+      "breathing": "Breathe steadily; exhale on each hop.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_single-leg-hop",
+      "progressionId": "ex_lateral-bound-and-hop",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On one leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hop forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land on other leg",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800053,
       "updatedBy": "admin"
     }
   },
@@ -695,6 +1393,132 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800032,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_archer-push-up",
+    "explainer": {
+      "summary": "A wide push-up shifting your weight to one arm, building towards one-arm strength.",
+      "steps": [
+        "Place your hands very wide, fingers turned out.",
+        "Shift your weight to one arm as you lower.",
+        "Keep the other arm straight.",
+        "Press up and repeat to the other side."
+      ],
+      "cues": [
+        "Working elbow close",
+        "Straight arm assists",
+        "Hips level"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist",
+          "fix": "Keep your hips square to the floor."
+        },
+        {
+          "mistake": "Bending both arms",
+          "fix": "Keep the assist arm straight."
+        },
+        {
+          "mistake": "Shallow reps",
+          "fix": "Lower until your chest nears your hand."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_wide-push-up",
+      "progressionId": "ex_one-arm-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands very wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower over one arm",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800062,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_arm-circles",
+    "explainer": {
+      "summary": "Circling straight arms out to the sides, warming up the shoulders.",
+      "steps": [
+        "Stand with arms out to the sides.",
+        "Make small circles.",
+        "Make them gradually bigger.",
+        "Reverse direction halfway."
+      ],
+      "cues": [
+        "Arms at shoulder height",
+        "Relaxed neck",
+        "Smooth circles"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arms drop",
+          "fix": "Keep them at shoulder height."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Relax your shoulders down."
+        },
+        {
+          "mistake": "One direction only",
+          "fix": "Reverse halfway."
+        }
+      ],
+      "breathing": "Breathe steadily throughout.",
+      "progressionId": "ex_arm-windmill",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arms out to sides",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Small circles",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Bigger circles",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800064,
       "updatedBy": "admin"
     }
   },
@@ -889,6 +1713,260 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_assisted-lunge",
+    "explainer": {
+      "summary": "A reverse lunge while holding a chair or wall, an easier way to learn the lunge.",
+      "steps": [
+        "Stand beside a chair or wall and hold it lightly.",
+        "Step back into a lunge.",
+        "Push back up through your front foot.",
+        "Switch legs after the set."
+      ],
+      "cues": [
+        "Support for balance only",
+        "Front knee over ankle",
+        "Upright torso"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling on the support",
+          "fix": "Use it for balance only."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Short step",
+          "fix": "Step back far enough for 90° knees."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you push up.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_split-squat",
+      "progressionId": "ex_reverse-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing, holding support",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower into lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push back up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800057,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_assisted-sit-to-stand",
+    "explainer": {
+      "summary": "Standing up from a chair with help from your hands, building leg strength for daily life.",
+      "steps": [
+        "Sit on the front half of a sturdy chair.",
+        "Place your feet flat, hip-width apart.",
+        "Lean forward and stand up, hands on thighs if needed.",
+        "Sit back down slowly."
+      ],
+      "cues": [
+        "Nose over toes",
+        "Slow sit",
+        "Feet hip-width"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Dropping into the chair",
+          "fix": "Lower slowly to the seat."
+        },
+        {
+          "mistake": "Feet too far forward",
+          "fix": "Tuck them under your knees."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out over your toes."
+        }
+      ],
+      "breathing": "Exhale as you stand, inhale as you sit.",
+      "tempo": "3-0-1",
+      "progressionId": "ex_box-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, feet flat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lean and stand",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Sit down slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800057,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_assisted-squat",
+    "explainer": {
+      "summary": "Squatting deep while holding a support, building strength and mobility safely.",
+      "steps": [
+        "Hold a sturdy support with straight arms.",
+        "Sit back into a deep squat.",
+        "Keep your heels down.",
+        "Stand up, using the support only as needed."
+      ],
+      "cues": [
+        "Chest up",
+        "Heels down",
+        "Arms light"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling hard on the support",
+          "fix": "Use it only for balance."
+        },
+        {
+          "mistake": "Heels lift",
+          "fix": "Squat only as deep as heels stay down."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out over your toes."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_assisted-sit-to-stand",
+      "progressionId": "ex_bodyweight-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Holding support",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sit into deep squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800057,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_back-extension",
+    "explainer": {
+      "summary": "Lowering and raising your torso over a hip pad, working the lower back and glutes.",
+      "steps": [
+        "Set the pad just below your hips.",
+        "Hook your heels under the foot pads.",
+        "Lower your torso towards the floor.",
+        "Raise until your body is in a straight line."
+      ],
+      "cues": [
+        "Move from hips",
+        "Squeeze glutes at top",
+        "Neck neutral"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Over-arching at the top",
+          "fix": "Stop at a straight line."
+        },
+        {
+          "mistake": "Pad too high",
+          "fix": "Set it below your hip bones."
+        },
+        {
+          "mistake": "Swinging up",
+          "fix": "Rise on a count of 2."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you rise.",
+      "tempo": "2-1-2",
+      "regressionId": "ex_superman-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hips on pad",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower torso",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Rise to straight line",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800079,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_back-roll",
     "explainer": {
       "summary": "Rolling your upper back on a foam roller to loosen tight muscles between the shoulder blades.",
@@ -952,6 +2030,263 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_backward-pogo-jumps",
+    "explainer": {
+      "summary": "Springy ankle jumps travelling slightly backwards, building calf strength and spring.",
+      "steps": [
+        "Stand tall.",
+        "Keep your ankles stiff.",
+        "Bounce backwards a little with each jump.",
+        "Keep contacts quick."
+      ],
+      "cues": [
+        "Stiff ankles",
+        "Balls of feet",
+        "Quick contacts"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the knees a lot",
+          "fix": "Bounce from your ankles."
+        },
+        {
+          "mistake": "Travelling too far",
+          "fix": "Move only a few centimetres."
+        },
+        {
+          "mistake": "Not checking behind",
+          "fix": "Look behind you first."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_pogo-jumps",
+      "progressionId": "ex_double-under-jump-rope",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bounce back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Quick contacts",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800053,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_band-assisted-pull-up",
+    "explainer": {
+      "summary": "A pull-up with a band taking some of your weight, building towards full pull-ups.",
+      "steps": [
+        "Loop a band over the bar.",
+        "Place a knee or foot in it.",
+        "Hang with straight arms, then pull your chest to the bar.",
+        "Lower with control."
+      ],
+      "cues": [
+        "Lighter band over time",
+        "Full range",
+        "Chest to bar"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Half reps",
+          "fix": "Start each rep from straight arms."
+        },
+        {
+          "mistake": "Swinging",
+          "fix": "Keep your body still."
+        },
+        {
+          "mistake": "Dropping down",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you pull, inhale as you lower.",
+      "tempo": "2-0-1",
+      "safetyNote": "Check the band is secure on the bar before each set.",
+      "regressionId": "ex_scapular-pull-up",
+      "progressionId": "ex_pull-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hanging in band",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pull chest to bar",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower with control",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800066,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_band-chest-press",
+    "explainer": {
+      "summary": "Pressing a band forward from your chest, working chest and triceps.",
+      "steps": [
+        "Anchor the band behind you at chest height.",
+        "Hold the handles at your chest.",
+        "Press forward to straight arms.",
+        "Return slowly."
+      ],
+      "cues": [
+        "Staggered stance",
+        "Core braced",
+        "Elbows at 45°"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning forward",
+          "fix": "Stand tall in a staggered stance."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them at 45°."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you press, inhale as you return.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_push-up",
+      "progressionId": "ex_trx-chest-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands at chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Press forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800066,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_band-curl",
+    "explainer": {
+      "summary": "Curling a band from under your feet to your shoulders, working the biceps.",
+      "steps": [
+        "Stand on the band, holding the ends.",
+        "Keep your elbows at your sides.",
+        "Curl your hands to your shoulders.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Elbows at sides",
+        "Squeeze at top",
+        "Slow down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Swinging the body",
+          "fix": "Stand still and brace."
+        },
+        {
+          "mistake": "Elbows drift forward",
+          "fix": "Pin them to your sides."
+        },
+        {
+          "mistake": "Letting it snap down",
+          "fix": "Lower slowly."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_towel-curl-hold",
+      "progressionId": "ex_incline-dumbbell-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing on band",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Curl to shoulders",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800066,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_band-overhead-press",
     "explainer": {
       "summary": "Pressing a resistance band overhead from your shoulders, strengthening the shoulders and triceps.",
@@ -1011,6 +2346,386 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800037,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_band-pallof-press",
+    "explainer": {
+      "summary": "Pressing a band straight out while resisting its pull sideways, training your core not to twist.",
+      "steps": [
+        "Anchor the band at chest height.",
+        "Stand side-on to it.",
+        "Press the band straight out.",
+        "Hold, then return; switch sides after the set."
+      ],
+      "cues": [
+        "Hips square",
+        "Slow tempo",
+        "Arms straight out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Twisting towards the anchor",
+          "fix": "Brace and stay square."
+        },
+        {
+          "mistake": "Standing too close",
+          "fix": "Step out until the band is tight."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Hold each press."
+        }
+      ],
+      "breathing": "Exhale as you press, breathe steadily while holding.",
+      "tempo": "1-2-1",
+      "regressionId": "ex_pallof-press",
+      "progressionId": "ex_banded-woodchopper",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on to anchor",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Press out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800067,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_band-pull-apart",
+    "explainer": {
+      "summary": "Pulling a band apart in front of your chest, building the rear shoulders and upper back.",
+      "steps": [
+        "Hold a band in front at shoulder height.",
+        "Keep your arms nearly straight.",
+        "Pull it apart until it touches your chest.",
+        "Return slowly."
+      ],
+      "cues": [
+        "Arms nearly straight",
+        "Squeeze shoulder blades",
+        "Shoulders down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Bending the elbows",
+          "fix": "Keep a slight bend only."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you pull apart, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_shoulder-blade-squeeze",
+      "progressionId": "ex_banded-face-pull",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band at shoulder height",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pull apart to chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800066,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_band-shoulder-dislocate",
+    "explainer": {
+      "summary": "Passing a band over your head and behind you with straight arms, improving shoulder mobility.",
+      "steps": [
+        "Hold a band wide in front of your hips.",
+        "Lift it over your head.",
+        "Take it behind you with straight arms.",
+        "Bring it back to the front."
+      ],
+      "cues": [
+        "Wide grip",
+        "Ribs down",
+        "Arms straight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the elbows",
+          "fix": "Widen your grip."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Keep your ribs down."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Move slowly through the top."
+        }
+      ],
+      "breathing": "Inhale as you lift, exhale as you pass behind.",
+      "safetyNote": "Use a wide grip; stop if you feel pinching in the shoulder.",
+      "regressionId": "ex_arm-circles",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band in front, wide grip",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Over the head",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Behind the back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800070,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_band-triceps-pushdown",
+    "explainer": {
+      "summary": "Pushing a high-anchored band down to straight arms, working the triceps.",
+      "steps": [
+        "Anchor the band high.",
+        "Hold it with elbows at your sides.",
+        "Push down to straight arms.",
+        "Return slowly."
+      ],
+      "cues": [
+        "Elbows by sides",
+        "Full lockout",
+        "Slow return"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows drift forward",
+          "fix": "Pin them to your sides."
+        },
+        {
+          "mistake": "Leaning over",
+          "fix": "Stand tall."
+        },
+        {
+          "mistake": "Letting it snap up",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you push down, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_bench-dip",
+      "progressionId": "ex_cable-triceps-pushdown",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band high, elbows bent",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Push to straight arms",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800070,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-bear-crawl",
+    "explainer": {
+      "summary": "Crawling in a bear hold with mini bands on wrists and knees, adding hip and shoulder work.",
+      "steps": [
+        "Loop mini bands around your wrists and above your knees.",
+        "Get into a bear hold.",
+        "Crawl a few steps forward and back.",
+        "Keep the bands tight."
+      ],
+      "cues": [
+        "Knees low",
+        "Small steps",
+        "Bands tight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips fly high",
+          "fix": "Keep them at shoulder height."
+        },
+        {
+          "mistake": "Big steps",
+          "fix": "Take small steps."
+        },
+        {
+          "mistake": "Bands go slack",
+          "fix": "Keep hands and knees apart."
+        }
+      ],
+      "breathing": "Breathe steadily as you crawl.",
+      "regressionId": "ex_bear-crawl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bands on, bear hold",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Crawl forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Crawl back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800068,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-bear-plank-hold",
+    "explainer": {
+      "summary": "A bear hold with mini bands on wrists and knees, adding work for shoulders and hips.",
+      "steps": [
+        "Loop mini bands around your wrists and above your knees.",
+        "Kneel on all fours.",
+        "Lift your knees a fist above the floor.",
+        "Hold with the bands tight."
+      ],
+      "cues": [
+        "Knees hovering",
+        "Flat back",
+        "Push bands out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees rise high",
+          "fix": "Keep them a fist above the floor."
+        },
+        {
+          "mistake": "Bands go slack",
+          "fix": "Push your hands and knees apart."
+        },
+        {
+          "mistake": "Back rounds",
+          "fix": "Keep a flat back."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_bear-crawl-hold",
+      "progressionId": "ex_banded-bear-crawl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bands on, all fours",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knees lift",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800067,
       "updatedBy": "admin"
     }
   },
@@ -1079,6 +2794,261 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_banded-burpee",
+    "explainer": {
+      "summary": "Burpees with a mini band above the knees, adding work for your hips.",
+      "steps": [
+        "Put a mini band above your knees.",
+        "Squat and place your hands down.",
+        "Jump back to a plank, then in.",
+        "Jump up, pushing your knees out; land softly."
+      ],
+      "cues": [
+        "Band tight",
+        "Soft landings",
+        "Knees out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out against the band."
+        },
+        {
+          "mistake": "Hips sag in the plank",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        }
+      ],
+      "breathing": "Exhale on each jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_burpee",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band on, squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800068,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-calf-raise",
+    "explainer": {
+      "summary": "Rising onto your toes against a band held at your shoulders, building the calves.",
+      "steps": [
+        "Stand on a band with the balls of your feet.",
+        "Hold the ends at your shoulders.",
+        "Rise onto your toes.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Full rise",
+        "Slow down",
+        "Weight over big toes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Half reps",
+          "fix": "Rise all the way up."
+        },
+        {
+          "mistake": "Rolling outward",
+          "fix": "Keep weight over your big toes."
+        },
+        {
+          "mistake": "Bouncing",
+          "fix": "Pause at the bottom."
+        }
+      ],
+      "breathing": "Exhale as you rise, inhale as you lower.",
+      "tempo": "2-1-1",
+      "regressionId": "ex_standing-calf-raise",
+      "progressionId": "ex_single-leg-calf-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing on band",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Rise onto toes",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800066,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-chest-fly",
+    "explainer": {
+      "summary": "Bringing your arms together in a wide hug against a band, working the chest.",
+      "steps": [
+        "Anchor a band behind you at chest height.",
+        "Hold the ends with arms open wide.",
+        "Bring your arms together in a wide hug.",
+        "Open slowly."
+      ],
+      "cues": [
+        "Soft elbows",
+        "Chest proud",
+        "Hug a tree"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the elbows a lot",
+          "fix": "Keep a slight, fixed bend."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Stand tall."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Open slowly."
+        }
+      ],
+      "breathing": "Exhale as you bring your arms in.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_band-chest-press",
+      "progressionId": "ex_cable-crossover",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arms open wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hands meet in front",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Open slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800066,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-chest-opener",
+    "explainer": {
+      "summary": "Pulling a band apart behind your back, stretching the chest and front shoulders.",
+      "steps": [
+        "Hold a band behind your back.",
+        "Keep your arms straight.",
+        "Pull it apart and open your chest.",
+        "Hold briefly, then relax."
+      ],
+      "cues": [
+        "Shoulders down",
+        "Gentle stretch",
+        "Chest open"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Keep your ribs down."
+        },
+        {
+          "mistake": "Band too tight",
+          "fix": "Hold it wider."
+        }
+      ],
+      "breathing": "Inhale as you open, exhale as you relax.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_standing-chest-opener",
+      "progressionId": "ex_band-shoulder-dislocate",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band behind back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pull apart",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Relax",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800067,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_banded-clamshell-kick",
     "explainer": {
       "summary": "A clamshell that extends into a leg kick against a mini band, working the outer hip and glute.",
@@ -1138,6 +3108,133 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800035,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-dead-bug",
+    "explainer": {
+      "summary": "A dead bug holding a band anchored behind your head, making your core work harder.",
+      "steps": [
+        "Lie on your back, arms up, holding a band anchored behind you.",
+        "Lift your knees to 90°.",
+        "Extend one leg and the opposite arm away.",
+        "Return and switch."
+      ],
+      "cues": [
+        "Lower back down",
+        "Slow and steady",
+        "Arms stay tight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lower back arches",
+          "fix": "Reach less far."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Move on a slow count."
+        },
+        {
+          "mistake": "Arms drift back",
+          "fix": "Keep the band tight."
+        }
+      ],
+      "breathing": "Exhale as you extend, inhale as you return.",
+      "tempo": "2-1-2",
+      "regressionId": "ex_dead-bug",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, arms up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Opposite arm and leg extend",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800067,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-deadlift",
+    "explainer": {
+      "summary": "Hinging up from a long band under your feet, working glutes and hamstrings.",
+      "steps": [
+        "Stand on the middle of a long band.",
+        "Hold the ends at your shins.",
+        "Drive your hips forward to stand tall.",
+        "Hinge back down with control."
+      ],
+      "cues": [
+        "Flat back",
+        "Hips drive",
+        "Soft knees"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Keep a flat back."
+        },
+        {
+          "mistake": "Squatting the lift",
+          "fix": "Push your hips back."
+        },
+        {
+          "mistake": "Leaning back at the top",
+          "fix": "Stand tall."
+        }
+      ],
+      "breathing": "Exhale as you stand, inhale as you hinge.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_kettlebell-deadlift",
+      "progressionId": "ex_barbell-deadlift",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band under feet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Stand tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hinge down",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800069,
       "updatedBy": "admin"
     }
   },
@@ -1206,6 +3303,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_banded-face-pull",
+    "explainer": {
+      "summary": "Pulling a band towards your forehead with elbows high, building rear shoulders and upper back.",
+      "steps": [
+        "Anchor a band at face height.",
+        "Pull towards your forehead, hands apart.",
+        "Keep your elbows high.",
+        "Pause, then return slowly."
+      ],
+      "cues": [
+        "Thumbs point back",
+        "Squeeze upper back",
+        "Elbows high"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows drop",
+          "fix": "Keep them at shoulder height."
+        },
+        {
+          "mistake": "Leaning back",
+          "fix": "Stand tall."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you pull, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_band-pull-apart",
+      "progressionId": "ex_face-pull",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band at face height",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pull to forehead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800070,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_banded-fire-hydrant",
     "explainer": {
       "summary": "A fire hydrant with a mini band above the knees, adding resistance for the outer hip.",
@@ -1266,6 +3427,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800035,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-front-raise",
+    "explainer": {
+      "summary": "Raising straight arms to shoulder height against a band, working the front shoulders.",
+      "steps": [
+        "Stand on a band holding the ends.",
+        "Keep your arms straight.",
+        "Raise them in front to shoulder height.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "No swinging",
+        "Ribs down",
+        "Stop at shoulder height"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Swinging the body",
+          "fix": "Stand still and brace."
+        },
+        {
+          "mistake": "Raising too high",
+          "fix": "Stop at shoulder height."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        }
+      ],
+      "breathing": "Exhale as you raise, inhale as you lower.",
+      "tempo": "1-1-2",
+      "progressionId": "ex_front-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing on band",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arms raise forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800070,
       "updatedBy": "admin"
     }
   },
@@ -1334,6 +3558,640 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_banded-good-morning",
+    "explainer": {
+      "summary": "Hinging forward against a band looped behind your neck, working hamstrings and glutes.",
+      "steps": [
+        "Stand on a band.",
+        "Loop it behind your upper back.",
+        "Hinge at the hips with a flat back.",
+        "Drive your hips forward to stand."
+      ],
+      "cues": [
+        "Soft knees",
+        "Flat back",
+        "Hips back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Hinge only as far as it stays flat."
+        },
+        {
+          "mistake": "Band on the neck",
+          "fix": "Rest it on your upper back."
+        },
+        {
+          "mistake": "Squatting down",
+          "fix": "Push your hips back."
+        }
+      ],
+      "breathing": "Inhale as you hinge, exhale as you stand.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_bodyweight-good-morning",
+      "progressionId": "ex_good-morning",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band on upper back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hinge forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800069,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-hamstring-curl",
+    "explainer": {
+      "summary": "Curling your heel to your glutes against a band while lying face down, working the hamstrings.",
+      "steps": [
+        "Anchor a band low.",
+        "Loop it around one ankle, lying face down.",
+        "Curl your heel towards your glutes.",
+        "Lower slowly; switch legs after the set."
+      ],
+      "cues": [
+        "Hips on floor",
+        "Slow lowering",
+        "Squeeze at top"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips lift",
+          "fix": "Press them into the floor."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Lower slowly."
+        },
+        {
+          "mistake": "Half reps",
+          "fix": "Curl all the way."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_lying-leg-curl",
+      "progressionId": "ex_slider-hamstring-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, band on ankle",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Heel curls in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800069,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-high-knees",
+    "explainer": {
+      "summary": "High knees against a mini band above the knees, working hip flexors and fitness.",
+      "steps": [
+        "Put a mini band above your knees.",
+        "Run high knees on the spot.",
+        "Drive each knee up against the band.",
+        "Pump your arms."
+      ],
+      "cues": [
+        "Light feet",
+        "Arms pump",
+        "Knees to hip height"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees too low",
+          "fix": "Drive them to hip height."
+        },
+        {
+          "mistake": "Leaning back",
+          "fix": "Stay tall."
+        },
+        {
+          "mistake": "Heavy landings",
+          "fix": "Stay on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe quickly and steadily.",
+      "regressionId": "ex_high-knees",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band on, standing",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee drives up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch fast",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800068,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-high-pull",
+    "explainer": {
+      "summary": "Pulling a band up fast to chest height with elbows high, working the shoulders and traps.",
+      "steps": [
+        "Stand on a band holding the ends.",
+        "Pull up fast to chest height.",
+        "Keep your elbows high and wide.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Elbows high",
+        "Fast up, slow down",
+        "Stop at chest"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Wrists above elbows",
+          "fix": "Lead with your elbows."
+        },
+        {
+          "mistake": "Pulling too high",
+          "fix": "Stop at chest height."
+        },
+        {
+          "mistake": "Dropping down",
+          "fix": "Lower slowly."
+        }
+      ],
+      "breathing": "Exhale on the pull, inhale as you lower.",
+      "regressionId": "ex_banded-upright-row",
+      "progressionId": "ex_kettlebell-high-pull",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing on band",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pull, elbows high",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800070,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-hip-thrust",
+    "explainer": {
+      "summary": "A hip thrust with a band held across your hips, working the glutes.",
+      "steps": [
+        "Sit with your upper back on a bench.",
+        "Hold a band across your hips, ends pinned down.",
+        "Drive your hips up until your body is flat.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Chin tucked",
+        "Squeeze at top",
+        "Shins vertical"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the back at the top",
+          "fix": "Tuck your ribs and chin."
+        },
+        {
+          "mistake": "Feet too far away",
+          "fix": "Bring them under your knees."
+        },
+        {
+          "mistake": "Band slips",
+          "fix": "Pin the ends firmly."
+        }
+      ],
+      "breathing": "Exhale as you drive up, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_glute-bridge",
+      "progressionId": "ex_barbell-hip-thrust",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Back on bench, band on hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips drive up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800069,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-jump-squat",
+    "explainer": {
+      "summary": "Jump squats with a mini band above the knees, building power and hip control.",
+      "steps": [
+        "Put a mini band above your knees.",
+        "Squat down.",
+        "Jump, keeping your knees pushed out.",
+        "Land softly."
+      ],
+      "cues": [
+        "Knees out",
+        "Soft landing",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees cave on landing",
+          "fix": "Push them out against the band."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Shallow squats",
+          "fix": "Sit to thigh level."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_jump-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band on, squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land, knees out",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800069,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-jumping-jack",
+    "explainer": {
+      "summary": "Jumping jacks with a mini band, adding work for the outer hips.",
+      "steps": [
+        "Put a mini band above your knees or around your ankles.",
+        "Jump your feet out against the band.",
+        "Jump them back in.",
+        "Land softly."
+      ],
+      "cues": [
+        "Push into band",
+        "Light feet",
+        "Steady rhythm"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Short jumps",
+          "fix": "Push fully out against the band."
+        },
+        {
+          "mistake": "Heavy landings",
+          "fix": "Stay on the balls of your feet."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "regressionId": "ex_jumping-jack",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band on, feet together",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump out wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump back in",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800068,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-kickback",
+    "explainer": {
+      "summary": "Kicking one straight leg back against a mini band, working the glutes.",
+      "steps": [
+        "Loop a mini band around your ankles.",
+        "Hold a wall.",
+        "Kick one straight leg back.",
+        "Return slowly; switch after the set."
+      ],
+      "cues": [
+        "Squeeze glute",
+        "No arching",
+        "Small range"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the lower back",
+          "fix": "Kick back only a little."
+        },
+        {
+          "mistake": "Swinging",
+          "fix": "Pause at the back."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Stand tall."
+        }
+      ],
+      "breathing": "Exhale as you kick, inhale as you return.",
+      "tempo": "1-1-1",
+      "regressionId": "ex_donkey-kick",
+      "progressionId": "ex_cable-glute-kickback",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band on ankles",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Leg kicks back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800069,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-kneeling-crunch",
+    "explainer": {
+      "summary": "Kneeling and crunching your ribs down against a high band, working the abs.",
+      "steps": [
+        "Anchor a band high.",
+        "Kneel facing it, hands by your head.",
+        "Crunch your ribs down towards your hips.",
+        "Return slowly."
+      ],
+      "cues": [
+        "Hips still",
+        "Squeeze at bottom",
+        "Ribs to hips"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Sitting back",
+          "fix": "Keep your hips over your knees."
+        },
+        {
+          "mistake": "Pulling with the arms",
+          "fix": "Keep your hands fixed by your head."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you crunch, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_crunch",
+      "progressionId": "ex_cable-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneeling, hands by head",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Crunch down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800067,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-kneeling-row",
+    "explainer": {
+      "summary": "Rowing a band to your ribs while kneeling tall, building the back.",
+      "steps": [
+        "Kneel facing a band anchored at chest height.",
+        "Hold the ends with straight arms.",
+        "Row your hands to your ribs.",
+        "Return slowly."
+      ],
+      "cues": [
+        "Tall torso",
+        "Elbows close",
+        "Squeeze shoulder blades"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back",
+          "fix": "Stay tall on your knees."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you row, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-seated-row",
+      "progressionId": "ex_banded-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneeling, arms out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row to ribs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800066,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_banded-lat-pulldown",
     "explainer": {
       "summary": "Pulling a high-anchored resistance band down to your chest, strengthening the lats.",
@@ -1393,6 +4251,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800037,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-lateral-lunge",
+    "explainer": {
+      "summary": "A side lunge with a band under one foot, working quads, glutes and inner thighs.",
+      "steps": [
+        "Stand on a band with one foot, holding the ends.",
+        "Step wide to the other side.",
+        "Sit into a side lunge.",
+        "Push back; switch sides after the set."
+      ],
+      "cues": [
+        "Sit hips back",
+        "Toes forward",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee caves in",
+          "fix": "Keep it over your toes."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest up."
+        },
+        {
+          "mistake": "Short step",
+          "fix": "Step wide."
+        }
+      ],
+      "breathing": "Inhale as you lunge, exhale as you push back.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_lateral-lunge",
+      "progressionId": "ex_kettlebell-lateral-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band under foot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step wide, side lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800069,
       "updatedBy": "admin"
     }
   },
@@ -1648,6 +4570,385 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_banded-lunge-with-twist",
+    "explainer": {
+      "summary": "A lunge that turns away from a band anchored to the side, working legs and obliques.",
+      "steps": [
+        "Anchor a band to one side at chest height.",
+        "Hold it with straight arms.",
+        "Step forward into a lunge and turn away.",
+        "Return and alternate legs."
+      ],
+      "cues": [
+        "Front knee still",
+        "Turn from ribs",
+        "Arms straight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee moves with the twist",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Bending the arms",
+          "fix": "Keep them straight."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you turn.",
+      "regressionId": "ex_reverse-lunge-with-twist",
+      "progressionId": "ex_overhead-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Holding band",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lunge and turn",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800068,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-mountain-climbers",
+    "explainer": {
+      "summary": "Mountain climbers with a mini band around your feet, working abs and hip flexors harder.",
+      "steps": [
+        "Loop a mini band around your feet.",
+        "Get into a high plank.",
+        "Drive one knee in against the band.",
+        "Switch at a steady pace."
+      ],
+      "cues": [
+        "Hips low",
+        "Shoulders over wrists",
+        "Steady pace"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips pike up",
+          "fix": "Keep them in line."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Pick a pace you can control."
+        },
+        {
+          "mistake": "Band slips",
+          "fix": "Place it around the arches of your feet."
+        }
+      ],
+      "breathing": "Breathe steadily; exhale every second rep.",
+      "regressionId": "ex_mountain-climber",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank, band on feet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee drives in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800067,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-overhead-triceps",
+    "explainer": {
+      "summary": "Extending a band overhead from behind your head, working the triceps.",
+      "steps": [
+        "Anchor a band low behind you, or stand on it.",
+        "Hold it behind your head.",
+        "Extend your arms overhead.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Elbows point forward",
+        "Ribs down",
+        "Full extension"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows flare out",
+          "fix": "Point them forward."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Keep your ribs down."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Lower slowly."
+        }
+      ],
+      "breathing": "Exhale as you extend, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_band-triceps-pushdown",
+      "progressionId": "ex_overhead-dumbbell-triceps-extension",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band behind head",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arms extend up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800070,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-pike-pull",
+    "explainer": {
+      "summary": "Pulling a band down while folding into a pike, a hard full-abs move.",
+      "steps": [
+        "Lie on your back, legs straight.",
+        "Hold a band anchored overhead.",
+        "Pull it down while lifting your torso and legs.",
+        "Fold into a pike, then lower slowly."
+      ],
+      "cues": [
+        "Fold in the middle",
+        "Control down",
+        "Arms straight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the knees",
+          "fix": "Keep them straight or reach less high."
+        },
+        {
+          "mistake": "Crashing down",
+          "fix": "Lower on a count of 2."
+        },
+        {
+          "mistake": "Letting the band snap",
+          "fix": "Return it slowly."
+        }
+      ],
+      "breathing": "Exhale as you fold, inhale as you lower.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_jackknife-sit-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying long, band overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Fold into pike",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800067,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-plank-row",
+    "explainer": {
+      "summary": "Rowing a band from a high plank, working core and back together.",
+      "steps": [
+        "Anchor a band low in front.",
+        "Get into a high plank holding it.",
+        "Row one hand to your ribs without twisting.",
+        "Return and switch hands."
+      ],
+      "cues": [
+        "Feet wide",
+        "Hips square",
+        "Elbow close"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist",
+          "fix": "Widen your feet."
+        },
+        {
+          "mistake": "Rushing the row",
+          "fix": "Pause at your ribs."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Brace your core."
+        }
+      ],
+      "breathing": "Exhale as you row, inhale as you return.",
+      "regressionId": "ex_up-down-plank",
+      "progressionId": "ex_renegade-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank, holding band",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row to ribs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800067,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-push-up",
+    "explainer": {
+      "summary": "A push-up with a band across your back, making the top of the push harder.",
+      "steps": [
+        "Wrap a band across your upper back.",
+        "Hold the ends under your hands.",
+        "Do push-ups.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "One line",
+        "Elbows at 45°",
+        "Push to the top"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Band slips",
+          "fix": "Hold the ends firmly under your hands."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Shallow reps",
+          "fix": "Lower your chest a fist above the floor."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_push-up",
+      "progressionId": "ex_archer-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band across back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800067,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_banded-reverse-crunch",
     "explainer": {
       "summary": "A reverse crunch against a resistance band anchored behind you, adding load for the abs.",
@@ -1712,6 +5013,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_banded-reverse-fly",
+    "explainer": {
+      "summary": "Pulling a band apart with slightly bent arms, building the rear shoulders.",
+      "steps": [
+        "Anchor a band in front at chest height.",
+        "Or stand on it, hinged forward.",
+        "Pull your arms apart with a slight bend.",
+        "Return slowly."
+      ],
+      "cues": [
+        "Squeeze shoulder blades",
+        "No shrugging",
+        "Slight elbow bend"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Bending the arms more",
+          "fix": "Keep a fixed, slight bend."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you pull apart, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_band-pull-apart",
+      "progressionId": "ex_rear-delt-fly",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arms forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pull apart",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800070,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_banded-reverse-lunge",
     "explainer": {
       "summary": "A reverse lunge with a resistance band under the front foot, building legs and glutes.",
@@ -1772,6 +5137,259 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800038,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-row",
+    "explainer": {
+      "summary": "Rowing a band anchored at chest height to your ribs, building the back.",
+      "steps": [
+        "Anchor a band at chest height.",
+        "Step back until it is tight.",
+        "Pull the handles to your ribs.",
+        "Squeeze your shoulder blades; return slowly."
+      ],
+      "cues": [
+        "Elbows close",
+        "Chest up",
+        "Squeeze shoulder blades"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back",
+          "fix": "Stand tall."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you row, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-seated-row",
+      "progressionId": "ex_pendlay-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band at chest height",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row to ribs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800066,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-russian-twist",
+    "explainer": {
+      "summary": "Twisting away from a band anchored to one side while seated, working the obliques.",
+      "steps": [
+        "Anchor a band to one side at chest height.",
+        "Sit and lean back slightly, holding it.",
+        "Turn away from the anchor.",
+        "Return slowly; face the other way next set."
+      ],
+      "cues": [
+        "Turn from ribs",
+        "Feet still",
+        "Arms straight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arms move alone",
+          "fix": "Turn your chest with your arms."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Sit tall as you lean back."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you turn, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_russian-twist",
+      "progressionId": "ex_kettlebell-russian-twist",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, holding band",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn away",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800068,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-seated-row",
+    "explainer": {
+      "summary": "Rowing a band looped round your feet while sitting tall, building the back.",
+      "steps": [
+        "Sit with legs straight.",
+        "Loop the band around your feet.",
+        "Row your hands to your ribs.",
+        "Return slowly."
+      ],
+      "cues": [
+        "Sit tall",
+        "Squeeze shoulder blades",
+        "Elbows close"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Sit tall; bend your knees if needed."
+        },
+        {
+          "mistake": "Leaning back to row",
+          "fix": "Keep your torso still."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you row, inhale as you return.",
+      "tempo": "1-1-2",
+      "progressionId": "ex_banded-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, band round feet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row to ribs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800066,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-side-plank-row",
+    "explainer": {
+      "summary": "Rowing a band from a side plank, working the obliques and back together.",
+      "steps": [
+        "Anchor a band low in front.",
+        "Get into a side plank facing it.",
+        "Row the band with your top arm.",
+        "Return slowly; switch sides after the set."
+      ],
+      "cues": [
+        "Hips high",
+        "No twisting",
+        "Elbow close"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Lift your hips before each row."
+        },
+        {
+          "mistake": "Turning the chest",
+          "fix": "Keep your body stacked."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you row.",
+      "regressionId": "ex_side-plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side plank, holding band",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row to ribs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800068,
       "updatedBy": "admin"
     }
   },
@@ -2028,6 +5646,134 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_banded-split-squat",
+    "explainer": {
+      "summary": "A split squat with a band under the front foot, building quads and glutes.",
+      "steps": [
+        "Stand in a split stance on a band.",
+        "Hold the ends at your shoulders.",
+        "Lower straight down.",
+        "Drive back up; switch legs after the set."
+      ],
+      "cues": [
+        "Front heel down",
+        "Upright torso",
+        "Straight down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Stance too short",
+          "fix": "Step further apart."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest tall."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you drive up.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_split-squat",
+      "progressionId": "ex_bulgarian-split-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Split stance, band up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800069,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-squat",
+    "explainer": {
+      "summary": "A squat against a band, pushing your knees out or lifting the band from the floor.",
+      "steps": [
+        "Put a mini band above your knees.",
+        "Or stand on a long band, ends at your shoulders.",
+        "Squat down, pushing your knees out.",
+        "Stand up tall."
+      ],
+      "cues": [
+        "Knees push out",
+        "Chest up",
+        "Heels down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out against the band."
+        },
+        {
+          "mistake": "Heels lift",
+          "fix": "Keep weight in your heels."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest up."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_bodyweight-squat",
+      "progressionId": "ex_banded-jump-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band on",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat, knees out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800069,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_banded-squat-to-press",
     "explainer": {
       "summary": "A squat into an overhead press with a resistance band, working legs and shoulders together.",
@@ -2218,6 +5964,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_banded-standing-crunch",
+    "explainer": {
+      "summary": "Crunching your ribs down against a high band while standing, working the abs.",
+      "steps": [
+        "Anchor a band high.",
+        "Face away, holding it by your head.",
+        "Crunch your ribs down towards your hips.",
+        "Return slowly."
+      ],
+      "cues": [
+        "Move spine, not hips",
+        "Exhale on crunch",
+        "Hands fixed"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending at the hips",
+          "fix": "Round your spine instead."
+        },
+        {
+          "mistake": "Pulling with the arms",
+          "fix": "Keep your hands by your head."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you crunch, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_standing-crunch",
+      "progressionId": "ex_cable-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing, band by head",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Ribs crunch down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800068,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_banded-standing-oblique-crunch",
     "explainer": {
       "summary": "A sideways crunch against a high-anchored band, strengthening the obliques.",
@@ -2278,6 +6088,134 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800038,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-standing-twist",
+    "explainer": {
+      "summary": "Turning away from a band with straight arms, working the obliques in standing.",
+      "steps": [
+        "Anchor a band at chest height to one side.",
+        "Hold it with straight arms.",
+        "Turn away from the anchor, pivoting the back foot.",
+        "Return slowly; switch sides after the set."
+      ],
+      "cues": [
+        "Pivot back foot",
+        "Arms straight",
+        "Turn from ribs"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the arms",
+          "fix": "Keep them straight."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        },
+        {
+          "mistake": "Leaning back",
+          "fix": "Stand tall."
+        }
+      ],
+      "breathing": "Exhale as you turn, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-russian-twist",
+      "progressionId": "ex_banded-woodchopper",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on, arms straight",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn away",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800068,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-step-up",
+    "explainer": {
+      "summary": "A step-up with a band under the foot on the step, working quads and glutes.",
+      "steps": [
+        "Stand on a band with one foot on a step.",
+        "Hold the ends at your shoulders.",
+        "Step up through the top foot.",
+        "Step down slowly; switch after the set."
+      ],
+      "cues": [
+        "Push through top heel",
+        "Tall torso",
+        "Step down slowly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pushing off the bottom foot",
+          "fix": "Drive with the top leg."
+        },
+        {
+          "mistake": "Knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Dropping down",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you step up, inhale as you step down.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_step-up",
+      "progressionId": "ex_kettlebell-step-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Foot on step, band up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step up tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Step down slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800070,
       "updatedBy": "admin"
     }
   },
@@ -2346,6 +6284,452 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_banded-thruster",
+    "explainer": {
+      "summary": "A squat into an overhead press against a band, working legs and shoulders together.",
+      "steps": [
+        "Stand on a band, ends at your shoulders.",
+        "Squat down.",
+        "Drive up fast and press overhead.",
+        "Go straight into the next rep."
+      ],
+      "cues": [
+        "Use leg drive",
+        "Lock out overhead",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pressing with arms only",
+          "fix": "Drive with your legs first."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out over your toes."
+        },
+        {
+          "mistake": "Arching overhead",
+          "fix": "Keep your ribs down."
+        }
+      ],
+      "breathing": "Inhale as you squat, exhale as you press.",
+      "regressionId": "ex_banded-squat-to-press",
+      "progressionId": "ex_dumbbell-thruster",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band at shoulders",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive up, press",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800069,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-upright-row",
+    "explainer": {
+      "summary": "Pulling a band to chest height with elbows flared, working the shoulders and traps.",
+      "steps": [
+        "Stand on a band.",
+        "Hold the ends close in front of your thighs.",
+        "Pull up to chest height, elbows flared.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Elbows above hands",
+        "Stop at chest",
+        "Shoulders down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling too high",
+          "fix": "Stop at chest height."
+        },
+        {
+          "mistake": "Hands too close",
+          "fix": "Hold them shoulder-width."
+        },
+        {
+          "mistake": "Shrugging first",
+          "fix": "Lead with your elbows."
+        }
+      ],
+      "breathing": "Exhale as you pull, inhale as you lower.",
+      "tempo": "1-1-2",
+      "safetyNote": "Stop at chest height; skip it if your shoulders pinch.",
+      "regressionId": "ex_banded-lateral-raise",
+      "progressionId": "ex_upright-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands at thighs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pull to chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800070,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-wall-sit",
+    "explainer": {
+      "summary": "A wall sit with a mini band above the knees, adding work for the outer hips.",
+      "steps": [
+        "Put a mini band above your knees.",
+        "Lean against a wall.",
+        "Slide down until your thighs are parallel.",
+        "Hold, pushing your knees out."
+      ],
+      "cues": [
+        "Knees out",
+        "Back flat",
+        "Knees over ankles"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out against the band."
+        },
+        {
+          "mistake": "Hips above knees",
+          "fix": "Slide down to parallel."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_wall-sit",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band on, back on wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Slide down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold, knees out",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800070,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-woodchopper",
+    "explainer": {
+      "summary": "Pulling a band diagonally down across your body, working obliques and core rotation.",
+      "steps": [
+        "Anchor a band high to one side.",
+        "Hold it with long arms.",
+        "Pull it diagonally down and across.",
+        "Pivot the back foot; return slowly."
+      ],
+      "cues": [
+        "Turn through hips",
+        "Arms long",
+        "Pivot back foot"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling with arms only",
+          "fix": "Turn your hips and chest."
+        },
+        {
+          "mistake": "Bending the arms",
+          "fix": "Keep them long."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you chop, inhale as you return.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_banded-standing-twist",
+      "progressionId": "ex_cable-woodchopper",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band high to one side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chop down across",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800068,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_barbell-back-squat",
+    "explainer": {
+      "summary": "Squatting with a barbell on your upper back, building legs and core.",
+      "steps": [
+        "Rest the bar on your upper back.",
+        "Set your feet shoulder-width.",
+        "Brace and sit down to at least parallel.",
+        "Drive up, chest up."
+      ],
+      "cues": [
+        "Big breath first",
+        "Knees out",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out over your toes."
+        },
+        {
+          "mistake": "Heels lift",
+          "fix": "Sit back and keep weight mid-foot."
+        },
+        {
+          "mistake": "Rounding at the bottom",
+          "fix": "Squat only as deep as your back stays flat."
+        }
+      ],
+      "breathing": "Big breath and brace before each rep; exhale at the top.",
+      "tempo": "2-0-1",
+      "safetyNote": "Use safety bars or a spotter for heavy sets.",
+      "regressionId": "ex_goblet-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bar on upper back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat to parallel",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800078,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_barbell-bench-press",
+    "explainer": {
+      "summary": "Lowering a barbell to your chest and pressing it up, building chest and triceps.",
+      "steps": [
+        "Lie on the bench, eyes under the bar.",
+        "Grip just wider than shoulders and unrack.",
+        "Lower the bar to mid-chest.",
+        "Press up and slightly back."
+      ],
+      "cues": [
+        "Shoulder blades pinched",
+        "Wrists over elbows",
+        "Feet planted"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bouncing off the chest",
+          "fix": "Touch lightly and press."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them at about 45°."
+        },
+        {
+          "mistake": "Hips lift",
+          "fix": "Keep them on the bench."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "safetyNote": "Use a spotter or safety bars for heavy sets.",
+      "regressionId": "ex_dumbbell-bench-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bar over eyes",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower to chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800077,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_barbell-bent-over-row",
+    "explainer": {
+      "summary": "Rowing a barbell to your lower ribs from a hinge, building the back.",
+      "steps": [
+        "Hold the bar and hinge forward to about 45°.",
+        "Brace your core.",
+        "Pull the bar to your lower ribs.",
+        "Lower to straight arms."
+      ],
+      "cues": [
+        "Flat back",
+        "Elbows back",
+        "Brace core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Standing up to row",
+          "fix": "Hold the hinge."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Use a lighter weight."
+        },
+        {
+          "mistake": "Jerking the bar",
+          "fix": "Pull smoothly."
+        }
+      ],
+      "breathing": "Exhale as you row, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_chest-supported-dumbbell-row",
+      "progressionId": "ex_pendlay-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hinged, bar hanging",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row to ribs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower to straight arms",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800077,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_barbell-cossack-squat",
     "explainer": {
       "summary": "A cossack squat with a barbell on your back, adding load for leg strength and inner-thigh mobility.",
@@ -2407,6 +6791,390 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800011,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_barbell-curl",
+    "explainer": {
+      "summary": "Curling a barbell to your shoulders, working the biceps.",
+      "steps": [
+        "Hold the bar at your thighs, palms forward.",
+        "Keep your elbows at your sides.",
+        "Curl it to your shoulders.",
+        "Lower slowly to straight arms."
+      ],
+      "cues": [
+        "Elbows pinned",
+        "Stand tall",
+        "Slow down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Swinging the body",
+          "fix": "Use a lighter weight."
+        },
+        {
+          "mistake": "Elbows drift forward",
+          "fix": "Pin them to your sides."
+        },
+        {
+          "mistake": "Half reps",
+          "fix": "Lower to straight arms."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_dumbbell-curl",
+      "progressionId": "ex_preacher-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bar at thighs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Curl to shoulders",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800077,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_barbell-deadlift",
+    "explainer": {
+      "summary": "Lifting a barbell from the floor to standing, building the whole back of your body.",
+      "steps": [
+        "Stand with the bar over mid-foot.",
+        "Grip just outside your legs.",
+        "Brace and push the floor away to stand.",
+        "Lower the bar along your legs."
+      ],
+      "cues": [
+        "Bar touches legs",
+        "Hips and shoulders rise together",
+        "Brace before pulling"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Brace and use a lighter weight."
+        },
+        {
+          "mistake": "Bar drifts forward",
+          "fix": "Keep it touching your legs."
+        },
+        {
+          "mistake": "Hips shoot up first",
+          "fix": "Lift hips and shoulders together."
+        }
+      ],
+      "breathing": "Big breath and brace before each rep; exhale at the top.",
+      "tempo": "2-0-1",
+      "safetyNote": "Learn the lift with light weight; stop if your back hurts.",
+      "regressionId": "ex_banded-deadlift",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bar over mid-foot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Push floor away",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800078,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_barbell-front-squat",
+    "explainer": {
+      "summary": "Squatting with a barbell on the front of your shoulders, building quads and an upright torso.",
+      "steps": [
+        "Rest the bar on the front of your shoulders.",
+        "Lift your elbows high.",
+        "Squat down, staying upright.",
+        "Drive up."
+      ],
+      "cues": [
+        "Elbows up",
+        "Upright torso",
+        "Brace core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows drop",
+          "fix": "Drive them up throughout."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest up."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out."
+        }
+      ],
+      "breathing": "Big breath and brace before each rep; exhale at the top.",
+      "tempo": "2-0-1",
+      "safetyNote": "Use safety bars; drop the bar forward if you lose it.",
+      "regressionId": "ex_kettlebell-front-rack-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bar on front shoulders",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat upright",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800078,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_barbell-hip-thrust",
+    "explainer": {
+      "summary": "Driving your hips up under a barbell with your back on a bench, building the glutes.",
+      "steps": [
+        "Sit with your upper back on the bench.",
+        "Roll the bar over your hips.",
+        "Drive your hips up until your body is flat.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Chin tucked",
+        "Shins vertical",
+        "Squeeze at top"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the back",
+          "fix": "Tuck your ribs and chin."
+        },
+        {
+          "mistake": "Feet too far out",
+          "fix": "Bring shins vertical at the top."
+        },
+        {
+          "mistake": "Bar digs in",
+          "fix": "Use a pad on the bar."
+        }
+      ],
+      "breathing": "Exhale as you drive up, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-hip-thrust",
+      "progressionId": "ex_deficit-dumbbell-hip-thrust",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Back on bench, bar on hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips drive up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800078,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_barbell-overhead-press",
+    "explainer": {
+      "summary": "Pressing a barbell from your collarbone to overhead, building the shoulders.",
+      "steps": [
+        "Hold the bar at your collarbone.",
+        "Grip just outside your shoulders.",
+        "Press overhead, moving your head back slightly.",
+        "Lock out, then lower to your collarbone."
+      ],
+      "cues": [
+        "Squeeze glutes",
+        "Ribs down",
+        "Head through at top"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the back",
+          "fix": "Squeeze your glutes and ribs down."
+        },
+        {
+          "mistake": "Bar travels forward",
+          "fix": "Move your head back, bar straight up."
+        },
+        {
+          "mistake": "Soft lockout",
+          "fix": "Finish with straight arms."
+        }
+      ],
+      "breathing": "Inhale at the bottom, exhale as you press.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_dumbbell-shoulder-press",
+      "progressionId": "ex_dumbbell-push-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bar at collarbone",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Press overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lock out",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800078,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_barbell-romanian-deadlift",
+    "explainer": {
+      "summary": "Sliding a barbell down your thighs with hips back, working hamstrings and glutes.",
+      "steps": [
+        "Stand holding the bar at your hips.",
+        "Soften your knees.",
+        "Push your hips back, sliding the bar down your thighs.",
+        "Stop at mid-shin and stand up."
+      ],
+      "cues": [
+        "Bar close",
+        "Flat back",
+        "Hips back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Stop when your back starts to round."
+        },
+        {
+          "mistake": "Squatting down",
+          "fix": "Push your hips back."
+        },
+        {
+          "mistake": "Bar drifts forward",
+          "fix": "Keep it on your thighs."
+        }
+      ],
+      "breathing": "Inhale as you hinge, exhale as you stand.",
+      "tempo": "3-0-1",
+      "regressionId": "ex_dumbbell-romanian-deadlift",
+      "progressionId": "ex_deficit-single-leg-romanian-deadlift",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bar at hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hinge to mid-shin",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800078,
       "updatedBy": "admin"
     }
   },
@@ -2598,6 +7366,133 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_bear-crawl-shoulder-tap",
+    "explainer": {
+      "summary": "Holding a low bear position while tapping opposite shoulders, training core control and shoulder stability.",
+      "steps": [
+        "Kneel on all fours, hands under shoulders.",
+        "Lift your knees a fist above the floor.",
+        "Lift one hand and tap the opposite shoulder.",
+        "Place it down and switch hands."
+      ],
+      "cues": [
+        "Knees stay low",
+        "Hips stay level",
+        "Slow taps"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips rock side to side",
+          "fix": "Widen your feet and tap slower."
+        },
+        {
+          "mistake": "Knees rise high",
+          "fix": "Keep them a fist above the floor."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily through each tap."
+        }
+      ],
+      "breathing": "Breathe steadily; exhale on each tap.",
+      "regressionId": "ex_bear-crawl-hold",
+      "progressionId": "ex_banded-bear-crawl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bear hold, knees hovering",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Tap opposite shoulder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hand down, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800043,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_bench-dip",
+    "explainer": {
+      "summary": "Lowering and pressing your body with hands on a bench behind you, working the triceps.",
+      "steps": [
+        "Place your hands on the bench edge behind you.",
+        "Stretch your legs out in front.",
+        "Bend your elbows to lower your hips.",
+        "Press back up."
+      ],
+      "cues": [
+        "Hips close to bench",
+        "Shoulders down",
+        "Elbows back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drift forward",
+          "fix": "Keep them close to the bench."
+        },
+        {
+          "mistake": "Going too deep",
+          "fix": "Stop with elbows at 90°."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "safetyNote": "Stop at 90° at the elbows; skip it if your shoulders hurt.",
+      "progressionId": "ex_chest-dip",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands on bench",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800094,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_bicycle-crunch",
     "explainer": {
       "summary": "A lying crunch that brings each elbow toward the opposite knee, working obliques and abs.",
@@ -2661,6 +7556,68 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_bike-sprint",
+    "explainer": {
+      "summary": "Pedalling as hard as you can on a bike for short bursts, building fitness.",
+      "steps": [
+        "Set the seat at hip height.",
+        "Start pedalling.",
+        "Pedal as hard as you can.",
+        "Keep the pace until time is up."
+      ],
+      "cues": [
+        "Drive with legs",
+        "Stay seated",
+        "Relaxed upper body"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Seat too low",
+          "fix": "Set it at hip height."
+        },
+        {
+          "mistake": "Bouncing in the saddle",
+          "fix": "Add resistance."
+        },
+        {
+          "mistake": "Starting too hard",
+          "fix": "Warm up first."
+        }
+      ],
+      "breathing": "Breathe freely; recover between sprints.",
+      "progressionId": "ex_sprint-intervals",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, ready",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pedal hard",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Keep the pace",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800080,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_bird-dog",
     "explainer": {
       "summary": "A hands-and-knees exercise that extends opposite arm and leg, building core and lower back control.",
@@ -2720,6 +7677,68 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800002,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_bird-dog-to-knee-reach",
+    "explainer": {
+      "summary": "A bird dog that draws elbow to knee under the body, training core control and balance.",
+      "steps": [
+        "Kneel on all fours, hands under shoulders.",
+        "Reach one arm forward and the opposite leg back.",
+        "Draw elbow and knee together under your body.",
+        "Reach out again; switch sides after the set."
+      ],
+      "cues": [
+        "Hips stay level",
+        "Slow reach",
+        "Round gently on the crunch"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist open",
+          "fix": "Keep both hips facing the floor."
+        },
+        {
+          "mistake": "Arching the lower back",
+          "fix": "Reach only to hip height."
+        },
+        {
+          "mistake": "Rushing reps",
+          "fix": "Pause at each reach."
+        }
+      ],
+      "breathing": "Inhale as you reach, exhale as you crunch.",
+      "regressionId": "ex_bird-dog",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "All fours",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Reach arm and leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Elbow meets knee",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800043,
       "updatedBy": "admin"
     }
   },
@@ -3103,6 +8122,260 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_box-jump-over",
+    "explainer": {
+      "summary": "Jumping onto or over a low box and down the other side, building leg power.",
+      "steps": [
+        "Stand facing a low box.",
+        "Jump onto it or straight over it.",
+        "Jump or step down the other side.",
+        "Turn and repeat."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Reset each rep"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Box too high",
+          "fix": "Start with a low box."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Reset your feet before each jump."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; use a stable box and step down if tired.",
+      "regressionId": "ex_box-jump",
+      "progressionId": "ex_lateral-box-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump onto box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Down the other side",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800091,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_box-squat",
+    "explainer": {
+      "summary": "Squatting back to lightly touch a box, a great way to learn squat depth.",
+      "steps": [
+        "Stand in front of a box or bench.",
+        "Sit back until you lightly touch it.",
+        "Don’t sit down fully.",
+        "Stand straight back up."
+      ],
+      "cues": [
+        "Touch, don’t plop",
+        "Shins fairly vertical",
+        "Drive through heels"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Sitting down fully",
+          "fix": "Just touch the box."
+        },
+        {
+          "mistake": "Rocking forward to stand",
+          "fix": "Stand straight up."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_assisted-sit-to-stand",
+      "progressionId": "ex_bodyweight-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing in front of box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Touch box lightly",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800091,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_boxer-shuffle",
+    "explainer": {
+      "summary": "Bouncing lightly on your feet with your guard up, moving like a boxer to raise your heart rate.",
+      "steps": [
+        "Stand with feet staggered, hands up by your chin.",
+        "Bounce lightly on the balls of your feet.",
+        "Shuffle forward, back and around.",
+        "Keep your guard up."
+      ],
+      "cues": [
+        "Light bounce",
+        "Guard up",
+        "Small steps"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Flat-footed",
+          "fix": "Stay on the balls of your feet."
+        },
+        {
+          "mistake": "Hands drop",
+          "fix": "Keep your fists by your chin."
+        },
+        {
+          "mistake": "Crossing your feet",
+          "fix": "Keep your stance staggered."
+        }
+      ],
+      "breathing": "Breathe steadily through your nose.",
+      "regressionId": "ex_jog-in-place",
+      "progressionId": "ex_lateral-shuffle-taps",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Staggered, guard up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bounce and shuffle",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Move around",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800048,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_bridge-march-hold",
+    "explainer": {
+      "summary": "Holding a glute bridge while slowly lifting one foot at a time, working glutes and core.",
+      "steps": [
+        "Lie on your back, knees bent.",
+        "Lift into a glute bridge.",
+        "Lift one foot a little, keeping hips level.",
+        "Put it down and lift the other."
+      ],
+      "cues": [
+        "Hips stay high",
+        "Squeeze both glutes",
+        "Slow marches"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop on the lift",
+          "fix": "Lift your foot only a little."
+        },
+        {
+          "mistake": "Hips twist",
+          "fix": "Keep your hips level."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Tuck your ribs down."
+        }
+      ],
+      "breathing": "Breathe steadily; exhale on each lift.",
+      "regressionId": "ex_glute-bridge-hold",
+      "progressionId": "ex_single-leg-glute-bridge-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Glute bridge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One foot lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch feet",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800054,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_bridge-with-leg-raise",
     "explainer": {
       "summary": "A held glute bridge where you lift one straight leg at a time, working glutes and core.",
@@ -3226,6 +8499,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800018,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_bulgarian-split-squat",
+    "explainer": {
+      "summary": "A split squat with the rear foot on a bench, building quads and glutes one leg at a time.",
+      "steps": [
+        "Place your rear foot on a bench.",
+        "Stand a stride ahead, dumbbells at your sides.",
+        "Lower until the back knee nearly touches the floor.",
+        "Drive up through the front heel."
+      ],
+      "cues": [
+        "Torso slightly forward",
+        "Knee over toes",
+        "Front heel down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Front foot too close",
+          "fix": "Step further out."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Pushing off the back foot",
+          "fix": "Drive with the front leg."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you drive up.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_split-squat",
+      "progressionId": "ex_bulgarian-split-squat-with-overhead-reach",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Rear foot on bench",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800073,
       "updatedBy": "admin"
     }
   },
@@ -3547,6 +8884,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_butterfly-sit-up",
+    "explainer": {
+      "summary": "A full sit-up with soles together and knees open, working your abs through a long range.",
+      "steps": [
+        "Lie back, soles together, knees open wide.",
+        "Reach your arms overhead.",
+        "Swing your arms and sit all the way up.",
+        "Touch your feet, then roll down slowly."
+      ],
+      "cues": [
+        "Knees stay wide",
+        "Roll up smoothly",
+        "Control the way down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Dropping back down",
+          "fix": "Roll down one section at a time."
+        },
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Lead with your arms, not your head."
+        },
+        {
+          "mistake": "Feet slide apart",
+          "fix": "Keep the soles pressed together."
+        }
+      ],
+      "breathing": "Exhale as you sit up, inhale as you lower.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_sit-up",
+      "progressionId": "ex_cross-body-sit-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, soles together",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sitting up, arms forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hands touch feet",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800043,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_butterfly-stretch",
     "explainer": {
       "summary": "A seated stretch with soles together and knees dropping out that opens the inner thighs.",
@@ -3607,6 +9008,259 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800027,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_cable-crossover",
+    "explainer": {
+      "summary": "Bringing cable handles together from high pulleys, working the chest.",
+      "steps": [
+        "Stand between two high pulleys, one step forward.",
+        "Hold arms wide, elbows soft.",
+        "Bring your hands together in front of your hips.",
+        "Return slowly."
+      ],
+      "cues": [
+        "Lean slightly forward",
+        "Squeeze at the end",
+        "Soft elbows"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the elbows a lot",
+          "fix": "Keep a fixed, slight bend."
+        },
+        {
+          "mistake": "Weight too heavy",
+          "fix": "Go light and feel the chest."
+        },
+        {
+          "mistake": "Letting arms fly back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as your hands meet, inhale as you open.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-chest-fly",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arms wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hands meet low",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Open slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800079,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_cable-crunch",
+    "explainer": {
+      "summary": "Kneeling and crunching your ribs down against a cable, working the abs.",
+      "steps": [
+        "Kneel facing a high cable with a rope.",
+        "Hold the rope by your head.",
+        "Crunch your ribs down towards your hips.",
+        "Return slowly."
+      ],
+      "cues": [
+        "Move spine, not hips",
+        "Hands by head",
+        "Squeeze at bottom"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Sitting back",
+          "fix": "Keep your hips over your knees."
+        },
+        {
+          "mistake": "Pulling with the arms",
+          "fix": "Keep your hands fixed."
+        },
+        {
+          "mistake": "Weight too heavy",
+          "fix": "Go lighter and feel your abs."
+        }
+      ],
+      "breathing": "Exhale as you crunch, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-kneeling-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneeling, rope by head",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Crunch down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800080,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_cable-curl",
+    "explainer": {
+      "summary": "Curling a cable bar from a low pulley, keeping tension on the biceps.",
+      "steps": [
+        "Face a low pulley holding a bar.",
+        "Keep your elbows tucked.",
+        "Curl it to your chest.",
+        "Lower until your arms are straight."
+      ],
+      "cues": [
+        "Elbows tucked",
+        "Constant tension",
+        "Stand tall"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back",
+          "fix": "Stand tall and brace."
+        },
+        {
+          "mistake": "Elbows drift forward",
+          "fix": "Pin them to your sides."
+        },
+        {
+          "mistake": "Short range",
+          "fix": "Lower to straight arms."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_band-curl",
+      "progressionId": "ex_incline-dumbbell-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing pulley, arms down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Curl to chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800079,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_cable-glute-kickback",
+    "explainer": {
+      "summary": "Kicking one leg back against a low cable, working the glutes.",
+      "steps": [
+        "Attach an ankle strap to a low pulley.",
+        "Hold the frame.",
+        "Kick your leg straight back.",
+        "Return slowly; switch after the set."
+      ],
+      "cues": [
+        "No arching",
+        "Squeeze at end",
+        "Small range"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the lower back",
+          "fix": "Kick back less far."
+        },
+        {
+          "mistake": "Swinging",
+          "fix": "Pause at the back."
+        },
+        {
+          "mistake": "Leaning on the frame",
+          "fix": "Stand tall."
+        }
+      ],
+      "breathing": "Exhale as you kick, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-kickback",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Strap on ankle",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Kick back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800080,
       "updatedBy": "admin"
     }
   },
@@ -3674,6 +9328,575 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_cable-lateral-raise",
+    "explainer": {
+      "summary": "Raising one arm out to the side against a low cable, working the side shoulder.",
+      "steps": [
+        "Stand side-on to a low pulley.",
+        "Hold the handle in the far hand.",
+        "Raise your arm out to shoulder height.",
+        "Lower slowly; switch after the set."
+      ],
+      "cues": [
+        "Constant tension",
+        "Hold the frame",
+        "Lead with elbow"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning away",
+          "fix": "Stand tall; use a lighter weight."
+        },
+        {
+          "mistake": "Raising too high",
+          "fix": "Stop at shoulder height."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulder down."
+        }
+      ],
+      "breathing": "Exhale as you raise, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_lateral-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on, handle low",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arm raises out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800081,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_cable-overhead-triceps-extension",
+    "explainer": {
+      "summary": "Extending a cable rope forward and up from behind your head, working the triceps.",
+      "steps": [
+        "Face away from a pulley.",
+        "Hold a rope behind your head.",
+        "Extend your arms forward and up.",
+        "Return slowly."
+      ],
+      "cues": [
+        "Staggered stance",
+        "Elbows high",
+        "Full extension"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows drop",
+          "fix": "Keep them high and still."
+        },
+        {
+          "mistake": "Leaning forward a lot",
+          "fix": "Stand in a staggered stance."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you extend, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_overhead-dumbbell-triceps-extension",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Rope behind head",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Extend forward and up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800081,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_cable-pull-through",
+    "explainer": {
+      "summary": "Hinging and driving your hips forward against a low cable, working glutes and hamstrings.",
+      "steps": [
+        "Face away from a low pulley.",
+        "Hold a rope between your legs.",
+        "Hinge back.",
+        "Drive your hips forward to stand tall."
+      ],
+      "cues": [
+        "Arms are hooks",
+        "Flat back",
+        "Hips drive"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling with the arms",
+          "fix": "Let your hips do the work."
+        },
+        {
+          "mistake": "Squatting down",
+          "fix": "Push your hips back."
+        },
+        {
+          "mistake": "Leaning back at the top",
+          "fix": "Stand tall."
+        }
+      ],
+      "breathing": "Inhale as you hinge, exhale as you stand.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_bodyweight-good-morning",
+      "progressionId": "ex_kettlebell-swing",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing away, rope low",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hinge back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hips drive forward",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800080,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_cable-triceps-pushdown",
+    "explainer": {
+      "summary": "Pushing a cable bar or rope down to straight arms, working the triceps.",
+      "steps": [
+        "Face a high pulley holding a bar or rope.",
+        "Pin your elbows to your sides.",
+        "Push down until your arms are straight.",
+        "Return until forearms are level."
+      ],
+      "cues": [
+        "Elbows pinned",
+        "Squeeze at bottom",
+        "Stand tall"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows drift forward",
+          "fix": "Pin them to your sides."
+        },
+        {
+          "mistake": "Leaning over the bar",
+          "fix": "Stand tall."
+        },
+        {
+          "mistake": "Using momentum",
+          "fix": "Pause at the bottom."
+        }
+      ],
+      "breathing": "Exhale as you push down, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_band-triceps-pushdown",
+      "progressionId": "ex_close-grip-bench-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing pulley, elbows bent",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Push down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800081,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_cable-woodchopper",
+    "explainer": {
+      "summary": "Pulling a cable diagonally down across your body, working the obliques.",
+      "steps": [
+        "Stand side-on to a high pulley.",
+        "Hold the handle with both hands.",
+        "Pull it diagonally down across your body.",
+        "Return slowly; switch sides after the set."
+      ],
+      "cues": [
+        "Pivot back foot",
+        "Arms long",
+        "Turn through hips"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arms only",
+          "fix": "Turn your hips and chest."
+        },
+        {
+          "mistake": "Bending the arms",
+          "fix": "Keep them long."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you chop, inhale as you return.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_banded-woodchopper",
+      "progressionId": "ex_medicine-ball-rotational-throw",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on, hands high",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chop down across",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800080,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_calf-raise-hold",
+    "explainer": {
+      "summary": "Holding a high calf raise to build calf strength and ankle stability.",
+      "steps": [
+        "Stand tall, holding a wall for balance.",
+        "Rise onto the balls of your feet.",
+        "Hold at the top.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "As high as possible",
+        "Weight over big toes",
+        "Hold a wall"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rolling to the outer foot",
+          "fix": "Keep weight over your big toes."
+        },
+        {
+          "mistake": "Sinking during the hold",
+          "fix": "Lower the hold time instead."
+        },
+        {
+          "mistake": "Dropping down",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_standing-calf-raise",
+      "progressionId": "ex_single-leg-calf-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Rise onto toes",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold high",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800053,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_calf-roll",
+    "explainer": {
+      "summary": "Rolling your calf on a foam roller to ease tight calves.",
+      "steps": [
+        "Sit with one calf on the roller.",
+        "Place your hands behind you.",
+        "Lift your hips and roll from ankle to below the knee.",
+        "Cross the other leg on top for more pressure; switch."
+      ],
+      "cues": [
+        "Slow rolls",
+        "Pause on tight spots",
+        "Hands and feet support"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rolling fast",
+          "fix": "Move 2–3 cm per second."
+        },
+        {
+          "mistake": "Rolling behind the knee",
+          "fix": "Stop below it."
+        },
+        {
+          "mistake": "Too much pressure",
+          "fix": "Uncross your legs."
+        }
+      ],
+      "breathing": "Breathe slowly; relax on each exhale.",
+      "safetyNote": "Use gentle pressure; avoid bones and stop if you feel sharp pain.",
+      "regressionId": "ex_calf-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Calf on roller",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Roll slowly",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch legs",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800093,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_calf-stretch",
+    "explainer": {
+      "summary": "Pressing the back heel down with hands on a wall, stretching your calf.",
+      "steps": [
+        "Place your hands on a wall.",
+        "Step one foot back.",
+        "Press the back heel into the floor.",
+        "Hold, then switch."
+      ],
+      "cues": [
+        "Back knee straight",
+        "Toes forward",
+        "Heel down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Heel lifts",
+          "fix": "Step your foot in a little."
+        },
+        {
+          "mistake": "Toes turned out",
+          "fix": "Point them straight forward."
+        },
+        {
+          "mistake": "Bending the back knee",
+          "fix": "Keep it straight for the calf."
+        }
+      ],
+      "breathing": "Breathe slowly; ease in on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands on wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Back heel presses down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800053,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_camel-hold",
+    "explainer": {
+      "summary": "Kneeling and leaning back with an open chest, stretching the front of your hips and thighs.",
+      "steps": [
+        "Kneel tall, hips over knees.",
+        "Place your hands on your lower back.",
+        "Lift your chest and lean back.",
+        "Reach for your heels if comfortable; come up slowly."
+      ],
+      "cues": [
+        "Hips forward",
+        "Lift chest first",
+        "Neck long"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drift back",
+          "fix": "Push them forward over your knees."
+        },
+        {
+          "mistake": "Dropping the head back",
+          "fix": "Keep your neck long."
+        },
+        {
+          "mistake": "Coming up fast",
+          "fix": "Rise slowly, chest leading."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "safetyNote": "Stop if you feel any pinch in your lower back.",
+      "regressionId": "ex_kneeling-quad-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneeling tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest lifts, lean back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800057,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_carioca",
     "explainer": {
       "summary": "A sideways run crossing the trailing foot in front and behind, building footwork and hip mobility.",
@@ -3732,6 +9955,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800019,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_carioca-ladder-run",
+    "explainer": {
+      "summary": "Moving sideways along the ladder crossing the trail foot in front and behind, building hip mobility and agility.",
+      "steps": [
+        "Stand side-on to the ladder.",
+        "Cross the trail foot in front into the next box.",
+        "Then cross it behind.",
+        "Turn your hips, not just your feet."
+      ],
+      "cues": [
+        "Hips turn",
+        "Shoulders face forward",
+        "Eyes up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Turning the shoulders",
+          "fix": "Let only your hips turn."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Stiff hips",
+          "fix": "Start slowly and loosen up."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_ladder-lateral-single-step-run",
+      "progressionId": "ex_ladder-backward-two-in-two-out",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Cross in front",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Cross behind",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800087,
       "updatedBy": "admin"
     }
   },
@@ -3856,6 +10142,133 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800011,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_chest-dip",
+    "explainer": {
+      "summary": "Lowering and pressing up between parallel bars with a forward lean, working chest and triceps.",
+      "steps": [
+        "Support yourself on the bars, arms straight.",
+        "Lean slightly forward.",
+        "Lower until your shoulders are below your elbows.",
+        "Press back up."
+      ],
+      "cues": [
+        "Lean forward",
+        "Shoulders down",
+        "Elbows back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Going too deep",
+          "fix": "Stop if your shoulders ache."
+        },
+        {
+          "mistake": "Swinging",
+          "fix": "Keep your legs still."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "safetyNote": "Lower only as far as your shoulders feel comfortable.",
+      "regressionId": "ex_bench-dip",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arms straight on bars",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lean and lower",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800079,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_chest-fly-hold",
+    "explainer": {
+      "summary": "Holding a band fly with hands nearly meeting in front, building chest endurance.",
+      "steps": [
+        "Anchor a band behind you at chest height.",
+        "Hold an end in each hand.",
+        "Bring your arms forward in a wide hug.",
+        "Hold, squeezing your chest."
+      ],
+      "cues": [
+        "Slight elbow bend",
+        "Chest proud",
+        "Squeeze hands in"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arms drop",
+          "fix": "Keep them at chest height."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Stand tall."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_banded-chest-fly",
+      "progressionId": "ex_cable-crossover",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arms open",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hands near each other",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800067,
       "updatedBy": "admin"
     }
   },
@@ -4048,6 +10461,133 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_chin-up",
+    "explainer": {
+      "summary": "Pulling your chin over a bar with palms facing you, building lats and biceps.",
+      "steps": [
+        "Hang with palms facing you, shoulder-width.",
+        "Pull your shoulder blades down.",
+        "Pull until your chin passes the bar.",
+        "Lower slowly to a full hang."
+      ],
+      "cues": [
+        "Shoulder blades down",
+        "Legs still",
+        "Chest to bar"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Half reps",
+          "fix": "Lower to a full hang each rep."
+        },
+        {
+          "mistake": "Kicking the legs",
+          "fix": "Keep them still."
+        },
+        {
+          "mistake": "Craning the neck",
+          "fix": "Pull your chest up, not your chin."
+        }
+      ],
+      "breathing": "Exhale as you pull, inhale as you lower.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_band-assisted-pull-up",
+      "progressionId": "ex_pull-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hanging, palms in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chin over bar",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800090,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_chin-up-hold",
+    "explainer": {
+      "summary": "Holding your chin over the bar, building pulling strength towards full chin-ups.",
+      "steps": [
+        "Grip the bar, palms towards you.",
+        "Jump or pull up until your chin is over the bar.",
+        "Hold the top.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Chest to bar",
+        "Shoulders down",
+        "Legs still"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Chin drops below the bar",
+          "fix": "Hold a shorter time."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Dropping down",
+          "fix": "Lower on a count of 3."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_dead-hang",
+      "progressionId": "ex_chin-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Gripping bar",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chin over bar, hold",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800090,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_clamshell",
     "explainer": {
       "summary": "Opening your top knee against a mini band while lying on your side, strengthening the outer hip.",
@@ -4175,6 +10715,197 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_clock-lunge",
+    "explainer": {
+      "summary": "Lunging forward, sideways and back like the hands of a clock, working legs in every direction.",
+      "steps": [
+        "Stand tall at the centre of an imaginary clock.",
+        "Lunge forward to 12 and return.",
+        "Lunge sideways to 3, then back to 6.",
+        "Repeat with the other leg (12, 9, 6)."
+      ],
+      "cues": [
+        "Tall between lunges",
+        "Control each direction",
+        "Knee follows toes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rushing between lunges",
+          "fix": "Return to standing each time."
+        },
+        {
+          "mistake": "Knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Short steps",
+          "fix": "Step long in each direction."
+        }
+      ],
+      "breathing": "Inhale as you lunge, exhale as you return.",
+      "regressionId": "ex_forward-lunge",
+      "progressionId": "ex_overhead-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing at centre",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lunge to 12",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lunge to 3",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800057,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_close-grip-bench-press",
+    "explainer": {
+      "summary": "A bench press with a shoulder-width grip and elbows tucked, working the triceps.",
+      "steps": [
+        "Grip the bar at shoulder width.",
+        "Unrack with straight arms.",
+        "Lower it to your lower chest, elbows tucked.",
+        "Press up."
+      ],
+      "cues": [
+        "Elbows close",
+        "Wrists straight",
+        "Feet planted"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Grip too narrow",
+          "fix": "Keep hands shoulder-width."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them close to your body."
+        },
+        {
+          "mistake": "Bouncing",
+          "fix": "Touch lightly and press."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "safetyNote": "Use a spotter or safety bars for heavy sets.",
+      "regressionId": "ex_close-grip-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Narrow grip",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower to chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800078,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_close-grip-push-up",
+    "explainer": {
+      "summary": "A push-up with hands close and elbows tucked, working triceps and chest.",
+      "steps": [
+        "Place your hands just inside shoulder width.",
+        "Hold your body in one line.",
+        "Lower with elbows brushing your ribs.",
+        "Press back up."
+      ],
+      "cues": [
+        "Elbows back",
+        "Squeeze glutes",
+        "Chest between hands"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows flare",
+          "fix": "Brush them along your ribs."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Hands too close",
+          "fix": "Keep them just inside shoulder width."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_knee-push-up",
+      "progressionId": "ex_diamond-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands close",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower, elbows back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800065,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_cobra-stretch",
     "explainer": {
       "summary": "Pressing your chest up from lying face down, stretching your abs and opening the spine.",
@@ -4298,6 +11029,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800039,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_consecutive-broad-jumps",
+    "explainer": {
+      "summary": "Jumping forward as far as you can, several times in a row, building leg power.",
+      "steps": [
+        "Swing your arms.",
+        "Jump forward as far as you can.",
+        "Land softly and jump again at once.",
+        "Finish the set, then walk back."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Big arm swing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees cave on landing",
+          "fix": "Keep them over your middle toes."
+        },
+        {
+          "mistake": "Landing stiff",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Pausing too long",
+          "fix": "Jump again straight away."
+        }
+      ],
+      "breathing": "Exhale on each jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_broad-jump",
+      "progressionId": "ex_standing-triple-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arms swing back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land, jump again",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800058,
       "updatedBy": "admin"
     }
   },
@@ -4745,6 +11540,198 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_cross-behind-lunge",
+    "explainer": {
+      "summary": "A deep lunge stepping back and behind on a diagonal, working glutes and both inner and outer hips.",
+      "steps": [
+        "Stand tall.",
+        "Step one foot far back and behind on a diagonal.",
+        "Lower into a deep lunge.",
+        "Drive back to standing; switch sides after the set."
+      ],
+      "cues": [
+        "Long diagonal step",
+        "Chest tall",
+        "Weight in front heel"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Short step",
+          "fix": "Step far back to clear the front leg."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest tall."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_curtsy-lunge",
+      "progressionId": "ex_overhead-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step back on diagonal",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Deep lunge",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800054,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_cross-body-crunch",
+    "explainer": {
+      "summary": "A crunch that brings one elbow towards the opposite knee, working obliques and abs.",
+      "steps": [
+        "Lie on your back, knees bent, hands behind your head.",
+        "Lift one knee as you crunch up.",
+        "Bring the opposite elbow across towards it.",
+        "Lower and repeat; switch sides after the set."
+      ],
+      "cues": [
+        "Turn from the ribs",
+        "Hands light",
+        "Other foot down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Keep your hands light; lift with your abs."
+        },
+        {
+          "mistake": "Only the elbow moves",
+          "fix": "Turn your ribs towards the knee."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Pause at the top of each rep."
+        }
+      ],
+      "breathing": "Exhale as you crunch, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_standing-crunch",
+      "progressionId": "ex_bicycle-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, hands behind head",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Elbow to opposite knee",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower under control",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800043,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_cross-body-leg-raise",
+    "explainer": {
+      "summary": "Raising straight legs up and to one side, working obliques and lower abs.",
+      "steps": [
+        "Lie on your back, arms by your sides.",
+        "Raise both straight legs up and slightly to one side.",
+        "Lower slowly without touching the floor.",
+        "Raise to the other side next rep."
+      ],
+      "cues": [
+        "Lower back down",
+        "Legs together",
+        "Slow lowering"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lower back arches",
+          "fix": "Raise less high or bend your knees."
+        },
+        {
+          "mistake": "Swinging the legs",
+          "fix": "Lower on a slow count of 3."
+        },
+        {
+          "mistake": "Legs drift apart",
+          "fix": "Squeeze your knees together."
+        }
+      ],
+      "breathing": "Exhale as you raise, inhale as you lower.",
+      "tempo": "1-0-3",
+      "regressionId": "ex_lying-leg-raise",
+      "progressionId": "ex_windshield-wipers",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, legs straight",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Legs up to one side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower, switch sides",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800043,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_cross-body-mountain-climber",
     "explainer": {
       "summary": "A mountain climber that drives each knee toward the opposite elbow, working obliques and abs.",
@@ -4803,6 +11790,196 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800007,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_cross-body-push-up",
+    "explainer": {
+      "summary": "Walking one hand across and doing a push-up, working chest, shoulders and core.",
+      "steps": [
+        "Start in a high plank.",
+        "Walk one hand across past the other.",
+        "Do a push-up.",
+        "Walk back and repeat the other way."
+      ],
+      "cues": [
+        "Hips level",
+        "Full depth",
+        "Brace your core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sway",
+          "fix": "Brace your core as you move."
+        },
+        {
+          "mistake": "Shallow push-ups",
+          "fix": "Lower your chest a fist above the floor."
+        },
+        {
+          "mistake": "Rushing the walk",
+          "fix": "Settle before each push-up."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "regressionId": "ex_push-up",
+      "progressionId": "ex_archer-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hand walks across",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push-up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800062,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_cross-body-shoulder-stretch",
+    "explainer": {
+      "summary": "Pulling one arm across your chest, stretching the back of the shoulder.",
+      "steps": [
+        "Bring one arm across your chest.",
+        "Hold it above the elbow with the other arm.",
+        "Pull gently.",
+        "Hold, then switch."
+      ],
+      "cues": [
+        "Shoulder down",
+        "Relax the neck",
+        "Above the elbow"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shrugging",
+          "fix": "Keep your shoulder down."
+        },
+        {
+          "mistake": "Pulling on the elbow joint",
+          "fix": "Hold above the elbow."
+        },
+        {
+          "mistake": "Turning the body",
+          "fix": "Keep your chest facing forward."
+        }
+      ],
+      "breathing": "Breathe slowly; ease in on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "progressionId": "ex_thread-the-needle",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arm across chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hold above elbow",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800064,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_cross-body-sit-up",
+    "explainer": {
+      "summary": "A sit-up that twists one elbow towards the opposite knee, working abs and obliques.",
+      "steps": [
+        "Lie on your back, knees bent, feet flat.",
+        "Sit up and turn one elbow towards the opposite knee.",
+        "Lower slowly to the floor.",
+        "Twist the other way next rep."
+      ],
+      "cues": [
+        "Twist at the top",
+        "Feet stay planted",
+        "Control down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Yanking with the arms",
+          "fix": "Lift with your abs."
+        },
+        {
+          "mistake": "Feet lift off",
+          "fix": "Press your heels into the floor."
+        },
+        {
+          "mistake": "Dropping back down",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you sit up and twist, inhale as you lower.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_sit-up",
+      "progressionId": "ex_jackknife-sit-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, knees bent",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sit up and twist",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower under control",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800043,
       "updatedBy": "admin"
     }
   },
@@ -4994,6 +12171,68 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_crunch-hold",
+    "explainer": {
+      "summary": "Holding the top of a crunch to build endurance in your abs.",
+      "steps": [
+        "Lie on your back, knees bent, feet flat.",
+        "Crunch up until your shoulder blades leave the floor.",
+        "Hold that position.",
+        "Breathe steadily, then lower slowly."
+      ],
+      "cues": [
+        "Ribs pulled down",
+        "Chin off chest",
+        "Steady breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Holding your breath",
+          "fix": "Take short, steady breaths."
+        },
+        {
+          "mistake": "Neck strains",
+          "fix": "Look at your knees, chin off your chest."
+        },
+        {
+          "mistake": "Shoulders sink down",
+          "fix": "Keep your shoulder blades off the floor."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, knees bent",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Crunch up and hold",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800043,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_crunch-with-twist",
     "explainer": {
       "summary": "A crunch that rotates one shoulder toward the opposite knee, working obliques and abs.",
@@ -5054,6 +12293,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800004,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_curtsy-lunge",
+    "explainer": {
+      "summary": "Stepping back and across into a lunge, working glutes and the outer and inner hips.",
+      "steps": [
+        "Stand tall, hands on hips.",
+        "Step one leg back and across behind the other.",
+        "Lower until the front thigh is nearly parallel.",
+        "Push back up; switch sides after the set."
+      ],
+      "cues": [
+        "Hips face forward",
+        "Front knee over foot",
+        "Control the bottom"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist",
+          "fix": "Keep your hips facing forward."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Crossing too far",
+          "fix": "Step just behind the front heel."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you push up.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_reverse-lunge",
+      "progressionId": "ex_lunge-to-curtsy-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing, hands on hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step back and across",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push back up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800054,
       "updatedBy": "admin"
     }
   },
@@ -5184,6 +12487,197 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_dead-hang",
+    "explainer": {
+      "summary": "Hanging from a bar with relaxed shoulders, building grip and stretching the shoulders.",
+      "steps": [
+        "Grip the bar shoulder-width.",
+        "Hang with straight arms.",
+        "Relax your shoulders and legs.",
+        "Breathe calmly until time is up."
+      ],
+      "cues": [
+        "Full grip",
+        "Relax lower body",
+        "Calm breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Thumbs not wrapped",
+          "fix": "Wrap them around the bar."
+        },
+        {
+          "mistake": "Kicking the legs",
+          "fix": "Let them hang still."
+        },
+        {
+          "mistake": "Dropping off",
+          "fix": "Step down with control."
+        }
+      ],
+      "breathing": "Breathe calmly throughout the hang.",
+      "safetyNote": "Step down rather than drop; stop if your shoulders hurt.",
+      "progressionId": "ex_scapular-pull-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Grip the bar",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hang straight",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Breathe calmly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800090,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_decline-push-up",
+    "explainer": {
+      "summary": "A push-up with your feet on a bench, putting more work on the upper chest and shoulders.",
+      "steps": [
+        "Place your feet on the bench.",
+        "Put your hands on the floor.",
+        "Lower your chest towards the floor.",
+        "Press up without sagging."
+      ],
+      "cues": [
+        "Tight core",
+        "Squeeze glutes",
+        "Control lowering"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them at 45°."
+        },
+        {
+          "mistake": "Shallow reps",
+          "fix": "Lower your chest a fist above the floor."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_push-up",
+      "progressionId": "ex_pseudo-planche-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet on bench",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800093,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_decline-sit-up",
+    "explainer": {
+      "summary": "A sit-up on a decline bench, making your abs work against more resistance.",
+      "steps": [
+        "Hook your feet on a decline bench.",
+        "Lower back until your torso is near parallel.",
+        "Sit up to the top.",
+        "Lower with control."
+      ],
+      "cues": [
+        "Curl up",
+        "Hands at chest",
+        "Slow down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Just hinging",
+          "fix": "Curl your spine up."
+        },
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Keep hands at your chest."
+        },
+        {
+          "mistake": "Dropping back",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you sit up, inhale as you lower.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_incline-sit-up",
+      "progressionId": "ex_weighted-sit-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet hooked on bench",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sit up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800093,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_deep-squat-hold",
     "explainer": {
       "summary": "A rest at the bottom of a squat that opens your hips, ankles and inner thighs.",
@@ -5310,6 +12804,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_deficit-lunge",
+    "explainer": {
+      "summary": "A reverse lunge with the front foot raised, giving a deeper lunge for quads and glutes.",
+      "steps": [
+        "Stand with your front foot on a low step.",
+        "Step the other foot back to the floor.",
+        "Lower deeper than a normal lunge.",
+        "Drive back up; switch after the set."
+      ],
+      "cues": [
+        "Extra depth",
+        "Front heel down",
+        "Upright torso"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Front heel lifts",
+          "fix": "Keep it pressed down."
+        },
+        {
+          "mistake": "Rushing the lowering",
+          "fix": "Lower on a count of 3."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest tall."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you drive up.",
+      "tempo": "3-0-1",
+      "regressionId": "ex_reverse-lunge",
+      "progressionId": "ex_bulgarian-split-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Front foot on step",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower deep",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800091,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_deficit-single-leg-romanian-deadlift",
     "explainer": {
       "summary": "A single-leg hip hinge on a low step that lets the weight travel further, building hamstrings and glutes.",
@@ -5374,6 +12932,261 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_depth-drop",
+    "explainer": {
+      "summary": "Stepping off a low box and sticking the landing, teaching you to land safely.",
+      "steps": [
+        "Stand on a low box.",
+        "Step off; don’t jump.",
+        "Land on both feet.",
+        "Hold a quarter squat for two seconds."
+      ],
+      "cues": [
+        "Land quietly",
+        "Knees over toes",
+        "Hold the landing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Jumping off",
+          "fix": "Just step off."
+        },
+        {
+          "mistake": "Stiff landing",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Keep them over your middle toes."
+        }
+      ],
+      "breathing": "Exhale as you land.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_squat-hold",
+      "progressionId": "ex_depth-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On low box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step off",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stick the landing",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800091,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_depth-jump",
+    "explainer": {
+      "summary": "Stepping off a box and rebounding straight up as fast as you can, building reactive power.",
+      "steps": [
+        "Stand on a low box.",
+        "Step off and land on both feet.",
+        "Rebound straight up at once.",
+        "Step back onto the box."
+      ],
+      "cues": [
+        "Land softly",
+        "Short contact",
+        "Jump high"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Box too high",
+          "fix": "Start with a low box."
+        },
+        {
+          "mistake": "Pausing on landing",
+          "fix": "Rebound straight away."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Keep them over your middle toes."
+        }
+      ],
+      "breathing": "Exhale as you rebound.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_drop-jump",
+      "progressionId": "ex_depth-jump-to-broad-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On low box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step off, land",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Rebound up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800091,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_depth-jump-to-broad-jump",
+    "explainer": {
+      "summary": "Stepping off a box and jumping forward as far as you can, building reactive power.",
+      "steps": [
+        "Stand on a low box.",
+        "Step off and land on both feet.",
+        "Jump forward as far as you can at once.",
+        "Stick the landing."
+      ],
+      "cues": [
+        "Land softly",
+        "Quick rebound",
+        "Stick it"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pausing on the first landing",
+          "fix": "Jump straight away."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Keep them over your middle toes."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_broad-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On low box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step off, land",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump forward",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800092,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_diagonal-lunge",
+    "explainer": {
+      "summary": "Lunging forward and out at 45°, working quads, glutes and inner thighs.",
+      "steps": [
+        "Stand tall.",
+        "Step forward and out at about 45°.",
+        "Lower into the lunge.",
+        "Push back to the start; switch sides after the set."
+      ],
+      "cues": [
+        "Toes point to step",
+        "Knee over toes",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee caves in",
+          "fix": "Point toes and knee the same way."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest up."
+        },
+        {
+          "mistake": "Short step",
+          "fix": "Step far enough to bend both knees."
+        }
+      ],
+      "breathing": "Inhale as you lunge, exhale as you push back.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_forward-lunge",
+      "progressionId": "ex_clock-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step out at 45°",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800058,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_diamond-push-up",
     "explainer": {
       "summary": "A push-up with your hands close together under your chest that focuses on the triceps.",
@@ -5434,6 +13247,260 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800001,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_dive-bomber-push-up",
+    "explainer": {
+      "summary": "Diving your chest forward from a high pike and scooping up, working chest, shoulders and back.",
+      "steps": [
+        "Start in downward dog, hips high.",
+        "Dive your chest forward and down between your hands.",
+        "Scoop up into an upward-facing position.",
+        "Reverse the path back to the start."
+      ],
+      "cues": [
+        "Same path back",
+        "Elbows close",
+        "Control the arc"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Skipping the dive",
+          "fix": "Lower your chest close to the floor."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them close to your body."
+        },
+        {
+          "mistake": "Dropping the hips",
+          "fix": "Control the whole arc."
+        }
+      ],
+      "breathing": "Inhale as you dive, exhale as you return.",
+      "safetyNote": "Skip the upward scoop if your lower back hurts.",
+      "regressionId": "ex_pike-push-up",
+      "progressionId": "ex_pseudo-planche-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hips high",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest dives through",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Scoop up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800062,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_donkey-kick",
+    "explainer": {
+      "summary": "Kicking one bent leg up from all fours, working your glutes.",
+      "steps": [
+        "Kneel on all fours.",
+        "Kick one heel up towards the ceiling.",
+        "Keep the knee bent at 90°.",
+        "Lower without touching down; switch after the set."
+      ],
+      "cues": [
+        "Core tight",
+        "Back flat",
+        "Squeeze at top"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the lower back",
+          "fix": "Kick only to hip height."
+        },
+        {
+          "mistake": "Swinging the leg",
+          "fix": "Pause and squeeze at the top."
+        },
+        {
+          "mistake": "Hips tilt",
+          "fix": "Keep your hips square."
+        }
+      ],
+      "breathing": "Exhale as you kick, inhale as you lower.",
+      "tempo": "1-1-1",
+      "regressionId": "ex_glute-bridge",
+      "progressionId": "ex_banded-donkey-kick",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "All fours",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Heel kicks up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower without touching",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800054,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_double-crunch",
+    "explainer": {
+      "summary": "Curling shoulders and knees in together to meet in the middle, working your whole abs.",
+      "steps": [
+        "Lie on your back, knees bent, feet off the floor.",
+        "Lift your shoulders and pull your knees in.",
+        "Meet in the middle and squeeze.",
+        "Lower both ends slowly."
+      ],
+      "cues": [
+        "Curl from both ends",
+        "Squeeze in the middle",
+        "Control down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Swinging the legs",
+          "fix": "Move slowly and pause in the middle."
+        },
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Keep your hands light."
+        },
+        {
+          "mistake": "Lower back arches on return",
+          "fix": "Stop with feet just off the floor."
+        }
+      ],
+      "breathing": "Exhale as you curl in, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_reverse-crunch",
+      "progressionId": "ex_v-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, feet up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knees and chest meet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower both ends",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800043,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_double-under-jump-rope",
+    "explainer": {
+      "summary": "Spinning the rope twice under your feet in each jump, building speed, rhythm and calves.",
+      "steps": [
+        "Jump a little higher than normal.",
+        "Spin the rope twice under your feet.",
+        "Land softly.",
+        "Keep the rhythm going."
+      ],
+      "cues": [
+        "Fast wrists",
+        "Jump straight up",
+        "Stay tall"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Big arm circles",
+          "fix": "Turn the rope with your wrists."
+        },
+        {
+          "mistake": "Bending the knees a lot",
+          "fix": "Jump straight up."
+        },
+        {
+          "mistake": "Piking forward",
+          "fix": "Stay tall."
+        }
+      ],
+      "breathing": "Breathe steadily; relax your shoulders.",
+      "regressionId": "ex_jump-rope-sprint",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Rope behind, ready",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump, rope spins twice",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land softly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800090,
       "updatedBy": "admin"
     }
   },
@@ -5685,6 +13752,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800013,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_drop-jump",
+    "explainer": {
+      "summary": "Stepping off a low box and holding the landing, building landing strength.",
+      "steps": [
+        "Stand on a low box.",
+        "Step off.",
+        "Land on both feet in a quarter squat.",
+        "Hold for a second."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Hold the landing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Jumping off",
+          "fix": "Just step off."
+        },
+        {
+          "mistake": "Stiff landing",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Keep them over your middle toes."
+        }
+      ],
+      "breathing": "Exhale as you land.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_vertical-jump",
+      "progressionId": "ex_depth-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On low box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step off",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land and hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800092,
       "updatedBy": "admin"
     }
   },
@@ -6066,6 +14197,134 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_dumbbell-deadlift",
+    "explainer": {
+      "summary": "Lifting dumbbells from the floor by driving through your legs and hips, working glutes and hamstrings.",
+      "steps": [
+        "Stand with dumbbells in front of your thighs.",
+        "Hinge and bend your knees to lower them.",
+        "Touch them to the floor.",
+        "Drive through your feet to stand tall."
+      ],
+      "cues": [
+        "Flat back",
+        "Dumbbells close",
+        "Squeeze at top"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Keep a flat back."
+        },
+        {
+          "mistake": "Dumbbells drift forward",
+          "fix": "Keep them close to your legs."
+        },
+        {
+          "mistake": "Leaning back at the top",
+          "fix": "Stand tall."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_kettlebell-deadlift",
+      "progressionId": "ex_barbell-deadlift",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Dumbbells at thighs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower to floor",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800073,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_dumbbell-devil-press",
+    "explainer": {
+      "summary": "A burpee on dumbbells that swings them from the floor to overhead, a hard full-body move.",
+      "steps": [
+        "Burpee down with hands on the dumbbells.",
+        "Jump your feet in.",
+        "Hinge with a flat back.",
+        "Swing the dumbbells to overhead in one move."
+      ],
+      "cues": [
+        "Use hip snap",
+        "Flat back",
+        "Lock out overhead"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Hinge with a flat back."
+        },
+        {
+          "mistake": "Pressing with arms only",
+          "fix": "Snap your hips to drive them."
+        },
+        {
+          "mistake": "Chest crashes down",
+          "fix": "Lower under control."
+        }
+      ],
+      "breathing": "Exhale on the swing up.",
+      "safetyNote": "Use light dumbbells until the movement is smooth.",
+      "regressionId": "ex_dumbbell-thruster",
+      "progressionId": "ex_dumbbell-man-maker",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Burpee on dumbbells",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Feet in, hinge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Swing overhead",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800072,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_dumbbell-floor-press",
     "explainer": {
       "summary": "A dumbbell press lying on the floor that builds chest and triceps with a shoulder-friendly range.",
@@ -6386,6 +14645,133 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_dumbbell-lunge",
+    "explainer": {
+      "summary": "Lunging with dumbbells at your sides, building quads and glutes.",
+      "steps": [
+        "Stand with dumbbells at your sides.",
+        "Step forward or back into a lunge.",
+        "Bend both knees to about 90°.",
+        "Push back and alternate legs."
+      ],
+      "cues": [
+        "Torso upright",
+        "Knee over ankle",
+        "Back knee near floor"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Short step",
+          "fix": "Step far enough for 90° knees."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest tall."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you push back.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_alternating-lunge",
+      "progressionId": "ex_overhead-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Dumbbells at sides",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800073,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_dumbbell-man-maker",
+    "explainer": {
+      "summary": "A push-up, two rows, a clean and a thruster on dumbbells, a full-body move.",
+      "steps": [
+        "Do a push-up on the dumbbells.",
+        "Row each side.",
+        "Jump your feet in and clean the dumbbells.",
+        "Squat and thrust them overhead."
+      ],
+      "cues": [
+        "Wide feet for rows",
+        "Smooth transitions",
+        "Flat back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist on rows",
+          "fix": "Widen your feet."
+        },
+        {
+          "mistake": "Rounding on the clean",
+          "fix": "Hinge with a flat back."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Finish each part before the next."
+        }
+      ],
+      "breathing": "Exhale on each effort; find a rhythm.",
+      "safetyNote": "Use dumbbells with flat sides and start light.",
+      "regressionId": "ex_renegade-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Push-up on dumbbells",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row each side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Clean and thrust",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800072,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_dumbbell-overhead-squat",
     "explainer": {
       "summary": "A squat with dumbbells locked overhead that challenges legs, shoulders and core control.",
@@ -6641,6 +15027,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_dumbbell-romanian-deadlift",
+    "explainer": {
+      "summary": "Hinging back with dumbbells until the hamstrings stretch, then driving forward, working hamstrings and glutes.",
+      "steps": [
+        "Hold dumbbells in front of your thighs.",
+        "Soften your knees.",
+        "Hinge back until you feel a hamstring stretch.",
+        "Drive your hips forward to stand."
+      ],
+      "cues": [
+        "Dumbbells close",
+        "Neck neutral",
+        "Hips back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Stop when your back starts to round."
+        },
+        {
+          "mistake": "Squatting down",
+          "fix": "Push your hips back."
+        },
+        {
+          "mistake": "Dumbbells drift forward",
+          "fix": "Slide them down your thighs."
+        }
+      ],
+      "breathing": "Inhale as you hinge, exhale as you stand.",
+      "tempo": "3-0-1",
+      "regressionId": "ex_bodyweight-good-morning",
+      "progressionId": "ex_barbell-romanian-deadlift",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Dumbbells at thighs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hinge back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive hips forward",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800073,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_dumbbell-row",
     "explainer": {
       "summary": "A bent-over row with two dumbbells that strengthens the lats and upper back.",
@@ -6701,6 +15151,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800040,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_dumbbell-russian-twist",
+    "explainer": {
+      "summary": "Twisting a dumbbell from side to side while seated, working the obliques.",
+      "steps": [
+        "Sit leaning back slightly.",
+        "Hold one dumbbell at your chest.",
+        "Turn to tap it beside one hip.",
+        "Turn to the other side."
+      ],
+      "cues": [
+        "Turn from ribs",
+        "Chest up",
+        "Feet down if needed"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arms move alone",
+          "fix": "Turn your chest with them."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Sit tall."
+        },
+        {
+          "mistake": "Too heavy",
+          "fix": "Use a weight you can control."
+        }
+      ],
+      "breathing": "Exhale as you turn to each side.",
+      "regressionId": "ex_russian-twist",
+      "progressionId": "ex_kettlebell-russian-twist",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, dumbbell at chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn to one hip",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Turn to other hip",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800071,
       "updatedBy": "admin"
     }
   },
@@ -6768,6 +15281,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_dumbbell-shoulder-press",
+    "explainer": {
+      "summary": "Pressing dumbbells from your shoulders to overhead, building the shoulders.",
+      "steps": [
+        "Hold dumbbells at shoulder height, palms forward.",
+        "Brace your core.",
+        "Press overhead until your arms are straight.",
+        "Lower to your shoulders."
+      ],
+      "cues": [
+        "Brace core",
+        "Wrists over elbows",
+        "Ribs down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the back",
+          "fix": "Keep your ribs down."
+        },
+        {
+          "mistake": "Elbows flare behind",
+          "fix": "Keep them slightly forward."
+        },
+        {
+          "mistake": "Half reps",
+          "fix": "Lower to shoulder height."
+        }
+      ],
+      "breathing": "Exhale as you press, inhale as you lower.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_band-overhead-press",
+      "progressionId": "ex_barbell-overhead-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Dumbbells at shoulders",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Press overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800073,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_dumbbell-shrug",
     "explainer": {
       "summary": "Lifting your shoulders straight up while holding dumbbells, strengthening the upper traps.",
@@ -6827,6 +15404,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800040,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_dumbbell-side-bend",
+    "explainer": {
+      "summary": "Bending sideways towards a dumbbell and back, working the obliques.",
+      "steps": [
+        "Stand tall, a dumbbell in one hand.",
+        "Bend sideways towards the dumbbell.",
+        "Return to upright using the other side.",
+        "Switch hands after the set."
+      ],
+      "cues": [
+        "Bend straight sideways",
+        "Slow and controlled",
+        "Hips still"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning forward",
+          "fix": "Bend straight to the side."
+        },
+        {
+          "mistake": "Hips shift",
+          "fix": "Keep them still."
+        },
+        {
+          "mistake": "Holding two dumbbells",
+          "fix": "Use one; it makes the other side work."
+        }
+      ],
+      "breathing": "Inhale as you bend, exhale as you return.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_standing-side-bend",
+      "progressionId": "ex_kettlebell-side-bend",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing, dumbbell at side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bend to the side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return upright",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800071,
       "updatedBy": "admin"
     }
   },
@@ -6895,6 +15536,260 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_dumbbell-snatch",
+    "explainer": {
+      "summary": "Pulling one dumbbell from the floor to overhead in one move, building full-body power.",
+      "steps": [
+        "Hold one dumbbell between your feet, hips back.",
+        "Drive your hips forward.",
+        "Pull the dumbbell up close.",
+        "Punch it overhead; lower and switch hands."
+      ],
+      "cues": [
+        "Hips drive",
+        "Keep it close",
+        "Lock out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling with the arm",
+          "fix": "Drive with your hips."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Keep a flat back."
+        },
+        {
+          "mistake": "Soft elbow overhead",
+          "fix": "Lock your arm."
+        }
+      ],
+      "breathing": "Exhale sharply on the drive.",
+      "safetyNote": "Start light and clear the space overhead.",
+      "regressionId": "ex_kettlebell-swing",
+      "progressionId": "ex_kettlebell-snatch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hips back, dumbbell low",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Drive up close",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Locked overhead",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800072,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_dumbbell-thruster",
+    "explainer": {
+      "summary": "A front squat into an overhead press with dumbbells, working legs and shoulders.",
+      "steps": [
+        "Hold dumbbells at your shoulders.",
+        "Squat down.",
+        "Drive up and press overhead in one move.",
+        "Lower to your shoulders as you squat again."
+      ],
+      "cues": [
+        "Use leg drive",
+        "Elbows up",
+        "Lock out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pressing with arms only",
+          "fix": "Drive with your legs first."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out over your toes."
+        },
+        {
+          "mistake": "Arching overhead",
+          "fix": "Keep your ribs down."
+        }
+      ],
+      "breathing": "Inhale as you squat, exhale as you press.",
+      "regressionId": "ex_banded-thruster",
+      "progressionId": "ex_kettlebell-squat-to-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Dumbbells at shoulders",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive up, press",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800072,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_dumbbell-woodchopper",
+    "explainer": {
+      "summary": "Chopping a dumbbell diagonally from shoulder to opposite hip, working obliques and rotation.",
+      "steps": [
+        "Hold one dumbbell with both hands above one shoulder.",
+        "Chop it down across to the opposite hip.",
+        "Pivot your feet as you turn.",
+        "Return under control; switch sides after the set."
+      ],
+      "cues": [
+        "Turn through hips",
+        "Arms long",
+        "Control the return"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arms only",
+          "fix": "Turn your hips and chest."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Bend your knees at the bottom."
+        },
+        {
+          "mistake": "Swinging back up",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you chop, inhale as you return.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_banded-woodchopper",
+      "progressionId": "ex_cable-woodchopper",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Dumbbell above shoulder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chop across",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800071,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_dumbbell-wrist-curl",
+    "explainer": {
+      "summary": "Curling dumbbells with just your wrists, working the forearms.",
+      "steps": [
+        "Sit and rest your forearms on your thighs.",
+        "Turn your palms up, wrists past your knees.",
+        "Curl the dumbbells up with your wrists.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Only wrists move",
+        "Full range",
+        "Light weight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lifting the forearms",
+          "fix": "Keep them on your thighs."
+        },
+        {
+          "mistake": "Short range",
+          "fix": "Lower fully, then curl."
+        },
+        {
+          "mistake": "Too heavy",
+          "fix": "Use a light dumbbell."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_wrist-flexor-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Forearms on thighs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Wrists curl up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800072,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_dumbbell-zottman-curl",
     "explainer": {
       "summary": "Curling up palms up and lowering palms down, working biceps and forearms.",
@@ -6954,6 +15849,68 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800040,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_dynamic-hamstring-kicks",
+    "explainer": {
+      "summary": "Kicking a straight leg up towards your hand, warming up the hamstrings.",
+      "steps": [
+        "Stand tall, one arm out in front.",
+        "Kick one straight leg up towards the hand.",
+        "Lower it with control.",
+        "Alternate legs, walking or in place."
+      ],
+      "cues": [
+        "Leg straight, not locked",
+        "Tall torso",
+        "Controlled height"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Kicking too high too soon",
+          "fix": "Start low and build height."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Stay tall."
+        },
+        {
+          "mistake": "Bending the knee",
+          "fix": "Lower the kick instead."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "regressionId": "ex_leg-swings",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing, arm out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Leg kicks up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800056,
       "updatedBy": "admin"
     }
   },
@@ -7082,6 +16039,198 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800029,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_elevated-front-split",
+    "explainer": {
+      "summary": "A supported front split with the front heel raised, deepening the hamstring and hip flexor stretch.",
+      "steps": [
+        "Kneel with the front heel on a block or cushion.",
+        "Place your hands on blocks beside your hips.",
+        "Slide the back knee away as far as is comfortable.",
+        "Hold with hips square; switch sides."
+      ],
+      "cues": [
+        "Hips square",
+        "Hands take weight",
+        "Back knee padded"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist open",
+          "fix": "Square them to the front."
+        },
+        {
+          "mistake": "Dropping too deep",
+          "fix": "Use the blocks to control depth."
+        },
+        {
+          "mistake": "Bare knee on hard floor",
+          "fix": "Pad your back knee."
+        }
+      ],
+      "breathing": "Breathe slowly; ease deeper on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_half-split-stretch",
+      "progressionId": "ex_front-split-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Front heel raised",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Slide into split",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold, hips square",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800056,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_elevated-hamstring-stretch",
+    "explainer": {
+      "summary": "Hinging forward over a straight leg on a step, stretching the hamstrings.",
+      "steps": [
+        "Put one heel on a step or bench in front.",
+        "Keep that leg straight.",
+        "Hinge forward from your hips, back flat.",
+        "Hold, then switch legs."
+      ],
+      "cues": [
+        "Flat back",
+        "Hips square",
+        "Toes up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Hinge from your hips."
+        },
+        {
+          "mistake": "Step too high",
+          "fix": "Use a lower step."
+        },
+        {
+          "mistake": "Locking the knee hard",
+          "fix": "Keep a soft bend."
+        }
+      ],
+      "breathing": "Breathe slowly; ease in on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_standing-hamstring-stretch",
+      "progressionId": "ex_elevated-pnf-hamstring-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Heel on step",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hinge forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800094,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_elevated-leg-crunch",
+    "explainer": {
+      "summary": "A crunch with hips and knees held at 90°, working your abs with your lower back supported.",
+      "steps": [
+        "Lie on your back, hips and knees at 90°.",
+        "Place your hands lightly behind your head.",
+        "Crunch your shoulders up.",
+        "Lower slowly; keep your legs still."
+      ],
+      "cues": [
+        "Legs stay still",
+        "Lower back down",
+        "Hands light"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Legs swing",
+          "fix": "Keep your shins parallel to the floor."
+        },
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Lift with your abs."
+        },
+        {
+          "mistake": "Lower back lifts",
+          "fix": "Press it gently into the floor."
+        }
+      ],
+      "breathing": "Exhale as you crunch, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_crunch",
+      "progressionId": "ex_double-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Legs at 90°",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Shoulders crunch up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower, legs still",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800043,
       "updatedBy": "admin"
     }
   },
@@ -7342,6 +16491,198 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_explosive-knee-push-up",
+    "explainer": {
+      "summary": "A push-up on your knees pushed hard enough for your hands to leave the floor, building upper body power.",
+      "steps": [
+        "Get into a push-up on your knees.",
+        "Lower your chest.",
+        "Push up hard so your hands leave the floor.",
+        "Land with soft elbows and go again."
+      ],
+      "cues": [
+        "Knees-to-head line",
+        "Soft landing",
+        "Push floor away"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips bend",
+          "fix": "Keep one line from knees to head."
+        },
+        {
+          "mistake": "Landing on locked arms",
+          "fix": "Land with soft elbows."
+        },
+        {
+          "mistake": "Shallow reps",
+          "fix": "Lower fully before pushing."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you push.",
+      "safetyNote": "Land with soft elbows; stop if your wrists hurt.",
+      "regressionId": "ex_knee-push-up",
+      "progressionId": "ex_explosive-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Knee push-up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Push hard, hands lift",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land softly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800063,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_explosive-push-up",
+    "explainer": {
+      "summary": "A push-up pressed as fast as possible so your hands lift slightly, building chest power.",
+      "steps": [
+        "Start in a high plank.",
+        "Lower to just above the floor.",
+        "Push up as fast as you can.",
+        "Land softly and reset."
+      ],
+      "cues": [
+        "Max speed up",
+        "One line",
+        "Exhale on push"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Landing on locked arms",
+          "fix": "Land with soft elbows."
+        },
+        {
+          "mistake": "Rushing reps",
+          "fix": "Reset between reps."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you push.",
+      "safetyNote": "Land with soft elbows; stop if your wrists hurt.",
+      "regressionId": "ex_explosive-knee-push-up",
+      "progressionId": "ex_plyo-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push fast, hands lift",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800063,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_extended-plank",
+    "explainer": {
+      "summary": "A plank with hands placed well ahead of the shoulders, making the core work much harder.",
+      "steps": [
+        "Kneel and place your hands ahead of your shoulders.",
+        "Step back into a plank on your toes.",
+        "Keep your body in one line.",
+        "Hold, then drop your knees to rest."
+      ],
+      "cues": [
+        "Ribs down",
+        "Squeeze glutes",
+        "Short holds"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lower back sags",
+          "fix": "Squeeze your glutes and brace your core."
+        },
+        {
+          "mistake": "Hands too far out",
+          "fix": "Start closer and move out over time."
+        },
+        {
+          "mistake": "Hips pike up",
+          "fix": "Lower your hips into one line."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "safetyNote": "Build up slowly; stop if your lower back aches.",
+      "regressionId": "ex_plank-with-leg-raise",
+      "progressionId": "ex_ab-rollout",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands ahead of shoulders",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One line, hold",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Knees down to rest",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800043,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_extended-side-angle-pose",
     "explainer": {
       "summary": "A wide-stance yoga pose with a long side reach that stretches inner thighs and side body.",
@@ -7401,6 +16742,131 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800034,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_face-pull",
+    "explainer": {
+      "summary": "Pulling a cable rope towards your forehead with elbows high, building rear shoulders.",
+      "steps": [
+        "Set a rope at face height.",
+        "Pull it towards your forehead.",
+        "Pull your hands apart.",
+        "Return slowly."
+      ],
+      "cues": [
+        "Elbows high",
+        "Thumbs point back",
+        "Squeeze upper back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows drop",
+          "fix": "Keep them at shoulder height."
+        },
+        {
+          "mistake": "Leaning back",
+          "fix": "Stand tall."
+        },
+        {
+          "mistake": "Weight too heavy",
+          "fix": "Go light and squeeze."
+        }
+      ],
+      "breathing": "Exhale as you pull, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-face-pull",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Rope at face height",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pull to forehead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800081,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_farmer-carry",
+    "explainer": {
+      "summary": "Walking with heavy weights at your sides, building grip, traps and core.",
+      "steps": [
+        "Pick up heavy weights at your sides.",
+        "Stand tall, shoulders back.",
+        "Walk with short, quick steps.",
+        "Turn and walk back until time is up."
+      ],
+      "cues": [
+        "Stand tall",
+        "Tight grip",
+        "Short steps"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding to pick up",
+          "fix": "Hinge with a flat back."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Stand tall."
+        }
+      ],
+      "breathing": "Breathe steadily as you walk.",
+      "progressionId": "ex_suitcase-carry",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Weights at sides",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Walk tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Turn and return",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800075,
       "updatedBy": "admin"
     }
   },
@@ -7590,6 +17056,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800022,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_fingertip-push-up",
+    "explainer": {
+      "summary": "A push-up on your fingertips, building chest strength and grip.",
+      "steps": [
+        "Spread your fingers and rise onto the fingertips.",
+        "Keep your fingers slightly bent and strong.",
+        "Do a full push-up.",
+        "Drop to your knees if your fingers tire."
+      ],
+      "cues": [
+        "Fingers like claws",
+        "Short sets",
+        "Stop at finger pain"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Fingers collapse flat",
+          "fix": "Drop to your knees."
+        },
+        {
+          "mistake": "Too many reps",
+          "fix": "Keep sets short."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Brace your core."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "safetyNote": "Stop at any finger or wrist pain.",
+      "regressionId": "ex_knee-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On fingertips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800063,
       "updatedBy": "admin"
     }
   },
@@ -7902,6 +17431,260 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800002,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_forward-lunge",
+    "explainer": {
+      "summary": "Stepping forward into a lunge and pushing back, working quads and glutes.",
+      "steps": [
+        "Stand tall.",
+        "Step forward into a long stride.",
+        "Lower until both knees are at 90°.",
+        "Push back to standing; switch legs after the set."
+      ],
+      "cues": [
+        "Chest up",
+        "Soft landing",
+        "Front knee over ankle"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Short stride",
+          "fix": "Step far enough for 90° knees."
+        },
+        {
+          "mistake": "Pushing off the back foot",
+          "fix": "Drive back through the front heel."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you push back.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_assisted-lunge",
+      "progressionId": "ex_walking-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step and lower",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800058,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_forward-lunge-with-twist",
+    "explainer": {
+      "summary": "A forward lunge that turns your chest over the front leg, working legs and obliques.",
+      "steps": [
+        "Step forward into a lunge.",
+        "At the bottom, turn your chest towards the front leg.",
+        "Turn back to centre.",
+        "Push back to standing; switch legs."
+      ],
+      "cues": [
+        "Twist from ribs",
+        "Front knee still",
+        "Arms out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee moves with the twist",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Twisting before lowering",
+          "fix": "Lower first, then twist."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest tall."
+        }
+      ],
+      "breathing": "Exhale as you twist, inhale as you return.",
+      "regressionId": "ex_forward-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn over front leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to centre",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800058,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_forward-pogo-jumps",
+    "explainer": {
+      "summary": "Springy ankle jumps travelling slightly forwards, building calf strength and spring.",
+      "steps": [
+        "Stand tall.",
+        "Keep your ankles stiff.",
+        "Bounce forwards a little with each jump.",
+        "Keep contacts quick."
+      ],
+      "cues": [
+        "Stiff ankles",
+        "Balls of feet",
+        "Quick contacts"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the knees a lot",
+          "fix": "Bounce from your ankles."
+        },
+        {
+          "mistake": "Travelling too far",
+          "fix": "Move only a few centimetres."
+        },
+        {
+          "mistake": "Heels touch down",
+          "fix": "Stay on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_pogo-jumps",
+      "progressionId": "ex_double-under-jump-rope",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bounce forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Quick contacts",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800053,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_frog-crunch",
+    "explainer": {
+      "summary": "A crunch with soles together and knees open, working your abs while the hip flexors relax.",
+      "steps": [
+        "Lie on your back, soles together, knees wide.",
+        "Reach your arms forward.",
+        "Crunch your shoulders up.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Knees stay wide",
+        "Lift with abs",
+        "Small range"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees close in",
+          "fix": "Let them fall open and relax."
+        },
+        {
+          "mistake": "Pulling with the neck",
+          "fix": "Reach your hands forward instead."
+        },
+        {
+          "mistake": "Dropping back down",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you crunch, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_crunch",
+      "progressionId": "ex_butterfly-sit-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, soles together",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Shoulders crunch up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800044,
       "updatedBy": "admin"
     }
   },
@@ -8791,6 +18574,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_glute-bridge-hold",
+    "explainer": {
+      "summary": "Holding your hips up in a bridge to build glute endurance.",
+      "steps": [
+        "Lie on your back, knees bent, feet flat.",
+        "Lift your hips into one line.",
+        "Squeeze your glutes.",
+        "Hold, then lower slowly."
+      ],
+      "cues": [
+        "Ribs down",
+        "Push through heels",
+        "Squeeze hard"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the back",
+          "fix": "Tuck your ribs down."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes harder."
+        },
+        {
+          "mistake": "Feet too far away",
+          "fix": "Bring heels closer to your glutes."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_glute-bridge",
+      "progressionId": "ex_single-leg-glute-bridge-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, knees bent",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips up, one line",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800054,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_goblet-lunge",
     "explainer": {
       "summary": "A reverse lunge holding a weight at your chest, building leg strength with an upright torso.",
@@ -8980,6 +18826,1087 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800016,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-back-extension",
+    "explainer": {
+      "summary": "Lifting your chest while lying face down over a ball, working the lower back and glutes.",
+      "steps": [
+        "Lie face down over the ball.",
+        "Set your feet against a wall or wide.",
+        "Lift your chest until your body is straight.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Don’t overarch",
+        "Squeeze glutes",
+        "Hands by head"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching too high",
+          "fix": "Stop at a straight line."
+        },
+        {
+          "mistake": "Feet slide",
+          "fix": "Brace them against a wall."
+        },
+        {
+          "mistake": "Swinging up",
+          "fix": "Rise on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you lift, inhale as you lower.",
+      "tempo": "2-1-2",
+      "regressionId": "ex_superman-hold",
+      "progressionId": "ex_back-extension",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Face down over ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800085,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-hip-bridge-hold",
+    "explainer": {
+      "summary": "Holding a bridge with heels on a ball, working glutes and hamstrings.",
+      "steps": [
+        "Lie on your back, heels on the ball.",
+        "Rest your arms on the floor.",
+        "Lift your hips into a straight line.",
+        "Hold without letting the ball move."
+      ],
+      "cues": [
+        "Squeeze glutes",
+        "Arms for balance",
+        "Ribs down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Ball rolls",
+          "fix": "Press down evenly with both heels."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Tuck your ribs down."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_glute-bridge-hold",
+      "progressionId": "ex_bridge-march-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Heels on ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips lift",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800086,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-hip-raise",
+    "explainer": {
+      "summary": "Lifting your hips with heels on a ball, working glutes and hamstrings.",
+      "steps": [
+        "Lie on your back, heels on the ball.",
+        "Lift your hips until your body is straight.",
+        "Squeeze at the top.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Squeeze at top",
+        "Ball still",
+        "Slow down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Ball rolls",
+          "fix": "Press down evenly."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Tuck your ribs down."
+        },
+        {
+          "mistake": "Dropping down",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you lift, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_glute-bridge",
+      "progressionId": "ex_gym-ball-leg-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Heels on ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips lift",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800086,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-hip-thrust",
+    "explainer": {
+      "summary": "A hip thrust with your upper back on a ball, working glutes and balance.",
+      "steps": [
+        "Rest your upper back on the ball.",
+        "Set your feet flat, hips low.",
+        "Drive your hips up into a table.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Chin tucked",
+        "Knees over ankles",
+        "Squeeze glutes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Ball rolls",
+          "fix": "Keep your feet planted wide."
+        },
+        {
+          "mistake": "Arching at the top",
+          "fix": "Tuck your ribs and chin."
+        },
+        {
+          "mistake": "Feet too far out",
+          "fix": "Bring knees over ankles."
+        }
+      ],
+      "breathing": "Exhale as you drive up, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_glute-bridge",
+      "progressionId": "ex_deficit-dumbbell-hip-thrust",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Upper back on ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips drive up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800086,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-hug",
+    "explainer": {
+      "summary": "Draping your chest over a ball and rolling gently, relaxing and stretching the back.",
+      "steps": [
+        "Kneel and drape your chest over the ball.",
+        "Hug it with your arms.",
+        "Let your back round and relax.",
+        "Roll gently forward and back."
+      ],
+      "cues": [
+        "Relax fully",
+        "Slow breathing",
+        "Gentle rolls"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Holding tension",
+          "fix": "Let your body sink into the ball."
+        },
+        {
+          "mistake": "Rolling too far",
+          "fix": "Keep the rolls small."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe slowly."
+        }
+      ],
+      "breathing": "Breathe slowly into your back.",
+      "regressionId": "ex_childs-pose",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneeling, chest on ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hug and relax",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Roll gently",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800085,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-knees-to-chest",
+    "explainer": {
+      "summary": "Rolling a ball in with your shins from a plank, working the abs.",
+      "steps": [
+        "Get into a high plank, shins on the ball.",
+        "Pull your knees to your chest.",
+        "Roll the ball in.",
+        "Extend back to plank."
+      ],
+      "cues": [
+        "Shoulders over wrists",
+        "Round to tuck",
+        "Slow return"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag on return",
+          "fix": "Brace as you extend."
+        },
+        {
+          "mistake": "Shoulders drift back",
+          "fix": "Keep them over your wrists."
+        },
+        {
+          "mistake": "Ball rolls sideways",
+          "fix": "Pull your knees straight in."
+        }
+      ],
+      "breathing": "Exhale as you tuck, inhale as you extend.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_mountain-climber",
+      "progressionId": "ex_gym-ball-stir-the-pot",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Plank, shins on ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knees tuck in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Extend back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800085,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-leg-curl",
+    "explainer": {
+      "summary": "Curling a ball in with your heels while holding a bridge, working the hamstrings.",
+      "steps": [
+        "Lie on your back, heels on the ball.",
+        "Lift your hips.",
+        "Curl the ball towards you with your heels.",
+        "Roll it back out, hips up."
+      ],
+      "cues": [
+        "Hips up",
+        "Slow out",
+        "Arms for balance"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Keep them lifted throughout."
+        },
+        {
+          "mistake": "Rolling out fast",
+          "fix": "Extend on a count of 2."
+        },
+        {
+          "mistake": "Ball drifts sideways",
+          "fix": "Curl straight in."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you roll out.",
+      "tempo": "1-0-2",
+      "safetyNote": "Stop at once if a hamstring cramps.",
+      "regressionId": "ex_gym-ball-hip-raise",
+      "progressionId": "ex_slider-hamstring-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bridge, heels on ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Curl ball in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Roll out",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800086,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-leg-raise",
+    "explainer": {
+      "summary": "Raising straight legs while squeezing a ball between your feet, working lower abs.",
+      "steps": [
+        "Lie on your back.",
+        "Hold the ball between your feet.",
+        "Raise your straight legs to vertical.",
+        "Lower slowly without arching."
+      ],
+      "cues": [
+        "Lower back down",
+        "Squeeze ball",
+        "Slow lowering"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lower back arches",
+          "fix": "Lower your legs less far."
+        },
+        {
+          "mistake": "Dropping the ball",
+          "fix": "Squeeze it with your feet."
+        },
+        {
+          "mistake": "Swinging",
+          "fix": "Lower on a count of 3."
+        }
+      ],
+      "breathing": "Exhale as you raise, inhale as you lower.",
+      "tempo": "1-0-3",
+      "regressionId": "ex_lying-leg-raise",
+      "progressionId": "ex_gym-ball-v-pass",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, ball at feet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Legs raise",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800085,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-oblique-crunch",
+    "explainer": {
+      "summary": "Crunching sideways while lying on your side over a ball, working the obliques.",
+      "steps": [
+        "Lie on your side over the ball.",
+        "Stagger your feet against a wall.",
+        "Crunch sideways, lifting the top shoulder.",
+        "Lower slowly; switch sides after the set."
+      ],
+      "cues": [
+        "Crunch sideways",
+        "Hands by head",
+        "Slow tempo"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rolling forward",
+          "fix": "Keep your hips stacked."
+        },
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Keep your hands light."
+        },
+        {
+          "mistake": "Feet slide",
+          "fix": "Brace them against a wall."
+        }
+      ],
+      "breathing": "Exhale as you crunch, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_oblique-crunch",
+      "progressionId": "ex_gym-ball-stir-the-pot",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-lying over ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Crunch sideways",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800085,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-overhead-squat",
+    "explainer": {
+      "summary": "Squatting while holding a ball overhead, working legs and shoulder mobility.",
+      "steps": [
+        "Hold the ball overhead with straight arms.",
+        "Squat down.",
+        "Keep the ball over your head.",
+        "Stand up."
+      ],
+      "cues": [
+        "Arms by ears",
+        "Chest up",
+        "Heels down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Ball drifts forward",
+          "fix": "Keep your arms by your ears."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest up."
+        },
+        {
+          "mistake": "Heels lift",
+          "fix": "Squat less deep."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_bodyweight-squat",
+      "progressionId": "ex_dumbbell-overhead-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Ball overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800086,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-plank-hold",
+    "explainer": {
+      "summary": "A forearm plank on a ball, making your core work harder to stay still.",
+      "steps": [
+        "Place your forearms on the ball.",
+        "Step your feet back.",
+        "Lift into a straight plank.",
+        "Hold without letting the ball wobble."
+      ],
+      "cues": [
+        "Squeeze glutes",
+        "Ribs down",
+        "Feet wide"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Ball wobbles",
+          "fix": "Widen your feet."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_plank",
+      "progressionId": "ex_gym-ball-stir-the-pot",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Forearms on ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lift into plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800085,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-push-up",
+    "explainer": {
+      "summary": "A push-up with hands on the sides of a ball, working chest and stability.",
+      "steps": [
+        "Place your hands on the sides of the ball.",
+        "Hold your body straight.",
+        "Lower your chest to the ball.",
+        "Press up."
+      ],
+      "cues": [
+        "One line",
+        "Grip ball firmly",
+        "Slow tempo"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Ball rolls",
+          "fix": "Grip it firmly and slow down."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them close."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "safetyNote": "Use a ball that’s firmly inflated; place it against a wall at first.",
+      "regressionId": "ex_medicine-ball-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands on ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest lowers",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800085,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-rollout",
+    "explainer": {
+      "summary": "Rolling a ball forward from your knees and pulling it back, working the abs.",
+      "steps": [
+        "Kneel with forearms on the ball.",
+        "Roll the ball forward, extending your body.",
+        "Go only as far as you can control.",
+        "Pull it back using your abs."
+      ],
+      "cues": [
+        "Ribs down",
+        "Only as far as controlled",
+        "Squeeze glutes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lower back sags",
+          "fix": "Roll out less far."
+        },
+        {
+          "mistake": "Hips stay back",
+          "fix": "Move hips and arms together."
+        },
+        {
+          "mistake": "Rushing back",
+          "fix": "Pull back slowly."
+        }
+      ],
+      "breathing": "Inhale as you roll out, exhale as you pull back.",
+      "tempo": "2-0-2",
+      "regressionId": "ex_gym-ball-plank-hold",
+      "progressionId": "ex_ab-rollout",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneeling, arms on ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Roll forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Pull back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800085,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-russian-twist",
+    "explainer": {
+      "summary": "Turning side to side with your upper back on a ball and hips up, working obliques and glutes.",
+      "steps": [
+        "Rest your upper back on the ball, hips up.",
+        "Hold your arms straight up.",
+        "Turn to one side, rolling onto that shoulder.",
+        "Turn to the other side."
+      ],
+      "cues": [
+        "Hips up",
+        "Arms follow chest",
+        "Slow turns"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Arms move alone",
+          "fix": "Turn your chest with them."
+        },
+        {
+          "mistake": "Rolling off the ball",
+          "fix": "Make the turns smaller."
+        }
+      ],
+      "breathing": "Exhale as you turn to each side.",
+      "regressionId": "ex_russian-twist",
+      "progressionId": "ex_gym-ball-stir-the-pot",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Upper back on ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn to one side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Turn to other side",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800085,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-stir-the-pot",
+    "explainer": {
+      "summary": "Drawing small circles with your forearms on a ball in a plank, a hard core move.",
+      "steps": [
+        "Get into a plank, forearms on the ball.",
+        "Draw small circles with your forearms.",
+        "Keep your hips still.",
+        "Change direction halfway."
+      ],
+      "cues": [
+        "Hips still",
+        "Small circles",
+        "Steady breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Big circles",
+          "fix": "Keep them small."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Feet together",
+          "fix": "Widen your feet."
+        }
+      ],
+      "breathing": "Breathe steadily throughout.",
+      "regressionId": "ex_gym-ball-plank-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Plank on ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Small circles",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Change direction",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800086,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_gym-ball-v-pass",
+    "explainer": {
+      "summary": "Passing a ball between your hands and feet in a crunch, working the abs.",
+      "steps": [
+        "Lie on your back, holding the ball overhead.",
+        "Crunch up and pass it to your feet.",
+        "Lower with the ball between your feet.",
+        "Crunch up and pass it back to your hands."
+      ],
+      "cues": [
+        "Lower back down",
+        "Slow tempo",
+        "Exhale on crunch"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lower back arches",
+          "fix": "Lower less far."
+        },
+        {
+          "mistake": "Dropping the ball",
+          "fix": "Squeeze it firmly."
+        },
+        {
+          "mistake": "Crashing down",
+          "fix": "Lower slowly."
+        }
+      ],
+      "breathing": "Exhale on each crunch, inhale as you lower.",
+      "regressionId": "ex_gym-ball-leg-raise",
+      "progressionId": "ex_v-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, ball overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pass to feet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower, pass back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800086,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_hack-squat",
+    "explainer": {
+      "summary": "Squatting on a hack machine with your back on the pad, building the quads.",
+      "steps": [
+        "Place your shoulders under the pads.",
+        "Set your feet mid-platform.",
+        "Squat down deep.",
+        "Press up."
+      ],
+      "cues": [
+        "Back on pad",
+        "Full depth",
+        "Knees follow toes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Heels lift",
+          "fix": "Move your feet a little higher."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out."
+        },
+        {
+          "mistake": "Locking the knees hard",
+          "fix": "Stop just short of lockout."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_leg-press",
+      "progressionId": "ex_barbell-back-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Shoulders under pads",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat deep",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800081,
       "updatedBy": "admin"
     }
   },
@@ -9237,6 +20164,133 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_hammer-curl",
+    "explainer": {
+      "summary": "Curling dumbbells with palms facing in, working biceps and forearms.",
+      "steps": [
+        "Hold dumbbells, palms facing each other.",
+        "Keep your elbows at your sides.",
+        "Curl them up, keeping that grip.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Thumbs up",
+        "Elbows at sides",
+        "Slow down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Swinging",
+          "fix": "Stand still and brace."
+        },
+        {
+          "mistake": "Elbows drift forward",
+          "fix": "Pin them to your sides."
+        },
+        {
+          "mistake": "Dropping the weight",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_dumbbell-curl",
+      "progressionId": "ex_dumbbell-zottman-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Palms in, arms down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Curl up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800071,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_hamstring-roll",
+    "explainer": {
+      "summary": "Rolling the back of your thigh on a foam roller to ease tight hamstrings.",
+      "steps": [
+        "Sit with the roller under one thigh.",
+        "Place your hands behind you.",
+        "Lift your hips and roll from above the knee to the glutes.",
+        "Switch legs."
+      ],
+      "cues": [
+        "Slow rolls",
+        "Pause on tight spots",
+        "Hands and feet support"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rolling fast",
+          "fix": "Move 2–3 cm per second."
+        },
+        {
+          "mistake": "Rolling behind the knee",
+          "fix": "Start above it."
+        },
+        {
+          "mistake": "Too much pressure",
+          "fix": "Use both legs on the roller."
+        }
+      ],
+      "breathing": "Breathe slowly; relax on each exhale.",
+      "safetyNote": "Use gentle pressure; avoid bones and stop if you feel sharp pain.",
+      "regressionId": "ex_standing-hamstring-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Thigh on roller",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Roll slowly",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch legs",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800094,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_hand-release-push-up",
     "explainer": {
       "summary": "A push-up with a full stop on the floor, so every rep uses the full range.",
@@ -9423,6 +20477,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800029,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_hanging-knee-raise",
+    "explainer": {
+      "summary": "Raising your knees to your chest while hanging from a bar, working the abs.",
+      "steps": [
+        "Hang from the bar.",
+        "Bring your knees up to your chest.",
+        "Tilt your pelvis up.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "No swinging",
+        "Tilt pelvis",
+        "Slow lowering"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Swinging",
+          "fix": "Pause at the bottom."
+        },
+        {
+          "mistake": "Lifting only to hip height",
+          "fix": "Curl your pelvis up."
+        },
+        {
+          "mistake": "Dropping down",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you raise, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_standing-knee-raise",
+      "progressionId": "ex_hanging-leg-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hanging",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knees to chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800090,
       "updatedBy": "admin"
     }
   },
@@ -9803,6 +20921,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_high-knee-fast-feet",
+    "explainer": {
+      "summary": "Running on the spot with very quick steps and knees at hip height, building speed and fitness.",
+      "steps": [
+        "Stand tall on the balls of your feet.",
+        "Run on the spot with quick steps.",
+        "Lift your knees to hip height.",
+        "Pump your arms and keep the pace high."
+      ],
+      "cues": [
+        "Knees to hip height",
+        "Quick contacts",
+        "Arms pump"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back",
+          "fix": "Stay tall or lean slightly forward."
+        },
+        {
+          "mistake": "Knees too low",
+          "fix": "Drive them to hip height."
+        },
+        {
+          "mistake": "Heavy landings",
+          "fix": "Land lightly on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe quickly and steadily.",
+      "regressionId": "ex_low-knee-fast-feet",
+      "progressionId": "ex_high-knees",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Tall on the toes",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee to hip height",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Fast, light steps",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800048,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_high-knees",
     "explainer": {
       "summary": "Running on the spot with knees driven to hip height, raising your heart rate fast.",
@@ -9925,6 +21106,134 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800002,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_hindu-push-up",
+    "explainer": {
+      "summary": "A flowing push-up that swoops from a high pike to an upward-facing position, working chest and shoulders.",
+      "steps": [
+        "Start in downward dog, hips high.",
+        "Bend your elbows and swoop your chest down.",
+        "Push up into an upward-facing position.",
+        "Push your hips back up to start."
+      ],
+      "cues": [
+        "Smooth arc",
+        "Chest skims floor",
+        "Inhale on swoop"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rushing the arc",
+          "fix": "Move slowly and smoothly."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them close."
+        },
+        {
+          "mistake": "Sagging into the back",
+          "fix": "Keep the upward position light."
+        }
+      ],
+      "breathing": "Inhale as you swoop down, exhale as you push back.",
+      "safetyNote": "Skip the upward position if your lower back hurts.",
+      "regressionId": "ex_pike-push-up",
+      "progressionId": "ex_dive-bomber-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hips high",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest swoops low",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push up and back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800063,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_hindu-squat",
+    "explainer": {
+      "summary": "A rhythmic squat onto your toes with a pendulum arm swing, building leg endurance.",
+      "steps": [
+        "Stand with feet hip-width, arms forward.",
+        "Squat down as your arms swing back.",
+        "Rise onto your toes at the bottom.",
+        "Stand up as your arms swing forward."
+      ],
+      "cues": [
+        "Breathe with rhythm",
+        "Arms swing",
+        "Light on toes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Losing the rhythm",
+          "fix": "Start slowly and build speed."
+        },
+        {
+          "mistake": "Falling forward",
+          "fix": "Keep your chest up."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Exhale up, inhale down."
+        }
+      ],
+      "breathing": "Inhale as you squat, exhale as you stand.",
+      "safetyNote": "Skip the heel lift if your knees ache; keep heels down instead.",
+      "regressionId": "ex_bodyweight-squat",
+      "progressionId": "ex_wide-stance-eccentric-squat-with-pause",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing, arms forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat, arms back, on toes",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand, arms forward",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800058,
       "updatedBy": "admin"
     }
   },
@@ -10367,6 +21676,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_hollow-crunch",
+    "explainer": {
+      "summary": "Small crunches from a hollow hold, working your abs without resting between reps.",
+      "steps": [
+        "Lie on your back and lift into a hollow hold.",
+        "Crunch chest and knees slightly closer.",
+        "Return to the hollow hold.",
+        "Repeat without touching down."
+      ],
+      "cues": [
+        "Lower back down",
+        "Small range",
+        "Stay off floor"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lower back arches",
+          "fix": "Bend your knees or raise your legs higher."
+        },
+        {
+          "mistake": "Resting between reps",
+          "fix": "Keep shoulders and feet up."
+        },
+        {
+          "mistake": "Moving too big",
+          "fix": "Keep each crunch small."
+        }
+      ],
+      "breathing": "Exhale on each crunch, inhale as you return.",
+      "regressionId": "ex_hollow-body-hold",
+      "progressionId": "ex_hollow-body-rock",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hollow hold",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Small crunch in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to hollow",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800044,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_horse-stance-hold",
     "explainer": {
       "summary": "A wide, low squat hold that builds strength and endurance in your quads and inner thighs.",
@@ -10424,6 +21796,133 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800011,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_hurdle-jumps",
+    "explainer": {
+      "summary": "Jumping over a low hurdle with knees up, building power and coordination.",
+      "steps": [
+        "Set a low hurdle or rolled towel in front of you.",
+        "Jump over it with both feet.",
+        "Pull your knees up.",
+        "Land softly, turn and repeat."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Knees up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hurdle too high",
+          "fix": "Start with a rolled towel."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Kicking feet back",
+          "fix": "Pull your knees up."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_vertical-jump",
+      "progressionId": "ex_reactive-hurdle-hops",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "In front of hurdle",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump, knees up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land softly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800058,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_icky-shuffle",
+    "explainer": {
+      "summary": "Zigzagging up the ladder with an in-in-out pattern, building rhythm and quick feet.",
+      "steps": [
+        "Stand beside the ladder.",
+        "Step in with the near foot, then the other.",
+        "Step out to the far side.",
+        "Repeat from that side, moving up one box each time."
+      ],
+      "cues": [
+        "In, in, out",
+        "Balls of feet",
+        "Eyes up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Losing the pattern",
+          "fix": "Say \"in, in, out\" as you go."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Looking down",
+          "fix": "Look ahead."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_lateral-shuffle-through-ladder",
+      "progressionId": "ex_ladder-in-in-out-lateral-shuffle",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Beside ladder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "In, in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Out to other side",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800087,
       "updatedBy": "admin"
     }
   },
@@ -10547,6 +22046,134 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800007,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_incline-barbell-bench-press",
+    "explainer": {
+      "summary": "Pressing a barbell on an incline bench, working the upper chest and shoulders.",
+      "steps": [
+        "Set the bench to 30–45°.",
+        "Unrack with straight arms.",
+        "Lower the bar to your upper chest.",
+        "Press back up."
+      ],
+      "cues": [
+        "Feet planted",
+        "Shoulder blades back",
+        "Controlled descent"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bench too steep",
+          "fix": "Keep it at 30–45°."
+        },
+        {
+          "mistake": "Bouncing off the chest",
+          "fix": "Touch lightly and press."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them at about 45°."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "safetyNote": "Use a spotter or safety bars for heavy sets.",
+      "regressionId": "ex_incline-dumbbell-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On incline, bar up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower to upper chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800077,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_incline-dumbbell-curl",
+    "explainer": {
+      "summary": "Curling dumbbells while leaning back on an incline bench, stretching and working the biceps.",
+      "steps": [
+        "Sit back on an incline bench.",
+        "Let your arms hang straight down.",
+        "Curl without moving your upper arms.",
+        "Lower to a full stretch."
+      ],
+      "cues": [
+        "Head on bench",
+        "Slow lowering",
+        "Upper arms still"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shoulders roll forward",
+          "fix": "Keep your back on the bench."
+        },
+        {
+          "mistake": "Elbows swing forward",
+          "fix": "Keep your upper arms still."
+        },
+        {
+          "mistake": "Weights too heavy",
+          "fix": "Go lighter than a standing curl."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you lower.",
+      "tempo": "1-1-3",
+      "regressionId": "ex_dumbbell-curl",
+      "progressionId": "ex_preacher-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Leaning back, arms hang",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Curl up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower to stretch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800071,
       "updatedBy": "admin"
     }
   },
@@ -10678,6 +22305,197 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_incline-sit-up",
+    "explainer": {
+      "summary": "A sit-up with your head higher than your hips, an easier way to build towards full sit-ups.",
+      "steps": [
+        "Lie on a bench, head higher than hips.",
+        "Sit up to the top.",
+        "Lower back down with control.",
+        "Lower the incline as you get stronger."
+      ],
+      "cues": [
+        "Smooth reps",
+        "Exhale up",
+        "Control down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Jerking up",
+          "fix": "Curl up smoothly."
+        },
+        {
+          "mistake": "Dropping back",
+          "fix": "Lower on a count of 2."
+        },
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Keep your hands at your chest."
+        }
+      ],
+      "breathing": "Exhale as you sit up, inhale as you lower.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_crunch",
+      "progressionId": "ex_decline-sit-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying on incline",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sit up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800093,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jackknife-sit-up",
+    "explainer": {
+      "summary": "Lifting straight arms and legs together to meet in the middle, a hard full-abs move.",
+      "steps": [
+        "Lie flat, arms overhead, legs straight.",
+        "Lift arms and legs together.",
+        "Reach your hands to your shins.",
+        "Lower both back down slowly."
+      ],
+      "cues": [
+        "Fold in the middle",
+        "Legs straight",
+        "Balance on hips"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the knees",
+          "fix": "Keep them straight or reach less high."
+        },
+        {
+          "mistake": "Crashing down",
+          "fix": "Lower on a count of 2."
+        },
+        {
+          "mistake": "Arms only move",
+          "fix": "Lift your chest and legs together."
+        }
+      ],
+      "breathing": "Exhale as you fold, inhale as you lower.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_cross-body-sit-up",
+      "progressionId": "ex_v-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying long",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hands reach to shins",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower both ends",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800044,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jog-in-place",
+    "explainer": {
+      "summary": "Jogging lightly on the spot to warm up or recover between harder work.",
+      "steps": [
+        "Stand tall, arms relaxed.",
+        "Jog lightly on the spot.",
+        "Swing your arms naturally.",
+        "Raise the pace gradually."
+      ],
+      "cues": [
+        "Relaxed shoulders",
+        "Light feet",
+        "Steady breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Stomping",
+          "fix": "Land softly on the balls of your feet."
+        },
+        {
+          "mistake": "Tense shoulders",
+          "fix": "Drop and relax them."
+        },
+        {
+          "mistake": "Starting too fast",
+          "fix": "Build the pace slowly."
+        }
+      ],
+      "breathing": "Breathe steadily; you should be able to talk.",
+      "regressionId": "ex_marching-in-place",
+      "progressionId": "ex_high-knees",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Light jog",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Arms swing",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800048,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_jump-rope",
     "explainer": {
       "summary": "Skipping with a rope that builds rhythm, calf endurance and cardio fitness.",
@@ -10736,6 +22554,132 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800019,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jump-rope-alternate-foot",
+    "explainer": {
+      "summary": "Stepping over a turning rope one foot at a time, like light jogging.",
+      "steps": [
+        "Turn the rope with your wrists.",
+        "Step over it one foot at a time.",
+        "Keep it light, like jogging.",
+        "Hold a steady rhythm."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Elbows close",
+        "Small jumps"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Big arm circles",
+          "fix": "Turn the rope with your wrists."
+        },
+        {
+          "mistake": "Jumping too high",
+          "fix": "Keep jumps low."
+        },
+        {
+          "mistake": "Landing on heels",
+          "fix": "Stay on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "regressionId": "ex_jump-rope",
+      "progressionId": "ex_jump-rope-sprint",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Rope behind",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step over, one foot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch feet",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800091,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jump-rope-sprint",
+    "explainer": {
+      "summary": "Running through a fast rope as quickly as you can, building speed and fitness.",
+      "steps": [
+        "Turn the rope fast from your wrists.",
+        "Run through it, alternating feet.",
+        "Go as fast as you can.",
+        "Keep it smooth for the whole interval."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Small, quick steps",
+        "Fast wrists"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arms too wide",
+          "fix": "Keep your elbows close."
+        },
+        {
+          "mistake": "Tripping",
+          "fix": "Slow down until smooth."
+        },
+        {
+          "mistake": "Knees too high",
+          "fix": "Keep steps short."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_jump-rope-alternate-foot",
+      "progressionId": "ex_double-under-jump-rope",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Rope ready",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Fast running steps",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Keep it going",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800091,
       "updatedBy": "admin"
     }
   },
@@ -10867,6 +22811,450 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_jumping-bear-crawl",
+    "explainer": {
+      "summary": "Hopping hands and feet forward together from a bear hold, working legs, shoulders and core.",
+      "steps": [
+        "Kneel on all fours, knees a fist above the floor.",
+        "Hop hands and feet forward a short way.",
+        "Land softly in the bear hold.",
+        "Keep hopping, then hop back."
+      ],
+      "cues": [
+        "Hips low",
+        "Flat back",
+        "Small hops"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips fly high",
+          "fix": "Keep them at shoulder height."
+        },
+        {
+          "mistake": "Hops too big",
+          "fix": "Keep each hop short."
+        },
+        {
+          "mistake": "Heavy landings",
+          "fix": "Land softly on hands and toes."
+        }
+      ],
+      "breathing": "Breathe steadily; exhale on each hop.",
+      "regressionId": "ex_bear-crawl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bear hold",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hop forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land in bear",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800048,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-burpee-to-star-jump",
+    "explainer": {
+      "summary": "A burpee finished with a star jump, working your whole body and heart rate.",
+      "steps": [
+        "Squat and place your hands down.",
+        "Jump your feet back to a plank, then in.",
+        "Stand and jump into a star, arms and legs wide.",
+        "Land softly into the next burpee."
+      ],
+      "cues": [
+        "Land softly",
+        "Wide star",
+        "Brace your core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag in the plank",
+          "fix": "Brace before you jump back."
+        },
+        {
+          "mistake": "Landing with legs wide",
+          "fix": "Bring your feet in before landing."
+        },
+        {
+          "mistake": "Rushing the plank",
+          "fix": "Hit the full plank each rep."
+        }
+      ],
+      "breathing": "Exhale on each jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_burpee",
+      "progressionId": "ex_jumping-burpee-twist",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands down, plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Star jump",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800048,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-burpee-twist",
+    "explainer": {
+      "summary": "A burpee finished with a 180° jump, so each rep faces the other way.",
+      "steps": [
+        "Squat and place your hands down.",
+        "Jump your feet back to a plank, then in.",
+        "Stand and jump, turning 180°.",
+        "Land softly into the next burpee."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Brace your core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag in the plank",
+          "fix": "Brace before you jump back."
+        },
+        {
+          "mistake": "Landing stiff",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Spinning off balance",
+          "fix": "Spot a point after each turn."
+        }
+      ],
+      "breathing": "Exhale on each jump; find a rhythm.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_burpee",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands down, plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Stand and jump",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Turn 180° and land",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800048,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-clean-press",
+    "explainer": {
+      "summary": "A small jump pulling a weight to your shoulder, then a press, building power.",
+      "steps": [
+        "Hold a dumbbell between your feet.",
+        "Jump up, pulling it to your shoulder.",
+        "Land and press it overhead.",
+        "Lower and repeat; switch hands."
+      ],
+      "cues": [
+        "Hips drive",
+        "Soft catch",
+        "Lock out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling with the arm",
+          "fix": "Drive with your hips."
+        },
+        {
+          "mistake": "Weight bangs the shoulder",
+          "fix": "Catch it softly."
+        },
+        {
+          "mistake": "Arching overhead",
+          "fix": "Keep your ribs down."
+        }
+      ],
+      "breathing": "Exhale on the jump and press.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_dumbbell-clean",
+      "progressionId": "ex_dumbbell-clean-jerk",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Weight between feet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump, catch at shoulder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press overhead",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800072,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-crab-reach",
+    "explainer": {
+      "summary": "Hopping in a crab position and reaching across, working glutes, arms and core.",
+      "steps": [
+        "Sit, hands behind you, fingers to your feet.",
+        "Lift your hips into a crab.",
+        "Hop your feet as you drive your hips up and reach across.",
+        "Land and reach with the other hand."
+      ],
+      "cues": [
+        "Hips high",
+        "Fingers to feet",
+        "Steady rhythm"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag",
+          "fix": "Drive them up on each reach."
+        },
+        {
+          "mistake": "Fingers point back",
+          "fix": "Turn them towards your feet."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Land before the next reach."
+        }
+      ],
+      "breathing": "Exhale on each reach.",
+      "safetyNote": "Stop if your wrists or shoulders hurt.",
+      "regressionId": "ex_reverse-tabletop",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Crab position",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips up, reach across",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land, switch hand",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800048,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-curtsy-lunge",
+    "explainer": {
+      "summary": "Jumping to switch between curtsy lunges, building leg power and hip control.",
+      "steps": [
+        "Start in a curtsy lunge.",
+        "Jump up.",
+        "Switch legs in the air.",
+        "Land in a curtsy lunge on the other side."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Brace your core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Hips twist open",
+          "fix": "Keep your hips facing forward."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_curtsy-lunge",
+      "progressionId": "ex_jumping-lunge-to-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Curtsy lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump and switch",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land in curtsy",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800054,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-deadlift-to-high-pull",
+    "explainer": {
+      "summary": "Hinging and jumping while pulling dumbbells to chest height, building hip power.",
+      "steps": [
+        "Hold dumbbells in front of your thighs.",
+        "Hinge back.",
+        "Jump while pulling the weights to chest height.",
+        "Land softly and lower."
+      ],
+      "cues": [
+        "Hips do the work",
+        "Elbows high",
+        "Flat back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Keep a flat back."
+        },
+        {
+          "mistake": "Pulling with arms only",
+          "fix": "Drive with your hips."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        }
+      ],
+      "breathing": "Exhale on the jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_kettlebell-high-pull",
+      "progressionId": "ex_dumbbell-snatch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hinged, weights low",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump and pull",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land softly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800072,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_jumping-jack",
     "explainer": {
       "summary": "A classic jump that opens arms and legs together, raising your heart rate as a warm-up.",
@@ -10925,6 +23313,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800008,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-jack-punches",
+    "explainer": {
+      "summary": "Jumping jacks with two quick punches on each landing, working your heart rate and shoulders.",
+      "steps": [
+        "Do a jumping jack.",
+        "On each landing, throw two quick punches.",
+        "Return your hands to your chin.",
+        "Keep the rhythm going."
+      ],
+      "cues": [
+        "Light feet",
+        "Snap the punches",
+        "Hands to chin"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Heavy landings",
+          "fix": "Land on the balls of your feet."
+        },
+        {
+          "mistake": "Lazy punches",
+          "fix": "Snap each punch straight out."
+        },
+        {
+          "mistake": "Locking the elbows",
+          "fix": "Keep a slight bend at full reach."
+        }
+      ],
+      "breathing": "Exhale with each punch.",
+      "regressionId": "ex_jumping-jack-to-cross-punch",
+      "progressionId": "ex_jumping-jack-to-tuck-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Jumping jack",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Land and punch",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hands back to chin",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800048,
       "updatedBy": "admin"
     }
   },
@@ -10988,6 +23439,702 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800009,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-jack-to-tuck-jump",
+    "explainer": {
+      "summary": "Two jumping jacks followed by one tuck jump, building power and fitness.",
+      "steps": [
+        "Do two jumping jacks.",
+        "Dip into a small squat.",
+        "Jump and pull your knees to your chest.",
+        "Land softly and repeat."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees to chest",
+        "Brace your core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Landing stiff",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Kicking feet back",
+          "fix": "Pull your knees up to your chest."
+        },
+        {
+          "mistake": "Rushing the reset",
+          "fix": "Pause after each tuck jump."
+        }
+      ],
+      "breathing": "Exhale on each jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_squat-to-jumping-jack",
+      "progressionId": "ex_tuck-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Two jumping jacks",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Tuck jump",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Soft landing",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800048,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-kick-through",
+    "explainer": {
+      "summary": "From a bear hold, hopping one leg through under the body, training core, shoulders and agility.",
+      "steps": [
+        "Start in a bear hold, knees hovering.",
+        "Lift one hand and kick the opposite leg through.",
+        "Turn around your support arm as you kick.",
+        "Return to the bear hold and switch sides."
+      ],
+      "cues": [
+        "Turn around support arm",
+        "Hips low",
+        "Quick but controlled"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips fly high",
+          "fix": "Keep your hips low as you turn."
+        },
+        {
+          "mistake": "Support elbow bends",
+          "fix": "Keep the support arm straight."
+        },
+        {
+          "mistake": "Landing heavily",
+          "fix": "Hop lightly back to the bear."
+        }
+      ],
+      "breathing": "Exhale on each kick-through.",
+      "regressionId": "ex_bear-crawl-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bear hold",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Leg kicks through",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to bear",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800044,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-knee-drive",
+    "explainer": {
+      "summary": "Jumping from a split stance while driving the back knee up, building power and hip strength.",
+      "steps": [
+        "Stand in a split stance.",
+        "Jump straight up.",
+        "Drive the back knee to hip height.",
+        "Swing the opposite arm up; land and repeat, switching after the set."
+      ],
+      "cues": [
+        "Drive the knee",
+        "Tall body",
+        "Soft landing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning forward",
+          "fix": "Stay tall as you jump."
+        },
+        {
+          "mistake": "Knee stays low",
+          "fix": "Drive it to hip height."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on a soft knee."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_standing-knee-drive",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Split stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump, knee drives up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land softly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800049,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-lateral-bear-crawl",
+    "explainer": {
+      "summary": "Hopping sideways in a bear hold, working legs, shoulders and core.",
+      "steps": [
+        "Kneel on all fours, knees a fist above the floor.",
+        "Hop hands and feet a short way sideways.",
+        "Land softly in the bear hold.",
+        "Hop back the other way."
+      ],
+      "cues": [
+        "Knees low",
+        "Back flat",
+        "Small hops"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips fly high",
+          "fix": "Keep them at shoulder height."
+        },
+        {
+          "mistake": "Hops too big",
+          "fix": "Keep each hop short."
+        },
+        {
+          "mistake": "Hands land unevenly",
+          "fix": "Move hands and feet together."
+        }
+      ],
+      "breathing": "Breathe steadily; exhale on each hop.",
+      "regressionId": "ex_bear-crawl",
+      "progressionId": "ex_jumping-bear-crawl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bear hold",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hop sideways",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land, hop back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800049,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-lateral-burpee",
+    "explainer": {
+      "summary": "A burpee that finishes with a sideways jump over a line, working your whole body.",
+      "steps": [
+        "Do a burpee beside a line.",
+        "Instead of jumping up, jump sideways over it.",
+        "Land softly.",
+        "Go straight into the next burpee and jump back."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Brace your core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag in the plank",
+          "fix": "Brace before you jump back."
+        },
+        {
+          "mistake": "Landing stiff",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Jumping too far",
+          "fix": "Clear the line, no more."
+        }
+      ],
+      "breathing": "Exhale on each jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_burpee",
+      "progressionId": "ex_jumping-burpee-twist",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Burpee by a line",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump sideways over",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land, next burpee",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800049,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-lateral-high-knees",
+    "explainer": {
+      "summary": "High knees while travelling a few steps sideways, building speed and fitness.",
+      "steps": [
+        "Stand tall on the balls of your feet.",
+        "Run high knees while moving sideways.",
+        "Travel a few steps.",
+        "Change direction and repeat."
+      ],
+      "cues": [
+        "Knees to hip height",
+        "Light on toes",
+        "Arms pump"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Feet cross",
+          "fix": "Keep your feet apart."
+        },
+        {
+          "mistake": "Knees too low",
+          "fix": "Drive them to hip height."
+        },
+        {
+          "mistake": "Leaning back",
+          "fix": "Stay tall."
+        }
+      ],
+      "breathing": "Breathe quickly and steadily.",
+      "regressionId": "ex_high-knees",
+      "progressionId": "ex_jumping-lateral-bear-crawl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Tall on the toes",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "High knees sideways",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Change direction",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800049,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-lateral-step-up",
+    "explainer": {
+      "summary": "Driving up from a step and hopping across to switch feet, building leg power.",
+      "steps": [
+        "Stand beside a low box, near foot on top.",
+        "Drive up through that foot.",
+        "Hop over to land with the other foot on the box.",
+        "Keep switching sides."
+      ],
+      "cues": [
+        "Push through top foot",
+        "Land softly",
+        "Stay tall"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pushing off the floor foot",
+          "fix": "Drive with the top foot."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Box too high",
+          "fix": "Use a low box."
+        }
+      ],
+      "breathing": "Exhale as you drive up.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_step-up",
+      "progressionId": "ex_lateral-box-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Foot on box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Drive up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land on other side",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800092,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-lunge-to-back-kick",
+    "explainer": {
+      "summary": "A jumping lunge with a kick back between reps, working glutes, quads and power.",
+      "steps": [
+        "Do a jumping lunge.",
+        "Stand and kick the back leg straight back.",
+        "Squeeze the glute at the top.",
+        "Step back into the lunge and jump to switch."
+      ],
+      "cues": [
+        "Land softly",
+        "Squeeze the glute",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the back on the kick",
+          "fix": "Kick only to hip height."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        }
+      ],
+      "breathing": "Exhale on each jump and kick.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_lunge-to-back-kick",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Stand, kick back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to lunge",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800049,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-lunge-to-kick",
+    "explainer": {
+      "summary": "Driving up from a lunge into a front kick, then jumping to switch, building leg power.",
+      "steps": [
+        "Start in a lunge.",
+        "Drive up and kick the back leg forward.",
+        "Jump to switch legs.",
+        "Land in a lunge and repeat."
+      ],
+      "cues": [
+        "Fast kick",
+        "Soft landing",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back on the kick",
+          "fix": "Keep your chest tall."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        }
+      ],
+      "breathing": "Exhale on each kick.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_lunge-to-front-kick",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Drive up, kick forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land in lunge",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800058,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-lunge-to-reach-up",
+    "explainer": {
+      "summary": "Switching lunges in the air while reaching both arms overhead, building leg power.",
+      "steps": [
+        "Start in a lunge.",
+        "Jump and reach both arms overhead.",
+        "Switch legs in the air.",
+        "Land softly in a lunge."
+      ],
+      "cues": [
+        "Land softly",
+        "Reach tall",
+        "Knees over toes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Back knee slams down",
+          "fix": "Stop it just above the floor."
+        },
+        {
+          "mistake": "Short stance",
+          "fix": "Land with feet well apart."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_lunge-to-overhead-reach",
+      "progressionId": "ex_jumping-lunge-to-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump, arms reach up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land, legs switched",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800049,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-lunge-to-side-kick",
+    "explainer": {
+      "summary": "A jumping lunge with a side kick between reps, working glutes, outer hips and power.",
+      "steps": [
+        "Do a jumping lunge.",
+        "Stand and kick the back leg out to the side.",
+        "Step back into the lunge.",
+        "Jump to switch legs."
+      ],
+      "cues": [
+        "Land softly",
+        "Kick from the hip",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning over on the kick",
+          "fix": "Stay tall; kick lower."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Rushing the kick",
+          "fix": "Pause at the top."
+        }
+      ],
+      "breathing": "Exhale on each jump and kick.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_lunge-to-side-kick",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Stand, kick out side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to lunge",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800049,
       "updatedBy": "admin"
     }
   },
@@ -11056,6 +24203,321 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_jumping-lunge-with-twist",
+    "explainer": {
+      "summary": "A jumping lunge that turns the chest over the front leg, working legs and obliques.",
+      "steps": [
+        "Jump and switch into a lunge.",
+        "At the bottom, turn your chest over the front leg.",
+        "Turn back to centre.",
+        "Jump to switch legs."
+      ],
+      "cues": [
+        "Twist from ribs",
+        "Knee stays still",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Front knee moves with the twist",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Twisting mid-air",
+          "fix": "Twist only once landed."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        }
+      ],
+      "breathing": "Exhale as you twist.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_forward-lunge-with-twist",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn over front leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump and switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800049,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-pike-push-up",
+    "explainer": {
+      "summary": "A pike push-up pushed hard enough for your hands to leave the floor, building shoulder power.",
+      "steps": [
+        "Get into a pike, hips high.",
+        "Lower your head towards the floor.",
+        "Push up hard so your hands leave the floor.",
+        "Land softly and repeat."
+      ],
+      "cues": [
+        "Elbows at 45°",
+        "Soft elbows landing",
+        "Hips high"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Keep them high."
+        },
+        {
+          "mistake": "Landing on locked arms",
+          "fix": "Land with soft elbows."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them at 45°."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you push.",
+      "safetyNote": "Land with soft elbows; stop if your wrists or shoulders hurt.",
+      "regressionId": "ex_pike-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Pike, hips high",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower head",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push, hands lift",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800065,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-plank-pike",
+    "explainer": {
+      "summary": "Jumping your feet from a plank into a high pike and back, working core and hip flexors.",
+      "steps": [
+        "Start in a high plank.",
+        "Jump your feet towards your hands.",
+        "Lift your hips high into a pike.",
+        "Jump your feet back to the plank."
+      ],
+      "cues": [
+        "Hips drive up",
+        "Shoulders over wrists",
+        "Land softly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag on landing",
+          "fix": "Brace your core as you land."
+        },
+        {
+          "mistake": "Shoulders drift back",
+          "fix": "Keep them over your wrists."
+        },
+        {
+          "mistake": "Heavy landings",
+          "fix": "Land on the balls of your feet."
+        }
+      ],
+      "breathing": "Exhale as you jump in, inhale as you jump back.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_plank-to-downward-dog",
+      "progressionId": "ex_jumping-push-up-to-pike",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump into pike",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to plank",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800044,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-plank-shoulder-tap",
+    "explainer": {
+      "summary": "Jumping your feet wide in a plank, then tapping each shoulder, working core and shoulders.",
+      "steps": [
+        "Start in a high plank.",
+        "Jump your feet out wide.",
+        "Tap one shoulder, then the other.",
+        "Jump your feet back in and repeat."
+      ],
+      "cues": [
+        "Feet wide for taps",
+        "Hips still",
+        "Brace your core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips rock on the taps",
+          "fix": "Widen your feet and tap slower."
+        },
+        {
+          "mistake": "Lower back sags",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Rushing the taps",
+          "fix": "Make each tap deliberate."
+        }
+      ],
+      "breathing": "Breathe steadily; exhale on each tap.",
+      "regressionId": "ex_plank-shoulder-tap",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Feet wide, tap",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Feet back in",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800044,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-push-up-to-pike",
+    "explainer": {
+      "summary": "A push-up followed by jumping your feet into a high pike, working chest, shoulders and core.",
+      "steps": [
+        "Do a push-up.",
+        "Jump your feet towards your hands.",
+        "Lift your hips high into a pike.",
+        "Jump back to the plank and repeat."
+      ],
+      "cues": [
+        "Body straight",
+        "Hips drive high",
+        "Soft landings"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag in the push-up",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Shoulders drift back",
+          "fix": "Keep them over your wrists."
+        },
+        {
+          "mistake": "Heavy feet",
+          "fix": "Land on the balls of your feet."
+        }
+      ],
+      "breathing": "Exhale on the push and the jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Push-up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump into pike",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to plank",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800049,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_jumping-side-kick",
     "explainer": {
       "summary": "A light hop on the spot with a kick out to the side, working outer hips and cardio.",
@@ -11115,6 +24577,767 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800010,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-side-plank-reach",
+    "explainer": {
+      "summary": "Reaching under from a side plank, then hopping to the other side, training obliques and shoulders.",
+      "steps": [
+        "Hold a side plank on one hand.",
+        "Reach your top arm under your body.",
+        "Return and hop through a plank.",
+        "Turn into a side plank on the other side and reach."
+      ],
+      "cues": [
+        "Hips high",
+        "Shoulder over wrist",
+        "Controlled hops"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Lift your hips before each reach."
+        },
+        {
+          "mistake": "Wrist ahead of the shoulder",
+          "fix": "Stack your shoulder over your wrist."
+        },
+        {
+          "mistake": "Rushing the switch",
+          "fix": "Pause in the plank between sides."
+        }
+      ],
+      "breathing": "Exhale as you reach under.",
+      "regressionId": "ex_plank-reach-out",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Top arm reaches under",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hop to other side",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800044,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-side-plank-switch",
+    "explainer": {
+      "summary": "Hopping from a plank into a side plank on alternate sides, training obliques and shoulders.",
+      "steps": [
+        "Start in a high plank.",
+        "Hop your feet and turn into a side plank.",
+        "Raise your top arm.",
+        "Return to the plank and switch sides."
+      ],
+      "cues": [
+        "Shoulder over wrist",
+        "Hips high",
+        "Soft landings"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag in side plank",
+          "fix": "Lift them before raising your arm."
+        },
+        {
+          "mistake": "Landing heavily",
+          "fix": "Hop lightly on the balls of your feet."
+        },
+        {
+          "mistake": "Rushing the turn",
+          "fix": "Pause in each side plank."
+        }
+      ],
+      "breathing": "Exhale as you turn into each side plank.",
+      "regressionId": "ex_spiderman-plank",
+      "progressionId": "ex_star-side-plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn into side plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to plank",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800044,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-side-shuffle",
+    "explainer": {
+      "summary": "Three quick shuffles to the side, then a jump, building speed and leg power.",
+      "steps": [
+        "Stand in a low athletic stance.",
+        "Shuffle three quick steps to one side.",
+        "Jump straight up.",
+        "Land softly and shuffle back."
+      ],
+      "cues": [
+        "Stay low",
+        "Feet never cross",
+        "Land softly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Standing up to shuffle",
+          "fix": "Stay low the whole time."
+        },
+        {
+          "mistake": "Feet cross",
+          "fix": "Keep a gap between your feet."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        }
+      ],
+      "breathing": "Exhale on each jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_lateral-shuffle",
+      "progressionId": "ex_jumping-side-kick",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Athletic stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Three shuffles",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800049,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-skater-to-tuck",
+    "explainer": {
+      "summary": "Skater hops to each side followed by a tuck jump, building power and balance.",
+      "steps": [
+        "Hop sideways onto one leg.",
+        "Hop back onto the other leg.",
+        "Land on both feet.",
+        "Do a tuck jump and repeat."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Brace your core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee caves on the skate",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Rushing the tuck",
+          "fix": "Reset your feet first."
+        }
+      ],
+      "breathing": "Exhale on each jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_skater-jumps",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Skate to one side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Skate back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Tuck jump",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800050,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-squat-jack",
+    "explainer": {
+      "summary": "Jumping feet in and out while staying low in a squat, working legs and fitness.",
+      "steps": [
+        "Stand with feet together in a half squat.",
+        "Jump your feet out wide into a squat.",
+        "Jump them back in.",
+        "Stay low the whole time."
+      ],
+      "cues": [
+        "Stay low",
+        "Chest up",
+        "Land softly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Standing up between reps",
+          "fix": "Keep your hips low."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out over your toes."
+        },
+        {
+          "mistake": "Heavy landings",
+          "fix": "Land on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe steadily; exhale on each jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_squat-to-jumping-jack",
+      "progressionId": "ex_jumping-lunge-to-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Half squat, feet together",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump out wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump back in",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800050,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-squat-pulse",
+    "explainer": {
+      "summary": "Two small pulses at the bottom of a squat, then a jump, building leg endurance and power.",
+      "steps": [
+        "Sink into a squat.",
+        "Do two small pulses.",
+        "Jump up.",
+        "Land back in the squat and pulse again."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Brace your core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out over your toes."
+        },
+        {
+          "mistake": "Standing up to pulse",
+          "fix": "Stay low."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        }
+      ],
+      "breathing": "Exhale on each jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_pulse-squat",
+      "progressionId": "ex_jump-squat-to-jumping-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Low squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Two pulses",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800058,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-squat-to-burpee",
+    "explainer": {
+      "summary": "A jump squat followed by a full burpee, a hard full-body conditioning move.",
+      "steps": [
+        "Do a jump squat.",
+        "Land and place your hands down.",
+        "Jump back to a plank, then in.",
+        "Stand and repeat."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Brace your core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag in the plank",
+          "fix": "Brace before you jump back."
+        },
+        {
+          "mistake": "Landing stiff",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Skipping the squat depth",
+          "fix": "Sit to thigh level each jump."
+        }
+      ],
+      "breathing": "Exhale on each jump; find a rhythm.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_burpee",
+      "progressionId": "ex_jumping-burpee-twist",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Jump squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hands down, plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800050,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-squat-to-punch",
+    "explainer": {
+      "summary": "A jump squat with two fast punches from the squat, working legs, shoulders and heart rate.",
+      "steps": [
+        "Do a jump squat.",
+        "Land in a squat.",
+        "Throw two fast punches.",
+        "Jump into the next rep."
+      ],
+      "cues": [
+        "Land softly",
+        "Snap the punches",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees cave on landing",
+          "fix": "Push them out over your toes."
+        },
+        {
+          "mistake": "Standing up to punch",
+          "fix": "Stay low as you punch."
+        },
+        {
+          "mistake": "Lazy punches",
+          "fix": "Snap each one out and back."
+        }
+      ],
+      "breathing": "Exhale on each jump and punch.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_squat-to-punch",
+      "progressionId": "ex_jump-squat-to-jumping-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Jump squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Land low",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Two punches",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800050,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-squat-to-push-up",
+    "explainer": {
+      "summary": "A jump squat followed by a push-up, working legs, chest and core.",
+      "steps": [
+        "Do a jump squat.",
+        "Land, place your hands down and jump back to a plank.",
+        "Do one push-up.",
+        "Jump your feet in and repeat."
+      ],
+      "cues": [
+        "Land softly",
+        "Body straight",
+        "Brace your core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag in the push-up",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Half push-ups",
+          "fix": "Lower your chest a fist above the floor."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        }
+      ],
+      "breathing": "Exhale on the jump and the push.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_squat-thrust",
+      "progressionId": "ex_jumping-squat-to-burpee",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Jump squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Push-up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Feet in, stand",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800050,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-star-plank",
+    "explainer": {
+      "summary": "Jumping hands and feet out wide and back in from a plank, working core and shoulders.",
+      "steps": [
+        "Start in a high plank.",
+        "Jump hands and feet out wide together.",
+        "Jump them back in.",
+        "Repeat at a steady pace."
+      ],
+      "cues": [
+        "Brace hard",
+        "Small, quick jumps",
+        "Hips level"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips bounce up",
+          "fix": "Keep your hips in line."
+        },
+        {
+          "mistake": "Jumps too big",
+          "fix": "Keep the jumps small."
+        },
+        {
+          "mistake": "Elbows lock hard",
+          "fix": "Keep your elbows soft."
+        }
+      ],
+      "breathing": "Breathe steadily; exhale every second rep.",
+      "regressionId": "ex_walking-plank",
+      "progressionId": "ex_battle-plank-jack",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hands and feet wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back in",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800044,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-toe-taps",
+    "explainer": {
+      "summary": "Tapping your feet one at a time on a low step at a fast rhythm, building fitness.",
+      "steps": [
+        "Stand facing a low step or box.",
+        "Hop and tap one foot on top.",
+        "Switch feet in the air.",
+        "Keep a fast rhythm, arms pumping."
+      ],
+      "cues": [
+        "Light taps",
+        "Balls of feet",
+        "Upright chest"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Stomping",
+          "fix": "Tap lightly."
+        },
+        {
+          "mistake": "Step too high",
+          "fix": "Use a low step."
+        },
+        {
+          "mistake": "Looking down the whole time",
+          "fix": "Glance, then look ahead."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_marching-in-place",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing step",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Tap one foot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch in the air",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800090,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-wall-tap",
+    "explainer": {
+      "summary": "Jumping as high as you can to tap a target, building vertical power.",
+      "steps": [
+        "Stand under a high target or by a wall.",
+        "Dip and swing your arms.",
+        "Jump and tap the target with one hand.",
+        "Land softly and repeat, alternating hands."
+      ],
+      "cues": [
+        "Big arm swing",
+        "Reach tall",
+        "Reset each jump"
+      ],
+      "mistakes": [
+        {
+          "mistake": "No arm swing",
+          "fix": "Swing your arms back, then up."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Rushing reps",
+          "fix": "Reset your feet before each jump."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_vertical-jump",
+      "progressionId": "ex_jump-squat-to-jumping-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Dip, arms back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump and tap",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land softly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800050,
       "updatedBy": "admin"
     }
   },
@@ -11179,6 +25402,134 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800041,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-biceps-curl",
+    "explainer": {
+      "summary": "Curling a kettlebell to your chest, working the biceps and grip.",
+      "steps": [
+        "Hold a kettlebell by the horns, arms long.",
+        "Keep your elbows at your sides.",
+        "Curl it up to your chest.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Elbows at sides",
+        "No swinging",
+        "Full range"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Swinging the body",
+          "fix": "Stand still and brace."
+        },
+        {
+          "mistake": "Elbows drift forward",
+          "fix": "Pin them to your sides."
+        },
+        {
+          "mistake": "Dropping the bell",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_band-curl",
+      "progressionId": "ex_trx-biceps-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bell at thighs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Curl to chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800074,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-chest-press",
+    "explainer": {
+      "summary": "Pressing kettlebells up from your chest on a bench, working the chest.",
+      "steps": [
+        "Lie on a bench, kettlebells at your chest.",
+        "Rest the bells on the outside of your forearms.",
+        "Press straight up.",
+        "Lower under control."
+      ],
+      "cues": [
+        "Wrists straight",
+        "Feet planted",
+        "Shoulder blades back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bent wrists",
+          "fix": "Keep them straight over your elbows."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them at 45°."
+        },
+        {
+          "mistake": "Bells clash at the top",
+          "fix": "Press straight up."
+        }
+      ],
+      "breathing": "Exhale as you press, inhale as you lower.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_kettlebell-floor-press",
+      "progressionId": "ex_dumbbell-bench-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On bench, bells at chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Press up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800074,
       "updatedBy": "admin"
     }
   },
@@ -11309,6 +25660,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_kettlebell-clean-press",
+    "explainer": {
+      "summary": "Cleaning a kettlebell to your shoulder and pressing it overhead, a full-body power move.",
+      "steps": [
+        "Start with the bell between your feet.",
+        "Clean it to the rack with a hip drive.",
+        "Press it overhead.",
+        "Lower to the rack, then back between your legs."
+      ],
+      "cues": [
+        "Bell travels close",
+        "Soft catch",
+        "Lock out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bell bangs the forearm",
+          "fix": "Keep it close on the clean."
+        },
+        {
+          "mistake": "Pressing from a lean",
+          "fix": "Stand tall before pressing."
+        },
+        {
+          "mistake": "Soft elbow overhead",
+          "fix": "Lock your arm."
+        }
+      ],
+      "breathing": "Exhale on the clean and on the press.",
+      "safetyNote": "Use a light bell and clear space overhead.",
+      "regressionId": "ex_kettlebell-clean",
+      "progressionId": "ex_kettlebell-clean-jerk",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bell between feet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Clean to rack",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press overhead",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800075,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_kettlebell-cossack-flow",
     "explainer": {
       "summary": "Flowing from side to side in low cossack squats holding a kettlebell, building leg strength and mobility.",
@@ -11368,6 +25783,260 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800042,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-deadlift",
+    "explainer": {
+      "summary": "Hinging to lift a kettlebell from the floor, working glutes and hamstrings.",
+      "steps": [
+        "Stand over the bell, feet hip-width.",
+        "Hinge to grab the handle.",
+        "Stand up tall.",
+        "Hinge back down."
+      ],
+      "cues": [
+        "Hips back",
+        "Flat back",
+        "Bell close"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Keep a flat back."
+        },
+        {
+          "mistake": "Squatting the lift",
+          "fix": "Push your hips back."
+        },
+        {
+          "mistake": "Leaning back at the top",
+          "fix": "Stand tall."
+        }
+      ],
+      "breathing": "Exhale as you stand, inhale as you hinge.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_bodyweight-good-morning",
+      "progressionId": "ex_banded-deadlift",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing over bell",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hinge, grab handle",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800076,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-figure-eight",
+    "explainer": {
+      "summary": "Passing a kettlebell between and around your legs in a figure eight, working core and grip.",
+      "steps": [
+        "Stand in a half squat, back flat.",
+        "Pass the bell between your legs to the other hand.",
+        "Bring it around the outside of that leg.",
+        "Pass it through again in a figure eight."
+      ],
+      "cues": [
+        "Flat back",
+        "Smooth hand-offs",
+        "Stay low"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Keep a flat back."
+        },
+        {
+          "mistake": "Standing up",
+          "fix": "Stay in the half squat."
+        },
+        {
+          "mistake": "Rushing hand-offs",
+          "fix": "Pass it slowly at first."
+        }
+      ],
+      "breathing": "Breathe steadily throughout.",
+      "progressionId": "ex_kettlebell-swing",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Half squat, bell in hand",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pass between legs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Around the outside",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800074,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-floor-press",
+    "explainer": {
+      "summary": "Pressing kettlebells up while lying on the floor, working chest and triceps.",
+      "steps": [
+        "Lie on the floor, knees bent.",
+        "Hold kettlebells at your chest.",
+        "Press straight up.",
+        "Lower until your upper arms touch the floor; pause."
+      ],
+      "cues": [
+        "Pause on floor",
+        "Wrists straight",
+        "Elbows at 45°"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bouncing off the floor",
+          "fix": "Pause before each press."
+        },
+        {
+          "mistake": "Bent wrists",
+          "fix": "Keep them straight."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them at 45°."
+        }
+      ],
+      "breathing": "Exhale as you press, inhale as you lower.",
+      "tempo": "2-1-1",
+      "regressionId": "ex_push-up",
+      "progressionId": "ex_kettlebell-chest-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, bells at chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Press up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Arms touch floor",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800074,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-front-rack-squat",
+    "explainer": {
+      "summary": "Squatting with two kettlebells held at your shoulders, working legs and core.",
+      "steps": [
+        "Hold two kettlebells in the rack at your shoulders.",
+        "Brace your core.",
+        "Squat to parallel.",
+        "Stand up."
+      ],
+      "cues": [
+        "Wrists straight",
+        "Brace abs",
+        "Elbows in"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows drop",
+          "fix": "Keep them high and in."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest up."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_goblet-squat",
+      "progressionId": "ex_barbell-front-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bells in rack",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat to parallel",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800076,
       "updatedBy": "admin"
     }
   },
@@ -11432,6 +26101,131 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800042,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-gorilla-row",
+    "explainer": {
+      "summary": "Rowing one kettlebell while pressing the other into the floor from a wide hinge, building the back.",
+      "steps": [
+        "Stand wide over two kettlebells.",
+        "Hinge forward with a flat back.",
+        "Row one bell while pressing the other into the floor.",
+        "Alternate sides."
+      ],
+      "cues": [
+        "Flat back",
+        "Pull to hip",
+        "Press the other bell"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Bend your knees more and keep it flat."
+        },
+        {
+          "mistake": "Twisting to lift",
+          "fix": "Keep your shoulders level."
+        },
+        {
+          "mistake": "Standing up between rows",
+          "fix": "Hold the hinge."
+        }
+      ],
+      "breathing": "Exhale on each row.",
+      "regressionId": "ex_chest-supported-dumbbell-row",
+      "progressionId": "ex_pendlay-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Wide stance, hinged",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row one bell",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch sides",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800074,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-halo",
+    "explainer": {
+      "summary": "Circling a kettlebell around your head, warming up and strengthening the shoulders.",
+      "steps": [
+        "Hold the bell upside down by the horns.",
+        "Start at your chest.",
+        "Circle it around your head, close to your neck.",
+        "Change direction each rep."
+      ],
+      "cues": [
+        "Ribs down",
+        "Bell close",
+        "Slow and smooth"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the back",
+          "fix": "Keep your ribs down and glutes tight."
+        },
+        {
+          "mistake": "Bell drifts wide",
+          "fix": "Keep it close to your head."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Move slowly."
+        }
+      ],
+      "breathing": "Breathe steadily throughout.",
+      "regressionId": "ex_arm-circles",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bell at chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Circle round head",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to chest",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800076,
       "updatedBy": "admin"
     }
   },
@@ -11689,6 +26483,322 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_kettlebell-push-press",
+    "explainer": {
+      "summary": "Dipping your knees and driving a kettlebell overhead, using your legs to press more.",
+      "steps": [
+        "Hold the kettlebell in the rack.",
+        "Dip your knees slightly.",
+        "Drive up and press it overhead.",
+        "Lower to the rack; switch sides after the set."
+      ],
+      "cues": [
+        "Short, quick dip",
+        "Legs start the press",
+        "Biceps by ear"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Deep, slow dip",
+          "fix": "Keep the dip short and fast."
+        },
+        {
+          "mistake": "Pressing before the drive",
+          "fix": "Let your legs start it."
+        },
+        {
+          "mistake": "Arching overhead",
+          "fix": "Keep your ribs down."
+        }
+      ],
+      "breathing": "Exhale as you drive up.",
+      "regressionId": "ex_single-arm-kettlebell-press",
+      "progressionId": "ex_kettlebell-jerk",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bell in rack",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Dip",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive and press",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800076,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-renegade-row",
+    "explainer": {
+      "summary": "Rowing kettlebells one at a time from a high plank, working back and core.",
+      "steps": [
+        "Get into a high plank on two kettlebell handles.",
+        "Set your feet wide.",
+        "Row one bell to your ribs without twisting.",
+        "Lower and switch hands."
+      ],
+      "cues": [
+        "Hips square",
+        "Feet wide",
+        "Squeeze glutes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist",
+          "fix": "Widen your feet."
+        },
+        {
+          "mistake": "Bells tip over",
+          "fix": "Use stable bells and press straight down."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        }
+      ],
+      "breathing": "Exhale as you row, inhale as you lower.",
+      "safetyNote": "Stop if your wrists hurt; use dumbbells if the bells wobble.",
+      "regressionId": "ex_renegade-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Plank on bells",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row one side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800074,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-russian-twist",
+    "explainer": {
+      "summary": "Twisting a kettlebell from side to side while seated, working the obliques.",
+      "steps": [
+        "Sit leaning back slightly.",
+        "Hold the kettlebell at your chest.",
+        "Turn to bring it beside one hip.",
+        "Turn to the other side."
+      ],
+      "cues": [
+        "Turn from ribs",
+        "Chest up",
+        "Feet down if needed"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arms move alone",
+          "fix": "Turn your chest with them."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Sit tall."
+        },
+        {
+          "mistake": "Bell bangs the floor",
+          "fix": "Stop just above it."
+        }
+      ],
+      "breathing": "Exhale as you turn to each side.",
+      "regressionId": "ex_russian-twist",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, bell at chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn to one hip",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Turn to other hip",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800074,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-side-bend",
+    "explainer": {
+      "summary": "Bending sideways towards a kettlebell and back, working the obliques.",
+      "steps": [
+        "Stand tall, a kettlebell in one hand.",
+        "Bend sideways towards it.",
+        "Return to upright.",
+        "Switch hands after the set."
+      ],
+      "cues": [
+        "Bend straight sideways",
+        "Slow and controlled",
+        "Hips still"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning forward",
+          "fix": "Bend straight to the side."
+        },
+        {
+          "mistake": "Hips shift",
+          "fix": "Keep them still."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Inhale as you bend, exhale as you return.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_dumbbell-side-bend",
+      "progressionId": "ex_suitcase-carry",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing, bell at side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bend to the side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return upright",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800075,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-single-leg-deadlift",
+    "explainer": {
+      "summary": "Hinging on one leg with a kettlebell, working hamstrings, glutes and balance.",
+      "steps": [
+        "Hold a kettlebell in one hand.",
+        "Stand on the opposite leg.",
+        "Hinge forward, lifting the free leg behind.",
+        "Return to standing; switch after the set."
+      ],
+      "cues": [
+        "Hips square",
+        "Flat back",
+        "Soft standing knee"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips open up",
+          "fix": "Point your back toes down."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Hinge only as far as it stays flat."
+        },
+        {
+          "mistake": "Wobbling",
+          "fix": "Slow down and fix your eyes on the floor."
+        }
+      ],
+      "breathing": "Inhale as you hinge, exhale as you stand.",
+      "tempo": "3-0-1",
+      "regressionId": "ex_single-leg-romanian-deadlift",
+      "progressionId": "ex_deficit-single-leg-romanian-deadlift",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On one leg, bell in hand",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hinge, leg lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800076,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_kettlebell-snatch",
     "explainer": {
       "summary": "A one-arm swing that finishes with the kettlebell locked overhead, building full-body power.",
@@ -11748,6 +26858,196 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800041,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-squat-to-press",
+    "explainer": {
+      "summary": "A goblet squat followed by pressing the kettlebell overhead, working legs and shoulders.",
+      "steps": [
+        "Hold the kettlebell at your chest.",
+        "Squat down.",
+        "Stand up and press it overhead.",
+        "Bring it back to your chest."
+      ],
+      "cues": [
+        "Press as you stand",
+        "Ribs down",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out."
+        },
+        {
+          "mistake": "Arching overhead",
+          "fix": "Keep your ribs down."
+        },
+        {
+          "mistake": "Leaning forward in the squat",
+          "fix": "Keep your chest up."
+        }
+      ],
+      "breathing": "Inhale as you squat, exhale as you press.",
+      "regressionId": "ex_goblet-squat",
+      "progressionId": "ex_kettlebell-push-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bell at chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand and press",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800075,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-step-up",
+    "explainer": {
+      "summary": "Stepping onto a box holding a kettlebell, working quads and glutes.",
+      "steps": [
+        "Hold a kettlebell at your side or in the rack.",
+        "Place one foot on a step.",
+        "Step up through the top foot.",
+        "Step down slowly; switch after the set."
+      ],
+      "cues": [
+        "Push through top heel",
+        "Tall torso",
+        "No back-foot push"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pushing off the back foot",
+          "fix": "Drive with the top leg."
+        },
+        {
+          "mistake": "Knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Dropping down",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you step up, inhale as you step down.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_step-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Foot on step, bell held",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step up tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Step down slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800076,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-sumo-deadlift",
+    "explainer": {
+      "summary": "Lifting a kettlebell from a wide stance, working glutes and inner thighs.",
+      "steps": [
+        "Stand wide, toes out, bell between your feet.",
+        "Hinge and squat down to grab it.",
+        "Stand up, driving your knees out.",
+        "Lower it back down."
+      ],
+      "cues": [
+        "Chest up",
+        "Flat back",
+        "Knees out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Keep a flat back."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out over your toes."
+        },
+        {
+          "mistake": "Leaning back at the top",
+          "fix": "Stand tall."
+        }
+      ],
+      "breathing": "Exhale as you stand, inhale as you lower.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_sumo-squat",
+      "progressionId": "ex_banded-deadlift",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Wide stance, bell low",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Stand tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower down",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800075,
       "updatedBy": "admin"
     }
   },
@@ -11812,6 +27112,197 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800041,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-triceps-extension",
+    "explainer": {
+      "summary": "Extending a kettlebell overhead from behind your head, working the triceps.",
+      "steps": [
+        "Hold a kettlebell by the horns behind your head.",
+        "Keep your elbows pointing forward.",
+        "Extend your arms overhead.",
+        "Lower slowly behind your head."
+      ],
+      "cues": [
+        "Elbows forward",
+        "Ribs down",
+        "Only forearms move"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows flare",
+          "fix": "Point them forward."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Keep your ribs down."
+        },
+        {
+          "mistake": "Dropping the bell",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you extend.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_banded-overhead-triceps",
+      "progressionId": "ex_overhead-dumbbell-triceps-extension",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bell behind head",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Extend overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800076,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kettlebell-windmill",
+    "explainer": {
+      "summary": "Lowering your free hand down your leg with a kettlebell held overhead, working obliques and shoulders.",
+      "steps": [
+        "Press the bell overhead.",
+        "Turn your feet 45° away from it.",
+        "Push your hip out and slide your free hand down your leg.",
+        "Return to standing, bell locked out."
+      ],
+      "cues": [
+        "Eyes on bell",
+        "Arm vertical",
+        "Hip pushes out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arm drifts",
+          "fix": "Keep it vertical over your shoulder."
+        },
+        {
+          "mistake": "Bending the top elbow",
+          "fix": "Lock your arm."
+        },
+        {
+          "mistake": "Going too low",
+          "fix": "Lower only as far as is comfortable."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you rise.",
+      "tempo": "3-0-2",
+      "safetyNote": "Start with a light bell; keep your eyes on it.",
+      "progressionId": "ex_turkish-get-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bell overhead, feet turned",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hand slides down leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return to standing",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800075,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kickback-hold",
+    "explainer": {
+      "summary": "Holding one leg kicked back and up from all fours, building glute endurance.",
+      "steps": [
+        "Kneel on all fours.",
+        "Kick one leg back and up, knee bent.",
+        "Point your sole at the ceiling.",
+        "Hold, then switch."
+      ],
+      "cues": [
+        "Squeeze the glute",
+        "Hips level",
+        "No arching"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the lower back",
+          "fix": "Lift only to hip height."
+        },
+        {
+          "mistake": "Hips tilt",
+          "fix": "Keep your hips square."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_donkey-kick",
+      "progressionId": "ex_banded-donkey-kick",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "All fours",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Leg kicks back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800054,
       "updatedBy": "admin"
     }
   },
@@ -12451,6 +27942,196 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_kneeling-quad-stretch",
+    "explainer": {
+      "summary": "Sitting on your heels and leaning back, stretching the front of your thighs.",
+      "steps": [
+        "Kneel and sit back on your heels.",
+        "Place your hands on the floor behind you.",
+        "Lean back gently.",
+        "Lift your hips a little to deepen the stretch."
+      ],
+      "cues": [
+        "Knees together",
+        "Lean back slowly",
+        "Stop if knees hurt"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees splay apart",
+          "fix": "Keep them together."
+        },
+        {
+          "mistake": "Dropping back fast",
+          "fix": "Lean back slowly."
+        },
+        {
+          "mistake": "Arching the lower back",
+          "fix": "Tuck your tailbone slightly."
+        }
+      ],
+      "breathing": "Breathe slowly; ease back on each exhale.",
+      "safetyNote": "Skip this if kneeling hurts your knees; use the standing quad stretch.",
+      "regressionId": "ex_standing-quad-stretch",
+      "progressionId": "ex_camel-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Sitting on heels",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hands behind, lean back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hips lift, hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800058,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kneeling-shoulder-opener",
+    "explainer": {
+      "summary": "Resting your elbows on a bench and sinking your chest down, stretching lats and chest.",
+      "steps": [
+        "Kneel facing a bench or chair.",
+        "Rest your elbows on it, hands together.",
+        "Sit your hips back.",
+        "Let your chest drop towards the floor and hold."
+      ],
+      "cues": [
+        "Hips back",
+        "Chest relaxes down",
+        "Neck long"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips too far forward",
+          "fix": "Sit them back over your knees."
+        },
+        {
+          "mistake": "Forcing the chest down",
+          "fix": "Let it sink on its own."
+        },
+        {
+          "mistake": "Arching the lower back",
+          "fix": "Keep your ribs down."
+        }
+      ],
+      "breathing": "Breathe slowly; sink deeper on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_childs-pose",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneeling, elbows on bench",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips sit back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Chest sinks, hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800094,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kneeling-side-stretch",
+    "explainer": {
+      "summary": "Kneeling with one leg out to the side and reaching over, stretching your side body and inner thigh.",
+      "steps": [
+        "Kneel tall and straighten one leg out to the side.",
+        "Reach the opposite arm overhead.",
+        "Bend towards the straight leg.",
+        "Hold, then switch sides."
+      ],
+      "cues": [
+        "Hips face forward",
+        "Long side body",
+        "Breathe into the stretch"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest open to the front."
+        },
+        {
+          "mistake": "Collapsing the waist",
+          "fix": "Reach long before you bend."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe slowly into your ribs."
+        }
+      ],
+      "breathing": "Breathe slowly; exhale to ease deeper.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_standing-side-bend",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneeling, leg out side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arm reaches over",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold the side bend",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800045,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_kneeling-sissy-squat-to-hip-extension",
     "explainer": {
       "summary": "A kneeling lean back in one line, then a hip push forward, working quads and stretching hip flexors.",
@@ -12638,6 +28319,1651 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800006,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-backward-two-in-two-out",
+    "explainer": {
+      "summary": "Stepping both feet backwards into each box and out, building footwork moving backwards.",
+      "steps": [
+        "Face away from the ladder.",
+        "Step both feet back into the box.",
+        "Step both feet out.",
+        "Move backwards up the ladder."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Chest over toes",
+        "Small steps"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back",
+          "fix": "Keep your chest slightly forward."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Not checking behind",
+          "fix": "Look at the ladder before you start."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_ladder-forward-two-in-two-out",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing away",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Both feet in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Both feet out",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800087,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-crossover-step-run",
+    "explainer": {
+      "summary": "Crossing the outside foot over into each box while moving sideways, building agility.",
+      "steps": [
+        "Stand side-on to the ladder.",
+        "Cross the outside foot over into the next box.",
+        "Bring the other foot in.",
+        "Keep crossing up the ladder."
+      ],
+      "cues": [
+        "Hips turn",
+        "Balls of feet",
+        "Eyes up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Turning the shoulders",
+          "fix": "Keep them facing forward."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Flat feet",
+          "fix": "Stay on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_ladder-lateral-single-step-run",
+      "progressionId": "ex_carioca-ladder-run",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Cross over into box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Other foot follows",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800087,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-double-leg-hops",
+    "explainer": {
+      "summary": "Hopping into each box with both feet, building spring and rhythm.",
+      "steps": [
+        "Stand at the bottom, feet together.",
+        "Hop into the first box.",
+        "Keep hopping into each box.",
+        "Walk back and repeat."
+      ],
+      "cues": [
+        "Quick, low hops",
+        "Feet together",
+        "Balls of feet"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hops too high",
+          "fix": "Keep them low and quick."
+        },
+        {
+          "mistake": "Feet split apart",
+          "fix": "Keep them together."
+        },
+        {
+          "mistake": "Landing on heels",
+          "fix": "Land on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_pogo-jumps",
+      "progressionId": "ex_ladder-in-and-out-hops",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet together",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hop into box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Next box",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800087,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-forward-backward-shuffle",
+    "explainer": {
+      "summary": "Stepping forward into a box and back out while moving sideways, building agility.",
+      "steps": [
+        "Stand side-on to the ladder.",
+        "Step forward into a box.",
+        "Step back out.",
+        "Move sideways along the ladder."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Eyes up",
+        "Small steps"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Crossing your feet",
+          "fix": "Lead with the same foot each time."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Standing tall",
+          "fix": "Stay slightly low."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_lateral-shuffle-through-ladder",
+      "progressionId": "ex_ladder-in-in-out-lateral-shuffle",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Step back out",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800087,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-forward-two-in-two-out",
+    "explainer": {
+      "summary": "Stepping both feet into a box and both out past the next rung, building footwork and rhythm.",
+      "steps": [
+        "Face the ladder.",
+        "Step both feet into the box.",
+        "Step both feet out past the next rung.",
+        "Repeat up the ladder."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Eyes up",
+        "Steady rhythm"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Looking down",
+          "fix": "Look ahead."
+        },
+        {
+          "mistake": "Heavy feet",
+          "fix": "Stay light."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_ladder-two-feet-in-each-box",
+      "progressionId": "ex_ladder-backward-two-in-two-out",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing ladder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Both feet in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Both feet out",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800087,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-hopscotch",
+    "explainer": {
+      "summary": "Jumping into a box on one foot and out onto two, building coordination and spring.",
+      "steps": [
+        "Start with feet apart outside the first box.",
+        "Jump in, landing on one foot.",
+        "Jump out, landing on both feet.",
+        "Alternate the landing foot up the ladder."
+      ],
+      "cues": [
+        "One in, two out",
+        "Land softly",
+        "Eyes up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Losing balance on one foot",
+          "fix": "Slow down."
+        },
+        {
+          "mistake": "Same foot every time",
+          "fix": "Alternate the landing foot."
+        },
+        {
+          "mistake": "Heavy landings",
+          "fix": "Land on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_ladder-double-leg-hops",
+      "progressionId": "ex_ladder-zigzag-hops",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet apart outside",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One foot in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Two feet out",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800087,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-in-and-out-hops",
+    "explainer": {
+      "summary": "Jumping in with feet together and out wide up the ladder, building spring and coordination.",
+      "steps": [
+        "Stand at the bottom, feet together.",
+        "Jump in with both feet.",
+        "Jump out wide either side of the next box.",
+        "Keep going up the ladder."
+      ],
+      "cues": [
+        "Low, quick hops",
+        "Land softly",
+        "Eyes up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hops too high",
+          "fix": "Keep them low and quick."
+        },
+        {
+          "mistake": "Heavy landings",
+          "fix": "Land on the balls of your feet."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_ladder-double-leg-hops",
+      "progressionId": "ex_ladder-zigzag-hops",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet together",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump out wide",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800088,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-in-in-out-lateral-shuffle",
+    "explainer": {
+      "summary": "Stepping in, in, out behind while moving sideways along the ladder, building quick feet.",
+      "steps": [
+        "Face the side of the ladder.",
+        "Step in with one foot, then the other.",
+        "Step out behind.",
+        "Move sideways one box at a time."
+      ],
+      "cues": [
+        "In, in, out",
+        "Balls of feet",
+        "Eyes up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Losing the pattern",
+          "fix": "Say \"in, in, out\" as you go."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Standing tall",
+          "fix": "Stay slightly low."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_lateral-shuffle-through-ladder",
+      "progressionId": "ex_icky-shuffle",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing ladder side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "In, in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Out behind",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800088,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-in-in-out-out",
+    "explainer": {
+      "summary": "Stepping both feet into a box and both out to the sides, building rhythm and quick feet.",
+      "steps": [
+        "Stand at the bottom of the ladder.",
+        "Step one foot, then the other, into the box.",
+        "Step both out to the sides.",
+        "Move up one box and repeat."
+      ],
+      "cues": [
+        "In, in, out, out",
+        "Balls of feet",
+        "Eyes up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Losing the pattern",
+          "fix": "Say it out loud as you go."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Looking down",
+          "fix": "Look ahead."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_ladder-two-feet-in-each-box",
+      "progressionId": "ex_ladder-in-and-out-hops",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bottom of ladder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "In, in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Out, out",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800088,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-lateral-in-and-out",
+    "explainer": {
+      "summary": "Stepping into a box and out forward while moving sideways, building agility.",
+      "steps": [
+        "Stand side-on to the ladder.",
+        "Step into the box with both feet.",
+        "Step out forward with both feet.",
+        "Move sideways one box each time."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Eyes up",
+        "Small steps"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Crossing your feet",
+          "fix": "Lead with the same foot each time."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Big steps",
+          "fix": "Keep them small."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_ladder-lateral-single-step-run",
+      "progressionId": "ex_ladder-in-in-out-lateral-shuffle",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Both feet in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Both feet out",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800088,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-lateral-single-leg-hops",
+    "explainer": {
+      "summary": "Hopping sideways on one leg into each box, building ankle strength and balance.",
+      "steps": [
+        "Stand side-on on one leg.",
+        "Hop sideways into each box.",
+        "Stay on the same leg.",
+        "Come back on the other leg."
+      ],
+      "cues": [
+        "Land softly",
+        "Knee over toes",
+        "Small hops"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Hops too big",
+          "fix": "Keep them small."
+        },
+        {
+          "mistake": "Heavy landings",
+          "fix": "Land on the ball of your foot."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_ladder-zigzag-hops",
+      "progressionId": "ex_single-leg-lateral-bounds",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On one leg, side-on",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hop sideways",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Next box",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800088,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-lateral-single-step-run",
+    "explainer": {
+      "summary": "Moving sideways through the ladder with one step per box, an easy agility drill.",
+      "steps": [
+        "Stand side-on to the ladder.",
+        "Step sideways into each box.",
+        "Use one step per box.",
+        "Come back the other way."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Eyes up",
+        "Clean first, then fast"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Crossing your feet",
+          "fix": "Shuffle, don’t cross."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Looking down",
+          "fix": "Look ahead."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_lateral-shuffle",
+      "progressionId": "ex_ladder-lateral-two-foot-run",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step into box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Next box",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800088,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-lateral-two-foot-run",
+    "explainer": {
+      "summary": "Moving sideways with both feet in each box, building quick feet.",
+      "steps": [
+        "Stand side-on to the ladder.",
+        "Step sideways, both feet into each box.",
+        "Go to the end.",
+        "Come back leading with the other foot."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Eyes up",
+        "Quick contacts"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Crossing your feet",
+          "fix": "Lead with the same foot."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Standing tall",
+          "fix": "Stay slightly low."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_ladder-lateral-single-step-run",
+      "progressionId": "ex_ladder-in-in-out-lateral-shuffle",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Both feet in box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Next box",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800088,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-one-foot-in-each-box",
+    "explainer": {
+      "summary": "Running through the ladder with one foot in each box, the basic ladder drill.",
+      "steps": [
+        "Face the ladder.",
+        "Run forward through it.",
+        "Step one foot into each box, alternating.",
+        "Keep a steady rhythm."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Eyes up",
+        "Arms pump"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Skipping boxes",
+          "fix": "Touch every box."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Looking down",
+          "fix": "Look ahead."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_jog-in-place",
+      "progressionId": "ex_ladder-two-feet-in-each-box",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing ladder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One foot per box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Run through",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800088,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-run-with-90-degree-turn",
+    "explainer": {
+      "summary": "Running through the ladder, then planting and turning to sprint a new way, building agility.",
+      "steps": [
+        "Run through the ladder, one step per box.",
+        "At the end, plant your outside foot.",
+        "Turn 90°.",
+        "Sprint a few metres in the new direction."
+      ],
+      "cues": [
+        "Plant and turn",
+        "Stay low on turn",
+        "Eyes up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Slowing before the turn",
+          "fix": "Keep speed and plant firmly."
+        },
+        {
+          "mistake": "Standing up on the turn",
+          "fix": "Stay low."
+        },
+        {
+          "mistake": "Turning one way only",
+          "fix": "Alternate directions."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_ladder-single-step-run",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Run through ladder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Plant at the end",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Turn and sprint",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800089,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-single-leg-hops",
+    "explainer": {
+      "summary": "Hopping forward on one leg into each box, building single-leg spring and balance.",
+      "steps": [
+        "Stand on one leg at the bottom.",
+        "Hop into each box on that leg.",
+        "Walk back.",
+        "Switch legs."
+      ],
+      "cues": [
+        "Land softly",
+        "Knee over toes",
+        "Small hops"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Hops too big",
+          "fix": "Keep them small."
+        },
+        {
+          "mistake": "Heavy landings",
+          "fix": "Land on the ball of your foot."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_ladder-zigzag-hops",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On one leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hop into box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Next box",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800089,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-single-step-run",
+    "explainer": {
+      "summary": "Running through the ladder with one foot per box, driving knees and arms.",
+      "steps": [
+        "Face the ladder.",
+        "Run through, one foot per box.",
+        "Drive your knees.",
+        "Pump your arms."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Knees drive",
+        "Arms pump"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Skipping boxes",
+          "fix": "Touch every box."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Looking down",
+          "fix": "Look ahead."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_ladder-one-foot-in-each-box",
+      "progressionId": "ex_ladder-crossover-step-run",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing ladder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One foot per box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Run through",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800089,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-slalom-hops",
+    "explainer": {
+      "summary": "Hopping side to side over the ladder edge while moving forward, like skiing.",
+      "steps": [
+        "Stand beside the ladder, feet together.",
+        "Hop sideways over the edge.",
+        "Move forward a little with each hop.",
+        "Keep going to the end."
+      ],
+      "cues": [
+        "Feet together",
+        "Small hops",
+        "Land softly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Feet split apart",
+          "fix": "Keep them together."
+        },
+        {
+          "mistake": "Hops too big",
+          "fix": "Keep them small and quick."
+        },
+        {
+          "mistake": "Heavy landings",
+          "fix": "Land on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_ladder-double-leg-hops",
+      "progressionId": "ex_ladder-single-leg-hops",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Beside ladder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hop across",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hop back, moving up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800089,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-two-feet-in-each-box",
+    "explainer": {
+      "summary": "Running through the ladder with both feet in every box, building quick feet.",
+      "steps": [
+        "Face the ladder.",
+        "Step both feet into each box.",
+        "One foot after the other.",
+        "Stay light and quick."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Eyes up",
+        "Quick contacts"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        },
+        {
+          "mistake": "Heavy feet",
+          "fix": "Stay light."
+        },
+        {
+          "mistake": "Looking down",
+          "fix": "Look ahead."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_ladder-one-foot-in-each-box",
+      "progressionId": "ex_ladder-forward-two-in-two-out",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing ladder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Both feet in box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Next box",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800089,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ladder-zigzag-hops",
+    "explainer": {
+      "summary": "Hopping diagonally in and out of the ladder, building spring and direction change.",
+      "steps": [
+        "Stand at one side, feet together.",
+        "Hop diagonally into a box.",
+        "Hop diagonally out the other side.",
+        "Zigzag up the ladder."
+      ],
+      "cues": [
+        "Feet together",
+        "Land softly",
+        "Eyes up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Feet split apart",
+          "fix": "Keep them together."
+        },
+        {
+          "mistake": "Heavy landings",
+          "fix": "Land on the balls of your feet."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_ladder-double-leg-hops",
+      "progressionId": "ex_ladder-single-leg-hops",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Beside ladder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hop in diagonally",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hop out other side",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800089,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_landmine-press",
+    "explainer": {
+      "summary": "Pressing one end of a barbell up and forward, a shoulder-friendly press.",
+      "steps": [
+        "Wedge one end of the bar in a corner.",
+        "Hold the other end at your shoulder.",
+        "Press up and forward.",
+        "Lower to your shoulder; switch after the set."
+      ],
+      "cues": [
+        "Staggered stance",
+        "Ribs down",
+        "Press up and out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back",
+          "fix": "Stand in a staggered stance and brace."
+        },
+        {
+          "mistake": "Elbow flares",
+          "fix": "Keep it close to your body."
+        },
+        {
+          "mistake": "Short range",
+          "fix": "Lower to your shoulder."
+        }
+      ],
+      "breathing": "Exhale as you press, inhale as you lower.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_band-overhead-press",
+      "progressionId": "ex_incline-barbell-bench-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bar end at shoulder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Press up and forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800078,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lat-pulldown",
+    "explainer": {
+      "summary": "Pulling a cable bar down to your upper chest, building the lats.",
+      "steps": [
+        "Sit with thighs under the pad.",
+        "Grip wider than shoulders.",
+        "Pull the bar to your upper chest.",
+        "Return slowly to straight arms."
+      ],
+      "cues": [
+        "Lean back slightly",
+        "Drive elbows down",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling behind the neck",
+          "fix": "Pull to your upper chest."
+        },
+        {
+          "mistake": "Leaning far back",
+          "fix": "Lean only slightly."
+        },
+        {
+          "mistake": "Letting the bar fly up",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you pull, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-lat-pulldown",
+      "progressionId": "ex_pull-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arms up, grip wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pull to upper chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800079,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lat-roll",
+    "explainer": {
+      "summary": "Rolling the side of your back on a foam roller to ease tight lats.",
+      "steps": [
+        "Lie on your side, roller under your armpit.",
+        "Reach the bottom arm overhead.",
+        "Roll slowly down to the bottom of your ribs.",
+        "Switch sides."
+      ],
+      "cues": [
+        "Slow rolls",
+        "Pause on tight spots",
+        "Hands and feet support"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rolling fast",
+          "fix": "Move 2–3 cm per second."
+        },
+        {
+          "mistake": "Rolling into the armpit",
+          "fix": "Stay on the side of your back."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe slowly."
+        }
+      ],
+      "breathing": "Breathe slowly; relax on each exhale.",
+      "safetyNote": "Use gentle pressure; avoid bones and stop if you feel sharp pain.",
+      "regressionId": "ex_wall-lat-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Roller under armpit",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Roll down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch sides",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800093,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lateral-bound-and-hop",
+    "explainer": {
+      "summary": "Bounding sideways onto one leg and adding a small hop to stick it, building power and balance.",
+      "steps": [
+        "Stand on one leg.",
+        "Bound sideways onto the other leg.",
+        "Add a small hop on the landing leg.",
+        "Bound back the other way."
+      ],
+      "cues": [
+        "Push off outside foot",
+        "Land balanced",
+        "Arms help"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee caves on landing",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Bounding too far",
+          "fix": "Go only as far as you can control."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on a soft knee."
+        }
+      ],
+      "breathing": "Exhale on each bound.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_side-lunge-to-hop",
+      "progressionId": "ex_single-leg-lateral-bounds",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On one leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bound sideways",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hop and stick",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800059,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lateral-box-jump",
+    "explainer": {
+      "summary": "Jumping sideways onto a low box, building side-to-side power.",
+      "steps": [
+        "Stand side-on to a low box.",
+        "Jump sideways onto it.",
+        "Land softly on both feet.",
+        "Step down and alternate sides."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Reset each rep"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Box too high",
+          "fix": "Start with a low box."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Jumping down",
+          "fix": "Step down."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_lateral-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on to box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump sideways",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land on box",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800092,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lateral-fast-feet",
+    "explainer": {
+      "summary": "Moving sideways with quick tiny steps, building foot speed and agility.",
+      "steps": [
+        "Stand in a quarter squat.",
+        "Move sideways with quick, tiny steps.",
+        "Pump your arms.",
+        "Change direction every few seconds."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Tiny, quick steps",
+        "Stay low"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Feet cross",
+          "fix": "Keep a gap between your feet."
+        },
+        {
+          "mistake": "Standing tall",
+          "fix": "Stay in a quarter squat."
+        },
+        {
+          "mistake": "Big steps",
+          "fix": "Keep steps short and fast."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_fast-feet",
+      "progressionId": "ex_ladder-lateral-single-leg-hops",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Quarter squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Quick steps sideways",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Change direction",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800050,
       "updatedBy": "admin"
     }
   },
@@ -12832,6 +30158,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_lateral-pogo-jumps",
+    "explainer": {
+      "summary": "Springy ankle jumps side to side, building calf strength and ankle stability.",
+      "steps": [
+        "Stand tall.",
+        "Keep your ankles stiff.",
+        "Bounce quickly side to side.",
+        "Keep contacts very short."
+      ],
+      "cues": [
+        "Stiff ankles",
+        "Balls of feet",
+        "Small hops"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the knees a lot",
+          "fix": "Bounce from your ankles."
+        },
+        {
+          "mistake": "Hops too wide",
+          "fix": "Keep them small."
+        },
+        {
+          "mistake": "Rolling the ankle",
+          "fix": "Land with weight over your big toes."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_pogo-jumps",
+      "progressionId": "ex_side-to-side-line-hops",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bounce to one side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Bounce back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800053,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_lateral-raise",
     "explainer": {
       "summary": "Raising dumbbells out to your sides, building the side of the shoulders.",
@@ -12958,6 +30348,132 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_lateral-shuffle-taps",
+    "explainer": {
+      "summary": "Shuffling sideways and touching the floor at each end, building agility and leg endurance.",
+      "steps": [
+        "Stand in a low athletic stance.",
+        "Shuffle two or three steps to one side.",
+        "Touch the floor with your outside hand.",
+        "Shuffle back and touch on the other side."
+      ],
+      "cues": [
+        "Stay low",
+        "Feet never cross",
+        "Bend knees to touch"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending at the waist",
+          "fix": "Squat down to touch."
+        },
+        {
+          "mistake": "Feet cross",
+          "fix": "Keep a gap between your feet."
+        },
+        {
+          "mistake": "Standing tall",
+          "fix": "Stay low between taps."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "regressionId": "ex_lateral-shuffle",
+      "progressionId": "ex_ladder-lateral-single-leg-hops",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Athletic stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Shuffle sideways",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Touch the floor",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800050,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lateral-shuffle-through-ladder",
+    "explainer": {
+      "summary": "Shuffling sideways into each box in a low stance, an easy lateral agility drill.",
+      "steps": [
+        "Stand side-on in a low stance.",
+        "Shuffle sideways into each box.",
+        "Don’t cross your feet.",
+        "Come back the other way."
+      ],
+      "cues": [
+        "Stay low",
+        "Feet never cross",
+        "Balls of feet"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Standing tall",
+          "fix": "Stay in a low stance."
+        },
+        {
+          "mistake": "Crossing your feet",
+          "fix": "Keep a gap between them."
+        },
+        {
+          "mistake": "Feet hit the rungs",
+          "fix": "Slow down until it’s clean."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_lateral-shuffle",
+      "progressionId": "ex_ladder-in-in-out-lateral-shuffle",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on, low stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Shuffle into box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Next box",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800089,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_lateral-squat",
     "explainer": {
       "summary": "A squat with a step to the side each rep, working your legs and outer hips.",
@@ -13021,6 +30537,132 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_leg-extension",
+    "explainer": {
+      "summary": "Straightening your legs against a pad, isolating the quads.",
+      "steps": [
+        "Sit with the pad on your lower shins.",
+        "Hold the handles.",
+        "Extend your legs until straight.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Squeeze at top",
+        "Hold handles",
+        "Slow down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Kicking the weight up",
+          "fix": "Lift smoothly."
+        },
+        {
+          "mistake": "Hips lift",
+          "fix": "Hold the handles firmly."
+        },
+        {
+          "mistake": "Dropping the weight",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you extend, inhale as you lower.",
+      "tempo": "2-1-1",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, pad on shins",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Legs straighten",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800081,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_leg-press",
+    "explainer": {
+      "summary": "Pushing a platform away with your legs, building quads and glutes.",
+      "steps": [
+        "Sit with feet shoulder-width on the platform.",
+        "Lower until your knees are near 90°.",
+        "Press back up.",
+        "Stop just short of locking your knees."
+      ],
+      "cues": [
+        "Lower back on pad",
+        "Knees follow toes",
+        "No lockout"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lower back lifts",
+          "fix": "Go less deep."
+        },
+        {
+          "mistake": "Locking the knees",
+          "fix": "Stop just short."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_banded-leg-press",
+      "progressionId": "ex_hack-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet on platform",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower to 90°",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800081,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_leg-swings",
     "explainer": {
       "summary": "A standing forward-and-back leg swing that warms up your hips and hamstrings.",
@@ -13079,6 +30721,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800021,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lizard-extension-to-twist",
+    "explainer": {
+      "summary": "From a lizard pose, straightening the front leg and then twisting open, stretching hips and upper back.",
+      "steps": [
+        "Start in a lizard pose.",
+        "Straighten the front leg to stretch the hamstring.",
+        "Bend it again.",
+        "Twist and reach the inside arm up; switch sides after the set."
+      ],
+      "cues": [
+        "Back leg long",
+        "Hips low",
+        "Eyes follow hand"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Locking the front knee",
+          "fix": "Keep a soft bend."
+        },
+        {
+          "mistake": "Hips rise on the twist",
+          "fix": "Keep them low."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Hold each position for a breath."
+        }
+      ],
+      "breathing": "Exhale into each stretch.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_lizard-pose",
+      "progressionId": "ex_worlds-greatest-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lizard pose",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Front leg straightens",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Twist, arm up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800054,
       "updatedBy": "admin"
     }
   },
@@ -13147,6 +30853,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_long-arm-crunch",
+    "explainer": {
+      "summary": "A crunch with arms held straight overhead, making your abs lift a longer lever.",
+      "steps": [
+        "Lie on your back, knees bent.",
+        "Hold your arms straight by your ears.",
+        "Crunch your shoulders off the floor.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Arms by ears",
+        "Lower back down",
+        "Exhale up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arms swing forward",
+          "fix": "Keep them locked by your ears."
+        },
+        {
+          "mistake": "Lower back arches",
+          "fix": "Press it gently into the floor."
+        },
+        {
+          "mistake": "Dropping back down",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you crunch, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_crunch",
+      "progressionId": "ex_weighted-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, arms overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Shoulders lift, arms by ears",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800045,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_low-cossack-pass",
     "explainer": {
       "summary": "A low shift from one cossack squat to the other without standing, building hip and inner-thigh mobility.",
@@ -13206,6 +30976,196 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800013,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_low-knee-fast-feet",
+    "explainer": {
+      "summary": "Pattering your feet as fast as possible, barely lifting them, to build foot speed.",
+      "steps": [
+        "Stand in a quarter squat.",
+        "Patter your feet as fast as you can.",
+        "Barely lift your feet.",
+        "Stay low the whole time."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Tiny steps",
+        "Arms pump"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Feet lift too high",
+          "fix": "Keep them just off the floor."
+        },
+        {
+          "mistake": "Heels touch down",
+          "fix": "Stay on the balls of your feet."
+        },
+        {
+          "mistake": "Standing up",
+          "fix": "Stay in a quarter squat."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_jog-in-place",
+      "progressionId": "ex_high-knee-fast-feet",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Quarter squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Fast patter",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stay low",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800050,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_low-lunge-stretch",
+    "explainer": {
+      "summary": "Sinking the hips forward in a deep lunge, stretching the hip flexor and quad of the back leg.",
+      "steps": [
+        "Step into a deep lunge, front knee over ankle.",
+        "Lower the back knee to the floor.",
+        "Sink your hips forward and down.",
+        "Hold, then switch sides."
+      ],
+      "cues": [
+        "Squeeze back glute",
+        "Tall chest",
+        "Sink on exhale"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the lower back",
+          "fix": "Squeeze your back glute."
+        },
+        {
+          "mistake": "Front knee past toes",
+          "fix": "Step the front foot further out."
+        },
+        {
+          "mistake": "Bare knee on hard floor",
+          "fix": "Pad your back knee."
+        }
+      ],
+      "breathing": "Breathe slowly; sink deeper on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_hip-flexor-stretch",
+      "progressionId": "ex_couch-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Deep lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Back knee down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hips sink forward",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800059,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lunge-to-arm-circle",
+    "explainer": {
+      "summary": "Holding a reverse lunge while making big arm circles, working legs and warming up shoulders.",
+      "steps": [
+        "Step back into a lunge.",
+        "Hold the bottom.",
+        "Make two big arm circles overhead.",
+        "Stand and switch legs."
+      ],
+      "cues": [
+        "Big, smooth circles",
+        "Ribs down",
+        "Front knee over ankle"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the back",
+          "fix": "Keep your ribs down."
+        },
+        {
+          "mistake": "Rising out of the lunge",
+          "fix": "Hold the bottom while circling."
+        },
+        {
+          "mistake": "Small circles",
+          "fix": "Make them as big as you can."
+        }
+      ],
+      "breathing": "Breathe steadily throughout.",
+      "regressionId": "ex_reverse-lunge",
+      "progressionId": "ex_lunge-to-overhead-reach",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Reverse lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arms circle overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800059,
       "updatedBy": "admin"
     }
   },
@@ -13334,6 +31294,195 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_lunge-to-curtsy-lunge",
+    "explainer": {
+      "summary": "A forward lunge followed by a curtsy lunge on the same leg, working quads and glutes.",
+      "steps": [
+        "Step forward into a lunge and return.",
+        "Step the same leg back and across.",
+        "Lower into a curtsy lunge and return.",
+        "Repeat with the other leg."
+      ],
+      "cues": [
+        "Hips square",
+        "Front knee over foot",
+        "Smooth flow"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Hips twist in the curtsy",
+          "fix": "Keep them facing forward."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Stand tall between lunges."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "regressionId": "ex_curtsy-lunge",
+      "progressionId": "ex_jumping-curtsy-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Forward lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Back to standing",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Curtsy lunge",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800055,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lunge-to-elbow-tap",
+    "explainer": {
+      "summary": "A reverse lunge that drives the back knee up to the opposite elbow, working legs and abs.",
+      "steps": [
+        "Place your hands behind your head.",
+        "Step back into a lunge.",
+        "Stand and drive the back knee up.",
+        "Tap it with the opposite elbow; switch legs."
+      ],
+      "cues": [
+        "Crunch to knee",
+        "Tall between reps",
+        "Keep moving"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Keep your hands light."
+        },
+        {
+          "mistake": "Knee stays low",
+          "fix": "Drive it to hip height."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        }
+      ],
+      "breathing": "Exhale on the elbow tap.",
+      "regressionId": "ex_reverse-lunge",
+      "progressionId": "ex_reverse-lunge-with-knee-drive",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Reverse lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Stand, knee drives",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Elbow meets knee",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800059,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lunge-to-front-kick",
+    "explainer": {
+      "summary": "A reverse lunge followed by a front kick with the back leg, working legs and balance.",
+      "steps": [
+        "Step back into a reverse lunge.",
+        "Drive up through the front foot.",
+        "Kick the back leg forward to hip height.",
+        "Step straight back into the next lunge."
+      ],
+      "cues": [
+        "Kick through heel",
+        "Stay tall",
+        "Snap and control"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back on the kick",
+          "fix": "Keep your chest tall."
+        },
+        {
+          "mistake": "Kicking too high",
+          "fix": "Kick to hip height."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        }
+      ],
+      "breathing": "Exhale on the kick.",
+      "regressionId": "ex_forward-lunge",
+      "progressionId": "ex_jumping-lunge-to-kick",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Reverse lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Drive up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Front kick",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800059,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_lunge-to-jump",
     "explainer": {
       "summary": "A reverse lunge that drives into a jump with a knee lift, building leg power.",
@@ -13394,6 +31543,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800008,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lunge-to-jump-twist",
+    "explainer": {
+      "summary": "Jumping from a lunge with a quarter turn of the hips, building power and core control.",
+      "steps": [
+        "Start in a lunge.",
+        "Jump and turn your hips a quarter turn.",
+        "Turn back in the air.",
+        "Land in a lunge with legs switched."
+      ],
+      "cues": [
+        "Turn with the core",
+        "Land softly",
+        "Stay controlled"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Landing twisted",
+          "fix": "Face forward before you land."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_lunge-to-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump and turn",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land, legs switched",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800059,
       "updatedBy": "admin"
     }
   },
@@ -13460,6 +31672,132 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_lunge-to-overhead-reach",
+    "explainer": {
+      "summary": "Reaching both arms overhead at the bottom of a lunge, working legs and opening the hip.",
+      "steps": [
+        "Step back into a lunge.",
+        "Reach both arms up and slightly back.",
+        "Feel the front of the back hip open.",
+        "Step forward to standing; switch legs."
+      ],
+      "cues": [
+        "Squeeze back glute",
+        "Ribs down",
+        "Inhale on reach"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the lower back",
+          "fix": "Squeeze your back glute."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Rushing the reach",
+          "fix": "Hold the reach for a breath."
+        }
+      ],
+      "breathing": "Inhale as you reach, exhale as you stand.",
+      "regressionId": "ex_reverse-lunge",
+      "progressionId": "ex_90-90-overhead-reach",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Reverse lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arms reach overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Step to standing",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800059,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lunge-to-reach-under",
+    "explainer": {
+      "summary": "A forward lunge reaching the opposite arm under the front thigh, working legs and obliques.",
+      "steps": [
+        "Step forward into a lunge.",
+        "Reach the opposite arm under the front thigh.",
+        "Turn your chest as you reach.",
+        "Return to standing; switch sides."
+      ],
+      "cues": [
+        "Rotate, don’t collapse",
+        "Knee over ankle",
+        "Controlled reach"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Turn from your ribs."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Pause at the reach."
+        }
+      ],
+      "breathing": "Exhale as you reach, inhale as you return.",
+      "regressionId": "ex_lunge-to-side-reach",
+      "progressionId": "ex_overhead-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Forward lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Reach under thigh",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return to standing",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800059,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_lunge-to-side-crunch",
     "explainer": {
       "summary": "A reverse lunge into a standing side crunch, working legs and obliques.",
@@ -13522,6 +31860,132 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_lunge-to-side-kick",
+    "explainer": {
+      "summary": "A reverse lunge followed by a side kick with the same leg, working glutes, quads and outer hips.",
+      "steps": [
+        "Step back into a reverse lunge.",
+        "Drive up through the front foot.",
+        "Kick the same leg out to the side.",
+        "Return to the lunge; switch sides after the set."
+      ],
+      "cues": [
+        "Kick with the heel",
+        "Stand tall",
+        "Control landing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning over on the kick",
+          "fix": "Stay tall; kick lower."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Balance briefly at the top."
+        }
+      ],
+      "breathing": "Exhale on the kick.",
+      "regressionId": "ex_reverse-lunge",
+      "progressionId": "ex_jumping-lunge-to-side-kick",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Reverse lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Drive up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Side kick",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800055,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lunge-to-side-reach",
+    "explainer": {
+      "summary": "Reaching both arms up and leaning to the side in a lunge, working legs and the side body.",
+      "steps": [
+        "Step back into a lunge.",
+        "Reach both arms up.",
+        "Lean towards the front-leg side.",
+        "Return to standing; switch."
+      ],
+      "cues": [
+        "Long side body",
+        "Hips square",
+        "Breathe into the side"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Collapsing the waist",
+          "fix": "Reach long before you lean."
+        },
+        {
+          "mistake": "Hips twist",
+          "fix": "Keep them facing forward."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        }
+      ],
+      "breathing": "Exhale as you lean, inhale as you return.",
+      "regressionId": "ex_reverse-lunge",
+      "progressionId": "ex_lunge-to-reach-under",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Reverse lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arms up, lean side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800059,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_lying-adductor-slide",
     "explainer": {
       "summary": "Lying on your back and sliding both legs apart and together, warming up the inner thighs.",
@@ -13580,6 +32044,132 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800028,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lying-knee-to-chest",
+    "explainer": {
+      "summary": "Pulling one knee to your chest while lying down, a gentle stretch for glutes and lower back.",
+      "steps": [
+        "Lie on your back, legs long.",
+        "Pull one knee towards your chest.",
+        "Hold with both hands.",
+        "Hold, then switch."
+      ],
+      "cues": [
+        "Other leg relaxed",
+        "Head down",
+        "Gentle pull"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lifting the head",
+          "fix": "Rest your head on the floor."
+        },
+        {
+          "mistake": "Yanking the knee",
+          "fix": "Pull gently and breathe."
+        },
+        {
+          "mistake": "Other leg lifts",
+          "fix": "Let it rest on the floor."
+        }
+      ],
+      "breathing": "Breathe slowly; relax deeper on each exhale.",
+      "progressionId": "ex_figure-4-glute-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, legs long",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee to chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800055,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lying-leg-curl",
+    "explainer": {
+      "summary": "Curling your heels to your glutes on a machine, working the hamstrings.",
+      "steps": [
+        "Lie face down with the pad above your heels.",
+        "Hold the handles.",
+        "Curl your heels towards your glutes.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Hips on pad",
+        "Slow lowering",
+        "Squeeze at top"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips lift",
+          "fix": "Press them into the pad."
+        },
+        {
+          "mistake": "Dropping the weight",
+          "fix": "Lower on a count of 3."
+        },
+        {
+          "mistake": "Half reps",
+          "fix": "Curl all the way."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you lower.",
+      "tempo": "1-1-3",
+      "regressionId": "ex_banded-hamstring-curl",
+      "progressionId": "ex_nordic-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, pad at heels",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Curl up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800081,
       "updatedBy": "admin"
     }
   },
@@ -13713,6 +32303,260 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_machine-chest-press",
+    "explainer": {
+      "summary": "Pressing machine handles forward from your chest, a guided chest exercise.",
+      "steps": [
+        "Adjust the seat so handles are at mid-chest.",
+        "Sit with your back flat on the pad.",
+        "Press the handles to straight arms.",
+        "Return under control."
+      ],
+      "cues": [
+        "Back flat",
+        "Exhale on press",
+        "Elbows at 45°"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Seat too high or low",
+          "fix": "Set handles at mid-chest."
+        },
+        {
+          "mistake": "Shoulders roll forward",
+          "fix": "Keep your back on the pad."
+        },
+        {
+          "mistake": "Letting the weight crash",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you press, inhale as you return.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_band-chest-press",
+      "progressionId": "ex_dumbbell-bench-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, hands at chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Press forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800079,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_machine-row",
+    "explainer": {
+      "summary": "Pulling machine handles to your ribs with your chest supported, building the back.",
+      "steps": [
+        "Adjust the seat so handles are at chest height.",
+        "Rest your chest on the pad.",
+        "Pull the handles to your ribs.",
+        "Return slowly."
+      ],
+      "cues": [
+        "Chest on pad",
+        "Elbows close",
+        "Squeeze shoulder blades"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Chest leaves the pad",
+          "fix": "Keep it pressed in."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Jerking the weight",
+          "fix": "Pull smoothly."
+        }
+      ],
+      "breathing": "Exhale as you row, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-row",
+      "progressionId": "ex_seated-cable-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Chest on pad",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row to ribs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800079,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_machine-shoulder-press",
+    "explainer": {
+      "summary": "Pressing machine handles overhead, a guided shoulder exercise.",
+      "steps": [
+        "Adjust the seat so handles are at shoulder height.",
+        "Sit with your back on the pad.",
+        "Press up to straight arms.",
+        "Lower with control."
+      ],
+      "cues": [
+        "Back on pad",
+        "Smooth reps",
+        "Ribs down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching off the pad",
+          "fix": "Keep your back flat."
+        },
+        {
+          "mistake": "Seat too low",
+          "fix": "Set handles at shoulder height."
+        },
+        {
+          "mistake": "Letting it crash",
+          "fix": "Lower slowly."
+        }
+      ],
+      "breathing": "Exhale as you press, inhale as you lower.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_band-overhead-press",
+      "progressionId": "ex_dumbbell-shoulder-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, handles at shoulders",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Press up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800081,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_marching-in-place",
+    "explainer": {
+      "summary": "Marching on the spot with knees lifted, a gentle way to warm up and raise your heart rate.",
+      "steps": [
+        "Stand tall.",
+        "March on the spot.",
+        "Lift your knees to hip height.",
+        "Swing your arms in time."
+      ],
+      "cues": [
+        "Tall posture",
+        "Knees high",
+        "Steady pace"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back",
+          "fix": "Stand tall over your hips."
+        },
+        {
+          "mistake": "Knees too low",
+          "fix": "Lift them towards hip height."
+        },
+        {
+          "mistake": "Stiff arms",
+          "fix": "Swing them naturally."
+        }
+      ],
+      "breathing": "Breathe steadily; you should be able to talk.",
+      "progressionId": "ex_jog-in-place",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch legs",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800051,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_medicine-ball-chest-pass",
     "explainer": {
       "summary": "An explosive two-handed throw from your chest into a wall, building upper-body power.",
@@ -13839,6 +32683,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_medicine-ball-push-up",
+    "explainer": {
+      "summary": "A push-up with one hand on a medicine ball, working chest and stability.",
+      "steps": [
+        "Place one hand on the floor, the other on a ball.",
+        "Lower with your body straight.",
+        "Press up.",
+        "Roll the ball to the other hand and repeat."
+      ],
+      "cues": [
+        "Grip ball firmly",
+        "Shoulders level",
+        "Control the wobble"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Ball rolls away",
+          "fix": "Grip it firmly and go slower."
+        },
+        {
+          "mistake": "Shallow reps",
+          "fix": "Lower your chest towards the floor."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "safetyNote": "Use a ball that doesn’t roll easily; stop if your wrist hurts.",
+      "regressionId": "ex_staggered-push-up",
+      "progressionId": "ex_gym-ball-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "One hand on ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press, roll ball across",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800071,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_medicine-ball-rotational-throw",
     "explainer": {
       "summary": "A side-on throw that rotates hips and shoulders into a wall, building rotational power.",
@@ -13897,6 +32805,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800018,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_medicine-ball-scoop-toss",
+    "explainer": {
+      "summary": "Throwing a medicine ball forward and up from between your legs, building hip power.",
+      "steps": [
+        "Hold a ball low between your legs.",
+        "Sit into a quarter squat.",
+        "Drive up and throw it forward and up.",
+        "Fetch the ball and repeat."
+      ],
+      "cues": [
+        "Power from hips",
+        "Straight arms",
+        "Clear space"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Throwing with the arms",
+          "fix": "Drive with your hips."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Keep a flat back."
+        },
+        {
+          "mistake": "Throwing indoors",
+          "fix": "Go outside or use a sturdy wall."
+        }
+      ],
+      "breathing": "Exhale sharply on the throw.",
+      "safetyNote": "Check the landing area is clear of people.",
+      "regressionId": "ex_kettlebell-swing",
+      "progressionId": "ex_medicine-ball-rotational-throw",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Ball low, quarter squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Drive and throw",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Ball flies forward",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800073,
       "updatedBy": "admin"
     }
   },
@@ -14088,6 +33060,132 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_narrow-squat",
+    "explainer": {
+      "summary": "A squat with feet close together, putting more work on your quads.",
+      "steps": [
+        "Stand with feet about a fist apart.",
+        "Reach your arms forward.",
+        "Squat as deep as your heels stay down.",
+        "Stand back up."
+      ],
+      "cues": [
+        "Knees travel forward",
+        "Arms forward",
+        "Upright chest"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Heels lift",
+          "fix": "Squat only as deep as heels stay down."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Keep them over your toes."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest up."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_bodyweight-squat",
+      "progressionId": "ex_wide-stance-eccentric-squat-with-pause",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet close, arms forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Deep squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800060,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_neck-tilts",
+    "explainer": {
+      "summary": "Tilting one ear towards your shoulder, gently stretching the side of the neck.",
+      "steps": [
+        "Sit or stand tall, shoulders relaxed.",
+        "Tilt one ear towards your shoulder.",
+        "Hold a few breaths.",
+        "Return to centre and switch."
+      ],
+      "cues": [
+        "Shoulders down",
+        "Slow and gentle",
+        "No head rolls back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shoulder lifts to meet the ear",
+          "fix": "Keep it down."
+        },
+        {
+          "mistake": "Pulling with the hand",
+          "fix": "Let gravity do the work."
+        },
+        {
+          "mistake": "Rolling the head back",
+          "fix": "Return to centre each time."
+        }
+      ],
+      "breathing": "Breathe slowly throughout.",
+      "safetyNote": "Move gently; stop if you feel dizziness, numbness or pain.",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Sitting tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Ear to shoulder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to centre",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800065,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_nordic-curl",
     "explainer": {
       "summary": "A kneeling lower forward against your hamstrings, one of the hardest hamstring strength moves.",
@@ -14217,6 +33315,322 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_oblique-crunch",
+    "explainer": {
+      "summary": "A crunch with both knees dropped to one side, working your obliques.",
+      "steps": [
+        "Lie on your back, knees bent.",
+        "Drop both knees to one side.",
+        "Hands behind your head, crunch your shoulders up.",
+        "Lower slowly; switch sides after the set."
+      ],
+      "cues": [
+        "Short lift",
+        "Elbows wide",
+        "Exhale at the top"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Keep your hands light."
+        },
+        {
+          "mistake": "Knees drift up",
+          "fix": "Keep them resting to the side."
+        },
+        {
+          "mistake": "Lifting too high",
+          "fix": "Keep the lift short and controlled."
+        }
+      ],
+      "breathing": "Exhale as you crunch, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_side-lying-crunch",
+      "progressionId": "ex_gym-ball-oblique-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Knees dropped to side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Shoulders crunch up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower, switch sides",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800045,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_one-arm-push-up",
+    "explainer": {
+      "summary": "A push-up on one arm with feet wide, an advanced chest and core strength move.",
+      "steps": [
+        "Set your feet wide for balance.",
+        "Place one hand under your chest, the other behind your back.",
+        "Lower slowly, hips square.",
+        "Press back up; switch after the set."
+      ],
+      "cues": [
+        "Brace whole body",
+        "Hips square",
+        "Slow and controlled"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist",
+          "fix": "Widen your feet."
+        },
+        {
+          "mistake": "Elbow flares",
+          "fix": "Keep it close to your side."
+        },
+        {
+          "mistake": "Shallow reps",
+          "fix": "Use an incline to get full depth."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "3-0-1",
+      "regressionId": "ex_archer-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet wide, one hand",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800063,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_open-book-rotation",
+    "explainer": {
+      "summary": "Opening the top arm across your body while lying on your side, improving upper back rotation.",
+      "steps": [
+        "Lie on your side, knees bent.",
+        "Hold your arms together in front.",
+        "Open the top arm across to the other side.",
+        "Follow it with your eyes and return."
+      ],
+      "cues": [
+        "Knees together",
+        "Exhale as you open",
+        "Eyes follow hand"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees separate",
+          "fix": "Keep them stacked."
+        },
+        {
+          "mistake": "Forcing the arm down",
+          "fix": "Let it rest where it reaches."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Exhale as you open."
+        }
+      ],
+      "breathing": "Exhale as you open, inhale as you close.",
+      "progressionId": "ex_thread-the-needle",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying on side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Top arm opens",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return to start",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800062,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_overhead-dumbbell-triceps-extension",
+    "explainer": {
+      "summary": "Lowering a dumbbell behind your head and extending, working the triceps.",
+      "steps": [
+        "Hold one dumbbell overhead with both hands.",
+        "Lower it behind your head.",
+        "Keep your elbows pointing forward.",
+        "Extend your arms back up."
+      ],
+      "cues": [
+        "Elbows forward",
+        "Ribs down",
+        "Full stretch"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows flare out",
+          "fix": "Point them forward."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Keep your ribs down."
+        },
+        {
+          "mistake": "Short range",
+          "fix": "Lower until you feel a stretch."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you extend.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_banded-overhead-triceps",
+      "progressionId": "ex_cable-overhead-triceps-extension",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Dumbbell overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower behind head",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Extend up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800073,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_overhead-lunge",
+    "explainer": {
+      "summary": "A lunge with a weight held overhead, working legs, shoulders and core.",
+      "steps": [
+        "Press a dumbbell or plate overhead.",
+        "Lock your arms.",
+        "Step into a lunge, weight over your shoulders.",
+        "Push back to standing; switch after the set."
+      ],
+      "cues": [
+        "Arms locked",
+        "Ribs down",
+        "Slow and steady"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Weight drifts forward",
+          "fix": "Keep it over your shoulders."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Keep your ribs down."
+        },
+        {
+          "mistake": "Elbows bend",
+          "fix": "Lock your arms."
+        }
+      ],
+      "breathing": "Inhale as you lunge, exhale as you push back.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_walking-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Weight overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lunge, weight stacked",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800073,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_overhead-triceps-stretch",
     "explainer": {
       "summary": "Bending your arm behind your head and pushing the elbow, stretching the triceps.",
@@ -14276,6 +33690,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800033,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_pallof-press",
+    "explainer": {
+      "summary": "Pressing a cable handle straight out while resisting its pull, training your core not to twist.",
+      "steps": [
+        "Stand side-on to a pulley at chest height.",
+        "Hold the handle at your chest.",
+        "Press straight out and resist the turn.",
+        "Return; switch sides after the set."
+      ],
+      "cues": [
+        "Hips square",
+        "Brace hard",
+        "Arms straight out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Turning towards the pulley",
+          "fix": "Brace and stay square."
+        },
+        {
+          "mistake": "Standing too close",
+          "fix": "Step out until there’s tension."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Pause with arms out."
+        }
+      ],
+      "breathing": "Exhale as you press out.",
+      "tempo": "1-2-1",
+      "regressionId": "ex_band-pallof-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on, handle at chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Press out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800080,
       "updatedBy": "admin"
     }
   },
@@ -14404,6 +33881,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800031,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_partner-mirror-footwork",
+    "explainer": {
+      "summary": "Copying a partner’s footwork as fast as you can, training reaction and agility.",
+      "steps": [
+        "Face a partner in an athletic stance.",
+        "The leader moves forward, back and sideways.",
+        "Copy every move as fast as you can.",
+        "Swap roles."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Small, quick steps",
+        "Eyes on partner"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Standing tall",
+          "fix": "Stay in your athletic stance."
+        },
+        {
+          "mistake": "Crossing your feet",
+          "fix": "Shuffle, don’t cross."
+        },
+        {
+          "mistake": "Watching the feet",
+          "fix": "Watch your partner’s hips."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "safetyNote": "Clear the space around you first.",
+      "regressionId": "ex_two-step-shuffle",
+      "progressionId": "ex_reactive-fast-feet",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing partner",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Leader moves",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Mirror the move",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800051,
       "updatedBy": "admin"
     }
   },
@@ -14724,6 +34265,195 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_pec-deck-fly",
+    "explainer": {
+      "summary": "Bringing machine arms together in front of you, isolating the chest.",
+      "steps": [
+        "Sit with your back on the pad.",
+        "Place your arms on the handles.",
+        "Bring your arms together in front.",
+        "Open slowly to a stretch."
+      ],
+      "cues": [
+        "Chest up",
+        "Pause when handles meet",
+        "Slow open"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shoulders roll forward",
+          "fix": "Keep your chest up."
+        },
+        {
+          "mistake": "Opening too far",
+          "fix": "Stop at a comfortable stretch."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Open slowly."
+        }
+      ],
+      "breathing": "Exhale as you close, inhale as you open.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-chest-fly",
+      "progressionId": "ex_cable-crossover",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, arms open",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Handles meet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Open slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800080,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_pendlay-row",
+    "explainer": {
+      "summary": "Rowing a barbell explosively from the floor with your back near parallel, building back power.",
+      "steps": [
+        "Hinge until your back is nearly parallel to the floor.",
+        "Grip the bar on the floor.",
+        "Pull it explosively to your lower chest.",
+        "Return it to the floor each rep."
+      ],
+      "cues": [
+        "Back flat and still",
+        "Reset every rep",
+        "Explosive pull"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Back lifts to pull",
+          "fix": "Keep your torso still."
+        },
+        {
+          "mistake": "Bouncing off the floor",
+          "fix": "Reset each rep."
+        },
+        {
+          "mistake": "Rounding",
+          "fix": "Use a lighter weight."
+        }
+      ],
+      "breathing": "Exhale on the pull; breathe in at the floor.",
+      "regressionId": "ex_barbell-bent-over-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hinged, bar on floor",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pull to chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to floor",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800077,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_pendulum-lunge",
+    "explainer": {
+      "summary": "Swinging one leg from a forward lunge straight into a reverse lunge, working legs and balance.",
+      "steps": [
+        "Step forward into a lunge.",
+        "Push back without touching down.",
+        "Swing the same leg back into a reverse lunge.",
+        "Keep swinging; switch legs after the set."
+      ],
+      "cues": [
+        "Standing leg strong",
+        "Smooth swing",
+        "Balance on standing foot"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Touching down between lunges",
+          "fix": "Keep the moving foot off the floor."
+        },
+        {
+          "mistake": "Standing knee locks",
+          "fix": "Keep it soft and bent."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        }
+      ],
+      "breathing": "Exhale as you push out of each lunge.",
+      "regressionId": "ex_forward-lunge",
+      "progressionId": "ex_overhead-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Forward lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Swing through",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Reverse lunge",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800060,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_pigeon-stretch",
     "explainer": {
       "summary": "A floor stretch with one shin across in front that opens the glute and outer hip.",
@@ -14851,6 +34581,196 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_pike-push-up",
+    "explainer": {
+      "summary": "A push-up from a high pike, working the shoulders and triceps.",
+      "steps": [
+        "Start in a high pike, hips up.",
+        "Bend your elbows.",
+        "Lower your head towards the floor.",
+        "Press back up."
+      ],
+      "cues": [
+        "Head in front of hands",
+        "Hips high",
+        "Elbows at 45°"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Walk your feet closer."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them at 45°."
+        },
+        {
+          "mistake": "Shallow reps",
+          "fix": "Lower your head a fist above the floor."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_push-up",
+      "progressionId": "ex_pike-push-up-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hips high",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Head lowers",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800065,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_pike-push-up-hold",
+    "explainer": {
+      "summary": "Holding the bottom of a pike push-up, building shoulder strength.",
+      "steps": [
+        "Get into a pike, hips high.",
+        "Bend your elbows.",
+        "Lower your head towards the floor.",
+        "Hold just above the floor."
+      ],
+      "cues": [
+        "Elbows at 45°",
+        "Hips high",
+        "Head between hands"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Walk your feet closer."
+        },
+        {
+          "mistake": "Head touches down",
+          "fix": "Hold just above the floor."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_pike-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Pike",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower head",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800065,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_pistol-squat",
+    "explainer": {
+      "summary": "A full squat on one leg with the other leg out in front, building strength and balance.",
+      "steps": [
+        "Stand on one leg.",
+        "Hold the other leg straight in front.",
+        "Squat as low as you can with control.",
+        "Stand back up; switch after the set."
+      ],
+      "cues": [
+        "Arms forward",
+        "Heel down",
+        "Knee over toes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Heel lifts",
+          "fix": "Squat less deep or raise your heel slightly."
+        },
+        {
+          "mistake": "Knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Dropping at the bottom",
+          "fix": "Lower slowly to a box if needed."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "tempo": "3-0-1",
+      "regressionId": "ex_single-leg-squat-to-bench",
+      "progressionId": "ex_dumbbell-pistol-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On one leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat low, leg out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand back up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800060,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_plank",
     "explainer": {
       "summary": "A forearm hold in one straight line that builds core strength and endurance.",
@@ -14915,6 +34835,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_plank-reach-out",
+    "explainer": {
+      "summary": "Reaching each hand far forward from a high plank, challenging core stability.",
+      "steps": [
+        "Start in a high plank, feet wide.",
+        "Reach one hand far forward and tap the floor.",
+        "Return it under your shoulder.",
+        "Alternate hands."
+      ],
+      "cues": [
+        "Hips still",
+        "Long reach",
+        "Slow tempo"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips rock side to side",
+          "fix": "Widen your feet."
+        },
+        {
+          "mistake": "Lower back sags",
+          "fix": "Brace your core before each reach."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Pause on each tap."
+        }
+      ],
+      "breathing": "Exhale as you reach, inhale as you return.",
+      "regressionId": "ex_plank-shoulder-tap",
+      "progressionId": "ex_jumping-side-plank-reach",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank, feet wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One hand reaches forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hand back, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800045,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_plank-shoulder-tap",
     "explainer": {
       "summary": "A high plank where you tap each shoulder in turn, training your core to resist rotation.",
@@ -14974,6 +34957,132 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800002,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_plank-to-downward-dog",
+    "explainer": {
+      "summary": "Flowing from a high plank into downward dog and back, working core and shoulders while stretching your legs.",
+      "steps": [
+        "Start in a high plank.",
+        "Push your hips up and back into downward dog.",
+        "Press your chest towards your thighs.",
+        "Flow back to the plank."
+      ],
+      "cues": [
+        "Hips drive back",
+        "Heels reach down",
+        "Smooth flow"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the arms",
+          "fix": "Keep your arms straight."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Push your chest towards your thighs."
+        },
+        {
+          "mistake": "Rushing the flow",
+          "fix": "Pause for a breath in each position."
+        }
+      ],
+      "breathing": "Exhale into downward dog, inhale into plank.",
+      "regressionId": "ex_downward-dog",
+      "progressionId": "ex_jumping-plank-pike",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips up and back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to plank",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800045,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_plank-with-alternating-knee-drives",
+    "explainer": {
+      "summary": "Driving one knee at a time towards your chest from a high plank, working abs and hip flexors.",
+      "steps": [
+        "Start in a high plank.",
+        "Drive one knee towards your chest.",
+        "Return the foot to the floor.",
+        "Alternate at a steady pace."
+      ],
+      "cues": [
+        "Hips level and low",
+        "Shoulders over wrists",
+        "Steady rhythm"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips pike up",
+          "fix": "Keep them in line with your shoulders."
+        },
+        {
+          "mistake": "Shoulders drift back",
+          "fix": "Keep them over your wrists."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Keep each drive controlled."
+        }
+      ],
+      "breathing": "Exhale as each knee drives in.",
+      "regressionId": "ex_plank",
+      "progressionId": "ex_plank-with-knee-to-elbow",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee drives in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Foot back, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800045,
       "updatedBy": "admin"
     }
   },
@@ -15104,6 +35213,260 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_plank-with-knee-to-elbow",
+    "explainer": {
+      "summary": "Bringing one knee under your body to the opposite elbow from a plank, working obliques and abs.",
+      "steps": [
+        "Start in a high plank.",
+        "Bring one knee towards the opposite elbow.",
+        "Round your upper back a little.",
+        "Return and switch sides."
+      ],
+      "cues": [
+        "Knee crosses under",
+        "Hips level",
+        "Exhale in"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips swing out",
+          "fix": "Keep your hips square."
+        },
+        {
+          "mistake": "Shoulders drift back",
+          "fix": "Keep them over your wrists."
+        },
+        {
+          "mistake": "Knee stays low",
+          "fix": "Drive it up towards the elbow."
+        }
+      ],
+      "breathing": "Exhale as the knee crosses, inhale as you return.",
+      "regressionId": "ex_plank-with-alternating-knee-drives",
+      "progressionId": "ex_cross-body-mountain-climber",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee to opposite elbow",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back, switch sides",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800045,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_plank-with-leg-raise",
+    "explainer": {
+      "summary": "A forearm plank lifting one straight leg at a time, working core and glutes.",
+      "steps": [
+        "Start in a forearm plank.",
+        "Lift one straight leg a little.",
+        "Hold briefly, then lower.",
+        "Alternate legs."
+      ],
+      "cues": [
+        "Hips level",
+        "Small lift",
+        "Squeeze the glute"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist",
+          "fix": "Lift only as high as your hips stay square."
+        },
+        {
+          "mistake": "Lower back arches",
+          "fix": "Keep the lift small."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Hold each lift for a second."
+        }
+      ],
+      "breathing": "Exhale as you lift, inhale as you lower.",
+      "tempo": "1-1-1",
+      "regressionId": "ex_plank",
+      "progressionId": "ex_single-leg-plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Forearm plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One leg lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800045,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_plate-front-raise",
+    "explainer": {
+      "summary": "Raising a plate to eye level with nearly straight arms, working the front shoulders.",
+      "steps": [
+        "Hold a plate at the sides with both hands.",
+        "Keep your arms nearly straight.",
+        "Raise it to eye level.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Brace abs",
+        "Control descent",
+        "No swinging"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Swinging",
+          "fix": "Use a lighter plate."
+        },
+        {
+          "mistake": "Leaning back",
+          "fix": "Stand tall."
+        },
+        {
+          "mistake": "Raising too high",
+          "fix": "Stop at eye level."
+        }
+      ],
+      "breathing": "Exhale as you raise, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-front-raise",
+      "progressionId": "ex_front-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Plate at thighs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Raise to eye level",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800078,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_plate-pinch-hold",
+    "explainer": {
+      "summary": "Pinching two plates together and holding, building grip strength.",
+      "steps": [
+        "Pinch two plates together, smooth sides out.",
+        "Lift and hold at your side.",
+        "Stand tall.",
+        "Switch hands if needed."
+      ],
+      "cues": [
+        "Thumb pushes hard",
+        "Stand tall",
+        "Fingers straight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Plates slip",
+          "fix": "Use lighter plates."
+        },
+        {
+          "mistake": "Leaning away",
+          "fix": "Stand tall."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "safetyNote": "Hold the plates over a clear floor, away from your feet.",
+      "regressionId": "ex_farmer-carry",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Plates pinched",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lift to side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800077,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_plyo-push-up",
     "explainer": {
       "summary": "An explosive push-up where your hands leave the floor, building upper-body power and speed.",
@@ -15228,6 +35591,133 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800020,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_power-skip",
+    "explainer": {
+      "summary": "Skipping for height by driving one knee up hard, building leg power.",
+      "steps": [
+        "Skip forward.",
+        "Drive one knee up hard.",
+        "Push off the other foot for height.",
+        "Swing the opposite arm up and alternate."
+      ],
+      "cues": [
+        "Drive the knee",
+        "Big arm swing",
+        "Land on balls of feet"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Skipping for distance",
+          "fix": "Aim for height, not distance."
+        },
+        {
+          "mistake": "Small arm swing",
+          "fix": "Drive your arm up to head height."
+        },
+        {
+          "mistake": "Landing flat-footed",
+          "fix": "Land on the balls of your feet."
+        }
+      ],
+      "breathing": "Exhale on each push-off.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "progressionId": "ex_alternating-bounds",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Skip start",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee drives, push up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land and switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800051,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_preacher-curl",
+    "explainer": {
+      "summary": "Curling a bar with your upper arms on an angled pad, isolating the biceps.",
+      "steps": [
+        "Rest your upper arms on the pad.",
+        "Hold the bar, arms nearly straight.",
+        "Curl it up.",
+        "Lower slowly until arms are nearly straight."
+      ],
+      "cues": [
+        "Armpits to pad",
+        "Control the bottom",
+        "Upper arms still"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Dropping to straight arms",
+          "fix": "Stop just short of straight."
+        },
+        {
+          "mistake": "Lifting off the pad",
+          "fix": "Keep your arms on it."
+        },
+        {
+          "mistake": "Weight too heavy",
+          "fix": "Go lighter than a standing curl."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you lower.",
+      "tempo": "1-1-3",
+      "safetyNote": "Control the bottom; don’t let your elbows snap straight.",
+      "regressionId": "ex_barbell-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arms on pad",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Curl up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800077,
       "updatedBy": "admin"
     }
   },
@@ -15866,6 +36356,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_prone-quad-stretch",
+    "explainer": {
+      "summary": "Lying face down and pulling one heel towards your glutes, stretching the front of your thigh.",
+      "steps": [
+        "Lie face down.",
+        "Bend one knee.",
+        "Hold the foot and pull the heel towards your glutes.",
+        "Hold, then switch legs."
+      ],
+      "cues": [
+        "Hips on floor",
+        "Knees together",
+        "Gentle pull"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips lift",
+          "fix": "Press them into the floor."
+        },
+        {
+          "mistake": "Knee drifts out",
+          "fix": "Keep your knees together."
+        },
+        {
+          "mistake": "Yanking the foot",
+          "fix": "Pull gently."
+        }
+      ],
+      "breathing": "Breathe slowly; ease in on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_side-lying-quad-stretch",
+      "progressionId": "ex_prone-pnf-quad-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying face down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hold the foot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Heel to glute",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800060,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_prone-reverse-fly",
     "explainer": {
       "summary": "Lifting your arms out to the sides while lying face down, strengthening the upper back and rear shoulders.",
@@ -15991,6 +36545,448 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_prone-y-raise",
+    "explainer": {
+      "summary": "Lifting your arms in a Y while lying face down, building the upper back and shoulders.",
+      "steps": [
+        "Lie face down.",
+        "Reach your arms overhead in a Y, thumbs up.",
+        "Lift your arms off the floor.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Shoulder blades down",
+        "Small range fine",
+        "Thumbs up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Lifting the head",
+          "fix": "Look at the floor."
+        },
+        {
+          "mistake": "Bending the elbows",
+          "fix": "Keep your arms straight."
+        }
+      ],
+      "breathing": "Exhale as you lift, inhale as you lower.",
+      "tempo": "1-2-2",
+      "regressionId": "ex_t-raise-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying face down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arms lift in Y",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800065,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_pseudo-planche-push-up",
+    "explainer": {
+      "summary": "A push-up with shoulders leaning well past the hands, building shoulders and straight-arm strength.",
+      "steps": [
+        "Place your hands by your hips, fingers out.",
+        "Lean your shoulders forward past your hands.",
+        "Keep that lean as you lower.",
+        "Press back up."
+      ],
+      "cues": [
+        "Lean throughout",
+        "Spread shoulder blades",
+        "Squeeze glutes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Losing the lean",
+          "fix": "Keep your shoulders ahead of your hands."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Leaning too far too soon",
+          "fix": "Start with a small lean."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "safetyNote": "Build up slowly; stop if your wrists or elbows hurt.",
+      "regressionId": "ex_shoulder-plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands by hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lean forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower and press",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800065,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_pull-apart-hold",
+    "explainer": {
+      "summary": "Holding a band pulled apart at your chest, building rear shoulder and upper back endurance.",
+      "steps": [
+        "Hold a band in front at shoulder height.",
+        "Keep your arms straight.",
+        "Pull it apart until it touches your chest.",
+        "Hold, squeezing your shoulder blades."
+      ],
+      "cues": [
+        "Arms straight",
+        "Ribs down",
+        "Shoulders away from ears"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Keep your ribs down."
+        },
+        {
+          "mistake": "Arms drop",
+          "fix": "Keep the band at shoulder height."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_band-pull-apart",
+      "progressionId": "ex_t-raise-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band at shoulder height",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pull apart",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800066,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_pull-up",
+    "explainer": {
+      "summary": "Pulling your chest towards a bar with palms facing away, building the back.",
+      "steps": [
+        "Hang with an overhand grip, shoulder-width.",
+        "Pull your shoulders down first.",
+        "Pull your chest towards the bar.",
+        "Lower to a full hang."
+      ],
+      "cues": [
+        "Shoulders down first",
+        "Lead with chest",
+        "Legs still"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Half reps",
+          "fix": "Lower to a full hang each rep."
+        },
+        {
+          "mistake": "Kipping",
+          "fix": "Keep your legs still."
+        },
+        {
+          "mistake": "Shrugging at the top",
+          "fix": "Keep shoulders away from ears."
+        }
+      ],
+      "breathing": "Exhale as you pull, inhale as you lower.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_band-assisted-pull-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hanging, palms away",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest to bar",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower to hang",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800090,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_pulse-crunch",
+    "explainer": {
+      "summary": "Small, quick pulses at the top of a crunch, keeping constant tension on your abs.",
+      "steps": [
+        "Lie on your back, knees bent.",
+        "Crunch up to the top.",
+        "Pulse a few centimetres up and down.",
+        "Lower only at the end of the set."
+      ],
+      "cues": [
+        "Small range",
+        "Steady rhythm",
+        "Chin off chest"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Dropping between pulses",
+          "fix": "Stay up for the whole set."
+        },
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Keep your hands light."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe in short, steady breaths."
+        }
+      ],
+      "breathing": "Exhale on each pulse up.",
+      "regressionId": "ex_crunch-hold",
+      "progressionId": "ex_long-arm-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Crunched up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Small pulses",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower at the end",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800045,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_pulse-lunge",
+    "explainer": {
+      "summary": "Small pulses at the bottom of a lunge, keeping your legs working the whole time.",
+      "steps": [
+        "Stand in a split stance.",
+        "Lower to the bottom of a lunge.",
+        "Rise a few centimetres and sink back down.",
+        "Keep pulsing; switch legs after the set."
+      ],
+      "cues": [
+        "Stay low",
+        "Small range",
+        "Steady breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Standing up",
+          "fix": "Stay low the whole set."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest tall."
+        }
+      ],
+      "breathing": "Breathe steadily throughout.",
+      "regressionId": "ex_split-squat",
+      "progressionId": "ex_lunge-to-back-kick",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Split stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bottom of lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Small pulses",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800060,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_pulse-squat",
+    "explainer": {
+      "summary": "Small pulses at the bottom of a squat, keeping constant tension on your legs.",
+      "steps": [
+        "Squat to just below parallel.",
+        "Rise a few centimetres.",
+        "Sink back down.",
+        "Keep pulsing without standing up."
+      ],
+      "cues": [
+        "Stay low",
+        "Weight in heels",
+        "Steady breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Standing up between pulses",
+          "fix": "Stay low."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out over your toes."
+        },
+        {
+          "mistake": "Heels lift",
+          "fix": "Keep weight in your heels."
+        }
+      ],
+      "breathing": "Breathe steadily throughout.",
+      "regressionId": "ex_squat-hold",
+      "progressionId": "ex_jumping-squat-pulse",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Low squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Small pulse up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Sink back down",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800060,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_push-up",
     "explainer": {
       "summary": "A bodyweight press from a high plank that builds chest, triceps and shoulder strength.",
@@ -16056,6 +37052,700 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_quad-roll",
+    "explainer": {
+      "summary": "Rolling the front of your thighs on a foam roller to ease tight quads.",
+      "steps": [
+        "Lie face down on your forearms.",
+        "Place the roller under your thighs.",
+        "Roll slowly from above your knees to your hips.",
+        "Turn slightly in and out to reach the sides."
+      ],
+      "cues": [
+        "Slow rolls",
+        "Pause on tight spots",
+        "Forearms support"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rolling fast",
+          "fix": "Move 2–3 cm per second."
+        },
+        {
+          "mistake": "Rolling on the kneecap",
+          "fix": "Start above the knee."
+        },
+        {
+          "mistake": "Sagging the back",
+          "fix": "Brace your core."
+        }
+      ],
+      "breathing": "Breathe slowly; relax on each exhale.",
+      "safetyNote": "Use gentle pressure; avoid bones and stop if you feel sharp pain.",
+      "regressionId": "ex_standing-quad-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Face down, roller under thighs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Roll slowly",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Turn to the sides",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800094,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_quick-backward-steps",
+    "explainer": {
+      "summary": "Backpedalling with quick small steps, building foot speed and control moving backwards.",
+      "steps": [
+        "Stand in an athletic stance.",
+        "Backpedal with quick, small steps.",
+        "Stay low and look forward.",
+        "Stop, then walk back to the start."
+      ],
+      "cues": [
+        "Stay low",
+        "Small, quick steps",
+        "Weight on balls of feet"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back",
+          "fix": "Keep your chest slightly forward."
+        },
+        {
+          "mistake": "Big steps",
+          "fix": "Keep steps short."
+        },
+        {
+          "mistake": "Not checking the space",
+          "fix": "Look behind you before you start."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_quick-forward-steps",
+      "progressionId": "ex_quick-scissor-steps",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Athletic stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Backpedal quickly",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stop low",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800051,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_quick-crossover-steps",
+    "explainer": {
+      "summary": "Crossing the trail foot quickly in front and behind, building hip mobility and agility.",
+      "steps": [
+        "Stand side-on.",
+        "Cross the trail foot quickly in front.",
+        "Then cross it behind.",
+        "Change direction every few steps."
+      ],
+      "cues": [
+        "Hips turn",
+        "Quick feet",
+        "Shoulders face forward"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Turning the shoulders",
+          "fix": "Let only your hips turn."
+        },
+        {
+          "mistake": "Slow feet",
+          "fix": "Keep contacts short."
+        },
+        {
+          "mistake": "Tripping on the cross",
+          "fix": "Start slowly and build speed."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_quick-forward-steps",
+      "progressionId": "ex_carioca",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Cross in front",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Cross behind",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800051,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_quick-feet-around-cones",
+    "explainer": {
+      "summary": "Moving around a small square of markers with quick steps, building agility and direction changes.",
+      "steps": [
+        "Place four markers in a small square.",
+        "Move around them with quick, small steps.",
+        "Change direction at each marker.",
+        "Reverse direction each round."
+      ],
+      "cues": [
+        "Small, quick steps",
+        "Stay low at turns",
+        "Arms pump"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Wide turns",
+          "fix": "Turn tight around each marker."
+        },
+        {
+          "mistake": "Standing up",
+          "fix": "Stay low as you change direction."
+        },
+        {
+          "mistake": "Slowing at turns",
+          "fix": "Keep your feet fast through them."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_fast-feet",
+      "progressionId": "ex_box-drill",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Square of markers",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Quick steps around",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Change direction",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800051,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_quick-feet-to-sprint",
+    "explainer": {
+      "summary": "Fast feet on the spot, then a short sprint, building reaction and acceleration.",
+      "steps": [
+        "Do fast feet on the spot.",
+        "On your signal, sprint 5–10 m forward.",
+        "Slow down gradually.",
+        "Walk back and repeat."
+      ],
+      "cues": [
+        "Fast feet first",
+        "Explode forward",
+        "Lean into the sprint"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Standing up to sprint",
+          "fix": "Lean forward as you go."
+        },
+        {
+          "mistake": "Stopping suddenly",
+          "fix": "Slow down over a few steps."
+        },
+        {
+          "mistake": "Short rests",
+          "fix": "Walk back fully before repeating."
+        }
+      ],
+      "breathing": "Breathe freely; recover on the walk back.",
+      "regressionId": "ex_fast-feet",
+      "progressionId": "ex_sprint-intervals",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Fast feet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Explode forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Sprint",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800051,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_quick-feet-with-direction-changes",
+    "explainer": {
+      "summary": "Fast feet on the spot while turning 90° every couple of seconds, building agility.",
+      "steps": [
+        "Do fast feet on the spot.",
+        "Every couple of seconds turn 90°.",
+        "Keep your feet moving through the turn.",
+        "Turn both ways."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Small, quick steps",
+        "Turn with your hips"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Feet stop on the turn",
+          "fix": "Keep them moving."
+        },
+        {
+          "mistake": "Standing tall",
+          "fix": "Stay in a quarter squat."
+        },
+        {
+          "mistake": "Turning one way only",
+          "fix": "Alternate directions."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_fast-feet",
+      "progressionId": "ex_reactive-fast-feet",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Fast feet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn 90°",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Keep going",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800051,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_quick-forward-steps",
+    "explainer": {
+      "summary": "A few quick small steps forward, building foot speed and acceleration.",
+      "steps": [
+        "Stand in an athletic stance.",
+        "Step quickly forward a few small steps.",
+        "Stop under control.",
+        "Walk back and repeat."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Small, quick steps",
+        "Arms pump"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Big steps",
+          "fix": "Keep steps short and fast."
+        },
+        {
+          "mistake": "Upright stance",
+          "fix": "Lean slightly forward."
+        },
+        {
+          "mistake": "Heavy feet",
+          "fix": "Stay light on your toes."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_jog-in-place",
+      "progressionId": "ex_quick-scissor-steps",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Athletic stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Quick steps forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stop and reset",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800051,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_quick-scissor-steps",
+    "explainer": {
+      "summary": "Switching your feet front and back as fast as possible, building foot speed.",
+      "steps": [
+        "Stand in a short split stance.",
+        "Switch your feet front and back.",
+        "Go as fast as you can.",
+        "Stay light and low."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Short stance",
+        "Arms pump"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Stance too long",
+          "fix": "Keep your feet close."
+        },
+        {
+          "mistake": "Heavy feet",
+          "fix": "Stay on the balls of your feet."
+        },
+        {
+          "mistake": "Upright body",
+          "fix": "Stay slightly low."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_quick-forward-steps",
+      "progressionId": "ex_scissor-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Short split stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Feet switch fast",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Keep switching",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800052,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_reactive-box-jumps",
+    "explainer": {
+      "summary": "Jumping onto a box, stepping down and rebounding straight back up, building reactive power.",
+      "steps": [
+        "Stand facing a low box.",
+        "Jump onto it.",
+        "Step down.",
+        "Rebound straight back onto it."
+      ],
+      "cues": [
+        "Short contact",
+        "Land softly",
+        "Knees over toes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pausing at the bottom",
+          "fix": "Rebound straight away."
+        },
+        {
+          "mistake": "Box too high",
+          "fix": "Use a low box."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        }
+      ],
+      "breathing": "Exhale on each jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_box-jump",
+      "progressionId": "ex_depth-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump on",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Step down, rebound",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800092,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_reactive-fast-feet",
+    "explainer": {
+      "summary": "Fast feet on the spot, then a sprint, shuffle or turn on a cue, training reaction speed.",
+      "steps": [
+        "Do fast feet on the spot.",
+        "On a cue, sprint, shuffle or turn.",
+        "Return to fast feet.",
+        "Wait for the next cue."
+      ],
+      "cues": [
+        "Feet never stop",
+        "React fast",
+        "Stay low"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Guessing the cue",
+          "fix": "Wait until you hear it."
+        },
+        {
+          "mistake": "Standing tall",
+          "fix": "Stay in a quarter squat."
+        },
+        {
+          "mistake": "Slow return",
+          "fix": "Get straight back to fast feet."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_fast-feet",
+      "progressionId": "ex_partner-mirror-footwork",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Fast feet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Cue: move",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to fast feet",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800052,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_reactive-hurdle-hops",
+    "explainer": {
+      "summary": "Hopping over a row of low hurdles with very short ground contact, building reactive power.",
+      "steps": [
+        "Set a row of low hurdles or cones.",
+        "Hop over the first with both feet.",
+        "Bounce straight over the next.",
+        "Keep contacts short."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Quick contacts"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pausing between hurdles",
+          "fix": "Bounce straight into the next hop."
+        },
+        {
+          "mistake": "Hurdles too high",
+          "fix": "Start with low cones."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Keep them over your middle toes."
+        }
+      ],
+      "breathing": "Exhale on each hop.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_hurdle-jumps",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "In front of hurdles",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hop over",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Bounce to the next",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800053,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_rear-delt-fly",
     "explainer": {
       "summary": "Raising dumbbells out to the sides while bent over, strengthening the rear shoulders.",
@@ -16116,6 +37806,68 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800041,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_reclined-bound-angle-pose",
+    "explainer": {
+      "summary": "Lying with soles together and knees falling open, a relaxing inner thigh and hip stretch.",
+      "steps": [
+        "Lie on your back.",
+        "Bring the soles of your feet together.",
+        "Let your knees fall open.",
+        "Rest your arms and relax."
+      ],
+      "cues": [
+        "Let gravity work",
+        "Cushions under knees",
+        "Slow breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pushing the knees down",
+          "fix": "Let them fall on their own."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Let your lower back rest."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe slowly."
+        }
+      ],
+      "breathing": "Breathe slowly into your belly.",
+      "progressionId": "ex_butterfly-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying on back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Soles together",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Knees fall open",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800055,
       "updatedBy": "admin"
     }
   },
@@ -16310,6 +38062,134 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_renegade-row",
+    "explainer": {
+      "summary": "Rowing dumbbells one at a time from a high plank, working back and core.",
+      "steps": [
+        "Get into a high plank on two dumbbells.",
+        "Set your feet wide.",
+        "Row one dumbbell to your ribs, hips square.",
+        "Lower and switch sides."
+      ],
+      "cues": [
+        "Feet wide",
+        "Hips don’t twist",
+        "Elbow close"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist",
+          "fix": "Widen your feet and use lighter weights."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Dropping the dumbbell",
+          "fix": "Lower it under control."
+        }
+      ],
+      "breathing": "Exhale as you row, inhale as you lower.",
+      "safetyNote": "Use dumbbells with flat sides so they don’t roll.",
+      "regressionId": "ex_dumbbell-row",
+      "progressionId": "ex_kettlebell-renegade-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Plank on dumbbells",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row one side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800071,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_reverse-barbell-curl",
+    "explainer": {
+      "summary": "Curling a barbell with palms down, working forearms and biceps.",
+      "steps": [
+        "Hold the bar with palms down.",
+        "Keep your elbows still.",
+        "Curl it to your shoulders.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Wrists straight",
+        "Elbows still",
+        "Slow down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Wrists bend",
+          "fix": "Keep them in line with your forearms."
+        },
+        {
+          "mistake": "Swinging",
+          "fix": "Use a lighter weight."
+        },
+        {
+          "mistake": "Elbows drift forward",
+          "fix": "Pin them to your sides."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_hammer-curl",
+      "progressionId": "ex_dumbbell-zottman-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Palms down, bar low",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Curl up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800077,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_reverse-crunch",
     "explainer": {
       "summary": "A crunch that curls your hips toward your chest, working the lower part of your abs.",
@@ -16436,6 +38316,131 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_reverse-lunge-with-knee-drive",
+    "explainer": {
+      "summary": "A reverse lunge that drives the back knee up to balance, working legs and balance.",
+      "steps": [
+        "Step back into a reverse lunge.",
+        "Drive up through the front leg.",
+        "Bring the back knee to hip height.",
+        "Balance for a moment; step back again."
+      ],
+      "cues": [
+        "Tall at the top",
+        "Drive knee high",
+        "Stay balanced"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Wobbling at the top",
+          "fix": "Fix your eyes on one point."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Leaning back",
+          "fix": "Stay tall at the top."
+        }
+      ],
+      "breathing": "Exhale as you drive up.",
+      "regressionId": "ex_reverse-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Reverse lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Drive up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Knee high, balance",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800060,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_reverse-lunge-with-twist",
+    "explainer": {
+      "summary": "A reverse lunge with a turn over the front leg, working legs and obliques.",
+      "steps": [
+        "Step back into a reverse lunge.",
+        "Turn your chest over the front leg.",
+        "Return to centre.",
+        "Step forward to standing; switch legs."
+      ],
+      "cues": [
+        "Knee over ankle",
+        "Slow twist",
+        "Upright torso"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee moves with the twist",
+          "fix": "Keep it still."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest tall."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Pause in the twist."
+        }
+      ],
+      "breathing": "Exhale as you twist.",
+      "regressionId": "ex_reverse-lunge",
+      "progressionId": "ex_banded-reverse-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Reverse lunge",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn over front leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Step to standing",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800060,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_reverse-plank",
     "explainer": {
       "summary": "A face-up plank on straight arms that strengthens your glutes, lower back and shoulders.",
@@ -16495,6 +38500,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800003,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_reverse-tabletop",
+    "explainer": {
+      "summary": "Lifting your hips into a flat tabletop with hands behind you, working glutes, back of legs and shoulders.",
+      "steps": [
+        "Sit with knees bent, hands behind you.",
+        "Point your fingers towards your feet.",
+        "Lift your hips until your body is flat.",
+        "Hold, then lower."
+      ],
+      "cues": [
+        "Knees over ankles",
+        "Squeeze glutes",
+        "Chest open"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Head drops back",
+          "fix": "Look up or slightly forward."
+        },
+        {
+          "mistake": "Shoulders shrug",
+          "fix": "Push the floor away."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "safetyNote": "Stop if your wrists or shoulders hurt.",
+      "regressionId": "ex_glute-bridge",
+      "progressionId": "ex_reverse-plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, hands behind",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips lift flat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800055,
       "updatedBy": "admin"
     }
   },
@@ -16562,6 +38631,129 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_row-hold",
+    "explainer": {
+      "summary": "Holding the top of a bent-over row, building back endurance.",
+      "steps": [
+        "Hold a dumbbell in each hand.",
+        "Hinge forward with a flat back.",
+        "Row your elbows back to your ribs.",
+        "Hold, squeezing your shoulder blades."
+      ],
+      "cues": [
+        "Flat back",
+        "Elbows close",
+        "Squeeze shoulder blades"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Hinge less far."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Standing up during the hold",
+          "fix": "Keep the hinge."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "progressionId": "ex_barbell-bent-over-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hinged, arms hanging",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row to ribs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800071,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_rowing-machine-intervals",
+    "explainer": {
+      "summary": "Rowing hard on a rowing machine in intervals, working legs, back and fitness.",
+      "steps": [
+        "Strap your feet in and grab the handle.",
+        "Push with your legs, lean back, then pull your arms.",
+        "Return arms, body, then legs.",
+        "Row hard until time is up."
+      ],
+      "cues": [
+        "Legs, body, arms",
+        "Smooth recovery",
+        "Flat back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling with arms first",
+          "fix": "Push with your legs first."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Sit tall."
+        },
+        {
+          "mistake": "Rushing back",
+          "fix": "Recover slowly."
+        }
+      ],
+      "breathing": "Exhale on each drive, inhale on the recovery.",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "At the catch",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Legs drive, arms pull",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return to catch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800080,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_runners-hamstring-glide",
     "explainer": {
       "summary": "A kneeling glide back and forth between a hamstring stretch and a low lunge.",
@@ -16624,6 +38816,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_running-in-place",
+    "explainer": {
+      "summary": "Running on the spot with soft landings, an easy warm-up or cardio move.",
+      "steps": [
+        "Stand tall.",
+        "Run on the spot, landing softly.",
+        "Swing your arms naturally.",
+        "Pick up the pace as you warm up."
+      ],
+      "cues": [
+        "Light feet",
+        "Tall posture",
+        "Relaxed shoulders"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Stomping",
+          "fix": "Land on the balls of your feet."
+        },
+        {
+          "mistake": "Hunched shoulders",
+          "fix": "Relax them down."
+        },
+        {
+          "mistake": "Starting too fast",
+          "fix": "Build the pace slowly."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "regressionId": "ex_marching-in-place",
+      "progressionId": "ex_high-knees",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Running on the spot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Pick up pace",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800052,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_russian-twist",
     "explainer": {
       "summary": "A seated twist with a medicine ball that works your obliques and builds rotational control.",
@@ -16682,6 +38937,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800003,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_scapular-pull-up",
+    "explainer": {
+      "summary": "Pulling your shoulder blades down while hanging, building the first part of a pull-up.",
+      "steps": [
+        "Hang with straight arms.",
+        "Pull your shoulder blades down and together.",
+        "Keep your elbows straight.",
+        "Relax back to a hang."
+      ],
+      "cues": [
+        "Arms straight",
+        "Small movement",
+        "Slow and controlled"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the elbows",
+          "fix": "Keep your arms straight."
+        },
+        {
+          "mistake": "Swinging",
+          "fix": "Move slowly."
+        },
+        {
+          "mistake": "Relaxing at the bottom too fast",
+          "fix": "Lower with control."
+        }
+      ],
+      "breathing": "Exhale as you pull down, inhale as you relax.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_dead-hang",
+      "progressionId": "ex_band-assisted-pull-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Dead hang",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Shoulder blades pull down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Relax back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800090,
       "updatedBy": "admin"
     }
   },
@@ -17058,6 +39377,134 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800030,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_seated-cable-row",
+    "explainer": {
+      "summary": "Rowing a cable handle to your stomach while sitting tall, building the back.",
+      "steps": [
+        "Sit tall, feet on the platform, knees soft.",
+        "Hold the handle with straight arms.",
+        "Pull it to your stomach.",
+        "Return until your arms are straight."
+      ],
+      "cues": [
+        "Chest proud",
+        "Squeeze shoulder blades",
+        "Torso still"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rocking back and forth",
+          "fix": "Keep your torso still."
+        },
+        {
+          "mistake": "Rounding forward",
+          "fix": "Sit tall throughout."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        }
+      ],
+      "breathing": "Exhale as you row, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-seated-row",
+      "progressionId": "ex_barbell-bent-over-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, arms straight",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row to stomach",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800079,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_seated-calf-raise",
+    "explainer": {
+      "summary": "Raising your heels with a pad on your thighs, working the calves.",
+      "steps": [
+        "Sit with the pad on your thighs.",
+        "Place the balls of your feet on the platform.",
+        "Raise your heels high.",
+        "Lower to a stretch."
+      ],
+      "cues": [
+        "Pause at top",
+        "Control the bottom",
+        "Full range"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bouncing",
+          "fix": "Pause at the bottom."
+        },
+        {
+          "mistake": "Half reps",
+          "fix": "Go fully up and down."
+        },
+        {
+          "mistake": "Rolling outward",
+          "fix": "Keep weight over your big toes."
+        }
+      ],
+      "breathing": "Exhale as you rise, inhale as you lower.",
+      "tempo": "2-1-1",
+      "regressionId": "ex_standing-calf-raise",
+      "progressionId": "ex_single-leg-calf-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, pad on thighs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Heels rise",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower to stretch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800079,
       "updatedBy": "admin"
     }
   },
@@ -17440,6 +39887,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_seated-spinal-twist",
+    "explainer": {
+      "summary": "Sitting tall and turning towards a bent knee, stretching your back and hips.",
+      "steps": [
+        "Sit with one leg straight.",
+        "Cross the other foot over it.",
+        "Hug the bent knee and sit tall.",
+        "Turn your chest towards the knee; hold, then switch."
+      ],
+      "cues": [
+        "Grow tall first",
+        "Turn from the ribs",
+        "Both sit bones down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Slumping",
+          "fix": "Sit on a cushion and lengthen your spine."
+        },
+        {
+          "mistake": "Cranking the neck",
+          "fix": "Turn your chest, then your head."
+        },
+        {
+          "mistake": "Forcing the twist",
+          "fix": "Ease in a little on each exhale."
+        }
+      ],
+      "breathing": "Inhale to grow tall, exhale to turn.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_supine-twist",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, foot crossed over",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hug knee, sit tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Turn and hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800046,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_seated-straddle-fold-with-twist",
     "explainer": {
       "summary": "A seated straddle fold with a twist toward each foot, stretching inner thighs, hamstrings and sides.",
@@ -17758,6 +40268,131 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_seated-wrist-stretch",
+    "explainer": {
+      "summary": "Leaning away from your hands with fingers pointing back, stretching the forearms and wrists.",
+      "steps": [
+        "Sit with hands on the floor behind you.",
+        "Point your fingers back towards you.",
+        "Lean your hips away from your hands.",
+        "Hold, palms flat."
+      ],
+      "cues": [
+        "Palms flat",
+        "Small lean",
+        "Shoulders down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Palms lift",
+          "fix": "Lean less."
+        },
+        {
+          "mistake": "Leaning too far",
+          "fix": "Start small."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        }
+      ],
+      "breathing": "Breathe slowly throughout.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_wrist-flexor-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands behind, fingers back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lean away",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800064,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_shadow-boxing",
+    "explainer": {
+      "summary": "Throwing punches into the air while moving on your feet, working shoulders, core and fitness.",
+      "steps": [
+        "Stand in a boxing stance, hands by your chin.",
+        "Throw jabs, crosses and hooks into the air.",
+        "Return your hands to your face after each punch.",
+        "Keep moving on your feet."
+      ],
+      "cues": [
+        "Hands back to face",
+        "Turn the hips",
+        "Light feet"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hands drop",
+          "fix": "Bring them back to your chin."
+        },
+        {
+          "mistake": "Arms only",
+          "fix": "Turn your hips into each punch."
+        },
+        {
+          "mistake": "Locking the elbows",
+          "fix": "Keep a slight bend at full reach."
+        }
+      ],
+      "breathing": "Exhale sharply on each punch.",
+      "regressionId": "ex_jumping-jack-punches",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Boxing stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Throw a punch",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hands back to chin",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800052,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_shin-box-get-up",
     "explainer": {
       "summary": "Rising from a 90/90 seat to tall kneeling and back, building hip strength and mobility.",
@@ -17821,6 +40456,258 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_shoulder-blade-squeeze",
+    "explainer": {
+      "summary": "Squeezing your shoulder blades together and down, building upper back posture.",
+      "steps": [
+        "Sit or stand tall.",
+        "Rest your arms at your sides.",
+        "Squeeze your shoulder blades together and down.",
+        "Hold for a second, then release."
+      ],
+      "cues": [
+        "Down and back",
+        "Chest open",
+        "Neck relaxed"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shrugging up",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Arching the lower back",
+          "fix": "Keep your ribs down."
+        },
+        {
+          "mistake": "Rushing reps",
+          "fix": "Hold each squeeze."
+        }
+      ],
+      "breathing": "Exhale as you squeeze, inhale as you release.",
+      "tempo": "1-2-1",
+      "progressionId": "ex_band-pull-apart",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Blades squeeze",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Release",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800062,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_shoulder-plank",
+    "explainer": {
+      "summary": "A high plank pushing the floor away with shoulders shifted forward, building shoulder and core strength.",
+      "steps": [
+        "Start in a high plank.",
+        "Push the floor away to spread your shoulder blades.",
+        "Shift your shoulders a little ahead of your wrists.",
+        "Hold."
+      ],
+      "cues": [
+        "Push floor away",
+        "Elbows locked",
+        "Glutes tight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shoulders sink",
+          "fix": "Keep pushing the floor away."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Too far forward",
+          "fix": "Shift only a few centimetres."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "safetyNote": "Stop if your wrists hurt.",
+      "regressionId": "ex_high-plank",
+      "progressionId": "ex_pseudo-planche-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Push floor away",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Shoulders forward, hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800046,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_shoulder-raise-hold",
+    "explainer": {
+      "summary": "Holding light dumbbells out at shoulder height, building shoulder endurance.",
+      "steps": [
+        "Stand holding light dumbbells at your sides.",
+        "Raise your arms out to shoulder height.",
+        "Keep a slight elbow bend.",
+        "Hold."
+      ],
+      "cues": [
+        "Lead with elbows",
+        "Shoulders down",
+        "Light weights"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Arms drop",
+          "fix": "Use lighter weights."
+        },
+        {
+          "mistake": "Leaning back",
+          "fix": "Stand tall."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_lateral-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Dumbbells at sides",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arms out to sides",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800073,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_shoulder-tap-push-up",
+    "explainer": {
+      "summary": "A push-up followed by a shoulder tap at the top, working chest and core stability.",
+      "steps": [
+        "Set your feet slightly wide.",
+        "Do a push-up.",
+        "At the top, tap one shoulder with the opposite hand.",
+        "Push up again and tap the other side."
+      ],
+      "cues": [
+        "Hips still",
+        "Slow taps",
+        "Strong plank"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips rock on the tap",
+          "fix": "Widen your feet and tap slower."
+        },
+        {
+          "mistake": "Rushing the tap",
+          "fix": "Pause on each tap."
+        },
+        {
+          "mistake": "Shallow push-ups",
+          "fix": "Lower your chest a fist above the floor."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "regressionId": "ex_plank-shoulder-tap",
+      "progressionId": "ex_archer-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Push-up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Tap shoulder",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800063,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_shuttle-run",
     "explainer": {
       "summary": "Sprinting between two markers and touching the floor at each turn, building speed and change of direction.",
@@ -17879,6 +40766,131 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800020,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_side-crunch-hold",
+    "explainer": {
+      "summary": "Lifting shoulders and legs off the floor while lying on your side, building oblique endurance.",
+      "steps": [
+        "Lie on your side, legs stacked and slightly bent.",
+        "Place your top hand behind your head.",
+        "Lift shoulders and legs off the floor together.",
+        "Hold, then switch sides."
+      ],
+      "cues": [
+        "Crunch sideways",
+        "Neck relaxed",
+        "Steady breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rolling backwards",
+          "fix": "Stack your hips."
+        },
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Keep your hand light."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe out slowly."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_side-lying-crunch",
+      "progressionId": "ex_side-plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying on side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Shoulders and legs lift",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold, then switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800046,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_side-kick-hold",
+    "explainer": {
+      "summary": "Holding one straight leg out to the side while standing, working the outer hip.",
+      "steps": [
+        "Stand tall, holding a wall if needed.",
+        "Lift one straight leg out to the side.",
+        "Hold it there.",
+        "Lower and switch."
+      ],
+      "cues": [
+        "Toes forward",
+        "Tall torso",
+        "Squeeze hip"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning away",
+          "fix": "Stay tall; lift lower."
+        },
+        {
+          "mistake": "Toes turn up",
+          "fix": "Point them forward."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "progressionId": "ex_banded-standing-abduction",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Leg lifts to side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800055,
       "updatedBy": "admin"
     }
   },
@@ -18136,6 +41148,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_side-lying-crunch",
+    "explainer": {
+      "summary": "Crunching sideways from lying on your side, working your obliques.",
+      "steps": [
+        "Lie on one side, legs stacked and slightly bent.",
+        "Place your top hand behind your head.",
+        "Crunch your top shoulder towards your hip.",
+        "Lower slowly; switch sides after the set."
+      ],
+      "cues": [
+        "Short side bend",
+        "Hips still",
+        "Exhale up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rolling onto your back",
+          "fix": "Keep your hips stacked."
+        },
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Keep your hand light."
+        },
+        {
+          "mistake": "Using momentum",
+          "fix": "Pause at the top."
+        }
+      ],
+      "breathing": "Exhale as you crunch, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_oblique-crunch",
+      "progressionId": "ex_gym-ball-oblique-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying on side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Shoulder to hip",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800046,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_side-lying-inner-thigh-circles",
     "explainer": {
       "summary": "Small circles with your bottom leg while lying on your side, working the inner thigh.",
@@ -18258,6 +41334,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800030,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_side-lying-quad-stretch",
+    "explainer": {
+      "summary": "Lying on your side and pulling the top heel to your glutes, an easy quad stretch.",
+      "steps": [
+        "Lie on your side, head on your arm.",
+        "Hold the top foot.",
+        "Pull the heel towards your glutes.",
+        "Hold, then turn over and switch."
+      ],
+      "cues": [
+        "Knees together",
+        "Hip slightly forward",
+        "Gentle pull"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee drifts forward",
+          "fix": "Keep it in line with the other knee."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Tuck your tailbone slightly."
+        },
+        {
+          "mistake": "Yanking the foot",
+          "fix": "Pull gently."
+        }
+      ],
+      "breathing": "Breathe slowly; ease in on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_standing-quad-stretch",
+      "progressionId": "ex_prone-quad-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying on side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hold top foot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Heel to glute",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800060,
       "updatedBy": "admin"
     }
   },
@@ -18453,6 +41593,262 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_side-plank-with-leg-raise",
+    "explainer": {
+      "summary": "A side plank that lifts the top leg, working obliques and the outer hip.",
+      "steps": [
+        "Get into a side plank.",
+        "Lift your top leg up.",
+        "Lower it with control.",
+        "Keep your hips high; switch sides after the set."
+      ],
+      "cues": [
+        "Hips stay up",
+        "Lead with heel",
+        "Slow lift"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Lift your hips before each raise."
+        },
+        {
+          "mistake": "Leg swings forward",
+          "fix": "Lead with your heel, leg in line."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as the leg lifts, inhale as it lowers.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_side-plank",
+      "progressionId": "ex_star-side-plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Top leg lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower with control",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800046,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_side-split-wall-hold",
+    "explainer": {
+      "summary": "Sliding into a middle split while holding a wall, stretching the inner thighs.",
+      "steps": [
+        "Face a wall and hold it.",
+        "Slide your feet out to the sides.",
+        "Go as far as is comfortable.",
+        "Hold with your hips under you."
+      ],
+      "cues": [
+        "Hands take weight",
+        "Toes up or forward",
+        "Hips under you"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips push back",
+          "fix": "Keep them under your shoulders."
+        },
+        {
+          "mistake": "Sliding too far",
+          "fix": "Stop at a mild stretch."
+        },
+        {
+          "mistake": "Knees ache",
+          "fix": "Back off at once."
+        }
+      ],
+      "breathing": "Breathe slowly throughout.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_wall-split-stretch",
+      "progressionId": "ex_middle-split-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Feet slide out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800056,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_side-to-side-line-hops",
+    "explainer": {
+      "summary": "Hopping sideways over a line and back as fast as you can, building foot speed.",
+      "steps": [
+        "Stand beside a line, feet together.",
+        "Hop sideways over it.",
+        "Hop back.",
+        "Keep the hops low and fast."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Low hops",
+        "Quick contacts"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hops too high",
+          "fix": "Keep them just off the floor."
+        },
+        {
+          "mistake": "Feet split apart",
+          "fix": "Keep your feet together."
+        },
+        {
+          "mistake": "Heels touch down",
+          "fix": "Stay on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_front-back-line-hops",
+      "progressionId": "ex_ladder-single-leg-hops",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet by a line",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hop over",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hop back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800052,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_single-arm-dumbbell-row",
+    "explainer": {
+      "summary": "Rowing a dumbbell to your hip with one hand on a bench, building the back.",
+      "steps": [
+        "Place one knee and hand on the bench.",
+        "Hold a dumbbell in the free hand, arm straight.",
+        "Row it to your hip.",
+        "Lower to a full stretch; switch after the set."
+      ],
+      "cues": [
+        "Pull to hip",
+        "Shoulders level",
+        "Flat back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Twisting to lift",
+          "fix": "Keep your shoulders level."
+        },
+        {
+          "mistake": "Pulling to the chest",
+          "fix": "Row towards your hip."
+        },
+        {
+          "mistake": "Short range",
+          "fix": "Lower to a full stretch."
+        }
+      ],
+      "breathing": "Exhale as you row, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-row",
+      "progressionId": "ex_barbell-bent-over-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hand and knee on bench",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row to hip",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower to stretch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800071,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_single-arm-kettlebell-press",
     "explainer": {
       "summary": "Pressing a kettlebell overhead from the rack position, building shoulder strength.",
@@ -18574,6 +41970,195 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800034,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_single-leg-box-jump",
+    "explainer": {
+      "summary": "Jumping onto a low box on one leg, building single-leg power.",
+      "steps": [
+        "Stand on one leg in front of a low box.",
+        "Jump onto the box.",
+        "Land on the same leg.",
+        "Step down; switch legs after the set."
+      ],
+      "cues": [
+        "Land softly",
+        "Knee over toes",
+        "Stick it"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Box too high",
+          "fix": "Start very low."
+        },
+        {
+          "mistake": "Knee caves on landing",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Jumping down",
+          "fix": "Step down."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_box-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On one leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump onto box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stick the landing",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800092,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_single-leg-broad-jump",
+    "explainer": {
+      "summary": "Jumping forward and landing on the same leg, building single-leg power and control.",
+      "steps": [
+        "Stand on one leg.",
+        "Swing your arms.",
+        "Jump forward, landing on the same leg.",
+        "Stick the landing; switch legs after the set."
+      ],
+      "cues": [
+        "Land softly",
+        "Knee over toes",
+        "Stick it"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Jumping too far",
+          "fix": "Go only as far as you can stick."
+        },
+        {
+          "mistake": "Knee caves on landing",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Hold each landing."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_broad-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On one leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stick the landing",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800061,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_single-leg-calf-raise",
+    "explainer": {
+      "summary": "Rising onto your toes on one foot from a step, building calf strength one side at a time.",
+      "steps": [
+        "Stand on one foot on a step, holding support.",
+        "Let your heel drop below the step.",
+        "Rise onto your toes.",
+        "Lower slowly; switch after the set."
+      ],
+      "cues": [
+        "Full range",
+        "Slow down",
+        "Weight over big toe"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bouncing at the bottom",
+          "fix": "Pause at the bottom."
+        },
+        {
+          "mistake": "Rolling to the outside",
+          "fix": "Keep weight over your big toe."
+        },
+        {
+          "mistake": "Half reps",
+          "fix": "Go fully up and down."
+        }
+      ],
+      "breathing": "Exhale as you rise, inhale as you lower.",
+      "tempo": "2-1-1",
+      "regressionId": "ex_standing-calf-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "One foot on step",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Rise onto toes",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800053,
       "updatedBy": "admin"
     }
   },
@@ -18829,6 +42414,132 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800019,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_single-leg-lateral-bounds",
+    "explainer": {
+      "summary": "Bounding sideways and landing on the same leg, building power and hip stability.",
+      "steps": [
+        "Stand on one leg.",
+        "Bound sideways.",
+        "Land and hold on the same leg.",
+        "Bound back; switch legs after the set."
+      ],
+      "cues": [
+        "Land softly",
+        "Knee over toes",
+        "Stick the landing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee caves on landing",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Bounding too far",
+          "fix": "Go only as far as you can stick."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Hold each landing for a second."
+        }
+      ],
+      "breathing": "Exhale on each bound.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_lateral-bound-and-hop",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On one leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bound sideways",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stick the landing",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800055,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_single-leg-plank",
+    "explainer": {
+      "summary": "A forearm plank holding one foot off the floor, working core and glutes.",
+      "steps": [
+        "Start in a forearm plank.",
+        "Lift one foot a little off the floor.",
+        "Hold with your hips level.",
+        "Switch legs."
+      ],
+      "cues": [
+        "Squeeze lifted glute",
+        "Hips square",
+        "Steady breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist",
+          "fix": "Lift your foot only a little."
+        },
+        {
+          "mistake": "Lower back sags",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_plank",
+      "progressionId": "ex_superman-plank-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Forearm plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One foot lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold, switch legs",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800046,
       "updatedBy": "admin"
     }
   },
@@ -19403,6 +43114,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_slow-negative-sit-up",
+    "explainer": {
+      "summary": "Lowering from a sit-up over 4–5 seconds, building ab strength towards a full sit-up.",
+      "steps": [
+        "Sit up, knees bent, arms crossed.",
+        "Lower to the floor over 4–5 seconds.",
+        "Use your hands to sit back up.",
+        "Repeat."
+      ],
+      "cues": [
+        "Count the seconds",
+        "Roll down slowly",
+        "Feet planted"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Dropping halfway",
+          "fix": "Slow down where it gets hard."
+        },
+        {
+          "mistake": "Feet lift",
+          "fix": "Hook them under something if needed."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Exhale slowly as you lower."
+        }
+      ],
+      "breathing": "Exhale slowly as you lower.",
+      "tempo": "4-0-1",
+      "regressionId": "ex_crunch",
+      "progressionId": "ex_sit-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, arms crossed",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back on the floor",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800046,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_spiderman-plank",
     "explainer": {
       "summary": "A high plank where you bring each knee toward the same-side elbow, working obliques and hip flexors.",
@@ -19462,6 +43237,133 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800002,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_spiderman-push-up",
+    "explainer": {
+      "summary": "A push-up that brings one knee to the elbow on the way down, working chest, core and hips.",
+      "steps": [
+        "Start in a high plank.",
+        "As you lower, bring one knee to the same-side elbow.",
+        "Press up and return the leg.",
+        "Alternate sides."
+      ],
+      "cues": [
+        "Knee to elbow",
+        "Hips low",
+        "Neck long"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips pike up",
+          "fix": "Keep them low."
+        },
+        {
+          "mistake": "Knee stays low",
+          "fix": "Drive it towards the elbow."
+        },
+        {
+          "mistake": "Shallow push-ups",
+          "fix": "Lower fully."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "regressionId": "ex_push-up",
+      "progressionId": "ex_archer-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower, knee to elbow",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800063,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_split-squat",
+    "explainer": {
+      "summary": "Lowering straight down in a fixed split stance, building quads and glutes one leg at a time.",
+      "steps": [
+        "Stand in a long stride.",
+        "Lower the back knee towards the floor.",
+        "Keep your torso upright.",
+        "Push back up without moving your feet."
+      ],
+      "cues": [
+        "Upright torso",
+        "Weight in front foot",
+        "Straight down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Stance too short",
+          "fix": "Step further apart."
+        },
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Pushing off the back foot",
+          "fix": "Drive through the front heel."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you push up.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_assisted-lunge",
+      "progressionId": "ex_bulgarian-split-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Long split stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Back knee lowers",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800061,
       "updatedBy": "admin"
     }
   },
@@ -19590,6 +43492,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_split-stance-pogo-jumps",
+    "explainer": {
+      "summary": "Springy ankle jumps in a short split stance, building calf spring for running.",
+      "steps": [
+        "Stand in a short split stance.",
+        "Bounce quickly on the balls of both feet.",
+        "Keep your ankles stiff.",
+        "Switch the front foot halfway."
+      ],
+      "cues": [
+        "Stiff ankles",
+        "Balls of feet",
+        "Quick contacts"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Stance too long",
+          "fix": "Keep your feet close."
+        },
+        {
+          "mistake": "Bending the knees a lot",
+          "fix": "Bounce from your ankles."
+        },
+        {
+          "mistake": "Heels touch down",
+          "fix": "Stay on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_pogo-jumps",
+      "progressionId": "ex_scissor-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Short split stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bounce",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch front foot",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800053,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_split-step-sprint",
     "explainer": {
       "summary": "A small hop into a ready stance followed by a short sprint, training reaction and acceleration.",
@@ -19654,6 +43620,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_sprawl",
+    "explainer": {
+      "summary": "Dropping to the floor and kicking your feet back, then jumping back up, a fast full-body move.",
+      "steps": [
+        "Stand tall.",
+        "Drop your hands and kick your feet back.",
+        "Lower your hips towards the floor.",
+        "Jump your feet in and stand up."
+      ],
+      "cues": [
+        "Fast feet",
+        "Tight core",
+        "Hips drop low"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips stay high",
+          "fix": "Lower them towards the floor."
+        },
+        {
+          "mistake": "Slow return",
+          "fix": "Jump your feet in quickly."
+        },
+        {
+          "mistake": "Landing on straight arms",
+          "fix": "Bend your elbows a little."
+        }
+      ],
+      "breathing": "Exhale as you sprawl, inhale as you stand.",
+      "regressionId": "ex_squat-thrust",
+      "progressionId": "ex_burpee",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Feet back, hips down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump in, stand",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800052,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_sprint-intervals",
     "explainer": {
       "summary": "All-out sprints with full rest between them, building speed and cardio fitness.",
@@ -19712,6 +43741,195 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800020,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_sprint-through-ladder",
+    "explainer": {
+      "summary": "Sprinting through the ladder one foot per box as fast as you can, building speed.",
+      "steps": [
+        "Start a step behind the ladder.",
+        "Sprint through, one foot per box.",
+        "Go as fast as you can.",
+        "Walk back and repeat."
+      ],
+      "cues": [
+        "Balls of feet",
+        "Arms pump",
+        "Eyes up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Skipping boxes",
+          "fix": "Touch every box."
+        },
+        {
+          "mistake": "Slowing at the end",
+          "fix": "Sprint past the last box."
+        },
+        {
+          "mistake": "Short rests",
+          "fix": "Walk back fully."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_ladder-single-step-run",
+      "progressionId": "ex_ladder-forward-two-in-two-out",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Behind ladder",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sprint through",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Past the end",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800089,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_sprinter-sit-up",
+    "explainer": {
+      "summary": "A sit-up that drives one knee up and swings the opposite elbow, like a sprint start.",
+      "steps": [
+        "Lie flat, arms bent like a runner.",
+        "Sit up fast as one knee drives up.",
+        "Swing the opposite elbow to that knee.",
+        "Lower and switch sides."
+      ],
+      "cues": [
+        "Fast sit-up",
+        "Running arm swing",
+        "Control down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Lead with your chest."
+        },
+        {
+          "mistake": "Crashing down",
+          "fix": "Lower on a count of 2."
+        },
+        {
+          "mistake": "Same arm and knee",
+          "fix": "Swing the opposite elbow."
+        }
+      ],
+      "breathing": "Exhale as you sit up, inhale as you lower.",
+      "regressionId": "ex_sit-up",
+      "progressionId": "ex_jackknife-sit-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, runner arms",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sit up, knee drives",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800046,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_squat-hold",
+    "explainer": {
+      "summary": "Holding the bottom of a squat to build leg strength and endurance.",
+      "steps": [
+        "Squat until your thighs are about parallel.",
+        "Reach your arms forward.",
+        "Keep your chest up.",
+        "Hold."
+      ],
+      "cues": [
+        "Weight in heels",
+        "Knees out",
+        "Steady breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out over your toes."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest up."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_wall-sit",
+      "progressionId": "ex_pulse-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat to parallel",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800061,
       "updatedBy": "admin"
     }
   },
@@ -20531,6 +44749,324 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_squat-with-front-kick",
+    "explainer": {
+      "summary": "A squat followed by a front kick, alternating legs, working legs and balance.",
+      "steps": [
+        "Squat down.",
+        "Stand up.",
+        "Kick one leg forward to hip height.",
+        "Lower into the next squat and kick the other leg."
+      ],
+      "cues": [
+        "Kick through heel",
+        "Tall on standing leg",
+        "Slow and controlled"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back on the kick",
+          "fix": "Stay tall."
+        },
+        {
+          "mistake": "Shallow squats",
+          "fix": "Sit to thigh level."
+        },
+        {
+          "mistake": "Kicking too high",
+          "fix": "Kick to hip height."
+        }
+      ],
+      "breathing": "Inhale as you squat, exhale as you kick.",
+      "regressionId": "ex_bodyweight-squat",
+      "progressionId": "ex_squat-to-knee-drive",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Front kick",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800061,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_squat-with-side-kick",
+    "explainer": {
+      "summary": "A squat followed by a side kick, alternating legs, working glutes, quads and outer hips.",
+      "steps": [
+        "Squat down.",
+        "Stand up.",
+        "Kick one leg out to the side.",
+        "Lower into the next squat and kick the other leg."
+      ],
+      "cues": [
+        "Kick with heel",
+        "Stay upright",
+        "Squeeze glute"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning over on the kick",
+          "fix": "Stay tall; kick lower."
+        },
+        {
+          "mistake": "Shallow squats",
+          "fix": "Sit to thigh level."
+        },
+        {
+          "mistake": "Toes turn up",
+          "fix": "Lead with your heel."
+        }
+      ],
+      "breathing": "Inhale as you squat, exhale as you kick.",
+      "regressionId": "ex_bodyweight-squat",
+      "progressionId": "ex_jumping-side-kick",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Side kick",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800055,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_stability-ball-crunch",
+    "explainer": {
+      "summary": "A crunch with your lower back on a ball, working the abs through a longer range.",
+      "steps": [
+        "Sit on the ball and walk forward.",
+        "Let your lower back rest on it.",
+        "Stretch back, then crunch up.",
+        "Lower under control."
+      ],
+      "cues": [
+        "Use full stretch",
+        "Feet wide",
+        "Exhale up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Ball rolls",
+          "fix": "Widen your feet."
+        },
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Keep your hands light."
+        },
+        {
+          "mistake": "Short range",
+          "fix": "Let your back stretch over the ball."
+        }
+      ],
+      "breathing": "Exhale as you crunch, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_crunch",
+      "progressionId": "ex_weighted-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lower back on ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Stretch back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Crunch up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800086,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_stability-hamstring-bridge-walkout",
+    "explainer": {
+      "summary": "Walking your heels out and in while holding a bridge, working hamstrings and glutes.",
+      "steps": [
+        "Bridge up with feet close to your glutes.",
+        "Walk your heels out in small steps.",
+        "Keep your hips up.",
+        "Walk back in."
+      ],
+      "cues": [
+        "Hips high",
+        "Short steps",
+        "Squeeze glutes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Walk out less far."
+        },
+        {
+          "mistake": "Big steps",
+          "fix": "Take short steps."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Tuck your ribs down."
+        }
+      ],
+      "breathing": "Breathe steadily throughout.",
+      "safetyNote": "Stop at once if a hamstring cramps.",
+      "regressionId": "ex_glute-bridge",
+      "progressionId": "ex_slider-hamstring-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bridge, feet close",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Walk heels out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Walk back in",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800056,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_staggered-push-up",
+    "explainer": {
+      "summary": "A push-up with one hand further forward, shifting more work to one side.",
+      "steps": [
+        "Place one hand under your shoulder.",
+        "Place the other a hand-length forward.",
+        "Lower with your body straight.",
+        "Press up; swap hands each set."
+      ],
+      "cues": [
+        "Even pressure",
+        "Chest between hands",
+        "Brace your core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Leaning to one side",
+          "fix": "Lower your chest straight down."
+        },
+        {
+          "mistake": "Same hand forward each set",
+          "fix": "Swap hands."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_push-up",
+      "progressionId": "ex_archer-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands staggered",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower straight",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800063,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_staggered-stance-pnf-hamstring-stretch",
     "explainer": {
       "summary": "A standing hinge over a straight front leg using press-and-relax PNF to lengthen the hamstring.",
@@ -20591,6 +45127,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800026,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_stair-running",
+    "explainer": {
+      "summary": "Running up stairs for power and fitness, walking down to recover.",
+      "steps": [
+        "Find a safe flight of stairs.",
+        "Run up, every step or every second step.",
+        "Drive your arms.",
+        "Walk down carefully to recover."
+      ],
+      "cues": [
+        "Drive the arms",
+        "Whole foot on step",
+        "Rail on the way down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Toes only on the step",
+          "fix": "Place your whole foot."
+        },
+        {
+          "mistake": "Running down",
+          "fix": "Walk down and hold the rail."
+        },
+        {
+          "mistake": "Looking at your feet",
+          "fix": "Look a few steps ahead."
+        }
+      ],
+      "breathing": "Breathe freely; recover on the way down.",
+      "safetyNote": "Use dry, well-lit stairs and hold the rail on the way down.",
+      "regressionId": "ex_step-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Foot of the stairs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Run up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Walk down",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800052,
       "updatedBy": "admin"
     }
   },
@@ -20717,6 +45316,133 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800012,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_standing-chest-opener",
+    "explainer": {
+      "summary": "Clasping your hands behind your back and lifting, stretching the chest and front shoulders.",
+      "steps": [
+        "Stand tall.",
+        "Clasp your hands behind your back.",
+        "Straighten your arms and lift them gently.",
+        "Open your chest and hold."
+      ],
+      "cues": [
+        "Shoulders down",
+        "Chest proud",
+        "Chin level"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning forward",
+          "fix": "Stand tall."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Forcing the lift",
+          "fix": "Lift gently."
+        }
+      ],
+      "breathing": "Breathe slowly; open on each inhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_chest-stretch",
+      "progressionId": "ex_banded-chest-opener",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hands clasped behind",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Arms lift, hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800064,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_standing-crunch",
+    "explainer": {
+      "summary": "Lifting one knee to the opposite elbow while standing, working your abs with no floor needed.",
+      "steps": [
+        "Stand tall, hands behind your head.",
+        "Lift one knee up.",
+        "Bring the opposite elbow down to meet it.",
+        "Return and alternate sides."
+      ],
+      "cues": [
+        "Crunch ribs down",
+        "Stand tall between",
+        "Light on feet"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending at the hips only",
+          "fix": "Round your ribs towards the knee."
+        },
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Keep your hands light."
+        },
+        {
+          "mistake": "Knee stays low",
+          "fix": "Lift it to hip height."
+        }
+      ],
+      "breathing": "Exhale as you crunch.",
+      "regressionId": "ex_marching-in-place",
+      "progressionId": "ex_bicycle-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Elbow meets knee",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800046,
       "updatedBy": "admin"
     }
   },
@@ -21101,6 +45827,258 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_standing-it-band-stretch",
+    "explainer": {
+      "summary": "Crossing one leg behind and pushing that hip out, stretching the outer hip and thigh.",
+      "steps": [
+        "Stand and cross one leg behind the other.",
+        "Push the back leg’s hip out to the side.",
+        "Lean your upper body the other way.",
+        "Hold, then switch sides."
+      ],
+      "cues": [
+        "Push hip out",
+        "Reach arm overhead",
+        "Wall for balance"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning forward",
+          "fix": "Lean straight to the side."
+        },
+        {
+          "mistake": "Hip stays in",
+          "fix": "Push it out first."
+        },
+        {
+          "mistake": "Bouncing",
+          "fix": "Hold still and breathe."
+        }
+      ],
+      "breathing": "Breathe slowly; ease in on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_standing-side-bend",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Leg crossed behind",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hip pushes out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold the lean",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800055,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_standing-knee-drive",
+    "explainer": {
+      "summary": "Driving the back knee up as your arms pull down to it, working hip flexors and abs.",
+      "steps": [
+        "Stand in a staggered stance, arms reaching up.",
+        "Drive the back knee up.",
+        "Pull your arms down to the knee.",
+        "Step back and repeat; switch sides after the set."
+      ],
+      "cues": [
+        "Arms pull to knee",
+        "Back foot on ball",
+        "Quick and powerful"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back",
+          "fix": "Crunch forward to meet the knee."
+        },
+        {
+          "mistake": "Flat back foot",
+          "fix": "Stay on the ball of the foot."
+        },
+        {
+          "mistake": "Slow, lazy drives",
+          "fix": "Drive the knee up fast."
+        }
+      ],
+      "breathing": "Exhale sharply on each drive.",
+      "regressionId": "ex_standing-knee-raise",
+      "progressionId": "ex_hanging-knee-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Staggered, arms up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee drives, arms down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Step back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800047,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_standing-knee-raise",
+    "explainer": {
+      "summary": "Pulling one knee up as your hands come down to meet it, working abs and hip flexors.",
+      "steps": [
+        "Stand tall, arms up.",
+        "Pull one knee towards your chest.",
+        "Bring your hands down to it.",
+        "Lower and alternate legs."
+      ],
+      "cues": [
+        "Round abs to knee",
+        "Tall between reps",
+        "Steady rhythm"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back",
+          "fix": "Crunch your ribs forward."
+        },
+        {
+          "mistake": "Knee stays low",
+          "fix": "Lift it above hip height."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Keep a steady rhythm."
+        }
+      ],
+      "breathing": "Exhale as the knee rises.",
+      "regressionId": "ex_marching-in-place",
+      "progressionId": "ex_standing-knee-drive",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing, arms up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee up, hands down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800047,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_standing-knee-raise-hold",
+    "explainer": {
+      "summary": "Holding one knee at hip height while standing, building hip flexor strength and balance.",
+      "steps": [
+        "Stand tall.",
+        "Lift one knee to hip height.",
+        "Hold without leaning back.",
+        "Lower and switch."
+      ],
+      "cues": [
+        "Knee at hip height",
+        "Tall spine",
+        "Standing leg strong"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back",
+          "fix": "Stand tall over your hips."
+        },
+        {
+          "mistake": "Knee drops",
+          "fix": "Lower the hold time instead."
+        },
+        {
+          "mistake": "Wobbling",
+          "fix": "Fix your eyes on one point."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_standing-knee-raise",
+      "progressionId": "ex_active-straight-leg-raise-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee to hip height",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold, then switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800047,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_standing-partner-pnf-straddle",
     "explainer": {
       "summary": "A wide standing straddle where you press your feet in, then slide wider, using press-and-relax PNF.",
@@ -21228,6 +46206,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_standing-quad-stretch",
+    "explainer": {
+      "summary": "Pulling one heel to your glute while standing, stretching the front of your thigh.",
+      "steps": [
+        "Stand on one leg, holding support.",
+        "Bend the other knee.",
+        "Pull the heel to your glute.",
+        "Hold, then switch."
+      ],
+      "cues": [
+        "Knees together",
+        "Hips tucked",
+        "Stand tall"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee drifts forward",
+          "fix": "Keep it beside the other knee."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Tuck your tailbone slightly."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Stand tall."
+        }
+      ],
+      "breathing": "Breathe slowly; ease in on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_side-lying-quad-stretch",
+      "progressionId": "ex_prone-quad-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing on one leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hold the foot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Heel to glute",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800061,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_standing-side-bend",
     "explainer": {
       "summary": "A standing reach over to one side that stretches your side body and obliques.",
@@ -21287,6 +46329,195 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800032,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_standing-side-crunch",
+    "explainer": {
+      "summary": "Lifting a knee out to the side to meet the same elbow, working your obliques.",
+      "steps": [
+        "Stand tall, hands behind your head, elbows wide.",
+        "Lift one knee out to the side.",
+        "Bend the same elbow down to meet it.",
+        "Return; switch sides after the set."
+      ],
+      "cues": [
+        "Crunch sideways",
+        "Tall between reps",
+        "Exhale on crunch"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending forward",
+          "fix": "Bend straight to the side."
+        },
+        {
+          "mistake": "Knee comes forward",
+          "fix": "Lift it out to the side."
+        },
+        {
+          "mistake": "Pulling on the neck",
+          "fix": "Keep your hands light."
+        }
+      ],
+      "breathing": "Exhale as you crunch.",
+      "regressionId": "ex_standing-side-bend",
+      "progressionId": "ex_banded-standing-oblique-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing, elbows wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee meets elbow sideways",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800047,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_standing-split-hold",
+    "explainer": {
+      "summary": "Folding forward and lifting one leg high behind you, stretching and strengthening the hamstrings.",
+      "steps": [
+        "Fold forward, hands on the floor or blocks.",
+        "Lift one leg straight up behind you.",
+        "Go as high as is comfortable.",
+        "Hold, then switch legs."
+      ],
+      "cues": [
+        "Standing leg soft",
+        "Hands take weight",
+        "Lift from hip"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Locking the standing knee",
+          "fix": "Keep a soft bend."
+        },
+        {
+          "mistake": "Hips open up",
+          "fix": "Keep your hips square."
+        },
+        {
+          "mistake": "Forcing the height",
+          "fix": "Lift only as high as is comfortable."
+        }
+      ],
+      "breathing": "Breathe slowly throughout the hold.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_standing-hamstring-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Folded forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Leg lifts behind",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold, then switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800056,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_standing-t-spine-opener",
+    "explainer": {
+      "summary": "Turning your upper body side to side with hips still, warming up the upper back.",
+      "steps": [
+        "Stand with feet hip-width, hips slightly back.",
+        "Cross your arms or hold them out.",
+        "Turn your upper body to one side.",
+        "Turn to the other side."
+      ],
+      "cues": [
+        "Hips still",
+        "Turn upper back",
+        "Smooth, slow turns"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips turn too",
+          "fix": "Keep them facing forward."
+        },
+        {
+          "mistake": "Swinging fast",
+          "fix": "Turn slowly."
+        },
+        {
+          "mistake": "Slouching",
+          "fix": "Stand tall as you turn."
+        }
+      ],
+      "breathing": "Exhale as you turn.",
+      "regressionId": "ex_seated-spinal-twist",
+      "progressionId": "ex_kneeling-t-spine-rotation",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing, arms crossed",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn to one side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Turn to other side",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800062,
       "updatedBy": "admin"
     }
   },
@@ -21351,6 +46582,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800026,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_standing-triple-jump",
+    "explainer": {
+      "summary": "A hop, a step and a jump in a row from standing, building power and coordination.",
+      "steps": [
+        "Hop forward on one leg.",
+        "Step onto the other leg.",
+        "Jump and land on both feet.",
+        "Walk back and repeat."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Rhythm: hop, step, jump"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Losing the rhythm",
+          "fix": "Start with short distances."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Knee caves in",
+          "fix": "Keep it over your middle toes."
+        }
+      ],
+      "breathing": "Exhale on each take-off.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_broad-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hop",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump and land",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800061,
       "updatedBy": "admin"
     }
   },
@@ -21609,6 +46903,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_step-off-to-vertical-jump",
+    "explainer": {
+      "summary": "Stepping off a box and jumping straight up as high as you can, building reactive power.",
+      "steps": [
+        "Stand on a low box.",
+        "Step off and land on both feet.",
+        "Jump straight up at once.",
+        "Drive your arms up."
+      ],
+      "cues": [
+        "Land softly",
+        "Quick rebound",
+        "Arms drive"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pausing on landing",
+          "fix": "Jump straight away."
+        },
+        {
+          "mistake": "Box too high",
+          "fix": "Use a low box."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Keep them over your middle toes."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_drop-jump",
+      "progressionId": "ex_depth-jump-to-broad-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On low box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step off, land",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800092,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_step-up",
     "explainer": {
       "summary": "A step onto a box holding dumbbells, building single-leg strength in quads and glutes.",
@@ -21732,6 +47090,258 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800017,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_straight-arm-pulldown",
+    "explainer": {
+      "summary": "Sweeping a cable bar down with straight arms, isolating the lats.",
+      "steps": [
+        "Face a high pulley holding a bar.",
+        "Keep your arms straight.",
+        "Hinge slightly.",
+        "Sweep the bar down to your thighs; return slowly."
+      ],
+      "cues": [
+        "Arms straight",
+        "Feel the lats",
+        "Slight hinge"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the elbows",
+          "fix": "Keep a small, fixed bend."
+        },
+        {
+          "mistake": "Using your body weight",
+          "fix": "Keep your torso still."
+        },
+        {
+          "mistake": "Letting the bar fly up",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you pull down, inhale as you return.",
+      "tempo": "1-1-2",
+      "progressionId": "ex_dumbbell-pullover",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arms up, holding bar",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sweep down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800079,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_straight-leg-sit-up",
+    "explainer": {
+      "summary": "A full sit-up with legs straight on the floor, working your abs through a long range.",
+      "steps": [
+        "Lie flat, legs straight and together.",
+        "Cross your arms on your chest.",
+        "Sit all the way up.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Heels stay down",
+        "Curl up smoothly",
+        "Control down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Heels lift",
+          "fix": "Hook your feet or bend your knees slightly."
+        },
+        {
+          "mistake": "Jerking up",
+          "fix": "Curl up one section at a time."
+        },
+        {
+          "mistake": "Crashing down",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you sit up, inhale as you lower.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_sit-up",
+      "progressionId": "ex_jackknife-sit-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, legs straight",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sit all the way up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800047,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_suitcase-carry",
+    "explainer": {
+      "summary": "Walking tall with a kettlebell in one hand, training your core not to lean.",
+      "steps": [
+        "Hold one kettlebell at your side.",
+        "Stand tall.",
+        "Walk without leaning.",
+        "Switch hands halfway."
+      ],
+      "cues": [
+        "Ribs over hips",
+        "Slow steps",
+        "Shoulders level"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning away from the bell",
+          "fix": "Stand tall and brace."
+        },
+        {
+          "mistake": "Bell swings",
+          "fix": "Walk with slow steps."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        }
+      ],
+      "breathing": "Breathe steadily as you walk.",
+      "regressionId": "ex_farmer-carry",
+      "progressionId": "ex_kettlebell-overhead-walk",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bell at one side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Walk tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch hands",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800075,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_sumo-pulse-squat",
+    "explainer": {
+      "summary": "Small pulses in a deep wide squat, working glutes and inner thighs.",
+      "steps": [
+        "Stand with feet wide, toes out.",
+        "Lower into a deep sumo squat.",
+        "Pulse a few centimetres up and down.",
+        "Stay low the whole set."
+      ],
+      "cues": [
+        "Knees pressed out",
+        "Tall torso",
+        "Squeeze glutes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out over your toes."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest tall."
+        },
+        {
+          "mistake": "Standing up between pulses",
+          "fix": "Stay low."
+        }
+      ],
+      "breathing": "Breathe steadily throughout.",
+      "regressionId": "ex_sumo-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Wide stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Deep sumo squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Small pulses",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800056,
       "updatedBy": "admin"
     }
   },
@@ -21922,6 +47532,68 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800002,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_superman-plank-hold",
+    "explainer": {
+      "summary": "A high plank lifting the opposite arm and leg, training core, back and balance.",
+      "steps": [
+        "Start in a high plank, feet a bit wide.",
+        "Lift one arm forward.",
+        "Lift the opposite leg back.",
+        "Hold, then switch sides."
+      ],
+      "cues": [
+        "Hips square",
+        "Reach long",
+        "Squeeze the glute"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips twist",
+          "fix": "Widen your feet."
+        },
+        {
+          "mistake": "Lifting too high",
+          "fix": "Lift to body height only."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_bird-dog",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arm and leg lift",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold, then switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800047,
       "updatedBy": "admin"
     }
   },
@@ -22362,6 +48034,196 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_t-bar-row",
+    "explainer": {
+      "summary": "Rowing one end of a barbell to your chest, building the back.",
+      "steps": [
+        "Wedge the bar in a corner, plates on the free end.",
+        "Straddle it and hinge.",
+        "Grip near the plates and row to your chest.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Chest up",
+        "Back flat",
+        "Squeeze at top"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Keep a flat back."
+        },
+        {
+          "mistake": "Standing up to row",
+          "fix": "Hold the hinge."
+        },
+        {
+          "mistake": "Short range",
+          "fix": "Lower to straight arms."
+        }
+      ],
+      "breathing": "Exhale as you row, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_chest-supported-dumbbell-row",
+      "progressionId": "ex_pendlay-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Straddling bar, hinged",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row to chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800077,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_t-push-up",
+    "explainer": {
+      "summary": "A push-up followed by turning into a side T with one arm up, working chest, shoulders and obliques.",
+      "steps": [
+        "Do a push-up.",
+        "At the top, turn and reach one arm to the ceiling.",
+        "Return to the plank.",
+        "Turn the other way next rep."
+      ],
+      "cues": [
+        "Shoulder over wrist",
+        "Eyes on top hand",
+        "Hips lifted"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop in the T",
+          "fix": "Lift them as you turn."
+        },
+        {
+          "mistake": "Wrist ahead of the shoulder",
+          "fix": "Stack your shoulder over your wrist."
+        },
+        {
+          "mistake": "Rushing the turn",
+          "fix": "Pause in the T."
+        }
+      ],
+      "breathing": "Exhale as you turn into the T.",
+      "regressionId": "ex_push-up",
+      "progressionId": "ex_archer-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Push-up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn, arm up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to plank",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800064,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_t-raise-hold",
+    "explainer": {
+      "summary": "Lifting arms out in a T while lying face down, building rear shoulders and upper back.",
+      "steps": [
+        "Lie face down.",
+        "Hold your arms out in a T, thumbs up.",
+        "Lift your arms by squeezing your shoulder blades.",
+        "Hold."
+      ],
+      "cues": [
+        "Thumbs up",
+        "Neck long",
+        "Squeeze shoulder blades"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lifting the head",
+          "fix": "Look at the floor."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Bending the elbows",
+          "fix": "Keep your arms straight."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_pull-apart-hold",
+      "progressionId": "ex_prone-y-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying face down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arms lift in T",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800062,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_tempo-squat",
     "explainer": {
       "summary": "A squat with a slow 3-second lowering and a pause, building leg strength and control.",
@@ -22488,6 +48350,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_three-step-shuffle",
+    "explainer": {
+      "summary": "Three quick shuffles to the side and a low stop, building lateral speed.",
+      "steps": [
+        "Stand in a low athletic stance.",
+        "Shuffle three quick steps to one side.",
+        "Plant the outside foot and stop low.",
+        "Shuffle three steps back."
+      ],
+      "cues": [
+        "Stay low",
+        "Feet never cross",
+        "Plant and stop"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Standing up",
+          "fix": "Stay low throughout."
+        },
+        {
+          "mistake": "Feet cross",
+          "fix": "Keep a gap between your feet."
+        },
+        {
+          "mistake": "Sliding on the stop",
+          "fix": "Plant the outside foot firmly."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_two-step-shuffle",
+      "progressionId": "ex_lateral-shuffle-taps",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Athletic stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Three shuffles",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Plant and stop",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800052,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_toe-touch-crunch",
     "explainer": {
       "summary": "A crunch with legs pointing up where you reach for your toes, working the upper abs.",
@@ -22547,6 +48472,132 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800004,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_towel-curl-hold",
+    "explainer": {
+      "summary": "Pulling up hard against a towel under your feet, building biceps strength without weights.",
+      "steps": [
+        "Stand on the middle of a towel.",
+        "Hold one end in each hand.",
+        "Bend your elbows to 90°.",
+        "Pull up as hard as you can and hold."
+      ],
+      "cues": [
+        "Elbows at sides",
+        "Pull hard, stay still",
+        "Breathe steadily"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back",
+          "fix": "Stand tall."
+        },
+        {
+          "mistake": "Elbows drift forward",
+          "fix": "Keep them by your sides."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "progressionId": "ex_dumbbell-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing on towel",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Elbows at 90°",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Pull and hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800062,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_treadmill-run",
+    "explainer": {
+      "summary": "Running on a treadmill at a set pace for intervals, building fitness.",
+      "steps": [
+        "Set the speed for your interval.",
+        "Run tall with relaxed arms.",
+        "Hold the pace.",
+        "Slow down at the end before stepping off."
+      ],
+      "cues": [
+        "Land under hips",
+        "Short quick steps",
+        "Relaxed arms"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Holding the rails",
+          "fix": "Let your arms swing."
+        },
+        {
+          "mistake": "Overstriding",
+          "fix": "Land under your hips."
+        },
+        {
+          "mistake": "Stepping off at speed",
+          "fix": "Slow down first."
+        }
+      ],
+      "breathing": "Breathe steadily; you should be able to say a few words.",
+      "safetyNote": "Clip on the safety key and start slowly.",
+      "regressionId": "ex_jog-in-place",
+      "progressionId": "ex_sprint-intervals",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Step on, slow start",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Run tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Slow down",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800080,
       "updatedBy": "admin"
     }
   },
@@ -22672,6 +48723,1470 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800034,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-atomic-push-up",
+    "explainer": {
+      "summary": "A push-up with feet in suspension straps followed by a knee tuck, working chest and core.",
+      "steps": [
+        "Put your feet in the foot cradles.",
+        "Get into a high plank on your hands.",
+        "Do one push-up.",
+        "Tuck both knees to your chest, then extend."
+      ],
+      "cues": [
+        "Body rigid",
+        "Knees in fast, out slow",
+        "Hips level"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag in the push-up",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Swinging straps",
+          "fix": "Move with control."
+        },
+        {
+          "mistake": "Shallow push-ups",
+          "fix": "Lower your chest towards the floor."
+        }
+      ],
+      "breathing": "Exhale on the push and the tuck.",
+      "regressionId": "ex_trx-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet in straps, plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Push-up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Knees tuck in",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800082,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-biceps-curl",
+    "explainer": {
+      "summary": "Curling your body towards suspension handles, working the biceps.",
+      "steps": [
+        "Face the anchor, palms up.",
+        "Lean back with straight arms.",
+        "Curl your body towards the handles.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Elbows high",
+        "Body straight",
+        "Squeeze at top"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows drop",
+          "fix": "Keep them at shoulder height."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Dropping back",
+          "fix": "Lower slowly."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_kettlebell-biceps-curl",
+      "progressionId": "ex_chin-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Leaning back, palms up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Curl body in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800082,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-body-saw",
+    "explainer": {
+      "summary": "Sliding your body back and forward in a forearm plank with feet in straps, a hard core move.",
+      "steps": [
+        "Put your feet in the foot cradles.",
+        "Get into a forearm plank.",
+        "Push your body back from the shoulders.",
+        "Pull it forward again."
+      ],
+      "cues": [
+        "Move from shoulders",
+        "Small range first",
+        "Ribs down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lower back sags",
+          "fix": "Reduce the range."
+        },
+        {
+          "mistake": "Hips pike",
+          "fix": "Keep one straight line."
+        },
+        {
+          "mistake": "Going too far too soon",
+          "fix": "Build the range slowly."
+        }
+      ],
+      "breathing": "Breathe steadily; exhale as you push back.",
+      "regressionId": "ex_trx-plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Forearm plank, feet in straps",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Push back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Pull forward",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800083,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-burpee",
+    "explainer": {
+      "summary": "A burpee holding suspension handles for support on the jump, working your whole body.",
+      "steps": [
+        "Face the anchor holding the handles.",
+        "Release and drop into a burpee.",
+        "Jump your feet in and grab the handles.",
+        "Jump up, using the straps for balance."
+      ],
+      "cues": [
+        "Soft landings",
+        "Straps for balance",
+        "Steady rhythm"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling hard on the straps",
+          "fix": "Use them only for balance."
+        },
+        {
+          "mistake": "Hips sag in the plank",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        }
+      ],
+      "breathing": "Exhale on each jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_burpee",
+      "progressionId": "ex_jumping-burpee-twist",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Holding handles",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Burpee down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800083,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-chest-fly",
+    "explainer": {
+      "summary": "Opening and closing your arms while leaning on suspension handles, working the chest.",
+      "steps": [
+        "Face away from the anchor.",
+        "Hold the handles with straight arms in front.",
+        "Open your arms wide as your body lowers.",
+        "Squeeze them back together."
+      ],
+      "cues": [
+        "Fixed soft elbows",
+        "Body rigid",
+        "Straps tight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Opening too wide",
+          "fix": "Stop at a comfortable stretch."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Straps go slack",
+          "fix": "Keep tension throughout."
+        }
+      ],
+      "breathing": "Inhale as you open, exhale as you close.",
+      "tempo": "2-0-1",
+      "safetyNote": "Start with a small lean; the fly gets hard quickly.",
+      "regressionId": "ex_trx-chest-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Leaning, arms in front",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arms open wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Squeeze together",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800082,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-chest-press",
+    "explainer": {
+      "summary": "Lowering your chest between suspension handles and pressing back, working chest and triceps.",
+      "steps": [
+        "Face away from the anchor holding the handles.",
+        "Lean forward with straight arms.",
+        "Lower your chest between the handles.",
+        "Press back up."
+      ],
+      "cues": [
+        "Body like a plank",
+        "Feet back = harder",
+        "Elbows at 45°"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them at 45°."
+        },
+        {
+          "mistake": "Handles drift apart",
+          "fix": "Keep them in line."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_band-chest-press",
+      "progressionId": "ex_trx-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Leaning forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest lowers",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800082,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-glute-bridge",
+    "explainer": {
+      "summary": "A glute bridge with heels in suspension straps, working glutes and core.",
+      "steps": [
+        "Lie on your back, heels in the foot cradles.",
+        "Position yourself under the anchor.",
+        "Press your heels down and lift your hips.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Squeeze glutes",
+        "Ribs down",
+        "Straps steady"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Straps swing",
+          "fix": "Press down evenly with both heels."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Tuck your ribs down."
+        },
+        {
+          "mistake": "Dropping down",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you lift, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_glute-bridge",
+      "progressionId": "ex_trx-hamstring-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Heels in straps",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips lift",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800083,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-hamstring-curl",
+    "explainer": {
+      "summary": "Curling your heels in from a bridge with feet in straps, working hamstrings and glutes.",
+      "steps": [
+        "Lie on your back, heels in the foot cradles.",
+        "Lift your hips.",
+        "Curl your heels towards your glutes.",
+        "Extend slowly, hips still high."
+      ],
+      "cues": [
+        "Hips high",
+        "Control extension",
+        "Squeeze glutes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Keep them lifted throughout."
+        },
+        {
+          "mistake": "Straps swing",
+          "fix": "Curl evenly with both legs."
+        },
+        {
+          "mistake": "Rushing out",
+          "fix": "Extend on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you extend.",
+      "tempo": "1-0-2",
+      "safetyNote": "Stop at once if a hamstring cramps.",
+      "regressionId": "ex_trx-glute-bridge",
+      "progressionId": "ex_slider-hamstring-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bridge, heels in straps",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Heels curl in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Extend slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800084,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-knee-tuck",
+    "explainer": {
+      "summary": "Pulling your knees to your chest from a plank with feet in straps, working the abs.",
+      "steps": [
+        "Put your feet in the cradles.",
+        "Get into a high plank.",
+        "Pull your knees to your chest.",
+        "Extend back to plank."
+      ],
+      "cues": [
+        "Hips level",
+        "Controlled tempo",
+        "Shoulders over wrists"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag on return",
+          "fix": "Brace as you extend."
+        },
+        {
+          "mistake": "Swinging",
+          "fix": "Move with control."
+        },
+        {
+          "mistake": "Shoulders drift back",
+          "fix": "Keep them over your wrists."
+        }
+      ],
+      "breathing": "Exhale as you tuck, inhale as you extend.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_seated-knee-tuck",
+      "progressionId": "ex_trx-pike",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Plank, feet in straps",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knees to chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Extend back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800083,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-lunge",
+    "explainer": {
+      "summary": "A lunge with the back foot in a suspension strap, building legs and balance.",
+      "steps": [
+        "Face away from the anchor.",
+        "Put one foot in the cradle behind you.",
+        "Bend the front knee and slide the back foot back.",
+        "Drive up through the front foot; switch after the set."
+      ],
+      "cues": [
+        "Front knee over ankle",
+        "Upright torso",
+        "Front heel down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest up."
+        },
+        {
+          "mistake": "Pushing with the back foot",
+          "fix": "Drive with the front leg."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you drive up.",
+      "tempo": "2-0-1",
+      "safetyNote": "Check the anchor is secure before you start.",
+      "regressionId": "ex_split-squat",
+      "progressionId": "ex_bulgarian-split-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Back foot in strap",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lunge down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800084,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-mountain-climbers",
+    "explainer": {
+      "summary": "Mountain climbers with feet in suspension straps, working abs and hip flexors.",
+      "steps": [
+        "Put your feet in the foot cradles.",
+        "Get into a high plank.",
+        "Drive one knee to your chest.",
+        "Switch quickly and keep alternating."
+      ],
+      "cues": [
+        "Hips level",
+        "Shoulders over wrists",
+        "Straps steady"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips bounce",
+          "fix": "Slow down."
+        },
+        {
+          "mistake": "Straps swing",
+          "fix": "Drive knees straight in."
+        },
+        {
+          "mistake": "Shoulders drift back",
+          "fix": "Keep them over your wrists."
+        }
+      ],
+      "breathing": "Breathe steadily; exhale every second rep.",
+      "regressionId": "ex_mountain-climber",
+      "progressionId": "ex_trx-atomic-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Plank, feet in straps",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One knee drives in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800083,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-pike",
+    "explainer": {
+      "summary": "Lifting your hips high from a plank with feet in straps, working the abs and shoulders.",
+      "steps": [
+        "Put your feet in the cradles.",
+        "Place your hands under your shoulders.",
+        "Lift your hips high, legs straight.",
+        "Lower back to plank."
+      ],
+      "cues": [
+        "Push floor away",
+        "Slow lowering",
+        "Legs straight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the knees",
+          "fix": "Keep your legs straight."
+        },
+        {
+          "mistake": "Sagging on return",
+          "fix": "Stop in a straight plank."
+        },
+        {
+          "mistake": "Shoulders drift back",
+          "fix": "Keep them over your wrists."
+        }
+      ],
+      "breathing": "Exhale as you lift, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_trx-knee-tuck",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Plank, feet in straps",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips lift high",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower to plank",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800083,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-pistol-squat",
+    "explainer": {
+      "summary": "A single-leg squat holding suspension handles for support, building towards a full pistol.",
+      "steps": [
+        "Face the anchor holding the handles.",
+        "Lift one leg in front.",
+        "Sit down on the standing leg as low as you can control.",
+        "Stand up, using the straps as needed; switch after the set."
+      ],
+      "cues": [
+        "Heel down",
+        "Knee over toes",
+        "Control the descent"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling hard on the straps",
+          "fix": "Use them only as needed."
+        },
+        {
+          "mistake": "Knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Heel lifts",
+          "fix": "Squat less deep."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "tempo": "3-0-1",
+      "regressionId": "ex_trx-squat",
+      "progressionId": "ex_pistol-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On one leg, holding straps",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sit down low",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800084,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-plank",
+    "explainer": {
+      "summary": "A plank with both feet in suspension straps, making your core work harder.",
+      "steps": [
+        "Put both feet in the foot cradles.",
+        "Get into a plank on hands or forearms.",
+        "Lift your hips into a straight line.",
+        "Hold without swinging."
+      ],
+      "cues": [
+        "Squeeze glutes",
+        "Ribs down",
+        "Push floor away"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Straps swing",
+          "fix": "Brace and hold still."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_plank",
+      "progressionId": "ex_trx-body-saw",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet in straps",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lift into plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800083,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-power-pull",
+    "explainer": {
+      "summary": "A one-arm suspension row that turns your chest open, working back and obliques.",
+      "steps": [
+        "Face the anchor holding one handle.",
+        "Lean back, free arm reaching to the anchor.",
+        "Row up as you turn your chest open.",
+        "Reach the free arm back; lower and switch after the set."
+      ],
+      "cues": [
+        "Turn from ribs",
+        "Body in one line",
+        "Eyes follow free hand"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Arms only",
+          "fix": "Turn your chest as you row."
+        },
+        {
+          "mistake": "Dropping back",
+          "fix": "Lower with control."
+        }
+      ],
+      "breathing": "Exhale as you row and turn, inhale as you lower.",
+      "regressionId": "ex_trx-row",
+      "progressionId": "ex_pull-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Leaning back, one handle",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Row and turn open",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower with control",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800082,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-push-up",
+    "explainer": {
+      "summary": "A push-up holding suspension handles just off the floor, working chest and stability.",
+      "steps": [
+        "Set the handles a few centimetres off the floor.",
+        "Grip them in a push-up position.",
+        "Lower your chest between your hands.",
+        "Press back up."
+      ],
+      "cues": [
+        "Body in one line",
+        "Squeeze handles in",
+        "Straps steady"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Handles drift apart",
+          "fix": "Squeeze them towards each other."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Lower slowly."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "safetyNote": "Check the anchor is secure before you start.",
+      "regressionId": "ex_push-up",
+      "progressionId": "ex_trx-atomic-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands on handles",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800082,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-row",
+    "explainer": {
+      "summary": "Pulling your chest to suspension handles while leaning back, building the back.",
+      "steps": [
+        "Hold the handles.",
+        "Lean back with straight arms.",
+        "Pull your chest to the handles.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Body like a plank",
+        "Feet forward = harder",
+        "Squeeze shoulder blades"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Dropping back",
+          "fix": "Lower slowly."
+        }
+      ],
+      "breathing": "Exhale as you pull, inhale as you lower.",
+      "tempo": "1-1-2",
+      "safetyNote": "Check the anchor is secure before each set.",
+      "regressionId": "ex_banded-row",
+      "progressionId": "ex_barbell-bent-over-row",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Leaning back, arms straight",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest to handles",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800082,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-side-plank",
+    "explainer": {
+      "summary": "A side plank with feet stacked in suspension straps, working the obliques.",
+      "steps": [
+        "Stack your feet in the foot cradles.",
+        "Lie on your side, elbow under your shoulder.",
+        "Lift into a side plank.",
+        "Hold, then switch sides."
+      ],
+      "cues": [
+        "Hips high",
+        "One line",
+        "Elbow under shoulder"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Lift them before you hold."
+        },
+        {
+          "mistake": "Rolling forward",
+          "fix": "Stack your hips."
+        },
+        {
+          "mistake": "Straps swing",
+          "fix": "Move slowly into position."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_side-plank",
+      "progressionId": "ex_star-side-plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet stacked in straps",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lift hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800083,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-squat",
+    "explainer": {
+      "summary": "A deep squat holding suspension handles for balance, great for learning the squat.",
+      "steps": [
+        "Face the anchor.",
+        "Hold the handles, arms extended.",
+        "Sit back into a deep squat.",
+        "Stand up tall."
+      ],
+      "cues": [
+        "Chest up",
+        "Heels down",
+        "Straps lightly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling on the straps",
+          "fix": "Use them for balance only."
+        },
+        {
+          "mistake": "Heels lift",
+          "fix": "Sit back more."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_assisted-squat",
+      "progressionId": "ex_trx-pistol-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Holding handles",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Deep squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800084,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-squat-jump",
+    "explainer": {
+      "summary": "Squat jumps holding suspension handles for balance, building leg power.",
+      "steps": [
+        "Face the anchor holding the handles.",
+        "Squat down.",
+        "Jump up fast.",
+        "Land softly into the next squat."
+      ],
+      "cues": [
+        "Soft landings",
+        "Knees over toes",
+        "Straps for balance"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling on the straps",
+          "fix": "Use them for balance only."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_trx-squat",
+      "progressionId": "ex_jump-squat-to-jumping-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Holding handles, squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land softly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800084,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-t-spine-rotation",
+    "explainer": {
+      "summary": "Turning one arm open to the ceiling while holding a suspension strap, improving upper back rotation.",
+      "steps": [
+        "Face the anchor holding one handle with both hands.",
+        "Lean back.",
+        "Let go with one hand and turn it open towards the ceiling.",
+        "Turn back, grab the handle; switch after the set."
+      ],
+      "cues": [
+        "Hips square",
+        "Turn upper back",
+        "Eyes follow hand"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips turn too",
+          "fix": "Keep them facing the anchor."
+        },
+        {
+          "mistake": "Bending the holding arm",
+          "fix": "Keep it straight."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Pause at the top."
+        }
+      ],
+      "breathing": "Exhale as you turn open, inhale as you return.",
+      "regressionId": "ex_open-book-rotation",
+      "progressionId": "ex_trx-power-pull",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Leaning back, both hands",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One arm turns open",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to handle",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800082,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-triceps-extension",
+    "explainer": {
+      "summary": "Lowering your head between suspension handles and extending, working the triceps.",
+      "steps": [
+        "Face away from the anchor.",
+        "Hold the handles overhead.",
+        "Bend your elbows to lower your head between your hands.",
+        "Extend back."
+      ],
+      "cues": [
+        "Body straight",
+        "Elbows forward",
+        "Full extension"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows flare",
+          "fix": "Point them forward."
+        },
+        {
+          "mistake": "Hips bend",
+          "fix": "Keep your body straight."
+        },
+        {
+          "mistake": "Leaning too far",
+          "fix": "Start more upright."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you extend.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_overhead-dumbbell-triceps-extension",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Leaning, hands overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Head lowers between hands",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Extend back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800084,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_trx-y-fly",
+    "explainer": {
+      "summary": "Raising straight arms into a Y while leaning back on suspension handles, working rear shoulders.",
+      "steps": [
+        "Face the anchor, arms straight in front.",
+        "Lean back.",
+        "Raise your arms up and out into a Y.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Thumbs up",
+        "Body in one line",
+        "Arms straight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the elbows",
+          "fix": "Keep your arms straight."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        }
+      ],
+      "breathing": "Exhale as you raise, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_prone-y-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Leaning back, arms forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arms raise into Y",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800084,
       "updatedBy": "admin"
     }
   },
@@ -22866,6 +50381,69 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_two-step-shuffle",
+    "explainer": {
+      "summary": "Two quick shuffles to the side and a low stop, an easy agility drill.",
+      "steps": [
+        "Stand in a low athletic stance.",
+        "Shuffle two quick steps to one side.",
+        "Stop low.",
+        "Shuffle two steps back."
+      ],
+      "cues": [
+        "Stay low",
+        "Feet never cross",
+        "Quick steps"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Standing up",
+          "fix": "Stay low throughout."
+        },
+        {
+          "mistake": "Feet cross",
+          "fix": "Keep a gap between your feet."
+        },
+        {
+          "mistake": "Heavy feet",
+          "fix": "Stay on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe quickly and freely.",
+      "regressionId": "ex_lateral-shuffle",
+      "progressionId": "ex_three-step-shuffle",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Athletic stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Two shuffles",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stop low",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800052,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_up-down-plank",
     "explainer": {
       "summary": "A plank that moves between forearms and hands one arm at a time, working core, triceps and shoulders.",
@@ -22993,6 +50571,132 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_v-crunch",
+    "explainer": {
+      "summary": "Pulling knees and chest together into a V while balancing on your hips, a hard ab move.",
+      "steps": [
+        "Sit and lean back on your hips.",
+        "Extend your legs and lift them.",
+        "Pull knees and chest together.",
+        "Extend again without touching down."
+      ],
+      "cues": [
+        "Balance on hips",
+        "Brace throughout",
+        "Exhale on fold"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Feet touch down",
+          "fix": "Keep them just off the floor."
+        },
+        {
+          "mistake": "Rounding to rest",
+          "fix": "Keep your chest lifted."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Pause at each fold."
+        }
+      ],
+      "breathing": "Exhale as you fold in, inhale as you extend.",
+      "regressionId": "ex_double-crunch",
+      "progressionId": "ex_v-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Leaning back, legs out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knees and chest meet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Extend again",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800047,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_v-sit-hold",
+    "explainer": {
+      "summary": "Balancing on your hips with straight legs raised in a V, building strong abs.",
+      "steps": [
+        "Sit and lean back.",
+        "Lift your straight legs into a V.",
+        "Reach your arms forward.",
+        "Hold."
+      ],
+      "cues": [
+        "Long spine",
+        "Legs straight",
+        "Short holds"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Lift your chest tall."
+        },
+        {
+          "mistake": "Bent knees",
+          "fix": "Lower your legs a little."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_boat-hold",
+      "progressionId": "ex_l-sit-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, lean back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Legs lift into V",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800047,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_v-up",
     "explainer": {
       "summary": "A crunch where arms and legs lift together to meet over your hips, working abs and hip flexors.",
@@ -23057,6 +50761,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_vertical-jump",
+    "explainer": {
+      "summary": "Jumping straight up as high as you can, building leg power.",
+      "steps": [
+        "Stand tall.",
+        "Dip quickly into a quarter squat.",
+        "Swing your arms back.",
+        "Jump as high as you can and land softly."
+      ],
+      "cues": [
+        "Fast dip",
+        "Big arm swing",
+        "Land quietly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Slow, deep dip",
+          "fix": "Dip fast and shallow."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        },
+        {
+          "mistake": "Rushing reps",
+          "fix": "Reset between jumps."
+        }
+      ],
+      "breathing": "Exhale as you jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_bodyweight-squat",
+      "progressionId": "ex_jump-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Dip and swing",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump high",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800061,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_walking-lunge",
     "explainer": {
       "summary": "A lunge that steps forward into the next rep, building legs and balance while you travel.",
@@ -23117,6 +50885,197 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800014,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_walking-plank",
+    "explainer": {
+      "summary": "Stepping sideways in a high plank, moving hand and foot together, working core and shoulders.",
+      "steps": [
+        "Start in a high plank.",
+        "Step one hand and foot out to the side.",
+        "Bring the other hand and foot to meet them.",
+        "Walk a few steps, then back."
+      ],
+      "cues": [
+        "Hips low and level",
+        "Small steps",
+        "Brace core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips pike up",
+          "fix": "Keep your body in line."
+        },
+        {
+          "mistake": "Big steps",
+          "fix": "Take small steps."
+        },
+        {
+          "mistake": "Hips sway",
+          "fix": "Move slowly."
+        }
+      ],
+      "breathing": "Breathe steadily as you walk.",
+      "regressionId": "ex_plank",
+      "progressionId": "ex_jumping-star-plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hand and foot step out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Other side follows",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800047,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_wall-assisted-butterfly",
+    "explainer": {
+      "summary": "A butterfly stretch with your back against a wall, stretching the inner thighs while sitting tall.",
+      "steps": [
+        "Sit with your back against a wall.",
+        "Bring the soles of your feet together.",
+        "Let your knees fall open.",
+        "Press them down gently and hold."
+      ],
+      "cues": [
+        "Back on wall",
+        "Relax the hips",
+        "Heels comfortably close"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Back leaves the wall",
+          "fix": "Keep your back flat on it."
+        },
+        {
+          "mistake": "Pushing too hard",
+          "fix": "Press gently."
+        },
+        {
+          "mistake": "Heels too close",
+          "fix": "Slide them out a little."
+        }
+      ],
+      "breathing": "Breathe slowly; relax deeper on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_reclined-bound-angle-pose",
+      "progressionId": "ex_partner-pnf-butterfly-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Back against wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Soles together",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Knees open, hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800056,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_wall-assisted-forward-fold",
+    "explainer": {
+      "summary": "Folding forward with your glutes against a wall, a supported hamstring and back stretch.",
+      "steps": [
+        "Stand with your back to a wall, heels a little away.",
+        "Rest your glutes on the wall.",
+        "Fold forward and let your upper body hang.",
+        "Hold, then roll up slowly."
+      ],
+      "cues": [
+        "Soft knees",
+        "Relax the head",
+        "Breathe slowly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Locking the knees",
+          "fix": "Keep a soft bend."
+        },
+        {
+          "mistake": "Standing up fast",
+          "fix": "Roll up slowly."
+        },
+        {
+          "mistake": "Reaching hard for the floor",
+          "fix": "Let your body hang."
+        }
+      ],
+      "breathing": "Breathe slowly; relax deeper on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_standing-hamstring-stretch",
+      "progressionId": "ex_seated-straddle-fold-with-twist",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Glutes on wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Fold forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hang and hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800057,
       "updatedBy": "admin"
     }
   },
@@ -23309,6 +51268,130 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_wall-press-hold",
+    "explainer": {
+      "summary": "Pushing into a wall as hard as you can, building chest strength with no movement.",
+      "steps": [
+        "Stand facing a wall.",
+        "Place your hands at chest height.",
+        "Lean in slightly, elbows bent.",
+        "Push hard into the wall and hold."
+      ],
+      "cues": [
+        "Brace abs",
+        "Straight line",
+        "Push hard, stay still"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips bend",
+          "fix": "Keep your body in one line."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "progressionId": "ex_bottom-push-up-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Facing wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lean in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push and hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800064,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_wall-sit",
+    "explainer": {
+      "summary": "Holding a seated position against a wall, building quad endurance.",
+      "steps": [
+        "Lean your back against a wall.",
+        "Slide down until your knees are at 90°.",
+        "Keep your back flat on the wall.",
+        "Hold."
+      ],
+      "cues": [
+        "Knees over ankles",
+        "Back flat",
+        "Steady breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips above knees",
+          "fix": "Slide down to 90°."
+        },
+        {
+          "mistake": "Knees past toes",
+          "fix": "Walk your feet further out."
+        },
+        {
+          "mistake": "Hands on thighs",
+          "fix": "Rest them by your sides."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "progressionId": "ex_banded-wall-sit",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Back on wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Slide down to 90°",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800061,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_wall-slide-hamstring-stretch",
     "explainer": {
       "summary": "Sliding your heel up a wall to straighten the leg, an active hamstring stretch.",
@@ -23368,6 +51451,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800026,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_wall-split-stretch",
+    "explainer": {
+      "summary": "Lying with legs up a wall and letting them slide apart, a relaxed inner thigh stretch.",
+      "steps": [
+        "Lie on your back, hips close to a wall.",
+        "Rest your legs up the wall.",
+        "Let them slide apart into a wide V.",
+        "Relax and let gravity open your hips."
+      ],
+      "cues": [
+        "Hips on floor",
+        "Legs fully relaxed",
+        "Slide wider slowly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips lift off the floor",
+          "fix": "Shuffle a little away from the wall."
+        },
+        {
+          "mistake": "Pushing the legs apart",
+          "fix": "Let gravity do the work."
+        },
+        {
+          "mistake": "Staying too long when numb",
+          "fix": "Bend your knees and rest."
+        }
+      ],
+      "breathing": "Breathe slowly into your belly.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_reclined-bound-angle-pose",
+      "progressionId": "ex_pancake-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Legs up the wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Legs slide apart",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Relax in a V",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800057,
       "updatedBy": "admin"
     }
   },
@@ -23559,6 +51706,133 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800017,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_weighted-plank",
+    "explainer": {
+      "summary": "A forearm plank with a plate on your upper back, making the core work harder.",
+      "steps": [
+        "Get into a forearm plank.",
+        "Have a partner place a plate on your upper back.",
+        "Hold with a flat back.",
+        "Have it removed before you drop down."
+      ],
+      "cues": [
+        "Plate on upper back",
+        "Body straight",
+        "Steady breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Plate on the lower back",
+          "fix": "Place it between your shoulder blades."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_plank",
+      "progressionId": "ex_extended-plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Forearm plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Plate on upper back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800077,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_weighted-sit-up",
+    "explainer": {
+      "summary": "A sit-up holding a weight at your chest, building ab strength.",
+      "steps": [
+        "Lie back, knees bent.",
+        "Hold a dumbbell or plate at your chest.",
+        "Sit all the way up.",
+        "Lower slowly to the floor."
+      ],
+      "cues": [
+        "Weight on chest",
+        "Slow lowering",
+        "Feet planted"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Weight drifts forward",
+          "fix": "Hold it tight to your chest."
+        },
+        {
+          "mistake": "Feet lift",
+          "fix": "Hook them or use a lighter weight."
+        },
+        {
+          "mistake": "Crashing down",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you sit up, inhale as you lower.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_sit-up",
+      "progressionId": "ex_jackknife-sit-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, weight on chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sit all the way up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800072,
       "updatedBy": "admin"
     }
   },
@@ -23948,6 +52222,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_wide-stance-squat",
+    "explainer": {
+      "summary": "A squat with feet wider than shoulders, working glutes, quads and inner thighs.",
+      "steps": [
+        "Stand with feet a step wider than shoulders.",
+        "Turn your toes slightly out.",
+        "Sit back and down to parallel.",
+        "Drive back up."
+      ],
+      "cues": [
+        "Knees follow toes",
+        "Hips back",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees cave in",
+          "fix": "Push them out over your toes."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Keep your chest up."
+        },
+        {
+          "mistake": "Shallow squats",
+          "fix": "Lower to parallel."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_bodyweight-squat",
+      "progressionId": "ex_wide-stance-eccentric-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Wide stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sit back to parallel",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800061,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_windshield-wipers",
     "explainer": {
       "summary": "A lying rotation that lowers your legs side to side, working your obliques.",
@@ -24069,6 +52407,195 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800023,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_wrist-extension-hold",
+    "explainer": {
+      "summary": "Holding the back of your hand lifted with a light dumbbell, building forearm strength.",
+      "steps": [
+        "Sit with your forearm on your thigh.",
+        "Turn your palm down, holding a light dumbbell.",
+        "Lift the back of your hand up.",
+        "Hold, then switch hands."
+      ],
+      "cues": [
+        "Forearm on thigh",
+        "Light weight",
+        "Steady breathing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Forearm lifts",
+          "fix": "Keep it on your thigh."
+        },
+        {
+          "mistake": "Too heavy",
+          "fix": "Use a light dumbbell."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_wrist-extensor-stretch",
+      "progressionId": "ex_reverse-barbell-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Forearm on thigh, palm down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hand lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800072,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_wrist-extensor-stretch",
+    "explainer": {
+      "summary": "Pulling the back of one hand towards you, stretching the top of the forearm.",
+      "steps": [
+        "Extend one arm in front, palm down.",
+        "Use the other hand on the back of it.",
+        "Gently pull it towards you.",
+        "Hold, then switch."
+      ],
+      "cues": [
+        "Elbow straight",
+        "Fingers relaxed",
+        "Gentle pull"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the elbow",
+          "fix": "Keep it straight."
+        },
+        {
+          "mistake": "Pulling hard",
+          "fix": "Pull gently."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Relax your shoulders."
+        }
+      ],
+      "breathing": "Breathe slowly throughout.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "progressionId": "ex_seated-wrist-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arm out, palm down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pull hand in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800064,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_wrist-flexor-stretch",
+    "explainer": {
+      "summary": "Pulling the fingers of one hand down and back, stretching the underside of the forearm.",
+      "steps": [
+        "Extend one arm in front, palm up.",
+        "Hold the fingers with the other hand.",
+        "Gently pull them down and back.",
+        "Hold, then switch."
+      ],
+      "cues": [
+        "Elbow straight",
+        "Gentle pull",
+        "Shoulders relaxed"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the elbow",
+          "fix": "Keep it straight."
+        },
+        {
+          "mistake": "Pulling hard",
+          "fix": "Pull gently."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Relax your shoulders."
+        }
+      ],
+      "breathing": "Breathe slowly throughout.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "progressionId": "ex_seated-wrist-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arm out, palm up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pull fingers back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800064,
       "updatedBy": "admin"
     }
   }
