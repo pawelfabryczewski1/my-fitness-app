@@ -67,7 +67,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800020,
+      "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
   },
@@ -130,7 +130,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800057,
+      "updatedAt": 1797292800157,
       "updatedBy": "admin"
     }
   },
@@ -193,7 +193,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800048,
+      "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
   },
@@ -255,7 +255,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800025,
+      "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
   },
@@ -319,7 +319,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800053,
+      "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
   },
@@ -383,7 +383,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800054,
+      "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
   },
@@ -417,6 +417,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Exhale as you switch sides.",
+      "regressionId": "ex_supported-90-90-hip-switch",
       "progressionId": "ex_shin-box-get-up",
       "diagramFrames": [
         {
@@ -445,7 +446,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800021,
+      "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
   },
@@ -508,7 +509,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800054,
+      "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
   },
@@ -572,7 +573,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800021,
+      "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
   },
@@ -608,6 +609,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Inhale as you roll out, exhale as you pull back.",
       "tempo": "3-0-2",
       "safetyNote": "Stop if your lower back aches; shorten the range.",
+      "regressionId": "ex_gym-ball-rollout",
       "diagramFrames": [
         {
           "source": {
@@ -635,7 +637,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800006,
+      "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
   },
@@ -698,7 +700,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800056,
+      "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
   },
@@ -762,7 +764,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800056,
+      "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
   },
@@ -825,7 +827,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800028,
+      "updatedAt": 1797292800128,
       "updatedBy": "admin"
     }
   },
@@ -887,7 +889,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800028,
+      "updatedAt": 1797292800128,
       "updatedBy": "admin"
     }
   },
@@ -923,6 +925,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale as you lift, breathe steadily in the hold.",
       "tempo": "1-3-2",
       "regressionId": "ex_standing-knee-raise-hold",
+      "progressionId": "ex_ankle-weight-straight-leg-raise",
       "diagramFrames": [
         {
           "source": {
@@ -950,7 +953,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800025,
+      "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
   },
@@ -1013,7 +1016,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800093,
+      "updatedAt": 1797292800193,
       "updatedBy": "admin"
     }
   },
@@ -1076,7 +1079,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800087,
+      "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
   },
@@ -1140,7 +1143,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800057,
+      "updatedAt": 1797292800157,
       "updatedBy": "admin"
     }
   },
@@ -1204,7 +1207,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800013,
+      "updatedAt": 1797292800113,
       "updatedBy": "admin"
     }
   },
@@ -1268,7 +1271,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800053,
+      "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
   },
@@ -1331,7 +1334,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800006,
+      "updatedAt": 1797292800106,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ankle-cars",
+    "explainer": {
+      "summary": "Slow, full circles of the ankle with the rest of the leg still, improving ankle control and range.",
+      "steps": [
+        "Stand on one leg, holding a wall.",
+        "Lift the other foot off the floor.",
+        "Draw the biggest slow circle you can with your toes.",
+        "Reverse direction; switch feet after the set."
+      ],
+      "cues": [
+        "Shin stays still",
+        "Biggest circle possible",
+        "Slow and smooth"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Moving the whole leg",
+          "fix": "Keep your shin still."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Take 5 seconds per circle."
+        }
+      ],
+      "breathing": "Breathe slowly throughout.",
+      "regressionId": "ex_ankle-circles",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On one leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Toes draw a circle",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Reverse direction",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -1365,6 +1426,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe steadily.",
+      "progressionId": "ex_ankle-cars",
       "diagramFrames": [
         {
           "source": {
@@ -1392,7 +1454,67 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800032,
+      "updatedAt": 1797292800132,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ankle-weight-straight-leg-raise",
+    "explainer": {
+      "summary": "Lifting a straight leg with an ankle weight while lying down, building hip flexor strength.",
+      "steps": [
+        "Lie on your back, ankle weight on one leg.",
+        "Bend the other knee, foot flat.",
+        "Lift the straight leg to the height of the other knee.",
+        "Lower slowly; switch after the set."
+      ],
+      "cues": [
+        "Knee locked straight",
+        "Lower back down",
+        "Slow lowering"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the knee",
+          "fix": "Keep the leg straight; use a lighter weight."
+        },
+        {
+          "mistake": "Lower back arches",
+          "fix": "Press it gently into the floor."
+        }
+      ],
+      "breathing": "Exhale as you lift, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_active-straight-leg-raise-hold",
+      "progressionId": "ex_hanging-leg-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, weight on ankle",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Straight leg lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -1456,7 +1578,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800062,
+      "updatedAt": 1797292800162,
       "updatedBy": "admin"
     }
   },
@@ -1490,6 +1612,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe steadily throughout.",
+      "regressionId": "ex_arm-swings",
       "progressionId": "ex_arm-windmill",
       "diagramFrames": [
         {
@@ -1518,7 +1641,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800064,
+      "updatedAt": 1797292800164,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_arm-swings",
+    "explainer": {
+      "summary": "Swinging your arms open and across your chest, a quick warm-up for chest and shoulders.",
+      "steps": [
+        "Stand tall, arms out to the sides.",
+        "Swing them across your chest.",
+        "Swing them open wide.",
+        "Keep a relaxed rhythm."
+      ],
+      "cues": [
+        "Relaxed swing",
+        "Chest opens wide",
+        "Tall posture"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Forcing the range",
+          "fix": "Let the swing grow slowly."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Stand tall."
+        }
+      ],
+      "breathing": "Breathe steadily throughout.",
+      "progressionId": "ex_arm-circles",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arms out wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Swing across chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Swing open",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -1581,7 +1762,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800032,
+      "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
   },
@@ -1644,7 +1825,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800039,
+      "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
   },
@@ -1708,7 +1889,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800006,
+      "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
   },
@@ -1772,7 +1953,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800057,
+      "updatedAt": 1797292800157,
       "updatedBy": "admin"
     }
   },
@@ -1835,7 +2016,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800057,
+      "updatedAt": 1797292800157,
       "updatedBy": "admin"
     }
   },
@@ -1899,7 +2080,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800057,
+      "updatedAt": 1797292800157,
       "updatedBy": "admin"
     }
   },
@@ -1935,6 +2116,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Inhale as you lower, exhale as you rise.",
       "tempo": "2-1-2",
       "regressionId": "ex_superman-hold",
+      "progressionId": "ex_weighted-back-extension",
       "diagramFrames": [
         {
           "source": {
@@ -1962,7 +2144,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800079,
+      "updatedAt": 1797292800179,
       "updatedBy": "admin"
     }
   },
@@ -2025,7 +2207,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800032,
+      "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
   },
@@ -2089,7 +2271,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800053,
+      "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
   },
@@ -2154,7 +2336,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800066,
+      "updatedAt": 1797292800166,
       "updatedBy": "admin"
     }
   },
@@ -2218,7 +2400,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800066,
+      "updatedAt": 1797292800166,
       "updatedBy": "admin"
     }
   },
@@ -2282,7 +2464,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800066,
+      "updatedAt": 1797292800166,
       "updatedBy": "admin"
     }
   },
@@ -2345,7 +2527,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800037,
+      "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
   },
@@ -2409,7 +2591,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800067,
+      "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
   },
@@ -2473,7 +2655,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800066,
+      "updatedAt": 1797292800166,
       "updatedBy": "admin"
     }
   },
@@ -2536,7 +2718,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800070,
+      "updatedAt": 1797292800170,
       "updatedBy": "admin"
     }
   },
@@ -2600,7 +2782,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800070,
+      "updatedAt": 1797292800170,
       "updatedBy": "admin"
     }
   },
@@ -2662,7 +2844,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800068,
+      "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
   },
@@ -2725,7 +2907,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800067,
+      "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
   },
@@ -2789,7 +2971,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800037,
+      "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
   },
@@ -2852,7 +3034,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800068,
+      "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
   },
@@ -2916,7 +3098,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800066,
+      "updatedAt": 1797292800166,
       "updatedBy": "admin"
     }
   },
@@ -2980,7 +3162,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800066,
+      "updatedAt": 1797292800166,
       "updatedBy": "admin"
     }
   },
@@ -3044,7 +3226,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800067,
+      "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
   },
@@ -3107,7 +3289,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800035,
+      "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
   },
@@ -3170,7 +3352,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800067,
+      "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
   },
@@ -3234,7 +3416,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800069,
+      "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
   },
@@ -3298,7 +3480,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800035,
+      "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
   },
@@ -3362,7 +3544,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800070,
+      "updatedAt": 1797292800170,
       "updatedBy": "admin"
     }
   },
@@ -3426,7 +3608,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800035,
+      "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
   },
@@ -3489,7 +3671,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800070,
+      "updatedAt": 1797292800170,
       "updatedBy": "admin"
     }
   },
@@ -3553,7 +3735,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800035,
+      "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
   },
@@ -3617,7 +3799,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800069,
+      "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
   },
@@ -3681,7 +3863,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800069,
+      "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
   },
@@ -3743,7 +3925,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800068,
+      "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
   },
@@ -3806,7 +3988,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800070,
+      "updatedAt": 1797292800170,
       "updatedBy": "admin"
     }
   },
@@ -3870,7 +4052,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800069,
+      "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
   },
@@ -3933,7 +4115,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800069,
+      "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
   },
@@ -3995,7 +4177,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800068,
+      "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
   },
@@ -4059,7 +4241,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800069,
+      "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
   },
@@ -4123,7 +4305,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800067,
+      "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
   },
@@ -4187,7 +4369,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800066,
+      "updatedAt": 1797292800166,
       "updatedBy": "admin"
     }
   },
@@ -4222,6 +4404,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Exhale as you pull down.",
       "tempo": "2-1-1",
+      "regressionId": "ex_banded-straight-arm-pulldown",
       "progressionId": "ex_lat-pulldown",
       "diagramFrames": [
         {
@@ -4250,7 +4433,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800037,
+      "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
   },
@@ -4314,7 +4497,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800069,
+      "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
   },
@@ -4377,7 +4560,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800037,
+      "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
   },
@@ -4411,6 +4594,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe steadily with your steps.",
+      "regressionId": "ex_lateral-step",
       "progressionId": "ex_glute-band-monster-walk",
       "diagramFrames": [
         {
@@ -4439,7 +4623,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800035,
+      "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
   },
@@ -4502,7 +4686,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800038,
+      "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
   },
@@ -4565,7 +4749,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800038,
+      "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
   },
@@ -4628,7 +4812,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800068,
+      "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
   },
@@ -4690,7 +4874,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800067,
+      "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
   },
@@ -4754,7 +4938,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800070,
+      "updatedAt": 1797292800170,
       "updatedBy": "admin"
     }
   },
@@ -4790,6 +4974,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale as you fold, inhale as you lower.",
       "tempo": "1-0-2",
       "regressionId": "ex_jackknife-sit-up",
+      "progressionId": "ex_v-up",
       "diagramFrames": [
         {
           "source": {
@@ -4817,7 +5002,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800067,
+      "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
   },
@@ -4880,7 +5065,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800067,
+      "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
   },
@@ -4944,7 +5129,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800067,
+      "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
   },
@@ -5008,7 +5193,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800038,
+      "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
   },
@@ -5072,7 +5257,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800070,
+      "updatedAt": 1797292800170,
       "updatedBy": "admin"
     }
   },
@@ -5136,7 +5321,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800038,
+      "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
   },
@@ -5200,7 +5385,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800066,
+      "updatedAt": 1797292800166,
       "updatedBy": "admin"
     }
   },
@@ -5264,7 +5449,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800068,
+      "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
   },
@@ -5327,7 +5512,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800066,
+      "updatedAt": 1797292800166,
       "updatedBy": "admin"
     }
   },
@@ -5389,7 +5574,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800068,
+      "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
   },
@@ -5453,7 +5638,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800036,
+      "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
   },
@@ -5517,7 +5702,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800036,
+      "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
   },
@@ -5579,7 +5764,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800036,
+      "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
   },
@@ -5614,6 +5799,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Exhale on each pull.",
       "regressionId": "ex_straight-arm-pulldown",
+      "progressionId": "ex_ski-erg-intervals",
       "diagramFrames": [
         {
           "source": {
@@ -5641,7 +5827,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800038,
+      "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
   },
@@ -5705,7 +5891,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800069,
+      "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
   },
@@ -5769,7 +5955,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800069,
+      "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
   },
@@ -5832,7 +6018,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800038,
+      "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
   },
@@ -5867,6 +6053,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Exhale as you lift.",
       "tempo": "2-1-1",
+      "regressionId": "ex_standing-side-leg-raise",
       "progressionId": "ex_explosive-banded-side-lying-abduction",
       "diagramFrames": [
         {
@@ -5895,7 +6082,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800035,
+      "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
   },
@@ -5959,7 +6146,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800036,
+      "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
   },
@@ -6023,7 +6210,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800068,
+      "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
   },
@@ -6087,7 +6274,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800038,
+      "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
   },
@@ -6151,7 +6338,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800068,
+      "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
   },
@@ -6215,7 +6402,67 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800070,
+      "updatedAt": 1797292800170,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-straight-arm-pulldown",
+    "explainer": {
+      "summary": "Sweeping a high-anchored band down with straight arms, isolating the lats.",
+      "steps": [
+        "Anchor a band high.",
+        "Hold it with straight arms.",
+        "Hinge slightly at the hips.",
+        "Sweep your hands down to your thighs; return slowly."
+      ],
+      "cues": [
+        "Arms straight",
+        "Feel the lats",
+        "Slight hinge"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the elbows",
+          "fix": "Keep a small, fixed bend."
+        },
+        {
+          "mistake": "Letting it snap back",
+          "fix": "Return slowly."
+        }
+      ],
+      "breathing": "Exhale as you pull down, inhale as you return.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_banded-lat-pulldown",
+      "progressionId": "ex_straight-arm-pulldown",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band high, arms up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sweep down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -6279,7 +6526,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800038,
+      "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
   },
@@ -6342,7 +6589,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800069,
+      "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
   },
@@ -6407,7 +6654,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800070,
+      "updatedAt": 1797292800170,
       "updatedBy": "admin"
     }
   },
@@ -6442,6 +6689,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Breathe steadily throughout the hold.",
       "regressionId": "ex_wall-sit",
+      "progressionId": "ex_single-leg-wall-sit",
       "diagramFrames": [
         {
           "source": {
@@ -6469,7 +6717,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800070,
+      "updatedAt": 1797292800170,
       "updatedBy": "admin"
     }
   },
@@ -6533,7 +6781,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800068,
+      "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
   },
@@ -6570,6 +6818,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "tempo": "2-0-1",
       "safetyNote": "Use safety bars or a spotter for heavy sets.",
       "regressionId": "ex_goblet-squat",
+      "progressionId": "ex_paused-back-squat",
       "diagramFrames": [
         {
           "source": {
@@ -6597,7 +6846,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800078,
+      "updatedAt": 1797292800178,
       "updatedBy": "admin"
     }
   },
@@ -6634,6 +6883,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "tempo": "2-0-1",
       "safetyNote": "Use a spotter or safety bars for heavy sets.",
       "regressionId": "ex_dumbbell-bench-press",
+      "progressionId": "ex_paused-bench-press",
       "diagramFrames": [
         {
           "source": {
@@ -6661,7 +6911,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800077,
+      "updatedAt": 1797292800177,
       "updatedBy": "admin"
     }
   },
@@ -6725,7 +6975,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800077,
+      "updatedAt": 1797292800177,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_barbell-clean-and-jerk",
+    "explainer": {
+      "summary": "Pulling a barbell to your shoulders, then driving it overhead, a full-body power lift.",
+      "steps": [
+        "Pull the bar from the floor, close to your legs.",
+        "Catch it on your shoulders in a front squat.",
+        "Stand, dip and drive it overhead.",
+        "Lower to your shoulders, then to the floor."
+      ],
+      "cues": [
+        "Bar close",
+        "Fast elbows",
+        "Dip and drive"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling with the arms",
+          "fix": "Drive with your legs and hips."
+        },
+        {
+          "mistake": "Bar swings out",
+          "fix": "Keep it close to your body."
+        },
+        {
+          "mistake": "Soft lockout",
+          "fix": "Lock your arms overhead."
+        }
+      ],
+      "breathing": "Brace before each pull; exhale on the drive.",
+      "safetyNote": "Learn it with a light bar and a coach; use bumper plates.",
+      "regressionId": "ex_dumbbell-clean-jerk",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bar on floor",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Catch at shoulders",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive overhead",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -6790,7 +7103,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800011,
+      "updatedAt": 1797292800111,
       "updatedBy": "admin"
     }
   },
@@ -6854,7 +7167,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800077,
+      "updatedAt": 1797292800177,
       "updatedBy": "admin"
     }
   },
@@ -6891,6 +7204,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "tempo": "2-0-1",
       "safetyNote": "Learn the lift with light weight; stop if your back hurts.",
       "regressionId": "ex_banded-deadlift",
+      "progressionId": "ex_deficit-deadlift",
       "diagramFrames": [
         {
           "source": {
@@ -6918,7 +7232,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800078,
+      "updatedAt": 1797292800178,
       "updatedBy": "admin"
     }
   },
@@ -6982,7 +7296,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800078,
+      "updatedAt": 1797292800178,
       "updatedBy": "admin"
     }
   },
@@ -7046,7 +7360,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800078,
+      "updatedAt": 1797292800178,
       "updatedBy": "admin"
     }
   },
@@ -7110,7 +7424,71 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800078,
+      "updatedAt": 1797292800178,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_barbell-overhead-squat",
+    "explainer": {
+      "summary": "Squatting with a barbell locked out overhead, building legs, shoulders and core control.",
+      "steps": [
+        "Hold the bar overhead with a wide grip.",
+        "Lock your arms.",
+        "Squat down, bar over your mid-foot.",
+        "Stand up."
+      ],
+      "cues": [
+        "Arms locked",
+        "Bar over mid-foot",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bar drifts forward",
+          "fix": "Push it up and slightly back."
+        },
+        {
+          "mistake": "Heels lift",
+          "fix": "Squat less deep."
+        },
+        {
+          "mistake": "Elbows bend",
+          "fix": "Use a lighter bar."
+        }
+      ],
+      "breathing": "Brace before each rep; exhale at the top.",
+      "tempo": "3-0-1",
+      "safetyNote": "Start with an empty bar; bail forward if you lose it.",
+      "regressionId": "ex_dumbbell-overhead-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bar locked overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -7174,7 +7552,125 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800078,
+      "updatedAt": 1797292800178,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_barbell-wrist-curl",
+    "explainer": {
+      "summary": "Curling a barbell with only your wrists, forearms resting on a bench, working the forearms.",
+      "steps": [
+        "Kneel or sit by a bench.",
+        "Rest your forearms on it, palms up.",
+        "Let the bar roll to your fingers.",
+        "Curl it up with your wrists."
+      ],
+      "cues": [
+        "Only wrists move",
+        "Full range",
+        "Light weight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lifting the forearms",
+          "fix": "Keep them on the bench."
+        },
+        {
+          "mistake": "Too heavy",
+          "fix": "Use a light bar."
+        }
+      ],
+      "breathing": "Exhale as you curl, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_dumbbell-wrist-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Forearms on bench",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Wrists curl up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_basic-skip",
+    "explainer": {
+      "summary": "An easy rhythmic skip forward, a light warm-up for legs and coordination.",
+      "steps": [
+        "Step forward and hop on that foot.",
+        "Swing the opposite arm up.",
+        "Step and hop on the other foot.",
+        "Keep a light rhythm."
+      ],
+      "cues": [
+        "Step, hop",
+        "Opposite arm swings",
+        "Light feet"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Same arm and leg",
+          "fix": "Swing the opposite arm."
+        },
+        {
+          "mistake": "Heavy landings",
+          "fix": "Land on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "regressionId": "ex_marching-in-place",
+      "progressionId": "ex_power-skip",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Step forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hop, arm swings",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch sides",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -7208,6 +7704,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Short, rhythmic breaths; do not hold your breath.",
+      "regressionId": "ex_plank-step-out",
       "progressionId": "ex_jumping-star-plank",
       "diagramFrames": [
         {
@@ -7236,7 +7733,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800007,
+      "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
   },
@@ -7299,7 +7796,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800007,
+      "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
   },
@@ -7333,6 +7830,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Take short, steady breaths through the whole hold.",
+      "regressionId": "ex_tabletop-hold",
       "progressionId": "ex_bear-crawl-shoulder-tap",
       "diagramFrames": [
         {
@@ -7361,7 +7859,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800003,
+      "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
   },
@@ -7424,7 +7922,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800043,
+      "updatedAt": 1797292800143,
       "updatedBy": "admin"
     }
   },
@@ -7460,6 +7958,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Inhale as you lower, exhale as you press.",
       "tempo": "2-0-1",
       "safetyNote": "Stop at 90° at the elbows; skip it if your shoulders hurt.",
+      "regressionId": "ex_bent-knee-bench-dip",
       "progressionId": "ex_chest-dip",
       "diagramFrames": [
         {
@@ -7488,7 +7987,248 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800094,
+      "updatedAt": 1797292800194,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_bent-knee-bench-dip",
+    "explainer": {
+      "summary": "A bench dip with knees bent and feet close, an easier way to build the triceps.",
+      "steps": [
+        "Place your hands on the bench edge behind you.",
+        "Bend your knees, feet flat and close.",
+        "Bend your elbows to lower your hips.",
+        "Press back up."
+      ],
+      "cues": [
+        "Hips close to bench",
+        "Shoulders down",
+        "Elbows back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Going too deep",
+          "fix": "Stop with elbows at 90°."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "safetyNote": "Stop at 90° at the elbows; skip it if your shoulders hurt.",
+      "regressionId": "ex_wall-press-hold",
+      "progressionId": "ex_bench-dip",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands on bench, knees bent",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_bent-knee-leg-lift",
+    "explainer": {
+      "summary": "Lifting bent knees towards your chest while lying down, an easy lower-ab move.",
+      "steps": [
+        "Lie on your back, knees bent, feet flat.",
+        "Lift both feet so knees come over your hips.",
+        "Lower until your toes tap the floor.",
+        "Repeat slowly."
+      ],
+      "cues": [
+        "Lower back down",
+        "Slow lowering",
+        "Knees stay bent"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lower back arches",
+          "fix": "Lower your feet less far."
+        },
+        {
+          "mistake": "Swinging",
+          "fix": "Move on a slow count."
+        }
+      ],
+      "breathing": "Exhale as you lift, inhale as you lower.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_dead-bug",
+      "progressionId": "ex_reverse-crunch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, feet flat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knees over hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Toes tap down",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_bent-knee-leg-lowering",
+    "explainer": {
+      "summary": "Lowering bent legs slowly with your back flat, an easier version of leg lowering.",
+      "steps": [
+        "Lie on your back, knees bent over your hips.",
+        "Press your lower back into the floor.",
+        "Lower your feet slowly towards the floor.",
+        "Bring them back up."
+      ],
+      "cues": [
+        "Lower back down",
+        "Slow lowering",
+        "Knees bent at 90°"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lower back arches",
+          "fix": "Stop lowering earlier."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Lower on a count of 3."
+        }
+      ],
+      "breathing": "Exhale as you lower, inhale as you return.",
+      "tempo": "3-0-1",
+      "regressionId": "ex_bent-knee-leg-lift",
+      "progressionId": "ex_supine-leg-lowering",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Knees over hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Feet lower slowly",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Bring back up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_bent-knee-windshield-wipers",
+    "explainer": {
+      "summary": "Lowering bent knees side to side while lying down, working the obliques.",
+      "steps": [
+        "Lie on your back, arms out wide.",
+        "Lift your knees over your hips.",
+        "Lower them slowly to one side.",
+        "Bring them up and lower to the other side."
+      ],
+      "cues": [
+        "Shoulders down",
+        "Slow lowering",
+        "Knees together"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shoulders lift",
+          "fix": "Lower your knees less far."
+        },
+        {
+          "mistake": "Dropping the knees",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you bring the knees up.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_supine-twist",
+      "progressionId": "ex_windshield-wipers",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Knees over hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower to one side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower to other side",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -7551,7 +8291,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800004,
+      "updatedAt": 1797292800104,
       "updatedBy": "admin"
     }
   },
@@ -7585,6 +8325,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe freely; recover between sprints.",
+      "regressionId": "ex_steady-bike-ride",
       "progressionId": "ex_sprint-intervals",
       "diagramFrames": [
         {
@@ -7613,7 +8354,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800080,
+      "updatedAt": 1797292800180,
       "updatedBy": "admin"
     }
   },
@@ -7676,7 +8417,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800002,
+      "updatedAt": 1797292800102,
       "updatedBy": "admin"
     }
   },
@@ -7738,7 +8479,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800043,
+      "updatedAt": 1797292800143,
       "updatedBy": "admin"
     }
   },
@@ -7772,6 +8513,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe steadily through the hold.",
+      "regressionId": "ex_supported-boat-hold",
       "progressionId": "ex_v-sit-hold",
       "diagramFrames": [
         {
@@ -7800,7 +8542,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800005,
+      "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
   },
@@ -7835,6 +8577,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Inhale as you hinge, exhale as you stand.",
       "tempo": "2-1-1",
+      "regressionId": "ex_hands-on-thighs-hip-hinge",
       "progressionId": "ex_banded-good-morning",
       "diagramFrames": [
         {
@@ -7863,7 +8606,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800015,
+      "updatedAt": 1797292800115,
       "updatedBy": "admin"
     }
   },
@@ -7927,7 +8670,67 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800011,
+      "updatedAt": 1797292800111,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_bodyweight-windmill",
+    "explainer": {
+      "summary": "The windmill without a weight, to learn the hip hinge and side bend before adding load.",
+      "steps": [
+        "Raise one arm overhead.",
+        "Turn your feet 45° away from it.",
+        "Push your hip out and slide your free hand down your leg.",
+        "Return to standing; switch after the set."
+      ],
+      "cues": [
+        "Eyes on top hand",
+        "Arm vertical",
+        "Hip pushes out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arm drifts",
+          "fix": "Keep it vertical."
+        },
+        {
+          "mistake": "Going too low",
+          "fix": "Lower only as far as is comfortable."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you rise.",
+      "tempo": "3-0-2",
+      "regressionId": "ex_standing-side-bend",
+      "progressionId": "ex_kettlebell-windmill",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arm up, feet turned",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hand slides down leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return to standing",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -7990,7 +8793,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800001,
+      "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
   },
@@ -8053,7 +8856,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800019,
+      "updatedAt": 1797292800119,
       "updatedBy": "admin"
     }
   },
@@ -8117,7 +8920,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800018,
+      "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
   },
@@ -8181,7 +8984,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800091,
+      "updatedAt": 1797292800191,
       "updatedBy": "admin"
     }
   },
@@ -8245,7 +9048,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800091,
+      "updatedAt": 1797292800191,
       "updatedBy": "admin"
     }
   },
@@ -8308,7 +9111,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800048,
+      "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
   },
@@ -8371,7 +9174,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800054,
+      "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
   },
@@ -8434,7 +9237,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800015,
+      "updatedAt": 1797292800115,
       "updatedBy": "admin"
     }
   },
@@ -8498,7 +9301,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800018,
+      "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
   },
@@ -8562,7 +9365,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800073,
+      "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
   },
@@ -8625,7 +9428,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800013,
+      "updatedAt": 1797292800113,
       "updatedBy": "admin"
     }
   },
@@ -8689,7 +9492,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800013,
+      "updatedAt": 1797292800113,
       "updatedBy": "admin"
     }
   },
@@ -8753,7 +9556,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800007,
+      "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
   },
@@ -8815,7 +9618,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800007,
+      "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
   },
@@ -8879,7 +9682,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800028,
+      "updatedAt": 1797292800128,
       "updatedBy": "admin"
     }
   },
@@ -8943,7 +9746,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800043,
+      "updatedAt": 1797292800143,
       "updatedBy": "admin"
     }
   },
@@ -9007,7 +9810,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800027,
+      "updatedAt": 1797292800127,
       "updatedBy": "admin"
     }
   },
@@ -9070,7 +9873,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800079,
+      "updatedAt": 1797292800179,
       "updatedBy": "admin"
     }
   },
@@ -9133,7 +9936,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800080,
+      "updatedAt": 1797292800180,
       "updatedBy": "admin"
     }
   },
@@ -9197,7 +10000,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800079,
+      "updatedAt": 1797292800179,
       "updatedBy": "admin"
     }
   },
@@ -9260,7 +10063,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800080,
+      "updatedAt": 1797292800180,
       "updatedBy": "admin"
     }
   },
@@ -9323,7 +10126,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800029,
+      "updatedAt": 1797292800129,
       "updatedBy": "admin"
     }
   },
@@ -9386,7 +10189,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800081,
+      "updatedAt": 1797292800181,
       "updatedBy": "admin"
     }
   },
@@ -9449,7 +10252,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800081,
+      "updatedAt": 1797292800181,
       "updatedBy": "admin"
     }
   },
@@ -9513,7 +10316,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800080,
+      "updatedAt": 1797292800180,
       "updatedBy": "admin"
     }
   },
@@ -9577,7 +10380,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800081,
+      "updatedAt": 1797292800181,
       "updatedBy": "admin"
     }
   },
@@ -9641,7 +10444,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800080,
+      "updatedAt": 1797292800180,
       "updatedBy": "admin"
     }
   },
@@ -9704,7 +10507,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800053,
+      "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
   },
@@ -9767,7 +10570,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800093,
+      "updatedAt": 1797292800193,
       "updatedBy": "admin"
     }
   },
@@ -9802,6 +10605,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Breathe slowly; ease in on each exhale.",
       "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "progressionId": "ex_step-calf-stretch",
       "diagramFrames": [
         {
           "source": {
@@ -9829,7 +10633,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800053,
+      "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
   },
@@ -9865,6 +10669,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Breathe steadily throughout the hold.",
       "safetyNote": "Stop if you feel any pinch in your lower back.",
       "regressionId": "ex_kneeling-quad-stretch",
+      "progressionId": "ex_camel-pose",
       "diagramFrames": [
         {
           "source": {
@@ -9892,7 +10697,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800057,
+      "updatedAt": 1797292800157,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_camel-pose",
+    "explainer": {
+      "summary": "Kneeling and arching back to hold your heels, a deep stretch for the front of the body.",
+      "steps": [
+        "Kneel tall, hips over knees.",
+        "Lift your chest and lean back.",
+        "Reach one hand, then the other, to your heels.",
+        "Hold, then come up slowly."
+      ],
+      "cues": [
+        "Hips forward",
+        "Lift chest first",
+        "Neck long"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drift back",
+          "fix": "Push them forward over your knees."
+        },
+        {
+          "mistake": "Dropping the head",
+          "fix": "Keep your neck long."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "safetyNote": "Stop if you feel any pinch in your lower back.",
+      "regressionId": "ex_camel-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneeling tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lean back, chest up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hands to heels",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -9954,7 +10818,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800019,
+      "updatedAt": 1797292800119,
       "updatedBy": "admin"
     }
   },
@@ -10017,7 +10881,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800087,
+      "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
   },
@@ -10051,6 +10915,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Exhale as you round, inhale as you arch.",
+      "regressionId": "ex_seated-cat-cow",
       "progressionId": "ex_thread-the-needle",
       "diagramFrames": [
         {
@@ -10079,7 +10944,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800032,
+      "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
   },
@@ -10141,7 +11006,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800011,
+      "updatedAt": 1797292800111,
       "updatedBy": "admin"
     }
   },
@@ -10178,6 +11043,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "tempo": "2-0-1",
       "safetyNote": "Lower only as far as your shoulders feel comfortable.",
       "regressionId": "ex_bench-dip",
+      "progressionId": "ex_weighted-chest-dip",
       "diagramFrames": [
         {
           "source": {
@@ -10205,7 +11071,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800079,
+      "updatedAt": 1797292800179,
       "updatedBy": "admin"
     }
   },
@@ -10268,7 +11134,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800067,
+      "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
   },
@@ -10332,7 +11198,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800032,
+      "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
   },
@@ -10395,7 +11261,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800039,
+      "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
   },
@@ -10456,7 +11322,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800024,
+      "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
   },
@@ -10520,7 +11386,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800090,
+      "updatedAt": 1797292800190,
       "updatedBy": "admin"
     }
   },
@@ -10583,7 +11449,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800090,
+      "updatedAt": 1797292800190,
       "updatedBy": "admin"
     }
   },
@@ -10647,7 +11513,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800035,
+      "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
   },
@@ -10710,7 +11576,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800001,
+      "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
   },
@@ -10773,7 +11639,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800057,
+      "updatedAt": 1797292800157,
       "updatedBy": "admin"
     }
   },
@@ -10837,7 +11703,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800078,
+      "updatedAt": 1797292800178,
       "updatedBy": "admin"
     }
   },
@@ -10901,7 +11767,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800065,
+      "updatedAt": 1797292800165,
       "updatedBy": "admin"
     }
   },
@@ -10936,6 +11802,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Slow breaths; relax on each breath out.",
       "safetyNote": "Stop if you feel a pinch in your lower back.",
+      "regressionId": "ex_sphinx-pose",
       "progressionId": "ex_down-dog-to-cobra",
       "diagramFrames": [
         {
@@ -10964,7 +11831,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800032,
+      "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
   },
@@ -11028,7 +11895,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800039,
+      "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
   },
@@ -11092,7 +11959,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800058,
+      "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
   },
@@ -11155,7 +12022,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800029,
+      "updatedAt": 1797292800129,
       "updatedBy": "admin"
     }
   },
@@ -11218,7 +12085,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800012,
+      "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
   },
@@ -11282,7 +12149,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800011,
+      "updatedAt": 1797292800111,
       "updatedBy": "admin"
     }
   },
@@ -11346,7 +12213,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800022,
+      "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
   },
@@ -11409,7 +12276,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800023,
+      "updatedAt": 1797292800123,
       "updatedBy": "admin"
     }
   },
@@ -11472,7 +12339,67 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800032,
+      "updatedAt": 1797292800132,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_crane-pose",
+    "explainer": {
+      "summary": "Balancing on your hands with knees high on straight arms, a hard arm and core balance.",
+      "steps": [
+        "Squat with hands on the floor, shoulder-width.",
+        "Place your knees high on your upper arms.",
+        "Lean forward and lift your feet.",
+        "Straighten your arms and hold."
+      ],
+      "cues": [
+        "Look forward",
+        "Knees high",
+        "Push floor away"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Looking down",
+          "fix": "Look slightly ahead."
+        },
+        {
+          "mistake": "Falling forward",
+          "fix": "Place a cushion in front."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "safetyNote": "Put a cushion in front of you; stop if your wrists hurt.",
+      "regressionId": "ex_crow-pose",
+      "progressionId": "ex_handstand-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Squat, hands down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lean and lift feet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Straighten arms",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -11535,7 +12462,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800020,
+      "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
   },
@@ -11599,7 +12526,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800054,
+      "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
   },
@@ -11663,7 +12590,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800043,
+      "updatedAt": 1797292800143,
       "updatedBy": "admin"
     }
   },
@@ -11727,7 +12654,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800043,
+      "updatedAt": 1797292800143,
       "updatedBy": "admin"
     }
   },
@@ -11789,7 +12716,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800007,
+      "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
   },
@@ -11852,7 +12779,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800062,
+      "updatedAt": 1797292800162,
       "updatedBy": "admin"
     }
   },
@@ -11915,7 +12842,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800064,
+      "updatedAt": 1797292800164,
       "updatedBy": "admin"
     }
   },
@@ -11979,7 +12906,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800043,
+      "updatedAt": 1797292800143,
       "updatedBy": "admin"
     }
   },
@@ -12041,7 +12968,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800026,
+      "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
   },
@@ -12076,6 +13003,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Short, steady breaths through the hold.",
       "safetyNote": "Warm up your wrists first; stop if they hurt.",
+      "progressionId": "ex_crane-pose",
       "diagramFrames": [
         {
           "source": {
@@ -12103,7 +13031,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800034,
+      "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
   },
@@ -12166,7 +13094,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800004,
+      "updatedAt": 1797292800104,
       "updatedBy": "admin"
     }
   },
@@ -12228,7 +13156,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800043,
+      "updatedAt": 1797292800143,
       "updatedBy": "admin"
     }
   },
@@ -12292,7 +13220,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800004,
+      "updatedAt": 1797292800104,
       "updatedBy": "admin"
     }
   },
@@ -12356,7 +13284,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800054,
+      "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
   },
@@ -12420,7 +13348,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800002,
+      "updatedAt": 1797292800102,
       "updatedBy": "admin"
     }
   },
@@ -12482,7 +13410,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800003,
+      "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
   },
@@ -12517,6 +13445,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Breathe calmly throughout the hang.",
       "safetyNote": "Step down rather than drop; stop if your shoulders hurt.",
+      "regressionId": "ex_feet-supported-hang",
       "progressionId": "ex_scapular-pull-up",
       "diagramFrames": [
         {
@@ -12545,7 +13474,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800090,
+      "updatedAt": 1797292800190,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_decline-diamond-push-up",
+    "explainer": {
+      "summary": "A diamond push-up with feet raised, putting more work on triceps and upper chest.",
+      "steps": [
+        "Place your feet on a bench.",
+        "Form a diamond with your hands under your chest.",
+        "Lower your chest to your hands.",
+        "Press back up."
+      ],
+      "cues": [
+        "Elbows back",
+        "Body straight",
+        "Chest to hands"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them close to your ribs."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_diamond-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet up, hands diamond",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -12609,7 +13597,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800093,
+      "updatedAt": 1797292800193,
       "updatedBy": "admin"
     }
   },
@@ -12673,7 +13661,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800093,
+      "updatedAt": 1797292800193,
       "updatedBy": "admin"
     }
   },
@@ -12735,7 +13723,67 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800011,
+      "updatedAt": 1797292800111,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_deficit-deadlift",
+    "explainer": {
+      "summary": "A deadlift standing on a low platform, adding range to build strength off the floor.",
+      "steps": [
+        "Stand on a low plate or platform.",
+        "Grip the bar just outside your legs.",
+        "Brace and push the floor away to stand.",
+        "Lower the bar along your legs."
+      ],
+      "cues": [
+        "Bar touches legs",
+        "Brace before pulling",
+        "Flat back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Platform too high",
+          "fix": "Use 2–5 cm."
+        },
+        {
+          "mistake": "Rounding at the bottom",
+          "fix": "Use a lighter weight."
+        }
+      ],
+      "breathing": "Big breath and brace before each rep; exhale at the top.",
+      "tempo": "2-0-1",
+      "safetyNote": "Only add the deficit once your normal deadlift is solid.",
+      "regressionId": "ex_barbell-deadlift",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing on platform",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Push floor away",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -12799,7 +13847,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800015,
+      "updatedAt": 1797292800115,
       "updatedBy": "admin"
     }
   },
@@ -12863,7 +13911,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800091,
+      "updatedAt": 1797292800191,
       "updatedBy": "admin"
     }
   },
@@ -12927,7 +13975,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800015,
+      "updatedAt": 1797292800115,
       "updatedBy": "admin"
     }
   },
@@ -12991,7 +14039,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800091,
+      "updatedAt": 1797292800191,
       "updatedBy": "admin"
     }
   },
@@ -13055,7 +14103,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800091,
+      "updatedAt": 1797292800191,
       "updatedBy": "admin"
     }
   },
@@ -13118,7 +14166,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800092,
+      "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
   },
@@ -13182,7 +14230,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800058,
+      "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
   },
@@ -13219,6 +14267,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "tempo": "2-1-1",
       "safetyNote": "Stop if you feel sharp pain in your wrists or elbows.",
       "regressionId": "ex_close-grip-push-up",
+      "progressionId": "ex_decline-diamond-push-up",
       "diagramFrames": [
         {
           "source": {
@@ -13246,7 +14295,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800001,
+      "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
   },
@@ -13310,7 +14359,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800062,
+      "updatedAt": 1797292800162,
       "updatedBy": "admin"
     }
   },
@@ -13374,7 +14423,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800054,
+      "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
   },
@@ -13438,7 +14487,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800043,
+      "updatedAt": 1797292800143,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_double-kettlebell-clean-and-jerk",
+    "explainer": {
+      "summary": "Cleaning two kettlebells to your shoulders and jerking them overhead, a hard full-body power move.",
+      "steps": [
+        "Clean both bells to the rack.",
+        "Dip your knees and drive the bells up.",
+        "Dip again to catch them on locked arms.",
+        "Stand tall, lower to the rack, then down."
+      ],
+      "cues": [
+        "Dip, drive, dip",
+        "Lock out",
+        "Bells close"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pressing with the arms",
+          "fix": "Let the leg drive move the bells."
+        },
+        {
+          "mistake": "Bells bang the forearms",
+          "fix": "Keep them close on the clean."
+        }
+      ],
+      "breathing": "Exhale sharply on each drive.",
+      "safetyNote": "Master the single-bell version first; clear space overhead.",
+      "regressionId": "ex_kettlebell-clean-jerk",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bells in rack",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Dip and drive",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Catch overhead",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -13500,7 +14608,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800090,
+      "updatedAt": 1797292800190,
       "updatedBy": "admin"
     }
   },
@@ -13562,7 +14670,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800033,
+      "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
   },
@@ -13596,6 +14704,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Slow breaths; sink a little on each breath out.",
+      "regressionId": "ex_puppy-pose",
       "progressionId": "ex_down-dog-to-cobra",
       "diagramFrames": [
         {
@@ -13624,7 +14733,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800034,
+      "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
   },
@@ -13688,7 +14797,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800006,
+      "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
   },
@@ -13751,7 +14860,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800013,
+      "updatedAt": 1797292800113,
       "updatedBy": "admin"
     }
   },
@@ -13815,7 +14924,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800092,
+      "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
   },
@@ -13877,7 +14986,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800020,
+      "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
   },
@@ -13941,7 +15050,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800039,
+      "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
   },
@@ -14004,7 +15113,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800039,
+      "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
   },
@@ -14040,6 +15149,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale sharply on the drive.",
       "safetyNote": "Use light weights and clear space overhead.",
       "regressionId": "ex_dumbbell-push-press",
+      "progressionId": "ex_barbell-clean-and-jerk",
       "diagramFrames": [
         {
           "source": {
@@ -14067,7 +15177,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800039,
+      "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
   },
@@ -14128,7 +15238,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800039,
+      "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
   },
@@ -14192,7 +15302,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800039,
+      "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
   },
@@ -14256,7 +15366,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800073,
+      "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
   },
@@ -14320,7 +15430,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800072,
+      "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
   },
@@ -14383,7 +15493,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800039,
+      "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
   },
@@ -14447,7 +15557,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800039,
+      "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
   },
@@ -14511,7 +15621,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800012,
+      "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
   },
@@ -14576,7 +15686,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800015,
+      "updatedAt": 1797292800115,
       "updatedBy": "admin"
     }
   },
@@ -14640,7 +15750,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800040,
+      "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
   },
@@ -14704,7 +15814,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800073,
+      "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
   },
@@ -14767,7 +15877,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800072,
+      "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
   },
@@ -14804,6 +15914,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "tempo": "3-0-1",
       "safetyNote": "Use light weights; stop if you feel a pinch in the shoulder.",
       "regressionId": "ex_bodyweight-squat",
+      "progressionId": "ex_barbell-overhead-squat",
       "diagramFrames": [
         {
           "source": {
@@ -14831,7 +15942,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800012,
+      "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
   },
@@ -14896,7 +16007,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800013,
+      "updatedAt": 1797292800113,
       "updatedBy": "admin"
     }
   },
@@ -14959,7 +16070,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800040,
+      "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
   },
@@ -15022,7 +16133,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800040,
+      "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
   },
@@ -15086,7 +16197,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800073,
+      "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
   },
@@ -15150,7 +16261,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800040,
+      "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
   },
@@ -15213,7 +16324,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800071,
+      "updatedAt": 1797292800171,
       "updatedBy": "admin"
     }
   },
@@ -15276,7 +16387,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800040,
+      "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
   },
@@ -15340,7 +16451,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800073,
+      "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
   },
@@ -15403,7 +16514,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800040,
+      "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
   },
@@ -15467,7 +16578,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800071,
+      "updatedAt": 1797292800171,
       "updatedBy": "admin"
     }
   },
@@ -15531,7 +16642,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800040,
+      "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
   },
@@ -15595,7 +16706,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800072,
+      "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
   },
@@ -15658,7 +16769,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800072,
+      "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
   },
@@ -15722,7 +16833,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800071,
+      "updatedAt": 1797292800171,
       "updatedBy": "admin"
     }
   },
@@ -15758,6 +16869,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale as you curl, inhale as you lower.",
       "tempo": "1-1-2",
       "regressionId": "ex_wrist-flexor-stretch",
+      "progressionId": "ex_barbell-wrist-curl",
       "diagramFrames": [
         {
           "source": {
@@ -15785,7 +16897,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800072,
+      "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
   },
@@ -15848,7 +16960,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800040,
+      "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
   },
@@ -15910,7 +17022,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800056,
+      "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
   },
@@ -15974,7 +17086,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800021,
+      "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
   },
@@ -16038,7 +17150,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800029,
+      "updatedAt": 1797292800129,
       "updatedBy": "admin"
     }
   },
@@ -16102,7 +17214,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800056,
+      "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
   },
@@ -16166,7 +17278,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800094,
+      "updatedAt": 1797292800194,
       "updatedBy": "admin"
     }
   },
@@ -16230,7 +17342,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800043,
+      "updatedAt": 1797292800143,
       "updatedBy": "admin"
     }
   },
@@ -16293,7 +17405,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800024,
+      "updatedAt": 1797292800124,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_elevated-pike-push-up",
+    "explainer": {
+      "summary": "A pike push-up with feet on a box, moving you closer to a handstand push-up.",
+      "steps": [
+        "Place your feet on a box.",
+        "Walk your hands back until your hips are high.",
+        "Lower your head towards the floor.",
+        "Press back up."
+      ],
+      "cues": [
+        "Hips over shoulders",
+        "Elbows at 45°",
+        "Head in front of hands"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Walk your hands closer."
+        },
+        {
+          "mistake": "Elbows flare",
+          "fix": "Keep them at 45°."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_pike-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet on box, hips high",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Head lowers",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -16357,7 +17528,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800026,
+      "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
   },
@@ -16422,7 +17593,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800016,
+      "updatedAt": 1797292800116,
       "updatedBy": "admin"
     }
   },
@@ -16486,7 +17657,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800036,
+      "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
   },
@@ -16550,7 +17721,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800063,
+      "updatedAt": 1797292800163,
       "updatedBy": "admin"
     }
   },
@@ -16614,7 +17785,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800063,
+      "updatedAt": 1797292800163,
       "updatedBy": "admin"
     }
   },
@@ -16678,7 +17849,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800043,
+      "updatedAt": 1797292800143,
       "updatedBy": "admin"
     }
   },
@@ -16741,7 +17912,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800034,
+      "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
   },
@@ -16804,7 +17975,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800081,
+      "updatedAt": 1797292800181,
       "updatedBy": "admin"
     }
   },
@@ -16866,7 +18037,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800075,
+      "updatedAt": 1797292800175,
       "updatedBy": "admin"
     }
   },
@@ -16929,7 +18100,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800019,
+      "updatedAt": 1797292800119,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_feet-supported-hang",
+    "explainer": {
+      "summary": "Hanging from a bar with your feet on the floor or a box, an easy start to the dead hang.",
+      "steps": [
+        "Stand under a low bar or on a box.",
+        "Grip the bar shoulder-width.",
+        "Bend your knees to take some weight off your feet.",
+        "Hold, then stand up."
+      ],
+      "cues": [
+        "Full grip",
+        "Shoulders relaxed",
+        "Feet take some weight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "All weight on feet",
+          "fix": "Let your arms take most of it."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Let your shoulders relax up gently."
+        }
+      ],
+      "breathing": "Breathe calmly throughout.",
+      "progressionId": "ex_dead-hang",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Gripping bar, feet down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knees bend, hang",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -16993,7 +18222,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800024,
+      "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
   },
@@ -17055,7 +18284,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800022,
+      "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
   },
@@ -17118,7 +18347,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800063,
+      "updatedAt": 1797292800163,
       "updatedBy": "admin"
     }
   },
@@ -17181,7 +18410,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800035,
+      "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
   },
@@ -17215,6 +18444,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Exhale as the arms slide up.",
+      "progressionId": "ex_wall-angels",
       "diagramFrames": [
         {
           "source": {
@@ -17242,7 +18472,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800033,
+      "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
   },
@@ -17304,7 +18534,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800005,
+      "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
   },
@@ -17367,7 +18597,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800033,
+      "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
   },
@@ -17430,7 +18660,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800002,
+      "updatedAt": 1797292800102,
       "updatedBy": "admin"
     }
   },
@@ -17494,7 +18724,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800058,
+      "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
   },
@@ -17556,7 +18786,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800058,
+      "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
   },
@@ -17620,7 +18850,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800053,
+      "updatedAt": 1797292800153,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_freestanding-handstand",
+    "explainer": {
+      "summary": "Balancing upside down on your hands with no wall, a hard skill for shoulders and balance.",
+      "steps": [
+        "Place your hands shoulder-width on the floor.",
+        "Kick up one leg, then the other.",
+        "Stack hips over shoulders.",
+        "Balance with your fingers; step down to exit."
+      ],
+      "cues": [
+        "Push floor away",
+        "Fingers balance",
+        "Ribs in"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Banana back",
+          "fix": "Squeeze your glutes and ribs."
+        },
+        {
+          "mistake": "Kicking too hard",
+          "fix": "Kick up gently."
+        },
+        {
+          "mistake": "No exit plan",
+          "fix": "Practise turning out first."
+        }
+      ],
+      "breathing": "Breathe steadily throughout.",
+      "safetyNote": "Practise with space around you and learn to cartwheel out first.",
+      "regressionId": "ex_handstand-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Kick up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Balance",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -17684,7 +18977,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800044,
+      "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
   },
@@ -17748,7 +19041,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800018,
+      "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
   },
@@ -17783,6 +19076,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Exhale on each lift.",
       "regressionId": "ex_glute-bridge",
+      "progressionId": "ex_weighted-frog-pump",
       "diagramFrames": [
         {
           "source": {
@@ -17810,7 +19104,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800016,
+      "updatedAt": 1797292800116,
       "updatedBy": "admin"
     }
   },
@@ -17845,6 +19139,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Slow breaths; relax deeper on each breath out.",
       "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_half-frog-stretch",
       "progressionId": "ex_partner-pnf-frog-stretch",
       "diagramFrames": [
         {
@@ -17873,7 +19168,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800027,
+      "updatedAt": 1797292800127,
       "updatedBy": "admin"
     }
   },
@@ -17936,7 +19231,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800007,
+      "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
   },
@@ -18000,7 +19295,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800020,
+      "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
   },
@@ -18064,7 +19359,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800040,
+      "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
   },
@@ -18128,7 +19423,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800026,
+      "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
   },
@@ -18190,7 +19485,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800036,
+      "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
   },
@@ -18254,7 +19549,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800036,
+      "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
   },
@@ -18318,7 +19613,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800036,
+      "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
   },
@@ -18381,7 +19676,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800036,
+      "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
   },
@@ -18443,7 +19738,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800035,
+      "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
   },
@@ -18505,7 +19800,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800037,
+      "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
   },
@@ -18569,7 +19864,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800015,
+      "updatedAt": 1797292800115,
       "updatedBy": "admin"
     }
   },
@@ -18632,7 +19927,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800054,
+      "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
   },
@@ -18696,7 +19991,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800013,
+      "updatedAt": 1797292800113,
       "updatedBy": "admin"
     }
   },
@@ -18760,7 +20055,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800012,
+      "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
   },
@@ -18825,7 +20120,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800016,
+      "updatedAt": 1797292800116,
       "updatedBy": "admin"
     }
   },
@@ -18889,7 +20184,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800085,
+      "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
   },
@@ -18952,7 +20247,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800086,
+      "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
   },
@@ -19016,7 +20311,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800086,
+      "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
   },
@@ -19080,7 +20375,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800086,
+      "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
   },
@@ -19142,7 +20437,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800085,
+      "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
   },
@@ -19206,7 +20501,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800085,
+      "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
   },
@@ -19271,7 +20566,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800086,
+      "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
   },
@@ -19335,7 +20630,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800085,
+      "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
   },
@@ -19399,7 +20694,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800085,
+      "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
   },
@@ -19463,7 +20758,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800086,
+      "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
   },
@@ -19526,7 +20821,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800085,
+      "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
   },
@@ -19590,7 +20885,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800085,
+      "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
   },
@@ -19654,7 +20949,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800085,
+      "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
   },
@@ -19717,7 +21012,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800085,
+      "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
   },
@@ -19779,7 +21074,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800086,
+      "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
   },
@@ -19842,7 +21137,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800086,
+      "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
   },
@@ -19906,7 +21201,127 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800081,
+      "updatedAt": 1797292800181,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_half-frog-stretch",
+    "explainer": {
+      "summary": "A frog stretch with one leg out at a time, an easier inner thigh stretch.",
+      "steps": [
+        "Kneel on all fours.",
+        "Slide one knee out to the side, shin parallel.",
+        "Keep the other leg under your hip.",
+        "Rock your hips back gently; hold, then switch."
+      ],
+      "cues": [
+        "Ankle behind knee",
+        "Gentle rock back",
+        "Back flat"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee too far out",
+          "fix": "Stop at a mild stretch."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Keep a flat back."
+        }
+      ],
+      "breathing": "Breathe slowly; ease back on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_kneeling-adductor-stretch",
+      "progressionId": "ex_frog-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "All fours",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One knee out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Rock back, hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_half-happy-baby",
+    "explainer": {
+      "summary": "Holding one foot with the knee beside your ribs, a gentle hip and hamstring stretch.",
+      "steps": [
+        "Lie on your back.",
+        "Bend one knee towards your armpit.",
+        "Hold the outside of that foot, sole to the ceiling.",
+        "Hold, then switch."
+      ],
+      "cues": [
+        "Sole to ceiling",
+        "Back stays down",
+        "Other leg relaxed"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lifting the head",
+          "fix": "Rest your head on the floor."
+        },
+        {
+          "mistake": "Pulling hard",
+          "fix": "Let the knee sink slowly."
+        }
+      ],
+      "breathing": "Breathe slowly; relax deeper on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_lying-knee-to-chest",
+      "progressionId": "ex_happy-baby-pose",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying on back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hold one foot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Knee sinks, hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -19970,7 +21385,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800025,
+      "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
   },
@@ -20033,7 +21448,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800023,
+      "updatedAt": 1797292800123,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_half-kneeling-pallof-press",
+    "explainer": {
+      "summary": "A Pallof press on one knee, making your core resist twisting with less help from the legs.",
+      "steps": [
+        "Kneel on one knee, side-on to a pulley.",
+        "Hold the handle at your chest.",
+        "Press straight out and resist the turn.",
+        "Return; switch sides after the set."
+      ],
+      "cues": [
+        "Hips square",
+        "Glute of back leg tight",
+        "Arms straight out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Turning towards the pulley",
+          "fix": "Brace and stay square."
+        },
+        {
+          "mistake": "Leaning",
+          "fix": "Kneel tall."
+        }
+      ],
+      "breathing": "Exhale as you press out.",
+      "tempo": "1-2-1",
+      "regressionId": "ex_pallof-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Half-kneeling, side-on",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Press out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -20095,7 +21569,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800034,
+      "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
   },
@@ -20159,7 +21633,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800025,
+      "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
   },
@@ -20223,7 +21697,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800071,
+      "updatedAt": 1797292800171,
       "updatedBy": "admin"
     }
   },
@@ -20286,7 +21760,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800094,
+      "updatedAt": 1797292800194,
       "updatedBy": "admin"
     }
   },
@@ -20350,7 +21824,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800001,
+      "updatedAt": 1797292800101,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_hands-on-thighs-hip-hinge",
+    "explainer": {
+      "summary": "Sliding your hands down your thighs as you push your hips back, teaching the hip hinge.",
+      "steps": [
+        "Stand tall, hands on the front of your thighs.",
+        "Soften your knees.",
+        "Push your hips back, sliding your hands to your knees.",
+        "Drive your hips forward to stand."
+      ],
+      "cues": [
+        "Hips back",
+        "Flat back",
+        "Hands slide down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the knees a lot",
+          "fix": "Push your hips back instead."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Stop when your back starts to round."
+        }
+      ],
+      "breathing": "Inhale as you hinge, exhale as you stand.",
+      "tempo": "2-0-1",
+      "progressionId": "ex_bodyweight-good-morning",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands on thighs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips back, hands to knees",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -20386,6 +21919,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Short, steady breaths through the hold.",
       "safetyNote": "Learn a safe exit first; stop if your wrists or shoulders hurt.",
       "regressionId": "ex_wall-walk",
+      "progressionId": "ex_freestanding-handstand",
       "diagramFrames": [
         {
           "source": {
@@ -20413,7 +21947,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800034,
+      "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
   },
@@ -20476,7 +22010,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800029,
+      "updatedAt": 1797292800129,
       "updatedBy": "admin"
     }
   },
@@ -20540,7 +22074,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800090,
+      "updatedAt": 1797292800190,
       "updatedBy": "admin"
     }
   },
@@ -20576,6 +22110,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale as the legs rise, inhale as they lower.",
       "tempo": "3-0-1",
       "regressionId": "ex_hanging-knee-raise",
+      "progressionId": "ex_toes-to-bar",
       "diagramFrames": [
         {
           "source": {
@@ -20603,7 +22138,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800006,
+      "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
   },
@@ -20667,7 +22202,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800029,
+      "updatedAt": 1797292800129,
       "updatedBy": "admin"
     }
   },
@@ -20701,6 +22236,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Short, steady breaths through the hold.",
+      "regressionId": "ex_hanging-tuck-hold",
       "progressionId": "ex_l-sit-hold",
       "diagramFrames": [
         {
@@ -20729,7 +22265,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800006,
+      "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
   },
@@ -20765,6 +22301,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale as the leg rises.",
       "tempo": "2-0-1",
       "regressionId": "ex_hanging-knee-raise",
+      "progressionId": "ex_hanging-straddle-raise",
       "diagramFrames": [
         {
           "source": {
@@ -20792,7 +22329,126 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800029,
+      "updatedAt": 1797292800129,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_hanging-straddle-raise",
+    "explainer": {
+      "summary": "Raising straight legs out wide while hanging, working abs, hip flexors and inner thighs.",
+      "steps": [
+        "Hang from the bar.",
+        "Open your legs wide.",
+        "Raise them as high as you can.",
+        "Lower slowly without swinging."
+      ],
+      "cues": [
+        "Legs wide and straight",
+        "No swinging",
+        "Slow lowering"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Swinging",
+          "fix": "Pause at the bottom."
+        },
+        {
+          "mistake": "Bending the knees",
+          "fix": "Raise them less high."
+        }
+      ],
+      "breathing": "Exhale as you raise, inhale as you lower.",
+      "tempo": "1-1-2",
+      "regressionId": "ex_hanging-single-leg-adductor-raise",
+      "progressionId": "ex_toes-to-bar",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hanging, legs wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Legs raise",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_hanging-tuck-hold",
+    "explainer": {
+      "summary": "Hanging with knees held at your chest, building ab and grip endurance.",
+      "steps": [
+        "Hang from the bar.",
+        "Pull your knees up to your chest.",
+        "Hold them there.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Knees high",
+        "Shoulders down",
+        "No swinging"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees drop",
+          "fix": "Hold a shorter time."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_hanging-knee-raise",
+      "progressionId": "ex_hanging-pike-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hanging",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knees to chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -20826,6 +22482,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Slow breaths; relax deeper on each breath out.",
+      "regressionId": "ex_half-happy-baby",
       "diagramFrames": [
         {
           "source": {
@@ -20853,7 +22510,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800024,
+      "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
   },
@@ -20916,7 +22573,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800004,
+      "updatedAt": 1797292800104,
       "updatedBy": "admin"
     }
   },
@@ -20979,7 +22636,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800048,
+      "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
   },
@@ -21042,7 +22699,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800007,
+      "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
   },
@@ -21077,6 +22734,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Take short, steady breaths through the whole hold.",
+      "regressionId": "ex_kneeling-high-plank",
       "progressionId": "ex_plank-shoulder-tap",
       "diagramFrames": [
         {
@@ -21105,7 +22763,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800002,
+      "updatedAt": 1797292800102,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_hill-sprints",
+    "explainer": {
+      "summary": "Sprinting up a hill and walking down, building leg power and fitness with less impact.",
+      "steps": [
+        "Find a steady hill.",
+        "Sprint up for the set time.",
+        "Drive your arms and knees.",
+        "Walk down slowly to recover."
+      ],
+      "cues": [
+        "Lean into the hill",
+        "Drive the arms",
+        "Short, fast steps"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Overstriding",
+          "fix": "Take short, fast steps."
+        },
+        {
+          "mistake": "Running down",
+          "fix": "Walk down to recover."
+        }
+      ],
+      "breathing": "Breathe freely; recover fully on the way down.",
+      "regressionId": "ex_sprint-intervals",
+      "progressionId": "ex_stair-bounds",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bottom of hill",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sprint up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Walk down",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -21169,7 +22886,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800063,
+      "updatedAt": 1797292800163,
       "updatedBy": "admin"
     }
   },
@@ -21233,7 +22950,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800058,
+      "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
   },
@@ -21295,7 +23012,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800021,
+      "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
   },
@@ -21330,6 +23047,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Breathe slowly through each circle.",
       "regressionId": "ex_hip-circles",
+      "progressionId": "ex_quadruped-hip-cars",
       "diagramFrames": [
         {
           "source": {
@@ -21357,7 +23075,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800021,
+      "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
   },
@@ -21391,6 +23109,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe slowly and move with your breath.",
+      "regressionId": "ex_pelvic-tilts",
       "progressionId": "ex_hip-cars",
       "diagramFrames": [
         {
@@ -21419,7 +23138,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800021,
+      "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
   },
@@ -21454,6 +23173,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Slow breaths; relax a little deeper on each breath out.",
       "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_standing-hip-flexor-stretch",
       "progressionId": "ex_couch-stretch",
       "diagramFrames": [
         {
@@ -21482,7 +23202,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800023,
+      "updatedAt": 1797292800123,
       "updatedBy": "admin"
     }
   },
@@ -21545,7 +23265,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800021,
+      "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
   },
@@ -21608,7 +23328,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800005,
+      "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
   },
@@ -21671,7 +23391,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800005,
+      "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
   },
@@ -21734,7 +23454,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800044,
+      "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
   },
@@ -21795,7 +23515,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800011,
+      "updatedAt": 1797292800111,
       "updatedBy": "admin"
     }
   },
@@ -21859,7 +23579,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800058,
+      "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
   },
@@ -21922,7 +23642,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800087,
+      "updatedAt": 1797292800187,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_imaginary-jump-rope",
+    "explainer": {
+      "summary": "Jumping as if skipping rope, turning your wrists with no rope, a simple cardio move.",
+      "steps": [
+        "Stand tall, elbows by your sides.",
+        "Circle your wrists as if turning a rope.",
+        "Bounce lightly on the balls of your feet.",
+        "Keep a steady rhythm."
+      ],
+      "cues": [
+        "Small bounces",
+        "Wrists turn",
+        "Elbows close"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Jumping too high",
+          "fix": "Keep bounces small."
+        },
+        {
+          "mistake": "Landing on heels",
+          "fix": "Stay on the balls of your feet."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "regressionId": "ex_marching-in-place",
+      "progressionId": "ex_jump-rope",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing, wrists ready",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bounce and turn",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Keep the rhythm",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -21984,7 +23763,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800019,
+      "updatedAt": 1797292800119,
       "updatedBy": "admin"
     }
   },
@@ -22018,6 +23797,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe steadily; exhale as you walk into the plank.",
+      "progressionId": "ex_inchworm-with-push-up",
       "diagramFrames": [
         {
           "source": {
@@ -22045,7 +23825,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800007,
+      "updatedAt": 1797292800107,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_inchworm-with-push-up",
+    "explainer": {
+      "summary": "Walking your hands out to a plank, doing a push-up, then walking back, working chest and hamstrings.",
+      "steps": [
+        "Stand and fold forward, hands to the floor.",
+        "Walk your hands out to a plank.",
+        "Do one push-up.",
+        "Walk your hands back and stand."
+      ],
+      "cues": [
+        "Soft knees",
+        "Body straight in plank",
+        "Walk slowly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag in the plank",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Rushing the walk",
+          "fix": "Take small steps."
+        }
+      ],
+      "breathing": "Exhale on the push-up.",
+      "regressionId": "ex_inchworm",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Fold forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Plank, push-up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Walk back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -22109,7 +23947,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800077,
+      "updatedAt": 1797292800177,
       "updatedBy": "admin"
     }
   },
@@ -22173,7 +24011,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800071,
+      "updatedAt": 1797292800171,
       "updatedBy": "admin"
     }
   },
@@ -22237,7 +24075,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800041,
+      "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
   },
@@ -22272,6 +24110,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Inhale as you lower, exhale as you push away.",
       "tempo": "2-1-1",
+      "regressionId": "ex_wall-push-up",
       "progressionId": "ex_push-up",
       "diagramFrames": [
         {
@@ -22300,7 +24139,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800001,
+      "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
   },
@@ -22364,7 +24203,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800093,
+      "updatedAt": 1797292800193,
       "updatedBy": "admin"
     }
   },
@@ -22428,7 +24267,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800044,
+      "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
   },
@@ -22491,7 +24330,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800048,
+      "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
   },
@@ -22525,6 +24364,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe steadily; find a relaxed rhythm.",
+      "regressionId": "ex_imaginary-jump-rope",
       "progressionId": "ex_jump-rope-sprint",
       "diagramFrames": [
         {
@@ -22553,7 +24393,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800019,
+      "updatedAt": 1797292800119,
       "updatedBy": "admin"
     }
   },
@@ -22616,7 +24456,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800091,
+      "updatedAt": 1797292800191,
       "updatedBy": "admin"
     }
   },
@@ -22679,7 +24519,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800091,
+      "updatedAt": 1797292800191,
       "updatedBy": "admin"
     }
   },
@@ -22743,7 +24583,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800018,
+      "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
   },
@@ -22806,7 +24646,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800009,
+      "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
   },
@@ -22868,7 +24708,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800048,
+      "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
   },
@@ -22932,7 +24772,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800048,
+      "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
   },
@@ -22995,7 +24835,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800048,
+      "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
   },
@@ -23059,7 +24899,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800072,
+      "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
   },
@@ -23122,7 +24962,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800048,
+      "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
   },
@@ -23186,7 +25026,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800054,
+      "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
   },
@@ -23250,7 +25090,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800072,
+      "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
   },
@@ -23284,6 +25124,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe in rhythm; exhale every few jumps.",
+      "regressionId": "ex_step-jack",
       "progressionId": "ex_jumping-jack-punches",
       "diagramFrames": [
         {
@@ -23312,7 +25153,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800008,
+      "updatedAt": 1797292800108,
       "updatedBy": "admin"
     }
   },
@@ -23375,7 +25216,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800048,
+      "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
   },
@@ -23438,7 +25279,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800009,
+      "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
   },
@@ -23502,7 +25343,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800048,
+      "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
   },
@@ -23564,7 +25405,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800044,
+      "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
   },
@@ -23627,7 +25468,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800049,
+      "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
   },
@@ -23690,7 +25531,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800049,
+      "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
   },
@@ -23754,7 +25595,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800049,
+      "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
   },
@@ -23817,7 +25658,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800049,
+      "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
   },
@@ -23881,7 +25722,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800092,
+      "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
   },
@@ -23944,7 +25785,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800049,
+      "updatedAt": 1797292800149,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_jumping-lunge-to-cross-punch",
+    "explainer": {
+      "summary": "A jumping lunge with a cross punch on each landing, working legs, core and fitness.",
+      "steps": [
+        "Start in a lunge, hands by your chin.",
+        "Jump and switch legs.",
+        "Land softly in a lunge.",
+        "Throw a cross punch with the back-side hand."
+      ],
+      "cues": [
+        "Land softly",
+        "Turn the hips",
+        "Hands back to chin"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Front knee caves in",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        }
+      ],
+      "breathing": "Exhale on each punch.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_lunge-to-cross-body-punch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lunge, guard up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump and switch",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land and punch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -24007,7 +25907,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800058,
+      "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
   },
@@ -24071,7 +25971,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800049,
+      "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
   },
@@ -24134,7 +26034,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800049,
+      "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
   },
@@ -24198,7 +26098,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800008,
+      "updatedAt": 1797292800108,
       "updatedBy": "admin"
     }
   },
@@ -24261,7 +26161,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800049,
+      "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
   },
@@ -24324,7 +26224,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800065,
+      "updatedAt": 1797292800165,
       "updatedBy": "admin"
     }
   },
@@ -24388,7 +26288,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800044,
+      "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
   },
@@ -24450,7 +26350,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800044,
+      "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
   },
@@ -24486,6 +26386,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale on the push and the jump.",
       "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
       "regressionId": "ex_push-up",
+      "progressionId": "ex_jumping-pike-push-up",
       "diagramFrames": [
         {
           "source": {
@@ -24513,7 +26414,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800049,
+      "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
   },
@@ -24576,7 +26477,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800010,
+      "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
   },
@@ -24638,7 +26539,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800044,
+      "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
   },
@@ -24701,7 +26602,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800044,
+      "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
   },
@@ -24765,7 +26666,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800049,
+      "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
   },
@@ -24828,7 +26729,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800050,
+      "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
   },
@@ -24892,7 +26793,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800050,
+      "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
   },
@@ -24956,7 +26857,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800058,
+      "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
   },
@@ -25020,7 +26921,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800050,
+      "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
   },
@@ -25084,7 +26985,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800050,
+      "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
   },
@@ -25148,7 +27049,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800050,
+      "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
   },
@@ -25211,7 +27112,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800044,
+      "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
   },
@@ -25273,7 +27174,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800090,
+      "updatedAt": 1797292800190,
       "updatedBy": "admin"
     }
   },
@@ -25337,7 +27238,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800050,
+      "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
   },
@@ -25401,7 +27302,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800041,
+      "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
   },
@@ -25465,7 +27366,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800074,
+      "updatedAt": 1797292800174,
       "updatedBy": "admin"
     }
   },
@@ -25529,7 +27430,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800074,
+      "updatedAt": 1797292800174,
       "updatedBy": "admin"
     }
   },
@@ -25592,7 +27493,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800041,
+      "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
   },
@@ -25628,6 +27529,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale sharply on each drive.",
       "safetyNote": "Use a light bell and clear space overhead.",
       "regressionId": "ex_kettlebell-clean",
+      "progressionId": "ex_double-kettlebell-clean-and-jerk",
       "diagramFrames": [
         {
           "source": {
@@ -25655,7 +27557,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800042,
+      "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
   },
@@ -25719,7 +27621,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800075,
+      "updatedAt": 1797292800175,
       "updatedBy": "admin"
     }
   },
@@ -25782,7 +27684,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800042,
+      "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
   },
@@ -25846,7 +27748,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800076,
+      "updatedAt": 1797292800176,
       "updatedBy": "admin"
     }
   },
@@ -25908,7 +27810,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800074,
+      "updatedAt": 1797292800174,
       "updatedBy": "admin"
     }
   },
@@ -25972,7 +27874,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800074,
+      "updatedAt": 1797292800174,
       "updatedBy": "admin"
     }
   },
@@ -26036,7 +27938,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800076,
+      "updatedAt": 1797292800176,
       "updatedBy": "admin"
     }
   },
@@ -26100,7 +28002,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800042,
+      "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
   },
@@ -26163,7 +28065,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800074,
+      "updatedAt": 1797292800174,
       "updatedBy": "admin"
     }
   },
@@ -26225,7 +28127,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800076,
+      "updatedAt": 1797292800176,
       "updatedBy": "admin"
     }
   },
@@ -26288,7 +28190,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800042,
+      "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
   },
@@ -26351,7 +28253,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800042,
+      "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
   },
@@ -26415,7 +28317,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800042,
+      "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
   },
@@ -26478,7 +28380,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800042,
+      "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
   },
@@ -26541,7 +28443,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800076,
+      "updatedAt": 1797292800176,
       "updatedBy": "admin"
     }
   },
@@ -26604,7 +28506,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800074,
+      "updatedAt": 1797292800174,
       "updatedBy": "admin"
     }
   },
@@ -26666,7 +28568,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800074,
+      "updatedAt": 1797292800174,
       "updatedBy": "admin"
     }
   },
@@ -26730,7 +28632,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800075,
+      "updatedAt": 1797292800175,
       "updatedBy": "admin"
     }
   },
@@ -26794,7 +28696,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800076,
+      "updatedAt": 1797292800176,
       "updatedBy": "admin"
     }
   },
@@ -26857,7 +28759,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800041,
+      "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
   },
@@ -26920,7 +28822,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800075,
+      "updatedAt": 1797292800175,
       "updatedBy": "admin"
     }
   },
@@ -26983,7 +28885,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800076,
+      "updatedAt": 1797292800176,
       "updatedBy": "admin"
     }
   },
@@ -27047,7 +28949,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800075,
+      "updatedAt": 1797292800175,
       "updatedBy": "admin"
     }
   },
@@ -27111,7 +29013,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800041,
+      "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
   },
@@ -27175,7 +29077,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800076,
+      "updatedAt": 1797292800176,
       "updatedBy": "admin"
     }
   },
@@ -27211,6 +29113,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Inhale as you lower, exhale as you rise.",
       "tempo": "3-0-2",
       "safetyNote": "Start with a light bell; keep your eyes on it.",
+      "regressionId": "ex_bodyweight-windmill",
       "progressionId": "ex_turkish-get-up",
       "diagramFrames": [
         {
@@ -27239,7 +29142,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800075,
+      "updatedAt": 1797292800175,
       "updatedBy": "admin"
     }
   },
@@ -27302,7 +29205,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800054,
+      "updatedAt": 1797292800154,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_knee-plank",
+    "explainer": {
+      "summary": "A forearm plank on your knees, an easier way to build core strength.",
+      "steps": [
+        "Lie face down on your forearms.",
+        "Lift your hips with knees on the floor.",
+        "Keep a straight line from knees to head.",
+        "Hold."
+      ],
+      "cues": [
+        "Knees-to-head line",
+        "Squeeze glutes",
+        "Elbows under shoulders"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips pike up",
+          "fix": "Lower them into line."
+        },
+        {
+          "mistake": "Holding your breath",
+          "fix": "Breathe steadily."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "progressionId": "ex_plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On forearms and knees",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips lift into line",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -27366,7 +29327,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800001,
+      "updatedAt": 1797292800101,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_knee-side-plank",
+    "explainer": {
+      "summary": "A side plank on your knee, an easier way to build the obliques.",
+      "steps": [
+        "Lie on your side, knees bent behind you.",
+        "Place your elbow under your shoulder.",
+        "Lift your hips off the floor.",
+        "Hold, then switch sides."
+      ],
+      "cues": [
+        "Hips forward",
+        "Elbow under shoulder",
+        "One line"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Lift them before you hold."
+        },
+        {
+          "mistake": "Rolling backwards",
+          "fix": "Stack your hips."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_side-crunch-hold",
+      "progressionId": "ex_side-plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-lying, knees bent",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips lift",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -27430,7 +29450,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800027,
+      "updatedAt": 1797292800127,
       "updatedBy": "admin"
     }
   },
@@ -27493,7 +29513,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800027,
+      "updatedAt": 1797292800127,
       "updatedBy": "admin"
     }
   },
@@ -27557,7 +29577,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800028,
+      "updatedAt": 1797292800128,
       "updatedBy": "admin"
     }
   },
@@ -27621,7 +29641,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800027,
+      "updatedAt": 1797292800127,
       "updatedBy": "admin"
     }
   },
@@ -27683,7 +29703,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800037,
+      "updatedAt": 1797292800137,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kneeling-high-plank",
+    "explainer": {
+      "summary": "Holding the top of a push-up on your knees, an easy start for core and shoulders.",
+      "steps": [
+        "Kneel and place your hands under your shoulders.",
+        "Walk your knees back.",
+        "Make a straight line from knees to head.",
+        "Hold."
+      ],
+      "cues": [
+        "Push floor away",
+        "Knees-to-head line",
+        "Brace core"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips bend",
+          "fix": "Keep one line."
+        },
+        {
+          "mistake": "Shoulders sink",
+          "fix": "Push the floor away."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "progressionId": "ex_high-plank",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands under shoulders",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knees back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -27746,7 +29824,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800023,
+      "updatedAt": 1797292800123,
       "updatedBy": "admin"
     }
   },
@@ -27810,7 +29888,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800022,
+      "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
   },
@@ -27845,6 +29923,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Exhale as you lift, inhale as you lower.",
       "tempo": "2-1-1",
+      "regressionId": "ex_seated-knee-lift",
       "progressionId": "ex_pike-hold",
       "diagramFrames": [
         {
@@ -27873,7 +29952,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800006,
+      "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
   },
@@ -27937,7 +30016,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800023,
+      "updatedAt": 1797292800123,
       "updatedBy": "admin"
     }
   },
@@ -28001,7 +30080,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800058,
+      "updatedAt": 1797292800158,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kneeling-scapular-push-up",
+    "explainer": {
+      "summary": "Moving only your shoulder blades from a kneeling plank, building shoulder control.",
+      "steps": [
+        "Get into a kneeling high plank.",
+        "Keep your arms straight.",
+        "Let your chest sink as your shoulder blades meet.",
+        "Push the floor away to spread them."
+      ],
+      "cues": [
+        "Arms straight",
+        "Small movement",
+        "Push floor away"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the elbows",
+          "fix": "Keep your arms straight."
+        },
+        {
+          "mistake": "Hips moving",
+          "fix": "Keep them still."
+        }
+      ],
+      "breathing": "Exhale as you push away.",
+      "tempo": "1-1-1",
+      "progressionId": "ex_scapular-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneeling plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest sinks",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push away",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -28064,7 +30202,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800094,
+      "updatedAt": 1797292800194,
       "updatedBy": "admin"
     }
   },
@@ -28127,7 +30265,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800045,
+      "updatedAt": 1797292800145,
       "updatedBy": "admin"
     }
   },
@@ -28164,6 +30302,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "tempo": "3-0-1",
       "safetyNote": "Kneel on a soft mat; stop if your knees hurt.",
       "regressionId": "ex_half-kneeling-hip-flexor-reach",
+      "progressionId": "ex_sissy-squat",
       "diagramFrames": [
         {
           "source": {
@@ -28191,7 +30330,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800016,
+      "updatedAt": 1797292800116,
       "updatedBy": "admin"
     }
   },
@@ -28254,7 +30393,67 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800033,
+      "updatedAt": 1797292800133,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kneeling-wrist-stretch",
+    "explainer": {
+      "summary": "Kneeling with fingers turned back and rocking gently, stretching the wrists and forearms.",
+      "steps": [
+        "Kneel on all fours.",
+        "Turn your fingers back towards your knees.",
+        "Keep your palms flat.",
+        "Rock back gently and hold."
+      ],
+      "cues": [
+        "Palms flat",
+        "Small rock back",
+        "Shoulders relaxed"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Palms lift",
+          "fix": "Rock back less."
+        },
+        {
+          "mistake": "Leaning too far",
+          "fix": "Start small."
+        }
+      ],
+      "breathing": "Breathe slowly throughout.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_wrist-flexor-stretch",
+      "progressionId": "ex_seated-wrist-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "All fours",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Fingers turned back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Rock back gently",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -28318,7 +30517,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800006,
+      "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
   },
@@ -28380,7 +30579,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800087,
+      "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
   },
@@ -28443,7 +30642,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800087,
+      "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
   },
@@ -28507,7 +30706,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800087,
+      "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
   },
@@ -28570,7 +30769,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800087,
+      "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
   },
@@ -28633,7 +30832,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800087,
+      "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
   },
@@ -28697,7 +30896,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800087,
+      "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
   },
@@ -28761,7 +30960,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800088,
+      "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
   },
@@ -28824,7 +31023,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800088,
+      "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
   },
@@ -28887,7 +31086,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800088,
+      "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
   },
@@ -28950,7 +31149,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800088,
+      "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
   },
@@ -29014,7 +31213,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800088,
+      "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
   },
@@ -29077,7 +31276,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800088,
+      "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
   },
@@ -29140,7 +31339,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800088,
+      "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
   },
@@ -29203,7 +31402,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800088,
+      "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
   },
@@ -29265,7 +31464,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800089,
+      "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
   },
@@ -29328,7 +31527,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800089,
+      "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
   },
@@ -29391,7 +31590,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800089,
+      "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
   },
@@ -29455,7 +31654,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800089,
+      "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
   },
@@ -29518,7 +31717,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800089,
+      "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
   },
@@ -29582,7 +31781,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800089,
+      "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
   },
@@ -29646,7 +31845,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800078,
+      "updatedAt": 1797292800178,
       "updatedBy": "admin"
     }
   },
@@ -29710,7 +31909,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800079,
+      "updatedAt": 1797292800179,
       "updatedBy": "admin"
     }
   },
@@ -29773,7 +31972,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800093,
+      "updatedAt": 1797292800193,
       "updatedBy": "admin"
     }
   },
@@ -29837,7 +32036,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800059,
+      "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
   },
@@ -29873,6 +32072,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale as you jump.",
       "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
       "regressionId": "ex_lateral-jump",
+      "progressionId": "ex_lateral-box-jump-over",
       "diagramFrames": [
         {
           "source": {
@@ -29900,7 +32100,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800092,
+      "updatedAt": 1797292800192,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lateral-box-jump-over",
+    "explainer": {
+      "summary": "Jumping sideways over a low box from side to side, building side-to-side power.",
+      "steps": [
+        "Stand side-on to a low box.",
+        "Jump sideways over it.",
+        "Land softly on both feet.",
+        "Jump back over."
+      ],
+      "cues": [
+        "Land softly",
+        "Knees over toes",
+        "Clear the box"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Box too high",
+          "fix": "Start with a very low box."
+        },
+        {
+          "mistake": "Stiff landings",
+          "fix": "Land on bent knees."
+        }
+      ],
+      "breathing": "Exhale on each jump.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_lateral-box-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Side-on to box",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump over",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land other side",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -29963,7 +32222,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800050,
+      "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
   },
@@ -30027,7 +32286,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800019,
+      "updatedAt": 1797292800119,
       "updatedBy": "admin"
     }
   },
@@ -30089,7 +32348,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800022,
+      "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
   },
@@ -30153,7 +32412,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800013,
+      "updatedAt": 1797292800113,
       "updatedBy": "admin"
     }
   },
@@ -30217,7 +32476,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800053,
+      "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
   },
@@ -30281,7 +32540,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800041,
+      "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
   },
@@ -30315,6 +32574,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Short, rhythmic breaths.",
+      "regressionId": "ex_lateral-step",
       "progressionId": "ex_drop-step-shuffle",
       "diagramFrames": [
         {
@@ -30343,7 +32603,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800019,
+      "updatedAt": 1797292800119,
       "updatedBy": "admin"
     }
   },
@@ -30406,7 +32666,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800050,
+      "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
   },
@@ -30469,7 +32729,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800089,
+      "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
   },
@@ -30532,7 +32792,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800011,
+      "updatedAt": 1797292800111,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_lateral-step",
+    "explainer": {
+      "summary": "Stepping sideways in a half squat, warming up the outer hips.",
+      "steps": [
+        "Stand in a half squat.",
+        "Step sideways with one foot.",
+        "Bring the other foot to follow.",
+        "Keep going, then switch direction."
+      ],
+      "cues": [
+        "Stay low",
+        "Toes forward",
+        "Feet never touch"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Standing up",
+          "fix": "Stay in a half squat."
+        },
+        {
+          "mistake": "Feet click together",
+          "fix": "Keep a gap between them."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "regressionId": "ex_marching-in-place",
+      "progressionId": "ex_banded-lateral-walk",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Half squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step sideways",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Follow foot",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -30594,7 +32913,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800081,
+      "updatedAt": 1797292800181,
       "updatedBy": "admin"
     }
   },
@@ -30658,7 +32977,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800081,
+      "updatedAt": 1797292800181,
       "updatedBy": "admin"
     }
   },
@@ -30720,7 +33039,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800021,
+      "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
   },
@@ -30784,7 +33103,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800054,
+      "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
   },
@@ -30848,7 +33167,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800022,
+      "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
   },
@@ -30912,7 +33231,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800045,
+      "updatedAt": 1797292800145,
       "updatedBy": "admin"
     }
   },
@@ -30975,7 +33294,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800013,
+      "updatedAt": 1797292800113,
       "updatedBy": "admin"
     }
   },
@@ -31038,7 +33357,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800050,
+      "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
   },
@@ -31102,7 +33421,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800059,
+      "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
   },
@@ -31165,7 +33484,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800059,
+      "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
   },
@@ -31227,7 +33546,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800010,
+      "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
   },
@@ -31262,6 +33581,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Exhale on each punch.",
       "regressionId": "ex_squat-to-cross-punch",
+      "progressionId": "ex_jumping-lunge-to-cross-punch",
       "diagramFrames": [
         {
           "source": {
@@ -31289,7 +33609,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800010,
+      "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
   },
@@ -31352,7 +33672,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800055,
+      "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
   },
@@ -31415,7 +33735,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800059,
+      "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
   },
@@ -31478,7 +33798,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800059,
+      "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
   },
@@ -31542,7 +33862,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800008,
+      "updatedAt": 1797292800108,
       "updatedBy": "admin"
     }
   },
@@ -31605,7 +33925,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800059,
+      "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
   },
@@ -31667,7 +33987,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800008,
+      "updatedAt": 1797292800108,
       "updatedBy": "admin"
     }
   },
@@ -31730,7 +34050,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800059,
+      "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
   },
@@ -31793,7 +34113,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800059,
+      "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
   },
@@ -31855,7 +34175,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800010,
+      "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
   },
@@ -31918,7 +34238,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800055,
+      "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
   },
@@ -31981,7 +34301,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800059,
+      "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
   },
@@ -32043,7 +34363,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800028,
+      "updatedAt": 1797292800128,
       "updatedBy": "admin"
     }
   },
@@ -32105,7 +34425,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800055,
+      "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
   },
@@ -32169,7 +34489,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800081,
+      "updatedAt": 1797292800181,
       "updatedBy": "admin"
     }
   },
@@ -32234,7 +34554,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800005,
+      "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
   },
@@ -32298,7 +34618,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800024,
+      "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
   },
@@ -32362,7 +34682,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800079,
+      "updatedAt": 1797292800179,
       "updatedBy": "admin"
     }
   },
@@ -32426,7 +34746,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800079,
+      "updatedAt": 1797292800179,
       "updatedBy": "admin"
     }
   },
@@ -32490,7 +34810,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800081,
+      "updatedAt": 1797292800181,
       "updatedBy": "admin"
     }
   },
@@ -32524,6 +34844,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe steadily; you should be able to talk.",
+      "regressionId": "ex_seated-knee-lift",
       "progressionId": "ex_jog-in-place",
       "diagramFrames": [
         {
@@ -32552,7 +34873,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800051,
+      "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
   },
@@ -32614,7 +34935,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800018,
+      "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
   },
@@ -32678,7 +34999,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800018,
+      "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
   },
@@ -32742,7 +35063,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800071,
+      "updatedAt": 1797292800171,
       "updatedBy": "admin"
     }
   },
@@ -32804,7 +35125,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800018,
+      "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
   },
@@ -32868,7 +35189,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800073,
+      "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
   },
@@ -32902,6 +35223,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Exhale hard on each slam.",
+      "progressionId": "ex_rotational-slam",
       "diagramFrames": [
         {
           "source": {
@@ -32929,7 +35251,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800018,
+      "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
   },
@@ -32993,7 +35315,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800027,
+      "updatedAt": 1797292800127,
       "updatedBy": "admin"
     }
   },
@@ -33027,6 +35349,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Short, rhythmic breaths; do not hold your breath.",
+      "regressionId": "ex_slow-mountain-climber",
       "progressionId": "ex_cross-body-mountain-climber",
       "diagramFrames": [
         {
@@ -33055,7 +35378,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800007,
+      "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
   },
@@ -33119,7 +35442,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800060,
+      "updatedAt": 1797292800160,
       "updatedBy": "admin"
     }
   },
@@ -33181,7 +35504,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800065,
+      "updatedAt": 1797292800165,
       "updatedBy": "admin"
     }
   },
@@ -33245,7 +35568,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800016,
+      "updatedAt": 1797292800116,
       "updatedBy": "admin"
     }
   },
@@ -33310,7 +35633,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800016,
+      "updatedAt": 1797292800116,
       "updatedBy": "admin"
     }
   },
@@ -33374,7 +35697,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800045,
+      "updatedAt": 1797292800145,
       "updatedBy": "admin"
     }
   },
@@ -33437,7 +35760,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800063,
+      "updatedAt": 1797292800163,
       "updatedBy": "admin"
     }
   },
@@ -33499,7 +35822,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800062,
+      "updatedAt": 1797292800162,
       "updatedBy": "admin"
     }
   },
@@ -33563,7 +35886,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800073,
+      "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
   },
@@ -33599,6 +35922,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Inhale as you lunge, exhale as you push back.",
       "tempo": "2-0-1",
       "regressionId": "ex_walking-lunge",
+      "progressionId": "ex_overhead-walking-lunge",
       "diagramFrames": [
         {
           "source": {
@@ -33626,7 +35950,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800073,
+      "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
   },
@@ -33689,7 +36013,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800033,
+      "updatedAt": 1797292800133,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_overhead-walking-lunge",
+    "explainer": {
+      "summary": "Walking lunges with a weight locked overhead, working legs, shoulders and core.",
+      "steps": [
+        "Press a dumbbell or plate overhead.",
+        "Lock your arms.",
+        "Step forward into a lunge.",
+        "Bring the back foot through into the next lunge."
+      ],
+      "cues": [
+        "Arms locked",
+        "Ribs down",
+        "Weight over shoulders"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Weight drifts forward",
+          "fix": "Keep it over your shoulders."
+        },
+        {
+          "mistake": "Arching the back",
+          "fix": "Keep your ribs down."
+        }
+      ],
+      "breathing": "Inhale as you lunge, exhale as you step through.",
+      "regressionId": "ex_overhead-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Weight overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lunge forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Step through",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -33725,6 +36107,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale as you press out.",
       "tempo": "1-2-1",
       "regressionId": "ex_band-pallof-press",
+      "progressionId": "ex_half-kneeling-pallof-press",
       "diagramFrames": [
         {
           "source": {
@@ -33752,7 +36135,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800080,
+      "updatedAt": 1797292800180,
       "updatedBy": "admin"
     }
   },
@@ -33816,7 +36199,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800027,
+      "updatedAt": 1797292800127,
       "updatedBy": "admin"
     }
   },
@@ -33880,7 +36263,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800031,
+      "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
   },
@@ -33944,7 +36327,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800051,
+      "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
   },
@@ -34008,7 +36391,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800031,
+      "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
   },
@@ -34071,7 +36454,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800031,
+      "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
   },
@@ -34134,7 +36517,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800031,
+      "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
   },
@@ -34197,7 +36580,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800031,
+      "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
   },
@@ -34233,6 +36616,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Breathe in while pressing, out as you relax deeper.",
       "safetyNote": "With a partner: build pressure slowly and stop at once if either says stop.",
       "regressionId": "ex_reclined-hamstring-stretch",
+      "progressionId": "ex_standing-split-hold",
       "diagramFrames": [
         {
           "source": {
@@ -34260,7 +36644,127 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800031,
+      "updatedAt": 1797292800131,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_paused-back-squat",
+    "explainer": {
+      "summary": "A back squat with a 2-second pause at the bottom, building strength out of the hole.",
+      "steps": [
+        "Rest the bar on your upper back.",
+        "Squat down to at least parallel.",
+        "Pause for 2 seconds, staying tight.",
+        "Drive up."
+      ],
+      "cues": [
+        "Stay tight at bottom",
+        "Knees out",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Relaxing in the pause",
+          "fix": "Keep your brace."
+        },
+        {
+          "mistake": "Bouncing out",
+          "fix": "Count the full pause."
+        }
+      ],
+      "breathing": "Brace before each rep; hold it through the pause.",
+      "tempo": "2-2-1",
+      "safetyNote": "Use safety bars or a spotter for heavy sets.",
+      "regressionId": "ex_barbell-back-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bar on upper back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pause at bottom",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_paused-bench-press",
+    "explainer": {
+      "summary": "A bench press with a short pause on the chest, building pressing strength.",
+      "steps": [
+        "Lie on the bench, eyes under the bar.",
+        "Lower the bar to mid-chest.",
+        "Pause for 1–2 seconds, staying tight.",
+        "Press up."
+      ],
+      "cues": [
+        "Stay tight",
+        "Shoulder blades pinched",
+        "Feet planted"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Sinking the bar into the chest",
+          "fix": "Rest it lightly."
+        },
+        {
+          "mistake": "Losing tension",
+          "fix": "Keep your back tight."
+        }
+      ],
+      "breathing": "Inhale as you lower, hold, exhale as you press.",
+      "tempo": "2-2-1",
+      "safetyNote": "Use a spotter or safety bars for heavy sets.",
+      "regressionId": "ex_barbell-bench-press",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bar over chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pause on chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -34324,7 +36828,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800080,
+      "updatedAt": 1797292800180,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_pelvic-tilts",
+    "explainer": {
+      "summary": "Gently tilting your pelvis to flatten and arch your lower back, a simple core and back warm-up.",
+      "steps": [
+        "Lie on your back, knees bent.",
+        "Flatten your lower back into the floor.",
+        "Gently arch it back up.",
+        "Keep the movement small and slow."
+      ],
+      "cues": [
+        "Small movement",
+        "Slow and smooth",
+        "Hips stay down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Lifting the hips",
+          "fix": "Keep them on the floor."
+        },
+        {
+          "mistake": "Forcing the arch",
+          "fix": "Keep it gentle."
+        }
+      ],
+      "breathing": "Exhale as you flatten, inhale as you arch.",
+      "progressionId": "ex_hip-circles",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying, knees bent",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Back flattens",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back arches gently",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -34386,7 +36948,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800077,
+      "updatedAt": 1797292800177,
       "updatedBy": "admin"
     }
   },
@@ -34449,7 +37011,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800060,
+      "updatedAt": 1797292800160,
       "updatedBy": "admin"
     }
   },
@@ -34513,7 +37075,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800023,
+      "updatedAt": 1797292800123,
       "updatedBy": "admin"
     }
   },
@@ -34576,7 +37138,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800005,
+      "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
   },
@@ -34640,7 +37202,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800065,
+      "updatedAt": 1797292800165,
       "updatedBy": "admin"
     }
   },
@@ -34675,6 +37237,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Breathe steadily throughout the hold.",
       "regressionId": "ex_pike-hold",
+      "progressionId": "ex_elevated-pike-push-up",
       "diagramFrames": [
         {
           "source": {
@@ -34702,7 +37265,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800065,
+      "updatedAt": 1797292800165,
       "updatedBy": "admin"
     }
   },
@@ -34766,7 +37329,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800060,
+      "updatedAt": 1797292800160,
       "updatedBy": "admin"
     }
   },
@@ -34802,6 +37365,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Take short, steady breaths through the whole hold.",
       "safetyNote": "Stop if your lower back aches; rest or use the easier version.",
+      "regressionId": "ex_knee-plank",
       "progressionId": "ex_extended-plank",
       "diagramFrames": [
         {
@@ -34830,7 +37394,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800002,
+      "updatedAt": 1797292800102,
       "updatedBy": "admin"
     }
   },
@@ -34893,7 +37457,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800045,
+      "updatedAt": 1797292800145,
       "updatedBy": "admin"
     }
   },
@@ -34956,7 +37520,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800002,
+      "updatedAt": 1797292800102,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_plank-step-out",
+    "explainer": {
+      "summary": "Stepping one foot out and in at a time from a high plank, an easier plank jack.",
+      "steps": [
+        "Start in a high plank.",
+        "Step one foot out to the side.",
+        "Step it back in.",
+        "Repeat with the other foot."
+      ],
+      "cues": [
+        "Hips still",
+        "Brace core",
+        "Steady pace"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sway",
+          "fix": "Brace and step slower."
+        },
+        {
+          "mistake": "Hips sag",
+          "fix": "Squeeze your glutes."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "regressionId": "ex_high-plank",
+      "progressionId": "ex_battle-plank-jack",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One foot steps out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Step back in",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -35019,7 +37642,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800045,
+      "updatedAt": 1797292800145,
       "updatedBy": "admin"
     }
   },
@@ -35082,7 +37705,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800045,
+      "updatedAt": 1797292800145,
       "updatedBy": "admin"
     }
   },
@@ -35145,7 +37768,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800003,
+      "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
   },
@@ -35208,7 +37831,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800002,
+      "updatedAt": 1797292800102,
       "updatedBy": "admin"
     }
   },
@@ -35271,7 +37894,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800045,
+      "updatedAt": 1797292800145,
       "updatedBy": "admin"
     }
   },
@@ -35335,7 +37958,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800045,
+      "updatedAt": 1797292800145,
       "updatedBy": "admin"
     }
   },
@@ -35399,7 +38022,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800078,
+      "updatedAt": 1797292800178,
       "updatedBy": "admin"
     }
   },
@@ -35462,7 +38085,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800077,
+      "updatedAt": 1797292800177,
       "updatedBy": "admin"
     }
   },
@@ -35526,7 +38149,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800001,
+      "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
   },
@@ -35590,7 +38213,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800020,
+      "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
   },
@@ -35625,6 +38248,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Exhale on each push-off.",
       "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_basic-skip",
       "progressionId": "ex_alternating-bounds",
       "diagramFrames": [
         {
@@ -35653,7 +38277,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800051,
+      "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
   },
@@ -35717,7 +38341,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800077,
+      "updatedAt": 1797292800177,
       "updatedBy": "admin"
     }
   },
@@ -35781,7 +38405,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800011,
+      "updatedAt": 1797292800111,
       "updatedBy": "admin"
     }
   },
@@ -35844,7 +38468,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800022,
+      "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
   },
@@ -35908,7 +38532,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800037,
+      "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
   },
@@ -35972,7 +38596,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800002,
+      "updatedAt": 1797292800102,
       "updatedBy": "admin"
     }
   },
@@ -36036,7 +38660,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800027,
+      "updatedAt": 1797292800127,
       "updatedBy": "admin"
     }
   },
@@ -36099,7 +38723,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800022,
+      "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
   },
@@ -36162,7 +38786,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800022,
+      "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
   },
@@ -36225,7 +38849,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800022,
+      "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
   },
@@ -36287,7 +38911,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800016,
+      "updatedAt": 1797292800116,
       "updatedBy": "admin"
     }
   },
@@ -36351,7 +38975,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800023,
+      "updatedAt": 1797292800123,
       "updatedBy": "admin"
     }
   },
@@ -36415,7 +39039,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800060,
+      "updatedAt": 1797292800160,
       "updatedBy": "admin"
     }
   },
@@ -36450,6 +39074,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Exhale as you lift.",
       "tempo": "2-1-1",
+      "regressionId": "ex_t-raise-hold",
       "progressionId": "ex_banded-reverse-fly",
       "diagramFrames": [
         {
@@ -36478,7 +39103,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800041,
+      "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
   },
@@ -36540,7 +39165,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800015,
+      "updatedAt": 1797292800115,
       "updatedBy": "admin"
     }
   },
@@ -36603,7 +39228,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800065,
+      "updatedAt": 1797292800165,
       "updatedBy": "admin"
     }
   },
@@ -36640,6 +39265,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "tempo": "2-0-1",
       "safetyNote": "Build up slowly; stop if your wrists or elbows hurt.",
       "regressionId": "ex_shoulder-plank",
+      "progressionId": "ex_tuck-planche",
       "diagramFrames": [
         {
           "source": {
@@ -36667,7 +39293,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800065,
+      "updatedAt": 1797292800165,
       "updatedBy": "admin"
     }
   },
@@ -36730,7 +39356,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800066,
+      "updatedAt": 1797292800166,
       "updatedBy": "admin"
     }
   },
@@ -36766,6 +39392,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale as you pull, inhale as you lower.",
       "tempo": "2-0-1",
       "regressionId": "ex_band-assisted-pull-up",
+      "progressionId": "ex_weighted-pull-up",
       "diagramFrames": [
         {
           "source": {
@@ -36793,7 +39420,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800090,
+      "updatedAt": 1797292800190,
       "updatedBy": "admin"
     }
   },
@@ -36856,7 +39483,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800045,
+      "updatedAt": 1797292800145,
       "updatedBy": "admin"
     }
   },
@@ -36919,7 +39546,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800060,
+      "updatedAt": 1797292800160,
       "updatedBy": "admin"
     }
   },
@@ -36982,7 +39609,67 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800060,
+      "updatedAt": 1797292800160,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_puppy-pose",
+    "explainer": {
+      "summary": "Kneeling with hips over knees and arms stretched forward, opening the shoulders and upper back.",
+      "steps": [
+        "Kneel on all fours.",
+        "Walk your hands forward.",
+        "Keep your hips over your knees.",
+        "Let your chest sink towards the floor and hold."
+      ],
+      "cues": [
+        "Hips over knees",
+        "Chest sinks",
+        "Arms long"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Sitting back",
+          "fix": "Keep hips over knees."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw shoulders away from ears."
+        }
+      ],
+      "breathing": "Breathe slowly; sink deeper on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_childs-pose",
+      "progressionId": "ex_downward-dog",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "All fours",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hands walk forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Chest sinks, hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -37047,7 +39734,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800001,
+      "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
   },
@@ -37110,7 +39797,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800094,
+      "updatedAt": 1797292800194,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_quadruped-hip-cars",
+    "explainer": {
+      "summary": "Drawing slow, full circles with one knee from all fours, improving hip control.",
+      "steps": [
+        "Kneel on all fours.",
+        "Lift one knee forward towards your chest.",
+        "Circle it out to the side and back.",
+        "Reverse direction; switch after the set."
+      ],
+      "cues": [
+        "Rest of body still",
+        "Biggest circle",
+        "Slow and smooth"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips shifting",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Take 5 seconds per circle."
+        }
+      ],
+      "breathing": "Breathe slowly throughout.",
+      "regressionId": "ex_fire-hydrant",
+      "progressionId": "ex_hip-cars",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "All fours",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Circle out and back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -37173,7 +39919,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800051,
+      "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
   },
@@ -37236,7 +39982,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800051,
+      "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
   },
@@ -37299,7 +40045,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800051,
+      "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
   },
@@ -37362,7 +40108,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800051,
+      "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
   },
@@ -37425,7 +40171,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800051,
+      "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
   },
@@ -37488,7 +40234,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800051,
+      "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
   },
@@ -37551,7 +40297,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800052,
+      "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
   },
@@ -37615,7 +40361,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800092,
+      "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
   },
@@ -37678,7 +40424,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800052,
+      "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
   },
@@ -37741,7 +40487,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800053,
+      "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
   },
@@ -37805,7 +40551,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800041,
+      "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
   },
@@ -37867,7 +40613,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800055,
+      "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
   },
@@ -37931,7 +40677,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800025,
+      "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
   },
@@ -37994,7 +40740,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800029,
+      "updatedAt": 1797292800129,
       "updatedBy": "admin"
     }
   },
@@ -38057,7 +40803,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800030,
+      "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
   },
@@ -38121,7 +40867,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800071,
+      "updatedAt": 1797292800171,
       "updatedBy": "admin"
     }
   },
@@ -38185,7 +40931,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800077,
+      "updatedAt": 1797292800177,
       "updatedBy": "admin"
     }
   },
@@ -38220,6 +40966,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Exhale as you curl up, inhale as you lower.",
       "tempo": "3-1-1",
+      "regressionId": "ex_bent-knee-leg-lift",
       "progressionId": "ex_banded-reverse-crunch",
       "diagramFrames": [
         {
@@ -38248,7 +40995,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800004,
+      "updatedAt": 1797292800104,
       "updatedBy": "admin"
     }
   },
@@ -38311,7 +41058,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800014,
+      "updatedAt": 1797292800114,
       "updatedBy": "admin"
     }
   },
@@ -38373,7 +41120,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800060,
+      "updatedAt": 1797292800160,
       "updatedBy": "admin"
     }
   },
@@ -38436,7 +41183,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800060,
+      "updatedAt": 1797292800160,
       "updatedBy": "admin"
     }
   },
@@ -38499,7 +41246,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800003,
+      "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
   },
@@ -38563,7 +41310,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800055,
+      "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
   },
@@ -38626,7 +41373,67 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800003,
+      "updatedAt": 1797292800103,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_rotational-slam",
+    "explainer": {
+      "summary": "Slamming a medicine ball beside one foot with a twist, building rotational power.",
+      "steps": [
+        "Hold the ball overhead.",
+        "Turn and slam it beside one foot.",
+        "Pivot your back foot.",
+        "Catch it and slam to the other side."
+      ],
+      "cues": [
+        "Turn through hips",
+        "Slam hard",
+        "Pivot back foot"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arms only",
+          "fix": "Turn your hips and chest."
+        },
+        {
+          "mistake": "Rounding to pick up",
+          "fix": "Squat to grab the ball."
+        }
+      ],
+      "breathing": "Exhale sharply on each slam.",
+      "safetyNote": "Use a no-bounce slam ball.",
+      "regressionId": "ex_medicine-ball-slam",
+      "progressionId": "ex_medicine-ball-rotational-throw",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Ball overhead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn and slam",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Pick up, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -38688,7 +41495,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800071,
+      "updatedAt": 1797292800171,
       "updatedBy": "admin"
     }
   },
@@ -38722,6 +41529,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Exhale on each drive, inhale on the recovery.",
+      "regressionId": "ex_steady-row",
       "diagramFrames": [
         {
           "source": {
@@ -38749,7 +41557,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800080,
+      "updatedAt": 1797292800180,
       "updatedBy": "admin"
     }
   },
@@ -38811,7 +41619,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800025,
+      "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
   },
@@ -38874,7 +41682,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800052,
+      "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
   },
@@ -38936,7 +41744,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800003,
+      "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
   },
@@ -39000,7 +41808,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800090,
+      "updatedAt": 1797292800190,
       "updatedBy": "admin"
     }
   },
@@ -39035,6 +41843,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Inhale as you sink, exhale as you push away.",
       "tempo": "2-1-1",
+      "regressionId": "ex_kneeling-scapular-push-up",
       "progressionId": "ex_scapular-pull-up",
       "diagramFrames": [
         {
@@ -39063,7 +41872,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800033,
+      "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
   },
@@ -39097,6 +41906,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Short, rhythmic breaths.",
+      "regressionId": "ex_quick-scissor-steps",
       "progressionId": "ex_split-squat-jump",
       "diagramFrames": [
         {
@@ -39125,7 +41935,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800020,
+      "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
   },
@@ -39188,7 +41998,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800005,
+      "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
   },
@@ -39223,6 +42033,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Exhale as you reach across.",
       "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_supine-twist",
       "diagramFrames": [
         {
           "source": {
@@ -39250,7 +42061,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800023,
+      "updatedAt": 1797292800123,
       "updatedBy": "admin"
     }
   },
@@ -39284,6 +42095,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe in rhythm; exhale as you clap.",
+      "regressionId": "ex_step-jack",
       "progressionId": "ex_jumping-jack-punches",
       "diagramFrames": [
         {
@@ -39312,7 +42124,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800008,
+      "updatedAt": 1797292800108,
       "updatedBy": "admin"
     }
   },
@@ -39376,7 +42188,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800030,
+      "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
   },
@@ -39440,7 +42252,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800079,
+      "updatedAt": 1797292800179,
       "updatedBy": "admin"
     }
   },
@@ -39504,7 +42316,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800079,
+      "updatedAt": 1797292800179,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_seated-cat-cow",
+    "explainer": {
+      "summary": "Rounding and arching your spine while seated, an easy back warm-up.",
+      "steps": [
+        "Sit tall, hands on your knees.",
+        "Arch your back and lift your chest.",
+        "Round your back and tuck your chin.",
+        "Flow between the two."
+      ],
+      "cues": [
+        "Move the whole spine",
+        "Slow and smooth",
+        "Breathe with it"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Moving only the neck",
+          "fix": "Move through your whole back."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Take a breath for each move."
+        }
+      ],
+      "breathing": "Inhale as you arch, exhale as you round.",
+      "progressionId": "ex_cat-cow",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Sitting tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arch, chest up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Round, chin in",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -39567,7 +42437,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800024,
+      "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
   },
@@ -39630,7 +42500,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800025,
+      "updatedAt": 1797292800125,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_seated-knee-lift",
+    "explainer": {
+      "summary": "Lifting one knee at a time while seated, a gentle start for hip flexors and core.",
+      "steps": [
+        "Sit tall on the front of a chair.",
+        "Hold the sides of the seat.",
+        "Lift one knee towards your chest.",
+        "Lower slowly and switch."
+      ],
+      "cues": [
+        "Sit tall",
+        "Slow lift",
+        "No leaning back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back",
+          "fix": "Sit tall throughout."
+        },
+        {
+          "mistake": "Dropping the foot",
+          "fix": "Lower on a count of 2."
+        }
+      ],
+      "breathing": "Exhale as you lift, inhale as you lower.",
+      "tempo": "1-1-2",
+      "progressionId": "ex_marching-in-place",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Sitting tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower, switch",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -39692,7 +42621,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800004,
+      "updatedAt": 1797292800104,
       "updatedBy": "admin"
     }
   },
@@ -39755,7 +42684,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800026,
+      "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
   },
@@ -39819,7 +42748,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800025,
+      "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
   },
@@ -39882,7 +42811,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800033,
+      "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
   },
@@ -39945,7 +42874,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800046,
+      "updatedAt": 1797292800146,
       "updatedBy": "admin"
     }
   },
@@ -40009,7 +42938,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800028,
+      "updatedAt": 1797292800128,
       "updatedBy": "admin"
     }
   },
@@ -40073,7 +43002,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800016,
+      "updatedAt": 1797292800116,
       "updatedBy": "admin"
     }
   },
@@ -40135,7 +43064,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800028,
+      "updatedAt": 1797292800128,
       "updatedBy": "admin"
     }
   },
@@ -40199,7 +43128,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800027,
+      "updatedAt": 1797292800127,
       "updatedBy": "admin"
     }
   },
@@ -40263,7 +43192,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800028,
+      "updatedAt": 1797292800128,
       "updatedBy": "admin"
     }
   },
@@ -40299,6 +43228,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Breathe slowly throughout.",
       "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
       "regressionId": "ex_wrist-flexor-stretch",
+      "progressionId": "ex_kneeling-wrist-stretch",
       "diagramFrames": [
         {
           "source": {
@@ -40326,7 +43256,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800064,
+      "updatedAt": 1797292800164,
       "updatedBy": "admin"
     }
   },
@@ -40388,7 +43318,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800052,
+      "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
   },
@@ -40451,7 +43381,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800021,
+      "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
   },
@@ -40514,7 +43444,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800062,
+      "updatedAt": 1797292800162,
       "updatedBy": "admin"
     }
   },
@@ -40578,7 +43508,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800046,
+      "updatedAt": 1797292800146,
       "updatedBy": "admin"
     }
   },
@@ -40640,7 +43570,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800073,
+      "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
   },
@@ -40703,7 +43633,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800063,
+      "updatedAt": 1797292800163,
       "updatedBy": "admin"
     }
   },
@@ -40765,7 +43695,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800020,
+      "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
   },
@@ -40828,7 +43758,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800046,
+      "updatedAt": 1797292800146,
       "updatedBy": "admin"
     }
   },
@@ -40862,6 +43792,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_standing-side-leg-raise",
       "progressionId": "ex_banded-standing-abduction",
       "diagramFrames": [
         {
@@ -40890,7 +43821,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800055,
+      "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
   },
@@ -40954,7 +43885,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800030,
+      "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
   },
@@ -41017,7 +43948,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800014,
+      "updatedAt": 1797292800114,
       "updatedBy": "admin"
     }
   },
@@ -41079,7 +44010,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800014,
+      "updatedAt": 1797292800114,
       "updatedBy": "admin"
     }
   },
@@ -41143,7 +44074,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800009,
+      "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
   },
@@ -41207,7 +44138,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800046,
+      "updatedAt": 1797292800146,
       "updatedBy": "admin"
     }
   },
@@ -41270,7 +44201,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800030,
+      "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
   },
@@ -41333,7 +44264,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800030,
+      "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
   },
@@ -41397,7 +44328,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800060,
+      "updatedAt": 1797292800160,
       "updatedBy": "admin"
     }
   },
@@ -41431,6 +44362,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Take short, steady breaths through the hold.",
+      "regressionId": "ex_knee-side-plank",
       "progressionId": "ex_side-plank-with-hip-dips",
       "diagramFrames": [
         {
@@ -41459,7 +44391,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800003,
+      "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
   },
@@ -41523,7 +44455,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800037,
+      "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
   },
@@ -41588,7 +44520,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800003,
+      "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
   },
@@ -41652,7 +44584,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800046,
+      "updatedAt": 1797292800146,
       "updatedBy": "admin"
     }
   },
@@ -41716,7 +44648,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800056,
+      "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
   },
@@ -41780,7 +44712,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800052,
+      "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
   },
@@ -41844,7 +44776,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800071,
+      "updatedAt": 1797292800171,
       "updatedBy": "admin"
     }
   },
@@ -41908,7 +44840,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800042,
+      "updatedAt": 1797292800142,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_single-leg-balance-eyes-closed",
+    "explainer": {
+      "summary": "Standing on one leg with your eyes closed, making your ankle and core balance harder.",
+      "steps": [
+        "Stand near a wall.",
+        "Lift one foot.",
+        "Close your eyes once steady.",
+        "Hold, then switch legs."
+      ],
+      "cues": [
+        "Soft standing knee",
+        "Tall posture",
+        "Wall nearby"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Locking the knee",
+          "fix": "Keep a soft bend."
+        },
+        {
+          "mistake": "No support nearby",
+          "fix": "Stand by a wall."
+        }
+      ],
+      "breathing": "Breathe slowly throughout.",
+      "safetyNote": "Stand near a wall or chair in case you lose balance.",
+      "regressionId": "ex_single-leg-balance-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On one leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Eyes close",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -41942,6 +44933,8 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe slowly and steadily.",
+      "regressionId": "ex_wall-supported-single-leg-balance",
+      "progressionId": "ex_single-leg-balance-eyes-closed",
       "diagramFrames": [
         {
           "source": {
@@ -41969,7 +44962,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800034,
+      "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
   },
@@ -42032,7 +45025,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800092,
+      "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
   },
@@ -42095,7 +45088,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800061,
+      "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
   },
@@ -42131,6 +45124,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale as you rise, inhale as you lower.",
       "tempo": "2-1-1",
       "regressionId": "ex_standing-calf-raise",
+      "progressionId": "ex_weighted-single-leg-calf-raise",
       "diagramFrames": [
         {
           "source": {
@@ -42158,7 +45152,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800053,
+      "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
   },
@@ -42222,7 +45216,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800015,
+      "updatedAt": 1797292800115,
       "updatedBy": "admin"
     }
   },
@@ -42285,7 +45279,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800017,
+      "updatedAt": 1797292800117,
       "updatedBy": "admin"
     }
   },
@@ -42349,7 +45343,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800030,
+      "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
   },
@@ -42413,7 +45407,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800019,
+      "updatedAt": 1797292800119,
       "updatedBy": "admin"
     }
   },
@@ -42476,7 +45470,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800055,
+      "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
   },
@@ -42539,7 +45533,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800046,
+      "updatedAt": 1797292800146,
       "updatedBy": "admin"
     }
   },
@@ -42601,7 +45595,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800017,
+      "updatedAt": 1797292800117,
       "updatedBy": "admin"
     }
   },
@@ -42664,7 +45658,68 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800015,
+      "updatedAt": 1797292800115,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_single-leg-slider-curl",
+    "explainer": {
+      "summary": "A hamstring curl on one leg with the heel on a slider, a hard hamstring move.",
+      "steps": [
+        "Lie on your back, one heel on a slider.",
+        "Lift the other leg and your hips.",
+        "Slide the heel out slowly.",
+        "Curl it back in, hips up; switch after the set."
+      ],
+      "cues": [
+        "Hips high",
+        "Slow out",
+        "Pull in hard"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop",
+          "fix": "Slide out less far."
+        },
+        {
+          "mistake": "Rushing out",
+          "fix": "Extend on a count of 3."
+        }
+      ],
+      "breathing": "Exhale as you curl in, inhale as you slide out.",
+      "tempo": "3-0-1",
+      "safetyNote": "Stop at once if a hamstring cramps.",
+      "regressionId": "ex_slider-hamstring-curl",
+      "progressionId": "ex_nordic-curl",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bridge, one heel on slider",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Slide out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Curl in",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -42728,7 +45783,125 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800014,
+      "updatedAt": 1797292800114,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_single-leg-wall-sit",
+    "explainer": {
+      "summary": "A wall sit with one foot lifted, a hard quad hold one leg at a time.",
+      "steps": [
+        "Lean against a wall.",
+        "Slide down until your thighs are parallel.",
+        "Lift one foot off the floor.",
+        "Hold, then switch legs."
+      ],
+      "cues": [
+        "Back flat",
+        "Knee over ankle",
+        "Hips level"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips tilt",
+          "fix": "Keep them level."
+        },
+        {
+          "mistake": "Sliding up",
+          "fix": "Hold a shorter time."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_wall-sit",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Back on wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Slide down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lift one foot",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_sissy-squat",
+    "explainer": {
+      "summary": "Rising onto your toes and leaning back as your knees travel forward, a hard quad move.",
+      "steps": [
+        "Hold a support with one hand.",
+        "Rise onto your toes.",
+        "Bend your knees forward, leaning back in one line.",
+        "Lower as far as you control, then rise."
+      ],
+      "cues": [
+        "Knees-to-head line",
+        "On your toes",
+        "Slow lowering"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending at the hips",
+          "fix": "Keep hips and shoulders in line."
+        },
+        {
+          "mistake": "Dropping too low",
+          "fix": "Go only as far as you control."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you rise.",
+      "tempo": "3-0-1",
+      "safetyNote": "Start with a small range; stop if your knees hurt.",
+      "regressionId": "ex_kneeling-sissy-squat-to-hip-extension",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On toes, holding support",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lean back, knees forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Rise up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -42792,7 +45965,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800004,
+      "updatedAt": 1797292800104,
       "updatedBy": "admin"
     }
   },
@@ -42856,7 +46029,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800018,
+      "updatedAt": 1797292800118,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_ski-erg-intervals",
+    "explainer": {
+      "summary": "Pulling the ski erg handles down hard in intervals, working back, core and fitness.",
+      "steps": [
+        "Stand facing the machine, arms up.",
+        "Hinge and pull the handles down past your hips.",
+        "Let your arms rise as you stand.",
+        "Repeat hard until time is up."
+      ],
+      "cues": [
+        "Hinge and pull",
+        "Arms stay long",
+        "Steady rhythm"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arms only",
+          "fix": "Hinge your hips with each pull."
+        },
+        {
+          "mistake": "Squatting too deep",
+          "fix": "Bend your knees only a little."
+        }
+      ],
+      "breathing": "Exhale on each pull.",
+      "regressionId": "ex_banded-ski-pull",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arms up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hinge and pull",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Rise up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -42892,6 +46123,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Inhale as you slide out, exhale as you pull in.",
       "tempo": "3-0-1",
       "regressionId": "ex_glute-bridge",
+      "progressionId": "ex_single-leg-slider-curl",
       "diagramFrames": [
         {
           "source": {
@@ -42919,7 +46151,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800017,
+      "updatedAt": 1797292800117,
       "updatedBy": "admin"
     }
   },
@@ -42982,7 +46214,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800017,
+      "updatedAt": 1797292800117,
       "updatedBy": "admin"
     }
   },
@@ -43044,7 +46276,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800028,
+      "updatedAt": 1797292800128,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_slow-mountain-climber",
+    "explainer": {
+      "summary": "Stepping one knee in at a time from a high plank, an easier mountain climber.",
+      "steps": [
+        "Start in a high plank.",
+        "Step one knee towards your chest.",
+        "Step it back.",
+        "Repeat with the other knee."
+      ],
+      "cues": [
+        "Hips low",
+        "Shoulders over wrists",
+        "Slow and steady"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips pike up",
+          "fix": "Keep them in line."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Step slowly."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "regressionId": "ex_plank-with-alternating-knee-drives",
+      "progressionId": "ex_mountain-climber",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "High plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee steps in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Step back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -43109,7 +46400,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800001,
+      "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
   },
@@ -43173,7 +46464,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800046,
+      "updatedAt": 1797292800146,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_sphinx-pose",
+    "explainer": {
+      "summary": "Resting on your forearms with chest lifted, a gentle back extension and belly stretch.",
+      "steps": [
+        "Lie face down.",
+        "Place your elbows under your shoulders.",
+        "Lift your chest onto your forearms.",
+        "Relax your legs and hold."
+      ],
+      "cues": [
+        "Elbows under shoulders",
+        "Shoulders down",
+        "Legs relaxed"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shrugging",
+          "fix": "Draw your shoulders down."
+        },
+        {
+          "mistake": "Pushing too high",
+          "fix": "Stay on your forearms."
+        }
+      ],
+      "breathing": "Breathe slowly throughout.",
+      "safetyNote": "Stop if you feel any pinch in your lower back.",
+      "progressionId": "ex_cobra-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Lying face down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest lifts onto forearms",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -43236,7 +46586,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800002,
+      "updatedAt": 1797292800102,
       "updatedBy": "admin"
     }
   },
@@ -43299,7 +46649,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800063,
+      "updatedAt": 1797292800163,
       "updatedBy": "admin"
     }
   },
@@ -43363,7 +46713,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800061,
+      "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
   },
@@ -43424,7 +46774,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800014,
+      "updatedAt": 1797292800114,
       "updatedBy": "admin"
     }
   },
@@ -43487,7 +46837,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800018,
+      "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
   },
@@ -43551,7 +46901,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800053,
+      "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
   },
@@ -43615,7 +46965,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800020,
+      "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
   },
@@ -43678,7 +47028,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800052,
+      "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
   },
@@ -43713,6 +47063,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Breathe hard through the sprint; recover slowly in the rest.",
       "regressionId": "ex_quick-feet-to-sprint",
+      "progressionId": "ex_hill-sprints",
       "diagramFrames": [
         {
           "source": {
@@ -43740,7 +47091,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800020,
+      "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
   },
@@ -43803,7 +47154,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800089,
+      "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
   },
@@ -43866,7 +47217,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800046,
+      "updatedAt": 1797292800146,
       "updatedBy": "admin"
     }
   },
@@ -43929,7 +47280,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800061,
+      "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
   },
@@ -43963,6 +47314,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Exhale as you jump back and as you stand.",
+      "regressionId": "ex_step-back-squat-thrust",
       "progressionId": "ex_burpee",
       "diagramFrames": [
         {
@@ -43991,7 +47343,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800008,
+      "updatedAt": 1797292800108,
       "updatedBy": "admin"
     }
   },
@@ -44053,7 +47405,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800010,
+      "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
   },
@@ -44088,6 +47440,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Exhale as you stand and rise.",
       "regressionId": "ex_bodyweight-squat",
+      "progressionId": "ex_jump-squat",
       "diagramFrames": [
         {
           "source": {
@@ -44115,7 +47468,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800010,
+      "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
   },
@@ -44178,7 +47531,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800010,
+      "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
   },
@@ -44241,7 +47594,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800009,
+      "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
   },
@@ -44304,7 +47657,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800010,
+      "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
   },
@@ -44367,7 +47720,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800009,
+      "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
   },
@@ -44429,7 +47782,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800009,
+      "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
   },
@@ -44491,7 +47844,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800008,
+      "updatedAt": 1797292800108,
       "updatedBy": "admin"
     }
   },
@@ -44554,7 +47907,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800009,
+      "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
   },
@@ -44618,7 +47971,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800009,
+      "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
   },
@@ -44680,7 +48033,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800009,
+      "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
   },
@@ -44744,7 +48097,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800030,
+      "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
   },
@@ -44807,7 +48160,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800061,
+      "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
   },
@@ -44870,7 +48223,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800055,
+      "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
   },
@@ -44934,7 +48287,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800086,
+      "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
   },
@@ -44998,7 +48351,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800056,
+      "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
   },
@@ -45062,7 +48415,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800063,
+      "updatedAt": 1797292800163,
       "updatedBy": "admin"
     }
   },
@@ -45126,7 +48479,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800026,
+      "updatedAt": 1797292800126,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_stair-bounds",
+    "explainer": {
+      "summary": "Bounding up stairs two steps at a time, building leg power.",
+      "steps": [
+        "Find a safe flight of stairs.",
+        "Bound up two steps at a time.",
+        "Drive your knees and arms.",
+        "Walk down carefully to recover."
+      ],
+      "cues": [
+        "Whole foot on step",
+        "Drive the arms",
+        "Rail on way down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Toes only on the step",
+          "fix": "Place your whole foot."
+        },
+        {
+          "mistake": "Running down",
+          "fix": "Walk down and hold the rail."
+        }
+      ],
+      "breathing": "Breathe freely; recover on the way down.",
+      "safetyNote": "Use dry, well-lit stairs and hold the rail on the way down.",
+      "regressionId": "ex_stair-running",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Foot of stairs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bound two steps",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Walk down",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -45162,6 +48574,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Breathe freely; recover on the way down.",
       "safetyNote": "Use dry, well-lit stairs and hold the rail on the way down.",
       "regressionId": "ex_step-up",
+      "progressionId": "ex_stair-bounds",
       "diagramFrames": [
         {
           "source": {
@@ -45189,7 +48602,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800052,
+      "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
   },
@@ -45252,7 +48665,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800030,
+      "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
   },
@@ -45315,7 +48728,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800012,
+      "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
   },
@@ -45379,7 +48792,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800064,
+      "updatedAt": 1797292800164,
       "updatedBy": "admin"
     }
   },
@@ -45442,7 +48855,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800046,
+      "updatedAt": 1797292800146,
       "updatedBy": "admin"
     }
   },
@@ -45505,7 +48918,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800024,
+      "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
   },
@@ -45569,7 +48982,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800024,
+      "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
   },
@@ -45632,7 +49045,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800024,
+      "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
   },
@@ -45695,7 +49108,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800026,
+      "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
   },
@@ -45758,7 +49171,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800025,
+      "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
   },
@@ -45822,7 +49235,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800022,
+      "updatedAt": 1797292800122,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_standing-hip-flexor-stretch",
+    "explainer": {
+      "summary": "A split-stance stretch with the back glute squeezed, stretching the hip flexor while standing.",
+      "steps": [
+        "Stand in a long split stance.",
+        "Bend your front knee.",
+        "Squeeze your back glute and tuck your pelvis.",
+        "Hold, then switch."
+      ],
+      "cues": [
+        "Squeeze back glute",
+        "Tall chest",
+        "Pelvis tucked"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the back",
+          "fix": "Tuck your pelvis."
+        },
+        {
+          "mistake": "Leaning forward",
+          "fix": "Stay tall."
+        }
+      ],
+      "breathing": "Breathe slowly; ease in on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "progressionId": "ex_hip-flexor-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Split stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Back glute squeezes",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -45885,7 +49357,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800055,
+      "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
   },
@@ -45948,7 +49420,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800047,
+      "updatedAt": 1797292800147,
       "updatedBy": "admin"
     }
   },
@@ -46011,7 +49483,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800047,
+      "updatedAt": 1797292800147,
       "updatedBy": "admin"
     }
   },
@@ -46074,7 +49546,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800047,
+      "updatedAt": 1797292800147,
       "updatedBy": "admin"
     }
   },
@@ -46137,7 +49609,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800031,
+      "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
   },
@@ -46201,7 +49673,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800023,
+      "updatedAt": 1797292800123,
       "updatedBy": "admin"
     }
   },
@@ -46265,7 +49737,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800061,
+      "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
   },
@@ -46301,6 +49773,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale as you bend.",
       "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
       "regressionId": "ex_seated-side-bend",
+      "progressionId": "ex_dumbbell-side-bend",
       "diagramFrames": [
         {
           "source": {
@@ -46328,7 +49801,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800032,
+      "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
   },
@@ -46391,7 +49864,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800047,
+      "updatedAt": 1797292800147,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_standing-side-leg-raise",
+    "explainer": {
+      "summary": "Lifting one straight leg out to the side while standing, working the outer hip.",
+      "steps": [
+        "Stand tall, holding a wall.",
+        "Lift one straight leg out to the side.",
+        "Lower it slowly.",
+        "Switch legs after the set."
+      ],
+      "cues": [
+        "Toes forward",
+        "Tall torso",
+        "Slow lowering"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning away",
+          "fix": "Stay tall; lift lower."
+        },
+        {
+          "mistake": "Toes turn up",
+          "fix": "Point them forward."
+        }
+      ],
+      "breathing": "Exhale as you lift, inhale as you lower.",
+      "tempo": "1-1-2",
+      "progressionId": "ex_side-kick-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing tall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Leg lifts out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -46454,7 +49986,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800056,
+      "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
   },
@@ -46517,7 +50049,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800062,
+      "updatedAt": 1797292800162,
       "updatedBy": "admin"
     }
   },
@@ -46581,7 +50113,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800026,
+      "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
   },
@@ -46644,7 +50176,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800061,
+      "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
   },
@@ -46708,7 +50240,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800025,
+      "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
   },
@@ -46772,7 +50304,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800008,
+      "updatedAt": 1797292800108,
       "updatedBy": "admin"
     }
   },
@@ -46835,7 +50367,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800003,
+      "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
   },
@@ -46898,7 +50430,299 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800004,
+      "updatedAt": 1797292800104,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_steady-bike-ride",
+    "explainer": {
+      "summary": "Pedalling at a steady, easy pace, for warm-ups and building base fitness.",
+      "steps": [
+        "Set the seat at hip height.",
+        "Pedal at an easy pace.",
+        "Keep it steady.",
+        "Stay at a level where you can talk."
+      ],
+      "cues": [
+        "Steady pace",
+        "Relaxed upper body",
+        "Talking pace"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Going too hard",
+          "fix": "Slow down until you can talk."
+        },
+        {
+          "mistake": "Seat too low",
+          "fix": "Set it at hip height."
+        }
+      ],
+      "breathing": "Breathe easily; you should be able to talk.",
+      "progressionId": "ex_bike-sprint",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Steady pedalling",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Keep the pace",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_steady-row",
+    "explainer": {
+      "summary": "Rowing at a steady, easy pace, for warm-ups and base fitness.",
+      "steps": [
+        "Strap your feet in.",
+        "Push with your legs, lean back, then pull your arms.",
+        "Return arms, body, then legs.",
+        "Keep an easy, steady pace."
+      ],
+      "cues": [
+        "Legs, body, arms",
+        "Smooth recovery",
+        "Talking pace"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pulling with arms first",
+          "fix": "Push with your legs first."
+        },
+        {
+          "mistake": "Going too hard",
+          "fix": "Slow down until you can talk."
+        }
+      ],
+      "breathing": "Breathe easily; exhale on each drive.",
+      "progressionId": "ex_rowing-machine-intervals",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "At the catch",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Legs drive, arms pull",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_step-back-squat-thrust",
+    "explainer": {
+      "summary": "Placing your hands down and stepping back to a plank and in again, an easy squat thrust.",
+      "steps": [
+        "Squat and place your hands on the floor.",
+        "Step one foot back, then the other.",
+        "Step them back in.",
+        "Stand up."
+      ],
+      "cues": [
+        "Hands under shoulders",
+        "Brace in plank",
+        "Steady pace"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sag in the plank",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Rounding to the floor",
+          "fix": "Squat down to place your hands."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "progressionId": "ex_squat-thrust",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step back to plank",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Step in, stand",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_step-calf-stretch",
+    "explainer": {
+      "summary": "Letting one heel drop off a step, a deeper calf stretch.",
+      "steps": [
+        "Stand on a step, holding a rail.",
+        "Place the ball of one foot on the edge.",
+        "Let that heel drop below the step.",
+        "Hold, then switch."
+      ],
+      "cues": [
+        "Hold the rail",
+        "Knee straight",
+        "Slow drop"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bouncing",
+          "fix": "Hold still."
+        },
+        {
+          "mistake": "No support",
+          "fix": "Hold a rail or wall."
+        }
+      ],
+      "breathing": "Breathe slowly; ease in on each exhale.",
+      "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_calf-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On a step",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Heel drops",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_step-jack",
+    "explainer": {
+      "summary": "Stepping one foot out as your arms rise, a low-impact jumping jack.",
+      "steps": [
+        "Stand tall, arms by your sides.",
+        "Step one foot out as your arms go up.",
+        "Step back in as your arms come down.",
+        "Alternate sides."
+      ],
+      "cues": [
+        "Arms overhead",
+        "Light steps",
+        "Steady rhythm"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Short arm swing",
+          "fix": "Reach your arms all the way up."
+        },
+        {
+          "mistake": "Heavy steps",
+          "fix": "Stay light on your feet."
+        }
+      ],
+      "breathing": "Breathe steadily.",
+      "regressionId": "ex_marching-in-place",
+      "progressionId": "ex_jumping-jack",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Standing",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Step out, arms up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Step in",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -46962,7 +50786,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800092,
+      "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
   },
@@ -47025,7 +50849,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800014,
+      "updatedAt": 1797292800114,
       "updatedBy": "admin"
     }
   },
@@ -47089,7 +50913,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800017,
+      "updatedAt": 1797292800117,
       "updatedBy": "admin"
     }
   },
@@ -47124,6 +50948,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Exhale as you pull down, inhale as you return.",
       "tempo": "1-1-2",
+      "regressionId": "ex_banded-straight-arm-pulldown",
       "progressionId": "ex_dumbbell-pullover",
       "diagramFrames": [
         {
@@ -47152,7 +50977,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800079,
+      "updatedAt": 1797292800179,
       "updatedBy": "admin"
     }
   },
@@ -47216,7 +51041,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800047,
+      "updatedAt": 1797292800147,
       "updatedBy": "admin"
     }
   },
@@ -47279,7 +51104,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800075,
+      "updatedAt": 1797292800175,
       "updatedBy": "admin"
     }
   },
@@ -47341,7 +51166,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800056,
+      "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
   },
@@ -47405,7 +51230,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800011,
+      "updatedAt": 1797292800111,
       "updatedBy": "admin"
     }
   },
@@ -47467,7 +51292,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800012,
+      "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
   },
@@ -47531,7 +51356,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800002,
+      "updatedAt": 1797292800102,
       "updatedBy": "admin"
     }
   },
@@ -47593,7 +51418,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800047,
+      "updatedAt": 1797292800147,
       "updatedBy": "admin"
     }
   },
@@ -47655,7 +51480,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800006,
+      "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
   },
@@ -47717,7 +51542,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800029,
+      "updatedAt": 1797292800129,
       "updatedBy": "admin"
     }
   },
@@ -47779,7 +51604,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800037,
+      "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
   },
@@ -47841,7 +51666,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800021,
+      "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
   },
@@ -47876,6 +51701,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Exhale as the leg lowers.",
       "tempo": "3-0-2",
+      "regressionId": "ex_bent-knee-leg-lowering",
       "diagramFrames": [
         {
           "source": {
@@ -47903,7 +51729,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800026,
+      "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
   },
@@ -47938,6 +51764,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Breathe in while pressing, out as you relax deeper.",
       "safetyNote": "With a partner: build pressure slowly and stop at once if either says stop.",
+      "regressionId": "ex_wall-split-stretch",
       "progressionId": "ex_partner-pnf-straddle-stretch",
       "diagramFrames": [
         {
@@ -47966,7 +51793,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800031,
+      "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
   },
@@ -48029,7 +51856,125 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800033,
+      "updatedAt": 1797292800133,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_supported-90-90-hip-switch",
+    "explainer": {
+      "summary": "Switching your knees side to side in a 90/90 sit with hands behind for support, opening the hips.",
+      "steps": [
+        "Sit with knees bent, feet wide.",
+        "Place your hands behind you.",
+        "Drop both knees to one side.",
+        "Lift and drop them to the other side."
+      ],
+      "cues": [
+        "Hands support",
+        "Sit tall",
+        "Slow switches"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Slumping back",
+          "fix": "Sit tall."
+        },
+        {
+          "mistake": "Forcing the knees down",
+          "fix": "Let them drop gently."
+        }
+      ],
+      "breathing": "Breathe steadily; exhale as the knees drop.",
+      "regressionId": "ex_supine-twist",
+      "progressionId": "ex_90-90-hip-switch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, hands behind",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knees drop one way",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Switch sides",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_supported-boat-hold",
+    "explainer": {
+      "summary": "A boat hold with hands on the floor behind you, an easier start for the abs.",
+      "steps": [
+        "Sit with knees bent.",
+        "Place your hands on the floor behind you.",
+        "Lean back and lift your feet.",
+        "Hold."
+      ],
+      "cues": [
+        "Long spine",
+        "Shins level",
+        "Hands support"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Lift your chest."
+        },
+        {
+          "mistake": "Leaning on the hands a lot",
+          "fix": "Let your abs do the work."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_crunch-hold",
+      "progressionId": "ex_boat-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Seated, hands behind",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Feet lift",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -48093,7 +52038,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800077,
+      "updatedAt": 1797292800177,
       "updatedBy": "admin"
     }
   },
@@ -48156,7 +52101,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800064,
+      "updatedAt": 1797292800164,
       "updatedBy": "admin"
     }
   },
@@ -48219,7 +52164,125 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800062,
+      "updatedAt": 1797292800162,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_tabletop-hold",
+    "explainer": {
+      "summary": "Holding still on all fours with your core braced, an easy start to the bear hold.",
+      "steps": [
+        "Kneel on all fours.",
+        "Hands under shoulders, knees under hips.",
+        "Brace your core and flatten your back.",
+        "Hold."
+      ],
+      "cues": [
+        "Flat back",
+        "Brace core",
+        "Push floor away"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Back sags",
+          "fix": "Brace your core."
+        },
+        {
+          "mistake": "Shrugging",
+          "fix": "Push the floor away."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "progressionId": "ex_bear-crawl-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "All fours",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Brace, flat back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_tempo-goblet-squat",
+    "explainer": {
+      "summary": "A goblet squat lowered over 3 seconds with a pause, building control and strength.",
+      "steps": [
+        "Hold a dumbbell at your chest.",
+        "Lower over 3 seconds.",
+        "Pause for 1 second at the bottom.",
+        "Stand up."
+      ],
+      "cues": [
+        "Count the lowering",
+        "Chest up",
+        "Knees out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rushing the lowering",
+          "fix": "Count 3 seconds."
+        },
+        {
+          "mistake": "Relaxing at the bottom",
+          "fix": "Stay tight in the pause."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you stand.",
+      "tempo": "3-1-1",
+      "regressionId": "ex_goblet-squat",
+      "progressionId": "ex_kettlebell-front-rack-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Dumbbell at chest",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Slow lower, pause",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -48255,6 +52318,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Inhale as you lower, exhale as you stand.",
       "tempo": "3-1-1",
       "regressionId": "ex_bodyweight-squat",
+      "progressionId": "ex_tempo-goblet-squat",
       "diagramFrames": [
         {
           "source": {
@@ -48282,7 +52346,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800012,
+      "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
   },
@@ -48345,7 +52409,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800032,
+      "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
   },
@@ -48408,7 +52472,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800052,
+      "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
   },
@@ -48471,7 +52535,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800004,
+      "updatedAt": 1797292800104,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_toes-to-bar",
+    "explainer": {
+      "summary": "Raising your toes all the way to the bar while hanging, a hard full-abs move.",
+      "steps": [
+        "Hang from the bar.",
+        "Press down through straight arms.",
+        "Raise your toes to touch the bar.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Press bar down",
+        "Curl the pelvis",
+        "No big swing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Swinging wildly",
+          "fix": "Pause at the bottom."
+        },
+        {
+          "mistake": "Bending the knees a lot",
+          "fix": "Raise as high as you can with straight legs."
+        }
+      ],
+      "breathing": "Exhale as you raise, inhale as you lower.",
+      "tempo": "1-0-2",
+      "regressionId": "ex_hanging-leg-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hanging",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Toes to bar",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -48533,7 +52656,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800062,
+      "updatedAt": 1797292800162,
       "updatedBy": "admin"
     }
   },
@@ -48597,7 +52720,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800080,
+      "updatedAt": 1797292800180,
       "updatedBy": "admin"
     }
   },
@@ -48660,7 +52783,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800034,
+      "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
   },
@@ -48722,7 +52845,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800034,
+      "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
   },
@@ -48784,7 +52907,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800082,
+      "updatedAt": 1797292800182,
       "updatedBy": "admin"
     }
   },
@@ -48848,7 +52971,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800082,
+      "updatedAt": 1797292800182,
       "updatedBy": "admin"
     }
   },
@@ -48910,7 +53033,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800083,
+      "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
   },
@@ -48974,7 +53097,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800083,
+      "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
   },
@@ -49038,7 +53161,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800082,
+      "updatedAt": 1797292800182,
       "updatedBy": "admin"
     }
   },
@@ -49102,7 +53225,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800082,
+      "updatedAt": 1797292800182,
       "updatedBy": "admin"
     }
   },
@@ -49166,7 +53289,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800083,
+      "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
   },
@@ -49231,7 +53354,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800084,
+      "updatedAt": 1797292800184,
       "updatedBy": "admin"
     }
   },
@@ -49295,7 +53418,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800083,
+      "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
   },
@@ -49360,7 +53483,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800084,
+      "updatedAt": 1797292800184,
       "updatedBy": "admin"
     }
   },
@@ -49423,7 +53546,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800083,
+      "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
   },
@@ -49486,7 +53609,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800083,
+      "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
   },
@@ -49550,7 +53673,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800084,
+      "updatedAt": 1797292800184,
       "updatedBy": "admin"
     }
   },
@@ -49613,7 +53736,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800083,
+      "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
   },
@@ -49676,7 +53799,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800082,
+      "updatedAt": 1797292800182,
       "updatedBy": "admin"
     }
   },
@@ -49741,7 +53864,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800082,
+      "updatedAt": 1797292800182,
       "updatedBy": "admin"
     }
   },
@@ -49806,7 +53929,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800082,
+      "updatedAt": 1797292800182,
       "updatedBy": "admin"
     }
   },
@@ -49869,7 +53992,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800083,
+      "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
   },
@@ -49933,7 +54056,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800084,
+      "updatedAt": 1797292800184,
       "updatedBy": "admin"
     }
   },
@@ -49997,7 +54120,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800084,
+      "updatedAt": 1797292800184,
       "updatedBy": "admin"
     }
   },
@@ -50060,7 +54183,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800082,
+      "updatedAt": 1797292800182,
       "updatedBy": "admin"
     }
   },
@@ -50123,7 +54246,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800084,
+      "updatedAt": 1797292800184,
       "updatedBy": "admin"
     }
   },
@@ -50186,7 +54309,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800084,
+      "updatedAt": 1797292800184,
       "updatedBy": "admin"
     }
   },
@@ -50250,7 +54373,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800019,
+      "updatedAt": 1797292800119,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_tuck-planche",
+    "explainer": {
+      "summary": "Balancing on straight arms with knees tucked and feet off the floor, an advanced shoulder hold.",
+      "steps": [
+        "Squat with hands by your hips, fingers out.",
+        "Lean your shoulders forward past your hands.",
+        "Lift your feet, knees tucked.",
+        "Hold with straight arms."
+      ],
+      "cues": [
+        "Arms straight",
+        "Spread shoulder blades",
+        "Lean forward"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the elbows",
+          "fix": "Keep them locked."
+        },
+        {
+          "mistake": "Not leaning enough",
+          "fix": "Shift your shoulders further forward."
+        }
+      ],
+      "breathing": "Breathe steadily throughout the hold.",
+      "safetyNote": "Build up slowly; stop if your wrists or elbows hurt.",
+      "regressionId": "ex_pseudo-planche-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands by hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lean forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Feet lift, hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -50313,7 +54495,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800004,
+      "updatedAt": 1797292800104,
       "updatedBy": "admin"
     }
   },
@@ -50376,7 +54558,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800042,
+      "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
   },
@@ -50439,7 +54621,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800052,
+      "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
   },
@@ -50501,7 +54683,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800008,
+      "updatedAt": 1797292800108,
       "updatedBy": "admin"
     }
   },
@@ -50566,7 +54748,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800041,
+      "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
   },
@@ -50629,7 +54811,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800047,
+      "updatedAt": 1797292800147,
       "updatedBy": "admin"
     }
   },
@@ -50692,7 +54874,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800047,
+      "updatedAt": 1797292800147,
       "updatedBy": "admin"
     }
   },
@@ -50756,7 +54938,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800005,
+      "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
   },
@@ -50820,7 +55002,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800061,
+      "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
   },
@@ -50884,7 +55066,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800014,
+      "updatedAt": 1797292800114,
       "updatedBy": "admin"
     }
   },
@@ -50947,7 +55129,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800047,
+      "updatedAt": 1797292800147,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_wall-angels",
+    "explainer": {
+      "summary": "Sliding your arms up and down a wall with your back flat, improving shoulder and upper back mobility.",
+      "steps": [
+        "Stand with your back flat against a wall.",
+        "Place your arms on the wall in a W.",
+        "Slide them up overhead.",
+        "Slide them back down."
+      ],
+      "cues": [
+        "Back on wall",
+        "Arms touch wall",
+        "Slow slides"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching off the wall",
+          "fix": "Tuck your ribs down."
+        },
+        {
+          "mistake": "Arms leave the wall",
+          "fix": "Slide only as high as they stay on."
+        }
+      ],
+      "breathing": "Inhale as you slide up, exhale as you slide down.",
+      "regressionId": "ex_floor-angels",
+      "progressionId": "ex_prone-y-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Back on wall, arms in W",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Arms slide up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Slide down",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -51011,7 +55252,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800056,
+      "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
   },
@@ -51075,7 +55316,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800057,
+      "updatedAt": 1797292800157,
       "updatedBy": "admin"
     }
   },
@@ -51137,7 +55378,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800019,
+      "updatedAt": 1797292800119,
       "updatedBy": "admin"
     }
   },
@@ -51201,7 +55442,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800026,
+      "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
   },
@@ -51236,6 +55477,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Slow breaths; sink a little deeper on each breath out.",
       "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "progressionId": "ex_kneeling-shoulder-opener",
       "diagramFrames": [
         {
           "source": {
@@ -51263,7 +55505,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800033,
+      "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
   },
@@ -51297,6 +55539,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe steadily throughout the hold.",
+      "regressionId": "ex_wall-push-up",
       "progressionId": "ex_bottom-push-up-hold",
       "diagramFrames": [
         {
@@ -51325,7 +55568,67 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800064,
+      "updatedAt": 1797292800164,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_wall-push-up",
+    "explainer": {
+      "summary": "A push-up against a wall, the easiest way to start building push-up strength.",
+      "steps": [
+        "Stand facing a wall, an arm’s length away.",
+        "Place your hands at chest height.",
+        "Lower your chest towards the wall.",
+        "Push back."
+      ],
+      "cues": [
+        "Body straight",
+        "Elbows at 45°",
+        "Full range"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips bend",
+          "fix": "Keep your body straight."
+        },
+        {
+          "mistake": "Standing too close",
+          "fix": "Step back a little."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you push.",
+      "tempo": "2-0-1",
+      "regressionId": "ex_wall-press-hold",
+      "progressionId": "ex_incline-push-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands on wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest to wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -51387,7 +55690,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800061,
+      "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
   },
@@ -51450,7 +55753,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800026,
+      "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
   },
@@ -51514,7 +55817,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800057,
+      "updatedAt": 1797292800157,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_wall-supported-single-leg-balance",
+    "explainer": {
+      "summary": "Standing on one leg with fingertips on a wall, an easy start to balance training.",
+      "steps": [
+        "Stand beside a wall.",
+        "Rest your fingertips on it.",
+        "Lift one foot.",
+        "Hold, then switch legs."
+      ],
+      "cues": [
+        "Light fingertips",
+        "Tall posture",
+        "Soft standing knee"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning on the wall",
+          "fix": "Use fingertips only."
+        },
+        {
+          "mistake": "Locking the knee",
+          "fix": "Keep a soft bend."
+        }
+      ],
+      "breathing": "Breathe slowly throughout.",
+      "progressionId": "ex_single-leg-balance-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Fingertips on wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lift one foot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -51549,6 +55910,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Short, steady breaths.",
       "safetyNote": "Walk down slowly; stop if your wrists or shoulders hurt.",
+      "regressionId": "ex_pike-hold",
       "progressionId": "ex_handstand-hold",
       "diagramFrames": [
         {
@@ -51577,7 +55939,126 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800034,
+      "updatedAt": 1797292800134,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_weighted-back-extension",
+    "explainer": {
+      "summary": "A back extension holding a plate at your chest, building the lower back and glutes.",
+      "steps": [
+        "Set the pad just below your hips.",
+        "Hold a plate at your chest.",
+        "Lower your torso towards the floor.",
+        "Raise until your body is straight."
+      ],
+      "cues": [
+        "Move from hips",
+        "Plate close",
+        "Squeeze glutes"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Over-arching at the top",
+          "fix": "Stop at a straight line."
+        },
+        {
+          "mistake": "Swinging up",
+          "fix": "Rise on a count of 2."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you rise.",
+      "tempo": "2-1-2",
+      "regressionId": "ex_back-extension",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hips on pad, plate held",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lower",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Rise to straight",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_weighted-chest-dip",
+    "explainer": {
+      "summary": "A chest dip with extra weight from a belt or vest, building chest and triceps.",
+      "steps": [
+        "Attach weight with a dip belt or vest.",
+        "Support yourself on the bars.",
+        "Lean forward and lower until shoulders pass elbows.",
+        "Press back up."
+      ],
+      "cues": [
+        "Lean forward",
+        "Shoulders down",
+        "Weight still"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Weight swings",
+          "fix": "Move slowly."
+        },
+        {
+          "mistake": "Going too deep",
+          "fix": "Stop if your shoulders ache."
+        }
+      ],
+      "breathing": "Inhale as you lower, exhale as you press.",
+      "tempo": "2-0-1",
+      "safetyNote": "Add weight only once you can do 10 clean bodyweight dips.",
+      "regressionId": "ex_chest-dip",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "On bars, weighted",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lean and lower",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -51641,7 +56122,67 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800005,
+      "updatedAt": 1797292800105,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_weighted-frog-pump",
+    "explainer": {
+      "summary": "A frog pump with a dumbbell on your hips, building the glutes.",
+      "steps": [
+        "Lie on your back, soles together, knees open.",
+        "Rest a dumbbell on your hips.",
+        "Drive your hips up.",
+        "Lower slowly."
+      ],
+      "cues": [
+        "Soles together",
+        "Squeeze glutes",
+        "Hold the weight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Arching the back",
+          "fix": "Tuck your ribs down."
+        },
+        {
+          "mistake": "Knees close in",
+          "fix": "Let them fall open."
+        }
+      ],
+      "breathing": "Exhale as you lift, inhale as you lower.",
+      "tempo": "1-1-1",
+      "regressionId": "ex_frog-pump",
+      "progressionId": "ex_barbell-hip-thrust",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Soles together, weight on hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips lift",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -51705,7 +56246,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800017,
+      "updatedAt": 1797292800117,
       "updatedBy": "admin"
     }
   },
@@ -51768,7 +56309,126 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800077,
+      "updatedAt": 1797292800177,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_weighted-pull-up",
+    "explainer": {
+      "summary": "A pull-up with extra weight from a belt or vest, building back strength.",
+      "steps": [
+        "Attach weight with a dip belt or vest.",
+        "Hang with an overhand grip.",
+        "Pull your chest towards the bar.",
+        "Lower to a full hang."
+      ],
+      "cues": [
+        "Shoulders down first",
+        "Weight still",
+        "Full range"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Kipping",
+          "fix": "Keep your legs still."
+        },
+        {
+          "mistake": "Half reps",
+          "fix": "Lower to a full hang."
+        }
+      ],
+      "breathing": "Exhale as you pull, inhale as you lower.",
+      "tempo": "2-0-1",
+      "safetyNote": "Add weight only once you can do 8 clean pull-ups.",
+      "regressionId": "ex_pull-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hanging, weighted",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest to bar",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower to hang",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_weighted-single-leg-calf-raise",
+    "explainer": {
+      "summary": "A single-leg calf raise on a step holding a dumbbell, building calf strength.",
+      "steps": [
+        "Stand on one foot on a step.",
+        "Hold a dumbbell on the same side, other hand on support.",
+        "Let your heel drop, then rise onto your toes.",
+        "Lower slowly; switch after the set."
+      ],
+      "cues": [
+        "Full range",
+        "Slow down",
+        "Weight over big toe"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bouncing",
+          "fix": "Pause at the bottom."
+        },
+        {
+          "mistake": "Half reps",
+          "fix": "Go fully up and down."
+        }
+      ],
+      "breathing": "Exhale as you rise, inhale as you lower.",
+      "tempo": "2-1-1",
+      "regressionId": "ex_single-leg-calf-raise",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "One foot on step",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Rise onto toes",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -51832,7 +56492,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800072,
+      "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
   },
@@ -51896,7 +56556,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800017,
+      "updatedAt": 1797292800117,
       "updatedBy": "admin"
     }
   },
@@ -51961,7 +56621,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800017,
+      "updatedAt": 1797292800117,
       "updatedBy": "admin"
     }
   },
@@ -52026,7 +56686,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800001,
+      "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
   },
@@ -52090,7 +56750,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800012,
+      "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
   },
@@ -52153,7 +56813,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800012,
+      "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
   },
@@ -52217,7 +56877,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800014,
+      "updatedAt": 1797292800114,
       "updatedBy": "admin"
     }
   },
@@ -52281,7 +56941,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800061,
+      "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
   },
@@ -52315,6 +56975,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Exhale as you bring the legs back to the middle.",
+      "regressionId": "ex_bent-knee-windshield-wipers",
       "progressionId": "ex_figure-4-windshield-wipers",
       "diagramFrames": [
         {
@@ -52343,7 +57004,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800005,
+      "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
   },
@@ -52406,7 +57067,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800023,
+      "updatedAt": 1797292800123,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_wrist-circles",
+    "explainer": {
+      "summary": "Circling your wrists slowly both ways, a quick wrist warm-up.",
+      "steps": [
+        "Hold your arms in front, fists loose.",
+        "Circle your wrists slowly.",
+        "Make the circles as big as you can.",
+        "Reverse halfway."
+      ],
+      "cues": [
+        "Forearms still",
+        "Big circles",
+        "Slow and steady"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Moving the forearms",
+          "fix": "Keep them still."
+        },
+        {
+          "mistake": "Rushing",
+          "fix": "Slow down."
+        }
+      ],
+      "breathing": "Breathe steadily throughout.",
+      "progressionId": "ex_seated-wrist-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Arms forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Wrists circle",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Reverse",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
   },
@@ -52469,7 +57188,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800072,
+      "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
   },
@@ -52504,6 +57223,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Breathe slowly throughout.",
       "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_wrist-circles",
       "progressionId": "ex_seated-wrist-stretch",
       "diagramFrames": [
         {
@@ -52532,7 +57252,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800064,
+      "updatedAt": 1797292800164,
       "updatedBy": "admin"
     }
   },
@@ -52567,6 +57287,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Breathe slowly throughout.",
       "safetyNote": "Ease into a mild stretch; never bounce or push into pain.",
+      "regressionId": "ex_wrist-circles",
       "progressionId": "ex_seated-wrist-stretch",
       "diagramFrames": [
         {
@@ -52595,7 +57316,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800064,
+      "updatedAt": 1797292800164,
       "updatedBy": "admin"
     }
   }
