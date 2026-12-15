@@ -9,6 +9,7 @@ import { Stepper } from '../../ui/Stepper';
 import { RingClock, formatClock } from './RingClock';
 import { t } from '../../i18n/en';
 import { InfoButton } from '../explainer/InfoButton';
+import { useExplainer } from '../../data/explainers';
 
 export interface PlayerActions {
   togglePause: () => void;
@@ -72,6 +73,8 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
   const restLink = isRest && p.kind !== 'getReady';
   const shown = preview && p.nextWorkPhaseIndex !== undefined ? timeline.phases[p.nextWorkPhaseIndex] : p;
   const ex = shown?.exerciseId ? exMap.get(shown.exerciseId) : undefined;
+  /** Cue line follows the explainer (shipped or admin-edited text), falling back to the exercise record. */
+  const cues = useExplainer(ex)?.cues ?? ex?.formCues ?? [];
   const block = circuit.blocks[shown?.blockIndex ?? p.blockIndex];
   const cx = block?.exercises.find((x) => x.id === shown?.circuitExerciseId);
   const rem = remainingMs(timeline, state, now);
@@ -138,7 +141,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
             <div className={`w-full text-center font-black leading-tight ${picture === 'none' ? 'text-[clamp(40px,12vw,64px)]' : 'text-[clamp(28px,8vw,44px)]'}`}>{ex?.name}</div>
             <div className="text-xl font-semibold text-muted">{doseText}{kgText}</div>
             {lastText && <div className="text-[17px] font-semibold text-rest">{t.history.lastTime(lastText)}</div>}
-            {!isRest && ex?.formCues[0] && <div className="mt-1 text-center text-[17px] text-muted">{ex.formCues.slice(0, 2).join(' · ')}</div>}
+            {!isRest && cues[0] && <div className="mt-1 text-center text-[17px] text-muted">{cues.slice(0, 2).join(' · ')}</div>}
             {!isRest && cx?.notes && <div className="text-center text-[15px] text-ready">{cx.notes}</div>}
             {restLink && ex && (
               <button onClick={(e) => { e.stopPropagation(); actions.openInfo(ex.id); }}
