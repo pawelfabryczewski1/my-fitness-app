@@ -1,4 +1,5 @@
 // Domain model for My Fitness App.
+import type { CoachProfile } from './coach/types';
 // Pure TypeScript: no React, no Dexie. See DECISIONS.md D4, D8.
 
 // ---------- shared ----------
@@ -325,6 +326,8 @@ export interface Settings {
   calendar?: CalendarSettings;
   /** Phone calendar feed and push reminders; missing = off. */
   calendarSync?: CalendarSync;
+  /** AI coach profile (goals, availability, safety screen). Missing = not set up yet. */
+  coach?: CoachProfile;
 }
 
 // ---------- journeys ----------

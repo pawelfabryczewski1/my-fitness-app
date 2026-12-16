@@ -1,9 +1,11 @@
 // Every user-facing string lives here so Polish (pl.ts) can be added later.
 import { calendarEn } from './calendar.en';
+import { coachEn } from './coach.en';
 export const en = {
   appName: 'LevelApp',
-  tabs: { workouts: 'Workouts', calendar: 'Calendar', journeys: 'Journeys', library: 'Library', history: 'History', settings: 'Settings' },
+  tabs: { workouts: 'Workouts', calendar: 'Calendar', journeys: 'Journeys', library: 'Library', history: 'History', settings: 'Settings', coach: 'Coach' },
   calendar: calendarEn,
+  coach: coachEn,
   library: {
     title: 'Library',
     searchPlaceholder: 'Search, e.g. rdl, kb swing, #pushups',

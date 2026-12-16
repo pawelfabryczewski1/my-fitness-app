@@ -1,8 +1,12 @@
-name: Deploy calendar sync to Supabase
+name: Deploy calendar sync and coach to Supabase
 
 # Needs (Settings → Secrets and variables → Actions):
 #   secret   SUPABASE_ACCESS_TOKEN  (supabase.com → Account → Access tokens)
 #   variable SUPABASE_PROJECT_REF   (the id in your project's URL: https://<ref>.supabase.co)
+# Optional, for the AI coach chat (docs/SETUP-coach.md):
+#   secret   GEMINI_API_KEY         (aistudio.google.com → Get API key; free tier)
+#   secret   COACH_ACCESS_CODE      (a word you type once in the app; stops strangers using your quota)
+#   variable GEMINI_MODEL           (default gemini-3.5-flash)
 # See docs/SETUP-calendar-sync.md.
 
 on:
@@ -81,8 +85,25 @@ jobs:
             rm /tmp/vapid.env
           fi
 
+      # The coach's Gemini key and limits. Skipped when GEMINI_API_KEY isn't set.
+      - name: Set coach secrets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COACH_ACCESS_CODE: ${{ secrets.COACH_ACCESS_CODE }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          COACH_DAILY_LIMIT: ${{ vars.COACH_DAILY_LIMIT }}
+          COACH_GLOBAL_DAILY_LIMIT: ${{ vars.COACH_GLOBAL_DAILY_LIMIT }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "No GEMINI_API_KEY secret: coach chat stays off"; exit 0; fi
+          ARGS=("GEMINI_API_KEY=$GEMINI_API_KEY")
+          [ -n "$COACH_ACCESS_CODE" ] && ARGS+=("COACH_ACCESS_CODE=$COACH_ACCESS_CODE")
+          [ -n "$GEMINI_MODEL" ] && ARGS+=("GEMINI_MODEL=$GEMINI_MODEL")
+          [ -n "$COACH_DAILY_LIMIT" ] && ARGS+=("COACH_DAILY_LIMIT=$COACH_DAILY_LIMIT")
+          [ -n "$COACH_GLOBAL_DAILY_LIMIT" ] && ARGS+=("COACH_GLOBAL_DAILY_LIMIT=$COACH_GLOBAL_DAILY_LIMIT")
+          supabase secrets set --project-ref "$REF" "${ARGS[@]}"
+
       - name: Deploy Edge Functions
         run: |
-          for fn in calendar-sync calendar-feed send-reminders; do
+          for fn in calendar-sync calendar-feed send-reminders coach; do
             supabase functions deploy "$fn" --project-ref "$REF" --no-verify-jwt
           done

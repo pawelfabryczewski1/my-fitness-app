@@ -21,6 +21,7 @@ import { ExplainerHost } from '../features/explainer/ExplainerPanel';
 import { ExplainerEditorPage } from '../features/explainer/ExplainerEditorPage';
 import { CalendarPage } from '../features/calendar/CalendarPage';
 import { ScheduleHost } from '../features/calendar/ScheduleSheet';
+import { CoachPage } from '../features/coach/CoachPage';
 
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
@@ -28,6 +29,7 @@ const TABS = [
   { to: '/workouts', label: t.tabs.workouts, icon: '▶' },
   { to: '/calendar', label: t.tabs.calendar, icon: '▦' },
   { to: '/journeys', label: t.tabs.journeys, icon: '◎' },
+  { to: '/coach', label: t.tabs.coach, icon: '✦' },
   { to: '/library', label: t.tabs.library, icon: '☰' },
   { to: '/history', label: t.tabs.history, icon: '◷' },
   { to: '/settings', label: t.tabs.settings, icon: '⚙' },
@@ -61,17 +63,18 @@ export function App() {
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/history/:id" element={<HistoryDetailPage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/coach" element={<CoachPage />} />
           {RigGallery && <Route path="/dev/rig" element={<Suspense><RigGallery /></Suspense>} />}
           <Route path="*" element={<Navigate to="/library" replace />} />
         </Routes>
       </main>
       {!inPlayer && <UpdateBanner />}
-      {!inPlayer && <nav className="pb-safe grid grid-cols-6 border-t border-line bg-surface">
+      {!inPlayer && <nav className="pb-safe grid grid-cols-7 border-t border-line bg-surface">
         {TABS.map((tab) => (
           <NavLink
             key={tab.to}
             to={tab.to}
-            className={({ isActive }) => `flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium ${isActive ? 'text-accent' : 'text-muted'}`}
+            className={({ isActive }) => `flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${isActive ? 'text-accent' : 'text-muted'}`}
           >
             <span className="text-xl leading-none" aria-hidden>{tab.icon}</span>
             {tab.label}
