@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react';
 import { scheduleRepo } from '../../data/scheduleRepo';
-import { programmeOf } from '../../domain/journey/programmes';
-import { perWeekOnDate } from '../../domain/journey/programme';
 import { backToBack, planJourney, trainingDays, weeklySequence } from '../../domain/calendar/schedule';
 import { regionLabel, workoutRegions } from '../../domain/calendar/regions';
 import { isTime } from '../../domain/calendar/time';
@@ -37,9 +35,7 @@ function PlanForm({ j, onClose, onDone, data }: { j: Journey; onClose: () => voi
   const plan: JourneyPlan = { startDate: startDate || data?.today || '', daysPerWeek: days, weekdays, startTime: anytime ? undefined : time, weeks };
   const preview = useMemo(() => {
     if (!data || !plan.startDate) return [];
-    const p = programmeOf(j);
-    const perWeekOn = p ? perWeekOnDate(p, j, j.workoutIds.flatMap((id) => data.circuits.get(id) ?? [])) : undefined;
-    return planJourney({ journey: j, plan, durationOf: () => 30, liveIds, timeZone: data.cal.timeZone, reminderOffsets: [], perWeekOn });
+    return planJourney({ journey: j, plan, durationOf: () => 30, liveIds, timeZone: data.cal.timeZone, reminderOffsets: [] });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, j, liveIds, plan.startDate, days, weekdays.join(), anytime, time, weeks]);
   const warnings = useMemo(() => {

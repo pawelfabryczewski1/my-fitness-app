@@ -1,10 +1,10 @@
 import type { BlockSpec, TemplateDef } from './templates';
-import type { Programme, ProgrammeLevel } from '../journey/programme';
 
 /**
  * "Road to a Stronger Goal Kick" (D104): general physical preparation for a goalkeeper's kick.
  * Strength, power, core, mobility and single-leg stability only: no ball work or football drills.
- * Five workouts (slots) step up over four levels; the level-1 versions are the ready-made workouts.
+ * Five ready-made workouts at Level 1. Levels 2–4 are written into each workout's description and
+ * each exercise's note (Pawel chose no new screens), so the progression is followed by hand.
  */
 export const GK_FOLDER = 'Road to a Stronger Goal Kick';
 export const GK = { lower: 'gk-lower-strength', power: 'gk-explosive-power', core: 'gk-core-rotation', mobility: 'gk-hip-mobility', stability: 'gk-stability' } as const;
@@ -46,7 +46,7 @@ const TAGS: Record<Slot, string[]> = {
   [GK.lower]: ['Strength'], [GK.power]: ['Power'], [GK.core]: ['Core'], [GK.mobility]: ['Mobility'], [GK.stability]: ['Balance', 'Strength'],
 };
 const SUMMARIES: Record<Slot, string[]> = {
-  [GK.lower]: ['Light loads, 3 s lowering, 2–3 sets', 'Heavier, 3–4 sets of 8', 'Heavy sets of 6, more rest', 'Heavy lift + jump contrast pairs'],
+  [GK.lower]: ['Light loads, 3 s lowering, 2–3 sets', 'Heavier, 3–4 sets of 8', 'Heavy sets of 6, more rest', 'Heavy sets of 5, each lift paired with a jump 20 s later: goblet squat + 3 jump squats, split squat + 3 lateral bounds, RDL + 2 broad jumps'],
   [GK.power]: ['Landing school, small jumps you stick', 'More jumps, still sticking landings', 'Full-effort jumps, full rest', 'Max effort, fewer reps, full rest'],
   [GK.core]: ['Core activation circuit, 3 rounds', 'Longer holds, more reps', 'Fast throws and chops, rotational power', 'Heavier ball and cable, 45 s planks'],
   [GK.mobility]: ['3 rounds, 40 s / 20 s, gentle range', '3 rounds, 45 s / 15 s, bigger range', '3 rounds with 2 s end-range pauses', '3 rounds, loaded Cossacks, full range'],
@@ -112,64 +112,58 @@ function blocks(slot: Slot, L: number): { blocks: BlockSpec[]; restBetweenBlocks
   }
 }
 
-export function goalKickWorkout(templateKey: string, level: number): TemplateDef {
+/** One level's version of a workout (used to write the level plan into the Level-1 workout). */
+export function goalKickLevel(templateKey: string, level: number): TemplateDef {
   const slot = templateKey as Slot;
   const L = Math.min(4, Math.max(1, Math.round(level)));
   const b = blocks(slot, L);
   return {
     key: templateKey, name: SLOT_NAMES[slot], tags: TAGS[slot], folder: GK_FOLDER, getReadySec: 20,
-    summary: `${LEVEL_NAMES[L - 1]} · ${SUMMARIES[slot][L - 1]}`,
-    restBetweenBlocksSec: b.restBetweenBlocksSec,
-    blocks: b.blocks.map((s) => (s.kind ? s : { ...s, name: `L${L} · ${s.name}` })),
+    summary: SUMMARIES[slot][L - 1], restBetweenBlocksSec: b.restBetweenBlocksSec, blocks: b.blocks,
   };
 }
 
-const LEVELS: ProgrammeLevel[] = [
-  { n: 1, name: LEVEL_NAMES[0], fromWeek: 1, toWeek: 2,
-    focus: ['Basic lower-body strength', 'Core activation', 'Hip mobility', 'Balance', 'Controlled movement patterns'],
-    perWeek: { [GK.lower]: 1, [GK.stability]: 1, [GK.core]: 1, [GK.mobility]: 1, [GK.power]: 0 } },
-  { n: 2, name: LEVEL_NAMES[1], fromWeek: 3, toWeek: 4,
-    focus: ['Progressive lower-body resistance', 'Unilateral strength', 'Posterior chain', 'Better core stability'],
-    perWeek: { [GK.lower]: 1, [GK.stability]: 1, [GK.core]: 1, [GK.mobility]: 1, [GK.power]: 0 } },
-  { n: 3, name: LEVEL_NAMES[2], fromWeek: 5, toWeek: 6,
-    focus: ['Plyometrics', 'Explosive leg movements', 'Rotational power', 'Dynamic stability'],
-    perWeek: { [GK.power]: 1, [GK.stability]: 1, [GK.core]: 1, [GK.mobility]: 1, [GK.lower]: 0 } },
-  { n: 4, name: LEVEL_NAMES[3], fromWeek: 7, toWeek: 8,
-    focus: ['Strength + explosiveness combined', 'Keep the mobility', 'Unilateral control', 'Repeatable, high-quality movement'],
-    perWeek: { [GK.lower]: 1, [GK.power]: 1, [GK.core]: 1, [GK.mobility]: 1, [GK.stability]: 0 } },
+export const LEVELS = [
+  { n: 1, name: LEVEL_NAMES[0], weeks: '1–2', focus: 'basic lower-body strength, core activation, hip mobility, balance and controlled movement' },
+  { n: 2, name: LEVEL_NAMES[1], weeks: '3–4', focus: 'heavier lower-body work, single-leg strength, posterior chain and core stability' },
+  { n: 3, name: LEVEL_NAMES[2], weeks: '5–6', focus: 'plyometrics, explosive leg work, rotational power and dynamic stability' },
+  { n: 4, name: LEVEL_NAMES[3], weeks: '7–8', focus: 'strength and explosiveness combined, mobility kept, single-leg control, repeatable quality' },
 ];
 
-export const GOAL_KICK_PROGRAMME: Programme = {
-  key: 'goal-kick',
-  weeks: 8,
-  slots: (Object.values(GK) as Slot[]).map((templateKey) => ({ templateKey, name: SLOT_NAMES[templateKey] })),
-  levels: LEVELS,
-  testWeeks: [0, 4, 8],
-  workout: goalKickWorkout,
-  tests: [
-    { key: 'broad-jump', name: 'Standing broad jump', measures: 'Explosive horizontal power', kind: 'number', unit: 'cm', exerciseId: 'ex_broad-jump',
-      how: 'Toes behind a line, jump forward with both feet and stick the landing. Measure to the back of the nearest heel. Best of 3, 60 s rest.' },
-    { key: 'sl-balance', name: 'Single-leg balance, eyes closed', measures: 'Stability', kind: 'number', unit: 's', sides: true, max: 60, exerciseId: 'ex_single-leg-balance-eyes-closed',
-      how: 'Barefoot, hands on hips, lift one foot and close your eyes. Stop the clock when the foot touches down, the standing foot moves or the hands leave the hips. Best of 2, max 60 s.' },
-    { key: 'sl-calf', name: 'Single-leg calf raises', measures: 'Ankle and calf endurance', kind: 'number', unit: 'reps', sides: true, exerciseId: 'ex_single-leg-calf-raise',
-      how: 'On a step, one hand on a wall for balance only. Full range, about 1 rep every 2 s, until you can no longer reach full height.' },
-    { key: 'side-plank', name: 'Side plank hold', measures: 'Lateral core endurance', kind: 'number', unit: 's', sides: true, exerciseId: 'ex_side-plank',
-      how: 'Forearm side plank, feet stacked. Stop when the hips drop or you lose the straight line.' },
-    { key: 'hip-aslr', name: 'Hip mobility: active straight-leg raise', measures: 'Hip flexion range with control', kind: 'number', unit: '°', sides: true, max: 120,
-      how: 'Lie on your back, legs straight. Lift one straight leg as high as you can while the other leg stays flat and both knees stay straight. Measure the angle of the raised leg with a phone level on the shin (90° = vertical).' },
-    { key: 'goblet-squat', name: 'Goblet squat: best set', measures: 'Lower-body strength', kind: 'load', unit: 'kg', exerciseId: 'ex_goblet-squat',
-      how: 'Heaviest set of 5–8 good reps. Compared by estimated 1-rep max.' },
-    { key: 'bulgarian-split-squat', name: 'Bulgarian split squat: best set', measures: 'Single-leg strength', kind: 'load', unit: 'kg', exerciseId: 'ex_bulgarian-split-squat',
-      how: 'Total dumbbell weight for 5–8 good reps on your weaker leg. Compared by estimated 1-rep max.' },
-    { key: 'rdl', name: 'Romanian deadlift: best set', measures: 'Posterior-chain strength', kind: 'load', unit: 'kg', exerciseId: 'ex_barbell-romanian-deadlift',
-      how: 'Heaviest set of 5–8 reps with a flat back. Compared by estimated 1-rep max.' },
-  ],
-  schedule: [
-    '4 sessions a week: 2 lower-body strength or power, 1 core, 1 mobility. Each session starts with its own warm-up.',
-    'Keep at least 48 hours between the two leg sessions, and never do jumps on legs that are still sore.',
-    'Match on Saturday? Legs on Monday (MD-5) and Wednesday (MD-3), core on Thursday (MD-2), mobility on Sunday (MD+1) or Friday (MD-1).',
-    'No heavy legs or jumps the day before or after a match. On a two-match week, keep core and mobility and do one leg session.',
-    'Team training counts as load: put the gym legs session on a light team day, not after the hardest one.',
-    'Stop any set when form slips. Add weight only when every rep looks like the first.',
-  ],
-};
+const dose = (b: BlockSpec, i: number) => { const it = b.items[i]; return `${b.rounds}×${it.mode === 'reps' ? it.reps : `${it.durationSec} s`}`; };
+
+/**
+ * The ready-made workout: Level 1 sets and reps, with "L2 … L3 … L4 …" on each exercise's note
+ * and the four levels in the description.
+ */
+export function goalKickWorkout(templateKey: string): TemplateDef {
+  const levels = [1, 2, 3, 4].map((L) => goalKickLevel(templateKey, L));
+  const main = (d: TemplateDef) => d.blocks.filter((b) => !b.kind);
+  const later = (id: string) => levels.slice(1).map((d, k) => {
+    for (const b of main(d)) { const i = b.items.findIndex((x) => x.id === id); if (i >= 0) return `L${k + 2} ${dose(b, i)}${b.items[i].notes ? ` (${b.items[i].notes})` : ''}`; }
+    return '';
+  }).filter(Boolean).join(' · ');
+  const base = levels[0];
+  const blocksOut = base.blocks.map((b) => (b.kind ? b : { ...b, items: b.items.map((it) => ({ ...it, notes: [it.notes, later(it.id)].filter(Boolean).join(' → ') })) }));
+  const description = LEVELS.map((l, i) => `Level ${l.n} · ${l.name} (weeks ${l.weeks}): ${levels[i].summary}.`).join('\n')
+    + '\nThe workout is set up for Level 1. At each new level, change the sets and reps to the "L2 / L3 / L4" values in each exercise\'s note.';
+  return { ...base, summary: `${SUMMARIES[templateKey as Slot][0]} · 4 levels in the description`, description, blocks: blocksOut };
+}
+
+/** Physical tests: before the first session and at the end of weeks 4 and 8 (written into the journey, not tracked). */
+export const GOAL_KICK_TESTS = [
+  'standing broad jump (cm, best of 3)',
+  'single-leg balance with eyes closed (s, each leg, max 60)',
+  'single-leg calf raises to failure (reps, each leg)',
+  'side plank hold (s, each side)',
+  'hip mobility: active straight-leg raise (degrees, each leg)',
+  'best set of goblet squat, Bulgarian split squat and Romanian deadlift (kg × reps)',
+];
+
+export const GOAL_KICK_OBJECTIVE = [
+  'The physical engine behind a powerful kick: leg strength, explosive power, rotational core, hip mobility and single-leg stability. Gym work only, no ball work.',
+  ...LEVELS.map((l) => `Level ${l.n} · ${l.name} (weeks ${l.weeks}): ${l.focus}.`),
+  'Weekly plan, 4 sessions: weeks 1–4 Lower Body, Stability, Core, Mobility. Week 5: set Explosive Power to 1× and Lower Body to 0×. Week 7: Lower Body back to 1×, Stability to 0×.',
+  'Match weeks: 48 h between the two leg sessions, no heavy legs or jumps the day before or after a match (match on Saturday: legs Monday and Wednesday, core Thursday, mobility Sunday or Friday).',
+  `Tests before the first session and at the end of weeks 4 and 8: ${GOAL_KICK_TESTS.join('; ')}. Write the results in the session notes.`,
+].join('\n');

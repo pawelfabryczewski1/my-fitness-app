@@ -19,8 +19,6 @@ import { useSchedule } from '../../data/hooks';
 import { exportIcs } from '../calendar/icsExport';
 import { calendarDefaults } from '../../domain/calendar/schedule';
 import { useSettings } from '../../data/hooks';
-import { programmeOf } from '../../domain/journey/programmes';
-import { ProgrammeSection } from './ProgrammeSection';
 
 function WorkoutRow({ j, c, exMap }: { j: Journey; c: Circuit; exMap: Map<string, Exercise> }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: c.id });
@@ -110,7 +108,7 @@ export function JourneyDetailPage() {
               <span className="rounded-md bg-surface-2 px-2 py-0.5">{t.journeys.status[j.status]}</span>
               {j.target && <span className="rounded-md bg-surface-2 px-2 py-0.5">{t.journeys.target}: {j.target.metric} {j.target.value}{j.target.unit ? ` ${j.target.unit}` : ''}</span>}
             </div>
-            {j.objective && <p className="mt-3 text-[17px]">{j.objective}</p>}
+            {j.objective && <p className="mt-3 whitespace-pre-line text-[17px]">{j.objective}</p>}
             {j.status === 'paused' && done.length === 0 && (
               <button onClick={async () => { await journeysRepo.setStatus(j.id, 'active'); setPlanning(true); }} className="mt-4 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.journeys.startJourney}</button>
             )}
@@ -137,8 +135,6 @@ export function JourneyDetailPage() {
             </dl>
           </div>
         </section>
-
-        {(() => { const prog = programmeOf(j); return prog ? <ProgrammeSection p={prog} j={j} sessions={sessions} workouts={workouts} /> : null; })()}
 
         <h2 className="mt-6 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.journeys.workouts}</h2>
         {workouts.length === 0 && <p className="mb-3 text-muted">{t.journeys.noWorkouts}</p>}

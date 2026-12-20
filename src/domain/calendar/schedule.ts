@@ -165,8 +165,6 @@ export interface PlanInput {
   liveIds?: Set<string>;
   timeZone: string;
   reminderOffsets: number[];
-  /** Levelled journeys (D104): weekly counts for the plan week starting on this date (YYYY-MM-DD). */
-  perWeekOn?: (weekStart: string) => Record<string, number>;
 }
 
 /**
@@ -176,10 +174,8 @@ export interface PlanInput {
 export function planJourney(p: PlanInput, now = Date.now()): ScheduledWorkout[] {
   const seq = weeklySequence(p.journey, p.liveIds);
   if (!seq.length) return [];
-  const weeks = Math.max(1, p.plan.weeks);
-  const order = p.perWeekOn
-    ? Array.from({ length: weeks }, (_, w) => weeklySequence({ workoutIds: p.journey.workoutIds, perWeek: { ...p.journey.perWeek, ...p.perWeekOn!(plusDays(p.plan.startDate, w * 7)) } }, p.liveIds)).flat()
-    : Array.from({ length: seq.length * weeks }, (_, i) => seq[i % seq.length]);
+  const total = seq.length * Math.max(1, p.plan.weeks);
+  const order = Array.from({ length: total }, (_, i) => seq[i % seq.length]);
   const dates = slotDates(p.plan, p.plan.startDate);
   return order.map((workoutId, i) => ({
     ...newEntry({ workoutId, journeyId: p.journey.id, date: dates.next().value as string, startTime: p.plan.startTime, durationMin: p.durationOf(workoutId), reminderOffsets: p.reminderOffsets, timeZone: p.timeZone }, now),

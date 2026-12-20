@@ -367,22 +367,6 @@ export interface Journey extends SyncMeta {
   templateKey?: string;
   /** Set by "Plan this journey". */
   plan?: JourneyPlan;
-  /** Levelled programme this journey follows (src/domain/journey/programme.ts), e.g. 'goal-kick'. */
-  programmeKey?: string;
-  /** Level whose workouts the journey's circuits currently hold. Missing = 1. */
-  level?: number;
-  /** Physical test results, one round per test week. */
-  assessments?: AssessmentRound[];
-}
-
-/** One round of a programme's physical tests. Keys: "test", "test:L"/"test:R", or "test:kg"/"test:reps". */
-export interface AssessmentRound {
-  /** Programme test week (0 = start). */
-  week: number;
-  /** YYYY-MM-DD the tests were done. */
-  date: string;
-  results: Record<string, number>;
-  note?: string;
 }
 
 // ---------- training calendar ----------

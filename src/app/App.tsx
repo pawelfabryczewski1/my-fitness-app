@@ -11,7 +11,6 @@ import { HistoryDetailPage } from '../features/history/HistoryDetailPage';
 import { JourneysPage } from '../features/journeys/JourneysPage';
 import { JourneyDetailPage } from '../features/journeys/JourneyDetailPage';
 import { JourneyEditorPage } from '../features/journeys/JourneyEditorPage';
-import { JourneyTestsPage } from '../features/journeys/JourneyTestsPage';
 import { lazy, Suspense, useEffect } from 'react';
 import { launchHandle } from './launch/prefs';
 import { t } from '../i18n/en';
@@ -56,7 +55,6 @@ export function App() {
           <Route path="/journeys/new" element={<JourneyEditorPage />} />
           <Route path="/journeys/:id" element={<JourneyDetailPage />} />
           <Route path="/journeys/:id/edit" element={<JourneyEditorPage />} />
-          <Route path="/journeys/:id/tests" element={<JourneyTestsPage />} />
           <Route path="/library" element={<LibraryPage />} />
           <Route path="/library/new" element={<ExerciseEditorPage />} />
           <Route path="/library/:id" element={<ExerciseDetailPage />} />

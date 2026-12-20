@@ -18,6 +18,8 @@ export interface TemplateDef {
   key: string;
   name: string;
   summary: string;
+  /** Saved as the workout's description. */
+  description?: string;
   tags: string[];
   restBetweenBlocksSec?: number;
   getReadySec?: number;
@@ -95,6 +97,7 @@ export function circuitFromTemplate(def: TemplateDef, lookup: (id: string) => Ex
   const c = createCircuit(def.name, now);
   let n = 0;
   c.templateKey = def.key;
+  if (def.description) c.description = def.description;
   c.tags = [...def.tags];
   if (def.restBetweenBlocksSec !== undefined) c.restBetweenBlocksSec = def.restBetweenBlocksSec;
   if (def.getReadySec !== undefined) c.getReadySec = def.getReadySec;

@@ -9,9 +9,6 @@ import { slugify } from './seed/exercises/build';
 import type { Journey, JourneyStatus } from '../domain/types';
 import { createJourney, duplicateJourney, addDays, daysBetween, type JourneyTemplate } from '../domain/journey/journey';
 import { TEMPLATES, circuitFromTemplate } from '../domain/templates/templates';
-import { PROGRAMMES, programmeOf } from '../domain/journey/programmes';
-import { perWeekByCircuit } from '../domain/journey/programme';
-import type { AssessmentRound } from '../domain/types';
 import { dayKey } from '../domain/history/stats';
 import { scheduleRepo } from './scheduleRepo';
 
@@ -234,33 +231,6 @@ export const journeysRepo = {
     await touch(id, { workoutIds: j.workoutIds.filter((c) => c !== circuitId), perWeek });
   },
   async reorder(id: string, workoutIds: string[]) { await touch(id, { workoutIds }); },
-  /**
-   * Programme journeys (D104): rewrites the journey's slot workouts with a level's version (same circuit ids,
-   * folders and history) and sets the weekly counts for that level.
-   */
-  async applyLevel(id: string, level: number, now = Date.now()) {
-    return db.transaction('rw', [db.journeys, db.circuits, db.exercises], async () => {
-      const j = await db.journeys.get(id);
-      const p = programmeOf(j);
-      if (!j || !p) return;
-      const exercises = new Map((await db.exercises.toArray()).map((e) => [e.id, e]));
-      const circuits = (await db.circuits.bulkGet(j.workoutIds)).filter((c): c is Circuit => !!c && !c.deletedAt);
-      for (const c of circuits) {
-        if (!c.templateKey || !p.slots.some((s) => s.templateKey === c.templateKey)) continue;
-        const fresh = circuitFromTemplate(p.workout(c.templateKey, level), (x) => exercises.get(x), now);
-        await db.circuits.put({ ...c, blocks: fresh.blocks, restBetweenBlocksSec: fresh.restBetweenBlocksSec, getReadySec: fresh.getReadySec, updatedAt: now });
-      }
-      await touch(id, { level, perWeek: { ...j.perWeek, ...perWeekByCircuit(p, level, circuits) } });
-    });
-  },
-  /** Saves one round of programme tests (replaces the round of that week). */
-  async saveAssessment(id: string, round: AssessmentRound) {
-    const j = await db.journeys.get(id);
-    if (!j) return;
-    const others = (j.assessments ?? []).filter((r) => r.week !== round.week);
-    const assessments = Object.keys(round.results).length ? [...others, round] : others;
-    await touch(id, { assessments: assessments.sort((a, b) => a.week - b.week) });
-  },
   async setPerWeek(id: string, circuitId: string, n: number) {
     const j = await db.journeys.get(id);
     if (j) await touch(id, { perWeek: { ...j.perWeek, [circuitId]: Math.max(0, Math.min(7, n)) } });
@@ -279,15 +249,12 @@ export const journeysRepo = {
       const exercises = new Map((await db.exercises.toArray()).map((e) => [e.id, e]));
       const ids: string[] = [];
       const perWeek: Record<string, number> = {};
-      // A programme journey gets its own copies of its workouts, since levelling up rewrites them.
-      const own = !!(tpl.programmeKey && PROGRAMMES[tpl.programmeKey]);
       for (const [i, w] of tpl.workouts.entries()) {
-        let c = own ? undefined : circuits.find((x) => x.templateKey === w.templateKey);
+        let c = circuits.find((x) => x.templateKey === w.templateKey);
         if (!c) {
           const def = TEMPLATES.find((d) => d.key === w.templateKey);
           if (!def) continue;
           c = circuitFromTemplate(def, (id) => exercises.get(id), now + i);
-          if (own) c.folderId = circuits.find((x) => x.templateKey === w.templateKey)?.folderId;
           await db.circuits.add(c);
           circuits.push(c);
         }
@@ -296,8 +263,7 @@ export const journeysRepo = {
       }
       const start = dayKey(now);
       const j = createJourney({ name: tpl.name, objective: tpl.objective, goal: tpl.goal, color: tpl.color, icon: tpl.icon, target: tpl.target,
-        startDate: start, endDate: addDays(start, tpl.weeks * 7 - 1), workoutIds: ids, perWeek, templateKey: tpl.key,
-        ...(own ? { programmeKey: tpl.programmeKey, level: 1 } : {}) }, now);
+        startDate: start, endDate: addDays(start, tpl.weeks * 7 - 1), workoutIds: ids, perWeek, templateKey: tpl.key }, now);
       await db.journeys.add(j);
       return j;
     });

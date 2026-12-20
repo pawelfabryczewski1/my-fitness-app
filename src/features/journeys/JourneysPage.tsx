@@ -83,7 +83,7 @@ export function JourneysPage() {
               <span className="mr-3 text-2xl" aria-hidden>{tpl.icon}</span>
               <span>
                 <span className="block font-semibold">{tpl.name}</span>
-                <span className="block text-sm text-muted">{tpl.objective}</span>
+                <span className="line-clamp-3 block text-sm text-muted">{tpl.objective}</span>
               </span>
             </SheetButton>
           ))}

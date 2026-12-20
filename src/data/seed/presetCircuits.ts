@@ -54,8 +54,7 @@ export async function ensurePresetCircuits(db: FitnessDB, now = Date.now()): Pro
       }
       const start = dayKey(now);
       await db.journeys.add(createJourney({ name: tpl.name, objective: tpl.objective, goal: tpl.goal, color: tpl.color, icon: tpl.icon, target: tpl.target,
-        startDate: start, endDate: addDays(start, tpl.weeks * 7 - 1), workoutIds: ids, perWeek, templateKey: tpl.key, status: 'paused',
-        ...(tpl.programmeKey ? { programmeKey: tpl.programmeKey, level: 1 } : {}) }, now + todoJourneys.length - i));
+        startDate: start, endDate: addDays(start, tpl.weeks * 7 - 1), workoutIds: ids, perWeek, templateKey: tpl.key, status: 'paused' }, now + todoJourneys.length - i));
       journeysDone.add(tpl.key);
     }
     // Add new workouts to ready-made journeys you already have (never re-adds one you removed later).

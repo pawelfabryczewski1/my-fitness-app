@@ -5,8 +5,6 @@ import {
 } from '../domain/calendar/schedule';
 import { dateIn } from '../domain/calendar/time';
 import { summarizeCircuit } from '../domain/summary/summary';
-import { programmeOf } from '../domain/journey/programmes';
-import { perWeekOnDate } from '../domain/journey/programme';
 
 export async function calendarSettings() {
   return calendarDefaults((await db.settings.get('settings'))?.calendar);
@@ -52,9 +50,7 @@ export const scheduleRepo = {
     const liveIds = new Set((await db.circuits.toArray()).filter((c) => !c.deletedAt && !c.isDraft).map((c) => c.id));
     const minutes = new Map<string, number>();
     for (const id of j.workoutIds) if (liveIds.has(id)) minutes.set(id, await workoutMinutes(id));
-    const p = programmeOf(j);
-    const perWeekOn = p ? perWeekOnDate(p, j, (await db.circuits.bulkGet(j.workoutIds)).filter((c): c is NonNullable<typeof c> => !!c)) : undefined;
-    const rows = planJourney({ journey: j, plan, durationOf: (id) => minutes.get(id) ?? 30, liveIds, timeZone: cs.timeZone, reminderOffsets: cs.defaultReminders, perWeekOn });
+    const rows = planJourney({ journey: j, plan, durationOf: (id) => minutes.get(id) ?? 30, liveIds, timeZone: cs.timeZone, reminderOffsets: cs.defaultReminders });
     const now = Date.now();
     await db.transaction('rw', [db.schedule, db.journeys], async () => {
       const old = live(await db.schedule.where('journeyId').equals(journeyId).toArray()).filter((e) => e.status === 'planned' && e.date >= plan.startDate);
