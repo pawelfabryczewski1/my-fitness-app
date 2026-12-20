@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { MediaPreferenceSettings } from '../media/MediaPreferenceSettings';
 import { useCategories, useEquipment, useExercises, useSettings } from '../../data/hooks';
 import { Collapsible } from '../../ui/Collapsible';
 import { AdminSection, MySuggestions } from './ExplainerSettings';
@@ -208,8 +209,9 @@ export function SettingsPage() {
       )}
 
       {settings && (
-        <Collapsible id="animations" title={t.settings.animations} summary={`${t.settings.picture[settings.workoutPicture ?? 'animated']} · ${settings.animationSpeed}x`}>
+        <Collapsible id="animations" title={t.settings.animations} summary={`${t.media.pref[settings.exerciseMedia ?? 'auto']} · ${t.settings.picture[settings.workoutPicture ?? 'animated']} · ${settings.animationSpeed}x`}>
         <div className="px-4">
+          <MediaPreferenceSettings settings={settings} />
           <div className="border-b border-line py-3">
             <div className="text-[17px]">{t.settings.workoutPicture}</div>
             <div className="mt-2 grid grid-cols-3 gap-2">

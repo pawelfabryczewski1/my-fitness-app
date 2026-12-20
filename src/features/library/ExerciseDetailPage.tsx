@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
+import { ExerciseVisual, useChosenKind } from '../media/ExerciseVisual';
+import { KIND_ICON } from '../media/MediaKindSwitch';
+import { useExerciseVisuals } from '../../data/exerciseMedia';
+import { availableKinds, type VisualKind } from '../../domain/media/exerciseMedia';
 import { useCircuits, useEquipment, useExercise } from '../../data/hooks';
 import { circuitsRepo, exercisesRepo } from '../../data/repositories';
 import { addOverrides, createBlock, createCircuitExercise } from '../../domain/circuit/factory';
@@ -32,6 +35,12 @@ export function ExerciseDetailPage() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const explainer = useExplainer(ex ?? undefined);
   const assetId = ex ? uploadedAssetId(ex) : undefined;
+  const visuals = useExerciseVisuals(id);
+  const kinds = availableKinds(visuals);
+  const chosen = useChosenKind(visuals);
+  const [tab, setTab] = useState<VisualKind>();
+  /** The tab you picked, else what your settings choose (video / illustration / animation). */
+  const shownKind = tab && kinds.includes(tab) ? tab : chosen;
   const license = useLiveQuery(async () => (assetId ? (await db.media.get(assetId))?.license : undefined), [assetId]);
 
   useEffect(() => {
@@ -62,22 +71,45 @@ export function ExerciseDetailPage() {
       </header>
 
       <div className="mx-4 rounded-3xl bg-surface p-4">
-        <button className="block w-full" onClick={() => setPaused((p) => !p)} aria-label={paused ? t.detail.play : t.detail.pause}>
-          <ExerciseAnimation exercise={ex} paused={paused} speed={speed} className="mx-auto aspect-square w-full max-w-80" />
-        </button>
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <button onClick={() => setPaused((p) => !p)} className="min-h-12 rounded-xl bg-surface-2 px-5 font-semibold">
-            {paused ? `▶ ${t.detail.play}` : `❚❚ ${t.detail.pause}`}
-          </button>
-          <div className="flex gap-1">
-            {SPEEDS.map((s) => (
-              <button key={s} onClick={() => setSpeed(s)} className={`min-h-12 min-w-14 rounded-xl font-semibold ${speed === s ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>
-                {s}x
+        {kinds.length > 1 && (
+          <div className="mb-3 grid gap-1 rounded-xl bg-bg p-1" style={{ gridTemplateColumns: `repeat(${kinds.length}, 1fr)` }} role="tablist" aria-label={t.media.available}>
+            {kinds.map((k) => (
+              <button key={k} role="tab" aria-selected={shownKind === k} onClick={() => setTab(k)}
+                className={`min-h-11 rounded-lg text-[15px] font-semibold ${shownKind === k ? 'bg-accent text-on-accent' : 'text-muted'}`}>
+                <span aria-hidden className="mr-1">{KIND_ICON[k]}</span>{t.media.kindShort[k]}
               </button>
             ))}
           </div>
+        )}
+        <button className="block w-full" onClick={() => setPaused((p) => !p)} aria-label={paused ? t.detail.play : t.detail.pause}>
+          {/* Video and illustration keep their own aspect ratio (16:9 here); the animation stays square. */}
+          <ExerciseVisual exercise={ex} kind={shownKind} paused={paused} speed={speed}
+            className={shownKind === 'animation' ? 'mx-auto aspect-square w-full max-w-80' : 'mx-auto aspect-video max-h-[60vh] w-full bg-white rounded-xl'} />
+        </button>
+        {shownKind !== 'illustration' && (
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <button onClick={() => setPaused((p) => !p)} className="min-h-12 rounded-xl bg-surface-2 px-5 font-semibold">
+              {paused ? `▶ ${t.detail.play}` : `❚❚ ${t.detail.pause}`}
+            </button>
+            {shownKind === 'animation' && (
+              <div className="flex gap-1">
+                {SPEEDS.map((s) => (
+                  <button key={s} onClick={() => setSpeed(s)} className={`min-h-12 min-w-14 rounded-xl font-semibold ${speed === s ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>
+                    {s}x
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        <p className="mt-2 text-center text-xs text-muted">{shownKind === 'animation' ? (license ? t.detail.uploadNote(t.editor.licenses[license.type]) : t.detail.rigNote) : t.media.detailNote[shownKind]}</p>
+        <div className="mt-2 flex justify-center gap-3 text-xs" aria-label={t.media.available}>
+          {(['video', 'illustration'] as const).map((k) => (
+            <span key={k} className={kinds.includes(k) ? 'text-done' : 'text-muted'}>
+              {kinds.includes(k) ? '●' : '○'} {kinds.includes(k) ? t.media.has(t.media.kindShort[k]) : t.media.missing(t.media.kindShort[k])}
+            </span>
+          ))}
         </div>
-        <p className="mt-2 text-center text-xs text-muted">{license ? t.detail.uploadNote(t.editor.licenses[license.type]) : t.detail.rigNote}</p>
       </div>
 
       <div className="px-4 pt-5">

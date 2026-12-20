@@ -23,6 +23,7 @@ import { CalendarPage } from '../features/calendar/CalendarPage';
 import { ScheduleHost } from '../features/calendar/ScheduleSheet';
 import { CoachPage } from '../features/coach/CoachPage';
 
+const MediaLibraryPage = lazy(() => import('../features/media/MediaLibraryPage').then((m) => ({ default: m.MediaLibraryPage })));
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
 const TABS = [
@@ -60,6 +61,7 @@ export function App() {
           <Route path="/library/:id/edit" element={<ExerciseEditorPage />} />
           <Route path="/library/:id/explainer" element={<ExplainerEditorPage mode="mine" />} />
           <Route path="/admin/explainers/:id" element={<ExplainerEditorPage mode="admin" />} />
+          <Route path="/admin/media" element={<Suspense><MediaLibraryPage /></Suspense>} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/history/:id" element={<HistoryDetailPage />} />
           <Route path="/settings" element={<SettingsPage />} />
