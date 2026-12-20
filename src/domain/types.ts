@@ -145,8 +145,16 @@ export interface ExplainerVideo {
   isRecommended: boolean;
 }
 
+/** Recommended dose, e.g. sets "3–4", reps "6–8 per leg", rest "90–120 s". */
+export interface ExplainerDosage { sets: string; reps: string; rest: string }
+
 export interface ExerciseExplainer {
   summary?: string;
+  /** What the exercise develops, e.g. "Single-leg strength for a stable plant leg". */
+  objective?: string;
+  /** Set-up before the first rep. */
+  startPosition?: string;
+  dosage?: ExplainerDosage;
   steps: string[];
   cues: string[];
   mistakes: ExplainerMistake[];
@@ -359,6 +367,22 @@ export interface Journey extends SyncMeta {
   templateKey?: string;
   /** Set by "Plan this journey". */
   plan?: JourneyPlan;
+  /** Levelled programme this journey follows (src/domain/journey/programme.ts), e.g. 'goal-kick'. */
+  programmeKey?: string;
+  /** Level whose workouts the journey's circuits currently hold. Missing = 1. */
+  level?: number;
+  /** Physical test results, one round per test week. */
+  assessments?: AssessmentRound[];
+}
+
+/** One round of a programme's physical tests. Keys: "test", "test:L"/"test:R", or "test:kg"/"test:reps". */
+export interface AssessmentRound {
+  /** Programme test week (0 = start). */
+  week: number;
+  /** YYYY-MM-DD the tests were done. */
+  date: string;
+  results: Record<string, number>;
+  note?: string;
 }
 
 // ---------- training calendar ----------

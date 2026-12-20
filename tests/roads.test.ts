@@ -48,7 +48,7 @@ describe('Road to… journeys', () => {
     await db.journeys.delete(j.id);
     await ensurePresetCircuits(db);
     expect(await db.journeys.get(j.id)).toBeUndefined();
-    expect(await db.journeys.count()).toBe(12);
+    expect(await db.journeys.count()).toBe(13);
   });
 
   it('starting a paused journey moves its dates to today and keeps its length', async () => {

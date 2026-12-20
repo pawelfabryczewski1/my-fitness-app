@@ -19,6 +19,8 @@ import { useSchedule } from '../../data/hooks';
 import { exportIcs } from '../calendar/icsExport';
 import { calendarDefaults } from '../../domain/calendar/schedule';
 import { useSettings } from '../../data/hooks';
+import { programmeOf } from '../../domain/journey/programmes';
+import { ProgrammeSection } from './ProgrammeSection';
 
 function WorkoutRow({ j, c, exMap }: { j: Journey; c: Circuit; exMap: Map<string, Exercise> }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: c.id });
@@ -135,6 +137,8 @@ export function JourneyDetailPage() {
             </dl>
           </div>
         </section>
+
+        {(() => { const prog = programmeOf(j); return prog ? <ProgrammeSection p={prog} j={j} sessions={sessions} workouts={workouts} /> : null; })()}
 
         <h2 className="mt-6 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.journeys.workouts}</h2>
         {workouts.length === 0 && <p className="mb-3 text-muted">{t.journeys.noWorkouts}</p>}

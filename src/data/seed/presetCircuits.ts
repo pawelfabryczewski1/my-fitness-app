@@ -2,6 +2,7 @@ import type { FitnessDB } from '../db';
 import { PRESET_TEMPLATES } from '../../domain/templates/presets';
 import { ROAD_TEMPLATES } from '../../domain/templates/roads';
 import { MOBILITY_TEMPLATES } from '../../domain/templates/mobility';
+import { GOAL_KICK_TEMPLATES } from '../../domain/templates/goalKickTemplates';
 import { circuitFromTemplate } from '../../domain/templates/templates';
 import { JOURNEY_UPDATES, ROAD_JOURNEYS } from '../../domain/journey/roads';
 import { addDays, createJourney } from '../../domain/journey/journey';
@@ -9,7 +10,7 @@ import { dayKey } from '../../domain/history/stats';
 import { DEFAULT_SETTINGS } from './seedDb';
 
 export const PRESET_FOLDER = 'Ready-made';
-const ALL_PRESETS = [...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES];
+const ALL_PRESETS = [...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES, ...GOAL_KICK_TEMPLATES];
 
 /**
  * Adds each ready-made workout once (into its folder) and each ready-made journey once (paused until you start it).
@@ -53,7 +54,8 @@ export async function ensurePresetCircuits(db: FitnessDB, now = Date.now()): Pro
       }
       const start = dayKey(now);
       await db.journeys.add(createJourney({ name: tpl.name, objective: tpl.objective, goal: tpl.goal, color: tpl.color, icon: tpl.icon, target: tpl.target,
-        startDate: start, endDate: addDays(start, tpl.weeks * 7 - 1), workoutIds: ids, perWeek, templateKey: tpl.key, status: 'paused' }, now + todoJourneys.length - i));
+        startDate: start, endDate: addDays(start, tpl.weeks * 7 - 1), workoutIds: ids, perWeek, templateKey: tpl.key, status: 'paused',
+        ...(tpl.programmeKey ? { programmeKey: tpl.programmeKey, level: 1 } : {}) }, now + todoJourneys.length - i));
       journeysDone.add(tpl.key);
     }
     // Add new workouts to ready-made journeys you already have (never re-adds one you removed later).

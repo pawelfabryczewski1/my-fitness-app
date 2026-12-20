@@ -35,7 +35,7 @@ export function createJourney(patch: Partial<Journey> = {}, now = Date.now()): J
 
 export function duplicateJourney(j: Journey, now = Date.now()): Journey {
   return { ...structuredClone(j), id: ulid(), name: `${j.name} (copy)`, status: 'active', startDate: dayKey(now),
-    endDate: j.endDate ? addDays(dayKey(now), daysBetween(j.startDate, j.endDate)) : undefined, createdAt: now, updatedAt: now, deletedAt: undefined };
+    endDate: j.endDate ? addDays(dayKey(now), daysBetween(j.startDate, j.endDate)) : undefined, createdAt: now, updatedAt: now, deletedAt: undefined, assessments: undefined };
 }
 
 export const perWeekOf = (j: Journey, id: string) => j.perWeek?.[id] ?? 1;
@@ -99,6 +99,8 @@ export interface JourneyTemplate {
   target?: Journey['target'];
   /** Ready-made workout template keys with sessions per week. */
   workouts: { templateKey: string; perWeek: number }[];
+  /** Levelled programme (D104): workouts step up level by level and tests are tracked. */
+  programmeKey?: string;
 }
 
 export const JOURNEY_TEMPLATES: JourneyTemplate[] = [

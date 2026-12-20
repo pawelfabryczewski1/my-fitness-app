@@ -1,4 +1,5 @@
 import type { JourneyTemplate } from './journey';
+import { GK, GOAL_KICK_PROGRAMME } from '../templates/goalKick';
 
 /** Pawel's "Road to…" journeys (D56, D73). Added once, paused until you start one. */
 export const ROAD_JOURNEYS: JourneyTemplate[] = [
@@ -47,6 +48,10 @@ export const ROAD_JOURNEYS: JourneyTemplate[] = [
     objective: 'Feel loose every day: the full-body mobility and yoga flow twice a week, plus one hamstring session.',
     target: { metric: 'Standing toe touch: fingertips past toes', value: 5, unit: 'cm' },
     workouts: [{ templateKey: 'set-full-body-mobility', perWeek: 2 }, { templateKey: 'mob-hamstring', perWeek: 1 }] },
+  { key: 'road-stronger-goal-kick', name: 'Road to a Stronger Goal Kick', goal: 'strength', weeks: 8, color: 'accent', icon: '🧤',
+    objective: 'Build the physical engine behind a powerful kick: leg strength, explosive power, rotational core, hip mobility and single-leg stability. Gym work only, no ball drills. Four levels over 8 weeks, with tests at the start, week 4 and week 8.',
+    target: { metric: 'Standing broad jump', value: 15, unit: 'cm more' }, programmeKey: GOAL_KICK_PROGRAMME.key,
+    workouts: Object.values(GK).map((templateKey) => ({ templateKey, perWeek: GOAL_KICK_PROGRAMME.levels[0].perWeek[templateKey] ?? 0 })) },
 ];
 
 /**

@@ -121,4 +121,5 @@ export function circuitFromTemplate(def: TemplateDef, lookup: (id: string) => Ex
 import { PRESET_TEMPLATES } from './presets';
 import { ROAD_TEMPLATES } from './roads';
 import { MOBILITY_TEMPLATES } from './mobility';
-export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES];
+import { GOAL_KICK_TEMPLATES } from './goalKickTemplates';
+export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES, ...GOAL_KICK_TEMPLATES];
