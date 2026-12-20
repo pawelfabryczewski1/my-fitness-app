@@ -127,21 +127,23 @@ describe('shipped media', () => {
 describe('media on this device', () => {
   beforeEach(async () => { await db.delete(); await db.open(); await ensureSeeded(db); });
   const shipped = Object.keys(BUILTIN_EXERCISE_MEDIA)[0];
+  // An exercise with no shipped files, so removing the upload leaves nothing behind.
+  const plain = EXERCISE_SEEDS.find((e) => !BUILTIN_EXERCISE_MEDIA[e.id])!.id;
 
   it('assigns, replaces and removes uploads without touching the exercise record', async () => {
-    const before = await db.exercises.get('ex_plank');
+    const before = await db.exercises.get(plain);
     const exercisesBefore = await db.exercises.count();
-    await exerciseMediaRepo.assign('ex_plank', 'video', { blob: new Blob([new Uint8Array([1])], { type: 'video/mp4' }), mime: 'video/mp4', durationMs: 5000 });
-    const first = (await db.exerciseMedia.get('ex_plank'))!.videoAssetId!;
-    await exerciseMediaRepo.assign('ex_plank', 'video', { blob: new Blob([new Uint8Array([2])], { type: 'video/mp4' }), mime: 'video/mp4' });
-    const second = (await db.exerciseMedia.get('ex_plank'))!.videoAssetId!;
+    await exerciseMediaRepo.assign(plain, 'video', { blob: new Blob([new Uint8Array([1])], { type: 'video/mp4' }), mime: 'video/mp4', durationMs: 5000 });
+    const first = (await db.exerciseMedia.get(plain))!.videoAssetId!;
+    await exerciseMediaRepo.assign(plain, 'video', { blob: new Blob([new Uint8Array([2])], { type: 'video/mp4' }), mime: 'video/mp4' });
+    const second = (await db.exerciseMedia.get(plain))!.videoAssetId!;
     expect(second).not.toBe(first);
     expect(await db.media.get(first)).toBeUndefined(); // old file freed
-    expect(visualsFor('ex_plank', await db.exerciseMedia.get('ex_plank')).video?.src).toEqual({ kind: 'asset', assetId: second });
-    await exerciseMediaRepo.remove('ex_plank', 'video');
+    expect(visualsFor(plain, await db.exerciseMedia.get(plain)).video?.src).toEqual({ kind: 'asset', assetId: second });
+    await exerciseMediaRepo.remove(plain, 'video');
     expect(await db.media.get(second)).toBeUndefined();
-    expect(visualsFor('ex_plank', await db.exerciseMedia.get('ex_plank')).video).toBeUndefined();
-    expect(await db.exercises.get('ex_plank')).toEqual(before);
+    expect(visualsFor(plain, await db.exerciseMedia.get(plain)).video).toBeUndefined();
+    expect(await db.exercises.get(plain)).toEqual(before);
     expect(await db.exercises.count()).toBe(exercisesBefore);
   });
 
@@ -154,12 +156,12 @@ describe('media on this device', () => {
   });
 
   it('is kept in backups, and old backups without it still restore', async () => {
-    await exerciseMediaRepo.assign('ex_plank', 'illustration', { blob: new Blob([new Uint8Array([7])], { type: 'image/webp' }), mime: 'image/webp', width: 1920, height: 1080 });
-    await exerciseMediaRepo.setPreferred('ex_plank', 'illustration');
+    await exerciseMediaRepo.assign(plain, 'illustration', { blob: new Blob([new Uint8Array([7])], { type: 'image/webp' }), mime: 'image/webp', width: 1920, height: 1080 });
+    await exerciseMediaRepo.setPreferred(plain, 'illustration');
     const file = JSON.parse(JSON.stringify(await createBackup()));
     await db.delete(); await db.open(); await ensureSeeded(db);
     await restoreBackup(file);
-    const link = (await db.exerciseMedia.get('ex_plank'))!;
+    const link = (await db.exerciseMedia.get(plain))!;
     expect(link.preferred).toBe('illustration');
     expect(await db.media.get(link.illustrationAssetId!)).toBeDefined();
     delete file.exerciseMedia;
