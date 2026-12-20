@@ -1,5 +1,6 @@
 // Domain model for My Fitness App.
 import type { CoachProfile } from './coach/types';
+import type { MediaPreference, VisualKind } from './media/exerciseMedia';
 // Pure TypeScript: no React, no Dexie. See DECISIONS.md D4, D8.
 
 // ---------- shared ----------
@@ -306,6 +307,10 @@ export interface Settings {
   cueAudioMode?: 'mix' | 'loud';
   /** What the player shows for each exercise. Missing = 'animated'. */
   workoutPicture?: 'animated' | 'still' | 'none';
+  /** Which exercise visual to show: animation, demo video, illustration or auto (best available). Missing = 'auto'. */
+  exerciseMedia?: MediaPreference;
+  /** Order "auto" tries. Missing = video, illustration, animation. */
+  mediaPriority?: VisualKind[];
   animationSpeed: number;
   syncAnimationToTempo: boolean;
   onlyAvailableEquipment: boolean;

@@ -46,12 +46,18 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,mp3,wav,json,woff2}'],
         // iPhone reads launch screens when the app is added to the home screen; no need to precache them.
-        globIgnores: ['splash/**'],
+        globIgnores: ['splash/**', 'exercise-media/**'],
         // Intro clips (if added) are cached the first time they play, never precached.
         runtimeCaching: [{
           urlPattern: /\/intro\/.*\.(?:webm|mp4|jpg|webp)$/,
           handler: 'CacheFirst',
           options: { cacheName: 'intro-media', rangeRequests: true, cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 6 } },
+        }, {
+          // Exercise illustrations and demo videos: loaded when first shown (or prefetched for the next
+          // exercise in a workout), then served from the cache, offline too. Range requests for iPhone video.
+          urlPattern: /\/exercise-media\/.*\.(?:mp4|webm|webp|jpg|png)$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'exercise-media', rangeRequests: true, cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 180 } },
         }, {
           // YouTube thumbnails for explainer videos: cached once seen, so they also show offline.
           urlPattern: /^https:\/\/i\.ytimg\.com\/vi\//,

@@ -1,6 +1,6 @@
 # ASSETS.md: third-party assets and their licences
 
-Everything else in the app (logo, splash, icons, the intro's motion graphic, the exercise rig animations and the cue sounds) is original work made for this project.
+Everything else in the app (logo, splash, icons, the intro's motion graphic, the exercise rig animations, the exercise illustrations and demo videos in `public/exercise-media/` (drawn in code for this project) and the cue sounds) is original work made for this project.
 
 ## Fonts
 

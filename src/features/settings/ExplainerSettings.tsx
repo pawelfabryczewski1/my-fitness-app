@@ -81,6 +81,7 @@ export function MySuggestions() {
 
 /** Admin mode switch, edit files and the review queue. */
 export function AdminSection({ settings }: { settings: Settings }) {
+  const navigate = useNavigate();
   const all = useSuggestions();
   const [msg, setMsg] = useState('');
   const queue = (all ?? []).filter((s) => s.status === 'submitted');
@@ -93,6 +94,9 @@ export function AdminSection({ settings }: { settings: Settings }) {
       </label>
       {settings.adminMode && (
         <>
+          <h3 className="pt-2 font-semibold">{t.media.libraryTitle}</h3>
+          <p className="text-sm text-muted">{t.media.libraryHelp}</p>
+          <button onClick={() => navigate('/admin/media')} className="min-h-12 w-full rounded-xl bg-accent font-semibold text-on-accent">{t.media.libraryOpen}</button>
           <h3 className="pt-2 font-semibold">{t.admin.suggestions} {queue.length > 0 && <span className="ml-1 rounded-full bg-accent px-2 text-sm text-on-accent">{t.admin.pending(queue.length)}</span>}</h3>
           <FilePick label={t.admin.importSuggestions} onFile={async (f) => {
             try { setMsg(t.admin.imported(await importSuggestions(await readJson(f)))); } catch { setMsg(t.admin.badFile); }

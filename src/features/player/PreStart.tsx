@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MediaPreferencePicker } from '../media/MediaPreferenceSettings';
 import type { Circuit, Equipment, Exercise, Settings } from '../../domain/types';
 import { formatDuration, type CircuitSummary } from '../../domain/summary/summary';
 import { canVibrate } from '../../cues/vibration';
@@ -84,6 +85,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
           <Toggle label={t.player.vibrationOn} on={settings.vibration && canVibrate()} onChange={(v) => settingsRepo.update({ vibration: v })}
             note={canVibrate() ? undefined : t.player.vibrationIphone} />
         </div>
+        {(settings.workoutPicture ?? 'animated') !== 'none' && <MediaPreferencePicker settings={settings} compact />}
         <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface p-1">
           {(['animated', 'still', 'none'] as const).map((m) => (
             <button key={m} onClick={() => settingsRepo.update({ workoutPicture: m })}

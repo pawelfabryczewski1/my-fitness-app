@@ -2,8 +2,11 @@ import { useLastPerformanceMap } from '../../data/lastPerformance';
 import { formatLast } from '../../domain/history/stats';
 import { useSettings } from '../../data/hooks';
 import { SEC_PER_REP } from '../../domain/summary/summary';
-import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
+import { useState } from 'react';
+import { ExerciseVisual, PrefetchExerciseVisual } from '../media/ExerciseVisual';
+import { MediaKindSwitch } from '../media/MediaKindSwitch';
 import { elapsedMs, isPaused, phaseLengthMs, progress, remainingMs, type PlayerState } from '../../domain/clock/playerClock';
+import type { VisualKind } from '../../domain/media/exerciseMedia';
 import type { Circuit, Exercise, Phase, Timeline } from '../../domain/types';
 import { Stepper } from '../../ui/Stepper';
 import { RingClock, formatClock } from './RingClock';
@@ -64,6 +67,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
   const settings = useSettings();
   const lastPerf = useLastPerformanceMap();
   const picture = settings?.workoutPicture ?? 'animated';
+  const [shownKind, setShownKind] = useState<VisualKind>('animation');
   const p = timeline.phases[state.phaseIndex];
   const paused = isPaused(state);
   const color = COLORS[p.kind];
@@ -98,6 +102,12 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
   const doseText = shown?.style === 'amrap' ? '' : shown?.durationMs != null && shown.style !== 'emom' ? `${Math.round(shown.durationMs / 1000)} s` : shown?.targetReps ? t.player.reps(shown.targetReps) : '';
   const kgText = shown?.weightKg ? ` @ ${shown.weightKg} kg` : '';
   const lastText = shown?.style === 'reps' && shown.exerciseId ? formatLast(lastPerf.get(shown.exerciseId)) : undefined;
+  /** The next different exercise after the one on screen, so its video or picture is ready in time. */
+  let upcomingId: string | undefined;
+  for (let i = (shown?.index ?? p.index) + 1; i < timeline.phases.length; i++) {
+    const id = timeline.phases[i].exerciseId;
+    if (timeline.phases[i].kind === 'work' && id && id !== ex?.id) { upcomingId = id; break; }
+  }
 
   return (
     <div className="pt-safe pb-safe flex h-full flex-col select-none" style={{ background: isRest && p.kind !== 'getReady' ? 'color-mix(in srgb, var(--color-rest) 14%, var(--color-bg))' : undefined }}>
@@ -126,9 +136,15 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions }: 
           <InfoButton exerciseId={ex.id} name={ex.name} size="lg" onOpen={() => actions.openInfo(ex.id)} className="absolute top-0 right-2 z-10" />
         )}
         {isRest && ex && <div className="mt-1 text-sm font-semibold uppercase tracking-wide text-muted">{state.phaseIndex === 0 ? t.player.firstUp : t.player.nextUp}</div>}
-        {picture === 'none' ? <div className="flex-1" /> : <div className={`min-h-0 w-full flex-1 ${isRest ? 'opacity-80' : ''}`}>
-          {ex && <ExerciseAnimation exercise={ex} paused={paused} still={picture === 'still'} speed={settings?.animationSpeed ?? 1} periodSec={settings?.syncAnimationToTempo && shown?.style === 'reps' ? SEC_PER_REP : undefined} className="mx-auto h-full max-h-full w-auto" />}
+        {picture === 'none' ? <div className="flex-1" /> : <div className={`relative min-h-0 w-full flex-1 ${isRest ? 'opacity-80' : ''}`}>
+          {/* Keyed by exercise: moving on unmounts (stops) the old video and starts the new one from the top.
+              Changing the kind only swaps the picture; the timer and results live in the player state. */}
+          {ex && <ExerciseVisual key={ex.id} exercise={ex} paused={paused} still={picture === 'still'} videoControls onShown={setShownKind}
+            speed={settings?.animationSpeed ?? 1} periodSec={settings?.syncAnimationToTempo && shown?.style === 'reps' ? SEC_PER_REP : undefined}
+            className="mx-auto h-full max-h-full w-full" />}
+          {ex && <MediaKindSwitch exerciseId={ex.id} shown={shownKind} className="absolute top-0 left-2 z-10" />}
         </div>}
+        <PrefetchExerciseVisual exerciseId={upcomingId} />
         {shown?.style === 'amrap' ? (
           <div className="w-full text-left">
             <div className="text-2xl font-black">AMRAP</div>

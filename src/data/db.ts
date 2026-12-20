@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { Category, Circuit, Equipment, Exercise, ExplainerEdit, ExplainerSuggestion, Folder, Journey, MediaAsset, ScheduledWorkout, Settings, WorkoutSession } from '../domain/types';
 import { fromLegacy } from '../domain/explainer/explainer';
+import type { ExerciseMediaLink } from '../domain/media/exerciseMedia';
 
 export class FitnessDB extends Dexie {
   exercises!: EntityTable<Exercise, 'id'>;
@@ -15,6 +16,7 @@ export class FitnessDB extends Dexie {
   explainerEdits!: EntityTable<ExplainerEdit, 'id'>;
   explainerSuggestions!: EntityTable<ExplainerSuggestion, 'id'>;
   schedule!: EntityTable<ScheduledWorkout, 'id'>;
+  exerciseMedia!: EntityTable<ExerciseMediaLink, 'id'>;
 
   constructor(name = 'my-fitness-app') {
     super(name);
@@ -48,6 +50,11 @@ export class FitnessDB extends Dexie {
     // v4 (training calendar): one new table, nothing else changes.
     this.version(4).stores({
       schedule: 'id, date, workoutId, journeyId, seriesId, status, completedSessionId, updatedAt',
+    });
+    // v5 (exercise media library): links exercises to uploaded illustrations / demo videos by exercise id.
+    // One new table; exercise records, workouts and history are untouched.
+    this.version(5).stores({
+      exerciseMedia: 'id, updatedAt',
     });
   }
 }

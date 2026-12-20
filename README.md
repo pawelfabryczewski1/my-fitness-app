@@ -58,6 +58,12 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
   Settings → Admin → Export explainer edits, then `npm run explainers:ship -- <file>` and commit.
 - Manual test checklist: `docs/TEST-explainers.md`.
 
+## Exercise media (videos and illustrations)
+- Each exercise can show its original animation, a ≈5 s demo video or an anatomical illustration. Settings → Exercise pictures → Exercise visuals (Automatic / Video / Illustration / Animation, and the Automatic order); also on the pre-start screen, as tabs on the exercise page and as a chip in the player.
+- Ship media to everyone: put files named `Exercise_Name_Illustration.png` / `Exercise_Name_Demo.mp4` in a folder (sub-folders are fine) and run `npm run media:import -- <folder>` (needs ffmpeg). It matches them to built-in exercises, compresses them into `public/exercise-media/`, updates `src/data/seed/exerciseMedia.ts` and prints an import summary; `--map File.png=ex_id` resolves unmatched or ambiguous files.
+- On a phone, admin mode → Open exercise media library adds, replaces and removes media on that device only. Code: `src/features/media/`, logic in `src/domain/media/exerciseMedia.ts`.
+- Manual test checklist: `docs/TEST-exercise-media.md`.
+
 ## Training calendar
 - Calendar tab (Month / Week / Agenda), Today card on Workouts, scheduling with repeats, journey planning. Logic in `src/domain/calendar/` (time zones, RRULE, scheduling, .ics), screens in `src/features/calendar/`.
 - Phone calendar subscription feed and push reminders run on Supabase (`supabase/`): setup in [docs/SETUP-calendar-sync.md](docs/SETUP-calendar-sync.md). Without it, .ics export still works.

@@ -1,11 +1,13 @@
 // Every user-facing string lives here so Polish (pl.ts) can be added later.
 import { calendarEn } from './calendar.en';
 import { coachEn } from './coach.en';
+import { mediaEn } from './media.en';
 export const en = {
   appName: 'LevelApp',
   tabs: { workouts: 'Workouts', calendar: 'Calendar', journeys: 'Journeys', library: 'Library', history: 'History', settings: 'Settings', coach: 'Coach' },
   calendar: calendarEn,
   coach: coachEn,
+  media: mediaEn,
   library: {
     title: 'Library',
     searchPlaceholder: 'Search, e.g. rdl, kb swing, #pushups',
@@ -373,7 +375,7 @@ export const en = {
     infoPauseOff: 'Keep running',
     animations: 'Exercise pictures',
     workoutPicture: 'In workouts show',
-    picture: { animated: 'Animation', still: 'Still picture', none: 'Name only' },
+    picture: { animated: 'Moving', still: 'Still picture', none: 'Name only' },
     lists: 'My lists',
     app: 'App',
     bodyRegions: 'Body regions',
