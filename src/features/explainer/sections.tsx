@@ -48,6 +48,19 @@ export function BreathTempo({ e, big = false }: { e: ExerciseExplainer; big?: bo
   );
 }
 
+function Dosage({ d }: { d: NonNullable<ExerciseExplainer['dosage']> }) {
+  return (
+    <section>
+      <h3 className={H}>{t.explainer.dosage}</h3>
+      <dl className="grid grid-cols-3 gap-2">
+        {([[t.explainer.sets, d.sets], [t.explainer.reps, d.reps], [t.explainer.rest, d.rest]] as const).map(([k, v]) => (
+          <div key={k} className="rounded-xl bg-surface-2 px-3 py-2"><dt className="text-xs text-muted">{k}</dt><dd className="font-semibold">{v}</dd></div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 function LinkCard({ id, label, onOpen }: { id: string; label: string; onOpen: (id: string) => void }) {
   const ex = useExercise(id);
   if (!ex || ex.deletedAt) return null;
@@ -64,7 +77,15 @@ export function GuideSection({ ex, e, onOpen, skipCues = false }: { ex: Exercise
   return (
     <div className="space-y-5 text-[16px] leading-snug">
       {e.summary && <p className="text-[17px]">{e.summary}</p>}
+      {e.objective && <p className="rounded-xl bg-surface-2 px-3 py-2"><b>{t.explainer.objective}:</b> {e.objective}</p>}
       {!skipCues && <Cues cues={e.cues} />}
+      {e.dosage && <Dosage d={e.dosage} />}
+      {e.startPosition && (
+        <section>
+          <h3 className={H}>{t.explainer.startPosition}</h3>
+          <p>{e.startPosition}</p>
+        </section>
+      )}
       {e.steps.length > 0 && (
         <section>
           <h3 className={H}>{t.explainer.howTo}</h3>

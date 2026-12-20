@@ -145,8 +145,16 @@ export interface ExplainerVideo {
   isRecommended: boolean;
 }
 
+/** Recommended dose, e.g. sets "3–4", reps "6–8 per leg", rest "90–120 s". */
+export interface ExplainerDosage { sets: string; reps: string; rest: string }
+
 export interface ExerciseExplainer {
   summary?: string;
+  /** What the exercise develops, e.g. "Single-leg strength for a stable plant leg". */
+  objective?: string;
+  /** Set-up before the first rep. */
+  startPosition?: string;
+  dosage?: ExplainerDosage;
   steps: string[];
   cues: string[];
   mistakes: ExplainerMistake[];

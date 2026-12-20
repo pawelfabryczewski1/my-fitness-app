@@ -391,11 +391,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_90-90-hip-switch",
     "explainer": {
       "summary": "A seated switch of both bent knees from side to side that improves hip rotation.",
+      "objective": "Hip internal and external rotation, the range a free hip swing needs.",
+      "startPosition": "Sit with both knees bent to 90°, one leg in front, one to the side, chest tall.",
       "steps": [
-        "Sit with both knees bent to 90°, one leg in front, one to the side.",
         "Place your hands behind you or sit tall without them.",
         "Lift both knees and rotate them to the other side.",
-        "Keep switching slowly, chest tall."
+        "Settle into the new 90/90 with a tall chest.",
+        "Keep switching slowly."
       ],
       "cues": [
         "Chest tall",
@@ -419,6 +421,11 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale as you switch sides.",
       "regressionId": "ex_supported-90-90-hip-switch",
       "progressionId": "ex_shin-box-get-up",
+      "dosage": {
+        "sets": "2–3",
+        "reps": "6–10 switches",
+        "rest": "20–30 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -446,7 +453,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800121,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -7495,12 +7502,14 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
   {
     "id": "ex_barbell-romanian-deadlift",
     "explainer": {
-      "summary": "Sliding a barbell down your thighs with hips back, working hamstrings and glutes.",
+      "summary": "Sliding a barbell down your thighs with hips back, building strong hamstrings and glutes.",
+      "objective": "Posterior-chain strength: the hamstrings and glutes that extend the hip and protect the hamstrings.",
+      "startPosition": "Stand tall, feet hip-width, bar at your hips with an overhand grip just outside your thighs.",
       "steps": [
-        "Stand holding the bar at your hips.",
-        "Soften your knees.",
+        "Soften your knees and brace your core.",
         "Push your hips back, sliding the bar down your thighs.",
-        "Stop at mid-shin and stand up."
+        "Stop at mid-shin or when your back starts to round.",
+        "Squeeze your glutes and drive your hips forward to stand."
       ],
       "cues": [
         "Bar close",
@@ -7514,17 +7523,23 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         },
         {
           "mistake": "Squatting down",
-          "fix": "Push your hips back."
+          "fix": "Push your hips back; knees stay softly bent."
         },
         {
           "mistake": "Bar drifts forward",
-          "fix": "Keep it on your thighs."
+          "fix": "Keep it brushing your thighs."
         }
       ],
-      "breathing": "Inhale as you hinge, exhale as you stand.",
+      "breathing": "Inhale and brace at the top, exhale as you stand.",
       "tempo": "3-0-1",
+      "safetyNote": "Keep the bar close and your back flat; lower the weight if your back rounds.",
       "regressionId": "ex_dumbbell-romanian-deadlift",
       "progressionId": "ex_deficit-single-leg-romanian-deadlift",
+      "dosage": {
+        "sets": "3–4",
+        "reps": "6–10",
+        "rest": "90–150 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -7547,12 +7562,12 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
             "kind": "rig",
             "pose": "end"
           },
-          "caption": "Stand up",
+          "caption": "Drive hips forward",
           "arrows": true
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800178,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -8864,11 +8879,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_box-jump",
     "explainer": {
       "summary": "A jump from the floor onto a box that builds explosive leg power.",
+      "objective": "Vertical power with low landing stress, since you land high on the box.",
+      "startPosition": "Stand about one step from a stable box, feet hip-width.",
       "steps": [
-        "Stand about one step from the box.",
         "Swing your arms back and dip into a quarter squat.",
         "Jump up and land softly on the box in a squat.",
-        "Stand tall, then step down, one foot at a time."
+        "Stand tall on the box.",
+        "Step down, one foot at a time."
       ],
       "cues": [
         "Land soft in squat",
@@ -8893,6 +8910,11 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "safetyNote": "Use a stable box; land softly and step down.",
       "regressionId": "ex_vertical-jump",
       "progressionId": "ex_single-leg-box-jump",
+      "dosage": {
+        "sets": "3–5",
+        "reps": "3–5",
+        "rest": "90–120 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -8920,7 +8942,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800118,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -9245,11 +9267,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_broad-jump",
     "explainer": {
       "summary": "A two-foot jump forward as far as you can, building power through hips and legs.",
+      "objective": "Horizontal power from the hips: the same triple extension a long, powerful stride uses.",
+      "startPosition": "Feet hip-width behind a line, arms relaxed.",
       "steps": [
-        "Stand with feet hip-width apart.",
         "Swing your arms back and hinge your hips.",
         "Jump forward as far as you can, arms swinging forward.",
-        "Land softly in a squat, then walk back."
+        "Land softly in a squat and hold for 2 seconds.",
+        "Walk back and reset."
       ],
       "cues": [
         "Swing arms hard",
@@ -9274,6 +9298,11 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
       "regressionId": "ex_vertical-jump",
       "progressionId": "ex_consecutive-broad-jumps",
+      "dosage": {
+        "sets": "3–5",
+        "reps": "3–5",
+        "rest": "90–120 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -9301,7 +9330,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800118,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -9309,11 +9338,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_bulgarian-split-squat",
     "explainer": {
       "summary": "A split squat with the rear foot on a bench, building quads and glutes one leg at a time.",
+      "objective": "Single-leg strength and hip stability for a strong, steady supporting leg.",
+      "startPosition": "Rear foot laces-down on a knee-high bench, front foot a long stride ahead, dumbbells at your sides.",
       "steps": [
-        "Place your rear foot on a bench.",
-        "Stand a stride ahead, dumbbells at your sides.",
-        "Lower until the back knee nearly touches the floor.",
-        "Drive up through the front heel."
+        "Brace and lower straight down until the back knee nearly touches the floor.",
+        "Keep the front heel down and the knee over the middle toes.",
+        "Drive up through the front heel to standing.",
+        "Finish all reps, then switch legs."
       ],
       "cues": [
         "Torso slightly forward",
@@ -9323,7 +9354,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "mistakes": [
         {
           "mistake": "Front foot too close",
-          "fix": "Step further out."
+          "fix": "Step further out so the shin stays near vertical."
         },
         {
           "mistake": "Front knee caves in",
@@ -9331,13 +9362,19 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         },
         {
           "mistake": "Pushing off the back foot",
-          "fix": "Drive with the front leg."
+          "fix": "Drive with the front leg; the back foot only balances."
         }
       ],
       "breathing": "Inhale as you lower, exhale as you drive up.",
-      "tempo": "2-0-1",
+      "tempo": "3-0-1",
+      "safetyNote": "Start with body weight; stop if you feel sharp knee pain.",
       "regressionId": "ex_split-squat",
       "progressionId": "ex_bulgarian-split-squat-with-overhead-reach",
+      "dosage": {
+        "sets": "3–4",
+        "reps": "6–10 per leg",
+        "rest": "90–120 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -9352,7 +9389,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
             "kind": "rig",
             "pose": "peak"
           },
-          "caption": "Lower",
+          "caption": "Lower, knee near floor",
           "arrows": true
         },
         {
@@ -9360,12 +9397,12 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
             "kind": "rig",
             "pose": "end"
           },
-          "caption": "Drive up",
+          "caption": "Drive up through heel",
           "arrows": true
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800173,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -10388,10 +10425,12 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_cable-woodchopper",
     "explainer": {
       "summary": "Pulling a cable diagonally down across your body, working the obliques.",
+      "objective": "Trunk strength through rotation from high to low, linking hips and shoulders.",
+      "startPosition": "Side-on to a high pulley, feet wider than hips, both hands on the handle above your shoulder.",
       "steps": [
-        "Stand side-on to a high pulley.",
-        "Hold the handle with both hands.",
-        "Pull it diagonally down across your body.",
+        "Pull the handle diagonally down across your body.",
+        "Turn your hips and pivot the back foot.",
+        "Finish outside the opposite knee.",
         "Return slowly; switch sides after the set."
       ],
       "cues": [
@@ -10417,6 +10456,11 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "tempo": "1-0-2",
       "regressionId": "ex_banded-woodchopper",
       "progressionId": "ex_medicine-ball-rotational-throw",
+      "dosage": {
+        "sets": "3",
+        "reps": "8–12 per side",
+        "rest": "45–60 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -10444,7 +10488,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800180,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -12093,11 +12137,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_cossack-squat",
     "explainer": {
       "summary": "A wide-stance squat onto one leg while the other stays straight, building leg strength and inner-thigh mobility.",
+      "objective": "Adductor and hip mobility with strength in deep side-to-side positions.",
+      "startPosition": "Feet about twice shoulder-width apart, toes slightly out, hands together at your chest.",
       "steps": [
-        "Stand with your feet about twice shoulder-width apart.",
         "Shift onto one leg and squat deep, hips back.",
         "Keep the other leg straight with toes pointing up.",
-        "Push back through the middle and squat to the other side."
+        "Push back through the middle.",
+        "Squat to the other side."
       ],
       "cues": [
         "Heel stays down",
@@ -12122,6 +12168,11 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "tempo": "2-1-1",
       "regressionId": "ex_lateral-lunge",
       "progressionId": "ex_barbell-cossack-squat",
+      "dosage": {
+        "sets": "2–3",
+        "reps": "5–8 per side",
+        "rest": "30–60 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -12149,7 +12200,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800111,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -13292,11 +13343,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_dead-bug",
     "explainer": {
       "summary": "A lying core exercise where opposite arm and leg lower slowly while your back stays flat.",
+      "objective": "Deep core control: keeping the pelvis and lower back still while the legs move.",
+      "startPosition": "Lie on your back, arms pointing at the ceiling, knees over hips bent to 90°.",
       "steps": [
-        "Lie on your back, arms pointing at the ceiling.",
-        "Lift your knees over your hips, bent to 90°.",
+        "Press your lower back into the floor.",
         "Lower one arm and the opposite leg toward the floor.",
-        "Stop just above the floor, then return and switch sides."
+        "Stop just above the floor.",
+        "Return and switch sides."
       ],
       "cues": [
         "Lower back stays down",
@@ -13321,6 +13374,11 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "tempo": "3-1-2",
       "regressionId": "ex_dead-bug-hold",
       "progressionId": "ex_banded-dead-bug",
+      "dosage": {
+        "sets": "2–3",
+        "reps": "6–10 per side",
+        "rest": "30–45 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -13348,7 +13406,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800102,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -19999,11 +20057,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_goblet-squat",
     "explainer": {
       "summary": "A squat holding a kettlebell at your chest that builds legs and keeps your torso upright.",
+      "objective": "Lower-body strength in the quads and glutes with an upright, braced trunk.",
+      "startPosition": "Feet shoulder-width, toes slightly out, kettlebell held by the horns against your chest.",
       "steps": [
-        "Hold a kettlebell by the handle sides at your chest.",
-        "Stand with feet shoulder-width apart, toes slightly out.",
-        "Squat down between your heels.",
-        "Drive up to standing."
+        "Brace and sit down between your heels.",
+        "Go as deep as you can with a flat back.",
+        "Push your knees out over your toes.",
+        "Drive up through the whole foot to standing."
       ],
       "cues": [
         "Bell close to chest",
@@ -20025,9 +20085,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Inhale as you lower, exhale as you stand.",
-      "tempo": "2-0-1",
+      "tempo": "3-1-1",
+      "safetyNote": "Squat only as deep as your back stays flat.",
       "regressionId": "ex_bodyweight-squat",
       "progressionId": "ex_kettlebell-front-rack-squat",
+      "dosage": {
+        "sets": "3–4",
+        "reps": "6–12",
+        "rest": "90 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -20055,7 +20121,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800112,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -24527,11 +24593,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_jump-squat",
     "explainer": {
       "summary": "A squat that explodes into a vertical jump, building leg power.",
+      "objective": "Explosive leg power: producing force fast through hips, knees and ankles.",
+      "startPosition": "Feet shoulder-width, arms relaxed at your sides.",
       "steps": [
-        "Stand with feet shoulder-width apart.",
-        "Squat down until your thighs are near parallel.",
-        "Jump up as high as you can, arms swinging.",
-        "Land softly and sink into the next squat."
+        "Dip into a quarter-to-half squat, arms swinging back.",
+        "Jump straight up as high as you can, arms driving up.",
+        "Land softly on the balls of your feet, knees bent.",
+        "Reset for a second before the next jump."
       ],
       "cues": [
         "Explode up",
@@ -24548,21 +24616,26 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "fix": "Push your knees out."
         },
         {
-          "mistake": "Shallow squat",
-          "fix": "Load the jump with a full squat."
+          "mistake": "Rushing tired reps",
+          "fix": "Reset between jumps; quality first."
         }
       ],
       "breathing": "Exhale as you jump.",
       "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
       "regressionId": "ex_bodyweight-squat",
       "progressionId": "ex_squat-to-tuck-jump",
+      "dosage": {
+        "sets": "3–4",
+        "reps": "4–6",
+        "rest": "90–120 s"
+      },
       "diagramFrames": [
         {
           "source": {
             "kind": "rig",
             "pose": "start"
           },
-          "caption": "Squat to parallel",
+          "caption": "Dip, arms back",
           "arrows": true
         },
         {
@@ -24578,12 +24651,12 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
             "kind": "rig",
             "pose": "end"
           },
-          "caption": "Land soft into squat",
+          "caption": "Land soft, reset",
           "arrows": true
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800118,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -32041,6 +32114,77 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_lateral-bound-with-stick-landing",
+    "explainer": {
+      "summary": "A sideways bound from one leg to the other, freezing each landing to build power and control.",
+      "objective": "Lateral power and landing stability on one leg: absorb force and hold position.",
+      "startPosition": "Stand on your right leg, hip and knee bent, chest slightly forward.",
+      "steps": [
+        "Push off sideways and leap to the left.",
+        "Land on your left leg, knee bent over the toes.",
+        "Freeze for 2 seconds without a wobble.",
+        "Bound back to the right and freeze again."
+      ],
+      "cues": [
+        "Push off outside foot",
+        "Land soft and low",
+        "Freeze 2 seconds"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee caving on landing",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Wobbling out of the landing",
+          "fix": "Bound shorter until you can freeze."
+        },
+        {
+          "mistake": "Landing upright on a straight leg",
+          "fix": "Sink your hips as you land."
+        }
+      ],
+      "breathing": "Exhale as you push off, breathe in during the freeze.",
+      "safetyNote": "Land softly on bent knees; stop if your knees or ankles hurt.",
+      "regressionId": "ex_lateral-jump",
+      "progressionId": "ex_single-leg-lateral-bounds",
+      "dosage": {
+        "sets": "3",
+        "reps": "4–6 per side",
+        "rest": "60–90 s"
+      },
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Balanced on one leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bound sideways",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land and freeze",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797724800000,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_lateral-box-jump",
     "explainer": {
       "summary": "Jumping sideways onto a low box, building side-to-side power.",
@@ -32294,11 +32438,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_lateral-leg-swing",
     "explainer": {
       "summary": "A standing side-to-side leg swing across your body that warms up inner and outer hips.",
+      "objective": "Dynamic hip range side to side: adductors and outer hip ready for wide, fast leg movements.",
+      "startPosition": "Face a wall, both hands on it at chest height, weight on one leg with a soft knee.",
       "steps": [
-        "Face a wall and hold it with both hands.",
-        "Stand on one leg.",
-        "Swing the other leg side to side across your body.",
-        "Grow the range, then switch legs."
+        "Swing the free leg out to the side.",
+        "Let it swing back across in front of the standing leg.",
+        "Start small and grow the range.",
+        "Switch legs after the set."
       ],
       "cues": [
         "Stand tall",
@@ -32320,7 +32466,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Breathe steadily with the rhythm.",
+      "regressionId": "ex_leg-swings",
       "progressionId": "ex_hip-cars",
+      "dosage": {
+        "sets": "2",
+        "reps": "10–15 per leg",
+        "rest": "15–30 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -32348,7 +32500,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800122,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -32985,11 +33137,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_leg-swings",
     "explainer": {
       "summary": "A standing forward-and-back leg swing that warms up your hips and hamstrings.",
+      "objective": "Dynamic hip range front to back: hip flexors and hamstrings ready for fast leg work.",
+      "startPosition": "Stand side-on to a wall or rail, one hand on it, weight on the inside leg.",
       "steps": [
-        "Hold a support and stand on one leg.",
         "Swing the free leg forward and back.",
         "Start small and grow the range.",
-        "Switch legs after the set."
+        "Keep your chest tall and hips square.",
+        "Switch legs after the set; do side-to-side swings too."
       ],
       "cues": [
         "Stand tall",
@@ -33012,6 +33166,11 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Breathe steadily with the rhythm.",
       "progressionId": "ex_lateral-leg-swing",
+      "dosage": {
+        "sets": "2",
+        "reps": "10–15 per leg",
+        "rest": "15–30 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -33039,7 +33198,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800121,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -35071,11 +35230,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_medicine-ball-rotational-throw",
     "explainer": {
       "summary": "A side-on throw that rotates hips and shoulders into a wall, building rotational power.",
+      "objective": "Rotational power: hips turning first and the trunk passing that force to the arms.",
+      "startPosition": "Stand side-on to a solid wall, an arm's length plus a step away, ball at your far hip.",
       "steps": [
-        "Stand side-on to a wall, ball at your far hip.",
         "Rotate away from the wall, loading your back leg.",
         "Turn your hips and throw the ball hard into the wall.",
-        "Catch it and repeat; switch sides halfway."
+        "Catch the rebound and reset.",
+        "Finish the set, then switch sides."
       ],
       "cues": [
         "Hips lead",
@@ -35097,7 +35258,14 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Exhale sharply on each throw.",
+      "safetyNote": "Use a solid wall and a ball that does not bounce back hard.",
+      "regressionId": "ex_banded-woodchopper",
       "progressionId": "ex_medicine-ball-scoop-toss",
+      "dosage": {
+        "sets": "3–4",
+        "reps": "6–8 per side",
+        "rest": "60–90 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -35125,7 +35293,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800118,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -36079,10 +36247,12 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_pallof-press",
     "explainer": {
       "summary": "Pressing a cable handle straight out while resisting its pull, training your core not to twist.",
+      "objective": "Anti-rotation core strength: a trunk that stays still while the limbs work.",
+      "startPosition": "Side-on to a pulley at chest height, feet hip-width, handle at your chest, one step out for tension.",
       "steps": [
-        "Stand side-on to a pulley at chest height.",
-        "Hold the handle at your chest.",
-        "Press straight out and resist the turn.",
+        "Brace your core and glutes.",
+        "Press the handle straight out from your chest.",
+        "Hold for 2 seconds without turning.",
         "Return; switch sides after the set."
       ],
       "cues": [
@@ -36108,6 +36278,11 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "tempo": "1-2-1",
       "regressionId": "ex_band-pallof-press",
       "progressionId": "ex_half-kneeling-pallof-press",
+      "dosage": {
+        "sets": "3",
+        "reps": "8–12 per side",
+        "rest": "45–60 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -36122,7 +36297,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
             "kind": "rig",
             "pose": "peak"
           },
-          "caption": "Press out",
+          "caption": "Press out, hold",
           "arrows": true
         },
         {
@@ -36135,7 +36310,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800180,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -41003,11 +41178,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_reverse-lunge",
     "explainer": {
       "summary": "A step back into a lunge holding dumbbells, building quads and glutes with less knee stress.",
+      "objective": "Single-leg strength and control through a long stride, front leg doing the work.",
+      "startPosition": "Stand tall, feet hip-width, dumbbells at your sides.",
       "steps": [
-        "Stand tall, holding dumbbells at your sides.",
-        "Step one foot back.",
+        "Step one foot back into a long stride.",
         "Lower until your back knee nearly touches the floor.",
-        "Drive through your front foot to return."
+        "Drive through your front heel to return.",
+        "Alternate legs or finish one side first."
       ],
       "cues": [
         "Chest up",
@@ -41030,7 +41207,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "breathing": "Inhale as you lower, exhale as you stand.",
       "tempo": "2-0-1",
-      "progressionId": "ex_banded-reverse-lunge",
+      "regressionId": "ex_split-squat",
+      "progressionId": "ex_deficit-lunge",
+      "dosage": {
+        "sets": "2–3",
+        "reps": "6–10 per leg",
+        "rest": "60–90 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -41058,7 +41241,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800114,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -44336,10 +44519,12 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_side-plank",
     "explainer": {
       "summary": "A side hold on one forearm that strengthens your obliques and hip muscles.",
+      "objective": "Lateral core and hip endurance that keeps the pelvis level on one leg.",
+      "startPosition": "Lie on your side, elbow under your shoulder, legs straight and stacked.",
       "steps": [
-        "Lie on your side, elbow under your shoulder, legs stacked.",
         "Lift your hips until your body forms one line.",
-        "Hold, keeping your top hip forward.",
+        "Keep your top hip forward and stacked.",
+        "Hold, breathing steadily.",
         "Lower and switch sides."
       ],
       "cues": [
@@ -44364,6 +44549,11 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Take short, steady breaths through the hold.",
       "regressionId": "ex_knee-side-plank",
       "progressionId": "ex_side-plank-with-hip-dips",
+      "dosage": {
+        "sets": "2–3",
+        "reps": "20–45 s per side",
+        "rest": "30–45 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -44391,7 +44581,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800103,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -44967,6 +45157,147 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_single-leg-balance-with-reach",
+    "explainer": {
+      "summary": "Balancing on one leg while the free foot taps forward, sideways and back, building ankle and hip control.",
+      "objective": "Single-leg stability and ankle control in many directions.",
+      "startPosition": "Stand on one leg, knee soft, hands on hips, eyes on a fixed point ahead.",
+      "steps": [
+        "Reach the free foot forward and tap the floor lightly.",
+        "Return to the middle, then reach to the side.",
+        "Return, then reach behind you.",
+        "Keep the standing foot still; switch legs after the set."
+      ],
+      "cues": [
+        "Knee over toes",
+        "Hips stay level",
+        "Tap, don't stand"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knee caving on the standing leg",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Putting weight on the reaching foot",
+          "fix": "Only tap the floor with your toes."
+        },
+        {
+          "mistake": "Hips hiking or twisting",
+          "fix": "Keep your hips level and square."
+        }
+      ],
+      "breathing": "Breathe slowly and steadily.",
+      "regressionId": "ex_single-leg-balance-hold",
+      "progressionId": "ex_single-leg-balance-eyes-closed",
+      "dosage": {
+        "sets": "3",
+        "reps": "4–6 reach rounds per leg",
+        "rest": "30–45 s"
+      },
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "One leg, hands on hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Reach and tap",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to the middle",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797724800000,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_single-leg-bounds",
+    "explainer": {
+      "summary": "Short series of forward bounds on one leg that build single-leg power and landing control.",
+      "objective": "Single-leg explosive power and stiffness: pushing off and landing on one leg.",
+      "startPosition": "Stand on one leg, knee soft, arms ready to swing, a clear 10 m strip ahead.",
+      "steps": [
+        "Swing your arms and push off forward and up.",
+        "Drive the free knee forward in the air.",
+        "Land on the same foot under your hips, knee bent.",
+        "Do 3–5 bounds, walk back, switch legs."
+      ],
+      "cues": [
+        "Drive the knee",
+        "Land under hips",
+        "Quick, quiet contacts"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Landing on a straight leg",
+          "fix": "Bend the knee and land on the forefoot first."
+        },
+        {
+          "mistake": "Knee caving on landing",
+          "fix": "Keep it over your middle toes."
+        },
+        {
+          "mistake": "Bounding too far too soon",
+          "fix": "Start with short bounds and grow the distance."
+        }
+      ],
+      "breathing": "Exhale on each push-off.",
+      "safetyNote": "Only after weeks of landing practice; stop if your knee, shin or ankle hurts.",
+      "regressionId": "ex_single-leg-hop",
+      "progressionId": "ex_single-leg-broad-jump",
+      "dosage": {
+        "sets": "3–4",
+        "reps": "3–5 bounds per leg",
+        "rest": "90–120 s"
+      },
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "One leg, arms back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Bound forward, knee drives",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land soft, bound again",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797724800000,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_single-leg-box-jump",
     "explainer": {
       "summary": "Jumping onto a low box on one leg, building single-leg power.",
@@ -45096,10 +45427,12 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_single-leg-calf-raise",
     "explainer": {
       "summary": "Rising onto your toes on one foot from a step, building calf strength one side at a time.",
+      "objective": "Ankle and calf strength and endurance for a stiff, stable ankle.",
+      "startPosition": "Ball of one foot on a step, heel hanging off, one hand on a wall or rail.",
       "steps": [
-        "Stand on one foot on a step, holding support.",
         "Let your heel drop below the step.",
-        "Rise onto your toes.",
+        "Rise as high as you can onto your toes.",
+        "Pause for a second at the top.",
         "Lower slowly; switch after the set."
       ],
       "cues": [
@@ -45122,9 +45455,14 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Exhale as you rise, inhale as you lower.",
-      "tempo": "2-1-1",
+      "tempo": "3-1-1",
       "regressionId": "ex_standing-calf-raise",
       "progressionId": "ex_weighted-single-leg-calf-raise",
+      "dosage": {
+        "sets": "2–3",
+        "reps": "10–15 per leg",
+        "rest": "45–60 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -45152,7 +45490,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800153,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -45603,11 +45941,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_single-leg-romanian-deadlift",
     "explainer": {
       "summary": "A one-leg hip hinge holding a dumbbell that builds hamstrings, glutes and balance.",
+      "objective": "Supporting-leg control: hip stability, hamstring strength and balance on one leg.",
+      "startPosition": "Stand on one leg with a soft knee, dumbbell in the opposite hand, free foot just off the floor.",
       "steps": [
-        "Stand on one leg, holding a dumbbell in the opposite hand.",
         "Hinge forward at the hips as your free leg reaches back.",
+        "Keep hips square and back flat.",
         "Lower until your body is nearly level with the floor.",
-        "Squeeze your glute to return to standing."
+        "Squeeze the standing glute to return to tall."
       ],
       "cues": [
         "Hips stay square",
@@ -45629,8 +45969,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "breathing": "Inhale as you hinge, exhale as you stand.",
-      "tempo": "2-1-1",
+      "tempo": "3-1-1",
+      "safetyNote": "Touch a wall with your free hand if you wobble.",
+      "regressionId": "ex_dumbbell-romanian-deadlift",
       "progressionId": "ex_deficit-single-leg-romanian-deadlift",
+      "dosage": {
+        "sets": "3",
+        "reps": "6–10 per leg",
+        "rest": "60–90 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -45658,7 +46005,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800115,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },
@@ -57012,11 +57359,13 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     "id": "ex_worlds-greatest-stretch",
     "explainer": {
       "summary": "A deep lunge with a twist that opens hips, hamstrings and upper back in one flow.",
+      "objective": "Hip-flexor length, hip opening and upper-back rotation in one move.",
+      "startPosition": "High plank, then step one foot outside the same-side hand into a deep lunge.",
       "steps": [
-        "Step into a deep lunge, hands inside your front foot.",
         "Drop your back knee or keep it lifted.",
-        "Rotate your inside arm up to the ceiling.",
-        "Return your hand and repeat, then switch sides."
+        "Drop the inside elbow toward the front instep.",
+        "Rotate the inside arm up to the ceiling.",
+        "Return your hand, repeat, then switch sides."
       ],
       "cues": [
         "Follow the hand with eyes",
@@ -57040,6 +57389,11 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       "breathing": "Exhale as you rotate up.",
       "regressionId": "ex_low-lunge-stretch",
       "progressionId": "ex_lizard-extension-to-twist",
+      "dosage": {
+        "sets": "2",
+        "reps": "4–6 per side",
+        "rest": "20–30 s"
+      },
       "diagramFrames": [
         {
           "source": {
@@ -57067,7 +57421,7 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
         }
       ],
       "videos": [],
-      "updatedAt": 1797292800123,
+      "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
   },

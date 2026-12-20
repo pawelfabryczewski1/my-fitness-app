@@ -136,6 +136,22 @@ function Editor({ ex, mode, initial }: { ex: Exercise; mode: 'admin' | 'mine'; i
           </div>
           <label className="block"><span className={label}>{t.admin.safety}</span>
             <input className={field} value={e.safetyNote ?? ''} onChange={(x) => set({ safetyNote: x.target.value || undefined })} /></label>
+          <label className="block"><span className={label}>{t.admin.objective}</span>
+            <input className={field} value={e.objective ?? ''} onChange={(x) => set({ objective: x.target.value || undefined })} /></label>
+          <label className="block"><span className={label}>{t.admin.startPosition}</span>
+            <input className={field} value={e.startPosition ?? ''} onChange={(x) => set({ startPosition: x.target.value || undefined })} /></label>
+          <fieldset>
+            <legend className={label}>{t.admin.dosage}</legend>
+            <div className="grid grid-cols-3 gap-2">
+              {(['sets', 'reps', 'rest'] as const).map((k) => (
+                <input key={k} aria-label={t.explainer[k]} placeholder={t.explainer[k]} className={field} value={e.dosage?.[k] ?? ''}
+                  onChange={(x) => {
+                    const d = { sets: '', reps: '', rest: '', ...e.dosage, [k]: x.target.value };
+                    set({ dosage: d.sets || d.reps || d.rest ? d : undefined });
+                  }} />
+              ))}
+            </div>
+          </fieldset>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <ExercisePick label={t.admin.easier} value={e.regressionId} exclude={ex.id} onChange={(regressionId) => set({ regressionId })} />
             <ExercisePick label={t.admin.harder} value={e.progressionId} exclude={ex.id} onChange={(progressionId) => set({ progressionId })} />

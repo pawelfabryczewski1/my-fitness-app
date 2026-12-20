@@ -640,6 +640,14 @@ const EXACT: Record<string, string> = {
   'arms leave the wall': 'Slide only as high as they stay on.',
   'knees close in': 'Let them fall open.',
   'moving the forearms': 'Keep them still.',
+  'landing on a straight leg': 'Bend the knee and land on the forefoot first.',
+  'knee caving on landing': 'Keep it over your middle toes.',
+  'bounding too far too soon': 'Start with short bounds and grow the distance.',
+  'wobbling out of the landing': 'Bound shorter until you can freeze.',
+  'landing upright on a straight leg': 'Sink your hips as you land.',
+  'knee caving on the standing leg': 'Keep it over your middle toes.',
+  'putting weight on the reaching foot': 'Only tap the floor with your toes.',
+  'hips hiking or twisting': 'Keep your hips level and square.',
 };
 
 /** Patterns for phrasings not listed exactly. */

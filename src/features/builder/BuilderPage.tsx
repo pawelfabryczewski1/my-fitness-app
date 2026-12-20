@@ -117,6 +117,12 @@ export function BuilderPage() {
       {summary && <SummaryBar summary={summary} eqByKey={eqByKey} />}
 
       <div className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
+        {circuit.description && (
+          <details className="rounded-3xl bg-surface p-3 text-[15px]">
+            <summary className="min-h-8 cursor-pointer font-semibold">{t.builder.aboutWorkout}</summary>
+            <p className="mt-2 whitespace-pre-line">{circuit.description}</p>
+          </details>
+        )}
         <div className="space-y-2 rounded-3xl bg-surface p-3">
           <Stepper label={t.builder.getReady} value={circuit.getReadySec} step={5} min={0} max={60} format={secs} onChange={(v) => update((c) => ({ ...c, getReadySec: v }))} />
           <label className="flex min-h-14 items-center justify-between gap-3">

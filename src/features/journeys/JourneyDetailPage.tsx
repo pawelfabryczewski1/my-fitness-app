@@ -108,7 +108,7 @@ export function JourneyDetailPage() {
               <span className="rounded-md bg-surface-2 px-2 py-0.5">{t.journeys.status[j.status]}</span>
               {j.target && <span className="rounded-md bg-surface-2 px-2 py-0.5">{t.journeys.target}: {j.target.metric} {j.target.value}{j.target.unit ? ` ${j.target.unit}` : ''}</span>}
             </div>
-            {j.objective && <p className="mt-3 text-[17px]">{j.objective}</p>}
+            {j.objective && <p className="mt-3 whitespace-pre-line text-[17px]">{j.objective}</p>}
             {j.status === 'paused' && done.length === 0 && (
               <button onClick={async () => { await journeysRepo.setStatus(j.id, 'active'); setPlanning(true); }} className="mt-4 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.journeys.startJourney}</button>
             )}

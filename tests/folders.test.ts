@@ -25,7 +25,7 @@ describe('folders', () => {
     await foldersRepo.remove(f.id);
     expect((await db.folders.get(f.id))!.deletedAt).toBeDefined();
     const cs = await db.circuits.toArray();
-    expect(cs).toHaveLength(41);
+    expect(cs).toHaveLength(46);
     expect(cs.filter((c) => c.folderId === undefined)).toHaveLength(8);
     expect(cs.every((c) => !c.deletedAt)).toBe(true);
   });

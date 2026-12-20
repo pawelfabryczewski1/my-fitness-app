@@ -931,6 +931,10 @@ export const EXERCISE_RIG: Record<string, ExerciseRig> = {
   'weighted-pull-up': r('pullup', 'bar'),
   'weighted-single-leg-calf-raise': r('calfRaise', 'dumbbell1'),
   'wrist-circles': r('armCircles'),
+  // Road to a Stronger Goal Kick (seed v25)
+  'single-leg-bounds': r('pogo'),
+  'lateral-bound-with-stick-landing': r('skater'),
+  'single-leg-balance-with-reach': r('singleLegRdl'),
 };
 
 /** Fallback for custom exercises: guess a clip from the categories. */

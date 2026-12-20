@@ -40,6 +40,12 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
         <p className="mt-1 text-lg text-muted">
           {summary.approximate ? t.builder.approx : ''}{formatDuration(summary.totalSec)} · {t.workouts.exercises(summary.exerciseCount)}
         </p>
+        {circuit.description && (
+          <details className="mt-3 rounded-2xl bg-surface p-3 text-[15px]">
+            <summary className="min-h-8 cursor-pointer font-semibold">{t.builder.aboutWorkout}</summary>
+            <p className="mt-2 whitespace-pre-line">{circuit.description}</p>
+          </details>
+        )}
 
         <h2 className="mt-5 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.player.equipmentCheck}</h2>
         {summary.equipmentKeys.length === 0 ? (

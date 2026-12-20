@@ -18,6 +18,8 @@ export interface TemplateDef {
   key: string;
   name: string;
   summary: string;
+  /** Saved as the workout's description. */
+  description?: string;
   tags: string[];
   restBetweenBlocksSec?: number;
   getReadySec?: number;
@@ -95,6 +97,7 @@ export function circuitFromTemplate(def: TemplateDef, lookup: (id: string) => Ex
   const c = createCircuit(def.name, now);
   let n = 0;
   c.templateKey = def.key;
+  if (def.description) c.description = def.description;
   c.tags = [...def.tags];
   if (def.restBetweenBlocksSec !== undefined) c.restBetweenBlocksSec = def.restBetweenBlocksSec;
   if (def.getReadySec !== undefined) c.getReadySec = def.getReadySec;
@@ -121,4 +124,5 @@ export function circuitFromTemplate(def: TemplateDef, lookup: (id: string) => Ex
 import { PRESET_TEMPLATES } from './presets';
 import { ROAD_TEMPLATES } from './roads';
 import { MOBILITY_TEMPLATES } from './mobility';
-export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES];
+import { GOAL_KICK_TEMPLATES } from './goalKickTemplates';
+export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES, ...GOAL_KICK_TEMPLATES];
