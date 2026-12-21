@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useDeferredValue, useMemo, useState, type ReactNode } from 'react';
 import { DndContext, DragOverlay, PointerSensor, TouchSensor, pointerWithin, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { Link, useNavigate } from 'react-router-dom';
 import { db } from '../../data/db';
@@ -6,6 +6,7 @@ import { useCircuits, useEquipment, useExerciseMap, useFolders, useJourneys } fr
 import { circuitsRepo, foldersRepo, journeysRepo } from '../../data/repositories';
 import { matchesJourneyFilter } from '../../domain/journey/journey';
 import { JourneyBadge } from '../journeys/parts';
+import { searchWorkouts } from '../../domain/search/workoutSearch';
 import { createCircuit } from '../../domain/circuit/factory';
 import { formatDuration, summarizeCircuit } from '../../domain/summary/summary';
 import { TEMPLATES, circuitFromTemplate } from '../../domain/templates/templates';
@@ -25,7 +26,7 @@ function DropTarget({ id, active, onClick, children }: { id: string; active?: bo
   );
 }
 
-function CircuitCard({ c, exMap, eqByKey, journeys, onAddToJourney }: { c: Circuit; exMap: Map<string, Exercise>; eqByKey: Map<string, Equipment>; journeys: Journey[]; onAddToJourney: () => void }) {
+function CircuitCard({ c, via, exMap, eqByKey, journeys, onAddToJourney }: { c: Circuit; via: string[]; exMap: Map<string, Exercise>; eqByKey: Map<string, Equipment>; journeys: Journey[]; onAddToJourney: () => void }) {
   const mine = journeys.filter((j) => j.workoutIds.includes(c.id));
   const s = summarizeCircuit(c, (id) => exMap.get(id));
   const eq = s.equipmentKeys.map((k) => eqByKey.get(k)?.label ?? k);
@@ -42,6 +43,7 @@ function CircuitCard({ c, exMap, eqByKey, journeys, onAddToJourney }: { c: Circu
           {s.approximate ? t.builder.approx : ''}{formatDuration(s.totalSec)} · {t.workouts.exercises(s.exerciseCount)}
         </div>
         <div className="mt-1 truncate text-sm text-muted">{eq.length ? eq.join(' · ') : t.builder.bodyweightOnly}</div>
+        {via.length > 0 && <div className="mt-1 truncate text-sm font-semibold text-accent">{t.workouts.contains(via)}</div>}
         {(c.tags.length > 0 || mine.length > 0) && (
           <div className="mt-2 flex flex-wrap gap-1.5">
             {mine.map((j) => <JourneyBadge key={j.id} j={j} />)}
@@ -73,6 +75,7 @@ export function WorkoutsPage() {
   const journeys = useMemo(() => (allJourneys ?? []).filter((j) => j.status !== 'archived'), [allJourneys]);
   const [journeyFilter, setJourneyFilter] = useState<Set<string>>(new Set());
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const [journeyFor, setJourneyFor] = useState<Circuit | null>(null);
   const exMap = useExerciseMap();
   const equipment = useEquipment();
@@ -93,16 +96,19 @@ export function WorkoutsPage() {
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 120, tolerance: 6 } }),
   );
-  const visible = useMemo(
-    () =>
-      (circuits ?? []).filter(
+  const visible = useMemo(() => {
+    const filtered = (circuits ?? []).filter(
         (c) =>
           (folderId === 'all' || (folderId === 'fav' ? c.isFavorite : folderId === 'none' ? !c.folderId || !(folders ?? []).some((f) => f.id === c.folderId) : c.folderId === folderId)) && (!tag || c.tags.includes(tag))
-          && matchesJourneyFilter(c.id, journeyFilter, journeys)
-          && (!query.trim() || c.name.toLowerCase().includes(query.trim().toLowerCase())),
-      ),
-    [circuits, folders, folderId, tag, journeyFilter, journeys, query],
-  );
+          && matchesJourneyFilter(c.id, journeyFilter, journeys),
+    );
+    return searchWorkouts(filtered, deferredQuery, {
+      exercise: (id) => exMap?.get(id),
+      folderName: (c) => folders?.find((f) => f.id === c.folderId)?.name,
+      journeyNames: (c) => journeys.filter((j) => j.workoutIds.includes(c.id)).map((j) => j.name),
+    });
+  }, [circuits, folders, folderId, tag, journeyFilter, journeys, deferredQuery, exMap]);
+  const clearAll = () => { setQuery(''); setFolderId('all'); setTag(null); setJourneyFilter(new Set()); };
 
   const createAndOpen = async (c: Circuit) => {
     await db.circuits.add({ ...c, isDraft: true });
@@ -133,7 +139,7 @@ export function WorkoutsPage() {
       <header className="pt-safe border-b border-line px-4 pb-3">
         <div className="flex items-center gap-2">
           <h1 className="sr-only">{t.workouts.title}</h1>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.journeys.search} aria-label={t.journeys.search}
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.workouts.searchPlaceholder} aria-label={t.journeys.search}
             className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 placeholder:text-muted" />
           <button onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {t.workouts.new}</button>
         </div>
@@ -185,11 +191,17 @@ export function WorkoutsPage() {
 
       {toast && <p className="px-4 pt-3 text-center font-semibold text-done" role="status">{toast}</p>}
       <div className="flex-1 overflow-y-auto px-4 py-4">
-        {visible.length === 0 ? (
+        {circuits.length === 0 ? (
           <p className="py-8 text-center text-muted">{t.workouts.empty}</p>
+        ) : visible.length === 0 ? (
+          <div className="py-8 text-center" role="status">
+            <p className="font-semibold">{query.trim() ? t.workouts.noMatch(query.trim()) : t.workouts.noneHere}</p>
+            <p className="mt-1 text-muted">{t.workouts.noMatchHint}</p>
+            <button onClick={clearAll} className="mt-4 min-h-12 rounded-xl bg-surface-2 px-5 font-semibold">{t.workouts.showAll}</button>
+          </div>
         ) : (
           <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-            {visible.map((c) => <CircuitCard key={c.id} c={c} exMap={exMap} eqByKey={eqByKey} journeys={journeys} onAddToJourney={() => setJourneyFor(c)} />)}
+            {visible.map(({ c, via }) => <CircuitCard key={c.id} c={c} via={via} exMap={exMap} eqByKey={eqByKey} journeys={journeys} onAddToJourney={() => setJourneyFor(c)} />)}
           </ul>
         )}
       </div>
