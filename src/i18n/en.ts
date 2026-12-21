@@ -692,6 +692,13 @@ export const en = {
     intro: 'Your best completed set of each exercise, from the weights and reps saved with your workouts.',
     kind: { weight: 'Heaviest', reps: 'Most reps', time: 'Longest' },
     showAll: (n: number) => `Show all ${n}`,
+    mine: 'My progress',
+    best: 'Best',
+    latest: 'Latest',
+    oneMore: 'Do it in one more workout to see a chart here.',
+    chartTitle: { weight: 'Heaviest set per workout', reps: 'Most reps per workout', time: 'Longest set per workout' },
+    chartLabel: (name: string, n: number) => `${name}: best set in each of ${n} workouts. Use the left and right arrow keys to read each one, or open the list below.`,
+    allWorkouts: (n: number) => (n === 1 ? 'Show the workout' : `Show all ${n} workouts`),
     empty: 'No records yet. Finish a workout and your best sets show up here. Enter the weight and reps you did during the rest after a set.',
   },
   soon: {
