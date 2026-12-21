@@ -32,7 +32,8 @@ function forwarded(req: Request): Record<string, string> {
 }
 function callerJwt(req: Request): string | null {
   const m = /^Bearer\s+([A-Za-z0-9_\-.]{20,4096})$/.exec(req.headers.get('Authorization') ?? '');
-  return m && m[1] !== ANON ? m[1] : null;
+  // The anon key and the new publishable keys (sb_publishable_...) are not a signed-in caller.
+  return m && m[1] !== ANON && !m[1].startsWith('sb_') ? m[1] : null;
 }
 
 type Rpc = { ok?: boolean; error?: string; [k: string]: unknown };
