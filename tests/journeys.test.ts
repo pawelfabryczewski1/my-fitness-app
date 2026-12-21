@@ -6,7 +6,7 @@ import { ensureSeeded } from '../src/data/seed/seedDb';
 import { ensurePresetCircuits } from '../src/data/seed/presetCircuits';
 import { journeysRepo } from '../src/data/repositories';
 import { createBackup, restoreBackup } from '../src/data/backup';
-import { JOURNEY_TEMPLATES, addDays, createJourney, daysBetween, duplicateJourney, journeyProgress, matchesJourneyFilter } from '../src/domain/journey/journey';
+import { JOURNEY_TEMPLATES, addDays, createJourney, daysBetween, duplicateJourney, journeyProgress, journeyState, matchesJourneyFilter } from '../src/domain/journey/journey';
 import type { Journey, WorkoutSession } from '../src/domain/types';
 
 const day = (d: string, h = 12) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd, h).getTime(); };
@@ -34,6 +34,24 @@ describe('journey maths', () => {
   });
   it('open-ended journeys have no planned total', () => {
     expect(journeyProgress({ ...j, endDate: undefined }, [], day('2026-12-15')).planned).toBeUndefined();
+  });
+  it('state: on track, behind and the ends of a journey', () => {
+    const at = (d: string, n: number, patch: Partial<Journey> = {}) => {
+      const jj = { ...j, ...patch };
+      return journeyState(jj, journeyProgress(jj, Array.from({ length: n }, (_, i) => session('j1', day('2026-12-07') + i)), day(d)), day(d));
+    };
+    expect(at('2026-12-13', 0)).toEqual({ kind: 'onTrack' }); // the first week is still running
+    expect(at('2026-12-14', 1)).toEqual({ kind: 'behind', by: 2 }); // week 1 planned 3
+    expect(at('2026-12-20', 3)).toEqual({ kind: 'onTrack' });
+    expect(at('2026-12-06', 0)).toEqual({ kind: 'upcoming' });
+    expect(at('2026-12-20', 12)).toEqual({ kind: 'finished' });
+    expect(at('2027-01-03', 5)).toEqual({ kind: 'behind', by: 4 }); // last day
+    expect(at('2027-01-04', 5)).toEqual({ kind: 'ended' });
+    expect(at('2026-12-20', 0, { status: 'paused' })).toEqual({ kind: 'notStarted' });
+    expect(at('2026-12-20', 1, { status: 'paused' })).toEqual({ kind: 'paused' });
+    expect(at('2026-12-20', 0, { status: 'completed' })).toEqual({ kind: 'completed' });
+    expect(at('2026-12-20', 0, { workoutIds: [] })).toEqual({ kind: 'open' });
+    expect(at('2027-03-01', 60, { endDate: undefined })).toEqual({ kind: 'onTrack' });
   });
   it('journey filter: OR across journeys, plus No journey', () => {
     const js = [j, createJourney({ id: 'j2', workoutIds: ['b', 'c'] })];

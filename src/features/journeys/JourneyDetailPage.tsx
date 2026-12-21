@@ -7,12 +7,12 @@ import { db } from '../../data/db';
 import { useCircuits, useExerciseMap, useJourney, useSessions } from '../../data/hooks';
 import { journeysRepo } from '../../data/repositories';
 import { createCircuit } from '../../domain/circuit/factory';
-import { journeyProgress, journeySessions, perWeekOf } from '../../domain/journey/journey';
+import { durationWeeks, journeyProgress, journeySessions, journeyState, perWeekOf } from '../../domain/journey/journey';
 import { formatDuration, summarizeCircuit } from '../../domain/summary/summary';
 import type { Circuit, Exercise, Journey } from '../../domain/types';
 import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
 import { Stepper } from '../../ui/Stepper';
-import { colorVar, ProgressBar, WorkoutPicker } from './parts';
+import { colorVar, ProgressBar, StateLabel, WorkoutPicker } from './parts';
 import { t } from '../../i18n/en';
 import { PlanJourneySheet } from '../calendar/PlanJourneySheet';
 import { useSchedule } from '../../data/hooks';
@@ -74,6 +74,8 @@ export function JourneyDetailPage() {
 
   const workouts = j.workoutIds.map((cid) => byId.get(cid)).filter((c): c is Circuit => !!c);
   const p = journeyProgress(j, sessions, Date.now(), new Set(byId.keys()));
+  const state = journeyState(j, p);
+  const notStarted = state.kind === 'notStarted';
   const done = journeySessions(j, sessions);
   const onDragEnd = (e: DragEndEvent) => {
     if (!e.over || e.active.id === e.over.id) return;
@@ -105,14 +107,14 @@ export function JourneyDetailPage() {
             </div>
             <div className="mt-2 flex flex-wrap gap-2 text-[13px]">
               <span className="rounded-md bg-surface-2 px-2 py-0.5">{t.journeys.goal[j.goal]}</span>
-              <span className="rounded-md bg-surface-2 px-2 py-0.5">{t.journeys.status[j.status]}</span>
+              <span className="rounded-md bg-surface-2 px-2 py-0.5"><StateLabel s={state} /></span>
               {j.target && <span className="rounded-md bg-surface-2 px-2 py-0.5">{t.journeys.target}: {j.target.metric} {j.target.value}{j.target.unit ? ` ${j.target.unit}` : ''}</span>}
             </div>
             {j.objective && <p className="mt-3 whitespace-pre-line text-[17px]">{j.objective}</p>}
             {j.status === 'paused' && done.length === 0 && (
               <button onClick={async () => { await journeysRepo.setStatus(j.id, 'active'); setPlanning(true); }} className="mt-4 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.journeys.startJourney}</button>
             )}
-            <div className="mt-4"><ProgressBar p={p} color={j.color} /></div>
+            {notStarted ? <p className="mt-4 font-semibold">{t.journeys.size(p.planned, durationWeeks(j))}</p> : <div className="mt-4"><ProgressBar p={p} color={j.color} /></div>}
             {(() => {
               const upcoming = (schedule ?? []).filter((e) => e.journeyId === j.id && e.status === 'planned').sort((a, b) => a.date.localeCompare(b.date));
               return (
@@ -127,12 +129,12 @@ export function JourneyDetailPage() {
                 </div>
               );
             })()}
-            <dl className="mt-3 grid grid-cols-2 gap-3">
+            {!notStarted && <dl className="mt-3 grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-surface-2 p-3"><dt className="text-sm text-muted">{t.journeys.workouts}</dt><dd className="text-xl font-bold">{t.journeys.progress(p.done, p.planned)}</dd></div>
               <div className="rounded-xl bg-surface-2 p-3"><dt className="text-sm text-muted">{t.journeys.dayLabel}</dt><dd className="text-xl font-bold">{t.journeys.day(p.day, p.totalDays)}</dd></div>
               <div className="rounded-xl bg-surface-2 p-3"><dt className="text-sm text-muted">{t.journeys.streakLabel}</dt><dd className="text-xl font-bold">{p.streak ? `🔥 ${t.journeys.streak(p.streak)}` : t.journeys.noStreak}</dd></div>
               <div className="rounded-xl bg-surface-2 p-3"><dt className="text-sm text-muted">{t.journeys.last7}</dt><dd className="text-xl font-bold">{t.journeys.ofPlan(p.thisWeek, p.weekly)}</dd></div>
-            </dl>
+            </dl>}
           </div>
         </section>
 

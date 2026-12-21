@@ -80,6 +80,27 @@ export function journeyProgress(j: Journey, sessions: WorkoutSession[], now = Da
   };
 }
 
+export type JourneyState =
+  | { kind: 'notStarted' | 'paused' | 'completed' | 'archived' | 'upcoming' | 'finished' | 'ended' | 'onTrack' | 'open' }
+  | { kind: 'behind'; by: number };
+
+/**
+ * Where a journey stands. Pace looks at the full weeks since its start date: the running week never counts
+ * against you. 'finished' = every planned workout done; 'ended' = the end date passed first;
+ * 'open' = active with nothing planned per week, so there is no pace to compare with.
+ */
+export function journeyState(j: Journey, p: JourneyProgress, now = Date.now()): JourneyState {
+  if (j.status === 'paused') return { kind: p.done ? 'paused' : 'notStarted' };
+  if (j.status !== 'active') return { kind: j.status };
+  if (p.day < 1) return { kind: 'upcoming' };
+  if (p.planned && p.done >= p.planned) return { kind: 'finished' };
+  const elapsed = daysBetween(j.startDate, dayKey(now));
+  if (p.totalDays && elapsed >= p.totalDays) return { kind: 'ended' };
+  if (!p.weekly) return { kind: 'open' };
+  const by = Math.floor(elapsed / 7) * p.weekly - p.done;
+  return by > 0 ? { kind: 'behind', by } : { kind: 'onTrack' };
+}
+
 /**
  * The workout to do next: the first one, in journey order, still short of its sessions for this
  * calendar week (Monday start). Undefined when the week's plan is done or nothing is planned.

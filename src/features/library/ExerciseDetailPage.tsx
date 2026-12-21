@@ -16,6 +16,7 @@ import { Tag } from '../../ui/Chip';
 import { muscleLabel } from '../../ui/labels';
 import { t } from '../../i18n/en';
 import { InfoButton } from '../explainer/InfoButton';
+import { MyProgress } from '../history/MyProgress';
 import { openExplainer } from '../explainer/explainerStore';
 import { useExplainer } from '../../data/explainers';
 
@@ -148,6 +149,7 @@ export function ExerciseDetailPage() {
           {t.explainer.howTo}
           <span className="ml-auto text-muted" aria-hidden>›</span>
         </button>
+        <MyProgress exerciseId={ex.id} name={ex.name} />
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.cues}</h2>
         <ul className="space-y-2 text-[17px]">
           {(explainer?.cues ?? ex.formCues).map((s, i) => <li key={i} className="before:mr-2 before:text-done before:content-['✓']">{s}</li>)}

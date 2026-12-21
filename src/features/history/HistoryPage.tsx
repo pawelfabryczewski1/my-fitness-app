@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useSessions } from '../../data/hooks';
 import { dayKey, monthGrid, totals, weekStart, weekStreak, completed } from '../../domain/history/stats';
 import { formatDuration } from '../../domain/summary/summary';
 import type { WorkoutSession } from '../../domain/types';
 import { t } from '../../i18n/en';
+import { RecordsView } from './RecordsView';
 
 const dateFmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
@@ -23,6 +24,9 @@ export function Stat({ label, value, sub }: { label: string; value: string; sub?
 export function HistoryPage() {
   const sessions = useSessions();
   const now = Date.now();
+  // In the address, so Back from an exercise returns to the records.
+  const [params, setParams] = useSearchParams();
+  const records = params.get('view') === 'records';
   const [cursor, setCursor] = useState(() => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() }; });
   const [selectedDay, setSelectedDay] = useState<string | null>(null);
 
@@ -46,8 +50,17 @@ export function HistoryPage() {
     <div className="h-full overflow-y-auto pb-8">
       <header className="pt-safe px-4 pb-2">
         <h1 className="sr-only">{t.history.title}</h1>
+        <div className="grid grid-cols-2 gap-1 rounded-2xl bg-surface-2 p-1 md:max-w-md" role="tablist" aria-label={t.history.title}>
+          {[false, true].map((r) => (
+            <button key={String(r)} role="tab" aria-selected={records === r} onClick={() => setParams(r ? { view: 'records' } : {}, { replace: true })}
+              className={`min-h-11 rounded-xl text-[15px] font-semibold ${records === r ? 'bg-accent text-on-accent' : 'text-muted'}`}>
+              {r ? t.records.title : t.records.workouts}
+            </button>
+          ))}
+        </div>
       </header>
 
+      {records ? <RecordsView sessions={sessions} /> : <>
       <div className="grid grid-cols-3 gap-2 px-4">
         <Stat label={t.history.thisWeek} value={t.history.workouts(week.workouts)} sub={t.history.minutes(week.activeMin)} />
         <Stat label={t.history.streak} value={t.history.weeks(streak)} sub={streak > 0 ? '🔥' : undefined} />
@@ -101,6 +114,7 @@ export function HistoryPage() {
       </ul>
       </div>
       </div>
+      </>}
     </div>
   );
 }
