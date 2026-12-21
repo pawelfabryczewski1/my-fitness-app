@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useSettings } from '../../data/hooks';
 import {
   askGemini, availableEquipment, coachChatConfigured, coachServerStatus, copyToChatText, exerciseLinks, liveExercises,
@@ -8,8 +9,10 @@ import { parsePlan } from '../../domain/coach/plan';
 import { todayPlan, weekPlan, type SessionKind } from '../../domain/coach/rules';
 import { defaultProfile, type CoachPlan, type CoachProfile, type Readiness } from '../../domain/coach/types';
 import { Chip } from '../../ui/Chip';
+import { useCalendarData } from '../calendar/calendarUI';
 import { PlanView } from './PlanView';
 import { ProfileForm } from './ProfileForm';
+import { SuggestionCard } from './SuggestionCard';
 import { t } from '../../i18n/en';
 
 const tc = t.coach;
@@ -19,7 +22,10 @@ const READY = Object.keys(tc.readiness) as Readiness[];
 
 export function CoachPage() {
   const settings = useSettings();
-  const [tab, setTab] = useState<Tab>(() => (localStorage.getItem('coach-tab') as Tab) || 'plan');
+  // Today can open the planner with a focus already picked, e.g. /coach?focus=recovery.
+  const [params] = useSearchParams();
+  const focus = KINDS.find((k) => k === params.get('focus'));
+  const [tab, setTab] = useState<Tab>(() => (focus ? 'plan' : localStorage.getItem('coach-tab') as Tab) || 'plan');
   const [profile, setProfile] = useState<CoachProfile | null>(null);
   useEffect(() => { if (settings && !profile) setProfile(settings.coach ?? defaultProfile()); }, [settings, profile]);
   // Autosave the profile 400 ms after the last change.
@@ -42,7 +48,7 @@ export function CoachPage() {
       </header>
       <div className="flex-1 overflow-y-auto">
         {tab === 'profile' && <ProfileForm profile={profile} onChange={setProfile} />}
-        {tab === 'plan' && <PlanTab profile={profile} openProfile={() => go('profile')} />}
+        {tab === 'plan' && <PlanTab profile={profile} focus={focus} openProfile={() => go('profile')} />}
         {tab === 'chat' && <ChatTab profile={profile} setProfile={setProfile} />}
       </div>
     </div>
@@ -51,8 +57,9 @@ export function CoachPage() {
 
 // ---------- rule planner ----------
 
-function PlanTab({ profile, openProfile }: { profile: CoachProfile; openProfile: () => void }) {
-  const [kind, setKind] = useState<SessionKind | 'auto'>('auto');
+function PlanTab({ profile, focus, openProfile }: { profile: CoachProfile; focus?: SessionKind; openProfile: () => void }) {
+  const data = useCalendarData();
+  const [kind, setKind] = useState<SessionKind | 'auto'>(focus ?? 'auto');
   const [minutes, setMinutes] = useState(profile.sessionMinutes);
   const [readiness, setReadiness] = useState<Readiness>('normal');
   const [plan, setPlan] = useState<CoachPlan | null>(null);
@@ -85,6 +92,7 @@ function PlanTab({ profile, openProfile }: { profile: CoachProfile; openProfile:
           <button onClick={openProfile} className="mt-2 min-h-11 font-semibold text-accent">{tc.openProfile} ›</button>
         </div>
       )}
+      {data && <SuggestionCard data={data} />}
       <section className="space-y-3 rounded-2xl border border-line bg-surface p-4">
         <h2 className="text-lg font-bold">{tc.today}</h2>
         <div>

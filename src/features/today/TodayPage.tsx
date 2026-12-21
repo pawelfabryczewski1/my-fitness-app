@@ -7,6 +7,7 @@ import type { Circuit, Exercise } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { fmtDay, useCalendarData, type CalendarData } from '../calendar/calendarUI';
 import { TodayCard } from '../calendar/TodayCard';
+import { SuggestionCard } from '../coach/SuggestionCard';
 import { Stat } from '../history/HistoryPage';
 import { ProgressBar, StateLabel } from '../journeys/parts';
 import { canResume, readSaved } from '../player/savedWorkout';
@@ -138,6 +139,7 @@ export function TodayPage() {
         <div className="space-y-4">
           <ContinueCard data={data} />
           <TodayCard />
+          <SuggestionCard data={data} onToday />
           <Journeys data={data} />
         </div>
         <div className="space-y-4">
