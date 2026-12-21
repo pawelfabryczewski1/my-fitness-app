@@ -5,6 +5,7 @@ import { activeFilterCount, searchExercises } from '../../domain/search/search';
 import { useLibraryStore } from '../../state/libraryStore';
 import { Chip } from '../../ui/Chip';
 import { t } from '../../i18n/en';
+import { useProgressiveList } from '../../ui/useProgressiveList';
 import { ExerciseRow, SelectableExerciseRow } from './ExerciseRow';
 import { AddToWorkoutSheet } from '../workouts/AddToWorkoutSheet';
 import { appendExercises } from '../../domain/circuit/factory';
@@ -30,6 +31,7 @@ export function LibraryPage() {
     () => searchExercises(exercises ?? [], deferredQuery, filters, available),
     [exercises, deferredQuery, filters, available],
   );
+  const list = useProgressiveList(results, `${deferredQuery}|${JSON.stringify(filters)}`, 'library');
   const recent = useMemo(
     () => recentIds.map((id) => exercises?.find((e) => e.id === id)).filter((e) => e && !e.deletedAt) as NonNullable<typeof exercises>,
     [recentIds, exercises],
@@ -83,21 +85,22 @@ export function LibraryPage() {
         </div>
       </header>
 
-      <div className="flex-1 overflow-y-auto">
+      <div ref={list.scrollRef} className="flex-1 overflow-y-auto">
         {showRecent && (
           <section>
             <h2 className="px-4 pt-4 pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{t.library.recent}</h2>
-            <ul>{recent.map((ex) => <ExerciseRow key={`r-${ex.id}`} ex={ex} equipmentByKey={equipmentByKey} />)}</ul>
+            <ul className="lg:grid lg:grid-cols-2 lg:gap-x-6">{recent.map((ex) => <ExerciseRow key={`r-${ex.id}`} ex={ex} equipmentByKey={equipmentByKey} />)}</ul>
           </section>
         )}
         <h2 className="px-4 pt-4 pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{t.library.results(results.length)}</h2>
         {results.length === 0 ? (
           <p className="px-4 py-8 text-muted">{t.library.noResults}</p>
         ) : (
-          <ul>{results.map((ex) => (selectMode
+          <ul className="lg:grid lg:grid-cols-2 lg:gap-x-6">{list.shown.map((ex) => (selectMode
             ? <SelectableExerciseRow key={ex.id} ex={ex} equipmentByKey={equipmentByKey} order={selected.indexOf(ex.id)} onToggle={() => toggleSelected(ex.id)} />
             : <ExerciseRow key={ex.id} ex={ex} equipmentByKey={equipmentByKey} />))}</ul>
         )}
+        <div ref={list.endRef} />
       </div>
 
       {selectMode && (
