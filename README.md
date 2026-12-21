@@ -69,6 +69,11 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
 - Phone calendar subscription feed and push reminders run on Supabase (`supabase/`): setup in [docs/SETUP-calendar-sync.md](docs/SETUP-calendar-sync.md). Without it, .ics export still works.
 - Manual test checklist: `docs/TEST-calendar.md`.
 
+## User accounts and access
+- Accounts, roles (Super Admin, Administrator, Coach, Standard user, Viewer, custom), invitations, audit log and self-service run on Supabase Auth; off until `ACCOUNTS_ENABLED` is set. Setup: [docs/SETUP-accounts.md](docs/SETUP-accounts.md).
+- Database: `supabase/migrations/20261221000000_access.sql`. App: `src/access/` (session, permissions), screens in `src/features/auth/`, `src/features/account/`, `src/features/admin/`.
+- Security tests run against a real PostgreSQL: `LEVELAPP_TEST_PG=postgres://… npm test` (CI starts one). Manual checklist: `docs/TEST-accounts.md`.
+
 ## Adding exercises
 Add a line to one of `src/data/seed/exercises/*.ts` using the compact `e(...)` format documented in
 `build.ts`, then bump `SEED_VERSION` in `src/data/seed/exercises/index.ts`, and add its movement to

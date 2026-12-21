@@ -17,6 +17,15 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A throwaway PostgreSQL for the user access security tests (tests/accessDb.test.ts).
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,11 +34,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+        env:
+          LEVELAPP_TEST_PG: postgres://postgres:postgres@localhost:5432/postgres
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
           # Calendar sync (Supabase). Empty until SUPABASE_PROJECT_REF is set; the app then offers .ics export only.
           VITE_SYNC_URL: ${{ vars.SUPABASE_PROJECT_REF != '' && format('https://{0}.supabase.co/functions/v1', vars.SUPABASE_PROJECT_REF) || '' }}
+          # User accounts (docs/SETUP-accounts.md). Off until ACCOUNTS_ENABLED is 'true'; the app then works without sign-in, as before.
+          VITE_SUPABASE_URL: ${{ vars.ACCOUNTS_ENABLED == 'true' && vars.SUPABASE_PROJECT_REF != '' && format('https://{0}.supabase.co', vars.SUPABASE_PROJECT_REF) || '' }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.ACCOUNTS_ENABLED == 'true' && vars.SUPABASE_ANON_KEY || '' }}
       # GitHub Pages has no SPA routing: serve index.html for unknown paths.
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3

@@ -3,11 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import { rigFor } from '../../animation/ExerciseAnimation';
 import { CLIPS } from '../../animation/rig/clips';
 import { useExplainer } from '../../data/explainers';
-import { useExercise, useSettings } from '../../data/hooks';
+import { useExercise } from '../../data/hooks';
 import { availableTabs, type ExplainerTab } from '../../domain/explainer/explainer';
 import type { Exercise, ExerciseExplainer } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { useExplainerUI } from './explainerStore';
+import { useCan } from '../../access/session';
 import { BreathTempo, Cues, GuideSection, StepsSection, VideoSection } from './sections';
 import { SuggestSheet } from './SuggestSheet';
 
@@ -22,7 +23,8 @@ export function ExplainerHost() {
 function ExplainerPanel({ ex }: { ex: Exercise }) {
   const { variant, autoPaused, lastTab, close, swap, setTab } = useExplainerUI();
   const e = useExplainer(ex);
-  const settings = useSettings();
+  const canEditBuiltIn = useCan('exercises.edit');
+  const canTrain = useCan('training.personal');
   const navigate = useNavigate();
   const [suggest, setSuggest] = useState(false);
   const sheet = useRef<HTMLDivElement>(null);
@@ -56,7 +58,7 @@ function ExplainerPanel({ ex }: { ex: Exercise }) {
   const canDraw = !!CLIPS[rigFor(ex).clip];
   const tabs = availableTabs(e, canDraw);
   const tab: ExplainerTab | undefined = tabs.includes(lastTab) ? lastTab : tabs[0];
-  const edit = ex.isCustom ? `/library/${ex.id}/explainer` : settings?.adminMode ? `/admin/explainers/${ex.id}` : null;
+  const edit = ex.isCustom ? (canTrain ? `/library/${ex.id}/explainer` : null) : canEditBuiltIn ? `/admin/explainers/${ex.id}` : null;
   const openEdit = () => { close(false); if (edit) navigate(edit); };
 
   return (

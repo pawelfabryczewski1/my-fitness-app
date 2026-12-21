@@ -8,6 +8,7 @@ import { newMediaAsset } from '../../domain/exercise/custom';
 import type { DiagramFrame, Exercise, ExerciseExplainer, ExplainerVideo } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { ConfirmDialog } from '../../ui/Sheet';
+import { useCan } from '../../access/session';
 import { useOnline } from '../../ui/useOnline';
 import { FramePicture, GuideSection, StepsSection, Thumb, VideoSection } from './sections';
 
@@ -35,7 +36,8 @@ export function ExplainerEditorPage({ mode }: { mode: 'admin' | 'mine' }) {
   const ex = useExercise(id);
   const settings = useSettings();
   const navigate = useNavigate();
-  const allowed = ex && (mode === 'mine' ? ex.isCustom : !ex.isCustom && !!settings?.adminMode);
+  const canEditBuiltIn = useCan('exercises.edit');
+  const allowed = ex && (mode === 'mine' ? ex.isCustom : !ex.isCustom && canEditBuiltIn);
   const [draft, setDraft] = useState<ExerciseExplainer | null>(null);
 
   useEffect(() => {

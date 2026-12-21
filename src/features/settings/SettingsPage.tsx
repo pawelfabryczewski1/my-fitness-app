@@ -11,6 +11,8 @@ import { speak, unlockSpeech, voiceStatus } from '../../cues/speech';
 import type { Equipment } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { LibraryTransfer } from './LibraryTransfer';
+import { AccountSection } from './AccountSection';
+import { useAccess, useCan } from '../../access/session';
 import { CircuitTransfer } from './CircuitTransfer';
 import { BackupSection } from './BackupSection';
 import { ThemePicker } from './ThemePicker';
@@ -94,6 +96,8 @@ export function SettingsPage() {
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const settings = useSettings();
   const [diag, setDiag] = useState('');
+  const accounts = useAccess((s) => s.gate) !== 'local';
+  const contentAdmin = useCan(['exercises.edit', 'exercises.upload_media', 'media.upload_images', 'media.upload_videos']);
 
   useEffect(() => {
     navigator.storage?.persisted?.().then(setPersisted).catch(() => setPersisted(null));
@@ -112,6 +116,7 @@ export function SettingsPage() {
       <header className="pt-safe px-4 pb-3">
         <h1 className="text-2xl font-bold">{t.settings.title}</h1>
       </header>
+      <AccountSection />
 
       <h2 className="px-4 pt-2 pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{t.settings.lists}</h2>
       <Collapsible id="equipment" title={t.settings.equipment} summary={t.settings.itemsCount((equipment ?? []).filter((e) => e.available).length, (equipment ?? []).length)}>
@@ -253,7 +258,7 @@ export function SettingsPage() {
       <Collapsible id="circuit-transfer" title={t.circuitTransfer.title}><CircuitTransfer /></Collapsible>
       <Collapsible id="backup" title={t.backup.title}><BackupSection /></Collapsible>
       <Collapsible id="suggestions" title={t.suggest.mine}><MySuggestions /></Collapsible>
-      {settings && <Collapsible id="admin" title={t.admin.section} summary={settings.adminMode ? t.admin.mode : undefined}><AdminSection settings={settings} /></Collapsible>}
+      {settings && (!accounts || contentAdmin) && <Collapsible id="admin" title={accounts ? t.admin.contentSection : t.admin.section} summary={!accounts && settings.adminMode ? t.admin.mode : undefined}><AdminSection settings={settings} /></Collapsible>}
 
       <section className="px-4 pt-8">
         <h2 className="text-lg font-semibold">{t.settings.storage}</h2>

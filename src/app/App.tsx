@@ -22,7 +22,19 @@ import { ExplainerEditorPage } from '../features/explainer/ExplainerEditorPage';
 import { CalendarPage } from '../features/calendar/CalendarPage';
 import { ScheduleHost } from '../features/calendar/ScheduleSheet';
 import { CoachPage } from '../features/coach/CoachPage';
+import { AuthGate } from '../features/auth/AuthGate';
+import { usePermissions, useAccess } from '../access/session';
+import { TAB_PERMISSION, homePath, routeAllowed } from '../access/permissions';
+import { NotAllowed } from '../features/admin/ui';
+import { WorkoutReadOnly } from '../features/builder/WorkoutReadOnly';
 
+const AccountPage = lazy(() => import('../features/account/AccountPage').then((m) => ({ default: m.AccountPage })));
+const UsersPage = lazy(() => import('../features/admin/UsersPage').then((m) => ({ default: m.UsersPage })));
+const UserDetailPage = lazy(() => import('../features/admin/UserDetailPage').then((m) => ({ default: m.UserDetailPage })));
+const RolesPage = lazy(() => import('../features/admin/RolesPage').then((m) => ({ default: m.RolesPage })));
+const InvitationsPage = lazy(() => import('../features/admin/InvitationsPage').then((m) => ({ default: m.InvitationsPage })));
+const AuditPage = lazy(() => import('../features/admin/AuditPage').then((m) => ({ default: m.AuditPage })));
+const AccessSettingsPage = lazy(() => import('../features/admin/AccessSettingsPage').then((m) => ({ default: m.AccessSettingsPage })));
 const MediaLibraryPage = lazy(() => import('../features/media/MediaLibraryPage').then((m) => ({ default: m.MediaLibraryPage })));
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
@@ -37,18 +49,29 @@ const TABS = [
 ];
 
 export function App() {
+  return <AuthGate><AppShell /></AuthGate>;
+}
+
+function AppShell() {
   const path = useLocation().pathname;
   const inPlayer = path.endsWith('/play') || path.startsWith('/dev');
   const introOpen = useIntroOpen();
+  const perms = usePermissions();
+  const offline = useAccess((s) => s.offline);
+  const can = (p: Parameters<typeof perms.has>[0]) => perms.has(p);
+  const tabs = TABS.filter((tab) => { const need = TAB_PERMISSION[tab.to]; return !need || can(need); });
   // First screen is on the page: the splash may hand over now.
   useEffect(() => { launchHandle()?.ready(); }, []);
+  const allowed = routeAllowed(path, can);
   return (
     <div className="flex h-full flex-col">
+      {offline && !inPlayer && <p role="status" className="pt-safe bg-surface-2 px-4 py-1 text-center text-xs text-muted">{t.access.offline}</p>}
       <main className="min-h-0 flex-1">
+        {!allowed ? <NotAllowed /> : <Suspense>
         <Routes>
-          <Route path="/" element={<Navigate to="/workouts" replace />} />
+          <Route path="/" element={<Navigate to={homePath(can)} replace />} />
           <Route path="/workouts" element={<WorkoutsPage />} />
-          <Route path="/circuits/:id" element={<BuilderPage />} />
+          <Route path="/circuits/:id" element={can('training.personal') ? <BuilderPage /> : <WorkoutReadOnly />} />
           <Route path="/circuits/:id/play" element={<PlayerPage />} />
           <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/journeys" element={<JourneysPage />} />
@@ -67,12 +90,21 @@ export function App() {
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/coach" element={<CoachPage />} />
           {RigGallery && <Route path="/dev/rig" element={<Suspense><RigGallery /></Suspense>} />}
-          <Route path="*" element={<Navigate to="/library" replace />} />
+          <Route path="/account" element={<AccountPage />} />
+          <Route path="/admin" element={<Navigate to="/admin/users" replace />} />
+          <Route path="/admin/users" element={<UsersPage />} />
+          <Route path="/admin/users/:id" element={<UserDetailPage />} />
+          <Route path="/admin/roles" element={<RolesPage />} />
+          <Route path="/admin/invitations" element={<InvitationsPage />} />
+          <Route path="/admin/audit" element={<AuditPage />} />
+          <Route path="/admin/settings" element={<AccessSettingsPage />} />
+          <Route path="*" element={<Navigate to={can('exercises.view') ? '/library' : homePath(can)} replace />} />
         </Routes>
+        </Suspense>}
       </main>
       {!inPlayer && <UpdateBanner />}
-      {!inPlayer && <nav className="pb-safe grid grid-cols-7 border-t border-line bg-surface">
-        {TABS.map((tab) => (
+      {!inPlayer && <nav className="pb-safe grid border-t border-line bg-surface" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+        {tabs.map((tab) => (
           <NavLink
             key={tab.to}
             to={tab.to}

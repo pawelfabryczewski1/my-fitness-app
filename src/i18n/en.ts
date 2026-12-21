@@ -2,12 +2,14 @@
 import { calendarEn } from './calendar.en';
 import { coachEn } from './coach.en';
 import { mediaEn } from './media.en';
+import { accessEn } from './access.en';
 export const en = {
   appName: 'LevelApp',
   tabs: { workouts: 'Workouts', calendar: 'Calendar', journeys: 'Journeys', library: 'Library', history: 'History', settings: 'Settings', coach: 'Coach' },
   calendar: calendarEn,
   coach: coachEn,
   media: mediaEn,
+  access: accessEn,
   library: {
     title: 'Library',
     searchPlaceholder: 'Search, e.g. rdl, kb swing, #pushups',
@@ -292,6 +294,7 @@ export const en = {
   },
   admin: {
     section: 'Admin',
+    contentSection: 'Content administration',
     mode: 'Admin mode',
     modeHelp: 'Edit the explainers of built-in exercises and review suggestions on this device. Real admin accounts come later.',
     editExplainer: 'Edit explainer',

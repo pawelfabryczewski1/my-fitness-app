@@ -16,6 +16,7 @@ import { unlockSpeech } from './cues/speech';
 import { setMuscleLabels } from './ui/labels';
 import { preloadExplainers } from './data/explainers';
 import { startAutoSync } from './data/calendarSync';
+import { startAccess } from './access/session';
 
 applyCachedTheme();
 startUpdateChecks();
@@ -42,6 +43,8 @@ async function start() {
   preloadExplainers();
   // Phone calendar feed and push reminders (only when turned on in Settings).
   startAutoSync();
+  // Accounts and permissions (or the local single-user mode when this build has no accounts).
+  void startAccess();
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
