@@ -27,6 +27,13 @@ jobs:
         options: >-
           --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
+      # The app's Supabase key ends up in the public site, so it must be the publishable (anon) key.
+      # The check reads the variable only inside this condition, so a secret key is never printed here.
+      - name: Refuse a secret Supabase key
+        if: ${{ startsWith(vars.SUPABASE_ANON_KEY, 'sb_secret_') }}
+        run: |
+          echo "::error::The SUPABASE_ANON_KEY variable holds a Supabase SECRET key. Delete that key in Supabase (Settings → API Keys) and set the variable to the publishable key (sb_publishable_...)."
+          exit 1
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
