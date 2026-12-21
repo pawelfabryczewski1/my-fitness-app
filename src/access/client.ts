@@ -48,7 +48,11 @@ export async function accessCall<T = { ok?: boolean; error?: string }>(body: Rec
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, apikey: SUPABASE_ANON_KEY },
       body: JSON.stringify(body),
     });
-    return await res.json().catch(() => ({ error: `Server error (${res.status}).` }));
+    const data = await res.json().catch(() => null) as (T & { error?: string; message?: string; msg?: string }) | null;
+    if (!data) return { error: `Server error (${res.status}).` } as T & { error: string };
+    // A reply from the Supabase gateway rather than the function carries message/msg instead of error.
+    if (!res.ok && !data.error) return { ...data, error: data.message ?? data.msg ?? `Server error (${res.status}).` };
+    return data;
   } catch {
     return { error: 'No connection. Try again when you are online.', code: 'offline' } as T & { error: string; code: string };
   }
