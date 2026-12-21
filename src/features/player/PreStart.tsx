@@ -30,6 +30,11 @@ function Toggle({ label, on, onChange, note }: { label: string; on: boolean; onC
 
 export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, onBack, journeyName, fromToday }: Props) {
   const [checked, setChecked] = useState<string[]>([]);
+  const picture = settings.workoutPicture ?? 'animated';
+  const chosen = [
+    settings.sound || settings.voice ? [settings.sound && t.player.soundOn, settings.voice && t.player.voiceOn].filter(Boolean).join(' + ') : t.player.silent,
+    picture === 'animated' ? t.media.pref[settings.exerciseMedia ?? 'auto'] : t.settings.picture[picture],
+  ].join(' · ');
   return (
     <div className="flex h-full flex-col">
       <header className="pt-safe flex items-center px-2 pb-2">
@@ -86,20 +91,31 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
         </ol>
       </div>
       <div className="pb-safe space-y-3 border-t border-line px-4 pt-3">
-        <div className="flex gap-2">
-          <Toggle label={t.player.soundOn} on={settings.sound} onChange={(v) => settingsRepo.update({ sound: v })} />
-          <Toggle label={t.player.voiceOn} on={settings.voice} onChange={(v) => settingsRepo.update({ voice: v })} />
-          <Toggle label={t.player.vibrationOn} on={settings.vibration && canVibrate()} onChange={(v) => settingsRepo.update({ vibration: v })}
-            note={canVibrate() ? undefined : t.player.vibrationIphone} />
-        </div>
-        {(settings.workoutPicture ?? 'animated') !== 'none' && <MediaPreferencePicker settings={settings} compact />}
-        <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface p-1">
-          {(['animated', 'still', 'none'] as const).map((m) => (
-            <button key={m} onClick={() => settingsRepo.update({ workoutPicture: m })}
-              className={`min-h-11 rounded-lg text-[15px] font-semibold ${(settings.workoutPicture ?? 'animated') === m ? 'bg-accent text-on-accent' : 'text-muted'}`}>{t.settings.picture[m]}</button>
-          ))}
-        </div>
-        {(settings.sound || settings.voice) && (settings.cueAudioMode ?? 'mix') === 'mix' && <p className="text-center text-sm text-muted">{t.player.silentHint}</p>}
+        <details className="group rounded-2xl bg-surface">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-4 [&::-webkit-details-marker]:hidden">
+            <span className="min-w-0 flex-1 py-2">
+              <span className="block font-semibold">{t.player.options}</span>
+              <span className="block truncate text-sm text-muted">{chosen}</span>
+            </span>
+            <span className="text-muted transition-transform group-open:rotate-90" aria-hidden>›</span>
+          </summary>
+          <div className="space-y-3 px-3 pb-3">
+            <div className="flex gap-2">
+              <Toggle label={t.player.soundOn} on={settings.sound} onChange={(v) => settingsRepo.update({ sound: v })} />
+              <Toggle label={t.player.voiceOn} on={settings.voice} onChange={(v) => settingsRepo.update({ voice: v })} />
+              <Toggle label={t.player.vibrationOn} on={settings.vibration && canVibrate()} onChange={(v) => settingsRepo.update({ vibration: v })}
+                note={canVibrate() ? undefined : t.player.vibrationIphone} />
+            </div>
+            {picture !== 'none' && <MediaPreferencePicker settings={settings} compact />}
+            <div className="grid grid-cols-3 gap-1 rounded-xl bg-bg p-1">
+              {(['animated', 'still', 'none'] as const).map((m) => (
+                <button key={m} onClick={() => settingsRepo.update({ workoutPicture: m })}
+                  className={`min-h-11 rounded-lg text-[15px] font-semibold ${picture === m ? 'bg-accent text-on-accent' : 'text-muted'}`}>{t.settings.picture[m]}</button>
+              ))}
+            </div>
+            {(settings.sound || settings.voice) && (settings.cueAudioMode ?? 'mix') === 'mix' && <p className="text-center text-sm text-muted">{t.player.silentHint}</p>}
+          </div>
+        </details>
         <button onClick={onStart} disabled={summary.exerciseCount === 0}
           className="min-h-20 w-full rounded-3xl bg-done text-3xl font-black text-on-done disabled:opacity-40">▶ {t.player.start}</button>
       </div>

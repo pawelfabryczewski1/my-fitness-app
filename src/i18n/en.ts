@@ -547,6 +547,8 @@ export const en = {
     voiceOn: 'Voice',
     vibrationOn: 'Vibration',
     vibrationIphone: 'not available on iPhone',
+    options: 'Sound and pictures',
+    silent: 'No sound',
     silentHint: 'No sound? Turn off the silent switch, or pick "Always play" in Settings.',
     resumeSaved: 'Continue where you left off',
     getReady: 'GET READY',
