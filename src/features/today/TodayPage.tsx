@@ -1,14 +1,14 @@
 import { useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { quickStart, totals, weekStart, weekStreak } from '../../domain/history/stats';
-import { journeyProgress, nextInJourney } from '../../domain/journey/journey';
+import { journeyProgress, journeyState, nextInJourney } from '../../domain/journey/journey';
 import { formatDuration, summarizeCircuit } from '../../domain/summary/summary';
 import type { Circuit, Exercise } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { fmtDay, useCalendarData, type CalendarData } from '../calendar/calendarUI';
 import { TodayCard } from '../calendar/TodayCard';
 import { Stat } from '../history/HistoryPage';
-import { colorVar, ProgressBar } from '../journeys/parts';
+import { ProgressBar, StateLabel } from '../journeys/parts';
 import { canResume, readSaved } from '../player/savedWorkout';
 
 const MAX_JOURNEYS = 3;
@@ -78,7 +78,7 @@ function Journeys({ data }: { data: CalendarData }) {
                   <span className="shrink-0 text-sm text-muted">{started ? t.journeys.day(p.day, p.totalDays) : t.today.startsOn(fmtDay(j.startDate, { day: 'numeric', month: 'short' }))}</span>
                 </span>
                 <span className="mt-3 block"><ProgressBar p={p} color={j.color} /></span>
-                <span className="mt-2 block text-sm" style={{ color: colorVar(j.color) }}>{t.journeys.progress(p.done, p.planned)}</span>
+                <span className="mt-2 flex flex-wrap gap-x-3 text-sm"><StateLabel s={journeyState(j, p)} /><span className="text-muted">{t.journeys.progress(p.done, p.planned)}</span></span>
               </Link>
               {next && <div className="mt-2 border-t border-line pt-2"><StartRow c={next} exMap={data.exMap} label={t.today.next} to={`/circuits/${next.id}/play?journey=${j.id}&from=today`} /></div>}
               {started && !plannedToday && !next && p.weekly > 0 && <p className="mt-2 text-sm font-semibold text-done">✓ {t.today.weekDone}</p>}

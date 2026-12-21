@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { Circuit, Journey, JourneyColor } from '../../domain/types';
-import type { JourneyProgress } from '../../domain/journey/journey';
+import type { JourneyProgress, JourneyState } from '../../domain/journey/journey';
 import { Sheet } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
 
@@ -13,6 +13,13 @@ export function JourneyBadge({ j }: { j: Journey }) {
       <span aria-hidden>{j.icon}</span><span className="truncate">{j.name}</span>
     </span>
   );
+}
+
+/** On track, behind, not started… in words, with colour as support only. */
+export function StateLabel({ s }: { s: JourneyState }) {
+  const tone = s.kind === 'behind' || s.kind === 'ended' ? 'text-ready' : s.kind === 'onTrack' || s.kind === 'finished' || s.kind === 'completed' ? 'text-done' : 'text-muted';
+  const mark = s.kind === 'behind' || s.kind === 'ended' ? '!' : tone === 'text-done' ? '✓' : '';
+  return <span className={`font-semibold ${tone}`}>{mark && <span aria-hidden>{mark} </span>}{s.kind === 'behind' ? t.journeys.behind(s.by) : t.journeys.state[s.kind]}</span>;
 }
 
 export function ProgressBar({ p, color }: { p: JourneyProgress; color: JourneyColor }) {
