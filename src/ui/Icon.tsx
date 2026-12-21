@@ -1,10 +1,13 @@
-/** Line icons for navigation: one 24 px grid, one stroke width, coloured by the text around them. */
+/** Line icons for navigation and toolbars: one 24 px grid, one stroke width, coloured by the text around them. */
 const PATHS = {
   today: <><path d="M4 11.5 12 4l8 7.5" /><path d="M6.5 10v9.5h11V10" /></>,
   train: <path d="M3 12h2m14 0h2M8 12h8M5 9v6M8 6.5v11M16 6.5v11M19 9v6" />,
   progress: <><path d="M4 19.5h16" /><path d="m4.5 14.5 5-5 3.5 3.5 6.5-7" /><path d="M15 6h4.5v4.5" /></>,
   coach: <><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-6l-4.5 4v-4H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5Z" /><path d="M8 10.5h8" /></>,
   settings: <><circle cx="12" cy="12" r="2.8" /><path d="M10.4 5.2L10.7 2.9L13.3 2.9L13.6 5.2L15.7 6.1L17.5 4.7L19.3 6.5L17.9 8.3L18.8 10.4L21.1 10.7L21.1 13.3L18.8 13.6L17.9 15.7L19.3 17.5L17.5 19.3L15.7 17.9L13.6 18.8L13.3 21.1L10.7 21.1L10.4 18.8L8.3 17.9L6.5 19.3L4.7 17.5L6.1 15.7L5.2 13.6L2.9 13.3L2.9 10.7L5.2 10.4L6.1 8.3L4.7 6.5L6.5 4.7L8.3 6.1Z" /></>,
+  filter: <path d="M4 6.5h16M7 12h10M10 17.5h4" />,
+  list: <path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20M4 6.5h.01M4 12h.01M4 17.5h.01" />,
+  grid: <path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z" />,
 };
 export type IconName = keyof typeof PATHS;
 

@@ -30,8 +30,10 @@ export function PlayerPage() {
   const scheduleId = params.get('schedule') ?? undefined;
   const journey = useJourney(journeyId);
   // Started from Today: go back there. Otherwise back to where the workout came from.
-  const fromToday = params.get('from') === 'today';
-  const exitTo = fromToday ? '/' : scheduleId ? '/calendar' : journeyId ? `/journeys/${journeyId}` : '/workouts';
+  /** The home screen it was started from, to return to. */
+  const from = params.get('from');
+  const home = from === 'today' ? { to: '/', label: t.nav.today } : from === 'workouts' ? { to: '/workouts', label: t.builder.back } : undefined;
+  const exitTo = home ? home.to : scheduleId ? '/calendar' : journeyId ? `/journeys/${journeyId}` : '/workouts';
   const circuit = useCircuit(id);
   const exMap = useExerciseMap();
   const equipment = useEquipment();
@@ -158,8 +160,8 @@ export function PlayerPage() {
   if (!state) {
     return <PreStart circuit={circuit} summary={summary} exMap={exMap} eqByKey={eqByKey} settings={settings} onStart={start}
       journeyName={journey && !journey.deletedAt ? journey.name : undefined}
-      fromToday={fromToday}
-      onBack={() => (fromToday || journeyId || scheduleId ? navigate(exitTo) : navigate(`/circuits/${circuit.id}`))} />;
+      backLabel={home?.label}
+      onBack={() => (home || journeyId || scheduleId ? navigate(exitTo) : navigate(`/circuits/${circuit.id}`))} />;
   }
 
   if (clock.isFinished(state)) {

@@ -1,24 +1,28 @@
-import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { DndContext, DragOverlay, PointerSensor, TouchSensor, pointerWithin, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
-import { Link, useNavigate } from 'react-router-dom';
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { DndContext, DragOverlay, PointerSensor, TouchSensor, pointerWithin, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { db } from '../../data/db';
 import { useCircuits, useEquipment, useExerciseMap, useFolders, useJourneys } from '../../data/hooks';
 import { circuitsRepo, foldersRepo, journeysRepo } from '../../data/repositories';
 import { matchesJourneyFilter } from '../../domain/journey/journey';
-import { JourneyBadge } from '../journeys/parts';
 import { searchWorkouts } from '../../domain/search/workoutSearch';
+import { sortWorkouts, WORKOUT_SORTS, type WorkoutSort } from '../../domain/search/workoutSort';
 import { createCircuit } from '../../domain/circuit/factory';
-import { formatDuration, summarizeCircuit } from '../../domain/summary/summary';
+import { fitsMinutes, summarizeCircuit } from '../../domain/summary/summary';
 import { TEMPLATES, circuitFromTemplate } from '../../domain/templates/templates';
-import type { Circuit, Equipment, Exercise, Journey } from '../../domain/types';
+import type { Circuit } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
 import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
-import { useScheduleUI } from '../calendar/calendarUI';
+import { useCalendarData, useScheduleUI } from '../calendar/calendarUI';
+import { TodayCard } from '../calendar/TodayCard';
+import { ContinueCard } from '../player/ContinueCard';
 import { useWorkoutsStore } from '../../state/workoutsStore';
-import { WorkoutFilterSheet } from './WorkoutFilterSheet';
+import { Icon } from '../../ui/Icon';
+import { ActiveJourneys } from './ActiveJourneys';
+import { WorkoutCard } from './WorkoutCard';
+import { FolderSheet, WorkoutFilterSheet } from './WorkoutFilterSheet';
 import { useCan } from '../../access/session';
-import { useLongPress } from '../../ui/useLongPress';
 
 function DropTarget({ id, active, onClick, children }: { id: string; active?: boolean; onClick?: () => void; children: ReactNode }) {
   const { setNodeRef, isOver } = useDroppable({ id });
@@ -29,57 +33,17 @@ function DropTarget({ id, active, onClick, children }: { id: string; active?: bo
   );
 }
 
-function CircuitCard({ c, via, exMap, eqByKey, journeys, canTrain, onMenu }: { c: Circuit; via: string[]; exMap: Map<string, Exercise>; eqByKey: Map<string, Equipment>; journeys: Journey[]; canTrain: boolean; onMenu: () => void }) {
-  const mine = journeys.filter((j) => j.workoutIds.includes(c.id));
-  const s = summarizeCircuit(c, (id) => exMap.get(id));
-  const eq = s.equipmentKeys.map((k) => eqByKey.get(k)?.label ?? k);
-  const { setNodeRef, attributes, listeners, isDragging } = useDraggable({ id: c.id });
-  const openSchedule = useScheduleUI((st) => st.open);
-  // Long-press a workout to put it on the calendar.
-  const longPress = useLongPress(() => { if (canTrain && !c.isDraft) openSchedule({ workoutId: c.id }); });
-  return (
-    <li ref={setNodeRef} className={`relative ${isDragging ? 'opacity-30' : ''}`}>
-      <button {...attributes} {...listeners} className="absolute top-0 left-0 z-10 flex h-full w-11 touch-none items-center justify-center text-2xl text-muted" aria-label={t.workouts.dragToFolder}>⠿</button>
-      <Link to={`/circuits/${c.id}`} {...longPress} className="block rounded-2xl border border-line bg-surface p-4 pr-16 pl-12 select-none [-webkit-touch-callout:none] active:bg-surface-2">
-        <div className="mr-12 text-xl font-bold leading-tight">{c.name || 'Untitled'}</div>
-        <div className="mt-1 text-[15px] text-muted">
-          {s.approximate ? t.builder.approx : ''}{formatDuration(s.totalSec)} · {t.workouts.exercises(s.exerciseCount)}
-        </div>
-        <div className="mt-1 truncate text-sm text-muted">{eq.length ? eq.join(' · ') : t.builder.bodyweightOnly}</div>
-        {via.length > 0 && <div className="mt-1 truncate text-sm font-semibold text-accent">{t.workouts.contains(via)}</div>}
-        {(c.tags.length > 0 || mine.length > 0) && (
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {mine.map((j) => <JourneyBadge key={j.id} j={j} />)}
-            {c.tags.map((tag) => <span key={tag} className="rounded-md bg-surface-2 px-2 py-0.5 text-[13px]">{tag}</span>)}
-          </div>
-        )}
-      </Link>
-      {c.isDraft && <span className="absolute right-3 bottom-3 rounded-lg bg-ready/20 px-2 py-1 text-sm font-semibold text-ready">{t.builder.draft}</span>}
-      {canTrain && !c.isDraft && s.exerciseCount > 0 && (
-        <Link to={`/circuits/${c.id}/play`} className="absolute right-2 bottom-2 flex size-14 items-center justify-center rounded-full bg-done text-2xl text-on-done" aria-label={`${t.player.start} ${c.name}`}>▶</Link>
-      )}
-      {canTrain && <button onClick={onMenu} className="absolute top-2 right-14 flex size-12 items-center justify-center rounded-xl text-2xl text-muted" aria-label={`${t.builder.actions}: ${c.name}`}>⋯</button>}
-      <button
-        onClick={() => circuitsRepo.toggleFavorite(c.id)}
-        className={`absolute top-2 right-2 flex size-12 items-center justify-center text-2xl ${c.isFavorite ? 'text-accent' : 'text-muted'}`}
-        aria-label={c.isFavorite ? t.builder.unfavorite : t.builder.favorite}
-        aria-pressed={c.isFavorite}
-      >
-        {c.isFavorite ? '★' : '☆'}
-      </button>
-    </li>
-  );
-}
-
 export function WorkoutsPage() {
   const circuits = useCircuits();
   const folders = useFolders();
   const allJourneys = useJourneys();
   const journeys = useMemo(() => (allJourneys ?? []).filter((j) => j.status !== 'archived'), [allJourneys]);
-  const { query, setQuery, folderId, setFolder: setFolderId, favoritesOnly, toggleFavorites, tags, journeys: pickedJourneys, toggle, clear: clearAll } = useWorkoutsStore();
+  const { query, setQuery, folderId, setFolder: setFolderId, favoritesOnly, toggleFavorites, tags, journeys: pickedJourneys, toggle, maxMinutes, setMaxMinutes, view, sort, setPrefs, clear: clearAll } = useWorkoutsStore();
   // A journey archived or deleted since it was picked no longer filters.
   const journeyFilter = useMemo(() => pickedJourneys.filter((id) => id === 'none' || journeys.some((j) => j.id === id)), [pickedJourneys, journeys]);
   const [showFilters, setShowFilters] = useState(false);
+  const [showFolders, setShowFolders] = useState(false);
+  const data = useCalendarData();
   const deferredQuery = useDeferredValue(query);
   const canTrain = useCan('training.personal');
   const openSchedule = useScheduleUI((s) => s.open);
@@ -105,20 +69,39 @@ export function WorkoutsPage() {
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 120, tolerance: 6 } }),
   );
+  const summaries = useMemo(() => new Map((circuits ?? []).map((c) => [c.id, summarizeCircuit(c, (id) => exMap?.get(id))])), [circuits, exMap]);
+  const lastDone = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const s of data?.sessions ?? []) m.set(s.circuitId, Math.max(m.get(s.circuitId) ?? 0, s.startedAt));
+    return m;
+  }, [data?.sessions]);
   const visible = useMemo(() => {
+    const seconds = (id: string) => summaries.get(id)?.totalSec ?? 0;
     const filtered = (circuits ?? []).filter(
         (c) =>
           (folderId === 'all' || (folderId === 'none' ? !c.folderId || !(folders ?? []).some((f) => f.id === c.folderId) : c.folderId === folderId))
           && (!favoritesOnly || c.isFavorite) && (!tags.length || tags.some((x) => c.tags.includes(x)))
+          && (!maxMinutes || (fitsMinutes(seconds(c.id), maxMinutes) && seconds(c.id) > 0))
           && matchesJourneyFilter(c.id, new Set(journeyFilter), journeys),
     );
-    return searchWorkouts(filtered, deferredQuery, {
+    return searchWorkouts(sortWorkouts(filtered, sort, { seconds, lastDone: (id) => lastDone.get(id) }), deferredQuery, {
       exercise: (id) => exMap?.get(id),
       folderName: (c) => folders?.find((f) => f.id === c.folderId)?.name,
       journeyNames: (c) => journeys.filter((j) => j.workoutIds.includes(c.id)).map((j) => j.name),
     });
-  }, [circuits, folders, folderId, favoritesOnly, tags, journeyFilter, journeys, deferredQuery, exMap]);
-  const filterCount = (folderId === 'all' ? 0 : 1) + tags.length + journeyFilter.length;
+  }, [circuits, folders, folderId, favoritesOnly, tags, journeyFilter, journeys, deferredQuery, exMap, maxMinutes, summaries, sort, lastDone]);
+  const advancedCount = tags.length + journeyFilter.length + (maxMinutes ? 1 : 0);
+  const unfiltered = folderId === 'all' && !favoritesOnly && advancedCount === 0 && !query.trim();
+
+  // "Find a workout" (here or on Today) goes straight to the collection.
+  const { state } = useLocation() as { state: { find?: boolean } | null };
+  const collection = useRef<HTMLDivElement>(null);
+  const ready = !!(circuits && folders && exMap && data);
+  useEffect(() => {
+    if (!ready || !state?.find) return;
+    collection.current?.scrollIntoView({ block: 'start' });
+    navigate('/workouts', { replace: true }); // once only: a reload starts at the top again
+  }, [ready, state, navigate]);
 
   const createAndOpen = async (c: Circuit) => {
     await db.circuits.add({ ...c, isDraft: true });
@@ -126,10 +109,10 @@ export function WorkoutsPage() {
     navigate(`/circuits/${c.id}`);
   };
 
-  if (!circuits || !folders || !exMap) return <div className="p-6 text-muted">Loading…</div>;
+  if (!circuits || !folders || !exMap || !data) return <div className="p-6 text-muted">Loading…</div>;
 
   const activeChips = [
-    ...(folderId === 'all' ? [] : [{ key: 'folder', label: folders.find((f) => f.id === folderId)?.name ?? t.builder.noFolder, off: () => setFolderId('all') }]),
+    ...(maxMinutes ? [{ key: 'time', label: t.workouts.upTo(maxMinutes), off: () => setMaxMinutes(undefined) }] : []),
     ...tags.map((x) => ({ key: `t-${x}`, label: `#${x}`, off: () => toggle('tags', x) })),
     ...journeyFilter.map((id) => { const j = journeys.find((x) => x.id === id); return { key: `j-${id}`, label: j ? `${j.icon} ${j.name}` : t.journeys.noJourney, off: () => toggle('journeys', id) }; }),
   ];
@@ -151,30 +134,26 @@ export function WorkoutsPage() {
 
   return (
     <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={(e) => { setToast(null); setDragging(String(e.active.id)); }} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
-    <div className="flex h-full flex-col">
-      <header className="pt-safe border-b border-line px-4 pb-3">
-        <div className="flex items-center gap-2">
-          <h1 className="sr-only">{t.workouts.title}</h1>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.workouts.searchPlaceholder} aria-label={t.journeys.search}
-            className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 placeholder:text-muted" />
-          <button onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {t.workouts.new}</button>
+    <div className="h-full overflow-y-auto">
+      <header className="flex items-center gap-3 px-4 py-2">
+        <h1 className="min-w-0 flex-1 text-2xl font-bold">{t.workouts.title}</h1>
+        <button onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-4 text-[17px] font-bold text-on-accent">+ {t.workouts.newTitle}</button>
+      </header>
+
+      {/* Search results matter more than the overview, so it steps aside while you search. */}
+      {canTrain && !query.trim() && (
+        <div className="space-y-3 px-4 pb-3">
+          <ContinueCard data={data} />
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:items-start lg:gap-6">
+            <ActiveJourneys data={data} />
+            <TodayCard data={data} from="workouts" foldId="workouts-today" />
+          </div>
         </div>
-        {!dragging && (
-          <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
-            <Chip active={filterCount > 0} onClick={() => setShowFilters(true)}>{t.library.filters}{filterCount > 0 ? ` (${filterCount})` : ''}</Chip>
-            <Chip active={favoritesOnly} onClick={toggleFavorites}>★ {t.workouts.favorites}</Chip>
-            {activeChips.map((c) => <Chip key={c.key} active onClick={c.off}>{c.label} ✕</Chip>)}
-          </div>
-        )}
-        {activeFolder && !dragging && (
-          <div className="mt-2 flex items-center gap-2">
-            <span className="min-w-0 flex-1 truncate text-sm text-muted">{t.workouts.folderInfo(activeFolder.name, inActive)}</span>
-            <button onClick={() => { setRenameTo(activeFolder.name); setFolderSheet('rename'); }} className="min-h-11 rounded-xl bg-surface-2 px-4 font-semibold">{t.workouts.renameFolder}</button>
-            <button onClick={() => setFolderSheet('delete')} className="min-h-11 rounded-xl bg-surface-2 px-4 font-semibold text-danger">{t.workouts.deleteFolder}</button>
-          </div>
-        )}
-        {dragging && (
-          <div className="mt-1 rounded-2xl border-2 border-dashed border-accent p-3">
+      )}
+
+      <div ref={collection} className="sticky top-0 z-20 border-b border-line bg-bg px-4 py-2">
+        {dragging ? (
+          <div className="rounded-2xl border-2 border-dashed border-accent p-3">
             <p className="mb-2 text-sm font-semibold text-accent">{t.workouts.dropOnFolder}</p>
             <div className="flex flex-wrap gap-2">
               <DropTarget id="folder:none">{t.builder.noFolder}</DropTarget>
@@ -182,29 +161,66 @@ export function WorkoutsPage() {
               {folders.map((f) => <DropTarget key={f.id} id={`folder:${f.id}`}>{f.name}</DropTarget>)}
             </div>
           </div>
+        ) : (
+          <>
+            <div className="flex gap-2">
+              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.workouts.searchPlaceholder} aria-label={t.journeys.search}
+                className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 placeholder:text-muted" />
+              <button onClick={() => setShowFilters(true)} aria-label={`${t.workouts.advancedFilters}${advancedCount ? ` (${advancedCount})` : ''}`}
+                className={`flex min-h-12 min-w-12 items-center justify-center gap-1 rounded-xl border px-3 font-bold ${advancedCount ? 'border-accent bg-accent text-on-accent' : 'border-line bg-surface'}`}>
+                <Icon name="filter" />{advancedCount > 0 && advancedCount}
+              </button>
+            </div>
+            <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4">
+              <Chip active={unfiltered} onClick={clearAll}>{t.workouts.all}</Chip>
+              <Chip active={favoritesOnly} onClick={toggleFavorites}>★ {t.workouts.favorites}</Chip>
+              <Chip active={folderId !== 'all'} onClick={() => setShowFolders(true)}>{folderId === 'all' ? t.workouts.myFolders : activeFolder?.name ?? t.builder.noFolder} ▾</Chip>
+              {activeChips.map((c) => <Chip key={c.key} active onClick={c.off}>{c.label} ✕</Chip>)}
+            </div>
+          </>
         )}
-      </header>
+      </div>
 
-      {toast && <p className="px-4 pt-3 text-center font-semibold text-done" role="status">{toast}</p>}
-      <div className="flex-1 overflow-y-auto px-4 py-4">
+      {toast && <p className="fixed inset-x-4 bottom-24 z-40 mx-auto max-w-md rounded-2xl border border-line bg-surface-2 px-4 py-3 text-center font-semibold text-done md:bottom-6" role="status">{toast}</p>}
+      {/* Full height while filtering, so a short result can still reach the top of the screen. */}
+      <div className={`px-4 pt-1 pb-6 ${unfiltered ? '' : 'min-h-full'}`}>
+        {circuits.length > 0 && (
+          <div className="flex min-h-12 items-center gap-2">
+            <p className="flex-1 text-sm font-semibold whitespace-nowrap text-muted" role="status">{t.workouts.count(visible.length)}</p>
+            <select value={sort} onChange={(e) => setPrefs({ sort: e.target.value as WorkoutSort })} aria-label={t.workouts.sortBy} className="h-11 min-w-0 rounded-xl border border-line bg-surface px-2 text-[15px] font-medium">
+              {WORKOUT_SORTS.map((x) => <option key={x} value={x}>{t.workouts.sorts[x]}</option>)}
+            </select>
+            <div role="group" aria-label={t.workouts.viewLabel} className="flex rounded-xl border border-line bg-surface">
+              {(['list', 'grid'] as const).map((v) => (
+                <button key={v} onClick={() => setPrefs({ view: v })} aria-pressed={view === v} aria-label={t.workouts.views[v]}
+                  className={`flex size-11 items-center justify-center rounded-xl ${view === v ? 'bg-surface-2 text-accent' : 'text-muted'}`}><Icon name={v} /></button>
+              ))}
+            </div>
+          </div>
+        )}
         {circuits.length === 0 ? (
           <p className="py-8 text-center text-muted">{t.workouts.empty}</p>
         ) : visible.length === 0 ? (
-          <div className="py-8 text-center" role="status">
+          <div className="py-8 text-center">
             <p className="font-semibold">{query.trim() ? t.workouts.noMatch(query.trim()) : t.workouts.noneHere}</p>
             <p className="mt-1 text-muted">{t.workouts.noMatchHint}</p>
             <button onClick={clearAll} className="mt-4 min-h-12 rounded-xl bg-surface-2 px-5 font-semibold">{t.workouts.showAll}</button>
           </div>
         ) : (
-          <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-            {visible.map(({ c, via }) => <CircuitCard key={c.id} c={c} via={via} exMap={exMap} eqByKey={eqByKey} journeys={journeys} canTrain={canTrain} onMenu={() => setMenuId(c.id)} />)}
+          <ul className={view === 'grid' ? 'grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4' : 'grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3'}>
+            {visible.map(({ c, via }) => <WorkoutCard key={c.id} c={c} s={summaries.get(c.id)!} via={via} eqByKey={eqByKey} journeys={journeys} view={view} canTrain={canTrain} onMenu={() => setMenuId(c.id)} />)}
           </ul>
         )}
       </div>
 
       {showFilters && (
-        <WorkoutFilterSheet circuits={circuits} folders={folders} journeys={journeys} tags={allTags} resultCount={visible.length}
-          onNewFolder={() => { setShowFilters(false); setShowFolder(true); }} onClose={() => setShowFilters(false)} />
+        <WorkoutFilterSheet journeys={journeys} tags={allTags} resultCount={visible.length} onClose={() => setShowFilters(false)} />
+      )}
+      {showFolders && (
+        <FolderSheet circuits={circuits} folders={folders} onClose={() => setShowFolders(false)}
+          onNew={() => { setShowFolders(false); setShowFolder(true); }}
+          onRename={() => { setShowFolders(false); setRenameTo(activeFolder?.name ?? ''); setFolderSheet('rename'); }}
+          onDelete={() => { setShowFolders(false); setFolderSheet('delete'); }} />
       )}
       {showNew && (
         <Sheet title={t.workouts.newTitle} onClose={() => setShowNew(false)}>

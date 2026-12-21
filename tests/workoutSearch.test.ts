@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createCircuit } from '../src/domain/circuit/factory';
+import { sortWorkouts, type WorkoutSort } from '../src/domain/search/workoutSort';
 import { searchWorkouts, type WorkoutSearchContext } from '../src/domain/search/workoutSearch';
 import type { Circuit, Exercise } from '../src/domain/types';
 
@@ -41,4 +42,19 @@ describe('workout search', () => {
   });
   it('#tag looks at tags only', () => { expect(find('#strength')).toEqual(['Legs day']); expect(find('#squat')).toEqual([]); });
   it('ignores case, accents and punctuation', () => expect(find('PÚSH-up')).toEqual(['Legs day', 'Squat builder', 'Morning']));
+});
+
+describe('sorting workouts', () => {
+  const w = (id: string, updatedAt: number) => ({ id, name: id, updatedAt }) as Circuit;
+  const all = [w('ABS-10', 3), w('ABS-2', 1), w('ABS-1', 2)];
+  const sec: Record<string, number> = { 'ABS-10': 60, 'ABS-2': 300, 'ABS-1': 120 };
+  const ids = (sort: WorkoutSort) => sortWorkouts(all, sort, { seconds: (id) => sec[id], lastDone: (id) => ({ 'ABS-2': 5, 'ABS-1': 9 })[id] }).map((c) => c.id);
+  it('sorts each way and leaves the input alone', () => {
+    expect(ids('changed')).toEqual(['ABS-10', 'ABS-1', 'ABS-2']);
+    expect(ids('done')).toEqual(['ABS-1', 'ABS-2', 'ABS-10']);
+    expect(ids('name')).toEqual(['ABS-1', 'ABS-2', 'ABS-10']);
+    expect(ids('shortest')).toEqual(['ABS-10', 'ABS-1', 'ABS-2']);
+    expect(ids('longest')).toEqual(['ABS-2', 'ABS-1', 'ABS-10']);
+    expect(all[0].id).toBe('ABS-10');
+  });
 });

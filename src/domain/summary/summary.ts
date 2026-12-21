@@ -9,6 +9,9 @@ export function workSec(x: CircuitExercise): number {
   return x.splitSides ? one * 2 + SIDE_SWITCH_SEC : one;
 }
 
+/** Whether a workout fits the time you have; estimates may run up to a minute over. */
+export const fitsMinutes = (totalSec: number, minutes: number) => totalSec <= minutes * 60 + 60;
+
 export interface BlockEstimate {
   totalSec: number;
   approximate: boolean; // true when rep-based work is estimated

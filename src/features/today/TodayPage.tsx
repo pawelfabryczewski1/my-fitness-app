@@ -10,7 +10,7 @@ import { TodayCard } from '../calendar/TodayCard';
 import { SuggestionCard } from '../coach/SuggestionCard';
 import { Stat } from '../history/HistoryPage';
 import { ProgressBar, StateLabel } from '../journeys/parts';
-import { canResume, readSaved } from '../player/savedWorkout';
+import { ContinueCard } from '../player/ContinueCard';
 
 const MAX_JOURNEYS = 3;
 
@@ -34,20 +34,6 @@ function StartRow({ c, exMap, to, label }: { c: Circuit; exMap: Map<string, Exer
       </Link>
       <Link to={to} aria-label={`${t.player.start} ${c.name}`} className="flex size-12 shrink-0 items-center justify-center rounded-full bg-done text-xl text-on-done">▶</Link>
     </div>
-  );
-}
-
-function ContinueCard({ data }: { data: CalendarData }) {
-  const saved = readSaved();
-  const c = saved ? data.circuits.get(saved.circuitId) : undefined;
-  if (!c || !canResume(saved, c, Date.now())) return null;
-  return (
-    <section className="rounded-3xl border-2 border-accent bg-surface p-4">
-      <h2 className="text-sm font-bold uppercase tracking-wide text-accent">{t.today.continueTitle}</h2>
-      <p className="mt-1 truncate text-xl font-bold">{c.name}</p>
-      <p className="text-[15px] text-muted">{t.today.continueHint}</p>
-      <Link to={`/circuits/${c.id}/play${saved.query ? `?${saved.query}` : ''}`} className="mt-3 flex min-h-14 items-center justify-center rounded-2xl bg-accent text-lg font-bold text-on-accent">▶ {t.today.continue}</Link>
-    </section>
   );
 }
 
@@ -138,7 +124,7 @@ export function TodayPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start lg:gap-6">
         <div className="space-y-4">
           <ContinueCard data={data} />
-          <TodayCard />
+          <TodayCard data={data} from="today" />
           <SuggestionCard data={data} onToday />
           <Journeys data={data} />
         </div>

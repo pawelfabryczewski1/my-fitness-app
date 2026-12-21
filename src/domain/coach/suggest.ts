@@ -5,6 +5,7 @@ import { workoutRegions } from '../calendar/regions';
 import { dateIn, diffDays, plusDays, weekdayOf } from '../calendar/time';
 import { completed, liveSessions, quickStart, weekStart } from '../history/stats';
 import { journeyProgress, journeySessions, journeyState, nextInJourney } from '../journey/journey';
+import { fitsMinutes, summarizeCircuit } from '../summary/summary';
 import { patternsOf, safetyOf } from './rules';
 import type { CoachProfile } from './types';
 
@@ -61,29 +62,21 @@ function isEasy(c: Circuit | undefined, exMap: Map<string, Exercise>): boolean {
   return items.length > 0 && easy.length / items.length > 0.5;
 }
 
-/**
- * Suggestions for today, best first. Empty when there is nothing to base one on, when today's training
- * is done, or when the safety questions say to see a doctor first.
- * A rest suggestion leads when a match or yesterday's work argues against every good option.
- */
-export function suggestToday(i: SuggestInput): Suggestion[] {
-  if (i.profile && safetyOf(i.profile).redFlag) return [];
-  const usable = (id: string) => { const c = i.circuits.get(id); return !!c && !c.deletedAt && !c.isDraft && c.blocks.some((b) => b.exercises.length > 0); };
-  const sessions = liveSessions(i.sessions).filter((s) => completed(s.sets).length > 0);
-  const dayOf = (s: WorkoutSession) => dateIn(s.startedAt, i.timeZone);
+const isUsable = (c: Circuit | undefined) => !!c && !c.deletedAt && !c.isDraft && c.blocks.some((b) => b.exercises.length > 0);
+const trained = (i: SuggestInput) => liveSessions(i.sessions).filter((s) => completed(s.sets).length > 0);
 
-  // What argues against hard training today.
+/** How today sits with a workout: reasons to hold back, or that it trains something else than yesterday. */
+function dayFit(i: SuggestInput): (id: string) => Reason[] {
   const matchOn = (d: string) => i.profile?.commitments.some((c) => c.kind === 'match' && c.day === weekdayOf(d));
   const match = matchOn(i.today) ? 'today' : matchOn(plusDays(i.today, 1)) ? 'tomorrow' : matchOn(plusDays(i.today, -1)) ? 'yesterday' : undefined;
-  const hard = sessions.filter((s) => dayOf(s) === plusDays(i.today, -1) && !isEasy(s.circuitSnapshot, i.exMap));
+  const hard = trained(i).filter((s) => dateIn(s.startedAt, i.timeZone) === plusDays(i.today, -1) && !isEasy(s.circuitSnapshot, i.exMap));
   const topRpe = Math.max(0, ...hard.map((s) => s.rpe ?? 0));
   const worked = [...new Set(hard.flatMap((s) => workoutRegions(s.circuitSnapshot, i.exMap)))];
   const dayReasons: Reason[] = [
     ...(match ? [{ kind: 'match' as const, when: match as 'today' | 'tomorrow' | 'yesterday' }] : []),
     ...(topRpe >= HARD_RPE ? [{ kind: 'hardYesterday' as const, rpe: topRpe }] : []),
   ];
-  /** How today sits with this workout: reasons to hold back, or that it trains something else than yesterday. */
-  const fit = (id: string): Reason[] => {
+  return (id) => {
     const c = i.circuits.get(id);
     if (isEasy(c, i.exMap)) return [];
     const regions = workoutRegions(c, i.exMap);
@@ -91,6 +84,19 @@ export function suggestToday(i: SuggestInput): Suggestion[] {
     const hold: Reason[] = [...dayReasons, ...(shared.length ? [{ kind: 'overlap' as const, regions: shared }] : [])];
     return hold.length || !worked.length || !regions.length ? hold : [{ kind: 'fresh', yesterday: worked }];
   };
+}
+
+/**
+ * Suggestions for today, best first. Empty when there is nothing to base one on, when today's training
+ * is done, or when the safety questions say to see a doctor first.
+ * A rest suggestion leads when a match or yesterday's work argues against every good option.
+ */
+export function suggestToday(i: SuggestInput): Suggestion[] {
+  if (i.profile && safetyOf(i.profile).redFlag) return [];
+  const usable = (id: string) => isUsable(i.circuits.get(id));
+  const sessions = trained(i);
+  const dayOf = (s: WorkoutSession) => dateIn(s.startedAt, i.timeZone);
+  const fit = dayFit(i);
 
   const planned = i.schedule.filter((e) => !e.deletedAt && e.date === i.today && e.status === 'planned' && usable(e.workoutId));
   if (planned.length) {
@@ -139,4 +145,24 @@ export function suggestToday(i: SuggestInput): Suggestion[] {
   if (!out.length) return [];
   const holding = out[0].reasons.filter(isCaution);
   return holding.length ? [{ kind: 'rest', reasons: holding }, ...out] : out;
+}
+
+/**
+ * One workout for the time you have: it fits the minutes and the equipment you ticked, and uses most of that time.
+ * Today's suggestions come first; workouts that clash with yesterday or a match, or that you just did, come last.
+ */
+export function quickWorkout(i: SuggestInput, minutes: number, available: Set<string>): Circuit | undefined {
+  const suggested = suggestToday(i).map((s) => s.workoutId);
+  const fit = dayFit(i);
+  const recent = new Set(trained(i).filter((s) => diffDays(dateIn(s.startedAt, i.timeZone), i.today) <= 1).map((s) => s.circuitId));
+  let best: { c: Circuit; score: number } | undefined;
+  for (const c of i.circuits.values()) {
+    if (!isUsable(c)) continue;
+    const { totalSec, equipmentKeys } = summarizeCircuit(c, (id) => i.exMap.get(id));
+    if (!fitsMinutes(totalSec, minutes) || !equipmentKeys.every((k) => available.has(k))) continue;
+    const score = (totalSec / (minutes * 60)) * 20 + (suggested.includes(c.id) ? 10 : 0) + (c.isFavorite ? 4 : 0)
+      - (recent.has(c.id) ? 30 : 0) - (fit(c.id).some(isCaution) ? 100 : 0);
+    if (!best || score > best.score || (score === best.score && c.name.localeCompare(best.c.name) < 0)) best = { c, score };
+  }
+  return best?.c;
 }

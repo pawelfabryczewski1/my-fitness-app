@@ -1,67 +1,135 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useEquipment } from '../../data/hooks';
 import { displayStatus, sortEntries, unplannedSessions } from '../../domain/calendar/schedule';
 import { dateIn } from '../../domain/calendar/time';
+import { quickWorkout } from '../../domain/coach/suggest';
+import { formatDuration, summarizeCircuit } from '../../domain/summary/summary';
+import type { ScheduledWorkout, WorkoutSession } from '../../domain/types';
 import { t } from '../../i18n/en';
-import { useCalendarData, useScheduleUI } from './calendarUI';
+import { TIME_CHOICES, useWorkoutsStore } from '../../state/workoutsStore';
+import { FoldSection } from '../../ui/FoldSection';
+import { useScheduleUI, type CalendarData } from './calendarUI';
 import { JourneyMark, StatusPill, timeLabel } from './parts';
 import { EntrySheet } from './EntrySheet';
 
-/** Today screen: today's workouts with a big Start that opens the player straight away. */
-export function TodayCard() {
-  const data = useCalendarData();
+/** Where the player returns to: the screen the card is on. */
+type Origin = 'today' | 'workouts';
+
+/**
+ * Today's training: start or move what is planned, look back at what is done, or get going with nothing planned.
+ * Used on Today and, folding away, on Workouts.
+ */
+export function TodayCard({ data, from, foldId }: { data: CalendarData; from: Origin; foldId?: string }) {
   const openSchedule = useScheduleUI((s) => s.open);
   const [openId, setOpenId] = useState<string | null>(null);
-  if (!data) return null;
   const today = data.schedule.filter((e) => e.date === data.today && e.status !== 'skipped').sort(sortEntries);
   const doneUnplanned = unplannedSessions(data.sessions, data.schedule).filter((s) => dateIn(s.startedAt, data.cal.timeZone) === data.today);
   const next = today.find((e) => e.status === 'planned' && data.circuits.get(e.workoutId) && !data.circuits.get(e.workoutId)!.isDraft);
+  const rest = today.filter((e) => e !== next);
   const open = openId ? data.schedule.find((e) => e.id === openId) : undefined;
+  const nothing = today.length === 0 && doneUnplanned.length === 0;
+  const nextName = next && data.circuits.get(next.workoutId)?.name;
+  const allDone = !nothing && today.every((e) => e.status === 'completed');
 
   return (
-    <section className="rounded-3xl border border-line bg-surface p-4" aria-labelledby="today-title">
-      <div className="flex items-center">
-        <h2 id="today-title" className="flex-1 text-sm font-bold uppercase tracking-wide text-accent">{t.calendar.todayTitle}</h2>
-        <Link to="/calendar" className="min-h-11 px-2 py-2.5 text-sm font-semibold text-muted">{t.calendar.title} ›</Link>
-      </div>
-      {today.length === 0 && doneUnplanned.length === 0 && (
-        <div className="mt-1 flex items-center gap-3">
-          <p className="flex-1 text-muted">{t.calendar.todayNone}</p>
-          <button onClick={() => openSchedule({ date: data.today })} className="min-h-11 rounded-xl bg-surface-2 px-4 font-semibold">{t.calendar.todayPlan}</button>
+    <FoldSection title={t.calendar.todayTitle} accent foldId={foldId} className="rounded-3xl border border-line bg-surface px-4 pt-2 pb-3"
+      summary={next ? `${nextName} · ${timeLabel(next)}` : allDone ? t.calendar.status.completed : t.calendar.nothingPlanned}
+      action={<Link to="/calendar" className="flex min-h-11 items-center px-2 text-sm font-semibold text-muted">{t.calendar.title} ›</Link>}>
+      {nothing && <NothingPlanned data={data} from={from} />}
+      {next && (
+        <div>
+          <button onClick={() => setOpenId(next.id)} className="w-full text-left">
+            <span className="block text-xl font-bold leading-snug">{nextName}</span>
+            <span className="mt-0.5 flex flex-wrap items-center gap-2 text-[15px] text-muted">
+              <span className="tabular-nums">{timeLabel(next)} · {t.calendar.min(next.durationMin)}</span><JourneyMark j={next.journeyId ? data.journeys.get(next.journeyId) : undefined} />
+            </span>
+          </button>
+          <div className="mt-3 flex gap-2">
+            <Link to={`/circuits/${next.workoutId}/play?schedule=${next.id}${next.journeyId && data.journeys.has(next.journeyId) ? `&journey=${next.journeyId}` : ''}&from=${from}`}
+              aria-label={`${t.calendar.startWorkout}: ${nextName}`} className="flex min-h-14 flex-1 items-center justify-center rounded-2xl bg-done px-2 text-lg font-bold text-on-done">▶ {t.calendar.startWorkout}</Link>
+            <button onClick={() => openSchedule({ edit: next })} className="min-h-14 rounded-2xl bg-surface-2 px-4 font-semibold">{t.calendar.reschedule}</button>
+          </div>
         </div>
       )}
-      <ul className="mt-1 space-y-2">
-        {today.map((e) => {
-          const c = data.circuits.get(e.workoutId);
-          const j = e.journeyId ? data.journeys.get(e.journeyId) : undefined;
-          return (
-            <li key={e.id}>
-              <button onClick={() => setOpenId(e.id)} className="w-full text-left">
-                <div className="flex items-center gap-2">
-                  <span className="min-w-0 flex-1 truncate text-xl font-bold">{c?.name ?? t.calendar.workoutGone}</span>
-                  <StatusPill s={displayStatus(e, data.today)} />
-                </div>
-                <div className="flex flex-wrap items-center gap-2 text-[15px] text-muted">
-                  <span>{timeLabel(e)} · {t.calendar.min(e.durationMin)}</span><JourneyMark j={j} />
-                </div>
-              </button>
-            </li>
-          );
-        })}
-        {doneUnplanned.map((s) => (
-          <li key={s.id} className="flex items-center gap-2">
-            <span className="min-w-0 flex-1 truncate text-lg font-semibold">{s.circuitSnapshot?.name}</span><StatusPill s="unplanned" />
-          </li>
-        ))}
-      </ul>
-      {next && (
-        <Link to={`/circuits/${next.workoutId}/play?schedule=${next.id}${next.journeyId && data.journeys.has(next.journeyId) ? `&journey=${next.journeyId}` : ''}&from=today`}
-          className="mt-3 flex min-h-16 w-full items-center justify-center rounded-2xl bg-done text-2xl font-black text-on-done" aria-label={`${t.calendar.start} ${data.circuits.get(next.workoutId)?.name}`}>
-          ▶ {t.calendar.start}
-        </Link>
+      {(rest.length > 0 || doneUnplanned.length > 0) && (
+        <ul className={next ? 'mt-3 border-t border-line pt-1' : ''}>
+          {rest.map((e) => <EntryRow key={e.id} e={e} data={data} onOpen={() => setOpenId(e.id)} />)}
+          {doneUnplanned.map((s) => <DoneRow key={s.id} s={s} name={s.circuitSnapshot?.name} />)}
+        </ul>
       )}
-      {!next && today.length > 0 && today.every((e) => e.status === 'completed') && <p className="mt-2 font-semibold text-done">{t.calendar.todayAllDone}</p>}
+      {allDone && <p className="mt-1 font-semibold text-done">{t.calendar.todayAllDone}</p>}
       {open && <EntrySheet e={open} data={data} onClose={() => setOpenId(null)} />}
-    </section>
+    </FoldSection>
+  );
+}
+
+/** Another entry of today: a finished one opens its session, any other one its details. */
+function EntryRow({ e, data, onOpen }: { e: ScheduledWorkout; data: CalendarData; onOpen: () => void }) {
+  const name = data.circuits.get(e.workoutId)?.name;
+  const session = e.completedSessionId ? data.sessions.find((s) => s.id === e.completedSessionId) : undefined;
+  if (session) return <DoneRow s={session} name={name ?? session.circuitSnapshot?.name} />;
+  return (
+    <li>
+      <button onClick={onOpen} className="flex min-h-12 w-full items-center gap-2 py-1 text-left">
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[17px] font-semibold">{name ?? t.calendar.workoutGone}</span>
+          <span className="block text-sm text-muted">{timeLabel(e)} · {t.calendar.min(e.durationMin)}</span>
+        </span>
+        <StatusPill s={displayStatus(e, data.today)} />
+      </button>
+    </li>
+  );
+}
+
+function DoneRow({ s, name }: { s: WorkoutSession; name?: string }) {
+  return (
+    <li>
+      <Link to={`/history/${s.id}`} className="flex min-h-12 items-center gap-2 py-1">
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[17px] font-semibold">{name ?? '—'}</span>
+          <span className="block text-sm text-muted">{t.calendar.trainedFor(formatDuration(s.activeDurationMs / 1000))}</span>
+        </span>
+        <StatusPill s="completed" />
+        <span className="shrink-0 text-sm font-semibold text-muted">{t.calendar.seeSession} ›</span>
+      </Link>
+    </li>
+  );
+}
+
+function NothingPlanned({ data, from }: { data: CalendarData; from: Origin }) {
+  const navigate = useNavigate();
+  const openSchedule = useScheduleUI((s) => s.open);
+  const equipment = useEquipment();
+  const { minutes, setPrefs, clear, setMaxMinutes } = useWorkoutsStore();
+  const quick = useMemo(() => equipment && quickWorkout({
+    today: data.today, timeZone: data.cal.timeZone, now: Date.now(), circuits: data.circuits, journeys: data.journeys,
+    schedule: data.schedule, sessions: data.sessions, exMap: data.exMap, profile: data.settings.coach,
+  }, minutes, new Set(equipment.filter((e) => e.available).map((e) => e.key))), [data, equipment, minutes]);
+  const find = () => {
+    clear();
+    setMaxMinutes(minutes);
+    navigate('/workouts', { state: { find: true } });
+  };
+  return (
+    <div>
+      <p>{t.calendar.todayFree}</p>
+      <div role="group" aria-label={t.calendar.timeYouHave} className="mt-2 grid grid-cols-6 gap-1 rounded-xl bg-surface-2 p-1">
+        {TIME_CHOICES.map((m) => (
+          <button key={m} onClick={() => setPrefs({ minutes: m })} aria-pressed={minutes === m} aria-label={t.calendar.min(m)}
+            className={`min-h-11 rounded-lg font-semibold tabular-nums ${minutes === m ? 'bg-accent text-on-accent' : ''}`}>{m}</button>
+        ))}
+      </div>
+      {quick ? (
+        <Link to={`/circuits/${quick.id}/play?from=${from}`} className="mt-2 flex min-h-14 flex-col items-center justify-center rounded-2xl bg-done px-3 py-1.5 text-center text-on-done">
+          <span className="text-lg font-bold leading-tight">▶ {t.calendar.quickWorkout}</span>
+          <span className="line-clamp-1 text-sm font-semibold">{quick.name} · {formatDuration(summarizeCircuit(quick, (id) => data.exMap.get(id)).totalSec)}</span>
+        </Link>
+      ) : equipment && <p className="mt-2 rounded-2xl bg-surface-2 p-3 text-[15px] text-muted">{t.calendar.quickNone(minutes)}</p>}
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        <button onClick={find} className="min-h-12 rounded-xl bg-surface-2 px-2 font-semibold">{t.calendar.findWorkout}</button>
+        <button onClick={() => openSchedule({ date: data.today })} className="min-h-12 rounded-xl bg-surface-2 px-2 font-semibold">{t.calendar.todayPlan}</button>
+      </div>
+    </div>
   );
 }
