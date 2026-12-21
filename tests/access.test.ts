@@ -51,6 +51,7 @@ describe('navigation and screens by role', () => {
     expect(routeAllowed('/library/new', viewer)).toBe(false);
     expect(routeAllowed('/calendar', viewer)).toBe(false);
     expect(routeAllowed('/coach', viewer)).toBe(false);
+    expect(routeAllowed('/today', viewer)).toBe(false);
     expect(routeAllowed('/history/1', viewer)).toBe(false);
     expect(routeAllowed('/settings', viewer)).toBe(true);
     expect(routeAllowed('/account', viewer)).toBe(true);
@@ -73,7 +74,8 @@ describe('navigation and screens by role', () => {
   });
 
   it('sends everyone to the first screen they may open', () => {
-    expect(homePath(canWith(DEFAULT_ROLE_PERMISSIONS.user))).toBe('/workouts');
+    expect(homePath(canWith(DEFAULT_ROLE_PERMISSIONS.user))).toBe('/today');
+    expect(homePath(canWith(DEFAULT_ROLE_PERMISSIONS.viewer))).toBe('/workouts');
     expect(homePath(canWith(['exercises.view']))).toBe('/library');
     expect(homePath(canWith([]))).toBe('/settings');
   });

@@ -3,7 +3,7 @@
 First reopen the app and tap the update banner, so you are on the new version. Time zone in
 Settings → Calendar should say Europe/Warsaw.
 
-## Calendar tab and views
+## Progress → Calendar: views
 - [ ] A new **Calendar** tab sits between Workouts and Journeys. On the phone it opens in **Week**.
 - [ ] Switch **Month / Week / Agenda**; the choice is remembered next time.
 - [ ] ‹ › move by a week (Week) or a month (Month); **Today** jumps back.
@@ -12,8 +12,8 @@ Settings → Calendar should say Europe/Warsaw.
 - [ ] Empty days in Week say "Rest day".
 - [ ] **Filters**: Upcoming shows only planned from today; Completed only done ones; a journey chip shows only that journey; a #tag only workouts with that tag. The Filters button shows how many are on.
 
-## Today card
-- [ ] Workouts → the **Today** card lists today's workouts. With one planned, a big green **Start** opens the player straight on that workout.
+## Today screen
+- [ ] The **Today** screen lists today's workouts. With one planned, a big green **Start** opens the player straight on that workout.
 - [ ] With nothing planned it says so and offers **Plan a workout**.
 
 ## Adding and editing

@@ -7,7 +7,7 @@ import { useCalendarData, useScheduleUI } from './calendarUI';
 import { JourneyMark, StatusPill, timeLabel } from './parts';
 import { EntrySheet } from './EntrySheet';
 
-/** Home screen: today's workouts with a big Start that opens the player straight away. */
+/** Today screen: today's workouts with a big Start that opens the player straight away. */
 export function TodayCard() {
   const data = useCalendarData();
   const openSchedule = useScheduleUI((s) => s.open);
@@ -19,7 +19,7 @@ export function TodayCard() {
   const open = openId ? data.schedule.find((e) => e.id === openId) : undefined;
 
   return (
-    <section className="mb-4 rounded-3xl border border-line bg-surface p-4" aria-labelledby="today-title">
+    <section className="rounded-3xl border border-line bg-surface p-4" aria-labelledby="today-title">
       <div className="flex items-center">
         <h2 id="today-title" className="flex-1 text-sm font-bold uppercase tracking-wide text-accent">{t.calendar.todayTitle}</h2>
         <Link to="/calendar" className="min-h-11 px-2 py-2.5 text-sm font-semibold text-muted">{t.calendar.title} ›</Link>
@@ -55,7 +55,7 @@ export function TodayCard() {
         ))}
       </ul>
       {next && (
-        <Link to={`/circuits/${next.workoutId}/play?schedule=${next.id}${next.journeyId && data.journeys.has(next.journeyId) ? `&journey=${next.journeyId}` : ''}`}
+        <Link to={`/circuits/${next.workoutId}/play?schedule=${next.id}${next.journeyId && data.journeys.has(next.journeyId) ? `&journey=${next.journeyId}` : ''}&from=today`}
           className="mt-3 flex min-h-16 w-full items-center justify-center rounded-2xl bg-done text-2xl font-black text-on-done" aria-label={`${t.calendar.start} ${data.circuits.get(next.workoutId)?.name}`}>
           ▶ {t.calendar.start}
         </Link>

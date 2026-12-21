@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end bg-scrim/60" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
-      <div className="pb-safe max-h-[85vh] overflow-y-auto rounded-t-3xl bg-surface px-4 pt-3" onClick={(e) => e.stopPropagation()}>
+      <div className="pb-safe mx-auto max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-surface px-4 pt-3" onClick={(e) => e.stopPropagation()}>
         <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-line" />
         <h2 className="mb-3 text-lg font-semibold">{title}</h2>
         {children}

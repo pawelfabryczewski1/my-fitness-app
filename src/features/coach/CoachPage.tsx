@@ -36,8 +36,7 @@ export function CoachPage() {
   return (
     <div className="flex h-full flex-col">
       <header className="pt-safe border-b border-line px-4 pb-3">
-        <h1 className="text-2xl font-bold">{tc.title}</h1>
-        <div className="mt-3 flex gap-2">
+        <div className="flex gap-2">
           {(['plan', 'chat', 'profile'] as Tab[]).map((x) => <Chip key={x} active={tab === x} onClick={() => go(x)}>{tc.sections[x]}</Chip>)}
         </div>
       </header>

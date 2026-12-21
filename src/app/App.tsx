@@ -1,4 +1,4 @@
-import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { LibraryPage } from '../features/library/LibraryPage';
 import { ExerciseDetailPage } from '../features/library/ExerciseDetailPage';
 import { ExerciseEditorPage } from '../features/library/ExerciseEditorPage';
@@ -24,8 +24,11 @@ import { ScheduleHost } from '../features/calendar/ScheduleSheet';
 import { CoachPage } from '../features/coach/CoachPage';
 import { AuthGate } from '../features/auth/AuthGate';
 import { usePermissions, useAccess } from '../access/session';
-import { TAB_PERMISSION, homePath, routeAllowed } from '../access/permissions';
+import { homePath, routeAllowed } from '../access/permissions';
 import { NotAllowed } from '../features/admin/ui';
+import { TodayPage } from '../features/today/TodayPage';
+import { MainNav, SectionBar } from './Navigation';
+import { sectionRoot, visiblePillars } from './nav';
 import { WorkoutReadOnly } from '../features/builder/WorkoutReadOnly';
 
 const AccountPage = lazy(() => import('../features/account/AccountPage').then((m) => ({ default: m.AccountPage })));
@@ -38,16 +41,6 @@ const AccessSettingsPage = lazy(() => import('../features/admin/AccessSettingsPa
 const MediaLibraryPage = lazy(() => import('../features/media/MediaLibraryPage').then((m) => ({ default: m.MediaLibraryPage })));
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
-const TABS = [
-  { to: '/workouts', label: t.tabs.workouts, icon: '▶' },
-  { to: '/calendar', label: t.tabs.calendar, icon: '▦' },
-  { to: '/journeys', label: t.tabs.journeys, icon: '◎' },
-  { to: '/coach', label: t.tabs.coach, icon: '✦' },
-  { to: '/library', label: t.tabs.library, icon: '☰' },
-  { to: '/history', label: t.tabs.history, icon: '◷' },
-  { to: '/settings', label: t.tabs.settings, icon: '⚙' },
-];
-
 export function App() {
   return <AuthGate><AppShell /></AuthGate>;
 }
@@ -59,17 +52,24 @@ function AppShell() {
   const perms = usePermissions();
   const offline = useAccess((s) => s.offline);
   const can = (p: Parameters<typeof perms.has>[0]) => perms.has(p);
-  const tabs = TABS.filter((tab) => { const need = TAB_PERMISSION[tab.to]; return !need || can(need); });
+  const pillars = visiblePillars(can);
+  const section = inPlayer ? undefined : sectionRoot(path, pillars);
   // First screen is on the page: the splash may hand over now.
   useEffect(() => { launchHandle()?.ready(); }, []);
   const allowed = routeAllowed(path, can);
+  // Lists and forms stay readable on wide screens; the player and the admin tables use the full width.
+  const width = inPlayer || path.startsWith('/admin') ? '' : 'mx-auto w-full max-w-5xl';
   return (
     <div className="flex h-full flex-col">
       {offline && !inPlayer && <p role="status" className="pt-safe bg-surface-2 px-4 py-1 text-center text-xs text-muted">{t.access.offline}</p>}
-      <main className="min-h-0 flex-1">
+      <div className={`flex min-h-0 flex-1 flex-col md:flex-row ${offline && !inPlayer ? 'safe-done' : ''}`}>
+      <main className={`flex min-h-0 min-w-0 flex-1 flex-col ${width}`}>
+        {section && allowed && <SectionBar pillar={section} />}
+        <div className={`min-h-0 flex-1 ${section ? 'safe-done' : ''}`}>
         {!allowed ? <NotAllowed /> : <Suspense>
         <Routes>
           <Route path="/" element={<Navigate to={homePath(can)} replace />} />
+          <Route path="/today" element={<TodayPage />} />
           <Route path="/workouts" element={<WorkoutsPage />} />
           <Route path="/circuits/:id" element={can('training.personal') ? <BuilderPage /> : <WorkoutReadOnly />} />
           <Route path="/circuits/:id/play" element={<PlayerPage />} />
@@ -101,20 +101,11 @@ function AppShell() {
           <Route path="*" element={<Navigate to={can('exercises.view') ? '/library' : homePath(can)} replace />} />
         </Routes>
         </Suspense>}
+        </div>
+        {!inPlayer && <UpdateBanner />}
       </main>
-      {!inPlayer && <UpdateBanner />}
-      {!inPlayer && <nav className="pb-safe grid border-t border-line bg-surface" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
-        {tabs.map((tab) => (
-          <NavLink
-            key={tab.to}
-            to={tab.to}
-            className={({ isActive }) => `flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${isActive ? 'text-accent' : 'text-muted'}`}
-          >
-            <span className="text-xl leading-none" aria-hidden>{tab.icon}</span>
-            {tab.label}
-          </NavLink>
-        ))}
-      </nav>}
+      {!inPlayer && <MainNav pillars={pillars} />}
+      </div>
       <ExplainerHost />
       <ScheduleHost />
       {/* The app renders underneath, so it is ready the moment the intro closes. */}

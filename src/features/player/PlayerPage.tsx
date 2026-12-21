@@ -16,17 +16,9 @@ import { cueCountdown, cueFinish, cuePhaseStart } from './cueDirector';
 import { FinishScreen } from './FinishScreen';
 import { PlayerScreen } from './PlayerScreen';
 import { PreStart } from './PreStart';
+import { SAVE_KEY, canResume, readSaved, type SavedWorkout } from './savedWorkout';
 import { t } from '../../i18n/en';
 import { useExplainerUI } from '../explainer/explainerStore';
-
-const SAVE_KEY = 'player-session';
-const MAX_RESUME_AGE_MS = 4 * 60 * 60 * 1000;
-
-interface Saved {
-  circuitId: string;
-  circuitUpdatedAt: number;
-  state: PlayerState;
-}
 
 export function PlayerPage() {
   const { id } = useParams();
@@ -37,7 +29,9 @@ export function PlayerPage() {
   // Started from the calendar: this entry is the one marked done.
   const scheduleId = params.get('schedule') ?? undefined;
   const journey = useJourney(journeyId);
-  const exitTo = scheduleId ? '/calendar' : journeyId ? `/journeys/${journeyId}` : '/workouts';
+  // Started from Today: go back there. Otherwise back to where the workout came from.
+  const fromToday = params.get('from') === 'today';
+  const exitTo = fromToday ? '/' : scheduleId ? '/calendar' : journeyId ? `/journeys/${journeyId}` : '/workouts';
   const circuit = useCircuit(id);
   const exMap = useExerciseMap();
   const equipment = useEquipment();
@@ -63,15 +57,10 @@ export function PlayerPage() {
   // Offer to continue a workout that was interrupted (app closed, phone restarted).
   useEffect(() => {
     if (!circuit || state) return;
-    try {
-      const saved = JSON.parse(localStorage.getItem(SAVE_KEY) ?? 'null') as Saved | null;
-      if (saved && saved.circuitId === circuit.id && saved.circuitUpdatedAt === circuit.updatedAt
-          && !clock.isFinished(saved.state) && Date.now() - saved.state.startedAt < MAX_RESUME_AGE_MS) {
-        setFrozen(circuit);
-        setState(clock.pause(saved.state, Date.now()));
-      }
-    } catch {
-      /* ignore broken save */
+    const saved = readSaved();
+    if (canResume(saved, circuit, Date.now())) {
+      setFrozen(circuit);
+      setState(clock.pause(saved.state, Date.now()));
     }
   }, [circuit, state]);
 
@@ -79,8 +68,8 @@ export function PlayerPage() {
   useEffect(() => {
     if (!state || !active) return;
     if (clock.isFinished(state)) localStorage.removeItem(SAVE_KEY);
-    else localStorage.setItem(SAVE_KEY, JSON.stringify({ circuitId: active.id, circuitUpdatedAt: active.updatedAt, state } satisfies Saved));
-  }, [state, active]);
+    else localStorage.setItem(SAVE_KEY, JSON.stringify({ circuitId: active.id, circuitUpdatedAt: active.updatedAt, state, query: params.toString() } satisfies SavedWorkout));
+  }, [state, active, params]);
 
   const handleEvents = useCallback(
     (events: PlayerEvent[], st: PlayerState) => {
@@ -169,7 +158,8 @@ export function PlayerPage() {
   if (!state) {
     return <PreStart circuit={circuit} summary={summary} exMap={exMap} eqByKey={eqByKey} settings={settings} onStart={start}
       journeyName={journey && !journey.deletedAt ? journey.name : undefined}
-      onBack={() => (journeyId || scheduleId ? navigate(exitTo) : navigate(`/circuits/${circuit.id}`))} />;
+      fromToday={fromToday}
+      onBack={() => (fromToday || journeyId || scheduleId ? navigate(exitTo) : navigate(`/circuits/${circuit.id}`))} />;
   }
 
   if (clock.isFinished(state)) {

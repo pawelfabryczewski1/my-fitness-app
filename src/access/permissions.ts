@@ -40,8 +40,9 @@ export function localPermissions(adminMode: boolean): Set<Permission> {
   return p;
 }
 
-/** Bottom tabs and the permission each needs. Settings is always shown (it holds the account). */
+/** Main screens (first = home) and the permission each needs. Settings is always shown (it holds the account). */
 export const TAB_PERMISSION: Record<string, Permission | null> = {
+  '/today': 'training.personal',
   '/workouts': 'workouts.view',
   '/calendar': 'training.personal',
   '/journeys': 'journeys.view',
@@ -68,7 +69,7 @@ export const ROUTE_PERMISSIONS: [RegExp, Permission | Permission[]][] = [
   [/^\/library\/(new|[^/]+\/edit|[^/]+\/explainer)/, 'training.personal'],
   [/^\/library/, 'exercises.view'],
   [/^\/workouts/, 'workouts.view'],
-  [/^\/(calendar|coach|history)/, 'training.personal'],
+  [/^\/(today|calendar|coach|history)/, 'training.personal'],
 ];
 
 export function routeAllowed(path: string, can: (p: Permission) => boolean): boolean {
@@ -78,7 +79,7 @@ export function routeAllowed(path: string, can: (p: Permission) => boolean): boo
   return true;
 }
 
-/** The first tab this user may open, for redirects. */
+/** The first main screen this user may open, for redirects. */
 export function homePath(can: (p: Permission) => boolean): string {
   for (const [path, need] of Object.entries(TAB_PERMISSION)) if (!need || can(need)) return path === '/settings' ? '/settings' : path;
   return '/settings';

@@ -10,7 +10,7 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numer
 const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
 const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
-function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
+export function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="rounded-2xl bg-surface p-3">
       <div className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</div>
@@ -45,7 +45,7 @@ export function HistoryPage() {
   return (
     <div className="h-full overflow-y-auto pb-8">
       <header className="pt-safe px-4 pb-2">
-        <h1 className="text-2xl font-bold">{t.history.title}</h1>
+        <h1 className="sr-only">{t.history.title}</h1>
       </header>
 
       <div className="grid grid-cols-3 gap-2 px-4">
@@ -54,7 +54,8 @@ export function HistoryPage() {
         <Stat label={t.history.thisMonth} value={t.history.workouts(month.workouts)} sub={month.volumeKg ? `${month.volumeKg.toLocaleString('en-GB')} kg` : t.history.minutes(month.activeMin)} />
       </div>
 
-      <section className="mx-4 mt-4 rounded-2xl bg-surface p-3">
+      <div className="lg:grid lg:grid-cols-[26rem_minmax(0,1fr)] lg:items-start">
+      <section className="mx-4 mt-4 rounded-2xl bg-surface p-3 md:max-w-md">
         <div className="flex items-center justify-between">
           <button onClick={() => shift(-1)} className="min-h-11 min-w-11 text-2xl text-muted" aria-label={t.history.prevMonth}>‹</button>
           <div className="font-semibold">{monthFmt.format(new Date(cursor.y, cursor.m, 1))}</div>
@@ -79,6 +80,7 @@ export function HistoryPage() {
         </div>
       </section>
 
+      <div>
       {sessions.length === 0 && <p className="px-4 pt-6 text-muted">{t.history.empty}</p>}
       <ul className="mt-4 space-y-2 px-4">
         {list.map((s) => (
@@ -97,6 +99,8 @@ export function HistoryPage() {
           </li>
         ))}
       </ul>
+      </div>
+      </div>
     </div>
   );
 }

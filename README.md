@@ -35,6 +35,10 @@ npm run preview    # serve the production build
 Hosting: GitHub Pages at https://pawelfabryczewski1.github.io/my-fitness-app/, deployed by `.github/workflows/deploy.yml`
 on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-path.
 
+## Navigation
+- Four tabs: **Today** (home), **Train** (Workouts, Exercises), **Progress** (Journeys, Calendar, History), **Coach**. Settings is the gear at the top, or in the side menu on wide screens. Structure and permissions: `src/app/nav.ts`; bars: `src/app/Navigation.tsx`.
+- Manual test checklist: `docs/TEST-navigation-today.md`.
+
 ## Project layout
 - `src/domain` pure TypeScript: types, search (and later the timer engine). No React.
 - `src/data` Dexie database, repositories, seed data (`seed/exercises/*.ts`).
@@ -65,7 +69,7 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
 - Manual test checklist: `docs/TEST-exercise-media.md`.
 
 ## Training calendar
-- Calendar tab (Month / Week / Agenda), Today card on Workouts, scheduling with repeats, journey planning. Logic in `src/domain/calendar/` (time zones, RRULE, scheduling, .ics), screens in `src/features/calendar/`.
+- Progress → Calendar (Month / Week / Agenda), today's training on the Today screen, scheduling with repeats, journey planning. Logic in `src/domain/calendar/` (time zones, RRULE, scheduling, .ics), screens in `src/features/calendar/`.
 - Phone calendar subscription feed and push reminders run on Supabase (`supabase/`): setup in [docs/SETUP-calendar-sync.md](docs/SETUP-calendar-sync.md). Without it, .ics export still works.
 - Manual test checklist: `docs/TEST-calendar.md`.
 
