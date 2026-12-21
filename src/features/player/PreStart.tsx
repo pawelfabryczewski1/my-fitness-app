@@ -4,6 +4,8 @@ import type { Circuit, Equipment, Exercise, Settings } from '../../domain/types'
 import { formatDuration, type CircuitSummary } from '../../domain/summary/summary';
 import { canVibrate } from '../../cues/vibration';
 import { settingsRepo } from '../../data/repositories';
+import { EquipmentIcon } from '../../ui/EquipmentIcon';
+import { WorkoutFacts } from '../workouts/WorkoutMeta';
 import { t } from '../../i18n/en';
 
 interface Props {
@@ -44,9 +46,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
       <div className="flex-1 overflow-y-auto px-4">
         {journeyName && <div className="mb-1 text-[15px] font-semibold text-accent">{t.journeys.startedFrom(journeyName)}</div>}
         <h1 className="text-3xl font-black leading-tight">{circuit.name}</h1>
-        <p className="mt-1 text-lg text-muted">
-          {summary.approximate ? t.builder.approx : ''}{formatDuration(summary.totalSec)} · {t.workouts.exercises(summary.exerciseCount)}
-        </p>
+        <WorkoutFacts c={circuit} s={summary} exMap={exMap} className="mt-2" />
         {circuit.description && (
           <details className="mt-3 rounded-2xl bg-surface p-3 text-[15px]">
             <summary className="min-h-8 cursor-pointer font-semibold">{t.builder.aboutWorkout}</summary>
@@ -66,6 +66,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
                   <button onClick={() => setChecked((c) => (on ? c.filter((x) => x !== k) : [...c, k]))} aria-pressed={on}
                     className="flex min-h-14 w-full items-center gap-3 rounded-2xl bg-surface px-4 text-left text-[17px]">
                     <span className={`flex size-8 items-center justify-center rounded-lg border-2 ${on ? 'border-done bg-done text-on-done' : 'border-line'}`}>{on ? '✓' : ''}</span>
+                    <EquipmentIcon id={k} equipment={eqByKey.get(k)} className="size-6 shrink-0 text-muted" />
                     <span className={on ? 'text-muted line-through' : ''}>{eqByKey.get(k)?.label ?? k}</span>
                   </button>
                 </li>

@@ -12,5 +12,5 @@
 - [ ] Advanced filters: pick a length and a tag. The button shows how many workouts you will see. Remove each with ✕, or tap All.
 - [ ] Open a workout and come back: the filters are still on.
 - [ ] Try each sorting, and list and grid. Close and open the app: both are remembered.
-- [ ] ⋯ on a card: Add to calendar, Add to journey, Duplicate, change folder, Delete (asks first).
+- [ ] ⋯ on a card: see TEST-workout-cards.md.
 - [ ] Drag a workout by ⠿ onto a folder, and long-press a card to add it to the calendar.

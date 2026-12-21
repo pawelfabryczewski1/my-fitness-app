@@ -2,7 +2,7 @@ import { useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { quickStart, totals, weekStart, weekStreak } from '../../domain/history/stats';
 import { journeyProgress, journeyState, nextInJourney } from '../../domain/journey/journey';
-import { formatDuration, summarizeCircuit } from '../../domain/summary/summary';
+import { summarizeCircuit } from '../../domain/summary/summary';
 import type { Circuit, Exercise } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { fmtDay, useCalendarData, type CalendarData } from '../calendar/calendarUI';
@@ -10,6 +10,8 @@ import { TodayCard } from '../calendar/TodayCard';
 import { SuggestionCard } from '../coach/SuggestionCard';
 import { Stat } from '../history/HistoryPage';
 import { ProgressBar, StateLabel } from '../journeys/parts';
+import { WorkoutCard } from '../workouts/WorkoutCard';
+import { useEquipmentMap, WorkoutFacts } from '../workouts/WorkoutMeta';
 import { ContinueCard } from '../player/ContinueCard';
 
 const MAX_JOURNEYS = 3;
@@ -30,7 +32,7 @@ function StartRow({ c, exMap, to, label }: { c: Circuit; exMap: Map<string, Exer
       <Link to={`/circuits/${c.id}`} className="min-w-0 flex-1 py-1">
         {label && <span className="block text-[13px] font-semibold text-muted">{label}</span>}
         <span className="block truncate text-[17px] font-bold">{c.name}</span>
-        <span className="block text-sm text-muted">{s.approximate ? t.builder.approx : ''}{formatDuration(s.totalSec)} · {t.workouts.exercises(s.exerciseCount)}</span>
+        <WorkoutFacts c={c} s={s} exMap={exMap} className="text-sm!" />
       </Link>
       <Link to={to} aria-label={`${t.player.start} ${c.name}`} className="flex size-12 shrink-0 items-center justify-center rounded-full bg-done text-xl text-on-done">▶</Link>
     </div>
@@ -93,6 +95,7 @@ function Week({ data }: { data: CalendarData }) {
 }
 
 function QuickStart({ data }: { data: CalendarData }) {
+  const eqByKey = useEquipmentMap();
   const list = useMemo(() => quickStart([...data.circuits.values()], data.sessions), [data]);
   return (
     <section>
@@ -106,8 +109,8 @@ function QuickStart({ data }: { data: CalendarData }) {
           </div>
         </div>
       ) : (
-        <ul className="divide-y divide-line rounded-2xl bg-surface px-4">
-          {list.map((c) => <li key={c.id} className="py-2"><StartRow c={c} exMap={data.exMap} to={`/circuits/${c.id}/play?from=today`} /></li>)}
+        <ul className="grid grid-cols-2 gap-3">
+          {list.map((c) => <li key={c.id} className="min-w-0"><WorkoutCard c={c} exMap={data.exMap} eqByKey={eqByKey} journeys={[...data.journeys.values()].filter((j) => j.status !== 'archived')} view="grid" startQuery="from=today" /></li>)}
         </ul>
       )}
     </section>

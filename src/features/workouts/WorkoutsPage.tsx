@@ -1,9 +1,9 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { DndContext, DragOverlay, PointerSensor, TouchSensor, pointerWithin, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
+import { DndContext, DragOverlay, PointerSensor, TouchSensor, pointerWithin, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { db } from '../../data/db';
-import { useCircuits, useEquipment, useExerciseMap, useFolders, useJourneys } from '../../data/hooks';
-import { circuitsRepo, foldersRepo, journeysRepo } from '../../data/repositories';
+import { useCircuits, useExerciseMap, useFolders, useJourneys } from '../../data/hooks';
+import { circuitsRepo, foldersRepo } from '../../data/repositories';
 import { matchesJourneyFilter } from '../../domain/journey/journey';
 import { searchWorkouts } from '../../domain/search/workoutSearch';
 import { sortWorkouts, WORKOUT_SORTS, type WorkoutSort } from '../../domain/search/workoutSort';
@@ -12,15 +12,18 @@ import { fitsMinutes, summarizeCircuit } from '../../domain/summary/summary';
 import { TEMPLATES, circuitFromTemplate } from '../../domain/templates/templates';
 import type { Circuit } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
-import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
+import { Sheet, SheetButton } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
-import { useCalendarData, useScheduleUI } from '../calendar/calendarUI';
+import { useCalendarData } from '../calendar/calendarUI';
 import { TodayCard } from '../calendar/TodayCard';
 import { ContinueCard } from '../player/ContinueCard';
 import { useWorkoutsStore } from '../../state/workoutsStore';
 import { Icon } from '../../ui/Icon';
 import { ActiveJourneys } from './ActiveJourneys';
-import { WorkoutCard } from './WorkoutCard';
+import { useToast } from '../../state/toastStore';
+import { LEVELS, workoutLevel } from '../../domain/circuit/profile';
+import { useEquipmentMap } from './WorkoutMeta';
+import { WorkoutCard, type WorkoutCardProps } from './WorkoutCard';
 import { FolderSheet, WorkoutFilterSheet } from './WorkoutFilterSheet';
 import { useCan } from '../../access/session';
 
@@ -33,12 +36,23 @@ function DropTarget({ id, active, onClick, children }: { id: string; active?: bo
   );
 }
 
+/** A card that can be dragged onto a folder by its handle. */
+function DraggableCard(props: WorkoutCardProps) {
+  const { c } = props;
+  const { setNodeRef, attributes, listeners, isDragging } = useDraggable({ id: c.id });
+  return (
+    <li ref={setNodeRef} className={`min-w-0 ${isDragging ? 'opacity-30' : ''}`}>
+      <WorkoutCard {...props} grip={<button {...attributes} {...listeners} className="relative z-10 flex size-11 shrink-0 touch-none items-center justify-center text-xl text-muted" aria-label={`${t.workouts.dragToFolder}: ${c.name}`}>⠿</button>} />
+    </li>
+  );
+}
+
 export function WorkoutsPage() {
   const circuits = useCircuits();
   const folders = useFolders();
   const allJourneys = useJourneys();
   const journeys = useMemo(() => (allJourneys ?? []).filter((j) => j.status !== 'archived'), [allJourneys]);
-  const { query, setQuery, folderId, setFolder: setFolderId, favoritesOnly, toggleFavorites, tags, journeys: pickedJourneys, toggle, maxMinutes, setMaxMinutes, view, sort, setPrefs, clear: clearAll } = useWorkoutsStore();
+  const { levels, query, setQuery, folderId, setFolder: setFolderId, favoritesOnly, toggleFavorites, tags, journeys: pickedJourneys, toggle, maxMinutes, setMaxMinutes, view, sort, setPrefs, clear: clearAll } = useWorkoutsStore();
   // A journey archived or deleted since it was picked no longer filters.
   const journeyFilter = useMemo(() => pickedJourneys.filter((id) => id === 'none' || journeys.some((j) => j.id === id)), [pickedJourneys, journeys]);
   const [showFilters, setShowFilters] = useState(false);
@@ -46,12 +60,7 @@ export function WorkoutsPage() {
   const data = useCalendarData();
   const deferredQuery = useDeferredValue(query);
   const canTrain = useCan('training.personal');
-  const openSchedule = useScheduleUI((s) => s.open);
-  const [menuId, setMenuId] = useState<string | null>(null);
-  const [confirmDelete, setConfirmDelete] = useState<Circuit | null>(null);
-  const [journeyFor, setJourneyFor] = useState<Circuit | null>(null);
   const exMap = useExerciseMap();
-  const equipment = useEquipment();
   const navigate = useNavigate();
   const [showNew, setShowNew] = useState(false);
   const [showFolder, setShowFolder] = useState(false);
@@ -59,12 +68,10 @@ export function WorkoutsPage() {
   const [folderSheet, setFolderSheet] = useState<'rename' | 'delete' | null>(null);
   const [renameTo, setRenameTo] = useState('');
 
-  const eqByKey = useMemo(() => new Map((equipment ?? []).map((e) => [e.key, e])), [equipment]);
+  const eqByKey = useEquipmentMap();
   const allTags = useMemo(() => [...new Set((circuits ?? []).flatMap((c) => c.tags))].sort(), [circuits]);
   const [dragging, setDragging] = useState<string | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
-  // Messages clear themselves.
-  useEffect(() => { if (!toast) return; const id = window.setTimeout(() => setToast(null), 4000); return () => window.clearTimeout(id); }, [toast]);
+  const setToast = useToast((x) => x.show);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 120, tolerance: 6 } }),
@@ -81,6 +88,7 @@ export function WorkoutsPage() {
         (c) =>
           (folderId === 'all' || (folderId === 'none' ? !c.folderId || !(folders ?? []).some((f) => f.id === c.folderId) : c.folderId === folderId))
           && (!favoritesOnly || c.isFavorite) && (!tags.length || tags.some((x) => c.tags.includes(x)))
+          && (!levels.length || (!!exMap && levels.some((l) => l === workoutLevel(c, exMap))))
           && (!maxMinutes || (fitsMinutes(seconds(c.id), maxMinutes) && seconds(c.id) > 0))
           && matchesJourneyFilter(c.id, new Set(journeyFilter), journeys),
     );
@@ -89,8 +97,8 @@ export function WorkoutsPage() {
       folderName: (c) => folders?.find((f) => f.id === c.folderId)?.name,
       journeyNames: (c) => journeys.filter((j) => j.workoutIds.includes(c.id)).map((j) => j.name),
     });
-  }, [circuits, folders, folderId, favoritesOnly, tags, journeyFilter, journeys, deferredQuery, exMap, maxMinutes, summaries, sort, lastDone]);
-  const advancedCount = tags.length + journeyFilter.length + (maxMinutes ? 1 : 0);
+  }, [circuits, folders, folderId, favoritesOnly, tags, journeyFilter, journeys, deferredQuery, exMap, maxMinutes, levels, summaries, sort, lastDone]);
+  const advancedCount = levels.length + tags.length + journeyFilter.length + (maxMinutes ? 1 : 0);
   const unfiltered = folderId === 'all' && !favoritesOnly && advancedCount === 0 && !query.trim();
 
   // "Find a workout" (here or on Today) goes straight to the collection.
@@ -113,10 +121,10 @@ export function WorkoutsPage() {
 
   const activeChips = [
     ...(maxMinutes ? [{ key: 'time', label: t.workouts.upTo(maxMinutes), off: () => setMaxMinutes(undefined) }] : []),
+    ...LEVELS.filter((l) => levels.includes(l)).map((l) => ({ key: `l-${l}`, label: t.difficulty[l], off: () => toggle('levels', l) })),
     ...tags.map((x) => ({ key: `t-${x}`, label: `#${x}`, off: () => toggle('tags', x) })),
     ...journeyFilter.map((id) => { const j = journeys.find((x) => x.id === id); return { key: `j-${id}`, label: j ? `${j.icon} ${j.name}` : t.journeys.noJourney, off: () => toggle('journeys', id) }; }),
   ];
-  const menuFor = menuId ? circuits.find((c) => c.id === menuId) : undefined;
   const activeFolder = folders.find((f) => f.id === folderId);
   const inActive = activeFolder ? circuits.filter((c) => c.folderId === activeFolder.id).length : 0;
 
@@ -133,7 +141,7 @@ export function WorkoutsPage() {
   };
 
   return (
-    <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={(e) => { setToast(null); setDragging(String(e.active.id)); }} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
+    <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={(e) => { useToast.getState().hide(); setDragging(String(e.active.id)); }} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
     <div className="h-full overflow-y-auto">
       <header className="flex items-center gap-3 px-4 py-2">
         <h1 className="min-w-0 flex-1 text-2xl font-bold">{t.workouts.title}</h1>
@@ -181,7 +189,6 @@ export function WorkoutsPage() {
         )}
       </div>
 
-      {toast && <p className="fixed inset-x-4 bottom-24 z-40 mx-auto max-w-md rounded-2xl border border-line bg-surface-2 px-4 py-3 text-center font-semibold text-done md:bottom-6" role="status">{toast}</p>}
       {/* Full height while filtering, so a short result can still reach the top of the screen. */}
       <div className={`px-4 pt-1 pb-6 ${unfiltered ? '' : 'min-h-full'}`}>
         {circuits.length > 0 && (
@@ -208,7 +215,7 @@ export function WorkoutsPage() {
           </div>
         ) : (
           <ul className={view === 'grid' ? 'grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4' : 'grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3'}>
-            {visible.map(({ c, via }) => <WorkoutCard key={c.id} c={c} s={summaries.get(c.id)!} via={via} eqByKey={eqByKey} journeys={journeys} view={view} canTrain={canTrain} onMenu={() => setMenuId(c.id)} />)}
+            {visible.map(({ c, via }) => <DraggableCard key={c.id} c={c} summary={summaries.get(c.id)} via={via} exMap={exMap} eqByKey={eqByKey} journeys={journeys} view={view} />)}
           </ul>
         )}
       </div>
@@ -293,42 +300,6 @@ export function WorkoutsPage() {
               className="min-h-12 rounded-xl bg-danger font-semibold text-on-danger"
             >{t.workouts.deleteFolder}</button>
           </div>
-        </Sheet>
-      )}
-      {menuFor && (
-        <Sheet title={menuFor.name || t.builder.untitled} onClose={() => setMenuId(null)}>
-          {!menuFor.isDraft && <SheetButton onClick={() => { setMenuId(null); openSchedule({ workoutId: menuFor.id }); }}>{t.calendar.addToCalendar}</SheetButton>}
-          <SheetButton onClick={() => { setMenuId(null); setJourneyFor(menuFor); }}>{t.journeys.addToJourney}</SheetButton>
-          <SheetButton onClick={async () => { setMenuId(null); const copy = await circuitsRepo.duplicate(menuFor.id); if (copy) setToast(t.workouts.duplicated(copy.name)); }}>{t.builder.duplicate}</SheetButton>
-          <h3 className="mt-3 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.builder.moveToFolder}</h3>
-          <div className="mb-4 flex flex-wrap gap-2">
-            <Chip active={!folders.some((f) => f.id === menuFor.folderId)} onClick={() => circuitsRepo.save({ ...menuFor, folderId: undefined })}>{t.builder.noFolder}</Chip>
-            {folders.map((f) => <Chip key={f.id} active={menuFor.folderId === f.id} onClick={() => circuitsRepo.save({ ...menuFor, folderId: f.id })}>{f.name}</Chip>)}
-          </div>
-          <SheetButton danger onClick={() => { setMenuId(null); setConfirmDelete(menuFor); }}>{t.builder.delete}</SheetButton>
-        </Sheet>
-      )}
-      {confirmDelete && (
-        <ConfirmDialog title={t.workouts.deleteTitle(confirmDelete.name)} body={t.workouts.deleteBody} confirmLabel={t.builder.remove} onCancel={() => setConfirmDelete(null)}
-          onConfirm={async () => { await circuitsRepo.remove(confirmDelete.id); setToast(t.workouts.deleted(confirmDelete.name)); setConfirmDelete(null); }} />
-      )}
-      {journeyFor && (
-        <Sheet title={`${t.journeys.addToJourney}: ${journeyFor.name}`} onClose={() => setJourneyFor(null)}>
-          <p className="mb-3 text-muted">{journeys.length ? t.journeys.addToJourneyHint : t.journeys.noJourneysYet}</p>
-          <ul className="mb-4 space-y-2">
-            {journeys.map((j) => {
-              const on = j.workoutIds.includes(journeyFor.id);
-              return (
-                <li key={j.id}>
-                  <label className="flex min-h-14 items-center gap-3 rounded-2xl bg-surface-2 px-4">
-                    <input type="checkbox" className="size-6 accent-[var(--color-accent)]" checked={on} onChange={() => journeysRepo.toggleWorkout(j.id, journeyFor.id)} />
-                    <span className="text-xl" aria-hidden>{j.icon}</span>
-                    <span className="min-w-0 flex-1 truncate text-[17px] font-medium">{j.name}</span>
-                  </label>
-                </li>
-              );
-            })}
-          </ul>
         </Sheet>
       )}
       <DragOverlay dropAnimation={null}>

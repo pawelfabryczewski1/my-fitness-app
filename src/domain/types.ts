@@ -229,6 +229,8 @@ export interface Circuit extends SyncMeta {
   name: string;
   description?: string;
   tags: string[];
+  /** Your choice; missing = estimated from its exercises (domain/circuit/profile.ts). */
+  difficulty?: Difficulty;
   folderId?: ID;
   isFavorite: boolean;
   getReadySec: number;

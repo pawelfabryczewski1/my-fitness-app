@@ -1,16 +1,17 @@
 import type { Block, BlockFormat, BlockKind, Circuit } from '../types';
 import { createBlock, newId } from './factory';
+import { LEVELS } from './profile';
 import type { CircuitFile } from './circuitFile';
 import type { Cell } from '../table/xlsx';
 import { columnIndex, num, splitHeader, TableError, yes } from '../table/headers';
 
 /** One row per exercise. Workout and block settings repeat on each row; the first filled value wins. */
 export const CIRCUIT_COLUMNS = [
-  'Workout', 'Folder', 'Tags', 'Get ready (s)', 'Rest between blocks (s)', 'Same time for all (s)',
+  'Workout', 'Folder', 'Tags', 'Difficulty', 'Get ready (s)', 'Rest between blocks (s)', 'Same time for all (s)',
   'Block', 'Block type', 'Format', 'Rounds', 'Rest between exercises (s)', 'Rest between rounds (s)', 'EMOM minutes', 'AMRAP cap (s)',
   'Exercise', 'Time (s)', 'Reps', 'Weight (kg)', 'Per side', 'Notes',
 ] as const;
-export const CIRCUIT_WIDTHS = [18, 14, 16, 10, 12, 12, 14, 11, 12, 8, 12, 12, 9, 10, 30, 8, 7, 9, 8, 24];
+export const CIRCUIT_WIDTHS = [18, 14, 16, 13, 10, 12, 12, 14, 11, 12, 8, 12, 12, 9, 10, 30, 8, 7, 9, 8, 24];
 
 const KIND_LABEL: Record<BlockKind, string> = { warmup: 'Warm-up', main: 'Main', cooldown: 'Cool-down' };
 const FORMAT_LABEL: Record<BlockFormat['type'], string> = { circuit: 'Circuit', tabata: 'Tabata', emom: 'EMOM', amrap: 'AMRAP', superset: 'Superset', straightSets: 'Straight sets' };
@@ -25,7 +26,7 @@ export function circuitsToRows(file: CircuitFile): Cell[][] {
         b.name, KIND_LABEL[b.kind], FORMAT_LABEL[f.type], b.rounds, b.restBetweenExercisesSec, b.restBetweenRoundsSec,
         f.type === 'emom' ? f.minutes : '', f.type === 'amrap' ? f.capSec : '',
       ];
-      const head: Cell[] = [c.name, c.folderName ?? '', c.tags.join(', '), c.getReadySec, c.restBetweenBlocksSec, c.defaultWorkSec ?? ''];
+      const head: Cell[] = [c.name, c.folderName ?? '', c.tags.join(', '), c.difficulty ? c.difficulty[0].toUpperCase() + c.difficulty.slice(1) : '', c.getReadySec, c.restBetweenBlocksSec, c.defaultWorkSec ?? ''];
       const items = b.exercises.length ? b.exercises : [null];
       for (const x of items) {
         rows.push([
@@ -61,7 +62,7 @@ function formatOf(s: string, rounds: number, minutes?: number, cap?: number): Bl
 export function rowsToCircuitFile(rows: string[][], now = new Date()): CircuitFile {
   const { header, body } = splitHeader(rows);
   const col = columnIndex(header, {
-    workout: ['Workout', 'Workout name', 'Circuit'], folder: ['Folder'], tags: ['Tags'],
+    workout: ['Workout', 'Workout name', 'Circuit'], folder: ['Folder'], tags: ['Tags'], difficulty: ['Difficulty', 'Level'],
     getReady: ['Get ready'], restBlocks: ['Rest between blocks'], sameTime: ['Same time for all', 'Default work time'],
     block: ['Block', 'Block name'], kind: ['Block type'], format: ['Format'], rounds: ['Rounds', 'Sets'],
     restEx: ['Rest between exercises', 'Rest'], restRounds: ['Rest between rounds'], emom: ['EMOM minutes'], amrap: ['AMRAP cap'],
@@ -89,6 +90,7 @@ export function rowsToCircuitFile(rows: string[][], now = new Date()): CircuitFi
     }
     if (!c.folderName && cell(row, 'folder')) c.folderName = cell(row, 'folder');
     if (!c.tags.length && cell(row, 'tags')) c.tags = cell(row, 'tags').split(/[,;]/).map((s) => s.trim()).filter(Boolean);
+    c.difficulty ??= LEVELS.find((l) => cell(row, 'difficulty').toLowerCase().startsWith(l.slice(0, 3)));
     const gr = num(cell(row, 'getReady')); if (gr !== undefined && !c.blocks.length) c.getReadySec = gr;
     const rb = num(cell(row, 'restBlocks')); if (rb !== undefined && !c.blocks.length) c.restBetweenBlocksSec = rb;
     const st = num(cell(row, 'sameTime')); if (st !== undefined && c.defaultWorkSec === undefined) c.defaultWorkSec = st;
@@ -139,5 +141,6 @@ export const CIRCUIT_HELP: Cell[][] = [
   ['Exercise must match a name (or alias) in the app library, e.g. "Push-up", "Kettlebell Swing", "Plank". Unknown names stop the import and are listed.'],
   ['Fill Time (s) for timed exercises or Reps for counted ones. Weight in kg is optional. Per side: yes or no.'],
   ['Block type: Warm-up, Main or Cool-down. Format: Circuit, Tabata, EMOM, AMRAP, Superset or Straight sets.'],
+  ['Difficulty: Beginner, Intermediate or Advanced. Leave it empty to let the app estimate it from the exercises.'],
   ['Import never changes existing workouts: it adds copies (a name that already exists gets (2) added).'],
 ];

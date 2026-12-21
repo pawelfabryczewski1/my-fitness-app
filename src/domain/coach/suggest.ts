@@ -6,7 +6,8 @@ import { dateIn, diffDays, plusDays, weekdayOf } from '../calendar/time';
 import { completed, liveSessions, quickStart, weekStart } from '../history/stats';
 import { journeyProgress, journeySessions, journeyState, nextInJourney } from '../journey/journey';
 import { fitsMinutes, summarizeCircuit } from '../summary/summary';
-import { patternsOf, safetyOf } from './rules';
+import { isMobilityWorkout } from '../circuit/profile';
+import { safetyOf } from './rules';
 import type { CoachProfile } from './types';
 
 export type Reason =
@@ -51,17 +52,6 @@ const HARD_RPE = 9;
 const CATCH_UP_DAYS = 3;
 const MAX = 4;
 
-/** Mobility, stretching and warm-up work: fine on any day. */
-function isEasy(c: Circuit | undefined, exMap: Map<string, Exercise>): boolean {
-  const items = (c?.blocks ?? []).filter((b) => b.kind === 'main').flatMap((b) => b.exercises);
-  const easy = items.filter((x) => {
-    const e = exMap.get(x.exerciseId);
-    const p = e ? patternsOf(e) : [];
-    return p.length > 0 && p.every((k) => k === 'mobility' || k === 'warmup');
-  });
-  return items.length > 0 && easy.length / items.length > 0.5;
-}
-
 const isUsable = (c: Circuit | undefined) => !!c && !c.deletedAt && !c.isDraft && c.blocks.some((b) => b.exercises.length > 0);
 const trained = (i: SuggestInput) => liveSessions(i.sessions).filter((s) => completed(s.sets).length > 0);
 
@@ -69,7 +59,7 @@ const trained = (i: SuggestInput) => liveSessions(i.sessions).filter((s) => comp
 function dayFit(i: SuggestInput): (id: string) => Reason[] {
   const matchOn = (d: string) => i.profile?.commitments.some((c) => c.kind === 'match' && c.day === weekdayOf(d));
   const match = matchOn(i.today) ? 'today' : matchOn(plusDays(i.today, 1)) ? 'tomorrow' : matchOn(plusDays(i.today, -1)) ? 'yesterday' : undefined;
-  const hard = trained(i).filter((s) => dateIn(s.startedAt, i.timeZone) === plusDays(i.today, -1) && !isEasy(s.circuitSnapshot, i.exMap));
+  const hard = trained(i).filter((s) => dateIn(s.startedAt, i.timeZone) === plusDays(i.today, -1) && !isMobilityWorkout(s.circuitSnapshot, i.exMap));
   const topRpe = Math.max(0, ...hard.map((s) => s.rpe ?? 0));
   const worked = [...new Set(hard.flatMap((s) => workoutRegions(s.circuitSnapshot, i.exMap)))];
   const dayReasons: Reason[] = [
@@ -78,7 +68,7 @@ function dayFit(i: SuggestInput): (id: string) => Reason[] {
   ];
   return (id) => {
     const c = i.circuits.get(id);
-    if (isEasy(c, i.exMap)) return [];
+    if (isMobilityWorkout(c, i.exMap)) return [];
     const regions = workoutRegions(c, i.exMap);
     const shared = regions.filter((r) => worked.includes(r));
     const hold: Reason[] = [...dayReasons, ...(shared.length ? [{ kind: 'overlap' as const, regions: shared }] : [])];

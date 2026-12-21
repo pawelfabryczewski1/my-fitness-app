@@ -26,6 +26,7 @@ import { AuthGate } from '../features/auth/AuthGate';
 import { usePermissions, useAccess } from '../access/session';
 import { homePath, routeAllowed } from '../access/permissions';
 import { NotAllowed } from '../features/admin/ui';
+import { ToastHost } from '../ui/ToastHost';
 import { TodayPage } from '../features/today/TodayPage';
 import { MainNav, SectionBar } from './Navigation';
 import { sectionRoot, visiblePillars } from './nav';
@@ -108,6 +109,7 @@ function AppShell() {
       </div>
       <ExplainerHost />
       <ScheduleHost />
+      <ToastHost />
       {/* The app renders underneath, so it is ready the moment the intro closes. */}
       {introOpen && <IntroPage />}
     </div>
