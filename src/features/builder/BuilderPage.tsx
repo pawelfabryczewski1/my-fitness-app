@@ -75,7 +75,7 @@ export function BuilderPage() {
   const summary = useMemo(() => (circuit && exMap ? summarizeCircuit(circuit, (x) => exMap.get(x)) : null), [circuit, exMap]);
 
   if (circuit === undefined || !exMap) return <div className="p-6 text-muted">Loading…</div>;
-  if (circuit === null) return <div className="pt-safe p-6">Circuit not found.</div>;
+  if (circuit === null) return <div className="pt-safe p-6">Workout not found.</div>;
 
   const setBlock = (b: Block) => update((c) => ({ ...c, blocks: c.blocks.map((x) => (x.id === b.id ? b : x)) }));
   const addBlock = (kind: BlockKind) =>

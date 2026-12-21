@@ -9,7 +9,7 @@ const PREFS: MediaPreference[] = ['auto', 'video', 'illustration', 'animation'];
 export function MediaPreferencePicker({ settings, compact }: { settings: Settings; compact?: boolean }) {
   const current = settings.exerciseMedia ?? 'auto';
   return (
-    <div className={`grid grid-cols-4 gap-1 ${compact ? 'rounded-xl bg-surface p-1' : 'gap-2'}`} role="radiogroup" aria-label={t.media.prefTitle}>
+    <div className={`grid ${compact ? 'grid-cols-2 gap-1 rounded-xl bg-bg p-1 min-[380px]:grid-cols-4' : 'grid-cols-4 gap-2'}`} role="radiogroup" aria-label={t.media.prefTitle}>
       {PREFS.map((m) => (
         <button key={m} role="radio" aria-checked={current === m} onClick={() => settingsRepo.update({ exerciseMedia: m })}
           className={`${compact ? 'min-h-11 rounded-lg text-[14px] text-muted' : 'min-h-12 rounded-xl bg-surface-2 text-[15px]'} font-semibold ${current === m ? '!bg-accent !text-on-accent' : ''}`}>

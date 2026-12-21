@@ -4,6 +4,7 @@ import { InfoButton } from '../explainer/InfoButton';
 import { useCategories, useEquipment, useExercises } from '../../data/hooks';
 import { EMPTY_FILTERS, searchExercises, type LibraryFilters } from '../../domain/search/search';
 import type { Exercise } from '../../domain/types';
+import { useProgressiveList } from '../../ui/useProgressiveList';
 import { Chip } from '../../ui/Chip';
 import { muscleLabel } from '../../ui/labels';
 import { t } from '../../i18n/en';
@@ -19,6 +20,7 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
 
   const available = useMemo(() => new Set((equipment ?? []).filter((e) => e.available).map((e) => e.key)), [equipment]);
   const results = useMemo(() => searchExercises(exercises ?? [], query, filters, available), [exercises, query, filters, available]);
+  const list = useProgressiveList(results, `${query}|${JSON.stringify(filters)}`);
   const regions = (categories ?? []).filter((c) => c.group === 'bodyRegion').sort((a, b) => a.sortOrder - b.sortOrder);
   const toggle = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
@@ -43,8 +45,9 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
           ))}
         </div>
       </header>
-      <ul className="flex-1 overflow-y-auto">
-        {results.map((ex) => {
+      <div ref={list.scrollRef} className="flex-1 overflow-y-auto">
+      <ul>
+        {list.shown.map((ex) => {
           const idx = selected.indexOf(ex.id);
           return (
             <li key={ex.id} className={`flex items-center border-b border-line pr-2 ${idx >= 0 ? 'bg-surface' : ''}`}>
@@ -64,6 +67,8 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
           );
         })}
       </ul>
+      <div ref={list.endRef} />
+      </div>
       <div className="pb-safe border-t border-line px-4 pt-3">
         <div className="mb-2 flex gap-2">
           <button onClick={() => setSelected((s) => [...s, ...results.map((x) => x.id).filter((id) => !s.includes(id))])} disabled={!results.length}
