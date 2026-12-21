@@ -16,7 +16,7 @@ exactly as before: no sign-in, everything on the phone, Admin mode in Settings.
 |---|---|---|
 | variable | `ACCOUNTS_ENABLED` | `true` |
 | variable | `SUPER_ADMIN_EMAIL` | your email: you are invited as the first Super Admin |
-| variable | `SUPABASE_ANON_KEY` | Supabase → Project Settings → API → anon (publishable) key. It is public by design. |
+| variable | `SUPABASE_ANON_KEY` | Supabase → Project Settings → API → API Keys → **Publishable key** (`sb_publishable_...`) or the legacy anon key. It is public by design. Never the secret key (`sb_secret_...`) or service_role key: the build refuses a secret key. |
 | secret | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SENDER` | your email sender (`SMTP_SENDER` = the from address) |
 | variable (optional) | `PASSWORD_MIN_LENGTH` | default `10` |
 | variable (optional) | `PASSWORD_RULE` | `none`, `letters_digits`, `lower_upper_digits` (default) or `lower_upper_digits_symbols` |
