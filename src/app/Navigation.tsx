@@ -1,0 +1,50 @@
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { LogoMark } from '../brand/Logo';
+import { t } from '../i18n/en';
+import { Icon, type IconName } from '../ui/Icon';
+import { pillarOf, type Pillar } from './nav';
+
+const SETTINGS_PATHS = /^\/(settings|account|admin)(\/|$)/;
+
+function NavItem({ to, icon, label, active, className = '' }: { to: string; icon: IconName; label: string; active: boolean; className?: string }) {
+  return (
+    <Link to={to} aria-current={active ? 'page' : undefined}
+      className={`flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[13px] font-semibold md:w-full md:flex-none md:rounded-2xl lg:min-h-12 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:text-base ${active ? 'text-accent md:bg-surface-2' : 'text-muted'} ${className}`}>
+      <Icon name={icon} />
+      {label}
+    </Link>
+  );
+}
+
+/** Tabs at the bottom on a phone; a side menu (with Settings) from tablet width up. */
+export function MainNav({ pillars }: { pillars: Pillar[] }) {
+  const path = useLocation().pathname;
+  const current = pillarOf(path);
+  return (
+    <nav aria-label={t.nav.main} className="pb-safe flex border-t border-line bg-surface md:pt-safe md:order-first md:w-24 md:flex-col md:gap-1 md:border-t-0 md:border-r md:px-2 lg:w-56 lg:px-3">
+      <div className="hidden justify-center py-3 md:flex lg:justify-start lg:px-3"><LogoMark size={36} /></div>
+      {pillars.map((p) => <NavItem key={p.key} to={p.sections[0].to} icon={p.icon} label={p.label} active={current === p.key} />)}
+      <NavItem to="/settings" icon="settings" label={t.tabs.settings} active={SETTINGS_PATHS.test(path)} className="hidden md:mt-auto md:flex" />
+    </nav>
+  );
+}
+
+/** Top of every main screen: the pillar's sections, and Settings on a phone. */
+export function SectionBar({ pillar }: { pillar: Pillar }) {
+  const many = pillar.sections.length > 1;
+  return (
+    <div className="pt-safe flex shrink-0 items-center gap-2 pr-2 pl-4 md:pr-4">
+      {many ? (
+        <nav aria-label={pillar.label} className="flex min-w-0 flex-1 gap-3 min-[360px]:gap-5">
+          {pillar.sections.map((s) => (
+            <NavLink key={s.to} to={s.to}
+              className={({ isActive }) => `flex min-h-12 items-center border-b-[3px] text-base font-bold min-[360px]:text-lg ${isActive ? 'border-accent text-text' : 'border-transparent text-muted'}`}>
+              {s.label}
+            </NavLink>
+          ))}
+        </nav>
+      ) : <h1 className="flex min-h-12 flex-1 items-center text-2xl font-bold">{pillar.sections[0].label}</h1>}
+      <Link to="/settings" aria-label={t.tabs.settings} className="flex size-12 shrink-0 items-center justify-center rounded-xl text-muted md:hidden"><Icon name="settings" /></Link>
+    </div>
+  );
+}

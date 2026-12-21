@@ -1,4 +1,4 @@
-import type { SetLog, WorkoutSession } from '../types';
+import type { Circuit, SetLog, WorkoutSession } from '../types';
 
 export const liveSessions = (all: WorkoutSession[]) => all.filter((s) => !s.deletedAt).sort((a, b) => b.startedAt - a.startedAt);
 
@@ -32,6 +32,13 @@ function prevWeek(w: number): number {
   const d = new Date(w);
   d.setDate(d.getDate() - 7);
   return d.getTime();
+}
+
+/** Workouts to offer for a quick start: most recently done first, then favourites. */
+export function quickStart(circuits: Circuit[], sessions: WorkoutSession[], max = 4): Circuit[] {
+  const usable = new Map(circuits.filter((c) => !c.deletedAt && !c.isDraft && c.blocks.some((b) => b.exercises.length)).map((c) => [c.id, c]));
+  const ids = [...liveSessions(sessions).map((s) => s.circuitId), ...circuits.filter((c) => c.isFavorite).map((c) => c.id)];
+  return [...new Set(ids)].map((id) => usable.get(id)).filter((c): c is Circuit => !!c).slice(0, max);
 }
 
 export interface PeriodTotals { workouts: number; activeMin: number; sets: number; volumeKg: number }

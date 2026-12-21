@@ -145,7 +145,7 @@ export function IntroPage({ signedIn = true }: { signedIn?: boolean }) {
             </li>
           ))}
         </ul>
-        <button onClick={() => close(signedIn ? '/workouts' : '/sign-in')}
+        <button onClick={() => close(signedIn ? '/' : '/sign-in')}
           className="intro-in mt-2 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent active:scale-[.98]" style={delay(520)}>
           {signedIn ? t.intro.start : t.intro.signIn}
         </button>

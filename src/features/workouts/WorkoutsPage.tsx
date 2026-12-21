@@ -13,7 +13,6 @@ import type { Circuit, Equipment, Exercise, Journey } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
 import { Sheet, SheetButton } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
-import { TodayCard } from '../calendar/TodayCard';
 import { useScheduleUI } from '../calendar/calendarUI';
 import { useLongPress } from '../../ui/useLongPress';
 
@@ -132,8 +131,10 @@ export function WorkoutsPage() {
     <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={(e) => { setToast(null); setDragging(String(e.active.id)); }} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
     <div className="flex h-full flex-col">
       <header className="pt-safe border-b border-line px-4 pb-3">
-        <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold">{t.workouts.title}</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="sr-only">{t.workouts.title}</h1>
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.journeys.search} aria-label={t.journeys.search}
+            className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 placeholder:text-muted" />
           <button onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {t.workouts.new}</button>
         </div>
         <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
@@ -173,10 +174,6 @@ export function WorkoutsPage() {
             <Chip active={journeyFilter.has('none')} onClick={() => setJourneyFilter((f) => { const n = new Set(f); if (n.has('none')) n.delete('none'); else n.add('none'); return n; })}>{t.journeys.noJourney}</Chip>
           </div>
         )}
-        {circuits.length > 5 && !dragging && (
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.journeys.search}
-            className="mt-2 h-11 w-full rounded-xl border border-line bg-bg px-3" />
-        )}
         {allTags.length > 0 && (
           <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
             {allTags.map((tg) => (
@@ -188,11 +185,10 @@ export function WorkoutsPage() {
 
       {toast && <p className="px-4 pt-3 text-center font-semibold text-done" role="status">{toast}</p>}
       <div className="flex-1 overflow-y-auto px-4 py-4">
-        {!dragging && <TodayCard />}
         {visible.length === 0 ? (
           <p className="py-8 text-center text-muted">{t.workouts.empty}</p>
         ) : (
-          <ul className="space-y-3">
+          <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             {visible.map((c) => <CircuitCard key={c.id} c={c} exMap={exMap} eqByKey={eqByKey} journeys={journeys} onAddToJourney={() => setJourneyFor(c)} />)}
           </ul>
         )}

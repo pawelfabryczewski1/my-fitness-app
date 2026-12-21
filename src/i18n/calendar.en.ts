@@ -93,8 +93,8 @@ export const calendarEn = {
   backToBackTitle: 'Heads-up',
   nextUp: 'Next on your calendar',
   // today card
-  todayTitle: 'Today',
-  todayNone: 'Nothing planned today.',
+  todayTitle: "Today's training",
+  todayNone: 'Nothing planned.',
   todayPlan: 'Plan a workout',
   todayAllDone: 'All done today. Nice work.',
   // ics

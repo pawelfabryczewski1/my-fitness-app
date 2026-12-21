@@ -1,6 +1,6 @@
 import { ulid } from 'ulid';
 import type { Journey, JourneyColor, JourneyGoal, WorkoutSession } from '../types';
-import { dayKey, weekStreak } from '../history/stats';
+import { dayKey, weekStart, weekStreak } from '../history/stats';
 
 export const GOALS: JourneyGoal[] = ['strength', 'fatLoss', 'endurance', 'mobility', 'skill', 'custom'];
 export const COLORS: JourneyColor[] = ['accent', 'rest', 'ready', 'done', 'danger', 'muted'];
@@ -78,6 +78,17 @@ export function journeyProgress(j: Journey, sessions: WorkoutSession[], now = Da
     thisWeek: mine.filter((s) => s.startedAt > weekAgo).length,
     weekly,
   };
+}
+
+/**
+ * The workout to do next: the first one, in journey order, still short of its sessions for this
+ * calendar week (Monday start). Undefined when the week's plan is done or nothing is planned.
+ */
+export function nextInJourney(j: Journey, sessions: WorkoutSession[], liveIds: Set<string>, now = Date.now()): string | undefined {
+  const from = weekStart(now);
+  const doneThisWeek = new Map<string, number>();
+  for (const s of journeySessions(j, sessions)) if (s.startedAt >= from) doneThisWeek.set(s.circuitId, (doneThisWeek.get(s.circuitId) ?? 0) + 1);
+  return j.workoutIds.find((id) => liveIds.has(id) && (doneThisWeek.get(id) ?? 0) < perWeekOf(j, id));
 }
 
 /** Journey filter on the Workouts page: OR across the chosen journeys; 'none' = in no live journey. */

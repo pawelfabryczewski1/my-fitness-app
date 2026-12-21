@@ -41,7 +41,7 @@ export function JourneysPage() {
       </header>
       <div className="flex-1 overflow-y-auto px-4 py-4">
         {visible.length === 0 ? <p className="py-8 text-center text-muted">{t.journeys.empty}</p> : (
-          <ul className="space-y-3">
+          <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             {visible.map((j) => {
               const p = journeyProgress(j, sessions, Date.now(), liveIds);
               return (
