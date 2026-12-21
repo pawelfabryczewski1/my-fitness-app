@@ -1,13 +1,16 @@
 import type { ReactNode } from 'react';
 
-/** Bottom sheet used for menus and pickers. Tap the backdrop to close. */
-export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+/** Bottom sheet used for menus and pickers. Tap the backdrop to close. The footer stays in view while the rest scrolls. */
+export function Sheet({ title, onClose, children, footer }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode }) {
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end bg-scrim/60" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
-      <div className="pb-safe mx-auto max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-surface px-4 pt-3" onClick={(e) => e.stopPropagation()}>
+      <div className="pb-safe mx-auto flex max-h-[85vh] w-full max-w-2xl flex-col rounded-t-3xl bg-surface" onClick={(e) => e.stopPropagation()}>
+        <div className="min-h-0 overflow-y-auto px-4 pt-3">
         <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-line" />
         <h2 className="mb-3 text-lg font-semibold">{title}</h2>
         {children}
+        </div>
+        {footer && <div className="border-t border-line px-4 pt-3">{footer}</div>}
       </div>
     </div>
   );

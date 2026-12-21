@@ -27,8 +27,8 @@ First reopen the app and tap the update banner, so you are on the new version.
 
 ## Train → Workouts
 - [ ] Workout cards show journey badges in each journey's colour.
-- [ ] Tap **◎+** on a card. Tick or untick journeys and the badges update right away.
-- [ ] The **Journey** filter row: tick one journey to see only its workouts. Tick two to see workouts in either. **No journey** shows workouts that aren't in any journey.
+- [ ] tap **⋯ → Add to journey** on a card. Tick or untick journeys and the badges update right away.
+- [ ] Filters → **Journey**: tick one journey to see only its workouts. Tick two to see workouts in either. **No journey** shows workouts that aren't in any journey.
 - [ ] The Journey filter combines with folders, #tags and the search box. For example, pick "Ready-made", then Strong core, then search "abs".
 - [ ] Archived journeys don't appear in the filter or as badges.
 
