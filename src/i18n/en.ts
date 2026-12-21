@@ -453,6 +453,7 @@ export const en = {
     noneHere: 'No workouts match these filters.',
     noMatchHint: 'Try another word or fewer filters.',
     showAll: 'Show all workouts',
+    showN: (n: number) => `Show ${n} workout${n === 1 ? '' : 's'}`,
     favorites: 'Favourites',
     all: 'All',
     newFolder: '+ Folder',
