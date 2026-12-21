@@ -8,6 +8,7 @@ const PATHS = {
   clock: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
   exercises: <path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20M4 6l1 1 1.5-2M4 11.5l1 1 1.5-2M4 17l1 1 1.5-2" />,
   filter: <path d="M4 6.5h16M7 12h10M10 17.5h4" />,
+  compact: <path d="M4 5h16M4 9.7h16M4 14.3h16M4 19h16" />,
   list: <path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20M4 6.5h.01M4 12h.01M4 17.5h.01" />,
   grid: <path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z" />,
 };

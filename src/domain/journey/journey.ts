@@ -112,14 +112,6 @@ export function nextInJourney(j: Journey, sessions: WorkoutSession[], liveIds: S
   return j.workoutIds.find((id) => liveIds.has(id) && (doneThisWeek.get(id) ?? 0) < perWeekOf(j, id));
 }
 
-/** Journey filter on the Workouts page: OR across the chosen journeys; 'none' = in no live journey. */
-export function matchesJourneyFilter(circuitId: string, selected: Set<string>, journeys: Journey[]): boolean {
-  if (!selected.size) return true;
-  const inAny = journeys.filter((j) => j.workoutIds.includes(circuitId));
-  if (selected.has('none') && inAny.length === 0) return true;
-  return inAny.some((j) => selected.has(j.id));
-}
-
 export interface JourneyTemplate {
   key: string;
   name: string;

@@ -6,7 +6,7 @@ import { ensureSeeded } from '../src/data/seed/seedDb';
 import { ensurePresetCircuits } from '../src/data/seed/presetCircuits';
 import { journeysRepo } from '../src/data/repositories';
 import { createBackup, restoreBackup } from '../src/data/backup';
-import { JOURNEY_TEMPLATES, addDays, createJourney, daysBetween, duplicateJourney, journeyProgress, journeyState, matchesJourneyFilter } from '../src/domain/journey/journey';
+import { JOURNEY_TEMPLATES, addDays, createJourney, daysBetween, duplicateJourney, journeyProgress, journeyState } from '../src/domain/journey/journey';
 import type { Journey, WorkoutSession } from '../src/domain/types';
 
 const day = (d: string, h = 12) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd, h).getTime(); };
@@ -52,15 +52,6 @@ describe('journey maths', () => {
     expect(at('2026-12-20', 0, { status: 'completed' })).toEqual({ kind: 'completed' });
     expect(at('2026-12-20', 0, { workoutIds: [] })).toEqual({ kind: 'open' });
     expect(at('2027-03-01', 60, { endDate: undefined })).toEqual({ kind: 'onTrack' });
-  });
-  it('journey filter: OR across journeys, plus No journey', () => {
-    const js = [j, createJourney({ id: 'j2', workoutIds: ['b', 'c'] })];
-    expect(matchesJourneyFilter('a', new Set(), js)).toBe(true);
-    expect(matchesJourneyFilter('a', new Set(['j2']), js)).toBe(false);
-    expect(matchesJourneyFilter('b', new Set(['j2']), js)).toBe(true);
-    expect(matchesJourneyFilter('z', new Set(['none']), js)).toBe(true);
-    expect(matchesJourneyFilter('a', new Set(['none']), js)).toBe(false);
-    expect(matchesJourneyFilter('a', new Set(['none', 'j1']), js)).toBe(true);
   });
   it('duplicate keeps the length and restarts today', () => {
     const d = duplicateJourney(j, day('2027-01-04'));

@@ -107,14 +107,14 @@ function NothingPlanned({ data, from }: { data: CalendarData; from: Origin }) {
   const navigate = useNavigate();
   const openSchedule = useScheduleUI((s) => s.open);
   const equipment = useEquipment();
-  const { minutes, setPrefs, clear, setMaxMinutes } = useWorkoutsStore();
+  const { minutes, setPrefs, clear, setFilters } = useWorkoutsStore();
   const quick = useMemo(() => equipment && quickWorkout({
     today: data.today, timeZone: data.cal.timeZone, now: Date.now(), circuits: data.circuits, journeys: data.journeys,
     schedule: data.schedule, sessions: data.sessions, exMap: data.exMap, profile: data.settings.coach,
   }, minutes, new Set(equipment.filter((e) => e.available).map((e) => e.key))), [data, equipment, minutes]);
   const find = () => {
     clear();
-    setMaxMinutes(minutes);
+    setFilters({ maxMinutes: minutes });
     navigate('/workouts', { state: { find: true } });
   };
   return (

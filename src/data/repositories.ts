@@ -139,7 +139,7 @@ export const circuitsRepo = {
   },
   async toggleFavorite(id: string) {
     const c = await db.circuits.get(id);
-    if (c) await db.circuits.update(id, { isFavorite: !c.isFavorite, updatedAt: Date.now() });
+    if (c) await db.circuits.update(id, { isFavorite: !c.isFavorite });
   },
 };
 

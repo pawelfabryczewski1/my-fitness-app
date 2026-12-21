@@ -1,47 +1,80 @@
-import type { ReactNode } from 'react';
-import type { Circuit, Folder, Journey } from '../../domain/types';
-import { LEVELS } from '../../domain/circuit/profile';
+import { useState, type ReactNode } from 'react';
+import type { Circuit, Folder } from '../../domain/types';
+import { matchesWorkout, type FilterGroup, type WorkoutFacets } from '../../domain/search/workoutFilters';
+import { fitsMinutes } from '../../domain/summary/summary';
 import { TIME_CHOICES, useWorkoutsStore } from '../../state/workoutsStore';
 import { Chip } from '../../ui/Chip';
 import { Sheet, SheetButton } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
+export interface FilterOption { key: string; label: string }
+export type FilterOptions = Record<FilterGroup, FilterOption[]>;
+
+/** One group of options. Closed, it still says what is picked. */
+function Group({ title, picked, startOpen, children }: { title: string; picked: string[]; startOpen?: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(startOpen || picked.length > 0);
   return (
-    <section className="mb-5">
-      <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{title}</h3>
-      <div className="flex flex-wrap gap-2">{children}</div>
+    <section className="border-b border-line">
+      <h3>
+        <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-13 w-full items-center gap-3 text-left">
+          <span className="shrink-0 font-semibold">{title}</span>
+          <span className="min-w-0 flex-1 truncate text-right text-sm font-semibold text-accent">{picked.join(', ')}</span>
+          <span aria-hidden className={`w-4 shrink-0 text-center text-xl text-muted transition-transform ${open ? 'rotate-90' : ''}`}>›</span>
+        </button>
+      </h3>
+      {open && <div className="flex flex-wrap gap-2 pb-4">{children}</div>}
     </section>
   );
 }
 
-/** The filters you need less often: length, difficulty, tags and journeys. */
-export function WorkoutFilterSheet({ journeys, tags, resultCount, onClose }: { journeys: Journey[]; tags: string[]; resultCount: number; onClose: () => void }) {
-  const f = useWorkoutsStore();
+/** Every filter in one place. The number beside an option is how many workouts it gives together with the rest. */
+export function WorkoutFilterSheet({ options, folders, facets, resultCount, onClose }: {
+  options: FilterOptions; folders: Folder[];
+  /** The workouts the search found (all of them without a search). */
+  facets: WorkoutFacets[]; resultCount: number; onClose: () => void;
+}) {
+  const { filters: f, setFilters, toggle, clearFilters } = useWorkoutsStore();
+  const group = (g: FilterGroup, title: string, startOpen?: boolean, extra?: ReactNode) => {
+    const pool = facets.filter((w) => matchesWorkout(w, f, fitsMinutes, g));
+    return (
+      <Group key={g} title={title} startOpen={startOpen} picked={options[g].filter((o) => f[g].includes(o.key)).map((o) => o.label)}>
+        {options[g].map((o) => {
+          const on = f[g].includes(o.key);
+          const n = pool.filter((w) => (w[g] as string[]).includes(o.key)).length;
+          return <Chip key={o.key} active={on} disabled={!on && n === 0} onClick={() => toggle(g, o.key)}>{o.label} <span className={on ? '' : 'text-muted'}>{n}</span></Chip>;
+        })}
+        {extra}
+      </Group>
+    );
+  };
+  const folderOptions = [...folders.map((x) => ({ key: x.id, label: x.name })), { key: 'none', label: t.builder.noFolder }];
   return (
     <Sheet title={t.workouts.advancedFilters} onClose={onClose} footer={
       <div className="flex gap-2">
-        <button onClick={f.clear} className="min-h-14 rounded-2xl bg-surface-2 px-5 font-semibold">{t.library.clearAll}</button>
+        <button onClick={clearFilters} className="min-h-14 rounded-2xl bg-surface-2 px-5 font-semibold">{t.library.clearAll}</button>
         <button onClick={onClose} className="min-h-14 flex-1 rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.workouts.showN(resultCount)}</button>
       </div>
     }>
-      <Group title={t.workouts.length}>
-        {TIME_CHOICES.map((m) => <Chip key={m} active={f.maxMinutes === m} onClick={() => f.setMaxMinutes(f.maxMinutes === m ? undefined : m)}>{t.workouts.upTo(m)}</Chip>)}
+      <div className="pb-3"><Chip active={f.favoritesOnly} onClick={() => setFilters({ favoritesOnly: !f.favoritesOnly })}>★ {t.workouts.favorites}</Chip></div>
+      {group('durations', t.workouts.filters.durations, true, (
+        <label className="flex min-h-11 w-full items-center gap-3 pt-1">
+          <span className="flex-1 text-muted">{t.workouts.filters.atMost}</span>
+          <select value={f.maxMinutes ?? ''} onChange={(e) => setFilters({ maxMinutes: Number(e.target.value) || undefined })} className="h-11 rounded-xl border border-line bg-surface-2 px-3 font-medium">
+            <option value="">{t.workouts.filters.anyLength}</option>
+            {TIME_CHOICES.map((m) => <option key={m} value={m}>{t.calendar.min(m)}</option>)}
+          </select>
+        </label>
+      ))}
+      {group('levels', t.library.difficulty, true)}
+      {group('categories', t.workouts.filters.categories, true)}
+      {group('equipment', t.library.equipment)}
+      {group('muscles', t.workouts.filters.muscles)}
+      {group('types', t.library.type)}
+      <Group title={t.workouts.filters.folder} picked={folderOptions.filter((o) => o.key === f.folderId).map((o) => o.label)}>
+        {folderOptions.map((o) => <Chip key={o.key} active={f.folderId === o.key} onClick={() => setFilters({ folderId: f.folderId === o.key ? 'all' : o.key })}>{o.label}</Chip>)}
       </Group>
-      <Group title={t.library.difficulty}>
-        {LEVELS.map((l) => <Chip key={l} active={f.levels.includes(l)} onClick={() => f.toggle('levels', l)}>{t.difficulty[l]}</Chip>)}
-      </Group>
-      {tags.length > 0 && (
-        <Group title={t.builder.tags}>
-          {tags.map((x) => <Chip key={x} active={f.tags.includes(x)} onClick={() => f.toggle('tags', x)}>{x}</Chip>)}
-        </Group>
-      )}
-      {journeys.length > 0 && (
-        <Group title={t.journeys.filter}>
-          {journeys.map((j) => <Chip key={j.id} active={f.journeys.includes(j.id)} onClick={() => f.toggle('journeys', j.id)}>{j.icon} {j.name}</Chip>)}
-          <Chip active={f.journeys.includes('none')} onClick={() => f.toggle('journeys', 'none')}>{t.journeys.noJourney}</Chip>
-        </Group>
-      )}
+      {options.journeys.length > 1 && group('journeys', t.journeys.filter)}
+      {group('done', t.workouts.filters.done)}
     </Sheet>
   );
 }
@@ -57,14 +90,14 @@ export function FolderSheet({ circuits, folders, onNew, onRename, onDelete, onCl
     ...folders.map((x) => ({ id: x.id, name: x.name, n: circuits.filter((c) => c.folderId === x.id).length })),
     { id: 'none', name: t.builder.noFolder, n: circuits.filter((c) => !c.folderId || !known.has(c.folderId)).length },
   ];
-  const current = folders.find((x) => x.id === f.folderId);
+  const current = folders.find((x) => x.id === f.filters.folderId);
   return (
     <Sheet title={t.workouts.myFolders} onClose={onClose}>
       <ul className="mb-3 divide-y divide-line rounded-2xl bg-surface-2">
         {rows.map((x) => (
           <li key={x.id}>
-            <button onClick={() => { f.setFolder(x.id); onClose(); }} aria-pressed={f.folderId === x.id} className="flex min-h-14 w-full items-center gap-3 px-4 text-left text-[17px]">
-              <span className={`min-w-0 flex-1 truncate ${f.folderId === x.id ? 'font-bold text-accent' : 'font-medium'}`}>{f.folderId === x.id && <span aria-hidden>✓ </span>}{x.name}</span>
+            <button onClick={() => { f.setFilters({ folderId: x.id }); onClose(); }} aria-pressed={f.filters.folderId === x.id} className="flex min-h-14 w-full items-center gap-3 px-4 text-left text-[17px]">
+              <span className={`min-w-0 flex-1 truncate ${f.filters.folderId === x.id ? 'font-bold text-accent' : 'font-medium'}`}>{f.filters.folderId === x.id && <span aria-hidden>✓ </span>}{x.name}</span>
               <span className="text-muted tabular-nums">{x.n}</span>
             </button>
           </li>
