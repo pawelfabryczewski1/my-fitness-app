@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { suggestToday, type SuggestInput } from '../src/domain/coach/suggest';
+import { quickWorkout, suggestToday, type SuggestInput } from '../src/domain/coach/suggest';
 import { defaultProfile, type CoachProfile } from '../src/domain/coach/types';
 import { createJourney } from '../src/domain/journey/journey';
 import type { Circuit, Exercise, Journey, ScheduledWorkout, WorkoutSession } from '../src/domain/types';
 
 const meta = { createdAt: 0, updatedAt: 0 };
 const at = (d: string, h = 12) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd, h).getTime(); };
-const exercise = (id: string, name: string, categoryKeys: string[]) => ({ ...meta, id, name, categoryKeys, equipmentKeys: [] }) as unknown as Exercise;
+const exercise = (id: string, name: string, categoryKeys: string[]) => ({ ...meta, id, name, categoryKeys, equipmentKeys: [], primaryMuscles: [], secondaryMuscles: [] }) as unknown as Exercise;
 const exMap = new Map([exercise('sq', 'Goblet Squat', ['quads', 'strength']), exercise('bp', 'Bench Press', ['chest', 'strength']), exercise('st', 'Hip Stretch', ['quads', 'stretches'])].map((e) => [e.id, e]));
 const circuit = (id: string, ex: string, o: Partial<Circuit> = {}) => ({ ...meta, id, name: id, tags: [], isFavorite: false, getReadySec: 0, restBetweenBlocksSec: 0, blocks: [{ kind: 'main', exercises: [{ id: 'x', exerciseId: ex }] }], ...o }) as unknown as Circuit;
 const LEGS = circuit('legs', 'sq'), CHEST = circuit('chest', 'bp'), MOB = circuit('mob', 'st');
@@ -17,10 +17,12 @@ const session = (c: Circuit, d: string, o: Partial<WorkoutSession> = {}): Workou
 const entry = (c: Circuit, date: string, o: Partial<ScheduledWorkout> = {}) => ({ ...meta, id: `e-${date}`, workoutId: c.id, date, status: 'planned', ...o }) as ScheduledWorkout;
 const journey = (ids: string[], startDate: string, o: Partial<Journey> = {}): Journey => ({ ...createJourney({ name: 'Road', startDate, workoutIds: ids }), id: 'j', status: 'active', ...o });
 const TODAY = '2026-12-16'; // Wednesday
-const run = (o: { circuits?: Circuit[]; journeys?: Journey[] } & Partial<Omit<SuggestInput, 'circuits' | 'journeys'>> = {}) => suggestToday({
+type Opts = { circuits?: Circuit[]; journeys?: Journey[] } & Partial<Omit<SuggestInput, 'circuits' | 'journeys'>>;
+const input = (o: Opts = {}): SuggestInput => ({
   today: TODAY, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, now: at(TODAY), schedule: [], sessions: [], exMap, ...o,
   circuits: new Map((o.circuits ?? [LEGS, CHEST, MOB]).map((c) => [c.id, c])), journeys: new Map((o.journeys ?? []).map((j) => [j.id, j])),
 });
+const run = (o: Opts = {}) => suggestToday(input(o));
 const withMatch = (day: number): CoachProfile => ({ ...defaultProfile(), commitments: [{ id: 'm', day, kind: 'match', label: 'Match' }] });
 
 describe('suggestion for today', () => {
@@ -71,5 +73,28 @@ describe('suggestion for today', () => {
     const bad = [circuit('d', 'sq', { isDraft: true, isFavorite: true }), circuit('e', 'sq', { blocks: [], isFavorite: true }), circuit('g', 'sq', { deletedAt: 1, isFavorite: true })];
     expect(run({ circuits: bad })).toEqual([]);
     expect(run({ circuits: [...bad, circuit('f', 'sq', { isFavorite: true })] })).toEqual([{ kind: 'workout', workoutId: 'f', reasons: [{ kind: 'favourite' }] }]);
+  });
+});
+
+describe('quick workout for the time you have', () => {
+  const timed = (id: string, min: number, ex = 'sq', o: Partial<Circuit> = {}) => circuit(id, ex, { blocks: [{ kind: 'main', rounds: 1, restBetweenExercisesSec: 0, restBetweenRoundsSec: 0, exercises: [{ id: 'x', exerciseId: ex, mode: 'time', durationSec: min * 60 }] }] as unknown as Circuit['blocks'], ...o });
+  const pick = (circuits: Circuit[], minutes: number, o: Opts = {}, gear = new Set<string>()) => quickWorkout(input({ circuits, ...o }), minutes, gear)?.id;
+  it('uses most of the time without going over', () => {
+    const all = [timed('ten', 10), timed('twenty', 20), timed('forty', 40)];
+    expect([10, 15, 30, 45].map((m) => pick(all, m))).toEqual(['ten', 'ten', 'twenty', 'forty']);
+    expect(pick(all, 5)).toBeUndefined();
+  });
+  it('needs the equipment you have, and skips drafts', () => {
+    const gear = new Map([...exMap, ['kb', { ...exMap.get('sq')!, id: 'kb', equipmentKeys: ['kettlebell'] }]]);
+    const all = [timed('kettle', 20, 'kb'), timed('body', 15), timed('draft', 20, 'sq', { isDraft: true })];
+    expect(pick(all, 20, { exMap: gear })).toBe('body');
+    expect(pick(all, 20, { exMap: gear }, new Set(['kettlebell']))).toBe('kettle');
+  });
+  it('avoids repeating yesterday and hard work before a match, unless nothing else fits', () => {
+    const legs = timed('legs', 20), chest = timed('chest', 15, 'bp'), mob = timed('mob', 10, 'st');
+    const sessions = [session(legs, '2026-12-15')];
+    expect(pick([legs, chest], 20, { sessions })).toBe('chest');
+    expect(pick([legs], 20, { sessions })).toBe('legs');
+    expect(pick([legs, chest, mob], 20, { profile: withMatch(3) })).toBe('mob');
   });
 });

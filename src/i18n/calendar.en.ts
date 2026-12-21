@@ -94,8 +94,15 @@ export const calendarEn = {
   nextUp: 'Next on your calendar',
   // today card
   todayTitle: "Today's training",
-  todayNone: 'Nothing planned.',
   todayPlan: 'Plan a workout',
+  todayFree: 'How many minutes do you have today?',
+  timeYouHave: 'Time you have',
+  quickWorkout: 'Quick workout',
+  quickNone: (n: number) => `None of your workouts fits ${n} minutes with your equipment. Try more time.`,
+  findWorkout: 'Find a workout',
+  startWorkout: 'Start workout',
+  trainedFor: (d: string) => `You trained for ${d}`,
+  seeSession: 'Open',
   todayAllDone: 'All done today. Nice work.',
   // ics
   icsName: 'LevelApp workouts',

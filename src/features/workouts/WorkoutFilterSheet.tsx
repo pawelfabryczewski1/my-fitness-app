@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import type { Circuit, Folder, Journey } from '../../domain/types';
-import { useWorkoutsStore } from '../../state/workoutsStore';
+import { TIME_CHOICES, useWorkoutsStore } from '../../state/workoutsStore';
 import { Chip } from '../../ui/Chip';
-import { Sheet } from '../../ui/Sheet';
+import { Sheet, SheetButton } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
@@ -14,25 +14,18 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-export function WorkoutFilterSheet({ circuits, folders, journeys, tags, resultCount, onNewFolder, onClose }: {
-  circuits: Circuit[]; folders: Folder[]; journeys: Journey[]; tags: string[]; resultCount: number; onNewFolder: () => void; onClose: () => void;
-}) {
+/** The filters you need less often: length, tags and journeys. */
+export function WorkoutFilterSheet({ journeys, tags, resultCount, onClose }: { journeys: Journey[]; tags: string[]; resultCount: number; onClose: () => void }) {
   const f = useWorkoutsStore();
-  const known = new Set(folders.map((x) => x.id));
-  const inFolder = (id: string) => circuits.filter((c) => c.folderId === id).length;
-  const loose = circuits.filter((c) => !c.folderId || !known.has(c.folderId)).length;
   return (
-    <Sheet title={t.library.filters} onClose={onClose} footer={
+    <Sheet title={t.workouts.advancedFilters} onClose={onClose} footer={
       <div className="flex gap-2">
         <button onClick={f.clear} className="min-h-14 rounded-2xl bg-surface-2 px-5 font-semibold">{t.library.clearAll}</button>
         <button onClick={onClose} className="min-h-14 flex-1 rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.workouts.showN(resultCount)}</button>
       </div>
     }>
-      <Group title={t.builder.moveToFolder}>
-        <Chip active={f.folderId === 'all'} onClick={() => f.setFolder('all')}>{t.workouts.all}</Chip>
-        {folders.map((x) => <Chip key={x.id} active={f.folderId === x.id} onClick={() => f.setFolder(x.id)}>{x.name} · {inFolder(x.id)}</Chip>)}
-        <Chip active={f.folderId === 'none'} onClick={() => f.setFolder('none')}>{t.builder.noFolder} · {loose}</Chip>
-        <Chip onClick={onNewFolder}>{t.workouts.newFolder}</Chip>
+      <Group title={t.workouts.length}>
+        {TIME_CHOICES.map((m) => <Chip key={m} active={f.maxMinutes === m} onClick={() => f.setMaxMinutes(f.maxMinutes === m ? undefined : m)}>{t.workouts.upTo(m)}</Chip>)}
       </Group>
       {tags.length > 0 && (
         <Group title={t.builder.tags}>
@@ -45,6 +38,37 @@ export function WorkoutFilterSheet({ circuits, folders, journeys, tags, resultCo
           <Chip active={f.journeys.includes('none')} onClick={() => f.toggle('journeys', 'none')}>{t.journeys.noJourney}</Chip>
         </Group>
       )}
+    </Sheet>
+  );
+}
+
+/** My Folders: show one folder, make a new one, or rename and delete the one that is showing. */
+export function FolderSheet({ circuits, folders, onNew, onRename, onDelete, onClose }: {
+  circuits: Circuit[]; folders: Folder[]; onNew: () => void; onRename: () => void; onDelete: () => void; onClose: () => void;
+}) {
+  const f = useWorkoutsStore();
+  const known = new Set(folders.map((x) => x.id));
+  const rows = [
+    { id: 'all', name: t.workouts.allFolders, n: circuits.length },
+    ...folders.map((x) => ({ id: x.id, name: x.name, n: circuits.filter((c) => c.folderId === x.id).length })),
+    { id: 'none', name: t.builder.noFolder, n: circuits.filter((c) => !c.folderId || !known.has(c.folderId)).length },
+  ];
+  const current = folders.find((x) => x.id === f.folderId);
+  return (
+    <Sheet title={t.workouts.myFolders} onClose={onClose}>
+      <ul className="mb-3 divide-y divide-line rounded-2xl bg-surface-2">
+        {rows.map((x) => (
+          <li key={x.id}>
+            <button onClick={() => { f.setFolder(x.id); onClose(); }} aria-pressed={f.folderId === x.id} className="flex min-h-14 w-full items-center gap-3 px-4 text-left text-[17px]">
+              <span className={`min-w-0 flex-1 truncate ${f.folderId === x.id ? 'font-bold text-accent' : 'font-medium'}`}>{f.folderId === x.id && <span aria-hidden>✓ </span>}{x.name}</span>
+              <span className="text-muted tabular-nums">{x.n}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <SheetButton onClick={onNew}>{t.workouts.newFolder}</SheetButton>
+      {current && <SheetButton onClick={onRename}>{t.workouts.renameFolder} {current.name}</SheetButton>}
+      {current && <SheetButton danger onClick={onDelete}>{t.workouts.deleteFolder} {current.name}</SheetButton>}
     </Sheet>
   );
 }

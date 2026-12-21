@@ -15,7 +15,8 @@ interface Props {
   onStart: () => void;
   onBack: () => void;
   journeyName?: string;
-  fromToday?: boolean;
+  /** Name of the home screen Back returns to. */
+  backLabel?: string;
 }
 
 function Toggle({ label, on, onChange, note }: { label: string; on: boolean; onChange: (v: boolean) => void; note?: string }) {
@@ -28,7 +29,7 @@ function Toggle({ label, on, onChange, note }: { label: string; on: boolean; onC
   );
 }
 
-export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, onBack, journeyName, fromToday }: Props) {
+export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, onBack, journeyName, backLabel }: Props) {
   const [checked, setChecked] = useState<string[]>([]);
   const picture = settings.workoutPicture ?? 'animated';
   const chosen = [
@@ -38,7 +39,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
   return (
     <div className="flex h-full flex-col">
       <header className="pt-safe flex items-center px-2 pb-2">
-        <button onClick={onBack} className="min-h-12 px-2 text-lg text-accent">‹ {fromToday ? t.nav.today : journeyName ? t.journeys.back : t.builder.back}</button>
+        <button onClick={onBack} className="min-h-12 px-2 text-lg text-accent">‹ {backLabel ? backLabel : journeyName ? t.journeys.back : t.builder.back}</button>
       </header>
       <div className="flex-1 overflow-y-auto px-4">
         {journeyName && <div className="mb-1 text-[15px] font-semibold text-accent">{t.journeys.startedFrom(journeyName)}</div>}
