@@ -128,7 +128,7 @@ export function PlayerPage() {
   }, [resumeIn, settings]);
 
   if (!circuit || !exMap || !equipment || !settings || !timeline || !active) {
-    return <div className="p-6 text-muted">{circuit === null ? 'Circuit not found.' : 'Loading…'}</div>;
+    return <div className="p-6 text-muted">{circuit === null ? 'Workout not found.' : 'Loading…'}</div>;
   }
 
   const eqByKey = new Map(equipment.map((e) => [e.key, e]));
