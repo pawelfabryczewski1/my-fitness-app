@@ -9,6 +9,7 @@ import { slugify, type ExerciseVisuals, type VisualKind } from '../../domain/med
 import type { Exercise } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { Sheet } from '../../ui/Sheet';
+import { useCan } from '../../access/session';
 import { ExerciseVisual } from './ExerciseVisual';
 import { BulkImportSheet } from './BulkImportSheet';
 import { MEDIA_ACCEPT, MAX_VIDEO_MB, MediaFileError, processMediaFile } from './processMediaFile';
@@ -33,6 +34,7 @@ function keep(f: Filter, v: ExerciseVisuals | undefined) {
 export function MediaLibraryPage() {
   const navigate = useNavigate();
   const settings = useSettings();
+  const canMedia = useCan(['exercises.upload_media', 'media.upload_images', 'media.upload_videos']);
   const exercises = useExercises();
   const visuals = useAllVisuals();
   const [filter, setFilter] = useState<Filter>('missingAny');
@@ -54,7 +56,7 @@ export function MediaLibraryPage() {
   }, [live, visuals, filter, q]);
   useEffect(() => setLimit(PAGE), [filter, q]);
 
-  if (settings && !settings.adminMode) {
+  if (settings && !canMedia) {
     return <div className="p-6"><p>{t.admin.modeHelp}</p><button onClick={() => navigate('/settings')} className="mt-3 text-accent">‹ {t.detail.back}</button></div>;
   }
   const openEx = live.find((e) => e.id === open);

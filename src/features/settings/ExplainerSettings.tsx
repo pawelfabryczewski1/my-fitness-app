@@ -7,6 +7,7 @@ import { formatTimestamp } from '../../domain/explainer/explainer';
 import type { ExplainerSuggestion, Settings } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { shareOrDownload } from '../../ui/shareFile';
+import { useAccess, useCan } from '../../access/session';
 
 async function readJson(file: File | undefined): Promise<unknown> {
   if (!file) throw new Error('no file');
@@ -85,18 +86,25 @@ export function AdminSection({ settings }: { settings: Settings }) {
   const all = useSuggestions();
   const [msg, setMsg] = useState('');
   const queue = (all ?? []).filter((s) => s.status === 'submitted');
+  // With accounts, the role's permissions decide; without, the Admin mode switch on this device.
+  const accounts = useAccess((s) => s.gate) !== 'local';
+  const canMedia = useCan(['exercises.upload_media', 'media.upload_images', 'media.upload_videos']);
+  const canEdit = useCan('exercises.edit');
+  const on = accounts ? canMedia || canEdit : !!settings.adminMode;
   const done = (all ?? []).filter((s) => s.status !== 'submitted').slice(0, 20);
   return (
     <div className="space-y-3 px-4 pb-4">
-      <label className="flex min-h-14 items-center justify-between gap-3 border-b border-line">
+      {!accounts && <label className="flex min-h-14 items-center justify-between gap-3 border-b border-line">
         <span><span className="block text-[17px]">{t.admin.mode}</span><span className="block text-sm text-muted">{t.admin.modeHelp}</span></span>
         <input type="checkbox" checked={!!settings.adminMode} onChange={(e) => settingsRepo.update({ adminMode: e.target.checked })} className="size-7 shrink-0 accent-[var(--color-accent)]" />
-      </label>
-      {settings.adminMode && (
+      </label>}
+      {on && (
         <>
+          {(!accounts || canMedia) && <>
           <h3 className="pt-2 font-semibold">{t.media.libraryTitle}</h3>
           <p className="text-sm text-muted">{t.media.libraryHelp}</p>
           <button onClick={() => navigate('/admin/media')} className="min-h-12 w-full rounded-xl bg-accent font-semibold text-on-accent">{t.media.libraryOpen}</button>
+          </>}
           <h3 className="pt-2 font-semibold">{t.admin.suggestions} {queue.length > 0 && <span className="ml-1 rounded-full bg-accent px-2 text-sm text-on-accent">{t.admin.pending(queue.length)}</span>}</h3>
           <FilePick label={t.admin.importSuggestions} onFile={async (f) => {
             try { setMsg(t.admin.imported(await importSuggestions(await readJson(f)))); } catch { setMsg(t.admin.badFile); }
