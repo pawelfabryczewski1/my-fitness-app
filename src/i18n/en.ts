@@ -686,6 +686,14 @@ export const en = {
     best: (kg: number) => `best ${kg} kg`,
     save: 'Save',
   },
+  records: {
+    title: 'Records',
+    workouts: 'Workouts',
+    intro: 'Your best completed set of each exercise, from the weights and reps saved with your workouts.',
+    kind: { weight: 'Heaviest', reps: 'Most reps', time: 'Longest' },
+    showAll: (n: number) => `Show all ${n}`,
+    empty: 'No records yet. Finish a workout and your best sets show up here. Enter the weight and reps you did during the rest after a set.',
+  },
   soon: {
     workouts: 'Circuit builder and templates arrive in M2. The workout player arrives in M3.',
     history: 'Workout history arrives in M5.',
