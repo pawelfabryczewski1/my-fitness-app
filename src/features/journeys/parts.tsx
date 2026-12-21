@@ -1,19 +1,10 @@
 import { useMemo, useState } from 'react';
-import type { Circuit, Journey, JourneyColor } from '../../domain/types';
+import type { Circuit, JourneyColor } from '../../domain/types';
 import type { JourneyProgress, JourneyState } from '../../domain/journey/journey';
 import { Sheet } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
 
 export const colorVar = (c: JourneyColor) => `var(--color-${c})`;
-
-/** Small journey label for workout cards. */
-export function JourneyBadge({ j }: { j: Journey }) {
-  return (
-    <span className="inline-flex max-w-44 items-center gap-1 rounded-md border px-2 py-0.5 text-[13px] font-semibold" style={{ borderColor: colorVar(j.color), color: colorVar(j.color) }}>
-      <span aria-hidden>{j.icon}</span><span className="truncate">{j.name}</span>
-    </span>
-  );
-}
 
 /** On track, behind, not started… in words, with colour as support only. */
 export function StateLabel({ s }: { s: JourneyState }) {

@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import type { Equipment } from '../../domain/types';
+import type { Difficulty, Equipment } from '../../domain/types';
 import { formatDuration, type CircuitSummary } from '../../domain/summary/summary';
 import { BodyMap } from '../../ui/BodyMap';
 import { muscleLabel } from '../../ui/labels';
+import { EquipmentRow, LevelBadge } from '../workouts/WorkoutMeta';
 import { t } from '../../i18n/en';
 
-export function SummaryBar({ summary, eqByKey }: { summary: CircuitSummary; eqByKey: Map<string, Equipment> }) {
+export function SummaryBar({ summary, eqByKey, level }: { summary: CircuitSummary; eqByKey: Map<string, Equipment>; level?: Difficulty }) {
   const [open, setOpen] = useState(false);
   const top = (Object.entries(summary.muscles) as [string, number][]).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const eq = summary.equipmentKeys.map((k) => eqByKey.get(k)?.label ?? k);
@@ -26,7 +27,10 @@ export function SummaryBar({ summary, eqByKey }: { summary: CircuitSummary; eqBy
         </span>
       </button>
       {!open && (
-        <p className="truncate px-4 pb-2 text-sm text-muted">{eq.length ? eq.join(' · ') : t.builder.bodyweightOnly}</p>
+        <div className="flex items-center gap-3 px-4 pb-2 text-sm text-muted">
+          {level && <LevelBadge level={level} />}
+          <EquipmentRow keys={summary.equipmentKeys} eqByKey={eqByKey} />
+        </div>
       )}
       {open && (
         <div className="px-4 pb-4">

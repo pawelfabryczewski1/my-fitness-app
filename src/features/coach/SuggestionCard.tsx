@@ -2,8 +2,9 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { regionLabel } from '../../domain/calendar/regions';
 import { isCaution, suggestToday, type Reason } from '../../domain/coach/suggest';
-import { formatDuration, summarizeCircuit } from '../../domain/summary/summary';
+import { summarizeCircuit } from '../../domain/summary/summary';
 import { t } from '../../i18n/en';
+import { EquipmentRow, useEquipmentMap, WorkoutFacts } from '../workouts/WorkoutMeta';
 import { fmtDay, type CalendarData } from '../calendar/calendarUI';
 
 const ts = t.coach.suggest;
@@ -38,6 +39,7 @@ function ReasonRow({ text, caution }: { text: string; caution: boolean }) {
  * planned workouts, so then only reasons to be careful are shown.
  */
 export function SuggestionCard({ data, onToday }: { data: CalendarData; onToday?: boolean }) {
+  const eqByKey = useEquipmentMap();
   const [index, setIndex] = useState(0);
   const all = useMemo(() => suggestToday({
     today: data.today, timeZone: data.cal.timeZone, now: Date.now(), circuits: data.circuits, journeys: data.journeys,
@@ -68,7 +70,8 @@ export function SuggestionCard({ data, onToday }: { data: CalendarData; onToday?
         {c && summary ? (
           <Link to={`/circuits/${c.id}`} className="mt-1 block">
             <span className="block text-xl font-bold leading-snug">{c.name}</span>
-            <span className="block text-[15px] text-muted">{summary.approximate ? t.builder.approx : ''}{formatDuration(summary.totalSec)} · {t.workouts.exercises(summary.exerciseCount)}</span>
+            <WorkoutFacts c={c} s={summary} exMap={data.exMap} className="mt-0.5" />
+            <EquipmentRow keys={summary.equipmentKeys} eqByKey={eqByKey} />
           </Link>
         ) : <p className="mt-1 text-xl font-bold">{ts.rest}</p>}
         <ul className="mt-2 space-y-1 text-[15px]" aria-label={ts.why}>

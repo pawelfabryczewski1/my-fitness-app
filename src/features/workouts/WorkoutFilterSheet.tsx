@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Circuit, Folder, Journey } from '../../domain/types';
+import { LEVELS } from '../../domain/circuit/profile';
 import { TIME_CHOICES, useWorkoutsStore } from '../../state/workoutsStore';
 import { Chip } from '../../ui/Chip';
 import { Sheet, SheetButton } from '../../ui/Sheet';
@@ -14,7 +15,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-/** The filters you need less often: length, tags and journeys. */
+/** The filters you need less often: length, difficulty, tags and journeys. */
 export function WorkoutFilterSheet({ journeys, tags, resultCount, onClose }: { journeys: Journey[]; tags: string[]; resultCount: number; onClose: () => void }) {
   const f = useWorkoutsStore();
   return (
@@ -26,6 +27,9 @@ export function WorkoutFilterSheet({ journeys, tags, resultCount, onClose }: { j
     }>
       <Group title={t.workouts.length}>
         {TIME_CHOICES.map((m) => <Chip key={m} active={f.maxMinutes === m} onClick={() => f.setMaxMinutes(f.maxMinutes === m ? undefined : m)}>{t.workouts.upTo(m)}</Chip>)}
+      </Group>
+      <Group title={t.library.difficulty}>
+        {LEVELS.map((l) => <Chip key={l} active={f.levels.includes(l)} onClick={() => f.toggle('levels', l)}>{t.difficulty[l]}</Chip>)}
       </Group>
       {tags.length > 0 && (
         <Group title={t.builder.tags}>

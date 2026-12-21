@@ -11,6 +11,8 @@ import { TIME_CHOICES, useWorkoutsStore } from '../../state/workoutsStore';
 import { FoldSection } from '../../ui/FoldSection';
 import { useScheduleUI, type CalendarData } from './calendarUI';
 import { JourneyMark, StatusPill, timeLabel } from './parts';
+import { workoutLevel } from '../../domain/circuit/profile';
+import { EquipmentRow, LevelBadge, useEquipmentMap } from '../workouts/WorkoutMeta';
 import { EntrySheet } from './EntrySheet';
 
 /** Where the player returns to: the screen the card is on. */
@@ -29,7 +31,10 @@ export function TodayCard({ data, from, foldId }: { data: CalendarData; from: Or
   const rest = today.filter((e) => e !== next);
   const open = openId ? data.schedule.find((e) => e.id === openId) : undefined;
   const nothing = today.length === 0 && doneUnplanned.length === 0;
-  const nextName = next && data.circuits.get(next.workoutId)?.name;
+  const nextCircuit = next && data.circuits.get(next.workoutId);
+  const nextName = nextCircuit?.name;
+  const level = nextCircuit && workoutLevel(nextCircuit, data.exMap);
+  const eqByKey = useEquipmentMap();
   const allDone = !nothing && today.every((e) => e.status === 'completed');
 
   return (
@@ -42,8 +47,9 @@ export function TodayCard({ data, from, foldId }: { data: CalendarData; from: Or
           <button onClick={() => setOpenId(next.id)} className="w-full text-left">
             <span className="block text-xl font-bold leading-snug">{nextName}</span>
             <span className="mt-0.5 flex flex-wrap items-center gap-2 text-[15px] text-muted">
-              <span className="tabular-nums">{timeLabel(next)} · {t.calendar.min(next.durationMin)}</span><JourneyMark j={next.journeyId ? data.journeys.get(next.journeyId) : undefined} />
+              <span className="tabular-nums">{timeLabel(next)} · {t.calendar.min(next.durationMin)}</span>{level && <LevelBadge level={level} />}<JourneyMark j={next.journeyId ? data.journeys.get(next.journeyId) : undefined} />
             </span>
+            {nextCircuit && <EquipmentRow keys={summarizeCircuit(nextCircuit, (id) => data.exMap.get(id)).equipmentKeys} eqByKey={eqByKey} />}
           </button>
           <div className="mt-3 flex gap-2">
             <Link to={`/circuits/${next.workoutId}/play?schedule=${next.id}${next.journeyId && data.journeys.has(next.journeyId) ? `&journey=${next.journeyId}` : ''}&from=${from}`}

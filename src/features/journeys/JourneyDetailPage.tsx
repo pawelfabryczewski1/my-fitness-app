@@ -8,39 +8,32 @@ import { useCircuits, useExerciseMap, useJourney, useSessions } from '../../data
 import { journeysRepo } from '../../data/repositories';
 import { createCircuit } from '../../domain/circuit/factory';
 import { durationWeeks, journeyProgress, journeySessions, journeyState, perWeekOf } from '../../domain/journey/journey';
-import { formatDuration, summarizeCircuit } from '../../domain/summary/summary';
-import type { Circuit, Exercise, Journey } from '../../domain/types';
+import type { Circuit, Equipment, Exercise, Journey } from '../../domain/types';
 import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
 import { Stepper } from '../../ui/Stepper';
 import { colorVar, ProgressBar, StateLabel, WorkoutPicker } from './parts';
 import { t } from '../../i18n/en';
+import { WorkoutCard } from '../workouts/WorkoutCard';
+import { useEquipmentMap } from '../workouts/WorkoutMeta';
 import { PlanJourneySheet } from '../calendar/PlanJourneySheet';
 import { useSchedule } from '../../data/hooks';
 import { exportIcs } from '../calendar/icsExport';
 import { calendarDefaults } from '../../domain/calendar/schedule';
 import { useSettings } from '../../data/hooks';
 
-function WorkoutRow({ j, c, exMap }: { j: Journey; c: Circuit; exMap: Map<string, Exercise> }) {
+function WorkoutRow({ j, c, exMap, eqByKey }: { j: Journey; c: Circuit; exMap: Map<string, Exercise>; eqByKey: Map<string, Equipment> }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: c.id });
-  const s = summarizeCircuit(c, (id) => exMap.get(id));
   return (
-    <li ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition, zIndex: isDragging ? 20 : undefined }}
-      className={`relative rounded-2xl border border-line bg-surface ${isDragging ? 'shadow-2xl' : ''}`}>
-      <div className="flex items-center gap-1 p-2">
-        <button {...attributes} {...listeners} className="flex h-14 w-10 shrink-0 touch-none items-center justify-center text-2xl text-muted" aria-label="Drag to reorder">⠿</button>
-        <Link to={`/circuits/${c.id}`} className="min-w-0 flex-1 py-1">
-          <div className="truncate text-lg font-bold">{c.name}</div>
-          <div className="text-[15px] text-muted">{c.isDraft ? t.builder.draft : `${formatDuration(s.totalSec)} · ${t.workouts.exercises(s.exerciseCount)}`}</div>
-        </Link>
-        {!c.isDraft && s.exerciseCount > 0 && (
-          <Link to={`/circuits/${c.id}/play?journey=${j.id}`} className="flex size-14 shrink-0 items-center justify-center rounded-full bg-done text-2xl text-on-done" aria-label={`${t.player.start} ${c.name}`}>▶</Link>
-        )}
-      </div>
-      <div className="flex items-center gap-2 border-t border-line px-3 py-2">
-        <Stepper compact label={`${c.name} ${t.journeys.perWeek}`} value={perWeekOf(j, c.id)} min={0} max={7} onChange={(n) => journeysRepo.setPerWeek(j.id, c.id, n)} />
-        <span className="flex-1 text-[15px] text-muted">× {t.journeys.perWeek}</span>
-        <button onClick={() => journeysRepo.removeWorkout(j.id, c.id)} className="flex size-12 items-center justify-center rounded-xl text-2xl text-danger" aria-label={`${t.journeys.remove}: ${c.name}`}>✕</button>
-      </div>
+    <li ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition, zIndex: isDragging ? 20 : undefined }} className={`relative rounded-2xl ${isDragging ? 'shadow-2xl' : ''}`}>
+      <WorkoutCard c={c} exMap={exMap} eqByKey={eqByKey} startQuery={`journey=${j.id}`}
+        grip={<button {...attributes} {...listeners} className="relative z-10 flex size-11 shrink-0 touch-none items-center justify-center text-xl text-muted" aria-label={`${t.journeys.reorder}: ${c.name}`}>⠿</button>}
+        footer={
+          <div className="flex items-center gap-2 px-3 py-2">
+            <Stepper compact label={`${c.name} ${t.journeys.perWeek}`} value={perWeekOf(j, c.id)} min={0} max={7} onChange={(n) => journeysRepo.setPerWeek(j.id, c.id, n)} />
+            <span className="flex-1 text-[15px] text-muted">× {t.journeys.perWeek}</span>
+            <button onClick={() => journeysRepo.removeWorkout(j.id, c.id)} className="flex size-12 items-center justify-center rounded-xl text-2xl text-danger" aria-label={`${t.journeys.remove}: ${c.name}`}>✕</button>
+          </div>
+        } />
     </li>
   );
 }
@@ -52,6 +45,7 @@ export function JourneyDetailPage() {
   const circuits = useCircuits();
   const sessions = useSessions();
   const exMap = useExerciseMap();
+  const eqByKey = useEquipmentMap();
   const [menu, setMenu] = useState(false);
   const [picker, setPicker] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -142,7 +136,7 @@ export function JourneyDetailPage() {
         {workouts.length === 0 && <p className="mb-3 text-muted">{t.journeys.noWorkouts}</p>}
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
           <SortableContext items={workouts.map((c) => c.id)} strategy={verticalListSortingStrategy}>
-            <ul className="space-y-3">{workouts.map((c) => <WorkoutRow key={c.id} j={j} c={c} exMap={exMap} />)}</ul>
+            <ul className="space-y-3">{workouts.map((c) => <WorkoutRow key={c.id} j={j} c={c} exMap={exMap} eqByKey={eqByKey} />)}</ul>
           </SortableContext>
         </DndContext>
         <div className="mt-3 grid grid-cols-2 gap-2">

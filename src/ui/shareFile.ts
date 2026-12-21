@@ -2,7 +2,9 @@
 export async function shareBlob(blob: Blob, name: string): Promise<void> {
   const asFile = new File([blob], name, { type: blob.type });
   if (navigator.canShare?.({ files: [asFile] })) {
-    try { await navigator.share({ files: [asFile] }); return; } catch { /* cancelled: fall back to download */ }
+    try { await navigator.share({ files: [asFile] }); return; } catch (e) {
+      if ((e as Error).name === 'AbortError') return; // closed the share sheet: nothing more to do
+    }
   }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');

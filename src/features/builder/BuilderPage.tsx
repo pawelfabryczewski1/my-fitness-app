@@ -5,6 +5,7 @@ import { db } from '../../data/db';
 import { useEquipment, useExerciseMap, useFolders } from '../../data/hooks';
 import { circuitsRepo } from '../../data/repositories';
 import { addOverrides, appendItems, applyDefaultWork, createBlock, createCircuitExercise, duplicateItems, moveItem, moveItems, orderBlocks, pickItems, removeItems, renumberBlocks } from '../../domain/circuit/factory';
+import { estimateLevel, LEVELS, workoutLevel } from '../../domain/circuit/profile';
 import { AddToWorkoutSheet } from '../workouts/AddToWorkoutSheet';
 import { summarizeCircuit } from '../../domain/summary/summary';
 import type { Block, BlockKind, Circuit, Exercise } from '../../domain/types';
@@ -77,6 +78,7 @@ export function BuilderPage() {
   if (circuit === undefined || !exMap) return <div className="p-6 text-muted">Loading…</div>;
   if (circuit === null) return <div className="pt-safe p-6">Workout not found.</div>;
 
+  const estimated = estimateLevel(circuit, exMap);
   const setBlock = (b: Block) => update((c) => ({ ...c, blocks: c.blocks.map((x) => (x.id === b.id ? b : x)) }));
   const addBlock = (kind: BlockKind) =>
     update((c) => ({ ...c, blocks: renumberBlocks(orderBlocks([...c.blocks, createBlock(kind, { name: kind === 'main' ? `Block ${c.blocks.length + 1}` : undefined })])) }));
@@ -114,7 +116,7 @@ export function BuilderPage() {
           </>
         )}
       </header>
-      {summary && <SummaryBar summary={summary} eqByKey={eqByKey} />}
+      {summary && <SummaryBar summary={summary} eqByKey={eqByKey} level={workoutLevel(circuit, exMap)} />}
 
       <div className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
         {circuit.description && (
@@ -168,6 +170,15 @@ export function BuilderPage() {
           {!hasWarmup && <Chip onClick={() => addBlock('warmup')}>{t.builder.addWarmup}</Chip>}
           {!hasCooldown && <Chip onClick={() => addBlock('cooldown')}>{t.builder.addCooldown}</Chip>}
         </div>
+
+        <section className="rounded-3xl bg-surface p-3">
+          <h2 className="px-1 text-lg font-semibold">{t.builder.difficulty}</h2>
+          <p className="px-1 pb-2 text-sm text-muted">{t.builder.difficultyHelp}</p>
+          <div role="group" aria-label={t.builder.difficulty} className="flex flex-wrap gap-2">
+            <Chip active={!circuit.difficulty} onClick={() => update((c) => ({ ...c, difficulty: undefined }))}>{t.builder.difficultyAuto(estimated && t.difficulty[estimated])}</Chip>
+            {LEVELS.map((l) => <Chip key={l} active={circuit.difficulty === l} onClick={() => update((c) => ({ ...c, difficulty: l }))}>{t.difficulty[l]}</Chip>)}
+          </div>
+        </section>
 
         <section className="rounded-3xl bg-surface p-3">
           <h2 className="px-1 pb-2 text-lg font-semibold">{t.builder.tags}</h2>

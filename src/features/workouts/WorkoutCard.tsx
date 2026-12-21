@@ -1,72 +1,114 @@
-import { useDraggable } from '@dnd-kit/core';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { useCan } from '../../access/session';
 import { circuitsRepo } from '../../data/repositories';
-import { formatDuration, type CircuitSummary } from '../../domain/summary/summary';
-import type { Circuit, Equipment, Journey } from '../../domain/types';
+import { workoutCategory } from '../../domain/circuit/profile';
+import { summarizeCircuit, type CircuitSummary } from '../../domain/summary/summary';
+import type { Circuit, Equipment, Exercise, Journey } from '../../domain/types';
 import { t } from '../../i18n/en';
 import type { WorkoutView } from '../../state/workoutsStore';
 import { useLongPress } from '../../ui/useLongPress';
 import { useScheduleUI } from '../calendar/calendarUI';
-import { JourneyBadge } from '../journeys/parts';
+import { colorVar } from '../journeys/parts';
+import { EquipmentRow, WorkoutFacts } from './WorkoutMeta';
+import { WorkoutMenu } from './WorkoutMenu';
 
 export interface WorkoutCardProps {
-  c: Circuit; s: CircuitSummary; via: string[]; eqByKey: Map<string, Equipment>; journeys: Journey[]; view: WorkoutView; canTrain: boolean; onMenu: () => void;
+  c: Circuit;
+  exMap: Map<string, Exercise>;
+  eqByKey: Map<string, Equipment>;
+  /** Left out where the screen itself is about one journey. */
+  journeys?: Journey[];
+  view?: WorkoutView;
+  /** Already worked out by the list, so it isn't done twice. */
+  summary?: CircuitSummary;
+  /** Exercises that explain a search result. */
+  via?: string[];
+  /** Added to the player's address, e.g. "journey=…". */
+  startQuery?: string;
+  /** Drag handle, where cards can be moved. */
+  grip?: ReactNode;
+  footer?: ReactNode;
 }
 
-/** One workout, as a wide row or a compact tile. Both have the same actions: open, drag to a folder, favourite, menu, start. */
-export function WorkoutCard({ c, s, via, eqByKey, journeys, view, canTrain, onMenu }: WorkoutCardProps) {
-  const mine = journeys.filter((j) => j.workoutIds.includes(c.id));
-  const eq = s.equipmentKeys.map((k) => eqByKey.get(k)?.label ?? k);
-  const { setNodeRef, attributes, listeners, isDragging } = useDraggable({ id: c.id });
+/**
+ * The one workout card, as a wide card or a compact tile. The name's link covers the whole card;
+ * Start, favourite, menu and drag handle sit above it. Long-press puts the workout on the calendar.
+ */
+export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', summary, via = [], startQuery, grip, footer }: WorkoutCardProps) {
+  // Checked here, so no screen can offer Start or the menu to someone who may only look.
+  const canTrain = useCan('training.personal');
+  const [menu, setMenu] = useState(false);
+  const s = summary ?? summarizeCircuit(c, (id) => exMap.get(id));
   const openSchedule = useScheduleUI((st) => st.open);
-  // Long-press a workout to put it on the calendar.
   const longPress = useLongPress(() => { if (canTrain && !c.isDraft) openSchedule({ workoutId: c.id }); });
+  const name = c.name || t.builder.untitled;
+  const mine = journeys.filter((j) => j.workoutIds.includes(c.id));
+  const category = workoutCategory(c, exMap);
+  const tags = c.tags.filter((tag) => tag.toLowerCase() !== category?.toLowerCase());
+  const grid = view === 'grid';
+  const above = 'relative z-10 flex size-11 shrink-0 items-center justify-center rounded-xl text-2xl';
 
-  const grip = <button {...attributes} {...listeners} className="flex size-11 shrink-0 touch-none items-center justify-center text-xl text-muted" aria-label={`${t.workouts.dragToFolder}: ${c.name}`}>⠿</button>;
-  const star = (
-    <button onClick={() => circuitsRepo.toggleFavorite(c.id)} aria-pressed={c.isFavorite} aria-label={`${c.isFavorite ? t.builder.unfavorite : t.builder.favorite}: ${c.name}`}
-      className={`flex size-11 shrink-0 items-center justify-center text-2xl ${c.isFavorite ? 'text-accent' : 'text-muted'}`}>{c.isFavorite ? '★' : '☆'}</button>
+  const title = (
+    <h3 className={`min-w-0 flex-1 font-bold leading-tight ${grid ? 'min-h-[2.5em] px-2 text-[17px]' : 'py-1 text-xl'}`}>
+      <Link to={`/circuits/${c.id}`} {...longPress} className="line-clamp-2 break-words select-none [-webkit-touch-callout:none] after:absolute after:inset-0 after:rounded-2xl">{name}</Link>
+    </h3>
   );
-  const menu = canTrain && <button onClick={onMenu} className="flex size-11 shrink-0 items-center justify-center rounded-xl text-2xl text-muted" aria-label={`${t.builder.actions}: ${c.name}`}>⋯</button>;
-  const start = c.isDraft ? <span className="shrink-0 rounded-lg bg-ready/20 px-2 py-1 text-sm font-semibold text-ready">{t.builder.draft}</span>
-    : canTrain && s.exerciseCount > 0 && <Link to={`/circuits/${c.id}/play`} className="flex size-12 shrink-0 items-center justify-center rounded-full bg-done text-xl text-on-done" aria-label={`${t.player.start} ${c.name}`}>▶</Link>;
-  const facts = `${s.approximate ? t.builder.approx : ''}${formatDuration(s.totalSec)} · ${t.workouts.exercises(s.exerciseCount)}`;
-  const contains = via.length > 0 && <span className="block truncate text-sm font-semibold text-accent">{t.workouts.contains(via)}</span>;
-  const link = 'min-w-0 select-none [-webkit-touch-callout:none]';
-
-  if (view === 'grid') {
-    return (
-      <li ref={setNodeRef} className={`flex min-w-0 flex-col rounded-2xl border border-line bg-surface p-1 ${isDragging ? 'opacity-30' : ''}`}>
-        <div className="flex items-center justify-between">{grip}{star}</div>
-        <Link to={`/circuits/${c.id}`} {...longPress} className={`${link} flex-1 px-2`}>
-          <span className="line-clamp-2 text-[17px] font-bold leading-tight break-words">{c.name || t.builder.untitled}</span>
-          <span className="mt-1 block text-sm text-muted">{facts}</span>
-          {contains}
-          {mine.length > 0 && <span className="mt-1 block truncate" aria-label={mine.map((j) => j.name).join(', ')}>{mine.map((j) => j.icon).join(' ')}</span>}
-        </Link>
-        <div className="flex min-h-14 items-center justify-between pr-1">{menu || <span />}{start}</div>
-      </li>
+  const star = (
+    <button onClick={() => circuitsRepo.toggleFavorite(c.id)} aria-pressed={c.isFavorite} aria-label={`${c.isFavorite ? t.builder.unfavorite : t.builder.favorite}: ${name}`}
+      className={`${above} ${c.isFavorite ? 'text-accent' : 'text-muted'}`}>{c.isFavorite ? '★' : '☆'}</button>
+  );
+  const more = canTrain && <button onClick={() => setMenu(true)} aria-haspopup="dialog" aria-label={`${t.builder.actions}: ${name}`} className={`${above} text-muted`}>⋯</button>;
+  const start = c.isDraft ? <span className="flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-ready/20 px-3 font-semibold text-ready">{t.builder.draft}</span>
+    : canTrain && s.exerciseCount > 0 && (
+      <Link to={`/circuits/${c.id}/play${startQuery ? `?${startQuery}` : ''}`} aria-label={`${t.calendar.startWorkout}: ${name}`}
+        className="relative z-10 flex min-h-12 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-done px-4 font-bold text-on-done"><span aria-hidden>▶</span>{t.player.start}</Link>
     );
-  }
+  const extra = via.length > 0 ? <span className="block truncate text-sm font-semibold text-accent">{t.workouts.contains(via)}</span> : (
+    <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted">
+      {mine.length > 0 && (
+        <span className="flex min-w-0 items-center gap-1 font-semibold" title={mine.map((j) => j.name).join(', ')}>
+          <span aria-hidden className="h-3.5 w-1 shrink-0 rounded-full" style={{ background: colorVar(mine[0].color) }} />
+          <span aria-hidden>{mine[0].icon}</span>
+          <span className={grid ? 'sr-only' : 'min-w-0 truncate'}><span className="sr-only">{t.journeys.filter}: </span>{mine[0].name}</span>
+          {mine.length > 1 && <span className="shrink-0">+{mine.length - 1}</span>}
+        </span>
+      )}
+      {category && <span className={grid ? 'min-w-0 truncate' : 'shrink-0'}>{mine.length > 0 && <span aria-hidden>· </span>}{category}</span>}
+      {!grid && tags.length > 0 && <span className="max-w-[40%] min-w-0 shrink-0 truncate">{tags.map((tag) => `#${tag}`).join(' ')}</span>}
+    </span>
+  );
+
   return (
-    <li ref={setNodeRef} className={`flex min-w-0 items-center rounded-2xl border border-line bg-surface py-1 pr-2 ${isDragging ? 'opacity-30' : ''}`}>
-      {grip}
-      <Link to={`/circuits/${c.id}`} {...longPress} className={`${link} flex-1 self-stretch py-2`}>
-        <span className="line-clamp-2 text-lg font-bold leading-tight">{c.name || t.builder.untitled}</span>
-        <span className="mt-0.5 block text-[15px] text-muted">{facts}</span>
-        <span className="block truncate text-sm text-muted">{eq.length ? eq.join(' · ') : t.builder.bodyweightOnly}</span>
-        {contains}
-        {(mine.length > 0 || c.tags.length > 0) && (
-          <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
-            {mine.map((j) => <JourneyBadge key={j.id} j={j} />)}
-            {c.tags.length > 0 && <span className="min-w-0 truncate font-medium text-muted">{c.tags.map((tag) => `#${tag}`).join(' ')}</span>}
-          </span>
-        )}
-      </Link>
-      <div className="flex shrink-0 flex-col items-end self-stretch">
-        <div className="flex">{menu}{star}</div>
-        {start && <div className="mt-auto pb-1">{start}</div>}
-      </div>
-    </li>
+    <article className="relative flex h-full min-w-0 flex-col rounded-2xl border border-line bg-surface has-[h3_a:active]:bg-surface-2">
+      {grid ? (
+        <div className="flex flex-1 flex-col p-1">
+          <div className="flex items-center">{grip}<span className="flex-1" />{star}{more}</div>
+          {title}
+          <div className="flex flex-1 flex-col gap-1.5 px-2 pt-1.5">
+            <WorkoutFacts c={c} s={s} exMap={exMap} className="text-sm!" />
+            <EquipmentRow keys={s.equipmentKeys} eqByKey={eqByKey} iconsOnly />
+            {extra}
+          </div>
+          {start && <div className="flex flex-col px-1 pt-2 pb-1">{start}</div>}
+        </div>
+      ) : (
+        <div className={`flex flex-1 flex-col pt-1 pr-1 pb-3 ${grip ? 'pl-1' : 'pl-4'}`}>
+          <div className="flex items-center">{grip}{title}{star}{more}</div>
+          <div className={`flex flex-1 flex-col justify-between gap-1.5 pr-2 ${grip ? 'pl-3' : ''}`}>
+            <WorkoutFacts c={c} s={s} exMap={exMap} />
+            <div className="flex items-end gap-3">
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <EquipmentRow keys={s.equipmentKeys} eqByKey={eqByKey} />
+                {extra}
+              </div>
+              {start}
+            </div>
+          </div>
+        </div>
+      )}
+      {footer && <div className="relative z-10 border-t border-line">{footer}</div>}
+      {menu && <WorkoutMenu c={c} onClose={() => setMenu(false)} />}
+    </article>
   );
 }
