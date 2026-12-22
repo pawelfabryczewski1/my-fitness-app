@@ -4,14 +4,19 @@ import { ulid } from 'ulid';
 import { db } from './db';
 import type { Circuit, Exercise, Folder, ID, Journey } from '../domain/types';
 import { addDays, createJourney } from '../domain/journey/journey';
+import { exerciseHistories } from '../domain/history/records';
 import { dayKey } from '../domain/history/stats';
 import { SHIPPED_JOURNEYS } from '../domain/journey/engine/definitions';
 import { changes, evaluate, isGuided, openedIds, route, type EngineEvent, type GuidedJourney } from '../domain/journey/engine/engine';
-import type { Assessment, ChallengeDef, JourneyDefinition, Publication, WorkoutRef } from '../domain/journey/engine/types';
+import type { Assessment, ChallengeDef, JourneyDefinition, Publication, ResultSource, TestDef, WorkoutRef } from '../domain/journey/engine/types';
 import { GUIDED_TEMPLATES } from '../domain/templates/guided';
 import { TEMPLATES, circuitFromTemplate } from '../domain/templates/templates';
 
 const ALL_TEMPLATES = [...TEMPLATES, ...GUIDED_TEMPLATES];
+/** Older results say too little about today. */
+const KNOWN_DAYS = 60;
+export interface KnownResult { value: number; at: number; source: ResultSource; from: 'journey' | 'workout' }
+
 const templateOf = (ref: WorkoutRef) => (ref.startsWith('tpl:') ? ALL_TEMPLATES.find((x) => x.key === ref.slice(4)) : undefined);
 
 /** Shipped journeys, with your changes in place of the original, then the ones made here. */
@@ -114,17 +119,36 @@ export const guidedRepo = {
     if (j) await db.transaction('rw', [db.circuits, db.exercises, db.folders], () => ensureWorkouts(route(j)));
   },
   /** Stores a test result (older ones stay) and says what it changed. */
-  async recordAssessment(journeyId: ID, testId: ID, value: number, note?: string, now = Date.now()): Promise<EngineEvent[]> {
+  async recordAssessment(journeyId: ID, testId: ID, value: number, note?: string, now = Date.now(), more: Partial<Pick<Assessment, 'id' | 'source' | 'mediaId' | 'at'>> = {}): Promise<EngineEvent[]> {
     const j = await guided(journeyId);
     if (!j || !Number.isFinite(value) || !j.run.def.tests.some((x) => x.id === testId)) return [];
     const sessions = await sessionsOf(journeyId);
     const before = evaluate(j, sessions, now);
-    await db.assessments.add({ id: ulid(), journeyId, testId, value, note: note?.trim() || undefined, at: now, createdAt: now, updatedAt: now });
+    await db.assessments.add({ id: ulid(), journeyId, testId, value, note: note?.trim() || undefined, at: now, createdAt: now, updatedAt: now, ...more });
     const after = await guidedRepo.advance(journeyId, now);
     return after ? changes(before, after) : [];
   },
-  /** Takes a mistyped result out. */
-  async removeAssessment(id: ID) { await db.assessments.update(id, { deletedAt: Date.now(), updatedAt: Date.now() }); },
+  /** Takes a mistyped result out, with its photo or video. */
+  async removeAssessment(id: ID) {
+    const a = await db.assessments.get(id);
+    if (!a) return;
+    await db.transaction('rw', [db.assessments, db.media], async () => {
+      if (a.mediaId) await db.media.delete(a.mediaId);
+      await db.assessments.update(id, { deletedAt: Date.now(), mediaId: undefined, updatedAt: Date.now() });
+    });
+  },
+  /** A recent result you already have for this test: from another journey, or the best set logged in a workout. */
+  async knownResult(journeyId: ID, test: TestDef, now = Date.now()): Promise<KnownResult | undefined> {
+    const from = now - KNOWN_DAYS * 86_400_000;
+    const same = (await db.assessments.toArray()).filter((a) => !a.deletedAt && a.journeyId !== journeyId && a.testId === test.id && a.at >= from).sort((a, b) => b.at - a.at)[0];
+    // The latest test beats a workout: it was done to find out.
+    if (same) return { value: same.value, at: same.at, source: same.source ?? 'self', from: 'journey' };
+    if (!test.exerciseId) return undefined;
+    const kind = ({ reps: 'reps', time: 'time', weight: 'weight' } as Partial<Record<TestDef['kind'], string>>)[test.kind];
+    const h = exerciseHistories(await db.sessions.where('startedAt').aboveOrEqual(from).toArray()).get(test.exerciseId);
+    if (!h || h.kind !== kind) return undefined;
+    return { value: test.kind === 'time' ? h.record.value / (test.unit.startsWith('min') ? 60_000 : 1000) : h.record.value, at: h.record.at, source: 'workout', from: 'workout' };
+  },
   /** Your choice of path; nothing else ever changes it. */
   async choosePath(journeyId: ID, ids: ID[], now = Date.now()) {
     const j = await guided(journeyId);

@@ -77,12 +77,19 @@ export const goalsOf = (c: ChallengeDef): Condition[] => [...MODE_GOAL[c.mode](c
 
 export interface ConditionState { cond: Condition; have: number; need: number; met: boolean; /** 0..1 */ part: number }
 
+const average = (n: number[]) => (n.length ? n.reduce((a, x) => a + x, 0) / n.length : 0);
+
 function check(cond: Condition, c: ChallengeDef, r: Replay, def: JourneyDefinition): ConditionState {
   const count = (have: number, need: number): ConditionState => ({ cond, have, need, met: have >= need, part: need > 0 ? Math.min(1, have / need) : 1 });
   switch (cond.type) {
     case 'steps': return count(c.steps.filter((s) => !s.optional && r.steps.has(s.id)).length, cond.count);
     case 'workouts': return count(r.byChallenge.get(c.id)?.length ?? 0, cond.count);
-    case 'milestones': return count(c.milestones.filter((m) => r.milestones.has(m.id)).length, cond.count);
+    case 'milestones': {
+      // The way to the running target counts too, so the bar moves between targets.
+      const now = c.milestones.find((m) => !r.milestones.has(m.id));
+      const s = count(c.milestones.length - c.milestones.filter((m) => !r.milestones.has(m.id)).length, cond.count);
+      return s.met || !now ? s : { ...s, part: Math.min(1, (s.have + average(now.conditions.map((x) => check(x, c, r, def).part))) / cond.count) };
+    }
     case 'challenge': return count(r.challenges.has(cond.challengeId) ? 1 : 0, 1);
     case 'level': {
       const a = areaStandings(def, r.tests).find((x) => x.area === cond.area);
@@ -177,6 +184,7 @@ export type EngineWhy =
   | { kind: 'inOrder'; n: number; of: number }
   | { kind: 'supports'; milestone: string }
   | { kind: 'leastRecent' }
+  | { kind: 'foundation'; tries: number }
   | { kind: 'level'; area: Area; level: Difficulty }
   | { kind: 'noTest'; area?: Area }
   | { kind: 'stepUp'; easy: number; level: Difficulty }
@@ -195,7 +203,12 @@ export type Next =
 
 export type StepStatus = 'done' | 'next' | 'open' | 'locked' | 'missing';
 export interface StepState { def: WorkoutStep; status: StepStatus; workoutId?: string; alternatives: string[]; doneAt?: number; times: number }
-export interface MilestoneStateG { def: MilestoneDef; status: 'done' | 'current' | 'locked'; at?: number; conditions: ConditionState[] }
+export interface MilestoneStateG { def: MilestoneDef; status: 'done' | 'current' | 'locked'; at?: number; conditions: ConditionState[];
+  /** 0..1, the average of its conditions. */
+  pct: number;
+  /** Tests in a row, while it was the running target, that brought no better result. */
+  stalled: number;
+}
 export interface ChallengeState {
   def: ChallengeDef;
   status: 'done' | 'current' | 'open' | 'locked';
@@ -208,6 +221,8 @@ export interface ChallengeState {
   steps: StepState[];
   milestones: MilestoneStateG[];
   workouts: number;
+  /** Steps suggested now: those of the running target, or the easier ones when it doesn't come closer. */
+  pool: string[];
   /** Adaptive: the level suggested now and why. */
   level?: Difficulty;
   levelWhy: EngineWhy[];
@@ -250,6 +265,33 @@ function adaptiveLevel(c: ChallengeDef, areas: AreaStanding[], r: Replay, rules:
 }
 
 const RETEST_AFTER = 3;
+/** Two tests in a row without a better result: more of the same won't do, so the easier workouts come first. */
+export const STALLED_AFTER = 2;
+const isStalled = (m: MilestoneStateG | undefined) => !!m && m.stalled >= STALLED_AFTER;
+
+function stalled(m: MilestoneDef, since: number, j: GuidedJourney, r: Replay): number {
+  return Math.max(0, ...m.conditions.map((x) => {
+    const t = x.type === 'test' ? j.run.def.tests.find((y) => y.id === x.testId) : undefined;
+    if (!t) return 0;
+    let best: number | undefined;
+    let n = 0;
+    for (const a of testStanding(t, r.tests).results) {
+      const better = best === undefined || (t.lowerIsBetter ? a.value < best : a.value > best);
+      if (better) best = a.value;
+      n = better || a.at <= since ? 0 : n + 1;
+    }
+    return n;
+  }));
+}
+
+/** What to train for a target. */
+function poolOf(c: ChallengeDef, m: MilestoneStateG | undefined): string[] {
+  const easy = c.steps.filter((s) => s.foundation);
+  if (isStalled(m) && easy.length) return easy.map((s) => s.id);
+  const normal = c.steps.filter((s) => !s.foundation);
+  const own = normal.filter((s) => m?.def.steps?.includes(s.id));
+  return (own.length ? own : normal.length ? normal : c.steps).map((s) => s.id);
+}
 
 function challengeNext(c: ChallengeState, j: GuidedJourney, r: Replay, areas: AreaStanding[], now: number): { next: Next; workout?: Extract<Next, { kind: 'workout' }> } {
   const usable = c.steps.filter((s) => s.workoutId && s.status !== 'locked');
@@ -273,7 +315,9 @@ function challengeNext(c: ChallengeState, j: GuidedJourney, r: Replay, areas: Ar
 
   if (c.def.mode === 'milestone') {
     const m = c.milestones.find((x) => x.status === 'current');
-    const w = go(leastRecent[0], m ? [{ kind: 'supports', milestone: m.def.name }, ...(log.length ? [{ kind: 'leastRecent' } as const] : [])] : [{ kind: 'leastRecent' }]);
+    const inPool = leastRecent.filter((s) => c.pool.includes(s.def.id));
+    const pick = inPool[0] ?? leastRecent[0];
+    const w = go(pick, m ? [...(isStalled(m) && pick?.def.foundation ? [{ kind: 'foundation', tries: m.stalled } as const] : []), { kind: 'supports', milestone: m.def.name }, ...(log.length ? [{ kind: 'leastRecent' } as const] : [])] : [{ kind: 'leastRecent' }]);
     const open = m?.conditions.filter((x) => !x.met) ?? [];
     const ids = [...new Set([...open.flatMap((x) => (x.cond.type === 'test' ? [x.cond.testId] : [])), ...(m ? [] : goalTests)])];
     const results = live(j.run.tests).filter((a) => ids.includes(a.testId));
@@ -324,12 +368,16 @@ export function evaluate(j: GuidedJourney, sessions: WorkoutSession[], now = Dat
     const firstOpen = c.milestones.findIndex((m) => !r.milestones.has(m.id));
     const milestones = c.milestones.map((m, i): MilestoneStateG => ({
       def: m, at: r.milestones.get(m.id), conditions: m.conditions.map((x) => check(x, c, r, def)),
+      pct: r.milestones.has(m.id) ? 1 : average(m.conditions.map((x) => check(x, c, r, def).part)),
+      // Results from before the last target was reached say nothing about this one.
+      stalled: st !== 'locked' && i === firstOpen ? stalled(m, i > 0 ? r.milestones.get(c.milestones[i - 1].id) ?? 0 : 0, j, r) : 0,
       status: r.milestones.has(m.id) ? 'done' : st !== 'locked' && (c.anyOrder || i === firstOpen) ? 'current' : 'locked',
     }));
     const adaptive = c.mode === 'adaptive' ? adaptiveLevel(c, areas, r, rules) : undefined;
     return {
       def: c, status: c === currentDef ? 'current' : st, doneAt: r.challenges.get(c.id), goals, gates: gates(c, way).map((g) => check(g, c, r, def)), steps, milestones,
-      pct: st === 'done' ? 1 : goals.length ? goals.reduce((a, g) => a + g.part, 0) / goals.length : 0,
+      pct: st === 'done' ? 1 : st === 'locked' ? 0 : goals.length ? goals.reduce((a, g) => a + g.part, 0) / goals.length : 0,
+      pool: c.mode === 'milestone' ? poolOf(c, milestones[firstOpen]) : c.steps.map((s) => s.id),
       workouts: r.byChallenge.get(c.id)?.length ?? 0, level: adaptive?.level, levelWhy: adaptive?.why ?? [],
     };
   });
@@ -391,6 +439,48 @@ export function changes(before: EngineState, after: EngineState): EngineEvent[] 
   return out;
 }
 
+/** What one new result means, compared with the target and with your earlier results. */
+export interface Outcome {
+  test: TestDef;
+  value: number;
+  /** Better than every result before it. */
+  record: boolean;
+  /** Difference to the last and to the first result; positive = better. Missing without earlier ones. */
+  sinceLast?: number;
+  sinceStart?: number;
+  reached: MilestoneDef[];
+  finished: boolean;
+  /** The target it was aimed at, when that is still open, and what is missing. */
+  target?: { need: number; gap: number; part: number };
+  next?: MilestoneDef;
+  /** What to do from here. */
+  workout?: EngineState['workout'];
+  stalled: boolean;
+}
+
+export function outcomeOf(j: GuidedJourney, sessions: WorkoutSession[], result: Assessment, now = Date.now()): Outcome | undefined {
+  const test = j.run.def.tests.find((t) => t.id === result.testId);
+  if (!test) return undefined;
+  const earlier = j.run.tests.filter((a) => a.id !== result.id);
+  const was = testStanding(test, earlier);
+  const before = evaluate({ ...j, run: { ...j.run, tests: earlier } }, sessions, now);
+  const after = evaluate({ ...j, run: { ...j.run, tests: [...earlier, result] } }, sessions, now);
+  const gain = (from: Assessment | undefined) => (from ? Math.round((test.lowerIsBetter ? from.value - result.value : result.value - from.value) * 100) / 100 : undefined);
+  const events = changes(before, after);
+  const open = after.current?.milestones.find((m) => m.status === 'current');
+  const cond = open?.conditions.find((x) => !x.met && x.cond.type === 'test' && x.cond.testId === test.id);
+  const { value } = result;
+  return {
+    test, value,
+    record: !!was.best && (test.lowerIsBetter ? value < was.best.value : value > was.best.value),
+    sinceLast: gain(was.latest), sinceStart: gain(was.baseline),
+    reached: events.flatMap((e) => (e.kind === 'milestone' ? after.challenges.flatMap((c) => c.milestones).find((m) => m.def.id === e.id)?.def ?? [] : [])),
+    finished: events.some((e) => e.kind === 'journey'),
+    target: cond && { need: cond.need, gap: Math.round(Math.max(0, test.lowerIsBetter ? value - cond.need : cond.need - value) * 100) / 100, part: cond.part },
+    next: open?.def, workout: after.workout, stalled: isStalled(open),
+  };
+}
+
 /** Challenges to remember as unlocked for this person. */
 export const openedIds = (s: EngineState) => s.challenges.filter((c) => c.status !== 'locked').map((c) => c.def.id);
 
@@ -401,7 +491,7 @@ export function remainingWorkouts(s: EngineState, perWeek: number, weeks: number
   for (const c of s.challenges) {
     if (c.status === 'done') continue;
     if (c.def.mode === 'sequential') { out.push(...c.steps.filter((x) => !x.def.optional && x.status !== 'done' && x.workoutId).map((x) => x.workoutId!)); continue; }
-    const fit = c.steps.filter((x) => x.workoutId && (!x.def.level || !c.level || x.def.level === c.level));
+    const fit = c.steps.filter((x) => x.workoutId && c.pool.includes(x.def.id) && (!x.def.level || !c.level || x.def.level === c.level));
     const pool = fit.length ? fit : c.steps.filter((x) => x.workoutId);
     const goal = c.goals.find((g) => g.cond.type === 'workouts');
     // How long a target takes is not known: an open-ended challenge fills the weeks you chose.

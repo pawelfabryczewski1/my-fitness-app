@@ -11,7 +11,7 @@ const result = (testId: string, target: number): Condition => ({ type: 'test', t
 const goal = (id: string, name: string, ...conditions: Condition[]): MilestoneDef => ({ id, name, conditions });
 const base = { publication: 'published' as const, createdAt: 0, updatedAt: 0 };
 
-const PUSH_UPS: TestDef = { id: 'push-ups', name: 'Push-ups in one set', kind: 'reps', unit: 'reps', area: 'strength', levels: { intermediate: 10, advanced: 25 },
+const PUSH_UPS: TestDef = { id: 'push-ups', name: 'Push-ups in one set', kind: 'reps', unit: 'reps', exerciseId: 'ex_push-up', area: 'strength', levels: { intermediate: 10, advanced: 25 },
   how: 'After a short warm-up, do as many push-ups as you can without a break. Chest close to the floor, body in one line. Stop when your form goes.' };
 const BROAD_JUMP: TestDef = { id: 'broad-jump', name: 'Standing broad jump', kind: 'distance', unit: 'cm', area: 'power', levels: { intermediate: 160, advanced: 210 },
   how: 'Stand behind a line, jump forward with both feet and land under control. Measure from the line to your heels. Take the best of three.' };
@@ -36,7 +36,7 @@ const ADVANCED_CORE: JourneyDefinition = {
   ...base, id: 'def_advanced-core', name: 'Road to Advanced Core Strength', category: 'strength', difficulty: I, icon: '🛡️', color: 'rest', cover: { exerciseId: 'ex_hollow-body-hold' },
   description: 'Four weeks from a first plank to hollow holds, leg raises and moving planks. Four workouts a week, on the days that suit you. Test your plank before the first and after the last workout to see what changed.',
   weeks: 4, perWeek: 4, outcomes: ['A longer plank with good form', 'More control of your hips and lower back', 'A base for harder core exercises'], path: 'fixed',
-  tests: [{ id: 'plank-hold', name: 'Forearm plank', kind: 'time', unit: 's', how: 'Forearms and toes on the floor, body in one line. Start the time and stop when your hips drop or rise.' }],
+  tests: [{ id: 'plank-hold', name: 'Forearm plank', kind: 'time', unit: 's', exerciseId: 'ex_plank', how: 'Forearms and toes on the floor, body in one line. Start the time and stop when your hips drop or rise.' }],
   challenges: [
     week(1, 'Foundation', 'Learn to brace and to stay still.', 1, ['Introduction', 'Basic Strength', 'Mobility', 'Stability']),
     week(2, 'Development', 'Longer holds, and rotation.', 5, ['Progressive Strength', 'Rotation', 'Advanced Mobility', 'Combined Training']),
@@ -46,17 +46,78 @@ const ADVANCED_CORE: JourneyDefinition = {
 };
 
 // ---------- 2. milestones ----------
+const easier = (id: string, key: string) => step(id, key, { foundation: true });
+const target = (id: string, name: string, difficulty: Difficulty, description: string, steps: string[], ...conditions: Condition[]): MilestoneDef => ({ ...goal(id, name, ...conditions), description, difficulty, steps });
+
 const HUNDRED: JourneyDefinition = {
   ...base, id: 'def_100-push-ups', name: 'Road to 100 Push-Ups', category: 'strength', icon: '💪', color: 'done', cover: { exerciseId: 'ex_push-up' },
   description: 'Six targets on the way to 100 push-ups in one set. You move on when a test shows it, not by the number of workouts.',
   weeks: 16, perWeek: 3, outcomes: ['100 push-ups in one set', 'Stronger chest, shoulders and arms', 'A firm core'], path: 'fixed', tests: [{ ...PUSH_UPS }],
   challenges: [
-    { id: 'push-base', name: 'First sets', description: 'Clean push-ups first: a full range and a straight body.', mode: 'milestone', steps: list('pb', ['push-01', 'push-02']),
-      milestones: [goal('push-10', '10 push-ups', result('push-ups', 10)), goal('push-20', '20 push-ups', result('push-ups', 20))] },
-    { id: 'push-build', name: 'Build volume', description: 'More sets and more time under tension.', mode: 'milestone', steps: list('pv', ['push-01', 'push-02', 'plank-01']),
-      milestones: [goal('push-40', '40 push-ups', result('push-ups', 40)), goal('push-60', '60 push-ups', result('push-ups', 60))] },
-    { id: 'push-peak', name: 'To one hundred', description: 'Long sets, full rest and patience.', mode: 'milestone', steps: list('pp', ['push-02', 'push-01', 'plank-01']),
-      milestones: [goal('push-80', '80 push-ups', result('push-ups', 80)), goal('push-100', '100 push-ups', result('push-ups', 100))] },
+    { id: 'push-base', name: 'First sets', description: 'Clean push-ups first: a full range and a straight body.', mode: 'milestone', steps: [...list('pb', ['push-01', 'push-02']), easier('pb-easy', 'push-base')],
+      milestones: [
+        target('push-10', '10 push-ups', B, 'Ten in a row with your chest close to the floor each time.', ['pb-1'], result('push-ups', 10)),
+        target('push-20', '20 push-ups', B, 'Twenty without a break. Keep a steady pace from the start.', ['pb-1', 'pb-2'], result('push-ups', 20)),
+      ] },
+    { id: 'push-build', name: 'Build volume', description: 'More sets and more time under tension.', mode: 'milestone', steps: [...list('pv', ['push-01', 'push-02', 'plank-01', 'push-volume']), easier('pv-easy', 'push-base')],
+      milestones: [
+        target('push-40', '40 push-ups', I, 'Double your last target. More total push-ups a week get you there.', ['pv-1', 'pv-2', 'pv-3'], result('push-ups', 40)),
+        target('push-60', '60 push-ups', I, 'Your core now decides as much as your arms.', ['pv-2', 'pv-3', 'pv-4'], result('push-ups', 60)),
+      ] },
+    { id: 'push-peak', name: 'To one hundred', description: 'Long sets, full rest and patience.', mode: 'milestone', steps: [...list('pp', ['push-02', 'push-01', 'plank-01', 'push-volume']), easier('pp-easy', 'push-base')],
+      milestones: [
+        target('push-80', '80 push-ups', A, 'Breathe out on every push and rest in the high plank when you need to.', ['pp-1', 'pp-3', 'pp-4'], result('push-ups', 80)),
+        target('push-100', '100 push-ups', A, 'One hundred in one set. Take two easy days before you test.', ['pp-1', 'pp-3', 'pp-4'], result('push-ups', 100)),
+      ] },
+  ],
+};
+
+const PULL_UPS: JourneyDefinition = {
+  ...base, id: 'def_20-pull-ups', name: 'Road to 20 Pull-Ups', category: 'strength', icon: '🧗', color: 'accent', cover: { exerciseId: 'ex_pull-up' },
+  description: 'Seven targets from your first pull-up to twenty in a row. Your test sets the first target; each one you reach opens the next.',
+  weeks: 20, perWeek: 3, outcomes: ['20 pull-ups in one set', 'A stronger back and grip', 'Steady shoulders'], path: 'fixed',
+  tests: [{ id: 'pull-ups', name: 'Pull-ups in one set', kind: 'reps', unit: 'reps', exerciseId: 'ex_pull-up', how: 'Hang with straight arms, pull until your chin is over the bar and lower under control. No swinging. Enter 0 if you can’t do one yet.' }],
+  challenges: [
+    { id: 'pull-first', name: 'First pull-ups', description: 'Grip and control first, then the full movement.', mode: 'milestone', steps: [...list('p1', ['pull-assisted', 'pull-strength']), easier('p1-easy', 'pull-base')],
+      milestones: [
+        target('pull-1', 'Your first pull-up', B, 'One clean pull-up from a dead hang.', ['p1-1'], result('pull-ups', 1)),
+        target('pull-3', '3 pull-ups', B, 'Three in a row, each from straight arms.', ['p1-1', 'p1-2'], result('pull-ups', 3)),
+        target('pull-5', '5 pull-ups', I, 'Five without letting go of the bar.', ['p1-1', 'p1-2'], result('pull-ups', 5)),
+      ] },
+    { id: 'pull-build', name: 'Build strength', description: 'More strong sets, still with full rest.', mode: 'milestone', steps: [...list('p2', ['pull-strength', 'pull-volume']), easier('p2-easy', 'pull-assisted')],
+      milestones: [
+        target('pull-8', '8 pull-ups', I, 'Eight with the same form from first to last.', ['p2-1'], result('pull-ups', 8)),
+        target('pull-12', '12 pull-ups', I, 'Twelve in one set. Total volume matters most here.', ['p2-1', 'p2-2'], result('pull-ups', 12)),
+      ] },
+    { id: 'pull-peak', name: 'To twenty', description: 'Volume, patience and good recovery.', mode: 'milestone', steps: [...list('p3', ['pull-volume', 'pull-strength']), easier('p3-easy', 'pull-assisted')],
+      milestones: [
+        target('pull-16', '16 pull-ups', A, 'Sixteen. Breathe at the bottom of each one.', ['p3-1', 'p3-2'], result('pull-ups', 16)),
+        target('pull-20', '20 pull-ups', A, 'Twenty in one set. Test it rested.', ['p3-1', 'p3-2'], result('pull-ups', 20)),
+      ] },
+  ],
+};
+
+const PERFECT_SPLIT: JourneyDefinition = {
+  ...base, id: 'def_perfect-split', name: 'Road to the Perfect Split', category: 'mobility', icon: '🤸', color: 'ready', cover: { exerciseId: 'ex_front-split-hold' },
+  description: 'From wherever your hips are today to the floor. Measure the gap now and then, and move on when it gets smaller.',
+  weeks: 24, perWeek: 4, outcomes: ['A front split on both sides', 'Longer hamstrings and hip flexors', 'Control at the end of your range'], path: 'fixed',
+  tests: [
+    { id: 'split-gap', name: 'Front split gap', kind: 'height', unit: 'cm', lowerIsBetter: true, how: 'Warm up for ten minutes. Slide into a front split with your hands on blocks and hips facing forward. Measure from the floor to your crotch. Use your weaker side. Stop at a stretch, never at pain.' },
+    { id: 'split-hold', name: 'Front split on the floor for 30 seconds, both sides', kind: 'skill', unit: '', how: 'Hips on the floor and facing forward, breathing calmly for 30 seconds on each side.' },
+  ],
+  challenges: [
+    { id: 'split-open', name: 'Open up', description: 'Regular, gentle stretching of hamstrings and hip flexors.', mode: 'milestone', steps: [...list('s1', ['mob-hamstring', 'splits-01']), easier('s1-easy', 'hips-01')],
+      milestones: [
+        target('split-40', '40 cm from the floor', B, 'A relaxed half-way split.', ['s1-1'], result('split-gap', 40)),
+        target('split-30', '30 cm from the floor', B, 'Hands on low blocks, hips still facing forward.', ['s1-1', 's1-2'], result('split-gap', 30)),
+        target('split-20', '20 cm from the floor', I, 'A clear split shape on both sides.', ['s1-1', 's1-2'], result('split-gap', 20)),
+      ] },
+    { id: 'split-floor', name: 'To the floor', description: 'Strength at the end of your range closes the last gap.', mode: 'milestone', steps: [...list('s2', ['splits-01', 'mob-hamstring-adv', 'mob-hip-glute-adv']), easier('s2-easy', 'mob-hamstring')],
+      milestones: [
+        target('split-10', '10 cm from the floor', I, 'Nearly there. Progress is slow here, and that is normal.', ['s2-1', 's2-2'], result('split-gap', 10)),
+        target('split-0', 'Hips on the floor', A, 'No gap left on your weaker side.', ['s2-1', 's2-2', 's2-3'], result('split-gap', 0)),
+        target('split-30s', 'The perfect split', A, 'A calm 30 seconds on each side.', ['s2-1', 's2-3'], { type: 'test', testId: 'split-hold', target: 1 }),
+      ] },
   ],
 };
 
@@ -106,7 +167,7 @@ const EXPLOSIVE: JourneyDefinition = {
   tests: [
     BROAD_JUMP,
     { id: 'squats', name: 'Bodyweight squats in one set', kind: 'reps', unit: 'reps', how: 'Thighs level with the floor, heels down, no break. Stop when your form goes.' },
-    { id: 'wall-sit', name: 'Wall sit', kind: 'time', unit: 's', how: 'Back flat on the wall, knees at 90°. Stop the time when you slide or push off with your hands.' },
+    { id: 'wall-sit', name: 'Wall sit', kind: 'time', unit: 's', exerciseId: 'ex_wall-sit', how: 'Back flat on the wall, knees at 90°. Stop the time when you slide or push off with your hands.' },
   ],
   challenges: [
     { id: 'exp-foundation', name: 'Foundation & Stability', description: 'Balance, core and hips before you jump.', mode: 'sequential', milestones: [],
@@ -119,4 +180,4 @@ const EXPLOSIVE: JourneyDefinition = {
   ],
 };
 
-export const SHIPPED_JOURNEYS: JourneyDefinition[] = [ADVANCED_CORE, STRONGER_LEGS, HUNDRED, ATHLETIC, EXPLOSIVE];
+export const SHIPPED_JOURNEYS: JourneyDefinition[] = [ADVANCED_CORE, STRONGER_LEGS, HUNDRED, PULL_UPS, PERFECT_SPLIT, ATHLETIC, EXPLOSIVE];

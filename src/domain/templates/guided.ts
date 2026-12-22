@@ -26,6 +26,15 @@ const core = (n: number, name: string, description: string, items: Item[], round
   };
 };
 
+const upper = (key: string, name: string, tag: string, description: string, warm: [string, number][], items: Item[], rounds: number, rest: number): TemplateDef => ({
+  key, name, tags: [tag, 'Strength'], getReadySec: 30, folder: 'Journey workouts', description, summary: `${items.length} exercises × ${rounds} rounds, ${rest} s between exercises`,
+  blocks: [
+    { kind: 'warmup', name: 'Warm-up', rounds: 1, restBetweenExercisesSec: 0, restBetweenRoundsSec: 0, format: { type: 'circuit' }, items: warm.map(([id, durationSec]) => ({ id: `ex_${id}`, mode: 'time' as const, durationSec })) },
+    { ...legs(1, name, items, rounds, rest).blocks[1], restBetweenRoundsSec: 120 },
+  ],
+});
+const SHOULDERS: [string, number][] = [['arm-circles', 30], ['cat-cow', 40]];
+
 export const GUIDED_TEMPLATES: TemplateDef[] = [
   legs(1, 'Bodyweight Squats', [['bodyweight-squat', 12, 'reps'], ['glute-bridge', 12, 'reps'], ['wall-sit', 20]]),
   legs(2, 'Reverse Lunges', [['reverse-lunge', 8, 'reps'], ['bodyweight-squat', 12, 'reps'], ['bird-dog', 30]]),
@@ -54,4 +63,11 @@ export const GUIDED_TEMPLATES: TemplateDef[] = [
   core(14, 'Dynamic Planks', 'Planks that move, with your middle still.', [['up-down-plank', 12, 'reps'], ['plank-shoulder-tap', 20, 'reps'], ['side-plank-with-hip-dips', 12, 'reps']], 4, 40),
   core(15, 'Recovery', 'An easy session before the last one.', [['childs-pose', 60], ['cat-cow', 45], ['supine-twist', 60], ['hip-flexor-stretch', 60]], 2, 10),
   core(16, 'Final Challenge', 'Everything you built in four weeks.', [['v-up', 10, 'reps'], ['hollow-body-hold', 40], ['plank', 60], ['side-plank-with-hip-dips', 12, 'reps'], ['mountain-climber', 45]], 4, 45),
+  // ---------- push-ups and pull-ups ----------
+  upper('push-base', 'Push-Up Foundation', 'Push-ups', 'Easier push-ups with a full range, for clean form and more total work.', SHOULDERS, [['knee-push-up', 10, 'reps'], ['scapular-push-up', 10, 'reps'], ['plank', 30], ['slow-negative-push-up', 4, 'reps']], 3, 60),
+  upper('push-volume', 'Push-Up Volume', 'Push-ups', 'Many good repetitions well below your limit. Stop each set two before form goes.', SHOULDERS, [['push-up', 15, 'reps'], ['hand-release-push-up', 10, 'reps'], ['wide-push-up', 12, 'reps'], ['diamond-push-up', 8, 'reps']], 4, 60),
+  upper('pull-base', 'Pull-Up Foundation', 'Pull-ups', 'Grip, shoulder blades and pulling strength before full pull-ups.', SHOULDERS, [['dead-hang', 20], ['scapular-pull-up', 8, 'reps'], ['banded-row', 12, 'reps'], ['superman-hold', 30]], 3, 60),
+  upper('pull-assisted', 'Assisted Pull-Ups', 'Pull-ups', 'The full movement with a band, and holds at the top.', SHOULDERS, [['band-assisted-pull-up', 6, 'reps'], ['chin-up-hold', 10], ['scapular-pull-up', 8, 'reps'], ['banded-lat-pulldown', 12, 'reps']], 3, 75),
+  upper('pull-strength', 'Pull-Up Strength', 'Pull-ups', 'Short, strong sets with full rest.', SHOULDERS, [['pull-up', 3, 'reps'], ['chin-up', 3, 'reps'], ['banded-row', 12, 'reps'], ['hollow-body-hold', 20]], 4, 90),
+  upper('pull-volume', 'Pull-Up Volume', 'Pull-ups', 'More total pull-ups, spread over many sets.', SHOULDERS, [['pull-up', 6, 'reps'], ['band-assisted-pull-up', 10, 'reps'], ['chin-up', 5, 'reps'], ['dead-hang', 40]], 4, 90),
 ];

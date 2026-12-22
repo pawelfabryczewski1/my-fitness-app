@@ -34,7 +34,7 @@ export const stepName = (s: WorkoutStep, p: Pick<MapProps, 'workouts'>) => s.nam
 
 const Label = ({ children }: { children: ReactNode }) => <h4 className="mb-2 text-sm font-semibold text-muted">{children}</h4>;
 
-function Conditions({ list, j }: { list: ConditionState[]; j: GuidedJourney }) {
+export function Conditions({ list, j }: { list: ConditionState[]; j: GuidedJourney }) {
   return (
     <ul className="space-y-1">
       {list.map((c, i) => (
@@ -65,7 +65,7 @@ export function WorkoutGrid({ steps, from = 0, name, preview, onPick }: { steps:
           <>
             <span className="flex w-full items-center justify-between"><span className="text-sm font-bold tabular-nums opacity-80">{from + i + 1}</span>{!preview && <Icon name={TILE_ICON[status]} className={status === 'next' ? 'size-6' : 'size-5'} />}</span>
             <span className="line-clamp-3 w-full text-left text-xs font-semibold leading-tight tracking-tight break-words hyphens-auto sm:text-[15px]">{name(s)}</span>
-            {(s.def.optional || s.def.level) && <span className="w-full text-left text-xs opacity-80">{[s.def.optional && g.optional, s.def.level && t.difficulty[s.def.level]].filter(Boolean).join(' · ')}</span>}
+            {(s.def.optional || s.def.level || s.def.foundation) && <span className="w-full text-left text-xs opacity-80">{[s.def.optional && g.optional, s.def.foundation && g.easier, s.def.level && t.difficulty[s.def.level]].filter(Boolean).join(' · ')}</span>}
           </>
         );
         const cls = `flex min-h-24 w-full min-w-0 flex-col justify-between gap-1 rounded-xl border-2 p-1 sm:rounded-2xl sm:p-3 ${TILE[status]}`;
@@ -134,9 +134,10 @@ function StageBody({ c, p }: { c: ChallengeState; p: MapProps }) {
                 <li key={m.def.id} className={`rounded-2xl border-2 p-3 ${now ? 'border-accent' : m.status === 'done' ? 'border-done bg-done/10' : 'border-line'}`}>
                   <div className="flex items-center gap-3">
                     <Icon name={m.status === 'done' ? 'check' : now || p.preview ? 'target' : 'lock'} className={`size-6 shrink-0 ${m.status === 'done' ? 'text-done' : now ? 'text-accent' : 'text-muted'}`} />
-                    <span className="min-w-0 flex-1"><span className="block text-[17px] font-bold leading-tight break-words">{m.def.name}</span>{m.at && <span className="text-sm text-muted">{g.reachedOn(activityDate(m.at))}</span>}</span>
+                    <span className="min-w-0 flex-1"><span className="block text-[17px] font-bold leading-tight break-words">{m.def.name}</span>{m.def.difficulty && <span className="text-sm text-muted"><LevelBadge level={m.def.difficulty} /> </span>}{m.at && <span className="text-sm text-muted">{g.reachedOn(activityDate(m.at))}</span>}</span>
                     {now && p.canStart && tests.length > 0 && <button onClick={() => p.onTest(tests)} className="min-h-12 shrink-0 rounded-xl bg-surface-2 px-3 font-semibold">{g.addResult}</button>}
                   </div>
+                  {(now || p.preview) && m.def.description && <p className="mt-2">{m.def.description}</p>}
                   {(now || p.preview) && <div className="mt-2"><Conditions list={m.conditions} j={p.j} /></div>}
                 </li>
               );

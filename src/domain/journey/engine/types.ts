@@ -21,6 +21,8 @@ export interface TestDef {
   /** For adaptive progression: which area it says something about, and where the levels start. */
   area?: Area;
   levels?: { intermediate: number; advanced: number };
+  /** The exercise it measures: a logged set of it can stand in for a first result. */
+  exerciseId?: ID;
 }
 
 /** One building block for every rule: milestones, unlocking and completing all use lists of these (all must hold). */
@@ -42,11 +44,22 @@ export interface WorkoutStep {
   optional?: boolean;
   /** Adaptive challenges: who it is for. Missing = everyone. */
   level?: Difficulty;
+  /** Target challenges: an easier workout, suggested only when a target doesn't come closer. */
+  foundation?: boolean;
   /** Workouts that count just as well. */
   alternatives?: WorkoutRef[];
 }
 
-export interface MilestoneDef { id: ID; name: string; conditions: Condition[] }
+export interface MilestoneDef {
+  id: ID;
+  name: string;
+  description?: string;
+  difficulty?: Difficulty;
+  /** All must hold. */
+  conditions: Condition[];
+  /** Workouts of its challenge that suit it best (step ids). Missing = all of them. */
+  steps?: ID[];
+}
 
 export interface ChallengeDef {
   id: ID;
@@ -107,8 +120,20 @@ export interface JourneyDefinition extends SyncMeta {
 
 // ---------- yours ----------
 
+/** Where a result comes from: typed in, measured by the app's own timer, or logged in a workout. */
+export type ResultSource = 'self' | 'timer' | 'workout';
 /** One result of a test. Results are only added, never overwritten. */
-export interface Assessment extends SyncMeta { journeyId: ID; testId: ID; value: number; at: number; note?: string }
+export interface Assessment extends SyncMeta {
+  journeyId: ID;
+  testId: ID;
+  value: number;
+  at: number;
+  note?: string;
+  /** Missing = typed in. */
+  source?: ResultSource;
+  /** A photo or video of it, kept with your media on this phone. */
+  mediaId?: ID;
+}
 
 export interface JourneyPath {
   ids: ID[];

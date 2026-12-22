@@ -34,6 +34,11 @@ export function ChallengeEditor({ d, c, i, circuits, refName, toRef, onChange, o
   const set = (patch: Partial<ChallengeDef>) => onChange({ ...c, ...patch });
   const setStep = (k: number, patch: Partial<WorkoutStep>) => set({ steps: replaced(c.steps, k, { ...c.steps[k], ...patch }) });
   const others = d.challenges.filter((x) => x.id !== c.id);
+  /** Also takes the workout off the targets that named it. */
+  const removeStep = (k: number) => set({
+    steps: c.steps.filter((_, x) => x !== k),
+    milestones: c.milestones.map((m) => { const steps = m.steps?.filter((x) => x !== c.steps[k].id); return { ...m, steps: steps?.length ? steps : undefined }; }),
+  });
   const must = c.steps.filter((s) => !s.optional).length;
   const nameOf = (ref: string) => refName(ref) ?? g.step.missing;
   const title = c.name.trim() || `${a.newChallenge} ${i + 1}`;
@@ -74,11 +79,12 @@ export function ChallengeEditor({ d, c, i, circuits, refName, toRef, onChange, o
               {c.steps.map((s, k) => (
                 <li key={s.id} className="rounded-xl bg-surface-2 p-2 pl-3">
                   <div className="flex items-center gap-1"><span className="min-w-0 flex-1 font-semibold break-words">{k + 1}. {nameOf(s.workout)}</span>
-                    <Moves name={nameOf(s.workout)} i={k} n={c.steps.length} onMove={(by) => set({ steps: moved(c.steps, k, by) })} onRemove={() => set({ steps: c.steps.filter((_, x) => x !== k) })} /></div>
+                    <Moves name={nameOf(s.workout)} i={k} n={c.steps.length} onMove={(by) => set({ steps: moved(c.steps, k, by) })} onRemove={() => removeStep(k)} /></div>
                   <div className="mb-1 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <input aria-label={`${a.stepName}: ${nameOf(s.workout)}`} placeholder={a.stepName} className={input} value={s.name ?? ''} onChange={(e) => setStep(k, { name: e.target.value || undefined })} />
                     <input aria-label={`${a.stepGoal}: ${nameOf(s.workout)}`} placeholder={a.stepGoal} className={input} value={s.goal ?? ''} onChange={(e) => setStep(k, { goal: e.target.value || undefined })} />
                   </div>
+                  {c.mode === 'milestone' && <Check label={a.foundation} hint={a.foundationHint} checked={!!s.foundation} onChange={(on) => setStep(k, { foundation: on || undefined })} />}
                   <Check label={a.optional} checked={!!s.optional} onChange={(on) => setStep(k, { optional: on || undefined })} />
                   {c.mode === 'adaptive' && <Select label={`${a.level}: ${nameOf(s.workout)}`} value={s.level ?? ''} onChange={(v) => setStep(k, { level: (v || undefined) as Difficulty | undefined })} options={[['', a.anyLevel], ...levelOptions]} />}
                   <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -101,6 +107,13 @@ export function ChallengeEditor({ d, c, i, circuits, refName, toRef, onChange, o
                   <li key={m.id} className="space-y-2 rounded-xl border border-line p-2">
                     <div className="flex items-center gap-1"><input aria-label={a.milestoneName} placeholder={a.milestoneName} className={input} value={m.name} onChange={(e) => set({ milestones: replaced(c.milestones, k, { ...m, name: e.target.value }) })} /></div>
                     <div className="flex justify-end"><Moves name={m.name || `${k + 1}`} i={k} n={c.milestones.length} onMove={(by) => set({ milestones: moved(c.milestones, k, by) })} onRemove={() => set({ milestones: c.milestones.filter((_, x) => x !== k) })} /></div>
+                    <textarea rows={2} aria-label={`${a.milestoneText}: ${m.name}`} placeholder={a.milestoneText} className={`${input} h-auto py-2`} value={m.description ?? ''} onChange={(e) => set({ milestones: replaced(c.milestones, k, { ...m, description: e.target.value || undefined }) })} />
+                    <Labelled label={a.difficulty}><Select label={`${a.difficulty}: ${m.name}`} value={m.difficulty ?? ''} onChange={(v) => set({ milestones: replaced(c.milestones, k, { ...m, difficulty: (v || undefined) as Difficulty | undefined }) })} options={[['', a.noArea], ...levelOptions]} /></Labelled>
+                    {c.steps.filter((s) => !s.foundation).length > 1 && (
+                      <Group label={a.milestoneWorkouts}><p className="text-sm text-muted">{a.milestoneWorkoutsHint}</p>
+                        {c.steps.filter((s) => !s.foundation).map((s) => <Check key={s.id} label={s.name ?? nameOf(s.workout)} checked={!!m.steps?.includes(s.id)} onChange={(on) => { const steps = on ? [...(m.steps ?? []), s.id] : m.steps!.filter((x) => x !== s.id); set({ milestones: replaced(c.milestones, k, { ...m, steps: steps.length ? steps : undefined }) }); }} />)}
+                      </Group>
+                    )}
                     <Group label={a.conditions}><Conditions d={d} workouts value={m.conditions} onChange={(conditions) => set({ milestones: replaced(c.milestones, k, { ...m, conditions }) })} /></Group>
                   </li>
                 ))}

@@ -2,13 +2,15 @@
 import type { Exercise, WorkoutSession } from '../../types';
 import { exerciseHistories, type ExerciseHistory } from '../../history/records';
 import { isCompleted } from '../../history/stats';
-import { testStanding, type GuidedJourney, type TestStanding } from './engine';
+import { evaluate, testStanding, type GuidedJourney, type TestStanding } from './engine';
 
 export interface JourneyResults {
   workouts: number;
   ms: number;
   /** Tests whose best result beats the first one. */
   tests: TestStanding[];
+  /** Targets reached, the ones held from the start included. */
+  targets: number;
   /** Exercises whose best logged set beats the one from the first time in this journey, biggest gain first. */
   exercises: { h: ExerciseHistory; first: ExerciseHistory['record'] }[];
 }
@@ -23,6 +25,7 @@ export function journeyResults(j: GuidedJourney, all: WorkoutSession[], exMap: M
   const gain = (x: (typeof exercises)[number]) => x.h.record.value / x.first.value;
   return {
     workouts: mine.filter(isCompleted).length,
+    targets: evaluate(j, all).challenges.flatMap((c) => c.milestones).filter((m) => m.status === 'done').length,
     ms: mine.reduce((a, s) => a + s.activeDurationMs, 0),
     tests: j.run.def.tests.map((t) => testStanding(t, j.run.tests)).filter((s) => s.best && s.baseline && s.best.value !== s.baseline.value),
     exercises: exercises.sort((a, b) => gain(b) - gain(a)).slice(0, max),

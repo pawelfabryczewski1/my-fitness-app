@@ -7,6 +7,7 @@ import { ConfirmDialog } from '../../../ui/Sheet';
 import { ProgressChart } from '../../history/ProgressChart';
 import { LevelBadge } from '../../workouts/WorkoutMeta';
 import { activityDate } from '../JourneyCard';
+import { EvidenceSheet } from './Evidence';
 import { formatTestValue } from './format';
 
 const g = t.guided;
@@ -15,10 +16,13 @@ const Value = ({ label, children }: { label: string; children: string }) => <div
 /** Start, latest, best, the next target and every result of one test. */
 function TestCard({ j, test, state, canAdd, onAdd }: { j: GuidedJourney; test: TestDef; state: EngineState; canAdd: boolean; onAdd: () => void }) {
   const [remove, setRemove] = useState<Assessment>();
+  const [proof, setProof] = useState<string>();
   const { results, baseline, latest, best } = testStanding(test, j.run.tests);
   // The first target of this test that is still open, from the engine's own answer.
   const target = state.challenges.flatMap((c) => [...c.milestones.filter((m) => m.status !== 'done').flatMap((m) => m.conditions), ...(c.status === 'done' ? [] : c.goals)])
     .find((x) => !x.met && x.cond.type === 'test' && x.cond.testId === test.id);
+  // Personal records at the time they were set; the first result is only the start.
+  const records = new Set(results.filter((r, i) => i > 0 && results.slice(0, i).every((x) => (test.lowerIsBetter ? r.value < x.value : r.value > x.value))).map((r) => r.id));
   const gap = target && best ? Math.abs(target.need - best.value) : undefined;
   return (
     <div className="space-y-3 rounded-2xl border border-line bg-surface p-4">
@@ -45,7 +49,8 @@ function TestCard({ j, test, state, canAdd, onAdd }: { j: GuidedJourney; test: T
             <ul className="divide-y divide-line">
               {[...results].reverse().map((r) => (
                 <li key={r.id} className="flex min-h-12 items-center gap-2">
-                  <span className="min-w-0 flex-1 py-1"><strong className="tabular-nums">{formatTestValue(test, r.value)}</strong> <span className="text-sm text-muted">{activityDate(r.at)}{r.note ? ` · ${r.note}` : ''}</span></span>
+                  <span className="min-w-0 flex-1 py-1"><strong className="tabular-nums">{formatTestValue(test, r.value)}</strong> <span className="text-sm text-muted">{activityDate(r.at)}{r === baseline ? ` · ${g.baseline}` : ''}{r.note ? ` · ${r.note}` : ''}</span>{records.has(r.id) && <span className="text-sm font-semibold text-done"> · {g.record}</span>}<span className="block text-sm text-muted">{g.sources[r.source ?? 'self']}</span></span>
+                  {r.mediaId && <button onClick={() => setProof(r.mediaId)} className="min-h-12 shrink-0 px-2 text-sm font-semibold text-accent">{g.evidence.show}</button>}
                   {canAdd && <button onClick={() => setRemove(r)} aria-label={`${g.remove}: ${formatTestValue(test, r.value)}, ${activityDate(r.at)}`} className="flex size-12 shrink-0 items-center justify-center text-xl text-danger">✕</button>}
                 </li>
               ))}
@@ -53,6 +58,7 @@ function TestCard({ j, test, state, canAdd, onAdd }: { j: GuidedJourney; test: T
           </details>
         </>
       )}
+      {proof && <EvidenceSheet mediaId={proof} onClose={() => setProof(undefined)} />}
       {remove && <ConfirmDialog title={g.removeResult} body={g.removeBody} confirmLabel={g.remove} onCancel={() => setRemove(undefined)} onConfirm={() => { void guidedRepo.removeAssessment(remove.id); setRemove(undefined); }} />}
     </div>
   );
