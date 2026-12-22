@@ -343,6 +343,8 @@ export interface Settings {
   journeysAdded?: string[];
   /** Journey updates (workouts added to ready-made journeys) already applied. */
   journeyUpdatesDone?: string[];
+  /** The Workouts page: which version, and your changes to its picture cards. Missing = classic. */
+  workoutsPage?: WorkoutsPageSettings;
   /** Colour theme id (src/theme/themes.ts). Missing = Midnight. */
   themeId?: string;
   /** Opening the info panel during a work interval pauses the timer. Missing = true. */
@@ -355,6 +357,17 @@ export interface Settings {
   calendarSync?: CalendarSync;
   /** AI coach profile (goals, availability, safety screen). Missing = not set up yet. */
   coach?: CoachProfile;
+}
+
+export interface WorkoutsPageSettings {
+  style?: 'classic' | 'cards';
+  /** Collection keys (domain/discovery/collections.ts). Ones not listed come after, in their original order. */
+  order?: string[];
+  hidden?: string[];
+  /** Folders shown as cards. */
+  added?: string[];
+  /** Your picture for a card: a photo in `media`, or the illustration of an exercise. */
+  covers?: Record<string, { assetId?: ID; exerciseId?: ID }>;
 }
 
 // ---------- journeys ----------

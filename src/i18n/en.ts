@@ -5,6 +5,7 @@ import { mediaEn } from './media.en';
 import { tvEn } from './tv.en';
 import { landscapeEn } from './landscape.en';
 import { tvLinkEn } from './tvLink.en';
+import { discoverEn } from './discover.en';
 import { statsEn } from './stats.en';
 import { guidedEn } from './guided.en';
 import { accessEn } from './access.en';
@@ -43,6 +44,7 @@ export const en = {
   tvLink: tvLinkEn,
   landscape: landscapeEn,
   stats: statsEn,
+  discover: discoverEn,
   guided: guidedEn,
   access: accessEn,
   library: {
@@ -582,6 +584,8 @@ export const en = {
       categories: 'Category',
       muscles: 'Muscle group',
       noEquipment: 'No equipment',
+      place: 'Where',
+      places: { home: 'At home', gym: 'In a gym' },
       folder: 'Folder',
       done: 'Completion',
       doneStates: { completed: 'Completed', stopped: 'Started, not finished', never: 'Not done yet' },

@@ -23,6 +23,7 @@ import { ExplainerEditorPage } from '../features/explainer/ExplainerEditorPage';
 import { CalendarPage } from '../features/calendar/CalendarPage';
 import { ScheduleHost } from '../features/calendar/ScheduleSheet';
 import { CoachPage } from '../features/coach/CoachPage';
+import { notePath } from '../state/pageCompare';
 import { AuthGate } from '../features/auth/AuthGate';
 import { usePermissions, useAccess } from '../access/session';
 import { homePath, routeAllowed } from '../access/permissions';
@@ -46,6 +47,7 @@ const AccessSettingsPage = lazy(() => import('../features/admin/AccessSettingsPa
 const MediaLibraryPage = lazy(() => import('../features/media/MediaLibraryPage').then((m) => ({ default: m.MediaLibraryPage })));
 const JourneyDefsPage = lazy(() => import('../features/journeys/admin/JourneyDefsPage').then((m) => ({ default: m.JourneyDefsPage })));
 const JourneyDefEditor = lazy(() => import('../features/journeys/admin/JourneyDefEditor').then((m) => ({ default: m.JourneyDefEditor })));
+const CollectionPage = lazy(() => import('../features/workouts/CollectionPage').then((m) => ({ default: m.CollectionPage })));
 const StatsPage = lazy(() => import('../features/stats/StatsPage').then((m) => ({ default: m.StatsPage })));
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
@@ -65,6 +67,7 @@ function AppShell() {
   const can = (p: Parameters<typeof perms.has>[0]) => perms.has(p);
   const pillars = visiblePillars(can);
   const section = inPlayer ? undefined : sectionRoot(path, pillars);
+  useEffect(() => notePath(path), [path]);
   // First screen is on the page: the splash may hand over now.
   useEffect(() => { launchHandle()?.ready(); }, []);
   const allowed = routeAllowed(path, can);
@@ -83,6 +86,7 @@ function AppShell() {
           <Route path="/" element={<Navigate to={homePath(can)} replace />} />
           <Route path="/today" element={<TodayPage />} />
           <Route path="/workouts" element={<WorkoutsPage />} />
+          <Route path="/workouts/c/:key" element={<CollectionPage />} />
           <Route path="/circuits/:id" element={can('training.personal') ? <BuilderPage /> : <WorkoutReadOnly />} />
           <Route path="/circuits/:id/play" element={<PlayerPage />} />
           <Route path="/calendar" element={<CalendarPage />} />

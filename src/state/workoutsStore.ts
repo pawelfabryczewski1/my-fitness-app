@@ -14,11 +14,14 @@ interface WorkoutsState extends Prefs {
   /** While searching, the best match comes first until you pick another order. */
   bestFirst: boolean;
   filters: WorkoutFilters;
+  /** Page with picture cards: show the list instead of the cards. */
+  showList: boolean;
   setQuery: (q: string) => void;
   setBestFirst: (on: boolean) => void;
   setFilters: (f: Partial<WorkoutFilters>) => void;
   toggle: (group: FilterGroup, value: string) => void;
   setPrefs: (p: Partial<Prefs>) => void;
+  setShowList: (on: boolean) => void;
   clearFilters: () => void;
   /** Search and filters. */
   clear: () => void;
@@ -43,6 +46,7 @@ export const useWorkoutsStore = create<WorkoutsState>()((set, get) => ({
   query: '',
   bestFirst: true,
   filters: NO_FILTERS,
+  showList: false,
   ...readPrefs(),
   setQuery: (query) => set(query.trim() ? { query } : { query, bestFirst: true }),
   setBestFirst: (bestFirst) => set({ bestFirst }),
@@ -56,6 +60,7 @@ export const useWorkoutsStore = create<WorkoutsState>()((set, get) => ({
     const { view, sort, minutes } = get();
     localStorage.setItem(PREFS_KEY, JSON.stringify({ view, sort, minutes }));
   },
+  setShowList: (showList) => set({ showList }),
   clearFilters: () => set({ filters: NO_FILTERS }),
   clear: () => set({ query: '', bestFirst: true, filters: NO_FILTERS }),
 }));

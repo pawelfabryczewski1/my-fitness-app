@@ -21,6 +21,7 @@ import { AccountSection } from './AccountSection';
 import { useAccess, useCan } from '../../access/session';
 import { CircuitTransfer } from './CircuitTransfer';
 import { BackupSection } from './BackupSection';
+import { WorkoutsPageSettings } from './WorkoutsPageSettings';
 import { ThemePicker } from './ThemePicker';
 import { themeById } from '../../theme/themes';
 import { setLaunchPrefs, useLaunchPrefs, type LaunchPrefs } from '../../app/launch/prefs';
@@ -173,6 +174,7 @@ export function SettingsPage() {
       {settings && <Collapsible id="tv-screen" title={t.tvLink.title} summary={t.tvLink.settingsSummary}><div className="px-4 pb-3"><TvDisplaySettings settings={settings} /></div></Collapsible>}
       {airPlay && <ShareViaAirPlay onClose={() => setAirPlay(false)} />}
 
+      {settings && <WorkoutsPageSettings settings={settings} />}
       {settings && (
         <Collapsible id="appearance" title={t.appearance.title} summary={themeById(settings.themeId).name}>
           <ThemePicker current={settings.themeId} />

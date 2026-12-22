@@ -58,7 +58,11 @@ export const NO_EQUIPMENT = 'none';
 export const DONE_STATES = ['completed', 'stopped', 'never'] as const;
 export type DoneState = (typeof DONE_STATES)[number];
 
-export const FILTER_GROUPS = ['durations', 'levels', 'categories', 'equipment', 'muscles', 'types', 'journeys', 'done'] as const;
+/** What you would normally only find in a gym. Everything else is small enough for home. */
+const GYM_EQUIPMENT = ['barbell', 'plates', 'cable', 'machine', 'bench', 'box', 'cardioMachine'];
+export const PLACES = ['home', 'gym'] as const;
+
+export const FILTER_GROUPS = ['durations', 'levels', 'categories', 'places', 'equipment', 'muscles', 'types', 'journeys', 'done'] as const;
 export type FilterGroup = (typeof FILTER_GROUPS)[number];
 export interface WorkoutFilters extends Record<FilterGroup, string[]> {
   /** 'all', 'none' (in no folder) or a folder id. */
@@ -67,7 +71,7 @@ export interface WorkoutFilters extends Record<FilterGroup, string[]> {
   /** Only workouts that fit in this many minutes. */
   maxMinutes?: number;
 }
-export const NO_FILTERS: WorkoutFilters = { durations: [], levels: [], categories: [], equipment: [], muscles: [], types: [], journeys: [], done: [], folderId: 'all', favoritesOnly: false };
+export const NO_FILTERS: WorkoutFilters = { durations: [], levels: [], categories: [], places: [], equipment: [], muscles: [], types: [], journeys: [], done: [], folderId: 'all', favoritesOnly: false };
 
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 const tagKey = (tag: string) => `tag:${tag.trim().toLowerCase()}`;
@@ -143,6 +147,8 @@ export function workoutFacets(c: Circuit, summary: CircuitSummary, ctx: FacetCon
       ...MUSCLE_GROUPS.filter((g) => trains(g.regions, g.muscles) || (g.key === 'fullBody' && (tagged(g.label) || workoutCategory(c, ctx.exMap) === 'Full body'))).map((g) => g.key),
       ...ofGroup(ctx.categories, ['bodyRegion', 'muscle']).filter((x) => trains([categoryValue(x)], [categoryValue(x)])).map((x) => x.key),
     ],
+    // Without gym equipment a workout fits both.
+    places: empty ? [] : needs.some((k) => GYM_EQUIPMENT.includes(k)) ? ['gym'] : ['home', 'gym'],
     equipment: empty ? [] : needs.length ? needs : [NO_EQUIPMENT],
     journeys: mine.length ? mine : ['none'],
     done: [done?.times ? 'completed' : done ? 'stopped' : 'never'],

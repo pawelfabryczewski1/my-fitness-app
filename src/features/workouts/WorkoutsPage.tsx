@@ -4,11 +4,11 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { db } from '../../data/db';
 import { useCategories, useCircuits, useEquipment, useExerciseMap, useFolders, useJourneys } from '../../data/hooks';
 import { circuitsRepo, foldersRepo } from '../../data/repositories';
-import { DONE_STATES, DURATIONS, FILTER_GROUPS, NO_EQUIPMENT, NO_FILTERS, TYPE_KINDS, categoryOptions, doneByWorkout, filterCount, matchesWorkout, muscleOptions, workoutFacets, type FilterGroup, type WorkoutFilters } from '../../domain/search/workoutFilters';
+import { DONE_STATES, DURATIONS, FILTER_GROUPS, NO_EQUIPMENT, NO_FILTERS, PLACES, TYPE_KINDS, categoryOptions, filterCount, matchesWorkout, muscleOptions, type FilterGroup, type WorkoutFilters } from '../../domain/search/workoutFilters';
 import { searchWorkouts } from '../../domain/search/workoutSearch';
 import { sortWorkouts, WORKOUT_SORTS, type WorkoutSort } from '../../domain/search/workoutSort';
 import { createCircuit } from '../../domain/circuit/factory';
-import { fitsMinutes, summarizeCircuit } from '../../domain/summary/summary';
+import { fitsMinutes } from '../../domain/summary/summary';
 import { TEMPLATES, circuitFromTemplate } from '../../domain/templates/templates';
 import type { Circuit } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
@@ -20,6 +20,9 @@ import { ContinueCard } from '../player/ContinueCard';
 import { useWorkoutsStore, WORKOUT_VIEWS } from '../../state/workoutsStore';
 import { Icon } from '../../ui/Icon';
 import { ActiveJourneys } from './ActiveJourneys';
+import { Discover } from './Discover';
+import { useWorkoutFacets } from './useWorkoutFacets';
+import { noteWorkoutsPage } from '../../state/pageCompare';
 import { useToast } from '../../state/toastStore';
 import { LEVELS } from '../../domain/circuit/profile';
 import { useEquipmentMap } from './WorkoutMeta';
@@ -52,7 +55,7 @@ export function WorkoutsPage() {
   const folders = useFolders();
   const allJourneys = useJourneys();
   const journeys = useMemo(() => (allJourneys ?? []).filter((j) => j.status !== 'archived'), [allJourneys]);
-  const { query, setQuery, bestFirst, setBestFirst, filters: picked, setFilters, toggle, view, sort, setPrefs, clear: clearAll } = useWorkoutsStore();
+  const { query, setQuery, bestFirst, setBestFirst, filters: picked, setFilters, toggle, view, sort, setPrefs, showList, setShowList, clear: clearAll } = useWorkoutsStore();
   // A journey or folder archived or deleted since it was picked no longer filters.
   const filters = useMemo<WorkoutFilters>(() => ({
     ...picked,
@@ -82,16 +85,13 @@ export function WorkoutsPage() {
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 120, tolerance: 6 } }),
   );
-  const summaries = useMemo(() => new Map((circuits ?? []).map((c) => [c.id, summarizeCircuit(c, (id) => exMap?.get(id))])), [circuits, exMap]);
-  const facets = useMemo(() => {
-    const ctx = { exMap: exMap ?? new Map(), categories: categories ?? [], folders: folders ?? [], journeys, done: doneByWorkout(data?.sessions ?? []) };
-    return new Map((circuits ?? []).map((c) => [c.id, workoutFacets(c, summaries.get(c.id)!, ctx)]));
-  }, [circuits, summaries, exMap, categories, folders, journeys, data?.sessions]);
+  const { summaries, facets } = useWorkoutFacets({ circuits, exMap, categories, folders, journeys, sessions: data?.sessions });
   const options = useMemo<FilterOptions>(() => ({
     durations: DURATIONS.map((d) => ({ key: d.key, label: t.workouts.filters.range(d.from, d.to) })),
     levels: LEVELS.map((l) => ({ key: l, label: t.difficulty[l] })),
     categories: categoryOptions(circuits ?? [], categories ?? []),
     types: TYPE_KINDS,
+    places: PLACES.map((p) => ({ key: p, label: t.workouts.filters.places[p] })),
     muscles: muscleOptions(categories ?? []),
     equipment: [{ key: NO_EQUIPMENT, label: t.workouts.filters.noEquipment }, ...(equipment ?? []).filter((e) => e.key !== 'bodyweight').map((e) => ({ key: e.key, label: e.label }))],
     journeys: [...journeys.map((j) => ({ key: j.id, label: `${j.icon} ${j.name}` })), { key: 'none', label: t.journeys.noJourney }],
@@ -115,11 +115,16 @@ export function WorkoutsPage() {
   const visible = useMemo(() => found.filter(({ c }) => matchesWorkout(facets.get(c.id)!, filters, fitsMinutes)), [found, facets, filters]);
   const activeCount = filterCount(filters);
   const unfiltered = activeCount === 0 && !query.trim();
+  const style = data?.settings.workoutsPage?.style ?? 'classic';
+  const cards = style === 'cards';
+  /** The picture cards, until something is searched, filtered or the whole list is asked for. */
+  const browsing = cards && unfiltered && !showList;
 
   // "Find a workout" (here or on Today) goes straight to the collection.
   const { state } = useLocation() as { state: { find?: boolean } | null };
   const collection = useRef<HTMLDivElement>(null);
   const ready = !!(circuits && folders && exMap && data);
+  useEffect(() => { if (ready) noteWorkoutsPage(style); }, [ready, style]);
   useEffect(() => {
     if (!ready || !state?.find) return;
     collection.current?.scrollIntoView({ block: 'start' });
@@ -164,7 +169,7 @@ export function WorkoutsPage() {
       </header>
 
       {/* Search results matter more than the overview, so it steps aside while you search. */}
-      {canTrain && !query.trim() && (
+      {canTrain && !cards && !query.trim() && (
         <div className="space-y-3 px-4 pb-3">
           <ContinueCard data={data} />
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:items-start lg:gap-6">
@@ -198,7 +203,8 @@ export function WorkoutsPage() {
               </button>
             </div>
             <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4">
-              <Chip active={unfiltered} onClick={clearAll}>{t.workouts.all}</Chip>
+              {cards && <Chip active={browsing} onClick={() => { clearAll(); setShowList(false); }}>{t.discover.browse}</Chip>}
+              <Chip active={unfiltered && !browsing} onClick={() => { clearAll(); setShowList(true); }}>{t.workouts.all}</Chip>
               <Chip active={favoritesOnly} onClick={() => setFilters({ favoritesOnly: !favoritesOnly })}>★ {t.workouts.favorites}</Chip>
               <Chip active={folderId !== 'all'} onClick={() => setShowFolders(true)}>{folderId === 'all' ? t.workouts.myFolders : activeFolder?.name ?? t.builder.noFolder} ▾</Chip>
             </div>
@@ -216,7 +222,8 @@ export function WorkoutsPage() {
         )}
       </div>
 
-      {/* Full height while filtering, so a short result can still reach the top of the screen. */}
+      {browsing ? <Discover data={data} circuits={circuits} folders={folders} facets={facets} onList={() => { setShowList(true); collection.current?.parentElement?.scrollTo({ top: 0 }); }} /> : (
+      /* Full height while filtering, so a short result can still reach the top of the screen. */
       <div className={`px-4 pt-1 pb-6 ${unfiltered ? '' : 'min-h-full'}`}>
         {circuits.length > 0 && (
           <div className="flex min-h-12 flex-wrap items-center gap-x-2 pb-1">
@@ -249,6 +256,7 @@ export function WorkoutsPage() {
           </ul>
         )}
       </div>
+      )}
 
       {showFilters && (
         <WorkoutFilterSheet options={options} folders={folders} facets={found.map(({ c }) => facets.get(c.id)!)} resultCount={visible.length} onClose={() => setShowFilters(false)} />
