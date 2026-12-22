@@ -3,7 +3,7 @@
 import type { Circuit, Exercise, Journey, ScheduledWorkout, WorkoutSession } from '../types';
 import { workoutRegions } from '../calendar/regions';
 import { dateIn, diffDays, plusDays, weekdayOf } from '../calendar/time';
-import { completed, liveSessions, quickStart, weekStart } from '../history/stats';
+import { completed, isCompleted, liveSessions, quickStart, weekStart } from '../history/stats';
 import { journeyProgress, journeySessions, journeyState, nextInJourney } from '../journey/journey';
 import { fitsMinutes, summarizeCircuit } from '../summary/summary';
 import { isMobilityWorkout } from '../circuit/profile';
@@ -117,7 +117,7 @@ export function suggestToday(i: SuggestInput): Suggestion[] {
     if (state.kind !== 'onTrack' && state.kind !== 'behind' && state.kind !== 'open') continue;
     const next = nextInJourney(j, sessions, liveIds, i.now);
     if (!next) continue;
-    const done = journeySessions(j, sessions).filter((s) => s.startedAt >= weekStart(i.now)).length;
+    const done = journeySessions(j, sessions).filter((s) => s.startedAt >= weekStart(i.now) && isCompleted(s)).length;
     if (state.kind === 'behind') add(30 + Math.min(state.by, 9), next, { kind: 'behind', journey: j.name, by: state.by }, { journeyId: j.id });
     else add(20, next, { kind: 'journey', journey: j.name, done, perWeek: p.weekly }, { journeyId: j.id });
   }

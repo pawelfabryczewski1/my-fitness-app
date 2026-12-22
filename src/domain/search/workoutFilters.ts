@@ -2,6 +2,7 @@
 // worked out from its exercises here, so no workout has to be labelled by hand.
 import { mainItems, workoutCategory, workoutLevel } from '../circuit/profile';
 import { categoryValue } from '../categories';
+import { isCompleted } from '../history/stats';
 import type { CircuitSummary } from '../summary/summary';
 import type { Category, Circuit, Difficulty, Exercise, Folder, Journey, WorkoutSession } from '../types';
 
@@ -53,7 +54,7 @@ export const DURATIONS = [
   { key: '30-45', from: 30, to: 45 }, { key: '45-60', from: 45, to: 60 }, { key: '60+', from: 60, to: Infinity },
 ];
 export const NO_EQUIPMENT = 'none';
-/** 'stopped' = started at least once, but always ended early. */
+/** 'stopped' = started at least once, but always stopped before half of it. */
 export const DONE_STATES = ['completed', 'stopped', 'never'] as const;
 export type DoneState = (typeof DONE_STATES)[number];
 
@@ -105,12 +106,12 @@ export interface FacetContext {
   done: Map<string, { times: number; last?: number }>;
 }
 
-/** Finished sessions per workout. One that was only ever ended early is listed with 0 times. */
+/** Finished sessions per workout. One that was only ever stopped early is listed with 0 times. */
 export function doneByWorkout(sessions: WorkoutSession[]) {
   const m = new Map<string, { times: number; last?: number }>();
   for (const s of sessions) {
     const d = m.get(s.circuitId) ?? { times: 0 };
-    m.set(s.circuitId, s.endedEarly ? d : { times: d.times + 1, last: Math.max(d.last ?? 0, s.startedAt) });
+    m.set(s.circuitId, !isCompleted(s) ? d : { times: d.times + 1, last: Math.max(d.last ?? 0, s.startedAt) });
   }
   return m;
 }

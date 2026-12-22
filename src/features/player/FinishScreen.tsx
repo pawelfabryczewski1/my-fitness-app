@@ -8,11 +8,13 @@ interface Props {
   completed: number;
   skipped: number;
   rounds: number;
+  /** Journey milestones this workout reaches. */
+  reached?: { names: string[]; progress: string };
   onSave: (rpe: number | undefined, notes: string) => void;
   onDiscard: () => void;
 }
 
-export function FinishScreen({ endedEarly, activeMs, completed, skipped, rounds, onSave, onDiscard }: Props) {
+export function FinishScreen({ endedEarly, activeMs, completed, skipped, rounds, reached, onSave, onDiscard }: Props) {
   const [rpe, setRpe] = useState<number | undefined>();
   const [notes, setNotes] = useState('');
   const stat = (label: string, value: string) => (
@@ -24,6 +26,13 @@ export function FinishScreen({ endedEarly, activeMs, completed, skipped, rounds,
   return (
     <div className="pt-safe pb-safe flex h-full flex-col overflow-y-auto px-4">
       <h1 className={`mt-4 text-4xl font-black ${endedEarly ? '' : 'text-done'}`}>{endedEarly ? t.finish.endedEarly : t.finish.title}</h1>
+      {reached && reached.names.length > 0 && (
+        <div role="status" className="mt-4 rounded-2xl border-2 border-done bg-surface p-4">
+          <p className="font-bold text-done"><span aria-hidden>🏅 </span>{t.journeys.milestones.new}</p>
+          {reached.names.map((n) => <p key={n} className="text-xl font-black">{n}</p>)}
+          <p className="mt-1 text-[15px] text-muted">{reached.progress}</p>
+        </div>
+      )}
       <div className="mt-5 grid grid-cols-2 gap-3">
         {stat(t.finish.time, formatClock(activeMs).includes(':') ? formatClock(activeMs) : `0:${formatClock(activeMs).padStart(2, '0')}`)}
         {stat(t.finish.rounds, String(rounds))}

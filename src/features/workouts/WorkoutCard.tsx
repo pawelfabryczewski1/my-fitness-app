@@ -26,6 +26,10 @@ export interface WorkoutCardProps {
   via?: string[];
   /** Added to the player's address, e.g. "journey=…". */
   startQuery?: string;
+  /** Passed on when the card opens, so the workout page can lead back. */
+  openedFrom?: { journey: string };
+  /** Shown instead of Start while a journey keeps it locked. */
+  locked?: string;
   /** Drag handle, where cards can be moved. */
   grip?: ReactNode;
   footer?: ReactNode;
@@ -35,7 +39,7 @@ export interface WorkoutCardProps {
  * The one workout card, as a wide card, a tile or one compact row. The name's link covers the whole card;
  * Start, favourite, menu and drag handle sit above it. Long-press puts the workout on the calendar.
  */
-export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', summary, via = [], startQuery, grip, footer }: WorkoutCardProps) {
+export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', summary, via = [], startQuery, openedFrom, locked, grip, footer }: WorkoutCardProps) {
   // Checked here, so no screen can offer Start or the menu to someone who may only look.
   const canTrain = useCan('training.personal');
   const [menu, setMenu] = useState(false);
@@ -50,7 +54,7 @@ export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', s
   const above = 'relative z-10 flex size-11 shrink-0 items-center justify-center rounded-xl text-2xl';
 
   const play = `/circuits/${c.id}/play${startQuery ? `?${startQuery}` : ''}`;
-  const link = (clamp: string) => <Link to={`/circuits/${c.id}`} {...longPress} className={`${clamp} select-none [-webkit-touch-callout:none] after:absolute after:inset-0 after:rounded-2xl`}>{name}</Link>;
+  const link = (clamp: string) => <Link to={`/circuits/${c.id}`} state={openedFrom} {...longPress} className={`${clamp} select-none [-webkit-touch-callout:none] after:absolute after:inset-0 after:rounded-2xl`}>{name}</Link>;
   const title = (
     <h3 className={`min-w-0 flex-1 font-bold leading-tight ${grid ? 'min-h-[2.5em] px-2 text-[17px]' : 'py-1 text-xl'}`}>
       {link('line-clamp-2 break-words')}
@@ -62,6 +66,7 @@ export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', s
   );
   const more = canTrain && <button onClick={() => setMenu(true)} aria-haspopup="dialog" aria-label={`${t.builder.actions}: ${name}`} className={`${above} text-muted`}>⋯</button>;
   const start = c.isDraft ? <span className="flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-ready/20 px-3 font-semibold text-ready">{t.builder.draft}</span>
+    : locked && canTrain ? <span className="flex min-h-12 shrink-0 items-center gap-1.5 rounded-xl bg-surface-2 px-3 font-semibold text-muted"><span aria-hidden>🔒</span>{locked}</span>
     : canTrain && s.exerciseCount > 0 && (
       <Link to={play} aria-label={`${t.calendar.startWorkout}: ${name}`}
         className="relative z-10 flex min-h-12 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-done px-4 font-bold text-on-done"><span aria-hidden>▶</span>{t.player.start}</Link>

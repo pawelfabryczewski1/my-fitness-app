@@ -6,7 +6,7 @@ import { categoryKey } from '../domain/categories';
 import { duplicateExercise, newMediaAsset, uploadedAssetId, withUpload, withoutUploads } from '../domain/exercise/custom';
 import { duplicateCircuit } from '../domain/circuit/factory';
 import { slugify } from './seed/exercises/build';
-import type { Journey, JourneyStatus } from '../domain/types';
+import type { Journey, JourneyMilestone, JourneyStatus } from '../domain/types';
 import { createJourney, duplicateJourney, addDays, daysBetween, type JourneyTemplate } from '../domain/journey/journey';
 import { TEMPLATES, circuitFromTemplate } from '../domain/templates/templates';
 import { dayKey } from '../domain/history/stats';
@@ -228,13 +228,40 @@ export const journeysRepo = {
     if (!j) return;
     const perWeek = { ...j.perWeek };
     delete perWeek[circuitId];
-    await touch(id, { workoutIds: j.workoutIds.filter((c) => c !== circuitId), perWeek });
+    await touch(id, { workoutIds: j.workoutIds.filter((c) => c !== circuitId), perWeek, optionalIds: j.optionalIds?.filter((c) => c !== circuitId), skips: j.skips?.filter((x) => x.workoutId !== circuitId) });
   },
   async reorder(id: string, workoutIds: string[]) { await touch(id, { workoutIds }); },
   async setPerWeek(id: string, circuitId: string, n: number) {
     const j = await db.journeys.get(id);
     if (j) await touch(id, { perWeek: { ...j.perWeek, [circuitId]: Math.max(0, Math.min(7, n)) } });
   },
+  /** Optional workouts keep their sessions but no longer count towards the plan. */
+  async setOptional(id: string, circuitId: string, on: boolean) {
+    const j = await db.journeys.get(id);
+    if (!j) return;
+    const rest = (j.optionalIds ?? []).filter((c) => c !== circuitId);
+    // Planned 0 times a week is optional too, so making it count again needs at least one.
+    const perWeek = !on && j.perWeek?.[circuitId] === 0 ? { ...j.perWeek, [circuitId]: 1 } : j.perWeek;
+    await touch(id, { optionalIds: on ? [...rest, circuitId] : rest, perWeek });
+  },
+  /** Leaves out one session of a workout, also on today's calendar. */
+  async skipOnce(id: string, circuitId: string, now = Date.now()) {
+    const j = await db.journeys.get(id);
+    if (!j) return;
+    await touch(id, { skips: [...(j.skips ?? []), { workoutId: circuitId, at: now }] });
+    const today = dayKey(now);
+    const entry = (await db.schedule.where('journeyId').equals(id).toArray()).find((e) => !e.deletedAt && e.workoutId === circuitId && e.date === today && e.status === 'planned');
+    if (entry) await scheduleRepo.setStatus(entry.id, 'skipped');
+  },
+  async undoSkip(id: string, circuitId: string) {
+    const j = await db.journeys.get(id);
+    const last = j?.skips?.filter((x) => x.workoutId === circuitId).at(-1);
+    if (!j || !last) return;
+    await touch(id, { skips: j.skips!.filter((x) => x !== last) });
+    const entry = (await db.schedule.where('journeyId').equals(id).toArray()).find((e) => !e.deletedAt && e.workoutId === circuitId && e.date === dayKey(last.at) && e.status === 'skipped');
+    if (entry) await scheduleRepo.setStatus(entry.id, 'planned');
+  },
+  async setMilestones(id: string, milestones: JourneyMilestone[]) { await touch(id, { milestones }); },
   /** For "Add to journey" on a workout card. */
   async toggleWorkout(id: string, circuitId: string) {
     const j = await db.journeys.get(id);

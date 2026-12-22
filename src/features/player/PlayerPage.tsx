@@ -4,15 +4,17 @@ import { ulid } from 'ulid';
 import { unlockAudio } from '../../cues/audio';
 import { unlockSpeech } from '../../cues/speech';
 import { useWakeLock } from '../../cues/useWakeLock';
-import { useCircuit, useEquipment, useExerciseMap, useJourney, useSettings } from '../../data/hooks';
+import { useCircuit, useCircuits, useEquipment, useExerciseMap, useJourney, useSessions, useSettings } from '../../data/hooks';
 import { journeysRepo, sessionsRepo } from '../../data/repositories';
 import * as clock from '../../domain/clock/playerClock';
 import type { PlayerEvent, PlayerState } from '../../domain/clock/playerClock';
 import { summarizeCircuit } from '../../domain/summary/summary';
 import { buildTimeline } from '../../domain/timeline/buildTimeline';
 import type { SetLog, WorkoutSession } from '../../domain/types';
+import { journeyProgress, liveWorkoutIds, newMilestones } from '../../domain/journey/journey';
 import { ConfirmDialog } from '../../ui/Sheet';
 import { cueCountdown, cueFinish, cuePhaseStart } from './cueDirector';
+import { milestoneName } from '../journeys/Milestones';
 import { FinishScreen } from './FinishScreen';
 import { PlayerScreen } from './PlayerScreen';
 import { PreStart } from './PreStart';
@@ -29,6 +31,8 @@ export function PlayerPage() {
   // Started from the calendar: this entry is the one marked done.
   const scheduleId = params.get('schedule') ?? undefined;
   const journey = useJourney(journeyId);
+  const sessions = useSessions();
+  const circuits = useCircuits();
   // Started from Today: go back there. Otherwise back to where the workout came from.
   /** The home screen it was started from, to return to. */
   const from = params.get('from');
@@ -157,6 +161,14 @@ export function PlayerPage() {
     cuePhaseStart(timeline, 0, exMap, settings);
   };
 
+  /** Milestones the finished workout brings, shown before it is saved. */
+  const reachedNow = (s: WorkoutSession) => {
+    if (!journey || journey.deletedAt || !sessions || !circuits) return undefined;
+    const live = liveWorkoutIds(circuits);
+    const p = journeyProgress(journey, [...sessions, s], s.endedAt, live);
+    return { names: newMilestones(journey, sessions, s, live).map(milestoneName), progress: t.journeys.milestones.journey(journey.name, t.journeys.progress(p.done, p.planned)) };
+  };
+
   if (!state) {
     return <PreStart circuit={circuit} summary={summary} exMap={exMap} eqByKey={eqByKey} settings={settings} onStart={start}
       journeyName={journey && !journey.deletedAt ? journey.name : undefined}
@@ -176,16 +188,18 @@ export function PlayerPage() {
     const lastDone = [...workPhases].reverse().find((p) => state.results[p.index]?.status === 'completed');
     const amrapRounds = Object.values(state.results).reduce((a, r) => a + (r.amrapRounds ?? 0), 0);
     const endedEarly = completed < workPhases.length;
+    const finished = (n: number, rpe?: number, notes?: string): WorkoutSession => ({
+      id: ulid(), circuitId: active.id, journeyId: journey && !journey.deletedAt ? journey.id : undefined, circuitSnapshot: active, startedAt: state.startedAt, endedAt: state.finishedAt ?? n,
+      activeDurationMs: clock.activeMs(state, n), endedEarly, sets, rpe, notes, createdAt: n, updatedAt: n,
+    });
     return (
       <FinishScreen endedEarly={endedEarly} activeMs={clock.activeMs(state, now)} completed={completed} skipped={sets.length - completed}
         rounds={amrapRounds || (lastDone ? lastDone.round : 0)}
+        reached={reachedNow(finished(now))}
         onDiscard={() => { localStorage.removeItem(SAVE_KEY); navigate(exitTo); }}
         onSave={async (rpe, notes) => {
           const n = Date.now();
-          const session: WorkoutSession = {
-            id: ulid(), circuitId: active.id, journeyId: journey && !journey.deletedAt ? journey.id : undefined, circuitSnapshot: active, startedAt: state.startedAt, endedAt: state.finishedAt ?? n,
-            activeDurationMs: clock.activeMs(state, n), endedEarly, sets, rpe, notes: notes.trim() || undefined, createdAt: n, updatedAt: n,
-          };
+          const session = finished(n, rpe, notes.trim() || undefined);
           // First workout of a journey that was waiting: start it now.
           if (session.journeyId && journey?.status === 'paused') await journeysRepo.setStatus(journey.id, 'active');
           await sessionsRepo.save(session, scheduleId);
