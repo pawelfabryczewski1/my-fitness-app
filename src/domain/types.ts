@@ -312,6 +312,8 @@ export interface Settings {
   voice: boolean;
   vibration: boolean; // Android only, iPhone has no web vibration
   countdownBeeps: 0 | 3 | 5;
+  /** Seconds to get ready between two exercises that have no rest between them. Missing = 5, 0 = off. */
+  transitionSec?: 0 | 5 | 10;
   voiceName?: string;
   /** 'mix' = mix with music (silent switch mutes); 'loud' = play even on silent. Missing = 'mix'. */
   cueAudioMode?: 'mix' | 'loud';

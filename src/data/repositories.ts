@@ -173,10 +173,11 @@ export const settingsRepo = {
 };
 
 export const sessionsRepo = {
-  /** Saves a finished workout and marks its calendar entry done (scheduleId = started from the calendar). */
+  /** Saves a finished workout once (a second save of the same one changes nothing) and marks its calendar entry done (scheduleId = started from the calendar). */
   async save(s: WorkoutSession, scheduleId?: string) {
     await db.transaction('rw', db.sessions, db.exercises, async () => {
-      await db.sessions.put(s);
+      if (await db.sessions.get(s.id)) return;
+      await db.sessions.add(s);
       const used = [...new Set(s.sets.filter((x) => x.status === 'completed').map((x) => x.exerciseId))];
       for (const id of used) await db.exercises.update(id, { lastUsedAt: s.endedAt });
     });

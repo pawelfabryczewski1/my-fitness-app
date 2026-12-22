@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { MediaPreferencePicker } from '../media/MediaPreferenceSettings';
 import type { Circuit, Equipment, Exercise, Settings } from '../../domain/types';
 import { formatDuration, type CircuitSummary } from '../../domain/summary/summary';
-import { canVibrate } from '../../cues/vibration';
 import { settingsRepo } from '../../data/repositories';
 import { EquipmentIcon } from '../../ui/EquipmentIcon';
 import { WorkoutFacts } from '../workouts/WorkoutMeta';
+import { CueToggles, TransitionPicker } from './CueToggles';
 import { t } from '../../i18n/en';
 
 interface Props {
@@ -19,16 +19,6 @@ interface Props {
   journeyName?: string;
   /** Name of the home screen Back returns to. */
   backLabel?: string;
-}
-
-function Toggle({ label, on, onChange, note }: { label: string; on: boolean; onChange: (v: boolean) => void; note?: string }) {
-  return (
-    <button onClick={() => onChange(!on)} aria-pressed={on}
-      className={`flex min-h-14 flex-1 flex-col items-center justify-center rounded-2xl px-2 font-semibold ${on ? 'bg-accent text-on-accent' : 'bg-surface-2 text-muted'}`}>
-      {label}
-      {note && <span className="text-[11px] font-normal">{note}</span>}
-    </button>
-  );
 }
 
 export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, onBack, journeyName, backLabel }: Props) {
@@ -102,11 +92,11 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
             <span className="text-muted transition-transform group-open:rotate-90" aria-hidden>›</span>
           </summary>
           <div className="space-y-3 px-3 pb-3">
-            <div className="flex gap-2">
-              <Toggle label={t.player.soundOn} on={settings.sound} onChange={(v) => settingsRepo.update({ sound: v })} />
-              <Toggle label={t.player.voiceOn} on={settings.voice} onChange={(v) => settingsRepo.update({ voice: v })} />
-              <Toggle label={t.player.vibrationOn} on={settings.vibration && canVibrate()} onChange={(v) => settingsRepo.update({ vibration: v })}
-                note={canVibrate() ? undefined : t.player.vibrationIphone} />
+            <CueToggles settings={settings} />
+            <div>
+              <div className="mb-1 text-sm font-semibold">{t.settings.transition}</div>
+              <TransitionPicker settings={settings} />
+              <p className="mt-1 text-sm text-muted">{t.settings.transitionHelp}</p>
             </div>
             {picture !== 'none' && <MediaPreferencePicker settings={settings} compact />}
             <div className="grid grid-cols-3 gap-1 rounded-xl bg-bg p-1">

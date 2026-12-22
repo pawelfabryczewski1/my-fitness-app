@@ -77,6 +77,8 @@ export const scheduleRepo = {
   async linkSession(s: WorkoutSession, scheduleId?: string): Promise<ScheduledWorkout | undefined> {
     const cs = await calendarSettings();
     const all = await db.schedule.toArray();
+    const linked = all.find((e) => e.completedSessionId === s.id);
+    if (linked) return linked;
     const picked = scheduleId ? all.find((e) => e.id === scheduleId && !e.deletedAt) : undefined;
     const e = picked ?? matchSession(all, s, cs.timeZone);
     if (!e) return;

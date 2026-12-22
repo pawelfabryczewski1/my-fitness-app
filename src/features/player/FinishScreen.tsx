@@ -1,58 +1,135 @@
 import { useState } from 'react';
 import { formatClock } from './RingClock';
+import { ConfirmDialog } from '../../ui/Sheet';
+import { formatBest, formatGain, type ExerciseHistory } from '../../domain/history/records';
 import { t } from '../../i18n/en';
 
 interface Props {
-  endedEarly: boolean;
+  /** Enough was done for it to count as the whole workout. */
+  complete: boolean;
   activeMs: number;
-  completed: number;
-  skipped: number;
+  exercises: { done: number; skipped: number };
+  sets: { done: number; total: number };
   rounds: number;
-  /** Journey milestones this workout reaches. */
-  reached?: { names: string[]; progress: string };
-  onSave: (rpe: number | undefined, notes: string) => void;
+  records: ExerciseHistory[];
+  exerciseName: (id: string) => string;
+  /** The journey it was started from. */
+  journey?: { name: string; before: number; progress: string; milestones: string[] };
+  saved: boolean;
+  onSave: (rpe: number | undefined, notes: string) => Promise<void>;
   onDiscard: () => void;
+  onRepeat: () => void;
+  onHome: () => void;
+  /** The screen it was started from, when that is not a home screen. */
+  origin?: { label: string; open: () => void };
 }
 
-export function FinishScreen({ endedEarly, activeMs, completed, skipped, rounds, reached, onSave, onDiscard }: Props) {
+const clockText = (ms: number) => (formatClock(ms).includes(':') ? formatClock(ms) : `0:${formatClock(ms).padStart(2, '0')}`);
+
+export function FinishScreen({ complete, activeMs, exercises, sets, rounds, records, exerciseName, journey, saved, onSave, onDiscard, onRepeat, onHome, origin }: Props) {
   const [rpe, setRpe] = useState<number | undefined>();
   const [notes, setNotes] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
+  const nothing = sets.done === 0;
   const stat = (label: string, value: string) => (
     <div className="rounded-2xl bg-surface p-3 text-center">
       <div className="text-3xl font-black tabular-nums">{value}</div>
       <div className="text-sm text-muted">{label}</div>
     </div>
   );
+  const save = async () => {
+    if (busy) return;
+    setBusy(true);
+    setFailed(false);
+    try { await onSave(rpe, notes); } catch { setFailed(true); }
+    setBusy(false);
+  };
+  const again = <button onClick={onRepeat} className="min-h-14 flex-1 rounded-2xl bg-surface-2 px-3 text-[17px] font-semibold">↻ {t.finish.again}</button>;
   return (
-    <div className="pt-safe pb-safe flex h-full flex-col overflow-y-auto px-4">
-      <h1 className={`mt-4 text-4xl font-black ${endedEarly ? '' : 'text-done'}`}>{endedEarly ? t.finish.endedEarly : t.finish.title}</h1>
-      {reached && reached.names.length > 0 && (
-        <div role="status" className="mt-4 rounded-2xl border-2 border-done bg-surface p-4">
-          <p className="font-bold text-done"><span aria-hidden>🏅 </span>{t.journeys.milestones.new}</p>
-          {reached.names.map((n) => <p key={n} className="text-xl font-black">{n}</p>)}
-          <p className="mt-1 text-[15px] text-muted">{reached.progress}</p>
+    <div className="flex h-full flex-col">
+      <div className="pt-safe min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+        <div className="mx-auto w-full max-w-2xl">
+          <h1 className={`mt-4 text-4xl font-black ${complete ? 'text-done' : ''}`}>{complete ? t.finish.title : t.finish.endedEarly}</h1>
+          {saved && <p role="status" className="mt-2 text-lg font-semibold text-done">✓ {t.finish.savedTitle}</p>}
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {stat(t.finish.time, clockText(activeMs))}
+            {stat(t.finish.rounds, String(rounds))}
+            {stat(t.finish.completed, String(exercises.done))}
+            {stat(t.finish.skipped, String(exercises.skipped))}
+          </div>
+          <p className="mt-2 text-center text-[15px] text-muted">{t.finish.sets(sets.done, sets.total)}</p>
+          {journey && !nothing && (
+            <section className={`mt-4 rounded-2xl bg-surface p-4 ${journey.milestones.length ? 'border-2 border-done' : ''}`}>
+              {journey.milestones.length > 0 && (
+                <div role="status" className="mb-3">
+                  <p className="font-bold text-done"><span aria-hidden>🏅 </span>{t.journeys.milestones.new}</p>
+                  {journey.milestones.map((n) => <p key={n} className="text-xl font-black">{n}</p>)}
+                </div>
+              )}
+              <h2 className="text-sm font-semibold text-muted">{saved && complete ? t.finish.journeySaved : t.finish.journey}</h2>
+              <p className="font-semibold">{journey.name}</p>
+              <p className="text-[15px] text-muted">{complete ? t.finish.journeyChange(journey.before, journey.progress) : t.finish.journeyHalf}</p>
+            </section>
+          )}
+          {records.length > 0 && (
+            <section className="mt-4 rounded-2xl bg-surface p-4">
+              <h2 className="font-bold text-done"><span aria-hidden>🏆 </span>{t.finish.records(records.length)}</h2>
+              <ul className="mt-1 divide-y divide-line">
+                {records.map((h) => (
+                  <li key={h.exerciseId} className="flex items-center gap-3 py-2">
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold">{exerciseName(h.exerciseId)}</span>
+                      <span className="block text-sm text-muted">{t.finish.recordBefore(formatBest(h.kind, h.previous!))}</span>
+                    </span>
+                    <span className="shrink-0 text-right">
+                      <span className="block font-bold tabular-nums">{formatBest(h.kind, h.record)}</span>
+                      <span className="block text-sm font-semibold text-done tabular-nums">{formatGain(h)}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {nothing && <p className="mt-4 rounded-2xl bg-surface p-4 text-[17px]">{t.finish.nothing}</p>}
+          {!saved && !nothing && (
+            <>
+              <h2 className="mt-6 mb-2 font-semibold">{t.finish.rpe}</h2>
+              <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
+                {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+                  <button key={n} onClick={() => setRpe(rpe === n ? undefined : n)} aria-pressed={rpe === n}
+                    className={`min-h-14 rounded-xl text-xl font-bold ${rpe === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n}</button>
+                ))}
+              </div>
+              <h2 className="mt-6 mb-2 font-semibold">{t.finish.notes}</h2>
+              <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t.finish.notesPlaceholder} aria-label={t.finish.notes} rows={3}
+                className="w-full rounded-2xl border border-line bg-surface p-3 text-[17px] placeholder:text-muted" />
+            </>
+          )}
         </div>
-      )}
-      <div className="mt-5 grid grid-cols-2 gap-3">
-        {stat(t.finish.time, formatClock(activeMs).includes(':') ? formatClock(activeMs) : `0:${formatClock(activeMs).padStart(2, '0')}`)}
-        {stat(t.finish.rounds, String(rounds))}
-        {stat(t.finish.completed, String(completed))}
-        {stat(t.finish.skipped, String(skipped))}
       </div>
-      <h2 className="mt-6 mb-2 font-semibold">{t.finish.rpe}</h2>
-      <div className="grid grid-cols-5 gap-2">
-        {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
-          <button key={n} onClick={() => setRpe(rpe === n ? undefined : n)} aria-pressed={rpe === n}
-            className={`min-h-14 rounded-xl text-xl font-bold ${rpe === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n}</button>
-        ))}
+      <div className="pb-safe border-t border-line px-4 pt-3">
+        <div className="mx-auto w-full max-w-2xl space-y-2">
+          {failed && <p role="alert" className="font-semibold text-danger">{t.finish.saveFailed}</p>}
+          {saved || nothing ? (
+            <>
+              <button onClick={onHome} className="min-h-16 w-full rounded-3xl bg-accent text-2xl font-black text-on-accent">{t.finish.home}</button>
+              <div className="flex gap-2">
+                {again}
+                {origin && <button onClick={origin.open} className="min-h-14 flex-1 rounded-2xl bg-surface-2 px-3 text-[17px] font-semibold">{origin.label}</button>}
+              </div>
+            </>
+          ) : (
+            <>
+              <button onClick={() => void save()} disabled={busy} className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-on-done disabled:opacity-60">{t.finish.save}</button>
+              <button onClick={() => setConfirmDiscard(true)} disabled={busy} className="min-h-12 w-full text-muted">{t.finish.discard}</button>
+            </>
+          )}
+        </div>
       </div>
-      <h2 className="mt-6 mb-2 font-semibold">{t.finish.notes}</h2>
-      <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t.finish.notesPlaceholder} rows={3}
-        className="w-full rounded-2xl border border-line bg-surface p-3 text-[17px] placeholder:text-muted" />
-      <div className="mt-auto space-y-2 pt-6">
-        <button onClick={() => onSave(rpe, notes)} className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-on-done">{t.finish.save}</button>
-        <button onClick={onDiscard} className="min-h-12 w-full text-muted">{t.finish.discard}</button>
-      </div>
+      {confirmDiscard && <ConfirmDialog title={t.finish.discardConfirm} body={t.finish.discardBody} confirmLabel={t.finish.discard}
+        onCancel={() => setConfirmDiscard(false)} onConfirm={onDiscard} />}
     </div>
   );
 }
