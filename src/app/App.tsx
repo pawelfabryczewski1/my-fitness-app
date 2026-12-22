@@ -10,6 +10,7 @@ import { HistoryPage } from '../features/history/HistoryPage';
 import { HistoryDetailPage } from '../features/history/HistoryDetailPage';
 import { JourneysPage } from '../features/journeys/JourneysPage';
 import { JourneyDetailPage } from '../features/journeys/JourneyDetailPage';
+import { GuidedPreviewPage } from '../features/journeys/guided/GuidedPage';
 import { JourneyEditorPage } from '../features/journeys/JourneyEditorPage';
 import { lazy, Suspense, useEffect } from 'react';
 import { launchHandle } from './launch/prefs';
@@ -40,6 +41,8 @@ const InvitationsPage = lazy(() => import('../features/admin/InvitationsPage').t
 const AuditPage = lazy(() => import('../features/admin/AuditPage').then((m) => ({ default: m.AuditPage })));
 const AccessSettingsPage = lazy(() => import('../features/admin/AccessSettingsPage').then((m) => ({ default: m.AccessSettingsPage })));
 const MediaLibraryPage = lazy(() => import('../features/media/MediaLibraryPage').then((m) => ({ default: m.MediaLibraryPage })));
+const JourneyDefsPage = lazy(() => import('../features/journeys/admin/JourneyDefsPage').then((m) => ({ default: m.JourneyDefsPage })));
+const JourneyDefEditor = lazy(() => import('../features/journeys/admin/JourneyDefEditor').then((m) => ({ default: m.JourneyDefEditor })));
 const StatsPage = lazy(() => import('../features/stats/StatsPage').then((m) => ({ default: m.StatsPage })));
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
@@ -78,6 +81,7 @@ function AppShell() {
           <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/journeys" element={<JourneysPage />} />
           <Route path="/journeys/new" element={<JourneyEditorPage />} />
+          <Route path="/journeys/guided/:defId" element={<GuidedPreviewPage />} />
           <Route path="/journeys/:id" element={<JourneyDetailPage />} />
           <Route path="/journeys/:id/edit" element={<JourneyEditorPage />} />
           <Route path="/library" element={<LibraryPage />} />
@@ -86,6 +90,8 @@ function AppShell() {
           <Route path="/library/:id/edit" element={<ExerciseEditorPage />} />
           <Route path="/library/:id/explainer" element={<ExplainerEditorPage mode="mine" />} />
           <Route path="/admin/explainers/:id" element={<ExplainerEditorPage mode="admin" />} />
+          <Route path="/admin/journeys" element={<JourneyDefsPage />} />
+          <Route path="/admin/journeys/:id" element={<JourneyDefEditor />} />
           <Route path="/admin/media" element={<Suspense><MediaLibraryPage /></Suspense>} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/history/:id" element={<HistoryDetailPage />} />

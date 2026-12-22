@@ -1,3 +1,5 @@
+import { loadJourney } from './guidedRepo';
+import { evaluate, isGuided, remainingWorkouts } from '../domain/journey/engine/engine';
 import { db } from './db';
 import type { CalendarSettings, JourneyPlan, ScheduledWorkout, ScheduleStatus, WorkoutSession } from '../domain/types';
 import {
@@ -91,13 +93,14 @@ export const scheduleRepo = {
   },
   /** "Plan this journey": replaces the journey's open future entries with a fresh layout. */
   async planJourney(journeyId: string, plan: JourneyPlan) {
-    const j = await db.journeys.get(journeyId);
+    const j = await loadJourney(journeyId);
     if (!j) return [];
     const cs = await calendarSettings();
     const liveIds = new Set((await db.circuits.toArray()).filter((c) => !c.deletedAt && !c.isDraft).map((c) => c.id));
     const minutes = new Map<string, number>();
     for (const id of j.workoutIds) if (liveIds.has(id)) minutes.set(id, await workoutMinutes(id));
-    const rows = planJourney({ journey: j, plan, durationOf: (id) => minutes.get(id) ?? 30, liveIds, timeZone: cs.timeZone, reminderOffsets: cs.defaultReminders, isRest: (d) => isMarkedRest(d, cs) });
+    const sequence = isGuided(j) ? remainingWorkouts(evaluate(j, await db.sessions.where('journeyId').equals(j.id).toArray()), plan.daysPerWeek, plan.weeks) : undefined;
+    const rows = planJourney({ journey: j, plan, sequence, durationOf: (id) => minutes.get(id) ?? 30, liveIds, timeZone: cs.timeZone, reminderOffsets: cs.defaultReminders, isRest: (d) => isMarkedRest(d, cs) });
     const now = Date.now();
     await db.transaction('rw', [db.schedule, db.journeys], async () => {
       const old = live(await db.schedule.where('journeyId').equals(journeyId).toArray()).filter((e) => e.status === 'planned' && e.date >= plan.startDate);

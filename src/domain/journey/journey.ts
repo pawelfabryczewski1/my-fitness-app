@@ -2,6 +2,7 @@ import { ulid } from 'ulid';
 import type { Circuit, Difficulty, Exercise, Journey, JourneyColor, JourneyGoal, JourneyMilestone, WorkoutSession } from '../types';
 import { dayKey, isCompleted, weekStart, weekStreak } from '../history/stats';
 import { LEVELS, workoutLevel } from '../circuit/profile';
+import { changes, evaluate, isGuided, type GuidedJourney } from './engine/engine';
 
 export const GOALS: JourneyGoal[] = ['strength', 'fatLoss', 'endurance', 'mobility', 'skill', 'custom'];
 export const COLORS: JourneyColor[] = ['accent', 'rest', 'ready', 'done', 'danger', 'muted'];
@@ -70,6 +71,8 @@ export interface JourneyProgress {
   extra: number;
   skipped: number;
   pct?: number; // 0..1
+  /** Guided journeys: every challenge is done. */
+  complete?: boolean;
   day: number; // 1-based day of the journey (0 = not started)
   totalDays?: number;
   streak: number; // weeks in a row with a journey session
@@ -96,6 +99,7 @@ export function journeySessions(j: Journey, sessions: WorkoutSession[]) {
 export function journeyProgress(j: Journey, sessions: WorkoutSession[], now = Date.now(), liveIds?: Set<string>): JourneyProgress {
   const all = journeySessions(j, sessions);
   const mine = all.filter(isCompleted);
+  if (isGuided(j)) return guidedProgress(j, sessions, all, mine, now);
   const ids = j.workoutIds.filter((id) => !liveIds || liveIds.has(id));
   const weeks = durationWeeks(j);
   const times = new Map<string, number>();
@@ -124,8 +128,7 @@ export function journeyProgress(j: Journey, sessions: WorkoutSession[], now = Da
   const removed = mine.filter((s) => !workouts.has(s.circuitId)).length;
   const planned = weeks ? [...workouts.values()].reduce((a, w) => a + (w.goal ?? 0), 0) + removed : undefined;
   const td = totalDays(j);
-  const elapsed = daysBetween(j.startDate, dayKey(now)) + 1;
-  const day = elapsed < 1 ? 0 : td ? Math.min(elapsed, td) : elapsed;
+  const day = dayOf(j, now);
   const weekAgo = now - 7 * DAY;
   return {
     done: timeline.length,
@@ -142,6 +145,28 @@ export function journeyProgress(j: Journey, sessions: WorkoutSession[], now = Da
     lastActivity: all[0]?.startedAt,
     workouts,
     timeline,
+  };
+}
+
+const dayOf = (j: Journey, now: number) => {
+  const td = totalDays(j);
+  const elapsed = daysBetween(j.startDate, dayKey(now)) + 1;
+  return elapsed < 1 ? 0 : td ? Math.min(elapsed, td) : elapsed;
+};
+
+/** The same summary for a guided journey; every rule comes from the engine. */
+function guidedProgress(j: GuidedJourney, sessions: WorkoutSession[], all: WorkoutSession[], mine: WorkoutSession[], now: number): JourneyProgress {
+  const s = evaluate(j, sessions, now);
+  const steps = s.challenges.flatMap((c) => c.steps);
+  const workouts = new Map(j.workoutIds.map((id): [string, WorkoutStanding] => {
+    const here = steps.filter((x) => x.workoutId === id);
+    return [id, { done: mine.filter((x) => x.circuitId === id).length, skipped: 0, optional: here.every((x) => x.def.optional), locked: here.every((x) => x.status === 'locked') }];
+  }));
+  const day = dayOf(j, now);
+  return {
+    done: mine.length, extra: 0, skipped: 0, pct: s.pct, complete: s.complete, day, totalDays: totalDays(j), streak: weekStreak(mine, now),
+    thisWeek: mine.filter((x) => x.startedAt > now - 7 * DAY).length, weekly: j.run.def.perWeek, frequency: mine.length / Math.max(1, day / 7),
+    lastActivity: all[0]?.startedAt, workouts, timeline: [...mine].reverse().map((x) => x.endedAt),
   };
 }
 
@@ -165,7 +190,11 @@ export interface MilestoneState {
 }
 
 /** Milestones in the order you will meet them; the ones ticked by hand come last. Quarters need an end date. */
-export function journeyMilestones(j: Journey, p: JourneyProgress): MilestoneState[] {
+export function journeyMilestones(j: Journey, p: JourneyProgress, sessions: WorkoutSession[] = []): MilestoneState[] {
+  // Its own targets and stages, not a share of the workouts.
+  if (isGuided(j)) {
+    return evaluate(j, sessions).challenges.flatMap((c): MilestoneState[] => [...c.milestones.map((m) => ({ key: m.def.id, kind: 'own' as const, own: { id: m.def.id, name: m.def.name }, at: m.at })), { key: c.def.id, kind: 'own', own: { id: c.def.id, name: c.def.name }, at: c.doneAt }]);
+  }
   const at = (n: number) => p.timeline[n - 1];
   const auto = (key: string, kind: MilestoneState['kind'], need: number, more: Partial<MilestoneState> = {}): MilestoneState => ({ key, kind, need, at: at(need), ...more });
   const total = p.planned ?? 0;
@@ -179,6 +208,11 @@ export function journeyMilestones(j: Journey, p: JourneyProgress): MilestoneStat
 
 /** What finishing `s` has just reached. */
 export function newMilestones(j: Journey, sessions: WorkoutSession[], s: WorkoutSession, liveIds: Set<string>): MilestoneState[] {
+  if (isGuided(j)) {
+    const rest = sessions.filter((x) => x.id !== s.id);
+    return changes(evaluate(j, rest, s.endedAt), evaluate(j, [...rest, s], s.endedAt)).flatMap((e): MilestoneState[] =>
+      (e.kind === 'journey' ? [{ key: 'finish', kind: 'finish', at: s.endedAt }] : e.kind === 'unlocked' ? [] : [{ key: e.id, kind: 'own', own: { id: e.id, name: e.name }, at: s.endedAt }]));
+  }
   const states = (list: WorkoutSession[]) => journeyMilestones(j, journeyProgress(j, list, s.endedAt, liveIds));
   const before = new Set(states(sessions.filter((x) => x.id !== s.id)).filter((m) => m.at).map((m) => m.key));
   return states([...sessions.filter((x) => x.id !== s.id), s]).filter((m) => m.at && !before.has(m.key));
@@ -197,7 +231,8 @@ export function journeyState(j: Journey, p: JourneyProgress, now = Date.now()): 
   if (j.status === 'paused') return { kind: p.done ? 'paused' : 'notStarted' };
   if (j.status !== 'active') return { kind: j.status };
   if (p.day < 1) return { kind: 'upcoming' };
-  if (p.planned && p.done >= p.planned) return { kind: 'finished' };
+  if (p.complete || (p.planned && p.done >= p.planned)) return { kind: 'finished' };
+  if (isGuided(j)) return { kind: 'open' }; // moves on by its own rules, so there is no pace to fall behind
   const elapsed = daysBetween(j.startDate, dayKey(now));
   if (p.totalDays && elapsed >= p.totalDays) return { kind: 'ended' };
   if (!p.weekly) return { kind: 'open' };
@@ -212,6 +247,10 @@ export function journeyState(j: Journey, p: JourneyProgress, now = Date.now()): 
  */
 export function nextInJourney(j: Journey, sessions: WorkoutSession[], liveIds: Set<string>, now = Date.now()): string | undefined {
   const from = weekStart(now);
+  if (isGuided(j)) {
+    const week = journeySessions(j, sessions).filter((s) => s.startedAt >= from && isCompleted(s)).length;
+    return week < j.run.def.perWeek ? evaluate(j, sessions, now).workout?.workoutId : undefined;
+  }
   const p = journeyProgress(j, sessions, now, liveIds);
   const mine = journeySessions(j, sessions).filter((s) => s.startedAt >= from && isCompleted(s));
   const thisWeek = (id: string) => mine.filter((s) => s.circuitId === id).length + (j.skips ?? []).filter((x) => x.workoutId === id && x.at >= from).length;

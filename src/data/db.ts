@@ -2,6 +2,7 @@ import Dexie, { type EntityTable } from 'dexie';
 import type { Category, Circuit, Equipment, Exercise, ExplainerEdit, ExplainerSuggestion, Folder, Journey, MediaAsset, ScheduledWorkout, Settings, WorkoutSession } from '../domain/types';
 import { fromLegacy } from '../domain/explainer/explainer';
 import type { ExerciseMediaLink } from '../domain/media/exerciseMedia';
+import type { Assessment, JourneyDefinition } from '../domain/journey/engine/types';
 
 export class FitnessDB extends Dexie {
   exercises!: EntityTable<Exercise, 'id'>;
@@ -17,6 +18,8 @@ export class FitnessDB extends Dexie {
   explainerSuggestions!: EntityTable<ExplainerSuggestion, 'id'>;
   schedule!: EntityTable<ScheduledWorkout, 'id'>;
   exerciseMedia!: EntityTable<ExerciseMediaLink, 'id'>;
+  journeyDefs!: EntityTable<JourneyDefinition, 'id'>;
+  assessments!: EntityTable<Assessment, 'id'>;
 
   constructor(name = 'my-fitness-app') {
     super(name);
@@ -55,6 +58,12 @@ export class FitnessDB extends Dexie {
     // One new table; exercise records, workouts and history are untouched.
     this.version(5).stores({
       exerciseMedia: 'id, updatedAt',
+    });
+    // v6 (guided journeys): shared definitions made or changed here, and test results. Two new tables;
+    // existing journeys, workouts and history are untouched.
+    this.version(6).stores({
+      journeyDefs: 'id, updatedAt',
+      assessments: 'id, journeyId, testId, at',
     });
   }
 }

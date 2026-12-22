@@ -88,6 +88,7 @@ export function AdminSection({ settings }: { settings: Settings }) {
   const queue = (all ?? []).filter((s) => s.status === 'submitted');
   // With accounts, the role's permissions decide; without, the Admin mode switch on this device.
   const accounts = useAccess((s) => s.gate) !== 'local';
+  const canJourneys = useCan('journeys.edit');
   const canMedia = useCan(['exercises.upload_media', 'media.upload_images', 'media.upload_videos']);
   const canEdit = useCan('exercises.edit');
   const on = accounts ? canMedia || canEdit : !!settings.adminMode;
@@ -105,6 +106,7 @@ export function AdminSection({ settings }: { settings: Settings }) {
           <p className="text-sm text-muted">{t.media.libraryHelp}</p>
           <button onClick={() => navigate('/admin/media')} className="min-h-12 w-full rounded-xl bg-accent font-semibold text-on-accent">{t.media.libraryOpen}</button>
           </>}
+          {canJourneys && <><h3 className="pt-2 font-semibold">{t.guided.admin.title}</h3><button onClick={() => navigate('/admin/journeys')} className="min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{t.guided.manage}</button></>}
           <h3 className="pt-2 font-semibold">{t.admin.suggestions} {queue.length > 0 && <span className="ml-1 rounded-full bg-accent px-2 text-sm text-on-accent">{t.admin.pending(queue.length)}</span>}</h3>
           <FilePick label={t.admin.importSuggestions} onFile={async (f) => {
             try { setMsg(t.admin.imported(await importSuggestions(await readJson(f)))); } catch { setMsg(t.admin.badFile); }

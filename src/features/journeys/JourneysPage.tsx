@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useCan } from '../../access/session';
+import { useDefinitions } from '../../data/hooks';
 import { journeysRepo } from '../../data/repositories';
 import { JOURNEY_TEMPLATES, journeyMilestones, liveWorkoutIds } from '../../domain/journey/journey';
 import { ROAD_JOURNEYS } from '../../domain/journey/roads';
@@ -7,6 +9,7 @@ import { Chip } from '../../ui/Chip';
 import { Sheet, SheetButton } from '../../ui/Sheet';
 import { useCalendarData } from '../calendar/calendarUI';
 import { Stat } from '../history/HistoryPage';
+import { GuidedList } from './guided/GuidedList';
 import { JourneyCard, journeyView } from './JourneyCard';
 import { t } from '../../i18n/en';
 
@@ -17,6 +20,8 @@ type Group = (typeof GROUPS)[number];
 export function JourneysPage() {
   const data = useCalendarData();
   const navigate = useNavigate();
+  const defs = useDefinitions();
+  const canEdit = useCan('journeys.edit');
   const [picked, setGroup] = useState<Group | null>(null);
   const [showNew, setShowNew] = useState(false);
   const rows = useMemo(() => {
@@ -32,6 +37,8 @@ export function JourneysPage() {
   // Open on Active, or on the first group with something in it (ready-made journeys wait under Not started).
   const group: Group = picked ?? GROUPS.find((g) => counts[g]) ?? 'active';
   const visible = rows.filter((r) => r.group === group);
+  const running = new Set(rows.filter((r) => r.group === 'active' || r.group === 'paused' || r.group === 'notStarted').map((r) => r.v.j.defId));
+  const offered = (defs ?? []).filter((d) => d.publication === 'published' && !running.has(d.id));
   const active = rows.filter((r) => r.group === 'active').map((r) => r.v);
   const sum = (f: (v: (typeof active)[number]) => number) => active.reduce((a, v) => a + f(v), 0);
 
@@ -53,12 +60,14 @@ export function JourneysPage() {
           <div className="mb-3 grid grid-cols-3 gap-2">
             <Stat label={t.journeys.last7} value={t.journeys.ofPlan(sum((v) => v.p.thisWeek), sum((v) => v.p.weekly))} sub={t.journeys.workouts.toLowerCase()} />
             <Stat label={t.journeys.completed} value={String(sum((v) => v.p.done))} sub={t.journeys.workouts.toLowerCase()} />
-            <Stat label={t.journeys.milestones.title} value={String(sum((v) => journeyMilestones(v.j, v.p).filter((m) => m.at).length))} sub={t.journeys.milestones.reached} />
+            <Stat label={t.journeys.milestones.title} value={String(sum((v) => journeyMilestones(v.j, v.p, data.sessions).filter((m) => m.at).length))} sub={t.journeys.milestones.reached} />
           </div>
         )}
-        {visible.length === 0 ? <p className="py-8 text-center text-muted">{t.journeys.empty}</p> : (
+        {group === 'notStarted' && <GuidedList defs={offered} canEdit={canEdit} />}
+        {group !== 'notStarted' && visible.length === 0 ? <p className="py-8 text-center text-muted">{t.journeys.empty}</p> : (
           <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">{visible.map(({ v }) => <li key={v.j.id} className="min-w-0"><JourneyCard v={v} /></li>)}</ul>
         )}
+        {group === 'active' && <GuidedList defs={offered} canEdit={canEdit} />}
       </div>
       {showNew && (
         <Sheet title={t.journeys.newTitle} onClose={() => setShowNew(false)}>
@@ -68,6 +77,8 @@ export function JourneysPage() {
               <span className="block text-sm text-muted">{t.journeys.blankHint}</span>
             </span>
           </SheetButton>
+          {offered.length > 0 && <h3 className="mt-4 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.guided.title}</h3>}
+          {offered.map((d) => <SheetButton key={d.id} onClick={() => navigate(`/journeys/guided/${d.id}`)}><span className="mr-3 text-2xl" aria-hidden>{d.icon}</span><span><span className="block font-semibold">{d.name}</span><span className="line-clamp-2 block text-sm text-muted">{d.description}</span></span></SheetButton>)}
           <h3 className="mt-4 text-sm font-semibold uppercase tracking-wide text-muted">{t.journeys.templates}</h3>
           <p className="mb-2 text-sm text-muted">{t.journeys.templatesHint}</p>
           {[...JOURNEY_TEMPLATES, ...ROAD_JOURNEYS].map((tpl) => (
