@@ -39,6 +39,9 @@ body {
 .pt-safe { padding-top: max(env(safe-area-inset-top), 12px); }
 /* Something above already cleared the notch (section bar, offline note); full-screen dialogs still clear it themselves. */
 .safe-done .pt-safe:not([role="dialog"] .pt-safe) { padding-top: 6px; }
+@utility px-safe { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+/* Mirroring helper: single personal details (notes, test photos) are unreadable on the TV until touched. */
+[data-mirroring] [data-private]:not(:focus-within, :active) { filter: blur(9px); }
 .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 8px); }
 @layer base {
   input, button, textarea { font: inherit; }

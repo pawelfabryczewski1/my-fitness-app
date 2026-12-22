@@ -14,6 +14,7 @@ import { FindView, NextView } from './FindView';
 import { GoalView } from './GoalView';
 import { ChatPlan } from './PlanView';
 import { ProfileForm } from './ProfileForm';
+import { PrivateScreen } from '../tv/Mirroring';
 import { WeekView } from './WeekView';
 import { t } from '../../i18n/en';
 
@@ -53,7 +54,7 @@ export function CoachPage() {
         </div>
       </header>
       <div key={`${tab}-${view}`} className="flex-1 overflow-y-auto">
-        {tab === 'profile' && <ProfileForm profile={profile} onChange={change} />}
+        {tab === 'profile' && <PrivateScreen><ProfileForm profile={profile} onChange={change} /></PrivateScreen>}
         {tab === 'chat' && <ChatTab profile={profile} setProfile={change} />}
         {tab === 'plan' && !view && <CoachHome {...props} />}
         {tab === 'plan' && view && (

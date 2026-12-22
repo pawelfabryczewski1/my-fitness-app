@@ -26,3 +26,15 @@ Needs an iPhone, and an Apple TV or a Smart TV with AirPlay on the same Wi-Fi. N
 - [ ] **Open big-screen view**, turn the iPhone sideways: it fills the TV. Name, countdown, round and rest are readable from 3 metres.
 - [ ] A workout with reps: **Done** works. **Exit** goes back to the normal view at the same second.
 - [ ] Stop mirroring in Control Center: the workout carries on.
+
+## The whole app mirrored
+
+- [ ] The AirPlay icon beside Settings opens **Share via AirPlay**. **Show me step by step** goes through the five steps; what the iPhone shows matches the pictures.
+- [ ] Mirror, close Control Center: you are back on the same screen.
+- [ ] Turn the iPhone sideways: nothing is hidden by the camera cut-out on either side.
+- [ ] Go through Today, Workouts, a workout, Exercises, an exercise with its video, Journeys, a journey, a test, Calendar and Stats: readable on the TV, everything can be tapped.
+- [ ] The exercise video stays inside the mirrored picture and does not take over the TV.
+- [ ] Start a workout: timer on the TV and iPhone agree; pause and resume. Note any sound delay.
+- [ ] Open and close Control Center during a work interval: the timer kept running.
+- [ ] Stop mirroring during a workout: it carries on.
+- [ ] **Mirroring helper** on: the screen stays awake for 5 minutes on Today; Account and the coach profile are covered; notes are blurred until touched. The strip shows how to disconnect. Closing the app turns it off.

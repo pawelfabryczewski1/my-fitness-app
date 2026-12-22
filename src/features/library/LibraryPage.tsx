@@ -50,9 +50,9 @@ export function LibraryPage() {
 
   return (
     <div className="flex h-full flex-col">
-      <header className="pt-safe sticky top-0 z-10 border-b border-line bg-bg/95 px-4 pb-3 backdrop-blur">
-        <div className="mb-3 flex items-center justify-between">
-          <h1 className="text-2xl font-bold">{selectMode ? t.multi.selected(selected.length) : t.library.title}</h1>
+      <header className="pt-safe sticky top-0 z-10 border-b border-line bg-bg/95 px-4 pb-3 backdrop-blur sideways:flex sideways:flex-wrap sideways:items-center sideways:gap-x-3 sideways:gap-y-2 sideways:pb-2">
+        <div className="mb-3 flex items-center justify-between sideways:order-2 sideways:mb-0 sideways:gap-3">
+          <h1 className={`text-2xl font-bold ${selectMode ? 'sideways:text-lg' : 'sideways:sr-only'}`}>{selectMode ? t.multi.selected(selected.length) : t.library.title}</h1>
           <div className="flex gap-2">
             {selectMode ? (
               <button onClick={exitSelect} className="flex min-h-11 items-center rounded-xl bg-surface-2 px-4 font-semibold text-accent">{t.multi.cancel}</button>
@@ -71,9 +71,9 @@ export function LibraryPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t.library.searchPlaceholder}
-          className="h-12 w-full rounded-xl border border-line bg-surface px-4 text-[17px] outline-none placeholder:text-muted focus:border-accent"
+          className="h-12 w-full sideways:h-11 sideways:w-auto sideways:flex-1 rounded-xl border border-line bg-surface px-4 text-[17px] outline-none placeholder:text-muted focus:border-accent"
         />
-        <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
+        <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 sideways:order-3 sideways:mt-0 sideways:w-[calc(100%+2rem)] sideways:pb-0">
           <Chip active={count > 0} onClick={() => setShowFilters(true)}>
             {t.library.filters}{count > 0 ? ` (${count})` : ''}
           </Chip>

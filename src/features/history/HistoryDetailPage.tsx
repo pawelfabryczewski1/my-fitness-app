@@ -79,7 +79,7 @@ export function HistoryDetailPage() {
         </ul>
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.notes}</h2>
-        <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => sessionsRepo.update(s.id, { notes: notes.trim() || undefined })}
+        <textarea data-private rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => sessionsRepo.update(s.id, { notes: notes.trim() || undefined })}
           className="w-full rounded-xl border border-line bg-surface p-3 text-[17px] outline-none focus:border-accent" />
 
         {again

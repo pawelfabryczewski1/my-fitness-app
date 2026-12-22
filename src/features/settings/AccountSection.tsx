@@ -22,7 +22,7 @@ export function AccountSection() {
   if (!me) return null;
   return (
     <section className="mx-4 mb-3 overflow-hidden rounded-2xl bg-surface">
-      <button onClick={() => navigate('/account')} className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left">
+      <button data-private onClick={() => navigate('/account')} className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left">
         <Avatar src={me.profile.avatar} name={fullName(me.profile)} size={44} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-lg font-semibold">{fullName(me.profile)}</span>

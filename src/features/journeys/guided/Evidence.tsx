@@ -9,7 +9,7 @@ export function EvidenceView({ blob, className = '' }: { blob: Blob; className?:
   const [url, setUrl] = useState<string>();
   useEffect(() => { const u = URL.createObjectURL(blob); setUrl(u); return () => URL.revokeObjectURL(u); }, [blob]);
   if (!url) return null;
-  return blob.type.startsWith('video/') ? <video src={url} controls playsInline className={className} /> : <img src={url} alt={t.guided.evidence.alt} className={className} />;
+  return blob.type.startsWith('video/') ? <video data-private src={url} controls playsInline className={className} /> : <img data-private src={url} alt={t.guided.evidence.alt} className={className} />;
 }
 
 export function EvidenceSheet({ mediaId, onClose }: { mediaId: string; onClose: () => void }) {

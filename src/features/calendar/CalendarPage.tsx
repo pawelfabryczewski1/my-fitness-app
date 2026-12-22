@@ -125,18 +125,18 @@ export function CalendarPage() {
   return (
     <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={(e) => { setUndo(null); setDragging(String(e.active.id)); }} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
     <div className="flex h-full flex-col">
-      <header className="pt-safe border-b border-line px-4 pb-2">
-        <div className="flex items-center justify-between gap-2">
-          <h1 className="text-2xl font-bold">{t.calendar.title}</h1>
+      <header className="pt-safe border-b border-line px-4 pb-2 sideways:grid sideways:grid-cols-[minmax(0,1fr)_auto] sideways:gap-x-3">
+        <div className="flex items-center justify-between gap-2 sideways:order-2">
+          <h1 className="text-2xl font-bold sideways:sr-only">{t.calendar.title}</h1>
           <button onClick={() => openSchedule({ date: (view === 'month' ? selectedDay : null) ?? (cur >= today ? cur : today) })} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {t.calendar.add}</button>
         </div>
-        <div className="mt-2 grid grid-cols-4 gap-1 rounded-2xl bg-surface-2 p-1" role="tablist" aria-label={t.calendar.title}>
+        <div className="mt-2 grid grid-cols-4 gap-1 rounded-2xl bg-surface-2 p-1 sideways:mt-0 sideways:p-0.5" role="tablist" aria-label={t.calendar.title}>
           {VIEWS.map((v) => (
             <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)}
               className={`min-h-11 rounded-xl font-semibold ${view === v ? 'bg-accent text-on-accent' : 'text-text'}`}>{t.calendar.views[v]}</button>
           ))}
         </div>
-        <div className="mt-2 flex items-center gap-1">
+        <div className="mt-2 flex items-center gap-1 sideways:order-3 sideways:col-span-2 sideways:mt-1">
           {view !== 'agenda' && <button onClick={() => shift(-1)} className="min-h-11 min-w-11 text-2xl text-muted" aria-label={t.calendar.prev}>‹</button>}
           <span className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold min-[380px]:text-[17px]">{rangeLabel}</span>
           {view !== 'agenda' && <button onClick={() => shift(1)} className="min-h-11 min-w-11 text-2xl text-muted" aria-label={t.calendar.next}>›</button>}
@@ -145,7 +145,7 @@ export function CalendarPage() {
             className={`flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl px-2.5 text-sm font-semibold ${filterCount ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}><span className="max-[379px]:hidden">{t.calendar.filters}</span><Icon name="filter" className="size-5 min-[380px]:hidden" />{filterCount ? ` · ${filterCount}` : ''}</button>
         </div>
         {showFilters && (
-          <div className="mt-2 space-y-2">
+          <div className="mt-2 space-y-2 sideways:order-4 sideways:col-span-2 sideways:min-w-0">
             <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
               {(['all', 'upcoming', 'completed'] as const).map((s) => (
                 <Chip key={s} active={status === s} onClick={() => setStatus(s)}>{s === 'all' ? t.calendar.filterAll : s === 'upcoming' ? t.calendar.filterUpcoming : t.calendar.filterCompleted}</Chip>

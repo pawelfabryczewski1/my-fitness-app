@@ -33,7 +33,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
     picture === 'animated' ? t.media.pref[settings.exerciseMedia ?? 'auto'] : t.settings.picture[picture],
   ].join(' · ');
   return (
-    <div className="flex h-full flex-col">
+    <div className="px-safe flex h-full flex-col">
       <header className="pt-safe flex items-center justify-between px-2 pb-2">
         <button onClick={onBack} className="min-h-12 px-2 text-lg text-accent">‹ {backLabel ? backLabel : journeyName ? t.journeys.back : t.builder.back}</button>
         {firstId && <AirPlayButton />}
@@ -88,8 +88,8 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
           ))}
         </ol>
       </div>
-      <div className="pb-safe space-y-3 border-t border-line px-4 pt-3">
-        <details className="group rounded-2xl bg-surface">
+      <div className="pb-safe space-y-3 border-t border-line px-4 pt-3 sideways:flex sideways:items-end sideways:gap-3 sideways:space-y-0 sideways:pt-2">
+        <details className="group rounded-2xl bg-surface sideways:max-h-[60dvh] sideways:min-w-0 sideways:flex-1 sideways:overflow-y-auto">
           <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-4 [&::-webkit-details-marker]:hidden">
             <span className="min-w-0 flex-1 py-2">
               <span className="block font-semibold">{t.player.options}</span>
@@ -115,7 +115,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
           </div>
         </details>
         <button onClick={onStart} disabled={summary.exerciseCount === 0}
-          className="min-h-20 w-full rounded-3xl bg-done text-3xl font-black text-on-done disabled:opacity-40">▶ {t.player.start}</button>
+          className="min-h-20 w-full rounded-3xl bg-done text-3xl sideways:min-h-14 sideways:flex-1 sideways:text-2xl font-black text-on-done disabled:opacity-40">▶ {t.player.start}</button>
       </div>
     </div>
   );
