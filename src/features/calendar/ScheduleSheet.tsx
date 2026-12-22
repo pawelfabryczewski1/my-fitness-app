@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { scheduleRepo, workoutMinutes } from '../../data/scheduleRepo';
+import { isMarkedRest, isRestDay } from '../../domain/calendar/day';
+import { liveWorkoutIds, nextInJourney } from '../../domain/journey/journey';
 import { backToBack, EVENING_BEFORE, newEntry, newSeries, type EditScope } from '../../domain/calendar/schedule';
 import { expand, type Recurrence } from '../../domain/calendar/recurrence';
 import { regionLabel, workoutRegions } from '../../domain/calendar/regions';
@@ -27,6 +29,7 @@ function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeo
   const data = useCalendarData();
   const edit = draft.edit;
   const [workoutId, setWorkoutId] = useState(edit?.workoutId ?? draft.workoutId ?? '');
+  const [journeyId, setJourneyId] = useState(edit?.journeyId ?? draft.journeyId ?? '');
   const [date, setDate] = useState(edit?.date ?? draft.date ?? '');
   const [anytime, setAnytime] = useState(edit ? edit.allDay : false);
   const [time, setTime] = useState(edit?.startTime ?? '');
@@ -60,7 +63,23 @@ function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeo
     return () => { live = false; };
   }, [workoutId, durationTouched]);
 
-  const workouts = useMemo(() => [...(data?.circuits.values() ?? [])].filter((c) => !c.isDraft).sort((a, b) => a.name.localeCompare(b.name)), [data]);
+  const journey = journeyId ? data?.journeys.get(journeyId) : undefined;
+  const journeys = useMemo(() => [...(data?.journeys.values() ?? [])].filter((j) => j.id === journeyId || (j.workoutIds.length > 0 && j.status !== 'archived' && j.status !== 'completed'))
+    .sort((a, b) => Number(b.status === 'active') - Number(a.status === 'active') || a.name.localeCompare(b.name)), [data, journeyId]);
+  // From a journey: its workouts in their order. Otherwise all of them by name.
+  const workouts = useMemo(() => {
+    if (!data) return [];
+    if (journey) return [...new Set([...journey.workoutIds, workoutId])].flatMap((id) => data.circuits.get(id) ?? []).filter((c) => !c.isDraft);
+    return [...data.circuits.values()].filter((c) => !c.isDraft).sort((a, b) => a.name.localeCompare(b.name));
+  }, [data, journey, workoutId]);
+  const pickJourney = (id: string) => {
+    setJourneyId(id);
+    const j = data?.journeys.get(id);
+    if (j && data && !j.workoutIds.includes(workoutId)) {
+      setWorkoutId(nextInJourney(j, data.sessions, liveWorkoutIds(data.circuits.values())) ?? '');
+      setDurationTouched(false);
+    }
+  };
   const recurrence: Recurrence | null = repeat === 'none' || edit ? null : {
     freq: repeat === 'everyN' ? 'daily' : 'weekly',
     interval: repeat === 'everyN' ? Math.max(1, everyN) : 1,
@@ -69,7 +88,7 @@ function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeo
   };
   const ruleKey = recurrence ? JSON.stringify(recurrence) : '';
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const dates = useMemo(() => (date ? (recurrence ? expand(date, recurrence) : [date]) : []), [date, ruleKey]);
+  const dates = useMemo(() => (date ? (recurrence ? expand(date, recurrence).filter((d) => !data || !isMarkedRest(d, data.cal)) : [date]) : []), [date, ruleKey, data]);
 
   const warnings = useMemo(() => {
     if (!data || !data.cal.muscleWarning || !workoutId || !dates.length) return [];
@@ -88,10 +107,10 @@ function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeo
     setSaving(true);
     const startTime = anytime ? undefined : time;
     if (edit) {
-      await scheduleRepo.edit(edit, { date: date !== edit.date ? date : undefined, startTime: startTime ?? null, durationMin: duration, reminderOffsets: reminders, note, workoutId }, edit.seriesId ? scope : 'this');
+      await scheduleRepo.edit(edit, { date: date !== edit.date ? date : undefined, startTime: startTime ?? null, durationMin: duration, reminderOffsets: reminders, note, workoutId, journeyId: journeyId || null }, edit.seriesId ? scope : 'this');
     } else {
-      const input = { workoutId, journeyId: draft.journeyId, date, startTime, durationMin: duration, reminderOffsets: reminders, note, timeZone: data.cal.timeZone };
-      await scheduleRepo.add(recurrence ? newSeries(input, recurrence) : [newEntry(input)]);
+      const input = { workoutId, journeyId: journeyId || undefined, date, startTime, durationMin: duration, reminderOffsets: reminders, note, timeZone: data.cal.timeZone };
+      await scheduleRepo.add(recurrence ? newSeries(input, recurrence, Date.now(), (d) => isMarkedRest(d, data.cal)) : [newEntry(input)]);
     }
     setSaving(false);
     onClose();
@@ -112,6 +131,16 @@ function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeo
             </div>
           </fieldset>
         )}
+        {journeys.length > 0 && (
+          <label className="block">
+            <span className={label}>{t.calendar.journey}</span>
+            <select value={journeyId} onChange={(e) => pickJourney(e.target.value)} className={field}>
+              <option value="">{t.calendar.noJourney}</option>
+              {journeys.map((j) => <option key={j.id} value={j.id}>{j.icon} {j.name}</option>)}
+            </select>
+            {journeyId && <span className="mt-1 block text-sm text-muted">{t.calendar.journeyHelp}</span>}
+          </label>
+        )}
         <label className="block">
           <span className={label}>{t.calendar.workout}</span>
           <select value={workoutId} onChange={(e) => { setWorkoutId(e.target.value); setDurationTouched(!!edit); }} className={field}>
@@ -125,6 +154,7 @@ function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeo
           <label className="block"><span className={label}>{t.calendar.time}</span>
             <input type="time" value={anytime ? '' : time} disabled={anytime} onChange={(e) => setTime(e.target.value)} className={`${field} disabled:opacity-40`} /></label>
         </div>
+        {date && !recurrence && date !== edit?.date && isRestDay(date, data.cal, data.schedule.filter((e) => e.date === date)) && <p role="note" className="rounded-xl bg-rest/10 p-3 text-[15px]"><span aria-hidden>☾ </span>{t.calendar.restPlanning}</p>}
         <label className="flex min-h-12 items-center justify-between gap-3">
           <span className="text-[17px]">{t.calendar.anytimeThatDay}</span>
           <input type="checkbox" checked={anytime} onChange={(e) => setAnytime(e.target.checked)} className="size-7 accent-[var(--color-accent)]" />

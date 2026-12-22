@@ -1,6 +1,8 @@
 import { useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { quickStart, totals, weekStart, weekStreak } from '../../domain/history/stats';
+import { isRestDay } from '../../domain/calendar/day';
+import { consistency } from '../../domain/history/consistency';
+import { quickStart } from '../../domain/history/stats';
 import { journeyProgress, journeyState, liveWorkoutIds, nextInJourney } from '../../domain/journey/journey';
 import { summarizeCircuit } from '../../domain/summary/summary';
 import type { Circuit, Exercise } from '../../domain/types';
@@ -80,15 +82,14 @@ function Journeys({ data }: { data: CalendarData }) {
 }
 
 function Week({ data }: { data: CalendarData }) {
-  const now = Date.now();
-  const week = totals(data.sessions, weekStart(now));
+  const { week, streak } = useMemo(() => consistency(data.sessions, { today: data.today, timeZone: data.cal.timeZone, isRest: (d) => isRestDay(d, data.cal) }), [data]);
   return (
     <section>
       <SectionTitle to="/history" link={t.history.title}>{t.today.week}</SectionTitle>
       <div className="grid grid-cols-3 gap-2">
         <Stat label={t.tabs.workouts} value={String(week.workouts)} />
-        <Stat label={t.today.activeTime} value={t.history.minutes(week.activeMin)} />
-        <Stat label={t.history.streak} value={t.history.weeks(weekStreak(data.sessions, now))} />
+        <Stat label={t.today.activeTime} value={t.history.minutes(week.minutes)} />
+        <Stat label={t.history.streak} value={t.history.weeks(streak)} />
       </div>
     </section>
   );

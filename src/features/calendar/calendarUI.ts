@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { create } from 'zustand';
 import { useCircuits, useExerciseMap, useJourneys, useSchedule, useSessions, useSettings } from '../../data/hooks';
 import { calendarDefaults } from '../../domain/calendar/schedule';
+import { shownEntries } from '../../domain/calendar/day';
 import { dateIn } from '../../domain/calendar/time';
 import type { Circuit, Exercise, Journey, ScheduledWorkout } from '../../domain/types';
 
@@ -28,7 +29,10 @@ export function useCalendarData() {
     if (!settings || !schedule || !circuits || !journeys || !sessions || !exMap) return undefined;
     const cal = calendarDefaults(settings.calendar);
     return {
-      settings, cal, schedule, sessions, exMap: exMap as Map<string, Exercise>,
+      settings, cal, schedule, sessions,
+      /** The schedule as shown: finished workouts on the day and time they were done. */
+      shown: shownEntries(schedule, sessions, cal.timeZone),
+      plannedMin: new Map<string, number>(schedule.map((e) => [e.id, e.durationMin])), exMap: exMap as Map<string, Exercise>,
       circuits: new Map<string, Circuit>(circuits.map((c) => [c.id, c])),
       journeys: new Map<string, Journey>(journeys.filter((j) => !j.deletedAt).map((j) => [j.id, j])),
       today: dateIn(Date.now(), cal.timeZone),

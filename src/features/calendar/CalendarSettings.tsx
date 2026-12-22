@@ -35,6 +35,17 @@ export function CalendarPrefs({ settings }: { settings: Settings }) {
         <input type="time" value={cal.defaultTime} onChange={(e) => e.target.value && set({ defaultTime: e.target.value })} className={field} />
       </label>
       <div className={row}>
+        <div className="text-[17px]">{t.calendar.restWeekly}</div>
+        <div className="mt-2 grid grid-cols-7 gap-1">
+          {t.calendar.weekdaysShort.map((d, i) => {
+            const on = !!cal.restWeekdays?.includes(i);
+            return <button key={d} onClick={() => set({ restWeekdays: on ? cal.restWeekdays!.filter((x) => x !== i) : [...(cal.restWeekdays ?? []), i].sort() })} aria-pressed={on}
+              className={`min-h-11 rounded-lg text-sm font-semibold ${on ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{d}</button>;
+          })}
+        </div>
+        <p className="mt-2 text-sm text-muted">{t.calendar.restBody} {t.calendar.restEveryHelp}</p>
+      </div>
+      <div className={row}>
         <div className="text-[17px]">{t.calendar.defaultReminders}</div>
         <div className="mt-2 flex flex-wrap gap-2">
           {REMINDERS.map((o) => (
