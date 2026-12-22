@@ -1,3 +1,4 @@
+import { SEC_PER_REP } from '../summary/summary';
 import type { Phase, Timeline } from '../types';
 
 /**
@@ -107,33 +108,76 @@ export function done(t: Timeline, s: PlayerState, now: number, logged: Partial<P
   return { state: enter(t, st, s.phaseIndex + 1, now, events), events };
 }
 
-/** Skip the current phase. A skipped work phase is logged as skipped. */
+/** Work phases of one exercise in one round belong together: left and right side are one exercise. */
+const sameExercise = (a: Phase, b: Phase) => a.blockIndex === b.blockIndex && a.round === b.round && a.exerciseIndex === b.exerciseIndex;
+
+/** Whether at least half of the current exercise was done, so moving on early still counts it. */
+function halfDone(p: Phase, s: PlayerState, now: number): boolean {
+  if (p.style === 'amrap' && s.results[s.phaseIndex]?.amrapRounds) return true;
+  const planned = phaseLengthMs(p, s) ?? (p.targetReps ?? 0) * SEC_PER_REP * 1000;
+  return elapsedMs(s, now) >= planned / 2;
+}
+
+/** Moves on. Work counts as completed when at least half of it was done, otherwise as skipped. */
+export function next(t: Timeline, s: PlayerState, now: number) {
+  const p = t.phases[s.phaseIndex];
+  const events: PlayerEvent[] = [];
+  if (!p || isFinished(s)) return { state: s, events };
+  if (p.kind === 'work' && halfDone(p, s, now)) return done(t, s, now);
+  let st = resume(s, now);
+  if (p.kind === 'work' && s.results[s.phaseIndex]?.status !== 'completed') st = record(st, 'skipped', elapsedMs(s, now));
+  return { state: enter(t, st, s.phaseIndex + 1, now, events), events };
+}
+
+/** Skips the current exercise with whatever is left of it (both sides). A set that was already done stays done. */
 export function skip(t: Timeline, s: PlayerState, now: number) {
   const p = t.phases[s.phaseIndex];
   const events: PlayerEvent[] = [];
   if (!p || isFinished(s)) return { state: s, events };
+  if (p.kind !== 'work' && p.kind !== 'sideSwitch') return next(t, s, now);
   let st = resume(s, now);
-  if (p.kind === 'work' && !s.results[s.phaseIndex]) st = record(st, 'skipped', elapsedMs(s, now));
-  return { state: enter(t, st, s.phaseIndex + 1, now, events), events };
+  let after = s.phaseIndex;
+  for (let i = s.phaseIndex; i < t.phases.length; i++) {
+    const q = t.phases[i];
+    if ((q.kind !== 'work' && q.kind !== 'sideSwitch') || !sameExercise(p, q)) break;
+    if (q.kind === 'work' && st.results[i]?.status !== 'completed') {
+      st = { ...st, results: { ...st.results, [i]: { ...st.results[i], status: 'skipped', actualMs: i === s.phaseIndex ? elapsedMs(s, now) : 0 } } };
+    }
+    after = i + 1;
+  }
+  return { state: enter(t, st, after, now, events), events };
 }
 
-/**
- * Previous: restarts the current phase if more than 3 s have passed,
- * otherwise jumps back to the previous work phase.
- */
+/** The first phase (first side) of the exercise that work phase `i` belongs to. */
+function exerciseStart(t: Timeline, i: number): number {
+  let start = i;
+  for (let k = i - 1; k >= 0 && t.phases[k].kind !== 'rest' && sameExercise(t.phases[k], t.phases[i]); k--) if (t.phases[k].kind === 'work') start = k;
+  return start;
+}
+const lastWorkBefore = (t: Timeline, i: number) => {
+  let k = i - 1;
+  while (k >= 0 && t.phases[k].kind !== 'work') k--;
+  return k;
+};
+
+/** Starts the exercise again; during a rest, the one just finished. Its earlier result stays until it is done again. */
+export function repeat(t: Timeline, s: PlayerState, now: number) {
+  const events: PlayerEvent[] = [];
+  const p = t.phases[s.phaseIndex];
+  if (!p || isFinished(s)) return { state: s, events };
+  const work = p.kind === 'work' ? s.phaseIndex : lastWorkBefore(t, s.phaseIndex);
+  return { state: enter(t, resume(s, now), work < 0 ? 0 : exerciseStart(t, work), now, events), events };
+}
+
+/** Goes back to the exercise before this one; during a rest, to the one just finished. At the first one it starts again. */
 export function previous(t: Timeline, s: PlayerState, now: number) {
   const events: PlayerEvent[] = [];
-  if (isFinished(s)) return { state: s, events };
-  const st = resume(s, now);
-  if (elapsedMs(s, now) > 3000 || s.phaseIndex === 0) {
-    events.push({ type: 'phaseStart', phaseIndex: s.phaseIndex });
-    return { state: { ...st, phaseStartedAt: now, adjustMs: 0 }, events };
-  }
-  let i = s.phaseIndex - 1;
-  while (i > 0 && t.phases[i].kind !== 'work') i--;
-  const results = { ...st.results };
-  delete results[i];
-  return { state: enter(t, { ...st, results }, i, now, events), events };
+  const p = t.phases[s.phaseIndex];
+  if (!p || isFinished(s)) return { state: s, events };
+  const from = p.kind === 'work' ? exerciseStart(t, s.phaseIndex) : p.kind === 'sideSwitch' ? exerciseStart(t, lastWorkBefore(t, s.phaseIndex)) : s.phaseIndex;
+  const work = lastWorkBefore(t, from);
+  const to = work < 0 ? (p.kind === 'work' || p.kind === 'sideSwitch' ? from : 0) : exerciseStart(t, work);
+  return { state: enter(t, resume(s, now), to, now, events), events };
 }
 
 /** +10 s / −10 s on the current timed phase. Never below 1 s left. */
@@ -161,14 +205,14 @@ export function activeMs(s: PlayerState, now: number): number {
   return Math.max(0, end - s.startedAt - s.pausedTotalMs);
 }
 
-/** Progress 0..1 across the timeline, using timed phases plus 1 s for each reps phase. */
+/** Progress 0..1 across the timeline by planned time; reps are estimated and fill up to Done. */
 export function progress(t: Timeline, s: PlayerState, now: number): number {
   if (isFinished(s)) return 1;
-  const weight = (p: Phase) => p.durationMs ?? 1000;
+  const weight = (p: Phase) => p.durationMs ?? (p.targetReps || 1) * SEC_PER_REP * 1000;
   const total = t.phases.reduce((a, p) => a + weight(p), 0) || 1;
   const before = t.phases.slice(0, s.phaseIndex).reduce((a, p) => a + weight(p), 0);
   const cur = t.phases[s.phaseIndex];
   const len = phaseLengthMs(cur, s);
-  const within = len === null ? 0 : Math.min(1, elapsedMs(s, now) / (len || 1)) * weight(cur);
+  const within = Math.min(len === null ? 0.95 : 1, elapsedMs(s, now) / ((len ?? weight(cur)) || 1)) * weight(cur);
   return Math.min(1, (before + within) / total);
 }

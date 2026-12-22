@@ -1,3 +1,4 @@
+import { SEC_PER_REP } from '../summary/summary';
 import type { Block, Circuit, Phase, Side, Timeline } from '../types';
 
 /** Pause between left and right side of a unilateral exercise. */
@@ -18,9 +19,11 @@ const isPlayable = (b: Block) => b.exercises.length > 0;
  *   exercises inside a round, round rest between rounds (it replaces the rest
  *   after the last exercise). Zero-second rests are left out.
  * - EMOM: one timed minute per exercise in rotation, for `minutes` minutes.
+ * - `transitionSec`: a short get-ready countdown where one exercise would run
+ *   straight into a different one (no rest planned). EMOM and AMRAP keep their clock.
  * - AMRAP: one work phase as long as the cap, covering the whole exercise list.
  */
-export function buildTimeline(circuit: Circuit): Timeline {
+export function buildTimeline(circuit: Circuit, { transitionSec = 0 }: { transitionSec?: number } = {}): Timeline {
   const out: Draft[] = [];
   const blocks = circuit.blocks.filter(isPlayable);
 
@@ -76,6 +79,14 @@ export function buildTimeline(circuit: Circuit): Timeline {
     }
   });
 
+  if (transitionSec > 0) {
+    for (let i = out.length - 1; i > 0; i--) {
+      const [a, b] = [out[i - 1], out[i]];
+      if (a.kind !== 'work' || b.kind !== 'work' || a.exerciseId === b.exerciseId || (a.style === 'emom' && b.style === 'emom')) continue;
+      out.splice(i, 0, { kind: 'getReady', blockIndex: b.blockIndex, round: b.round, roundsInBlock: b.roundsInBlock, exercisesInBlock: b.exercisesInBlock, durationMs: transitionSec * 1000 });
+    }
+  }
+
   // Index phases and point each one at the next work phase for "Next up".
   const phases: Phase[] = out.map((p, index) => ({ ...p, index }));
   let next: number | undefined;
@@ -86,3 +97,6 @@ export function buildTimeline(circuit: Circuit): Timeline {
   const totalTimedMs = phases.reduce((s, p) => s + (p.durationMs ?? 0), 0);
   return { phases, totalTimedMs };
 }
+
+/** Planned length in seconds; reps are estimated. */
+export const timelineSec = (t: Timeline) => t.phases.reduce((s, p) => s + (p.durationMs !== null ? p.durationMs / 1000 : (p.targetReps ?? 0) * SEC_PER_REP), 0);

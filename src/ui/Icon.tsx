@@ -11,6 +11,10 @@ const PATHS = {
   compact: <path d="M4 5h16M4 9.7h16M4 14.3h16M4 19h16" />,
   list: <path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20M4 6.5h.01M4 12h.01M4 17.5h.01" />,
   grid: <path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z" />,
+  previous: <path d="M6 5.5v13M18.5 6v12l-9-6z" />,
+  next: <path d="M18 5.5v13M5.5 6v12l9-6z" />,
+  repeat: <path d="M4.6 12a7.4 7.4 0 1 1 2.3 5.4M4.5 19.5v-4.6h4.6" />,
+  skip: <path d="M4.5 17a7.2 7.2 0 0 1 14-2.6M19.5 9.5v5.2h-5.2" />,
 };
 export type IconName = keyof typeof PATHS;
 

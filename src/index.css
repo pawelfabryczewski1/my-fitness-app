@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Phones and screens with room for more than the essentials. */
+@custom-variant tall (@media (min-height: 800px));
+/* Small phones, and phones held sideways. */
+@custom-variant short (@media (max-height: 620px));
+@custom-variant sideways (@media (max-height: 500px) and (min-width: 560px));
+
 @theme {
   --color-bg: #0b0d10;
   --color-surface: #151a20;

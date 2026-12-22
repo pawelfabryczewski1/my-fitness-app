@@ -24,7 +24,10 @@ export function cuePhaseStart(tl: Timeline, index: number, exMap: Map<string, Ex
     if (s.vibration) vibrate(150);
     if (s.voice) speak(t.player.saySwitch);
   } else if (p.kind === 'getReady') {
-    if (s.voice && next) speak(t.player.sayGetReady(nextText!));
+    // Between two exercises it is a short transition, not the start.
+    if (index > 0 && s.sound) sounds.rest();
+    if (index > 0 && s.vibration) vibrate(400);
+    if (s.voice && next) speak(index > 0 ? t.player.sayNext(nextText!) : t.player.sayGetReady(nextText!));
   } else {
     if (s.sound) sounds.rest();
     if (s.vibration) vibrate(400);

@@ -1,19 +1,29 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { isFinished } from '../../domain/clock/playerClock';
 import { t } from '../../i18n/en';
+import { ConfirmDialog } from '../../ui/Sheet';
 import type { CalendarData } from '../calendar/calendarUI';
-import { canResume, readSaved } from './savedWorkout';
+import { canResume, clearSaved, readSaved } from './savedWorkout';
 
-/** The unfinished workout, if there is one that can still be continued. */
+/** The workout that was not saved yet, if there is one: continue it, or open its summary when it was finished. */
 export function ContinueCard({ data }: { data: CalendarData }) {
-  const saved = readSaved();
+  const [saved, setSaved] = useState(readSaved);
+  const [confirm, setConfirm] = useState(false);
   const c = saved ? data.circuits.get(saved.circuitId) : undefined;
   if (!c || !canResume(saved, c, Date.now())) return null;
+  const finished = isFinished(saved.state);
   return (
     <section className="rounded-3xl border-2 border-accent bg-surface p-4">
-      <h2 className="text-sm font-bold uppercase tracking-wide text-accent">{t.today.continueTitle}</h2>
-      <p className="mt-1 truncate text-xl font-bold">{c.name}</p>
-      <p className="text-[15px] text-muted">{t.today.continueHint}</p>
-      <Link to={`/circuits/${c.id}/play${saved.query ? `?${saved.query}` : ''}`} className="mt-3 flex min-h-14 items-center justify-center rounded-2xl bg-accent text-lg font-bold text-on-accent">▶ {t.today.continue}</Link>
+      <div className="flex items-start gap-2">
+        <h2 className="min-w-0 flex-1 text-sm font-bold uppercase tracking-wide text-accent">{finished ? t.today.finishedTitle : t.today.continueTitle}</h2>
+        <button onClick={() => setConfirm(true)} aria-label={t.today.drop} className="-mt-3 -mr-3 size-12 shrink-0 text-lg text-muted">✕</button>
+      </div>
+      <p className="truncate text-xl font-bold">{c.name}</p>
+      <p className="text-[15px] text-muted">{finished ? t.today.finishedHint : t.today.continueHint}</p>
+      <Link to={`/circuits/${c.id}/play${saved.query ? `?${saved.query}` : ''}`} className="mt-3 flex min-h-14 items-center justify-center rounded-2xl bg-accent text-lg font-bold text-on-accent">{finished ? t.today.finishedOpen : `▶ ${t.today.continue}`}</Link>
+      {confirm && <ConfirmDialog title={t.finish.discardConfirm} body={t.today.dropBody} confirmLabel={t.finish.discard}
+        onCancel={() => setConfirm(false)} onConfirm={() => { clearSaved(); setSaved(null); setConfirm(false); }} />}
     </section>
   );
 }

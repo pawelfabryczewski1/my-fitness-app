@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ulid } from 'ulid';
 import { unlockAudio } from '../../cues/audio';
 import { unlockSpeech } from '../../cues/speech';
 import { useWakeLock } from '../../cues/useWakeLock';
@@ -9,16 +8,19 @@ import { journeysRepo, sessionsRepo } from '../../data/repositories';
 import * as clock from '../../domain/clock/playerClock';
 import type { PlayerEvent, PlayerState } from '../../domain/clock/playerClock';
 import { summarizeCircuit } from '../../domain/summary/summary';
-import { buildTimeline } from '../../domain/timeline/buildTimeline';
-import type { SetLog, WorkoutSession } from '../../domain/types';
+import { buildTimeline, timelineSec } from '../../domain/timeline/buildTimeline';
+import { exerciseTally, newRecords, sessionSets } from '../../domain/history/outcome';
+import { isCompleted } from '../../domain/history/stats';
+import type { WorkoutSession } from '../../domain/types';
 import { journeyProgress, liveWorkoutIds, newMilestones } from '../../domain/journey/journey';
-import { ConfirmDialog } from '../../ui/Sheet';
+import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
 import { cueCountdown, cueFinish, cuePhaseStart } from './cueDirector';
 import { milestoneName } from '../journeys/Milestones';
 import { FinishScreen } from './FinishScreen';
 import { PlayerScreen } from './PlayerScreen';
 import { PreStart } from './PreStart';
-import { SAVE_KEY, canResume, readSaved, type SavedWorkout } from './savedWorkout';
+import { CueToggles, DEFAULT_TRANSITION_SEC } from './CueToggles';
+import { canResume, clearSaved, readSaved, resumeState, writeSaved, writeSeen } from './savedWorkout';
 import { t } from '../../i18n/en';
 import { useExplainerUI } from '../explainer/explainerStore';
 
@@ -26,12 +28,17 @@ export function PlayerPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   // Started from a journey: the session counts towards it.
-  const [params] = useSearchParams();
-  const journeyId = params.get('journey') ?? undefined;
+  const [params, setParams] = useSearchParams();
   // Started from the calendar: this entry is the one marked done.
   const scheduleId = params.get('schedule') ?? undefined;
-  const journey = useJourney(journeyId);
+  const [state, setState] = useState<PlayerState | null>(null);
   const sessions = useSessions();
+  // One start is one workout: saving it again finds the same id, so it is never stored twice.
+  const sessionId = state ? `${id}-${state.startedAt}` : undefined;
+  const stored = sessionId ? sessions?.find((s) => s.id === sessionId) : undefined;
+  // A calendar entry can bring its journey along when the workout is saved.
+  const journeyId = params.get('journey') ?? stored?.journeyId;
+  const journey = useJourney(journeyId);
   const circuits = useCircuits();
   // Started from Today: go back there. Otherwise back to where the workout came from.
   /** The home screen it was started from, to return to. */
@@ -46,10 +53,15 @@ export function PlayerPage() {
   // Freeze the circuit when the workout starts so edits elsewhere can't shift the timeline.
   const [frozen, setFrozen] = useState<typeof circuit>(undefined);
   const active = frozen ?? circuit;
-  const timeline = useMemo(() => (active ? buildTimeline(active) : null), [active]);
-  const [state, setState] = useState<PlayerState | null>(null);
+  // Fixed at the start too: the saved position counts on the same phases.
+  const [startedWith, setStartedWith] = useState<number>();
+  const transitionSec = startedWith ?? settings?.transitionSec ?? DEFAULT_TRANSITION_SEC;
+  const timeline = useMemo(() => (active ? buildTimeline(active, { transitionSec }) : null), [active, transitionSec]);
   const [now, setNow] = useState(() => Date.now());
-  const [confirmEnd, setConfirmEnd] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [confirm, setConfirm] = useState<'end' | 'restart' | 'replace' | null>(null);
+  const [saved, setSaved] = useState(false);
+  const lastSeen = useRef(0);
   const lastBeep = useRef('');
   // Explainer: after an auto-pause, Resume runs a 3-2-1 countdown (resumeIn) or is offered (offerResume).
   const [resumeIn, setResumeIn] = useState<number | null>(null);
@@ -60,22 +72,23 @@ export function PlayerPage() {
   const playing = !!state && !clock.isFinished(state);
   useWakeLock(playing);
 
-  // Offer to continue a workout that was interrupted (app closed, phone restarted).
+  // Continue a workout that was interrupted (app closed, phone restarted), or show the summary of one not saved yet.
   useEffect(() => {
     if (!circuit || state) return;
-    const saved = readSaved();
-    if (canResume(saved, circuit, Date.now())) {
-      setFrozen(circuit);
-      setState(clock.pause(saved.state, Date.now()));
-    }
-  }, [circuit, state]);
+    const kept = readSaved();
+    if (!canResume(kept, circuit, Date.now())) return;
+    setFrozen(kept.circuit ?? circuit);
+    setStartedWith(kept.transitionSec ?? 0);
+    setState(resumeState(kept, Date.now()));
+    // It still belongs to the journey or calendar entry it was started from.
+    if ((kept.query ?? '') !== params.toString()) setParams(kept.query ?? '', { replace: true });
+  }, [circuit, state, params, setParams]);
 
-  // Persist every change while playing.
+  // Keep every change until the workout is saved or discarded.
   useEffect(() => {
-    if (!state || !active) return;
-    if (clock.isFinished(state)) localStorage.removeItem(SAVE_KEY);
-    else localStorage.setItem(SAVE_KEY, JSON.stringify({ circuitId: active.id, circuitUpdatedAt: active.updatedAt, state, query: params.toString() } satisfies SavedWorkout));
-  }, [state, active, params]);
+    if (!state || !active || saved) return;
+    writeSaved({ circuitId: active.id, circuitUpdatedAt: active.updatedAt, circuit: active, transitionSec, state, query: params.toString() });
+  }, [state, active, params, transitionSec, saved]);
 
   const handleEvents = useCallback(
     (events: PlayerEvent[], st: PlayerState) => {
@@ -108,6 +121,7 @@ export function PlayerPage() {
           cueCountdown(settings);
         }
       }
+      if (n - lastSeen.current >= 1000) { lastSeen.current = n; writeSeen(n); }
       setNow(n);
     }, 100);
     return () => window.clearInterval(iv);
@@ -150,61 +164,89 @@ export function PlayerPage() {
     handleEvents(res.events, res.state);
   };
 
-  const start = () => {
+  const start = (force = false) => {
     unlockAudio();
     unlockSpeech();
+    const kept = readSaved();
+    if (!force && kept && kept.circuitId !== circuit.id && canResume(kept, circuits?.find((c) => c.id === kept.circuitId), Date.now())) { setConfirm('replace'); return; }
     const n = Date.now();
+    writeSeen(n);
     setFrozen(circuit);
+    setStartedWith(transitionSec);
     const st = clock.startPlayer(n);
     setState(st);
     setNow(n);
     cuePhaseStart(timeline, 0, exMap, settings);
   };
 
-  /** Milestones the finished workout brings, shown before it is saved. */
-  const reachedNow = (s: WorkoutSession) => {
+  /** Same plan from the beginning, as a new workout. */
+  const restart = () => {
+    const n = Date.now();
+    setState(clock.startPlayer(n));
+    setNow(n);
+    cuePhaseStart(timeline, 0, exMap, settings);
+  };
+
+  /** Back to the start screen of the same workout. The calendar entry was used up by the first one. */
+  const again = () => {
+    clearSaved();
+    setSaved(false);
+    setFrozen(undefined);
+    setStartedWith(undefined);
+    setState(null);
+    const q = new URLSearchParams(params);
+    q.delete('schedule');
+    setParams(q, { replace: true });
+  };
+
+  const journeyView = (s: WorkoutSession) => {
     if (!journey || journey.deletedAt || !sessions || !circuits) return undefined;
     const live = liveWorkoutIds(circuits);
-    const p = journeyProgress(journey, [...sessions, s], s.endedAt, live);
-    return { names: newMilestones(journey, sessions, s, live).map(milestoneName), progress: t.journeys.milestones.journey(journey.name, t.journeys.progress(p.done, p.planned)) };
+    const others = sessions.filter((x) => x.id !== s.id);
+    const after = journeyProgress(journey, [...others, s], s.endedAt, live);
+    return {
+      name: journey.name, before: journeyProgress(journey, others, s.endedAt, live).done, progress: t.journeys.progress(after.done, after.planned),
+      milestones: newMilestones(journey, others, s, live).map(milestoneName),
+    };
   };
 
   if (!state) {
-    return <PreStart circuit={circuit} summary={summary} exMap={exMap} eqByKey={eqByKey} settings={settings} onStart={start}
+    const other = confirm === 'replace' ? circuits?.find((c) => c.id === readSaved()?.circuitId) : undefined;
+    return <>
+    <PreStart circuit={circuit} summary={{ ...summary, totalSec: timelineSec(timeline) }} exMap={exMap} eqByKey={eqByKey} settings={settings} onStart={() => start()}
       journeyName={journey && !journey.deletedAt ? journey.name : undefined}
       backLabel={home?.label}
-      onBack={() => (home || journeyId || scheduleId ? navigate(exitTo) : navigate(`/circuits/${circuit.id}`))} />;
+      onBack={() => (home || journeyId || scheduleId ? navigate(exitTo) : navigate(`/circuits/${circuit.id}`))} />
+      {other && <ConfirmDialog title={t.player.replaceTitle} body={t.player.replaceBody(other.name)} confirmLabel={t.player.replaceYes}
+        onCancel={() => setConfirm(null)} onConfirm={() => { setConfirm(null); start(true); }} />}
+    </>;
   }
 
   if (clock.isFinished(state)) {
-    const workPhases = timeline.phases.filter((p) => p.kind === 'work');
-    const sets: SetLog[] = workPhases.flatMap((p): SetLog[] => {
-      const r = state.results[p.index];
-      if (!r) return [{ circuitExerciseId: p.circuitExerciseId!, exerciseId: p.exerciseId!, blockIndex: p.blockIndex, round: p.round, side: p.side, status: 'skipped' as const }];
-      return [{ circuitExerciseId: p.circuitExerciseId!, exerciseId: p.exerciseId!, blockIndex: p.blockIndex, round: p.round, side: p.side,
-        status: r.status, actualDurationMs: r.actualMs, reps: r.reps, weightKg: r.weightKg }];
-    });
-    const completed = sets.filter((s) => s.status === 'completed').length;
-    const lastDone = [...workPhases].reverse().find((p) => state.results[p.index]?.status === 'completed');
+    const sets = sessionSets(timeline, state);
+    const done = sets.filter((x) => x.status === 'completed');
     const amrapRounds = Object.values(state.results).reduce((a, r) => a + (r.amrapRounds ?? 0), 0);
-    const endedEarly = completed < workPhases.length;
     const finished = (n: number, rpe?: number, notes?: string): WorkoutSession => ({
-      id: ulid(), circuitId: active.id, journeyId: journey && !journey.deletedAt ? journey.id : undefined, circuitSnapshot: active, startedAt: state.startedAt, endedAt: state.finishedAt ?? n,
-      activeDurationMs: clock.activeMs(state, n), endedEarly, sets, rpe, notes, createdAt: n, updatedAt: n,
+      id: sessionId!, circuitId: active.id, journeyId: journey && !journey.deletedAt ? journey.id : undefined, circuitSnapshot: active, startedAt: state.startedAt, endedAt: state.finishedAt ?? n,
+      activeDurationMs: clock.activeMs(state, n), endedEarly: done.length < sets.length, sets, rpe, notes, createdAt: n, updatedAt: n,
     });
+    const session = finished(now);
     return (
-      <FinishScreen endedEarly={endedEarly} activeMs={clock.activeMs(state, now)} completed={completed} skipped={sets.length - completed}
-        rounds={amrapRounds || (lastDone ? lastDone.round : 0)}
-        reached={reachedNow(finished(now))}
-        onDiscard={() => { localStorage.removeItem(SAVE_KEY); navigate(exitTo); }}
+      <FinishScreen complete={isCompleted(session)} activeMs={session.activeDurationMs} exercises={exerciseTally(active, sets)} sets={{ done: done.length, total: sets.length }}
+        rounds={amrapRounds || (done.at(-1)?.round ?? 0)} records={newRecords(sessions ?? [], session)} exerciseName={(x) => exMap.get(x)?.name ?? ''}
+        journey={journeyView(session)} saved={saved || !!stored}
+        onRepeat={again}
+        onHome={() => { clearSaved(); navigate('/'); }}
+        origin={scheduleId ? { label: t.finish.openCalendar, open: () => { clearSaved(); navigate('/calendar'); } }
+          : journeyId ? { label: t.finish.openJourney, open: () => { clearSaved(); navigate(`/journeys/${journeyId}`); } } : undefined}
+        onDiscard={() => { clearSaved(); navigate(exitTo); }}
         onSave={async (rpe, notes) => {
-          const n = Date.now();
-          const session = finished(n, rpe, notes.trim() || undefined);
+          const s = finished(Date.now(), rpe, notes.trim() || undefined);
           // First workout of a journey that was waiting: start it now.
-          if (session.journeyId && journey?.status === 'paused') await journeysRepo.setStatus(journey.id, 'active');
-          await sessionsRepo.save(session, scheduleId);
-          localStorage.removeItem(SAVE_KEY);
-          navigate(exitTo);
+          if (s.journeyId && isCompleted(s) && journey?.status === 'paused') await journeysRepo.setStatus(journey.id, 'active');
+          await sessionsRepo.save(s, scheduleId);
+          setSaved(true);
+          clearSaved();
         }} />
     );
   }
@@ -217,11 +259,14 @@ export function PlayerPage() {
             unlockAudio();
             apply((s, n) => (clock.isPaused(s) ? clock.resume(s, n) : clock.pause(s, n)));
           },
+          next: () => apply((s, n) => clock.next(timeline, s, n)),
           skip: () => apply((s, n) => clock.skip(timeline, s, n)),
+          repeat: () => apply((s, n) => clock.repeat(timeline, s, n)),
           previous: () => apply((s, n) => clock.previous(timeline, s, n)),
           adjust: (ms) => apply((s, n) => clock.adjust(timeline, s, n, ms)),
           done: () => apply((s, n) => clock.done(timeline, s, n)),
-          end: () => setConfirmEnd(true),
+          end: () => setConfirm('end'),
+          menu: () => setMenu(true),
           logLast: (patch) => apply((s) => {
             for (let i = s.phaseIndex - 1; i >= 0; i--) if (timeline.phases[i].kind === 'work') return clock.logResult(s, i, patch);
             return s;
@@ -258,10 +303,21 @@ export function PlayerPage() {
           <button onClick={() => { setResumeIn(null); setOfferResume(false); }} className="mt-2 min-h-14 rounded-2xl bg-surface-2 px-6 text-lg font-semibold">{t.explainer.stayPaused}</button>
         </div>
       )}
-      {confirmEnd && (
+      {menu && (
+        <Sheet title={t.player.menuTitle} onClose={() => setMenu(false)}>
+          <div className="mb-3"><CueToggles settings={settings} /></div>
+          <SheetButton onClick={() => { setMenu(false); setConfirm('restart'); }}>↻ {t.player.restart}</SheetButton>
+          <SheetButton danger onClick={() => { setMenu(false); setConfirm('end'); }}>{t.player.finishWorkout}</SheetButton>
+        </Sheet>
+      )}
+      {confirm === 'end' && (
         <ConfirmDialog title={t.player.endConfirm} body={t.player.endBody} confirmLabel={t.player.endYes}
-          onCancel={() => setConfirmEnd(false)}
-          onConfirm={() => { setConfirmEnd(false); apply((s, n) => clock.finish(s, n)); }} />
+          onCancel={() => setConfirm(null)}
+          onConfirm={() => { setConfirm(null); apply((s, n) => clock.finish(s, n)); }} />
+      )}
+      {confirm === 'restart' && (
+        <ConfirmDialog title={t.player.restartConfirm} body={t.player.restartBody} confirmLabel={t.player.restartYes}
+          onCancel={() => setConfirm(null)} onConfirm={() => { setConfirm(null); restart(); }} />
       )}
     </>
   );

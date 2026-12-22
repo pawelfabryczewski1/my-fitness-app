@@ -9,6 +9,7 @@ import { canVibrate } from '../../cues/vibration';
 import { audioStatus, setCueAudioMode, unlockAudio, sounds } from '../../cues/audio';
 import { speak, unlockSpeech, voiceStatus } from '../../cues/speech';
 import type { Equipment } from '../../domain/types';
+import { TransitionPicker } from '../player/CueToggles';
 import { t } from '../../i18n/en';
 import { LibraryTransfer } from './LibraryTransfer';
 import { AccountSection } from './AccountSection';
@@ -182,6 +183,11 @@ export function SettingsPage() {
                   className={`min-h-11 min-w-12 rounded-xl font-semibold ${settings.countdownBeeps === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n === 0 ? t.settings.off : `${n} s`}</button>
               ))}
             </div>
+          </div>
+          <div className="border-b border-line py-3">
+            <div className="mb-2 text-[17px]">{t.settings.transition}</div>
+            <TransitionPicker settings={settings} />
+            <p className="mt-2 text-sm text-muted">{t.settings.transitionHelp}</p>
           </div>
           <div className="border-b border-line py-3">
             <div className="text-[17px]">{t.settings.cueMode}</div>
