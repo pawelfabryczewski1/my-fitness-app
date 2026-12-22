@@ -11,6 +11,7 @@ import { createJourney, duplicateJourney, addDays, daysBetween, type JourneyTemp
 import { TEMPLATES, circuitFromTemplate } from '../domain/templates/templates';
 import { dayKey } from '../domain/history/stats';
 import { scheduleRepo } from './scheduleRepo';
+import { guidedRepo } from './guidedRepo';
 
 export const exercisesRepo = {
   async toggleFavorite(id: string) {
@@ -182,6 +183,9 @@ export const sessionsRepo = {
       for (const id of used) await db.exercises.update(id, { lastUsedAt: s.endedAt });
     });
     await scheduleRepo.linkSession(s, scheduleId);
+    // A calendar entry can have given it a journey just now.
+    const journeyId = (await db.sessions.get(s.id))?.journeyId;
+    if (journeyId) await guidedRepo.advance(journeyId);
   },
   async update(id: string, patch: Partial<Pick<WorkoutSession, 'rpe' | 'notes'>>) {
     await db.sessions.update(id, { ...patch, updatedAt: Date.now() });

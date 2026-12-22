@@ -3,6 +3,7 @@ import { calendarEn } from './calendar.en';
 import { coachEn } from './coach.en';
 import { mediaEn } from './media.en';
 import { statsEn } from './stats.en';
+import { guidedEn } from './guided.en';
 import { accessEn } from './access.en';
 export const en = {
   appName: 'LevelApp',
@@ -36,6 +37,7 @@ export const en = {
   coach: coachEn,
   media: mediaEn,
   stats: statsEn,
+  guided: guidedEn,
   access: accessEn,
   library: {
     title: 'Exercises',

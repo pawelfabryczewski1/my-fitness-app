@@ -83,7 +83,7 @@ export function axisTicks(values: number[], max = 4): number[] {
   const raw = (hi - lo || Math.max(hi * 0.2, 1)) / max;
   const mag = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw)!;
-  const start = Math.max(0, Math.floor(lo / step) * step);
+  const start = Math.floor(lo / step) * step;
   const ticks = [start];
   while (ticks[ticks.length - 1] < hi || ticks.length < 3) ticks.push(Math.round((start + ticks.length * step) * 1000) / 1000);
   return ticks;

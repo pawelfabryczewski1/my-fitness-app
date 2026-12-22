@@ -63,6 +63,7 @@ export const ROUTE_PERMISSIONS: [RegExp, Permission | Permission[]][] = [
   [/^\/admin\/roles/, ['system.roles', 'users.change_role', 'users.view']],
   [/^\/admin\/audit/, 'system.audit'],
   [/^\/admin\/settings/, ['system.settings', 'system.security']],
+  [/^\/admin\/journeys/, 'journeys.edit'],
   [/^\/circuits\/[^/]+\/play/, 'training.personal'],
   [/^\/circuits\//, 'workouts.view'],
   [/^\/journeys\/(new|[^/]+\/edit)/, 'training.personal'],

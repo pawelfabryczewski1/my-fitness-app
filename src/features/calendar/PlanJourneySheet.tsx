@@ -5,6 +5,7 @@ import { backToBack, planJourney, trainingDays, weeklySequence } from '../../dom
 import { regionLabel, workoutRegions } from '../../domain/calendar/regions';
 import { isTime } from '../../domain/calendar/time';
 import { durationWeeks } from '../../domain/journey/journey';
+import { evaluate, isGuided, remainingWorkouts } from '../../domain/journey/engine/engine';
 import type { Journey, JourneyPlan } from '../../domain/types';
 import { Sheet } from '../../ui/Sheet';
 import { Stepper } from '../../ui/Stepper';
@@ -23,7 +24,8 @@ export function PlanJourneySheet(props: { j: Journey; onClose: () => void; onDon
 
 function PlanForm({ j, onClose, onDone, data }: { j: Journey; onClose: () => void; onDone: (n: number) => void; data: CalendarData }) {
   const liveIds = useMemo(() => new Set([...(data?.circuits.values() ?? [])].filter((c) => !c.isDraft).map((c) => c.id)), [data]);
-  const perWeek = weeklySequence(j, liveIds).length;
+  const guided = useMemo(() => (isGuided(j) ? evaluate(j, data.sessions) : undefined), [j, data.sessions]);
+  const perWeek = isGuided(j) ? (remainingWorkouts(guided!, 1, 1).length ? j.run.def.perWeek : 0) : weeklySequence(j, liveIds).length;
   const prev = j.plan;
   const [startDate, setStartDate] = useState(prev?.startDate && data && prev.startDate >= data.today ? prev.startDate : data.today);
   const [days, setDays] = useState(prev?.daysPerWeek ?? Math.min(7, Math.max(1, perWeek || 3)));
@@ -36,9 +38,9 @@ function PlanForm({ j, onClose, onDone, data }: { j: Journey; onClose: () => voi
   const plan: JourneyPlan = { startDate: startDate || data?.today || '', daysPerWeek: days, weekdays, startTime: anytime ? undefined : time, weeks };
   const preview = useMemo(() => {
     if (!data || !plan.startDate) return [];
-    return planJourney({ journey: j, plan, durationOf: () => 30, liveIds, timeZone: data.cal.timeZone, reminderOffsets: [], isRest: (d) => isMarkedRest(d, data.cal) });
+    return planJourney({ journey: j, plan, sequence: guided && remainingWorkouts(guided, days, weeks), durationOf: () => 30, liveIds, timeZone: data.cal.timeZone, reminderOffsets: [], isRest: (d) => isMarkedRest(d, data.cal) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, j, liveIds, plan.startDate, days, weekdays.join(), anytime, time, weeks]);
+  }, [data, j, guided, liveIds, plan.startDate, days, weekdays.join(), anytime, time, weeks]);
   const warnings = useMemo(() => {
     if (!data?.cal.muscleWarning) return [];
     const regions = new Map<string, string[]>();

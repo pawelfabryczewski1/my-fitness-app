@@ -10,7 +10,7 @@ const dayFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short'
 const fullFmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 
 /** Best set per workout over time. Touch, hover or arrow keys pick a workout; its result is written above the line. */
-export function ProgressChart({ h, name }: { h: ExerciseHistory; name: string }) {
+export function ProgressChart({ h, name, format }: { h: Pick<ExerciseHistory, 'kind' | 'points'>; name: string; /** For results that aren't kg, reps or time. */ format?: (v: number) => string }) {
   const { kind, points } = h;
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -47,7 +47,7 @@ export function ProgressChart({ h, name }: { h: ExerciseHistory; name: string })
   return (
     <div>
       <p className="flex items-baseline justify-between gap-3" aria-live="polite">
-        <span className="font-bold tabular-nums">{formatBest(kind, on)}</span>
+        <span className="font-bold tabular-nums">{format ? format(on.value) : formatBest(kind, on)}</span>
         <span className="text-sm text-muted">{fullFmt.format(on.at)}</span>
       </p>
       <div ref={box} className="mt-2" style={{ height: HEIGHT }}>
@@ -57,7 +57,7 @@ export function ProgressChart({ h, name }: { h: ExerciseHistory; name: string })
             {ticks.map((v) => (
               <g key={v}>
                 <line x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} stroke="var(--color-line)" />
-                <text x={PAD.left - 8} y={y(v) + 4} textAnchor="end" fontSize="12" fill="var(--color-muted)" className="tabular-nums">{formatValue(kind, v).replace(/ (reps?|min)$/, '')}</text>
+                <text x={PAD.left - 8} y={y(v) + 4} textAnchor="end" fontSize="12" fill="var(--color-muted)" className="tabular-nums">{format ? v : formatValue(kind, v).replace(/ (reps?|min)$/, '')}</text>
               </g>
             ))}
             <text x={PAD.left} y={HEIGHT - 6} fontSize="12" fill="var(--color-muted)">{dayFmt.format(t0)}</text>

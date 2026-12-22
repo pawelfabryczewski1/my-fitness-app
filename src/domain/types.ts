@@ -1,3 +1,4 @@
+import type { JourneyPath, JourneyRun } from './journey/engine/types';
 // Domain model for My Fitness App.
 import type { CoachProfile } from './coach/types';
 import type { MediaPreference, VisualKind } from './media/exerciseMedia';
@@ -384,6 +385,17 @@ export interface Journey extends SyncMeta {
   templateKey?: string;
   /** Set by "Plan this journey". */
   plan?: JourneyPlan;
+  /**
+   * A guided journey: this record holds only what is yours (dates, status, path). Name, challenges and
+   * workouts come from the shared definition with this id, joined on reading (data/guidedRepo.ts).
+   */
+  defId?: ID;
+  /** The path you accepted, for journeys that adapt to your tests. */
+  path?: JourneyPath;
+  /** Challenges that were unlocked for you; they stay open when the definition changes later. */
+  opened?: ID[];
+  /** Joined on reading, never stored. */
+  run?: JourneyRun;
 }
 
 // ---------- training calendar ----------

@@ -69,7 +69,7 @@ function FolderStep({ c, onClose }: { c: Circuit; onClose: () => void }) {
 
 function JourneyStep({ c, onClose }: { c: Circuit; onClose: () => void }) {
   // By name: the usual order (last changed first) would move a row the moment you tick it.
-  const journeys = (useJourneys() ?? []).filter((j) => j.status !== 'archived').sort((a, b) => a.name.localeCompare(b.name));
+  const journeys = (useJourneys() ?? []).filter((j) => j.status !== 'archived' && !j.defId).sort((a, b) => a.name.localeCompare(b.name));
   return (
     <Sheet title={`${t.journeys.addToJourney}: ${c.name}`} onClose={onClose}>
       <p className="mb-3 text-muted">{journeys.length ? t.journeys.addToJourneyHint : t.journeys.noJourneysYet}</p>

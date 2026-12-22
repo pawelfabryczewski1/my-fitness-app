@@ -2,6 +2,7 @@
 // Without accounts in this build, everything works as before ("local" mode).
 // With accounts, the permissions come from the server (`me()`), are cached for offline use at the
 // gym, and are refreshed on start, on sign-in and when the app comes back to the foreground.
+import { loadJourneys } from '../data/guidedRepo';
 import { useEffect } from 'react';
 import { create } from 'zustand';
 import type { Session } from '@supabase/supabase-js';
@@ -166,7 +167,7 @@ export async function uploadTrainingSummary(force = false) {
   if (!force && Date.now() - lastSummary < 30 * 60_000) return;
   lastSummary = Date.now();
   const sessions = (await db.sessions.orderBy('startedAt').reverse().toArray()).filter((x) => !x.deletedAt);
-  const journeys = (await db.journeys.toArray()).filter((j) => !j.deletedAt);
+  const journeys = await loadJourneys();
   const data = {
     completedWorkouts: sessions.filter((x) => !x.endedEarly).length,
     totalSessions: sessions.length,

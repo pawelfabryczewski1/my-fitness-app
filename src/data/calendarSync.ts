@@ -1,6 +1,7 @@
 // Phone calendar feed + push reminders through the LevelApp Supabase functions.
 // The phone is the source of truth: it builds the whole iCalendar file and the reminder list,
 // and sends them whenever they change. The server keeps a copy under the hash of a secret.
+import { loadJourneys } from './guidedRepo';
 import { liveQuery } from 'dexie';
 import { db } from './db';
 import { buildIcs } from '../domain/calendar/ics';
@@ -49,7 +50,7 @@ export async function buildUpload(now = Date.now()): Promise<UploadBody> {
   const entries = (await db.schedule.where('date').between(from, to, true, true).toArray()).filter((e) => !e.deletedAt);
   const lookups: Lookups = {
     circuits: new Map((await db.circuits.toArray()).map((c) => [c.id, c])),
-    journeys: new Map((await db.journeys.toArray()).filter((j) => !j.deletedAt).map((j) => [j.id, j])),
+    journeys: new Map((await loadJourneys()).map((j) => [j.id, j])),
     exMap: new Map((await db.exercises.toArray()).map((x) => [x.id, x])),
   };
   const ics = buildIcs(icsEvents(entries, lookups, cal.feedPrivacy), { name: t.calendar.icsName, refreshHours: 1 });

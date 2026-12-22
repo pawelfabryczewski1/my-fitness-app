@@ -1,3 +1,4 @@
+import { loadJourneys } from '../../data/guidedRepo';
 import { useMemo, useState } from 'react';
 import { settingsRepo } from '../../data/repositories';
 import { db } from '../../data/db';
@@ -91,7 +92,7 @@ export function CalendarPrefs({ settings }: { settings: Settings }) {
         const rows = (await db.schedule.where('date').between(today, plusDays(today, 182), true, true).toArray()).filter((e) => !e.deletedAt && e.status === 'planned');
         const lookups = {
           circuits: new Map((await db.circuits.toArray()).map((c) => [c.id, c])),
-          journeys: new Map((await db.journeys.toArray()).map((j) => [j.id, j])),
+          journeys: new Map((await loadJourneys()).map((j) => [j.id, j])),
           exMap: new Map((await db.exercises.toArray()).map((x) => [x.id, x])),
         };
         await exportIcs(rows, lookups, cal.feedPrivacy, 'levelapp-workouts.ics');

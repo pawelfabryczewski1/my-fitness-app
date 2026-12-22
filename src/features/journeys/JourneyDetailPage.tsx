@@ -10,6 +10,7 @@ import { journeysRepo } from '../../data/repositories';
 import { createCircuit } from '../../domain/circuit/factory';
 import { calendarDefaults } from '../../domain/calendar/schedule';
 import { addDays, durationWeeks, journeyMilestones, journeySessions, liveWorkoutIds, perWeekOf, type WorkoutStanding } from '../../domain/journey/journey';
+import { isGuided } from '../../domain/journey/engine/engine';
 import { formatDuration, summarizeCircuit } from '../../domain/summary/summary';
 import type { Circuit, Equipment, Exercise, Journey } from '../../domain/types';
 import { useToast } from '../../state/toastStore';
@@ -21,11 +22,11 @@ import { PlanJourneySheet } from '../calendar/PlanJourneySheet';
 import { WorkoutCard } from '../workouts/WorkoutCard';
 import { LevelBadge, useEquipmentMap } from '../workouts/WorkoutMeta';
 import { activityDate, JourneyProgressLine, journeyView } from './JourneyCard';
+import { GuidedPage } from './guided/GuidedPage';
+import { JourneyHistory } from './JourneyHistory';
 import { milestoneName, MilestonesEditor } from './Milestones';
 import { colorVar, WorkoutPicker } from './parts';
 import { t } from '../../i18n/en';
-
-const HISTORY_SHOWN = 5;
 
 /** "3 of 16 done", "Optional", "Skipped"… */
 function standingText(w: WorkoutStanding): { text: string; tone: string } {
@@ -104,7 +105,6 @@ export function JourneyDetailPage() {
   const toast = useToast((s) => s.show);
   const [sheet, setSheet] = useState<'menu' | 'picker' | 'milestones' | 'delete' | null>(null);
   const [optionsFor, setOptionsFor] = useState<string | null>(null);
-  const [allHistory, setAllHistory] = useState(false);
   const [params, setParams] = useSearchParams();
   // Offered right after creating a journey (?plan=1).
   const [planning, setPlanning] = useState(() => params.get('plan') === '1');
@@ -119,6 +119,8 @@ export function JourneyDetailPage() {
   );
   if (!data || !circuits) return <div className="p-6 text-muted">Loading…</div>;
   if (!j || !v) return <div className="p-6 text-muted">Journey not found. <Link className="text-accent" to="/journeys">{t.journeys.back}</Link></div>;
+  if (isGuided(j)) return <GuidedPage j={j} data={data} />;
+  if (j.defId) return <div className="p-6 text-muted">{t.guided.notFound} <Link className="text-accent" to="/journeys">{t.journeys.back}</Link></div>;
 
   const { p, state, level, next } = v;
   const workouts = j.workoutIds.map((cid) => data.circuits.get(cid)).filter((c): c is Circuit => !!c);
@@ -269,22 +271,7 @@ export function JourneyDetailPage() {
             </Section>
 
             <Section title={t.journeys.history}>
-              {history.length === 0 ? <p className="text-muted">{t.journeys.noHistory}</p> : (
-                <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
-                  {(allHistory ? history : history.slice(0, HISTORY_SHOWN)).map((s) => (
-                    <li key={s.id}>
-                      <Link to={`/history/${s.id}`} className="flex min-h-14 items-center gap-3 px-4 py-2">
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate font-semibold">{s.circuitSnapshot.name}</span>
-                          <span className="block text-sm text-muted">{new Date(s.startedAt).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })} · {Math.round(s.activeDurationMs / 60000)} min{s.endedEarly ? ` · ${t.history.endedEarly.toLowerCase()}` : ''}</span>
-                        </span>
-                        <span className="text-muted">›</span>
-                      </Link>
-                    </li>
-                  ))}
-                  {!allHistory && history.length > HISTORY_SHOWN && <li><button onClick={() => setAllHistory(true)} className="min-h-14 w-full font-semibold text-accent">{t.journeys.showAll(history.length)}</button></li>}
-                </ul>
-              )}
+              <JourneyHistory sessions={history} />
             </Section>
           </div>
         </div>

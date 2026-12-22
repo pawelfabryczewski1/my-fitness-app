@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './db';
+import { definitions, joinJourneys, loadJourney } from './guidedRepo';
 
 export const useExercises = () => useLiveQuery(() => db.exercises.toArray(), [], undefined);
 export const useExercise = (id: string | undefined) => useLiveQuery(() => (id ? db.exercises.get(id) : undefined), [id]);
@@ -25,8 +26,10 @@ export const useSessions = () =>
 export const useSession = (id: string | undefined) => useLiveQuery(() => (id ? db.sessions.get(id) : undefined), [id]);
 
 export const useJourneys = () =>
-  useLiveQuery(async () => (await db.journeys.orderBy('updatedAt').reverse().toArray()).filter((j) => !j.deletedAt), [], undefined);
-export const useJourney = (id: string | undefined) => useLiveQuery(() => (id ? db.journeys.get(id) : undefined), [id]);
+  useLiveQuery(async () => joinJourneys((await db.journeys.orderBy('updatedAt').reverse().toArray()).filter((j) => !j.deletedAt)), [], undefined);
+export const useJourney = (id: string | undefined) => useLiveQuery(() => (id ? loadJourney(id) : undefined), [id]);
+/** Guided journeys: the shipped ones and those made on this phone. */
+export const useDefinitions = () => useLiveQuery(definitions, []);
 
 /** Every scheduled workout that isn't removed. */
 export const useSchedule = () => useLiveQuery(() => db.schedule.filter((e) => !e.deletedAt).toArray(), []);

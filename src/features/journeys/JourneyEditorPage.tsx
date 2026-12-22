@@ -35,7 +35,7 @@ export function JourneyEditorPage() {
   const [j, setJ] = useState<Journey | null>(id ? null : createJourney({ name: '' }));
   const [picker, setPicker] = useState(false);
   const [more, setMore] = useState(false);
-  useEffect(() => { if (id) void db.journeys.get(id).then((x) => setJ(x ?? null)); }, [id]);
+  useEffect(() => { if (id) void db.journeys.get(id).then((x) => { if (x?.defId) navigate(`/journeys/${id}`, { replace: true }); else setJ(x ?? null); }); }, [id, navigate]);
   const byId = useMemo(() => new Map((circuits ?? []).map((c) => [c.id, c])), [circuits]);
   if (!j || !circuits || !exMap) return <div className="p-6 text-muted">Loading…</div>;
 

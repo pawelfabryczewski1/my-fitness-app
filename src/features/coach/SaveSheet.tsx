@@ -16,7 +16,7 @@ export function SaveSheet({ title, name: startName, week, onSave, onClose }: {
   title: string; name?: string; week?: string; onClose: () => void; onSave: (o: SaveOptions, schedule: boolean) => Promise<void>;
 }) {
   const folders = useFolders() ?? [];
-  const journeys = (useJourneys() ?? []).filter((j) => j.status === 'active' || j.status === 'paused').sort((a, b) => Number(b.status === 'active') - Number(a.status === 'active') || a.name.localeCompare(b.name));
+  const journeys = (useJourneys() ?? []).filter((j) => !j.defId && (j.status === 'active' || j.status === 'paused')).sort((a, b) => Number(b.status === 'active') - Number(a.status === 'active') || a.name.localeCompare(b.name));
   const [name, setName] = useState(startName ?? '');
   // Missing = the Coach folder, which is made when it is first needed.
   const [folderId, setFolderId] = useState<string | null>();

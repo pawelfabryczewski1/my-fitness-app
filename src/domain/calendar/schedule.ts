@@ -165,6 +165,8 @@ export function* slotDates(plan: Pick<JourneyPlan, 'daysPerWeek' | 'weekdays'>, 
 export interface PlanInput {
   journey: Journey;
   plan: JourneyPlan;
+  /** Guided journeys: exactly these workouts, in this order, instead of a repeating week. */
+  sequence?: string[];
   durationOf: (workoutId: string) => number;
   liveIds?: Set<string>;
   timeZone: string;
@@ -179,9 +181,9 @@ export interface PlanInput {
  */
 export function planJourney(p: PlanInput, now = Date.now()): ScheduledWorkout[] {
   const seq = weeklySequence(p.journey, p.liveIds);
-  if (!seq.length) return [];
+  if (!seq.length && !p.sequence?.length) return [];
   const total = seq.length * Math.max(1, p.plan.weeks);
-  const order = Array.from({ length: total }, (_, i) => seq[i % seq.length]);
+  const order = p.sequence ?? Array.from({ length: total }, (_, i) => seq[i % seq.length]);
   const dates = slotDates(p.plan, p.plan.startDate, p.isRest);
   return order.map((workoutId, i) => ({
     ...newEntry({ workoutId, journeyId: p.journey.id, date: dates.next().value as string, startTime: p.plan.startTime, durationMin: p.durationOf(workoutId), reminderOffsets: p.reminderOffsets, timeZone: p.timeZone }, now),
