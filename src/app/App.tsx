@@ -40,6 +40,7 @@ const InvitationsPage = lazy(() => import('../features/admin/InvitationsPage').t
 const AuditPage = lazy(() => import('../features/admin/AuditPage').then((m) => ({ default: m.AuditPage })));
 const AccessSettingsPage = lazy(() => import('../features/admin/AccessSettingsPage').then((m) => ({ default: m.AccessSettingsPage })));
 const MediaLibraryPage = lazy(() => import('../features/media/MediaLibraryPage').then((m) => ({ default: m.MediaLibraryPage })));
+const StatsPage = lazy(() => import('../features/stats/StatsPage').then((m) => ({ default: m.StatsPage })));
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
 export function App() {
@@ -88,6 +89,7 @@ function AppShell() {
           <Route path="/admin/media" element={<Suspense><MediaLibraryPage /></Suspense>} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/history/:id" element={<HistoryDetailPage />} />
+          <Route path="/stats" element={<StatsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/coach" element={<CoachPage />} />
           {RigGallery && <Route path="/dev/rig" element={<Suspense><RigGallery /></Suspense>} />}

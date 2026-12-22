@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useCan } from '../../access/session';
 import { dateIn, timeIn } from '../../domain/calendar/time';
-import { exerciseTally } from '../../domain/history/outcome';
+import { sessionTally } from '../../domain/history/outcome';
 import { isCompleted } from '../../domain/history/stats';
 import { formatDuration } from '../../domain/summary/summary';
 import type { Circuit, Journey, WorkoutSession } from '../../domain/types';
@@ -14,14 +14,6 @@ export function repeatUrl(s: WorkoutSession, circuit: Circuit | undefined, journ
   if (!circuit || circuit.deletedAt || circuit.isDraft) return undefined;
   const j = journey && !journey.deletedAt && (journey.status === 'active' || journey.status === 'paused') && journey.workoutIds.includes(s.circuitId) ? journey : undefined;
   return `/circuits/${circuit.id}/play${j ? `?journey=${j.id}` : ''}`;
-}
-
-/** Done and skipped exercises; a session without its plan is counted from its sets. */
-export function sessionTally(s: WorkoutSession): { done: number; skipped: number } {
-  if (s.circuitSnapshot?.blocks?.length) return exerciseTally(s.circuitSnapshot, s.sets);
-  const all = new Set(s.sets.map((x) => x.exerciseId));
-  const done = new Set(s.sets.filter((x) => x.status === 'completed').map((x) => x.exerciseId)).size;
-  return { done, skipped: all.size - done };
 }
 
 /** One finished workout: open it, or do it again. */

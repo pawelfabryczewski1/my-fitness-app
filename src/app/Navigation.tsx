@@ -32,13 +32,15 @@ export function MainNav({ pillars }: { pillars: Pillar[] }) {
 /** Top of every main screen: the pillar's sections, and Settings on a phone. */
 export function SectionBar({ pillar }: { pillar: Pillar }) {
   const many = pillar.sections.length > 1;
+  /** Four or more need the whole width of a phone. */
+  const tight = pillar.sections.length > 3;
   return (
     <div className="pt-safe flex shrink-0 items-center gap-2 pr-2 pl-4 md:pr-4">
       {many ? (
-        <nav aria-label={pillar.label} className="flex min-w-0 flex-1 gap-3 min-[360px]:gap-5">
+        <nav aria-label={pillar.label} className={`flex min-w-0 flex-1 ${tight ? 'justify-between min-[430px]:justify-start min-[430px]:gap-5' : 'gap-3 min-[360px]:gap-5'}`}>
           {pillar.sections.map((s) => (
             <NavLink key={s.to} to={s.to}
-              className={({ isActive }) => `flex min-h-12 items-center border-b-[3px] text-base font-bold min-[360px]:text-lg ${isActive ? 'border-accent text-text' : 'border-transparent text-muted'}`}>
+              className={({ isActive }) => `flex min-h-12 items-center border-b-[3px] font-bold ${tight ? 'text-[13px] min-[360px]:text-base min-[430px]:text-lg' : 'text-base min-[360px]:text-lg'} ${isActive ? 'border-accent text-text' : 'border-transparent text-muted'}`}>
               {s.label}
             </NavLink>
           ))}

@@ -8,7 +8,8 @@ import { calendarDefaults } from '../../domain/calendar/schedule';
 import { dateIn, timeIn } from '../../domain/calendar/time';
 import { fmtDay } from '../calendar/calendarUI';
 import { JourneyMark } from '../calendar/parts';
-import { repeatUrl, sessionTally } from './HistoryRow';
+import { repeatUrl } from './HistoryRow';
+import { sessionTally } from '../../domain/history/outcome';
 import { ConfirmDialog } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
 
