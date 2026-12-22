@@ -15,6 +15,8 @@ import { useLibraryStore } from '../../state/libraryStore';
 import { Tag } from '../../ui/Chip';
 import { muscleLabel } from '../../ui/labels';
 import { t } from '../../i18n/en';
+import { AirPlayButton } from '../tv/AirPlayButton';
+import { TvFeed } from '../tv/TvFeed';
 import { InfoButton } from '../explainer/InfoButton';
 import { MyProgress } from '../history/MyProgress';
 import { openExplainer } from '../explainer/explainerStore';
@@ -92,6 +94,7 @@ export function ExerciseDetailPage() {
             <button onClick={() => setPaused((p) => !p)} className="min-h-12 rounded-xl bg-surface-2 px-5 font-semibold">
               {paused ? `▶ ${t.detail.play}` : `❚❚ ${t.detail.pause}`}
             </button>
+            {shownKind === 'video' && <AirPlayButton />}
             {shownKind === 'animation' && (
               <div className="flex gap-1">
                 {SPEEDS.map((s) => (
@@ -103,6 +106,7 @@ export function ExerciseDetailPage() {
             )}
           </div>
         )}
+        <TvFeed exerciseId={ex.id} playing={!paused} />
         <p className="mt-2 text-center text-xs text-muted">{shownKind === 'animation' ? (license ? t.detail.uploadNote(t.editor.licenses[license.type]) : t.detail.rigNote) : t.media.detailNote[shownKind]}</p>
         <div className="mt-2 flex justify-center gap-3 text-xs" aria-label={t.media.available}>
           {(['video', 'illustration'] as const).map((k) => (

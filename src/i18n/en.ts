@@ -2,6 +2,7 @@
 import { calendarEn } from './calendar.en';
 import { coachEn } from './coach.en';
 import { mediaEn } from './media.en';
+import { tvEn } from './tv.en';
 import { statsEn } from './stats.en';
 import { guidedEn } from './guided.en';
 import { accessEn } from './access.en';
@@ -36,6 +37,7 @@ export const en = {
   calendar: calendarEn,
   coach: coachEn,
   media: mediaEn,
+  tv: tvEn,
   stats: statsEn,
   guided: guidedEn,
   access: accessEn,
@@ -703,6 +705,7 @@ export const en = {
     blockRest: 'BLOCK REST',
     sideSwitch: 'SWITCH SIDES',
     paused: 'PAUSED · tap to resume',
+    pausedShort: 'PAUSED',
     nextUp: 'Next up',
     firstUp: 'First up',
     lastOne: 'Last exercise!',

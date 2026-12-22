@@ -313,6 +313,8 @@ export interface Settings {
   voice: boolean;
   vibration: boolean; // Android only, iPhone has no web vibration
   countdownBeeps: 0 | 3 | 5;
+  /** Showing workouts on a TV: explanation already seen, and the way used last. */
+  tv?: { introSeen?: boolean; way?: 'stream' | 'mirror' };
   /** Seconds to get ready between two exercises that have no rest between them. Missing = 5, 0 = off. */
   transitionSec?: 0 | 5 | 10;
   voiceName?: string;

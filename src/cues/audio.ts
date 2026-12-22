@@ -22,10 +22,21 @@ export function setCueAudioMode(m: CueAudioMode) {
   applySession();
 }
 
+/** While a video is sent to a TV, iPhone needs the app to count as media playback. */
+let streaming = false;
+
+export function setStreamingAudio(on: boolean) {
+  if (streaming === on) return;
+  streaming = on;
+  applySession();
+  // Changing where sound goes can suspend the cue sounds.
+  if (ctx && ctx.state !== 'running') void ctx.resume().catch(() => undefined);
+}
+
 function applySession() {
   try {
     const nav = navigator as AudioSessionNav;
-    if (nav.audioSession) nav.audioSession.type = mode === 'loud' ? 'playback' : 'ambient';
+    if (nav.audioSession) nav.audioSession.type = streaming || mode === 'loud' ? 'playback' : 'ambient';
   } catch {
     /* not supported */
   }

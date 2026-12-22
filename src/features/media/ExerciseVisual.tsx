@@ -6,6 +6,7 @@ import { useExerciseVisuals } from '../../data/exerciseMedia';
 import { useSettings } from '../../data/hooks';
 import { availableKinds, pickVisual, type ExerciseVisuals, type MediaSourceRef, type VisualKind, type VisualRef } from '../../domain/media/exerciseMedia';
 import { t } from '../../i18n/en';
+import { useTv } from '../../tv/airplay';
 
 type AnimProps = Parameters<typeof ExerciseAnimation>[0];
 
@@ -89,6 +90,8 @@ function LoopVideo({ ref_, label, paused, still, className, onError }: { ref_: V
   const el = useRef<HTMLVideoElement>(null);
   const [ratioOf, setRatio] = useState<number>();
   const stopped = paused || still;
+  // A TV connecting or leaving can stop the phone's own video: start it again.
+  const tv = useTv((s) => s.status);
   useEffect(() => { if (url === null) onError(); }, [url, onError]);
   // The <video> asks for byte ranges, which the cache can't store; one full fetch keeps it for offline use.
   useEffect(() => prefetchVisual(ref_), [ref_]);
@@ -107,7 +110,7 @@ function LoopVideo({ ref_, label, paused, still, className, onError }: { ref_: V
       });
       return () => { left = true; if (retry) document.removeEventListener('click', retry); };
     }
-  }, [stopped, url]);
+  }, [stopped, url, tv]);
   // Pause when this video leaves the screen (next exercise): the element unmounts, which stops it.
   useEffect(() => { const v = el.current; return () => v?.pause(); }, [url]);
   if (!url) return <div className={className} />;

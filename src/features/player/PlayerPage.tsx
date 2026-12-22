@@ -24,6 +24,9 @@ import { shownPhase } from '../../domain/clock/shownPhase';
 import { FinishScreen } from './FinishScreen';
 import { PlayerScreen } from './PlayerScreen';
 import { PreStart } from './PreStart';
+import { BigScreen } from '../tv/BigScreen';
+import { TvFeed } from '../tv/TvFeed';
+import { useTv } from '../../tv/airplay';
 import { CueToggles, DEFAULT_TRANSITION_SEC } from './CueToggles';
 import { canResume, clearSaved, readSaved, resumeState, writeSaved, writeSeen } from './savedWorkout';
 import { t } from '../../i18n/en';
@@ -79,6 +82,8 @@ export function PlayerPage() {
 
   const playing = !!state && !clock.isFinished(state);
   useWakeLock(playing);
+  const bigScreen = useTv((s) => s.bigScreen);
+  useEffect(() => { if (!playing) useTv.setState({ bigScreen: false }); return () => useTv.setState({ bigScreen: false }); }, [playing]);
 
   // Continue a workout that was interrupted (app closed, phone restarted), or show the summary of one not saved yet.
   useEffect(() => {
@@ -262,10 +267,12 @@ export function PlayerPage() {
   }
 
   const shownId = shownPhase(timeline, state.phaseIndex).exerciseId;
+  const Screen = bigScreen ? BigScreen : PlayerScreen;
 
   return (
     <>
-      <PlayerScreen circuit={active} timeline={timeline} state={state} now={now} exMap={exMap} videoPaused={videoPausedFor === shownId} onShownKind={setShownKind}
+      <TvFeed exerciseId={shownId} playing={!clock.isPaused(state) && videoPausedFor !== shownId} />
+      <Screen circuit={active} timeline={timeline} state={state} now={now} exMap={exMap} videoPaused={videoPausedFor === shownId} onShownKind={setShownKind}
         actions={{
           togglePause: () => {
             unlockAudio();
@@ -323,6 +330,7 @@ export function PlayerPage() {
             <MediaChoice exerciseId={shownId} shown={shownKind} still={settings.workoutPicture === 'still'}
               videoPaused={videoPausedFor === shownId} onVideoPaused={(v) => setVideoPausedFor(v ? shownId : undefined)} />
           )}
+          <SheetButton onClick={() => { setMenu(false); useTv.setState({ bigScreen: !bigScreen }); }}>{bigScreen ? t.tv.bigOff : t.tv.bigOn}</SheetButton>
           <SheetButton onClick={() => { setMenu(false); setConfirm('restart'); }}>↻ {t.player.restart}</SheetButton>
           <SheetButton danger onClick={() => { setMenu(false); setConfirm('end'); }}>{t.player.finishWorkout}</SheetButton>
         </Sheet>
