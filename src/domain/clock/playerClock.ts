@@ -28,9 +28,13 @@ export interface PlayerState {
   startedAt: number;
   finishedAt?: number;
   results: Record<number, PhaseResult>;
+  /** Repetitions changed for the set that is running now. */
+  repsNow?: number;
 }
 
 export type PlayerEvent =
+  /** A rest is over and the next exercise waits for a tap (automatic transitions are off). */
+  | { type: 'held'; phaseIndex: number }
   | { type: 'phaseStart'; phaseIndex: number }
   | { type: 'finished' };
 
@@ -62,8 +66,14 @@ function enter(t: Timeline, s: PlayerState, index: number, at: number, events: P
     return { ...s, phaseIndex: t.phases.length - 1, finishedAt: at, adjustMs: 0, pausedAt: undefined };
   }
   events.push({ type: 'phaseStart', phaseIndex: index });
-  return { ...s, phaseIndex: index, phaseStartedAt: at, adjustMs: 0 };
+  return { ...s, phaseIndex: index, phaseStartedAt: at, adjustMs: 0, repsNow: undefined };
 }
+
+/** A break before the next exercise. The countdown at the start always runs by itself. */
+const isBreak = (p: Phase | undefined) => !!p && (p.kind === 'rest' || p.kind === 'roundRest' || p.kind === 'blockRest' || (p.kind === 'getReady' && p.index > 0));
+
+/** The break is over, and the next exercise starts when you say so. */
+export const isHeld = (t: Timeline, s: PlayerState) => !isFinished(s) && s.pausedAt !== undefined && isBreak(t.phases[s.phaseIndex]) && remainingMs(t, s, s.pausedAt) === 0;
 
 function record(s: PlayerState, status: PhaseResult['status'], actualMs: number, extra: Partial<PhaseResult> = {}): PlayerState {
   const prev = s.results[s.phaseIndex];
@@ -73,8 +83,9 @@ function record(s: PlayerState, status: PhaseResult['status'], actualMs: number,
 /**
  * Advances through every timed phase that has ended by `now`. Each new phase
  * starts exactly when the previous one should have ended, so time is never lost.
+ * With `hold`, a break that is over waits for a tap instead of starting the next exercise.
  */
-export function tick(t: Timeline, s: PlayerState, now: number): { state: PlayerState; events: PlayerEvent[] } {
+export function tick(t: Timeline, s: PlayerState, now: number, hold = false): { state: PlayerState; events: PlayerEvent[] } {
   const events: PlayerEvent[] = [];
   let st = s;
   while (!isFinished(st) && !isPaused(st)) {
@@ -82,6 +93,11 @@ export function tick(t: Timeline, s: PlayerState, now: number): { state: PlayerS
     const len = phaseLengthMs(p, st);
     if (len === null || now - st.phaseStartedAt < len) break;
     const endAt = st.phaseStartedAt + len;
+    if (hold && isBreak(p)) {
+      st = { ...st, pausedAt: endAt };
+      events.push({ type: 'held', phaseIndex: st.phaseIndex });
+      break;
+    }
     if (p.kind === 'work') st = record(st, 'completed', len, { reps: p.targetReps, weightKg: p.weightKg });
     st = enter(t, st, st.phaseIndex + 1, endAt, events);
   }
@@ -104,7 +120,7 @@ export function done(t: Timeline, s: PlayerState, now: number, logged: Partial<P
   const events: PlayerEvent[] = [];
   if (!p || isFinished(s)) return { state: s, events };
   let st = resume(s, now);
-  if (p.kind === 'work') st = record(st, 'completed', elapsedMs(s, now), { reps: p.targetReps, weightKg: p.weightKg, ...logged });
+  if (p.kind === 'work') st = record(st, 'completed', elapsedMs(s, now), { reps: s.repsNow ?? p.targetReps, weightKg: p.weightKg, ...logged });
   return { state: enter(t, st, s.phaseIndex + 1, now, events), events };
 }
 
@@ -205,14 +221,24 @@ export function activeMs(s: PlayerState, now: number): number {
   return Math.max(0, end - s.startedAt - s.pausedTotalMs);
 }
 
+/** Planned time before, in and after the current phase; repetitions are estimated. */
+export function planParts(t: Timeline, s: PlayerState): { before: number; now: number; after: number } {
+  const weight = (p: Phase) => p.durationMs ?? (p.targetReps || 1) * SEC_PER_REP * 1000;
+  const sum = (ps: Phase[]) => ps.reduce((a, p) => a + weight(p), 0);
+  return { before: sum(t.phases.slice(0, s.phaseIndex)), now: weight(t.phases[s.phaseIndex]), after: sum(t.phases.slice(s.phaseIndex + 1)) };
+}
+
 /** Progress 0..1 across the timeline by planned time; reps are estimated and fill up to Done. */
 export function progress(t: Timeline, s: PlayerState, now: number): number {
   if (isFinished(s)) return 1;
-  const weight = (p: Phase) => p.durationMs ?? (p.targetReps || 1) * SEC_PER_REP * 1000;
-  const total = t.phases.reduce((a, p) => a + weight(p), 0) || 1;
-  const before = t.phases.slice(0, s.phaseIndex).reduce((a, p) => a + weight(p), 0);
-  const cur = t.phases[s.phaseIndex];
-  const len = phaseLengthMs(cur, s);
-  const within = Math.min(len === null ? 0.95 : 1, elapsedMs(s, now) / ((len ?? weight(cur)) || 1)) * weight(cur);
-  return Math.min(1, (before + within) / total);
+  const plan = planParts(t, s);
+  const len = phaseLengthMs(t.phases[s.phaseIndex], s);
+  const within = Math.min(len === null ? 0.95 : 1, elapsedMs(s, now) / ((len ?? plan.now) || 1)) * plan.now;
+  return Math.min(1, (plan.before + within) / (plan.before + plan.now + plan.after || 1));
+}
+
+/** Changes the repetitions of the running set; that number is saved when the set is done. */
+export function setReps(t: Timeline, s: PlayerState, reps: number): PlayerState {
+  const p = t.phases[s.phaseIndex];
+  return isFinished(s) || p?.kind !== 'work' || p.durationMs !== null ? s : { ...s, repsNow: Math.max(0, Math.round(reps)) };
 }

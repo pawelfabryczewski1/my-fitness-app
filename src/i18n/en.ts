@@ -3,6 +3,7 @@ import { calendarEn } from './calendar.en';
 import { coachEn } from './coach.en';
 import { mediaEn } from './media.en';
 import { tvEn } from './tv.en';
+import { tvLinkEn } from './tvLink.en';
 import { statsEn } from './stats.en';
 import { guidedEn } from './guided.en';
 import { accessEn } from './access.en';
@@ -38,6 +39,7 @@ export const en = {
   coach: coachEn,
   media: mediaEn,
   tv: tvEn,
+  tvLink: tvLinkEn,
   stats: statsEn,
   guided: guidedEn,
   access: accessEn,
@@ -751,6 +753,7 @@ export const en = {
     sayRest: (sec: number, next?: string) => `Rest ${sec} seconds.${next ? ` Next: ${next}.` : ''}`,
     sayNextDose: (name: string, dose: string) => `${name}, ${dose}`,
     saySwitch: 'Switch sides.',
+    sayHeld: 'Rest is over. Start when you are ready.',
     sayFinish: 'Workout complete. Great job!',
     saySeconds: (n: number) => `${n} seconds`,
     sayReps: (n: number) => `${n} reps`,

@@ -12,6 +12,7 @@ import type { Equipment } from '../../domain/types';
 import { TransitionPicker } from '../player/CueToggles';
 import { isAppleDevice } from '../../tv/airplay';
 import { MirroringSwitch } from '../tv/Mirroring';
+import { TvDisplaySettings } from '../tv/TvScreenSheet';
 import { ShareViaAirPlay } from '../tv/ShareViaAirPlay';
 import { Icon } from '../../ui/Icon';
 import { t } from '../../i18n/en';
@@ -169,6 +170,7 @@ export function SettingsPage() {
           </div>
         </Collapsible>
       )}
+      {settings && <Collapsible id="tv-screen" title={t.tvLink.title} summary={t.tvLink.settingsSummary}><div className="px-4 pb-3"><TvDisplaySettings settings={settings} /></div></Collapsible>}
       {airPlay && <ShareViaAirPlay onClose={() => setAirPlay(false)} />}
 
       {settings && (

@@ -2,6 +2,7 @@ import type { Adjustment, JourneyPath, JourneyRun, TrackChoice } from './journey
 // Domain model for My Fitness App.
 import type { CoachProfile } from './coach/types';
 import type { MediaPreference, VisualKind } from './media/exerciseMedia';
+import type { TvDisplay } from './tv/protocol';
 // Pure TypeScript: no React, no Dexie. See DECISIONS.md D4, D8.
 
 // ---------- shared ----------
@@ -314,7 +315,11 @@ export interface Settings {
   vibration: boolean; // Android only, iPhone has no web vibration
   countdownBeeps: 0 | 3 | 5;
   /** Showing workouts on a TV: explanation already seen, and the way used last. */
-  tv?: { introSeen?: boolean; way?: 'stream' | 'mirror' };
+  tv?: { introSeen?: boolean; way?: 'stream' | 'mirror' | 'screen' };
+  /** What the TV screen shows during a workout. Missing = TV_DEFAULTS. */
+  tvDisplay?: TvDisplay;
+  /** Start the next exercise by itself when a rest is over. Missing = true. */
+  autoNext?: boolean;
   /** Seconds to get ready between two exercises that have no rest between them. Missing = 5, 0 = off. */
   transitionSec?: 0 | 5 | 10;
   voiceName?: string;

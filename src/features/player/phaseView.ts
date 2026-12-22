@@ -1,4 +1,4 @@
-import { activeMs, isPaused, phaseLengthMs, progress, remainingMs, type PlayerState } from '../../domain/clock/playerClock';
+import { activeMs, isHeld, isPaused, phaseLengthMs, progress, remainingMs, type PlayerState } from '../../domain/clock/playerClock';
 import { shownPhase } from '../../domain/clock/shownPhase';
 import { exerciseNumber } from '../../domain/history/outcome';
 import { timelineSec } from '../../domain/timeline/buildTimeline';
@@ -51,6 +51,8 @@ export function phaseView(circuit: Circuit, timeline: Timeline, state: PlayerSta
   return {
     p, isRest, shown, ex, block, upcomingId, lastWork, lastResult,
     paused: isPaused(state),
+    /** A break is over and waits for a tap. */
+    held: isHeld(timeline, state),
     color: COLORS[p.kind],
     cx: block?.exercises.find((x) => x.id === shown?.circuitExerciseId),
     rem: remainingMs(timeline, state, now),
