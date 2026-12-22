@@ -1,4 +1,7 @@
 import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { useDefinitions, useJourneys } from '../../../data/hooks';
+import { nextJourney } from '../../../domain/journey/engine/profile';
 import type { GuidedJourney } from '../../../domain/journey/engine/engine';
 import { journeyResults } from '../../../domain/journey/engine/results';
 import { formatBest } from '../../../domain/history/records';
@@ -6,6 +9,7 @@ import type { Exercise, WorkoutSession } from '../../../domain/types';
 import { t } from '../../../i18n/en';
 import { Medal } from './Badge';
 import { formatTestValue, improvement } from './format';
+import { AreaList, areaNames } from './ProfileCard';
 
 const d = t.guided.done;
 const COLORS = ['accent', 'done', 'ready', 'rest'];
@@ -28,6 +32,10 @@ const Row = ({ name, from, to, gain }: { name: string; from: string; to: string;
 export function JourneyDone({ j, sessions, exMap, celebrate }: { j: GuidedJourney; sessions: WorkoutSession[]; exMap: Map<string, Exercise>; celebrate?: boolean }) {
   const r = useMemo(() => journeyResults(j, sessions, exMap), [j, sessions, exMap]);
   const { def } = j.run;
+  const defs = useDefinitions();
+  const journeys = useJourneys();
+  const next = defs && journeys && nextJourney(def, r.profile, defs, journeys.flatMap((x) => (x.defId && x.completedAt ? [x.defId] : [])));
+  const improve = [...r.profile.weakest, ...r.profile.develop];
   return (
     <section role={celebrate ? 'status' : undefined} className="rounded-3xl border-2 border-done bg-surface p-4 text-center">
       {celebrate && <Confetti />}
@@ -35,8 +43,9 @@ export function JourneyDone({ j, sessions, exMap, celebrate }: { j: GuidedJourne
       <h2 className="mt-2 text-2xl font-black leading-tight">{d.title}</h2>
       <p className="text-muted">{d.badge(def.name)}</p>
       <dl className="mt-4 grid grid-cols-2 gap-2">
-        {([[d.workouts, String(r.workouts)], [d.time, minutes(r.ms)], ...(r.targets ? [[d.targets, String(r.targets)] as const] : [])] as const).map(([k, v]) => <div key={k} className="flex flex-col-reverse rounded-2xl bg-surface-2 p-3 last:odd:col-span-2"><dt className="text-sm text-muted">{k}</dt><dd className="text-2xl font-black tabular-nums">{v}</dd></div>)}
+        {([[d.workouts, String(r.workouts)], [d.time, minutes(r.ms)], ...(r.challenges.total > 1 ? [[d.challenges, String(r.challenges.done)] as const] : []), ...(r.targets ? [[d.targets, String(r.targets)] as const] : [])] as const).map(([k, v]) => <div key={k} className="flex flex-col-reverse rounded-2xl bg-surface-2 p-3 last:odd:col-span-2"><dt className="text-sm text-muted">{k}</dt><dd className="text-2xl font-black tabular-nums">{v}</dd></div>)}
       </dl>
+      {r.profile.tested.length > 1 && <div className="mt-4 text-left"><h3 className="text-sm font-semibold text-muted">{d.profile}</h3><AreaList p={r.profile} />{improve.length > 0 && <p className="mt-1"><span className="text-muted">{d.improve}: </span>{areaNames(improve)}</p>}</div>}
       {(r.tests.length > 0 || r.exercises.length > 0) ? (
         <div className="mt-4 text-left">
           <h3 className="text-sm font-semibold text-muted">{d.gains}</h3>
@@ -46,6 +55,13 @@ export function JourneyDone({ j, sessions, exMap, celebrate }: { j: GuidedJourne
           </ul>
         </div>
       ) : <p className="mt-3 text-sm text-muted">{d.noGains}</p>}
+      {next && (
+        <Link to={`/journeys/guided/${next.def.id}`} className="mt-4 flex min-h-16 items-center gap-3 rounded-2xl bg-surface-2 p-3 text-left">
+          <span aria-hidden className="text-3xl">{next.def.icon}</span>
+          <span className="min-w-0 flex-1"><span className="block text-sm text-muted">{d.nextJourney}</span><span className="block font-bold leading-tight">{next.def.name}</span>{next.area && <span className="block text-sm text-muted">{d.nextArea(t.guided.areas[next.area])}</span>}</span>
+          <span aria-hidden className="text-xl text-muted">›</span>
+        </Link>
+      )}
     </section>
   );
 }

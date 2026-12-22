@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ulid } from 'ulid';
-import type { Area, ChallengeDef, JourneyDefinition, ProgressionMode, WorkoutStep } from '../../../domain/journey/engine/types';
+import type { Area, ChallengeDef, JourneyDefinition, ProgressionMode, TrackDef, WorkoutStep } from '../../../domain/journey/engine/types';
 import type { Circuit, Difficulty } from '../../../domain/types';
 import { t } from '../../../i18n/en';
 import { Chip } from '../../../ui/Chip';
@@ -33,10 +33,12 @@ export function ChallengeEditor({ d, c, i, circuits, refName, toRef, onChange, o
   const [picker, setPicker] = useState<'steps' | number | null>(null);
   const set = (patch: Partial<ChallengeDef>) => onChange({ ...c, ...patch });
   const setStep = (k: number, patch: Partial<WorkoutStep>) => set({ steps: replaced(c.steps, k, { ...c.steps[k], ...patch }) });
+  const setTracks = (tracks: TrackDef[]) => set({ tracks: tracks.length ? tracks : undefined });
   const others = d.challenges.filter((x) => x.id !== c.id);
   /** Also takes the workout off the targets that named it. */
   const removeStep = (k: number) => set({
     steps: c.steps.filter((_, x) => x !== k),
+    tracks: c.tracks?.map((x) => ({ ...x, steps: x.steps.filter((y) => y !== c.steps[k].id) })),
     milestones: c.milestones.map((m) => { const steps = m.steps?.filter((x) => x !== c.steps[k].id); return { ...m, steps: steps?.length ? steps : undefined }; }),
   });
   const must = c.steps.filter((s) => !s.optional).length;
@@ -100,6 +102,26 @@ export function ChallengeEditor({ d, c, i, circuits, refName, toRef, onChange, o
           {c.mode === 'sequential' && must > 0 && <Stepper label={a.min} value={Math.min(c.minWorkouts ?? must, must)} min={1} max={must} onChange={(n) => set({ minWorkouts: n === must ? undefined : n })} format={(n) => (n === must ? a.all : String(n))} />}
           {c.mode === 'adaptive' && <Stepper label={a.min} value={c.minWorkouts ?? Math.max(3, c.steps.length)} min={1} max={60} onChange={(minWorkouts) => set({ minWorkouts })} />}
 
+          {c.mode === 'adaptive' && (
+            <Group label={a.tracks}>
+              <p className="text-sm text-muted">{a.tracksHint}</p>
+              <ol className="mt-2 space-y-2">
+                {(c.tracks ?? []).map((x, k) => {
+                  const patch = (y: Partial<TrackDef>) => setTracks(replaced(c.tracks!, k, { ...x, ...y }));
+                  return (
+                    <li key={x.id} className="space-y-2 rounded-xl border border-line p-2">
+                      <input aria-label={a.trackName} placeholder={a.trackName} className={input} value={x.name} onChange={(e) => patch({ name: e.target.value })} />
+                      <div className="flex justify-end"><Moves name={x.name || `${k + 1}`} i={k} n={c.tracks!.length} onMove={(by) => setTracks(moved(c.tracks!, k, by))} onRemove={() => setTracks(c.tracks!.filter((_, y) => y !== k))} /></div>
+                      <textarea rows={2} aria-label={`${a.trackText}: ${x.name}`} placeholder={a.trackText} className={`${input} h-auto py-2`} value={x.description} onChange={(e) => patch({ description: e.target.value })} />
+                      <Group label={a.trackAreas}><div className="flex flex-wrap gap-2">{AREAS.map((y) => <Chip key={y} active={x.areas.includes(y)} onClick={() => patch({ areas: x.areas.includes(y) ? x.areas.filter((z) => z !== y) : [...x.areas, y] })}>{g.areas[y]}</Chip>)}</div></Group>
+                      <Group label={a.trackWorkouts}>{c.steps.map((s) => <Check key={s.id} label={s.name ?? nameOf(s.workout)} checked={x.steps.includes(s.id)} onChange={(on) => patch({ steps: on ? [...x.steps, s.id] : x.steps.filter((y) => y !== s.id) })} />)}</Group>
+                    </li>
+                  );
+                })}
+              </ol>
+              <button type="button" onClick={() => setTracks([...(c.tracks ?? []), { id: ulid(), name: '', description: '', areas: [], steps: [] }])} className={`${small} mt-2 w-full`}>{a.addTrack}</button>
+            </Group>
+          )}
           {(c.mode === 'milestone' || c.milestones.length > 0) && (
             <Group label={a.milestones}>
               <ol className="space-y-2">

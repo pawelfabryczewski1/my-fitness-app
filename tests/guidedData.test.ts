@@ -191,4 +191,37 @@ describe('guided journeys on the phone', () => {
     expect(await db.media.get(asset.id)).toBeUndefined();
     expect((await db.assessments.toArray())[0].deletedAt).toBeGreaterThan(0);
   });
+  it('keeps your way, your answers and skipped days, and reuses results from another journey at once', async () => {
+    const other = (await guidedRepo.enroll('def_athletic-performance'))!;
+    for (const [k, v] of [['broad-jump', 120], ['deep-squat', 40], ['one-leg', 12]] as const) await guidedRepo.recordAssessment(other, k, v);
+    const id = (await guidedRepo.enroll('def_lower-body'))!;
+    expect((await guidedRepo.knownResults(id)).map((x) => x.test.id)).toEqual(['broad-jump', 'deep-squat', 'one-leg']);
+    expect(await guidedRepo.useKnownResults(id)).toBe(3);
+    expect((await state(id)).next).toMatchObject({ kind: 'track' });
+    await guidedRepo.chooseTrack(id, 'lb-develop', 'nope');
+    expect((await db.journeys.get(id))!.tracks).toBeUndefined();
+    await guidedRepo.chooseTrack(id, 'lb-develop', 'lbd-mobility');
+    const next = (await state(id)).workout!;
+    const row = { workoutId: next.workoutId, journeyId: id, status: 'skipped' as const, durationMin: 20, timeZone: 'Europe/Warsaw', reminderOffsets: [], createdAt: 0, updatedAt: 0 };
+    await db.schedule.bulkAdd([{ ...row, id: 'a', date: '2026-01-05' }, { ...row, id: 'b', date: '2026-01-07' }] as never);
+    const [p] = (await state(id)).proposals;
+    expect(p).toMatchObject({ change: { kind: 'swap', stepId: next.stepId }, why: { kind: 'skipped', n: 2 } });
+    await guidedRepo.adjust(id, p.change, true, 'coach');
+    const after = await state(id);
+    expect(after.proposals).toEqual([]);
+    expect(after.workout!.workoutId).not.toBe(next.workoutId);
+    const file = JSON.parse(JSON.stringify(await createBackup()));
+    expect(file.journeys.find((x: { id: string }) => x.id === id)).toMatchObject({ tracks: { 'lb-develop': { id: 'lbd-mobility' } }, adjustments: [{ accepted: true, by: 'coach' }] });
+  });
+  it('leaves out workouts that need equipment you turned off', async () => {
+    const id = (await guidedRepo.enroll('def_lower-body'))!;
+    for (const [k, v] of [['squats', 40], ['broad-jump', 220], ['deep-squat', 95], ['one-leg', 40]] as const) await guidedRepo.recordAssessment(id, k, v);
+    await guidedRepo.chooseTrack(id, 'lb-develop', 'lbd-strength');
+    const before = (await state(id)).workout!;
+    const c = (await db.circuits.get(before.workoutId))!;
+    const keys = (await db.exercises.bulkGet(c.blocks.flatMap((b) => b.exercises.map((x) => x.exerciseId)))).flatMap((e) => e!.equipmentKeys).filter((k) => k !== 'bodyweight');
+    expect(keys.length).toBeGreaterThan(0);
+    for (const e of await db.equipment.toArray()) if (keys.includes(e.key)) await db.equipment.update(e.id, { available: false });
+    expect((await state(id)).workout!.workoutId).not.toBe(before.workoutId);
+  });
 });

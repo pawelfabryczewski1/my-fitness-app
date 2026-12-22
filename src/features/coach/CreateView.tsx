@@ -1,4 +1,9 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { evaluate, isGuided } from '../../domain/journey/engine/engine';
+import { insights } from '../../domain/journey/engine/insights';
+import { insightText } from '../journeys/guided/CoachNotes';
+import { useCalendarData } from '../calendar/calendarUI';
+import { whyText } from '../journeys/guided/words';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { buildFromRequest } from '../../data/coachRepo';
 import { AREA_LABEL, THEME_LABEL } from '../../domain/coach/compose';
@@ -50,6 +55,7 @@ export function CoachHome({ profile, openProfile }: ViewProps) {
           {tc.examples.map((x) => <li key={x}><button onClick={() => create(x)} className="min-h-11 text-left text-[15px] font-medium text-accent">“{x}”</button></li>)}
         </ul>
       </section>
+      <JourneyCoach />
       <section>
         <Heading>{tc.helpWith}</Heading>
         <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -66,6 +72,34 @@ export function CoachHome({ profile, openProfile }: ViewProps) {
       </section>
       <p className="text-sm text-muted">{tc.howItWorks}</p>
     </div>
+  );
+}
+
+/** Guided journeys you are on: why the next step is what it is, and changes waiting for your answer. */
+function JourneyCoach() {
+  const data = useCalendarData();
+  const list = useMemo(() => (data ? [...data.journeys.values()].filter(isGuided).filter((j) => j.status === 'active').map((j) => ({ j, s: evaluate(j, data.sessions) })) : []), [data]);
+  if (!list.length) return null;
+  return (
+    <section>
+      <Heading>{t.guided.title}</Heading>
+      <ul className="mt-2 space-y-2">{list.map(({ j, s }) => {
+        const note = insights(j, s, data!.sessions)[0];
+        const why = s.next && 'why' in s.next ? s.next.why[0] : undefined;
+        return (
+          <li key={j.id}>
+            <Link to={`/journeys/${j.id}`} className="flex min-h-16 items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 active:bg-surface-2">
+              <span aria-hidden className="text-2xl">{j.icon}</span>
+              <span className="min-w-0 flex-1"><span className="block text-[17px] font-bold leading-tight">{j.name}</span>
+                {s.proposals.length > 0 && <span className="block text-sm font-semibold text-accent">{t.guided.adapt.title}: {s.proposals.length}</span>}
+                {why && <span className="block text-sm text-muted">{s.workout && s.next?.kind === 'workout' ? `${data!.circuits.get(s.workout.workoutId)?.name}: ` : ''}{whyText(why)}</span>}
+                {note && <span className="block text-sm text-muted">{insightText(note)}</span>}</span>
+              <span aria-hidden className="text-xl text-muted">›</span>
+            </Link>
+          </li>
+        );
+      })}</ul>
+    </section>
   );
 }
 

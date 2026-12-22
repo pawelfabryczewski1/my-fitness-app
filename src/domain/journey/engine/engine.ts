@@ -3,8 +3,10 @@
 // they happened, so saving twice, deleting a workout or a late sync can't leave a wrong unlock behind.
 import type { Difficulty, Journey, WorkoutSession } from '../../types';
 import { isCompleted } from '../../history/stats';
-import type { Area, Assessment, ChallengeDef, Condition, JourneyDefinition, JourneyRun, MilestoneDef, ProgressionMode, TestDef, WorkoutStep } from './types';
+import type { AdaptiveRules, Area, Assessment, ChallengeDef, Condition, JourneyDefinition, JourneyRun, MilestoneDef, ProgressionMode, TestDef, TrackDef, WorkoutStep } from './types';
 import { DEFAULT_ADAPTIVE } from './types';
+import { chosenLevel, paceOf, proposeLevel, proposePace, proposeSwap, swapsOf, type Proposal } from './adapt';
+import { forkAreas, recommendTrack, trackFocus, type TrackWhy } from './tracks';
 import { suggestPaths, type PathSuggestion } from './paths';
 
 const RANKS: Difficulty[] = ['beginner', 'intermediate', 'advanced'];
@@ -61,6 +63,8 @@ interface Replay {
   steps: Map<string, { at: number; times: number }>;
   /** Workouts that count for a challenge, oldest first. */
   byChallenge: Map<string, { s: WorkoutSession; stepId: string }[]>;
+  /** Workouts stopped before half of them was done. They count for nothing, but say something about difficulty. */
+  stopped: { s: WorkoutSession; challengeId: string; stepId: string }[];
   milestones: Map<string, number>;
   challenges: Map<string, number>;
   tests: Assessment[];
@@ -90,6 +94,7 @@ function check(cond: Condition, c: ChallengeDef, r: Replay, def: JourneyDefiniti
       const s = count(c.milestones.length - c.milestones.filter((m) => !r.milestones.has(m.id)).length, cond.count);
       return s.met || !now ? s : { ...s, part: Math.min(1, (s.have + average(now.conditions.map((x) => check(x, c, r, def).part))) / cond.count) };
     }
+    case 'improved': return count(def.tests.map((t) => testStanding(t, r.tests)).filter((s) => s.best && s.best.value !== s.baseline!.value).length, cond.count);
     case 'challenge': return count(r.challenges.has(cond.challengeId) ? 1 : 0, 1);
     case 'level': {
       const a = areaStandings(def, r.tests).find((x) => x.area === cond.area);
@@ -135,7 +140,7 @@ const frontier = (c: ChallengeDef, r: Replay) => c.steps.findIndex((s) => !s.opt
 function replay(j: GuidedJourney, sessions: WorkoutSession[]): Replay {
   const { def } = j.run;
   const way = route(j);
-  const r: Replay = { steps: new Map(), byChallenge: new Map(), milestones: new Map(), challenges: new Map(), tests: [], sessions: 0 };
+  const r: Replay = { steps: new Map(), byChallenge: new Map(), stopped: [], milestones: new Map(), challenges: new Map(), tests: [], sessions: 0 };
   // One workout is one event, however often it was saved.
   const mine = [...new Map(sessions.filter((s) => !s.deletedAt && s.journeyId === j.id && isCompleted(s)).map((s) => [s.id, s])).values()];
   const events = [
@@ -174,6 +179,11 @@ function replay(j: GuidedJourney, sessions: WorkoutSession[]): Replay {
     }
     settle(e.at);
   }
+  for (const s of new Map(sessions.filter((x) => !x.deletedAt && x.journeyId === j.id && !isCompleted(x)).map((x) => [x.id, x])).values()) {
+    const fits = way.flatMap((c) => c.steps.filter((x) => matches(x, s, j.run)).map((x) => ({ s, challengeId: c.id, stepId: x.id })));
+    const pick = fits.find((f) => !r.challenges.has(f.challengeId));
+    if (pick) r.stopped.push(pick);
+  }
   return r;
 }
 
@@ -187,8 +197,10 @@ export type EngineWhy =
   | { kind: 'foundation'; tries: number }
   | { kind: 'level'; area: Area; level: Difficulty }
   | { kind: 'noTest'; area?: Area }
-  | { kind: 'stepUp'; easy: number; level: Difficulty }
-  | { kind: 'stepDown'; level: Difficulty }
+  | { kind: 'track'; track: string }
+  | { kind: 'chosen' | 'adjusted'; level: Difficulty }
+  | { kind: 'variety' | 'gear' | 'gearSkip' | 'needsGear' | 'swapped' }
+  | { kind: 'fork' }
   | { kind: 'baseline' }
   | { kind: 'retest'; workouts: number }
   | { kind: 'reassess'; weeks: number }
@@ -198,11 +210,18 @@ export type Next =
   | { kind: 'workout'; challengeId: string; stepId: string; workoutId: string; why: EngineWhy[] }
   | { kind: 'test'; testIds: string[]; challengeId?: string; why: EngineWhy[] }
   | { kind: 'path' }
+  | { kind: 'track'; challengeId: string }
   | { kind: 'missing'; challengeId: string }
   | { kind: 'finish' };
 
 export type StepStatus = 'done' | 'next' | 'open' | 'locked' | 'missing';
-export interface StepState { def: WorkoutStep; status: StepStatus; workoutId?: string; alternatives: string[]; doneAt?: number; times: number }
+export interface StepState { def: WorkoutStep; status: StepStatus; workoutId?: string; alternatives: string[]; doneAt?: number; times: number;
+  /** Started instead of its own workout: a swap you accepted, or a substitute you have the equipment for. */
+  use?: string;
+  /** Replaced by another workout of the challenge, so it isn't suggested. */
+  away?: boolean;
+}
+export interface TrackState { def: TrackDef; chosen: boolean; recommended?: TrackWhy; /** Your workouts from it so far. */ workouts: number }
 export interface MilestoneStateG { def: MilestoneDef; status: 'done' | 'current' | 'locked'; at?: number; conditions: ConditionState[];
   /** 0..1, the average of its conditions. */
   pct: number;
@@ -223,6 +242,11 @@ export interface ChallengeState {
   workouts: number;
   /** Steps suggested now: those of the running target, or the easier ones when it doesn't come closer. */
   pool: string[];
+  /** The ways through it, when it has several. */
+  tracks: TrackState[];
+  track?: TrackState;
+  /** The area its level follows. */
+  focus?: Area;
   /** Adaptive: the level suggested now and why. */
   level?: Difficulty;
   levelWhy: EngineWhy[];
@@ -244,24 +268,22 @@ export interface EngineState {
   areas: AreaStanding[];
   /** A path to accept or decline; the first is the recommendation. Your path never changes by itself. */
   suggestions: PathSuggestion[];
+  /** Changes that would suit you now, each with its reason. They wait for your yes. */
+  proposals: Proposal[];
+  /** Workouts a week you train at: recommended, or as agreed. */
+  pace: number;
   /** Every path your tests allow, for changing it yourself at any time. */
   paths: PathSuggestion[];
 }
 
-/** Adaptive difficulty: starts at the tested level, one up after easy workouts, one down after a very hard one. */
-function adaptiveLevel(c: ChallengeDef, areas: AreaStanding[], r: Replay, rules: { easyToLevelUp: number }): { level: Difficulty; why: EngineWhy[] } {
-  const a = areas.find((x) => x.area === c.area);
-  let level: Difficulty = a?.level ?? c.level ?? 'beginner';
-  let why: EngineWhy[] = a?.level && c.area ? [{ kind: 'level', area: c.area, level }] : [{ kind: 'noTest', area: c.area }];
-  let easy = 0;
-  for (const { s } of r.byChallenge.get(c.id) ?? []) {
-    if (a?.at && s.endedAt < a.at) continue; // a newer test already says more
-    if (s.rpe === undefined) continue;
-    easy = s.rpe <= 6 ? easy + 1 : 0;
-    if (easy >= rules.easyToLevelUp && level !== 'advanced') { level = RANKS[rank(level) + 1]; why = [{ kind: 'stepUp', easy, level }]; easy = 0; }
-    else if (s.rpe >= 9 && level !== 'beginner') { level = RANKS[rank(level) - 1]; why = [{ kind: 'stepDown', level }]; }
-  }
-  return { level, why };
+/** Adaptive difficulty: the tested level, or the one you accepted or chose since that test. It never moves by itself. */
+function adaptiveLevel(c: ChallengeDef, focus: Area | undefined, areas: AreaStanding[], j: GuidedJourney): { level: Difficulty; why: EngineWhy[]; since: number } {
+  const a = areas.find((x) => x.area === focus);
+  const since = a?.at ?? 0;
+  const own = chosenLevel(j.adjustments ?? [], c.id, since);
+  if (own) return { level: own.change.level, why: [{ kind: own.by === 'you' ? 'chosen' : 'adjusted', level: own.change.level }], since };
+  const level: Difficulty = a?.level ?? c.level ?? 'beginner';
+  return { level, why: a?.level && focus ? [{ kind: 'level', area: focus, level }] : [{ kind: 'noTest', area: focus }], since };
 }
 
 const RETEST_AFTER = 3;
@@ -294,15 +316,23 @@ function poolOf(c: ChallengeDef, m: MilestoneStateG | undefined): string[] {
 }
 
 function challengeNext(c: ChallengeState, j: GuidedJourney, r: Replay, areas: AreaStanding[], now: number): { next: Next; workout?: Extract<Next, { kind: 'workout' }> } {
+  const { lacking, favourites } = j.run.context ?? {};
+  const lacks = (s: StepState) => !!lacking?.has(s.use ?? s.workoutId!);
+  const gearWhy = (s: StepState): EngineWhy[] => (s.use ? [{ kind: swapsOf(j.adjustments ?? [], c.def.id).has(s.def.id) ? 'swapped' : 'gear' }] : lacks(s) ? [{ kind: 'needsGear' }] : []);
   const usable = c.steps.filter((s) => s.workoutId && s.status !== 'locked');
   const log = r.byChallenge.get(c.def.id) ?? [];
   const lastDone = (s: StepState) => log.filter((x) => x.stepId === s.def.id).at(-1)?.s.endedAt ?? 0;
-  const go = (s: StepState | undefined, why: EngineWhy[]) => (s ? { kind: 'workout' as const, challengeId: c.def.id, stepId: s.def.id, workoutId: s.workoutId!, why } : undefined);
+  const go = (s: StepState | undefined, why: EngineWhy[]) => (s ? { kind: 'workout' as const, challengeId: c.def.id, stepId: s.def.id, workoutId: s.use ?? s.workoutId!, why: [...why, ...gearWhy(s)] } : undefined);
   const missing: Next = { kind: 'missing', challengeId: c.def.id };
   const test = (testIds: string[], why: EngineWhy[]): Next => ({ kind: 'test', testIds, challengeId: c.def.id, why });
+  // For "better than your first result": tests you took and haven't improved yet, or all when there are none.
+  const standings = j.run.def.tests.map((t) => testStanding(t, r.tests)).filter((t) => !t.best || t.best.value === t.baseline!.value);
+  const improvable = standings.some((t) => t.best) ? standings.filter((t) => t.best) : standings;
   /** Tests an extra goal still waits for, once the workouts themselves are done. */
-  const goalTests = c.goals.filter((g) => !g.met).flatMap((g) => (g.cond.type === 'test' ? [g.cond.testId] : g.cond.type === 'level' ? areas.find((a) => a.area === (g.cond as { area: Area }).area)?.tests.map((t) => t.def.id) ?? [] : []));
-  const leastRecent = [...usable].sort((a, b) => a.times - b.times || lastDone(a) - lastDone(b));
+  const goalTests = c.goals.filter((g) => !g.met).flatMap((g) => (g.cond.type === 'test' ? [g.cond.testId] : g.cond.type === 'improved' ? improvable.map((t) => t.def.id) : g.cond.type === 'level' ? areas.find((a) => a.area === (g.cond as { area: Area }).area)?.tests.map((t) => t.def.id) ?? [] : []));
+  // Workouts you have the equipment for, then what you did least, your favourites, and what was longest ago.
+  const leastRecent = usable.filter((s) => !s.away).sort((a, b) => Number(lacks(a)) - Number(lacks(b)) || a.times - b.times || Number(!favourites?.has(a.workoutId!)) - Number(!favourites?.has(b.workoutId!)) || lastDone(a) - lastDone(b));
+  if (!leastRecent.length) leastRecent.push(...usable);
 
   if (c.def.mode === 'sequential') {
     const todo = c.steps.find((s) => !s.def.optional && s.status !== 'done');
@@ -310,7 +340,11 @@ function challengeNext(c: ChallengeState, j: GuidedJourney, r: Replay, areas: Ar
     const goalLeft = c.goals.some((g) => !g.met && g.cond.type === 'steps');
     if (todo && goalLeft) { const w = go(todo, [{ kind: 'inOrder', n: c.steps.indexOf(todo) + 1, of: c.steps.length }])!; return { next: w, workout: w }; }
     const w = go(leastRecent[0], [{ kind: 'leastRecent' }]);
-    return { next: goalTests.length ? test(goalTests, [{ kind: 'retest', workouts: log.length }]) : w ?? missing, workout: w };
+    if (!goalTests.length) return { next: w ?? missing, workout: w };
+    const last = live(r.tests).filter((a) => goalTests.includes(a.testId)).at(-1)?.at ?? 0;
+    // Testing again right after a test shows nothing new: train first.
+    const since = log.filter((x) => x.s.endedAt > last).length;
+    return { next: since || !w ? test(goalTests, [{ kind: 'retest', workouts: since }]) : w, workout: w };
   }
 
   if (c.def.mode === 'milestone') {
@@ -329,18 +363,63 @@ function challengeNext(c: ChallengeState, j: GuidedJourney, r: Replay, areas: Ar
     return { next: w ?? missing, workout: w };
   }
 
+  if (c.tracks.length && !c.track) {
+    // Which way suits you is for your tests to say, and after a finished challenge for newer ones.
+    const own = forkAreas(c.def, areas);
+    const tested = own.filter((a) => a.tested);
+    if (tested.length < Math.min(2, own.length)) return { next: test(own.filter((a) => !a.tested).flatMap((a) => a.tests.map((t) => t.def.id)), [{ kind: 'untested', done: tested.length, of: own.length }]) };
+    const before = Math.max(0, ...r.challenges.values());
+    if (tested.length && tested.every((a) => a.at! <= before)) return { next: test(tested.flatMap((a) => a.tests.filter((t) => t.latest).map((t) => t.def.id)), [{ kind: 'fork' }]) };
+    return { next: { kind: 'track', challengeId: c.def.id } };
+  }
+  const inTrack = leastRecent.filter((s) => c.pool.includes(s.def.id));
   const at = (s: StepState) => (s.def.level ? Math.abs(rank(s.def.level) - rank(c.level!)) : 0);
-  const best = Math.min(...usable.map(at));
-  const w = go(leastRecent.find((s) => at(s) === best), [...c.levelWhy, ...(log.length && usable.filter((s) => at(s) === best).length > 1 ? [{ kind: 'leastRecent' } as const] : [])]);
-  const mine = areas.find((a) => a.area === c.def.area);
+  const every = inTrack.length ? inTrack : leastRecent;
+  // A workout of another level that you can do beats one you have no equipment for.
+  const doable = every.filter((s) => !lacks(s));
+  const options = doable.length ? doable : every;
+  const skipped = Math.min(...options.map(at)) > Math.min(...every.map(at));
+  const best = Math.min(...options.map(at));
+  const fit = options.filter((s) => at(s) === best);
+  // The same workout twice in a row is enough when there is another one close to your level.
+  const lastTwo = log.slice(-2);
+  const again = fit.length === 1 && lastTwo.length === 2 && lastTwo.every((x) => x.stepId === fit[0].def.id);
+  const other = again ? options.filter((s) => s !== fit[0] && at(s) === best + 1).sort((a, b) => rank(a.def.level!) - rank(b.def.level!))[0] : undefined;
+  const w = go(other ?? fit[0], [...(c.track ? [{ kind: 'track', track: c.track.def.name } as const] : []), ...c.levelWhy, ...(skipped ? [{ kind: 'gearSkip' } as const] : []), ...(other ? [{ kind: 'variety' } as const] : log.length && fit.length > 1 ? [{ kind: 'leastRecent' } as const] : [])]);
+  const mine = areas.find((a) => a.area === c.focus);
   const weeks = { ...DEFAULT_ADAPTIVE, ...j.run.def.adaptive }.reassessWeeks;
-  const enough = c.goals.every((g) => g.met || g.cond.type === 'test' || g.cond.type === 'level');
+  const enough = c.goals.every((g) => g.met || g.cond.type === 'test' || g.cond.type === 'level' || g.cond.type === 'improved');
   if (enough && goalTests.length && mine?.at !== undefined && !log.some((x) => x.s.endedAt > mine.at!)) return { next: w ?? missing, workout: w };
   if (enough && goalTests.length) return { next: test([...new Set(goalTests)], [{ kind: 'retest', workouts: log.length }]), workout: w };
   if (mine && !mine.tested) return { next: test(mine.tests.map((t) => t.def.id), [{ kind: 'baseline' }]), workout: w };
   if (mine?.at && now - mine.at > weeks * 7 * DAY) return { next: test(mine.tests.map((t) => t.def.id), [{ kind: 'reassess', weeks }]), workout: w };
   return { next: w ?? missing, workout: w };
 }
+
+/** What the signs of the running challenge add up to. */
+function proposalsFor(j: GuidedJourney, r: Replay, c: ChallengeState | undefined, areas: AreaStanding[], rules: AdaptiveRules, now: number): Proposal[] {
+  const list = j.adjustments ?? [];
+  const mine = [...r.byChallenge.values()].flat().map((x) => x.s.endedAt);
+  const pace = proposePace(mine, Math.min(now, ...mine), j.run.def.perWeek, list, now);
+  if (!c || (c.tracks.length && !c.track)) return pace ? [pace] : [];
+  const { id } = c.def;
+  const done = r.byChallenge.get(id) ?? [];
+  const stops = r.stopped.filter((x) => x.challengeId === id);
+  const pool = c.steps.filter((s) => c.pool.includes(s.def.id) && s.workoutId && !s.away && !s.use && s.status !== 'done' && s.status !== 'locked');
+  const level = c.level && proposeLevel(id, c.level, pool.flatMap((s) => s.def.level ?? []), [...done, ...stops].map((x) => x.s).sort((a, b) => a.endedAt - b.endedAt), adaptiveLevel(c.def, c.focus, areas, j).since, list, rules);
+  const skips = j.run.context?.skips;
+  const swap = proposeSwap(id, pool.map((s) => ({
+    def: s.def, lastDone: Math.max(0, ...done.filter((x) => x.stepId === s.def.id).map((x) => x.s.endedAt)),
+    skips: skips?.get(s.workoutId!) ?? [], stops: stops.filter((x) => x.stepId === s.def.id).map((x) => x.s.endedAt),
+    options: [
+      ...(s.def.alternatives ?? []).filter((x) => j.run.circuits.has(x)),
+      // Workouts in a fixed order each have their place, so only their own substitutes can stand in.
+      ...(c.def.mode === 'sequential' ? [] : pool.filter((x) => x !== s && !(skips?.get(x.workoutId!)?.length)).sort((a, b) => far(a, s) - far(b, s)).map((x) => x.def.workout)),
+    ],
+  })), list, rules);
+  return [level, swap, pace].filter((x): x is Proposal => !!x);
+}
+const far = (a: StepState, b: StepState) => Math.abs(rank(a.def.level ?? 'beginner') - rank(b.def.level ?? 'beginner'));
 
 /** Everything the screens show about one person's guided journey. */
 export function evaluate(j: GuidedJourney, sessions: WorkoutSession[], now = Date.now()): EngineState {
@@ -356,12 +435,19 @@ export function evaluate(j: GuidedJourney, sessions: WorkoutSession[], now = Dat
     const st = status(c);
     const goals = goalsOf(c).map((g) => check(g, c, r, def));
     const front = frontier(c, r);
+    const swaps = swapsOf(j.adjustments ?? [], c.id);
+    const lacking = j.run.context?.lacking;
+    /** The substitute to start, when one was agreed or your equipment asks for it. */
+    const useOf = (s: WorkoutStep, own: string | undefined) => {
+      const agreed = s.alternatives?.includes(swaps.get(s.id) ?? '') ? circuits.get(swaps.get(s.id)!) : undefined;
+      return agreed ?? (own && lacking?.has(own) ? s.alternatives?.map((x) => circuits.get(x)).find((x) => x && !lacking.has(x)) : undefined);
+    };
     const steps = c.steps.map((s, i): StepState => {
       const done = r.steps.get(s.id);
       const workoutId = circuits.get(s.workout);
       const waits = st === 'locked' || (c.mode === 'sequential' && !c.anyOrder && front >= 0 && i > front);
       return {
-        def: s, workoutId, alternatives: (s.alternatives ?? []).flatMap((x) => circuits.get(x) ?? []), doneAt: done?.at, times: done?.times ?? 0,
+        def: s, workoutId, use: useOf(s, workoutId), away: swaps.has(s.id) && c.steps.some((x) => x.id !== s.id && x.workout === swaps.get(s.id)) || undefined, alternatives: (s.alternatives ?? []).flatMap((x) => circuits.get(x) ?? []), doneAt: done?.at, times: done?.times ?? 0,
         status: !workoutId ? 'missing' : done && c.mode === 'sequential' ? 'done' : waits ? 'locked' : 'open',
       };
     });
@@ -373,11 +459,20 @@ export function evaluate(j: GuidedJourney, sessions: WorkoutSession[], now = Dat
       stalled: st !== 'locked' && i === firstOpen ? stalled(m, i > 0 ? r.milestones.get(c.milestones[i - 1].id) ?? 0 : 0, j, r) : 0,
       status: r.milestones.has(m.id) ? 'done' : st !== 'locked' && (c.anyOrder || i === firstOpen) ? 'current' : 'locked',
     }));
-    const adaptive = c.mode === 'adaptive' ? adaptiveLevel(c, areas, r, rules) : undefined;
+    const suited = c.mode === 'adaptive' ? recommendTrack(c, areas) : undefined;
+    const tracks = (c.mode === 'adaptive' ? c.tracks ?? [] : []).map((t): TrackState => ({
+      def: t, chosen: j.tracks?.[c.id]?.id === t.id, recommended: suited?.id === t.id ? suited.why : undefined,
+      workouts: (r.byChallenge.get(c.id) ?? []).filter((x) => t.steps.includes(x.stepId)).length,
+    }));
+    const track = tracks.find((t) => t.chosen);
+    const guide = track ?? tracks.find((t) => t.recommended);
+    const focus = guide ? trackFocus(guide.def, areas) : c.area;
+    const adaptive = c.mode === 'adaptive' ? adaptiveLevel(c, focus, areas, j) : undefined;
     return {
       def: c, status: c === currentDef ? 'current' : st, doneAt: r.challenges.get(c.id), goals, gates: gates(c, way).map((g) => check(g, c, r, def)), steps, milestones,
       pct: st === 'done' ? 1 : st === 'locked' ? 0 : goals.length ? goals.reduce((a, g) => a + g.part, 0) / goals.length : 0,
-      pool: c.mode === 'milestone' ? poolOf(c, milestones[firstOpen]) : c.steps.map((s) => s.id),
+      pool: c.mode === 'milestone' ? poolOf(c, milestones[firstOpen]) : c.steps.filter((s) => !guide || guide.def.steps.includes(s.id)).map((s) => s.id),
+      tracks, track, focus,
       workouts: r.byChallenge.get(c.id)?.length ?? 0, level: adaptive?.level, levelWhy: adaptive?.why ?? [],
     };
   });
@@ -387,6 +482,8 @@ export function evaluate(j: GuidedJourney, sessions: WorkoutSession[], now = Dat
   const suggestions = def.path === 'adaptive' && !complete ? suggestPaths(def, areas, [...r.challenges.keys()], rules, j.path, r.tests) : [];
   const paths = def.path === 'adaptive' && !complete ? suggestPaths(def, areas, [...r.challenges.keys()], rules, j.path && { ...j.path, at: -Infinity }, r.tests, true) : [];
   const running = j.status === 'active';
+  const pace = paceOf(j.adjustments, def.perWeek);
+  const proposals = running && !complete ? proposalsFor(j, r, current, areas, rules, now) : [];
 
   let next: Next | undefined;
   let workout: EngineState['workout'];
@@ -410,7 +507,7 @@ export function evaluate(j: GuidedJourney, sessions: WorkoutSession[], now = Dat
   };
   const sizes = challenges.map(size);
   return {
-    challenges, offPath: def.challenges.filter((c) => !way.includes(c)), current, next, workout, complete, areas, suggestions, paths,
+    challenges, offPath: def.challenges.filter((c) => !way.includes(c)), current, next, workout, complete, areas, suggestions, paths, proposals, pace,
     pct: challenges.length ? challenges.reduce((a, c) => a + c.pct, 0) / challenges.length : 0,
     completedAt: complete ? Math.max(...challenges.map((c) => c.doneAt ?? 0)) : undefined,
     workouts: { done: sizes.reduce((a, x) => a + x.done, 0), total: sizes.reduce((a, x) => a + x.total, 0) },
@@ -490,13 +587,13 @@ export function remainingWorkouts(s: EngineState, perWeek: number, weeks: number
   const room = Math.max(1, perWeek * weeks);
   for (const c of s.challenges) {
     if (c.status === 'done') continue;
-    if (c.def.mode === 'sequential') { out.push(...c.steps.filter((x) => !x.def.optional && x.status !== 'done' && x.workoutId).map((x) => x.workoutId!)); continue; }
-    const fit = c.steps.filter((x) => x.workoutId && c.pool.includes(x.def.id) && (!x.def.level || !c.level || x.def.level === c.level));
+    if (c.def.mode === 'sequential') { out.push(...c.steps.filter((x) => !x.def.optional && x.status !== 'done' && x.workoutId).map((x) => x.use ?? x.workoutId!)); continue; }
+    const fit = c.steps.filter((x) => x.workoutId && !x.away && c.pool.includes(x.def.id) && (!x.def.level || !c.level || x.def.level === c.level));
     const pool = fit.length ? fit : c.steps.filter((x) => x.workoutId);
     const goal = c.goals.find((g) => g.cond.type === 'workouts');
     // How long a target takes is not known: an open-ended challenge fills the weeks you chose.
     const n = goal ? goal.need - goal.have : room - out.length;
-    for (let i = 0; i < n && pool.length; i++) out.push(pool[i % pool.length].workoutId!);
+    for (let i = 0; i < n && pool.length; i++) out.push(pool[i % pool.length].use ?? pool[i % pool.length].workoutId!);
     if (!goal) break;
   }
   return out.slice(0, room);

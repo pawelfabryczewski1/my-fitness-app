@@ -36,7 +36,7 @@ const ADVANCED_CORE: JourneyDefinition = {
   ...base, id: 'def_advanced-core', name: 'Road to Advanced Core Strength', category: 'strength', difficulty: I, icon: '🛡️', color: 'rest', cover: { exerciseId: 'ex_hollow-body-hold' },
   description: 'Four weeks from a first plank to hollow holds, leg raises and moving planks. Four workouts a week, on the days that suit you. Test your plank before the first and after the last workout to see what changed.',
   weeks: 4, perWeek: 4, outcomes: ['A longer plank with good form', 'More control of your hips and lower back', 'A base for harder core exercises'], path: 'fixed',
-  tests: [{ id: 'plank-hold', name: 'Forearm plank', kind: 'time', unit: 's', exerciseId: 'ex_plank', how: 'Forearms and toes on the floor, body in one line. Start the time and stop when your hips drop or rise.' }],
+  tests: [{ id: 'plank-hold', name: 'Forearm plank', kind: 'time', unit: 's', exerciseId: 'ex_plank', area: 'core', how: 'Forearms and toes on the floor, body in one line. Start the time and stop when your hips drop or rise.' }],
   challenges: [
     week(1, 'Foundation', 'Learn to brace and to stay still.', 1, ['Introduction', 'Basic Strength', 'Mobility', 'Stability']),
     week(2, 'Development', 'Longer holds, and rotation.', 5, ['Progressive Strength', 'Rotation', 'Advanced Mobility', 'Combined Training']),
@@ -76,7 +76,7 @@ const PULL_UPS: JourneyDefinition = {
   ...base, id: 'def_20-pull-ups', name: 'Road to 20 Pull-Ups', category: 'strength', icon: '🧗', color: 'accent', cover: { exerciseId: 'ex_pull-up' },
   description: 'Seven targets from your first pull-up to twenty in a row. Your test sets the first target; each one you reach opens the next.',
   weeks: 20, perWeek: 3, outcomes: ['20 pull-ups in one set', 'A stronger back and grip', 'Steady shoulders'], path: 'fixed',
-  tests: [{ id: 'pull-ups', name: 'Pull-ups in one set', kind: 'reps', unit: 'reps', exerciseId: 'ex_pull-up', how: 'Hang with straight arms, pull until your chin is over the bar and lower under control. No swinging. Enter 0 if you can’t do one yet.' }],
+  tests: [{ id: 'pull-ups', name: 'Pull-ups in one set', kind: 'reps', unit: 'reps', exerciseId: 'ex_pull-up', area: 'strength', how: 'Hang with straight arms, pull until your chin is over the bar and lower under control. No swinging. Enter 0 if you can’t do one yet.' }],
   challenges: [
     { id: 'pull-first', name: 'First pull-ups', description: 'Grip and control first, then the full movement.', mode: 'milestone', steps: [...list('p1', ['pull-assisted', 'pull-strength']), easier('p1-easy', 'pull-base')],
       milestones: [
@@ -102,7 +102,7 @@ const PERFECT_SPLIT: JourneyDefinition = {
   description: 'From wherever your hips are today to the floor. Measure the gap now and then, and move on when it gets smaller.',
   weeks: 24, perWeek: 4, outcomes: ['A front split on both sides', 'Longer hamstrings and hip flexors', 'Control at the end of your range'], path: 'fixed',
   tests: [
-    { id: 'split-gap', name: 'Front split gap', kind: 'height', unit: 'cm', lowerIsBetter: true, how: 'Warm up for ten minutes. Slide into a front split with your hands on blocks and hips facing forward. Measure from the floor to your crotch. Use your weaker side. Stop at a stretch, never at pain.' },
+    { id: 'split-gap', name: 'Front split gap', kind: 'height', unit: 'cm', lowerIsBetter: true, area: 'flexibility', how: 'Warm up for ten minutes. Slide into a front split with your hands on blocks and hips facing forward. Measure from the floor to your crotch. Use your weaker side. Stop at a stretch, never at pain.' },
     { id: 'split-hold', name: 'Front split on the floor for 30 seconds, both sides', kind: 'skill', unit: '', how: 'Hips on the floor and facing forward, breathing calmly for 30 seconds on each side.' },
   ],
   challenges: [
@@ -131,13 +131,16 @@ const ATHLETIC_TESTS: TestDef[] = [
   { id: 'toe-reach', name: 'Sit and reach', kind: 'flexibility', unit: 'cm', area: 'flexibility', levels: { intermediate: 0, advanced: 10 }, how: 'Sit with straight legs and reach forward slowly. Measure from your toes: past them is plus, before them is minus.' },
   { id: 'one-leg', name: 'Single-leg stand, eyes closed', kind: 'time', unit: 's', area: 'stability', levels: { intermediate: 10, advanced: 30 }, how: 'Stand on one leg next to a wall, hands on hips, and close your eyes. Stop when you touch down. Write down your weaker side.' },
   { id: 'run-12', name: '12-minute run', kind: 'distance', unit: 'm', area: 'endurance', levels: { intermediate: 1800, advanced: 2400 }, how: 'Warm up, then cover as much distance as you can in 12 minutes on flat ground. Walking is fine.' },
+  { id: 'plank-hold', name: 'Forearm plank', kind: 'time', unit: 's', exerciseId: 'ex_plank', area: 'core', levels: { intermediate: 45, advanced: 120 }, how: 'Forearms and toes on the floor, body in one line. Start the time and stop when your hips drop or rise.' },
+  { id: 'stork-stand', name: 'Stork stand on the ball of your foot', kind: 'time', unit: 's', area: 'balance', levels: { intermediate: 10, advanced: 30 }, how: 'Hands on hips, one foot against the other knee. Rise onto the ball of the standing foot and start the time. Stop when your heel touches down or your foot moves. Write down your weaker side.' },
+  { id: 'wall-toss', name: 'Alternate-hand wall toss, 30 seconds', kind: 'reps', unit: 'catches', area: 'coordination', levels: { intermediate: 20, advanced: 30 }, how: 'Stand 2 m from a wall with a tennis ball. Throw with one hand, catch with the other and carry on for 30 seconds. Count the catches.' },
 ];
 const develop = (area: Area, level: Difficulty, id: string, name: string, description: string, items: [string, Difficulty][]): ChallengeDef =>
   ({ id, name, description, mode: 'adaptive', area, level, steps: levels(id, items), milestones: [], minWorkouts: 6 });
 const ATHLETIC: JourneyDefinition = {
   ...base, id: 'def_athletic-performance', name: 'Road to Better Athletic Performance', category: 'custom', icon: '⚡', color: 'rest', cover: { exerciseId: 'ex_box-jump' },
-  description: 'Eight short tests show where you stand. You get a path that starts with what holds you back most, and you decide whether to follow it.',
-  weeks: 10, perWeek: 3, outcomes: ['Your weakest area improved', 'All-round athletic base', 'Test results you can compare'], path: 'adaptive', tests: ATHLETIC_TESTS,
+  description: 'Short tests show where you stand; two are enough to begin. You get a path that starts with what holds you back most, and you decide whether to follow it.',
+  weeks: 10, perWeek: 3, outcomes: ['Your weakest area improved', 'All-round athletic base', 'Test results you can compare'], path: 'adaptive', adaptive: { maxAreas: 2 }, tests: ATHLETIC_TESTS,
   challenges: [
     develop('strength', B, 'strength-1', 'Strength Foundation', 'Whole-body strength with simple equipment.', [['full-01', B], ['set-band-full-body', B], ['set-dumbbell-full-body', I]]),
     { id: 'strength-2', name: 'Lower Body Strength', description: 'Loaded and single-leg work for strong legs.', mode: 'sequential', area: 'strength', level: I, milestones: [], steps: list('strength-2', ['legs-06', 'legs-07', 'legs-08', 'legs-09', 'legs-10']) },
@@ -155,11 +158,47 @@ const ATHLETIC: JourneyDefinition = {
     develop('stability', I, 'stability-2', 'Full-Body Control', 'Slow, controlled bodyweight skills.', [['control-01', I], ['control-02', A]]),
     develop('endurance', B, 'endurance-1', 'Endurance Base', 'Steady circuits that raise your heart rate.', [['cardio-01', B], ['full-01', B], ['cardio-02', I]]),
     develop('endurance', I, 'endurance-2', 'High-Intensity Endurance', 'Harder intervals with short rest.', [['cardio-02', I], ['hiit-40-20', I], ['tabata', A]]),
+    develop('core', B, 'core-1', 'Core Foundation', 'Brace your middle and keep it still while you move.', [['core-01', B], ['core-04', B], ['core-05', I]]),
+    develop('core', I, 'core-2', 'Core Control', 'Harder positions and stronger sides.', [['core-09', I], ['core-10', I], ['core-14', A]]),
+    develop('balance', B, 'balance-1', 'Balance Foundation', 'Stand and move steadily on one leg.', [['legs-05', B], ['gk-stability', B], ['control-01', I]]),
+    develop('balance', I, 'balance-2', 'Balance in Motion', 'Land, stop and turn without losing your line.', [['control-01', I], ['skill-balance', I], ['control-02', A]]),
+    develop('coordination', B, 'coordination-1', 'Coordination Foundation', 'Simple rhythms for hands and feet.', [['skill-rhythm', B], ['feet-01', B], ['feet-02', I]]),
+    develop('coordination', I, 'coordination-2', 'Fast Coordination', 'Quicker patterns and changes of direction.', [['feet-02', I], ['agility-01', I], ['agility-02', A]]),
     { id: 'integrated', name: 'Integrated Athletic Performance', description: 'Strength, power, agility and control together.', mode: 'sequential', finale: true, milestones: [], steps: list('integrated', ['mix-01', 'agility-01', 'power-01', 'mix-02', 'control-01']) },
   ],
 };
 
-// ---------- 4. all three ----------
+// ---------- 4. one challenge, several ways ----------
+const LOWER_BODY: JourneyDefinition = {
+  ...base, id: 'def_lower-body', name: 'Road to Lower Body Performance', category: 'strength', icon: '🌳', color: 'done', cover: { exerciseId: 'ex_bulgarian-split-squat' },
+  description: 'Four short tests show whether strength, power or mobility holds your legs back. The first two stages split into different ways: you get a recommendation, you choose, and you can switch at any time.',
+  weeks: 8, perWeek: 3, outcomes: ['At least two better test results', 'Training that starts at your weak point', 'Legs that are strong, springy and mobile'], path: 'fixed',
+  tests: [
+    { id: 'squats', name: 'Bodyweight squats in one set', kind: 'reps', unit: 'reps', exerciseId: 'ex_bodyweight-squat', area: 'strength', levels: { intermediate: 30, advanced: 60 }, how: 'Thighs level with the floor, heels down, no break. Stop when your form goes.' },
+    BROAD_JUMP,
+    ...ATHLETIC_TESTS.filter((t) => t.id === 'deep-squat' || t.id === 'one-leg'),
+  ],
+  challenges: [
+    { id: 'lb-develop', name: 'Develop Lower Body Performance', description: 'Work on what holds you back most, at your level.', mode: 'adaptive', minWorkouts: 8, milestones: [],
+      steps: levels('lbd', [['legs-01', B], ['legs-04', B], ['legs-06', I], ['legs-09', I], ['legs-10', A], ['feet-01', B], ['power-01', I], ['power-02', A], ['hips-01', B], ['gk-stability', B], ['hips-02', I], ['control-01', I], ['hipmob-02', A]]),
+      tracks: [
+        { id: 'lbd-strength', name: 'Strength Development', description: 'Squats, lunges and hinges that build strong legs.', areas: ['strength'], steps: ['lbd-1', 'lbd-2', 'lbd-3', 'lbd-4', 'lbd-5'] },
+        { id: 'lbd-power', name: 'Explosive Power', description: 'Quick contacts first, then jumps with full rest.', areas: ['power'], steps: ['lbd-6', 'lbd-7', 'lbd-8'] },
+        { id: 'lbd-mobility', name: 'Mobility & Stability', description: 'Open hips and steady single-leg control.', areas: ['mobility', 'stability'], steps: ['lbd-9', 'lbd-10', 'lbd-11', 'lbd-12', 'lbd-13'] },
+        { id: 'lbd-combined', name: 'Combined Athletic Development', description: 'A bit of everything, when no area stands out.', areas: ['strength', 'power', 'mobility', 'stability'], steps: ['lbd-1', 'lbd-3', 'lbd-5', 'lbd-6', 'lbd-7', 'lbd-8', 'lbd-9', 'lbd-12', 'lbd-13'] },
+      ] },
+    { id: 'lb-sharpen', name: 'Sharpen Your Next Weak Point', description: 'New tests show what changed and which way fits now.', mode: 'adaptive', minWorkouts: 6, milestones: [],
+      steps: levels('lbs', [['legs-03', B], ['legs-07', I], ['legs-08', I], ['legs-10', A], ['legs-02', B], ['feet-02', I], ['power-01', I], ['power-02', A], ['mob-hip-glute', B], ['hipmob-01', I], ['mob-hip-glute-adv', A], ['control-02', A]]),
+      tracks: [
+        { id: 'lbs-strength', name: 'Single-Leg Strength', description: 'More load, one leg at a time.', areas: ['strength'], steps: ['lbs-1', 'lbs-2', 'lbs-3', 'lbs-4'] },
+        { id: 'lbs-power', name: 'Jump Further', description: 'Turn strength into distance.', areas: ['power'], steps: ['lbs-5', 'lbs-6', 'lbs-7', 'lbs-8'] },
+        { id: 'lbs-mobility', name: 'Move Freely', description: 'Strength at the end of your range.', areas: ['mobility', 'stability'], steps: ['lbs-9', 'lbs-10', 'lbs-11', 'lbs-12'] },
+      ] },
+    { id: 'lb-peak', name: 'Integrated Lower Body Performance', description: 'Strength, power and control together. It is done when at least two tests beat your first results.', mode: 'sequential', milestones: [], steps: list('lbp', ['legs-08', 'power-01', 'control-01', 'mix-02']), complete: [{ type: 'improved', count: 2 }] },
+  ],
+};
+
+// ---------- 5. all three modes ----------
 const EXPLOSIVE: JourneyDefinition = {
   ...base, id: 'def_explosive-performance', name: 'Road to Explosive Performance', category: 'strength', difficulty: I, icon: '🔥', color: 'ready', cover: { exerciseId: 'ex_broad-jump' },
   description: 'Four stages, each with its own way of moving on: a fixed order, targets to reach, workouts that follow your level, and a final jump test.',
@@ -180,4 +219,4 @@ const EXPLOSIVE: JourneyDefinition = {
   ],
 };
 
-export const SHIPPED_JOURNEYS: JourneyDefinition[] = [ADVANCED_CORE, STRONGER_LEGS, HUNDRED, PULL_UPS, PERFECT_SPLIT, ATHLETIC, EXPLOSIVE];
+export const SHIPPED_JOURNEYS: JourneyDefinition[] = [ADVANCED_CORE, STRONGER_LEGS, HUNDRED, PULL_UPS, PERFECT_SPLIT, ATHLETIC, LOWER_BODY, EXPLOSIVE];

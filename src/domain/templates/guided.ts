@@ -63,6 +63,9 @@ export const GUIDED_TEMPLATES: TemplateDef[] = [
   core(14, 'Dynamic Planks', 'Planks that move, with your middle still.', [['up-down-plank', 12, 'reps'], ['plank-shoulder-tap', 20, 'reps'], ['side-plank-with-hip-dips', 12, 'reps']], 4, 40),
   core(15, 'Recovery', 'An easy session before the last one.', [['childs-pose', 60], ['cat-cow', 45], ['supine-twist', 60], ['hip-flexor-stretch', 60]], 2, 10),
   core(16, 'Final Challenge', 'Everything you built in four weeks.', [['v-up', 10, 'reps'], ['hollow-body-hold', 40], ['plank', 60], ['side-plank-with-hip-dips', 12, 'reps'], ['mountain-climber', 45]], 4, 45),
+  // ---------- balance and coordination ----------
+  upper('skill-balance', 'Balance in Motion', 'Balance', 'Move on one leg, stop, and stay there. Slow is harder than fast.', [['leg-swings', 40], ['hip-circles', 30]], [['single-leg-romanian-deadlift', 8, 'reps'], ['single-leg-balance-hold', 40], ['single-leg-hop', 8, 'reps'], ['step-up', 8, 'reps']], 3, 45),
+  upper('skill-rhythm', 'Rhythm and Coordination', 'Coordination', 'Easy patterns at an even beat. Speed up only when they feel smooth.', [['arm-circles', 30], ['leg-swings', 40]], [['jump-rope-alternate-foot', 30], ['dead-bug', 10, 'reps'], ['lateral-shuffle', 30], ['quick-crossover-steps', 30]], 3, 45),
   // ---------- push-ups and pull-ups ----------
   upper('push-base', 'Push-Up Foundation', 'Push-ups', 'Easier push-ups with a full range, for clean form and more total work.', SHOULDERS, [['knee-push-up', 10, 'reps'], ['scapular-push-up', 10, 'reps'], ['plank', 30], ['slow-negative-push-up', 4, 'reps']], 3, 60),
   upper('push-volume', 'Push-Up Volume', 'Push-ups', 'Many good repetitions well below your limit. Stop each set two before form goes.', SHOULDERS, [['push-up', 15, 'reps'], ['hand-release-push-up', 10, 'reps'], ['wide-push-up', 12, 'reps'], ['diamond-push-up', 8, 'reps']], 4, 60),

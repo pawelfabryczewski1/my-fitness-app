@@ -5,6 +5,7 @@ export type Problem =
   | { kind: 'name' | 'noChallenges' | 'noFinishPath' | 'noTests' | 'noAreas' }
   | { kind: 'testName'; n: number }
   | { kind: 'testLevels' | 'challengeName' | 'noWorkouts' | 'tooMany' | 'noMilestones' | 'cycle' | 'noArea' | 'workoutGone' | 'neverMet'; name: string }
+  | { kind: 'trackName' | 'trackSteps' | 'trackAreas' | 'fewTracks'; name: string }
   | { kind: 'milestoneName' | 'noConditions' | 'target'; name: string };
 
 /** `known`: whether a workout reference still exists. */
@@ -34,7 +35,16 @@ export function problems(d: JourneyDefinition, known: (ref: string) => boolean):
     if (![...(c.unlock ?? []), ...(c.complete ?? [])].every(testOk)) out.push({ kind: 'target', name });
     // Workouts are counted per challenge, so waiting for them before it opens would wait forever.
     if (c.unlock?.some((x) => x.type === 'workouts' || x.type === 'steps' || x.type === 'milestones')
-      || [...(c.unlock ?? []), ...(c.complete ?? [])].some((x) => x.type === 'level' && !areas.has(x.area))) out.push({ kind: 'neverMet', name });
+      || [...(c.unlock ?? []), ...(c.complete ?? [])].some((x) => (x.type === 'level' && !areas.has(x.area)) || (x.type === 'improved' && x.count > d.tests.length))) out.push({ kind: 'neverMet', name });
+    if (c.mode === 'adaptive' && c.tracks?.length) {
+      if (c.tracks.length < 2) out.push({ kind: 'fewTracks', name });
+      for (const [k, t] of c.tracks.entries()) {
+        const label = t.name.trim() || `${name} #${k + 1}`;
+        if (!t.name.trim()) out.push({ kind: 'trackName', name: label });
+        if (!t.areas.length) out.push({ kind: 'trackAreas', name: label });
+        if (!c.steps.some((s) => t.steps.includes(s.id))) out.push({ kind: 'trackSteps', name: label });
+      }
+    }
     for (const [k, m] of c.milestones.entries()) {
       const label = m.name.trim() || `${name} #${k + 1}`;
       if (!m.name.trim()) out.push({ kind: 'milestoneName', name: label });

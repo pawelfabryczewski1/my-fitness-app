@@ -16,7 +16,13 @@ import { PlanJourneySheet } from '../../calendar/PlanJourneySheet';
 import { LevelBadge, useEquipmentMap } from '../../workouts/WorkoutMeta';
 import { JourneyHistory } from '../JourneyHistory';
 import { Cover } from './Cover';
+import { dayFit, isCaution } from '../../../domain/coach/suggest';
+import { ReasonRow, reasonText } from '../../coach/reasons';
+import { Branches } from './Branches';
+import { CoachNotes } from './CoachNotes';
 import { PathChoice } from './PathCard';
+import { ProfileCard } from './ProfileCard';
+import { ChangeLog, Proposals } from './Proposals';
 import { formatTestValue, improvement } from './format';
 import { JourneyDone } from './JourneyDone';
 import { isSequence, SequenceMap } from './SequenceMap';
@@ -87,7 +93,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
     for (const r of steps.flatMap((c) => workoutRegions(c, data.exMap))) count.set(r, (count.get(r) ?? 0) + 1);
     return { equipment: [...keys].flatMap((k) => eqByKey.get(k)?.label ?? []), muscles: [...count].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => regionLabel(k)) };
   }, [way, workouts, data, eqByKey]);
-  const total = def.path === 'fixed' || j.path ? way.reduce((n, c) => n + c.steps.length, 0) : 0;
+  const total = def.challenges.some((c) => c.tracks?.length) ? state.workouts.total : def.path === 'fixed' || j.path ? way.reduce((n, c) => n + c.steps.length, 0) : 0;
   const ladder = isLadder(def);
   const Progression = isSequence(def) ? SequenceMap : ladder ? MilestoneMap : StageMap;
   const targets = state.challenges.flatMap((c) => c.milestones);
@@ -112,6 +118,13 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
   // The name it has in this journey, when it has one.
   const nextName = (w: { workoutId: string }) => { const s = state.challenges.flatMap((c) => c.steps).find((x) => x.workoutId === w.workoutId && x.status === 'next'); return s ? stepName(s.def, { workouts }) : name(w.workoutId); };
   const why = next && 'why' in next ? next.why : [];
+  // How the suggested workout sits with yesterday's training and matches, by the coach's own rules.
+  const cautions = useMemo(() => (next?.kind === 'workout' ? dayFit({ ...data, timeZone: data.cal.timeZone, now: Date.now(), profile: data.settings.coach })(next.workoutId).filter(isCaution) : []), [next, data]);
+  const mapRef = useRef<HTMLDivElement>(null);
+  // Added challenges go before the last stage, which brings everything together.
+  const setPath = async (ids: string[]) => { await guidedRepo.choosePath(j.id, ids); toast(g.pathSet); };
+  const addToPath = (id: string) => { const ids = j.path!.ids; const end = ids.findIndex((x) => def.challenges.find((c) => c.id === x)?.finale); void setPath(end < 0 ? [...ids, id] : [...ids.slice(0, end), id, ...ids.slice(end)]); };
+  const myFocus = state.challenges.find((c) => c.status !== 'done' && c.def.area)?.def.area;
 
   const action = !canTrain ? null : preview ? (
     preview.mine ? <Link to={`/journeys/${preview.mine}`} className={`${cta} bg-accent text-on-accent`}>{g.open}</Link>
@@ -124,6 +137,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
           {state.workout && <Link to={playUrl(state.workout.workoutId)} className="mt-2 flex min-h-12 items-center justify-center rounded-2xl bg-surface-2 px-3 text-center font-semibold">{g.orTrain(name(state.workout.workoutId))}</Link>}
         </>
       ) : next?.kind === 'path' ? <button onClick={() => pathRef.current?.scrollIntoView({ behavior: 'smooth' })} className={`${cta} bg-accent text-on-accent`}>{g.choosePath}</button>
+        : next?.kind === 'track' ? <button onClick={() => mapRef.current?.scrollIntoView({ behavior: 'smooth' })} className={`${cta} bg-accent text-on-accent`}><span>{g.fork.chooseCta}</span><span className="line-clamp-1 text-sm font-semibold">{current?.def.name}</span></button>
         : next?.kind === 'missing' ? <><p className="mb-2 text-muted">{g.restoreHint}</p><button onClick={async () => { await guidedRepo.restoreWorkouts(j.id); toast(g.restored); }} className={`${cta} bg-accent text-on-accent`}>{g.restore}</button></>
           : null;
 
@@ -140,7 +154,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
           <Cover def={def} className="h-40 sm:h-56 short:hidden" />
           <div className="p-4">
             <h1 className="text-2xl font-bold leading-tight break-words"><span aria-hidden>{def.icon} </span>{def.name}</h1>
-            <p className="mt-1 flex flex-wrap items-center gap-x-3 text-[15px] text-muted">{def.category !== 'custom' && <span>{t.journeys.goal[def.category]}</span>}{def.difficulty && <LevelBadge level={def.difficulty} />}<span>{g.weekPlan(def.weeks, def.perWeek)}</span></p>
+            <p className="mt-1 flex flex-wrap items-center gap-x-3 text-[15px] text-muted">{def.category !== 'custom' && <span>{t.journeys.goal[def.category]}</span>}{def.difficulty && <LevelBadge level={def.difficulty} />}<span>{g.weekPlan(def.weeks, preview ? def.perWeek : state.pace)}</span></p>
             {(preview || !history.length) && <p className="mt-2">{def.description}</p>}
             {!preview && state.challenges.length > 0 && (
               <div className="mt-4">
@@ -156,12 +170,15 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
             {canTrain && !preview && j.status === 'completed' && <button disabled={busy} onClick={() => void enroll()} className="mt-4 min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{g.startAgain}</button>}
             {action && <div className="mt-4">{action}</div>}
             {running && !preview && why.length > 0 && <ul className="mt-3 space-y-0.5 text-[15px] text-muted">{why.map((w) => <li key={w.kind}>{whyText(w)}</li>)}</ul>}
+            {cautions.length > 0 && <ul className="mt-2 space-y-0.5 text-[15px]">{cautions.map((r) => <ReasonRow key={r.kind} text={reasonText(r)} caution />)}</ul>}
             {upcoming && !preview && <p className="mt-2 text-sm text-muted">{t.calendar.nextUp}: {fmtDay(upcoming.date)}{upcoming.startTime ? ` ${upcoming.startTime}` : ''} · {name(upcoming.workoutId)}</p>}
           </div>
         </section>
 
         <div className="mt-3 grid grid-cols-1 gap-x-6 gap-y-3 lg:grid-cols-[3fr_2fr] lg:items-start">
           <div className="min-w-0 space-y-3">
+            {canTrain && state.proposals.length > 0 && <Section title={g.adapt.title}><Proposals list={state.proposals} j={j} workouts={workouts} /></Section>}
+            {!preview && state.areas.length > 1 && j.status !== 'completed' && <Section title={g.profile.title}><ProfileCard j={j} canAdd={canTrain && running} /></Section>}
             {!preview && canTrain && running && state.suggestions.length > 0 && (
               <div ref={pathRef} className="scroll-mt-3">
                 <Section title={j.path ? g.newSuggestion : g.suggestion}>
@@ -169,19 +186,29 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
                 </Section>
               </div>
             )}
-            <Section title={preview ? g.mapPreview : g.map} action={!preview && canTrain && j.path && running && <button onClick={() => setSheet('path')} className="min-h-11 px-2 text-sm font-semibold text-accent">{g.changePath}</button>}>
+            <div ref={mapRef} className="scroll-mt-3"><Section title={preview ? g.mapPreview : g.map} action={!preview && canTrain && j.path && running && <button onClick={() => setSheet('path')} className="min-h-11 px-2 text-sm font-semibold text-accent">{g.changePath}</button>}>
               {preview?.adaptive && <p className="mb-3 text-muted">{g.allChallenges}</p>}
+              {!preview && j.path && running && state.paths.some((x) => x.focus && x.focus !== myFocus) && myFocus && (
+                <div className="mb-3">
+                  <Branches label={g.fork.paths} list={[
+                    { key: 'mine', name: g.startWith(g.areas[myFocus]), yours: true, text: state.challenges.filter((c) => c.status !== 'done').map((c) => c.def.name).join(' → '), onOpen: () => setSheet('path') },
+                    ...state.paths.filter((x) => x.focus && x.focus !== myFocus).map((x) => ({ key: x.ids.join(), name: g.startWith(g.areas[x.focus!]), text: x.ids.filter((id) => x.why[id].kind !== 'done').map((id) => def.challenges.find((c) => c.id === id)?.name).join(' → '), onOpen: () => setSheet('path') })),
+                  ]} />
+                </div>
+              )}
               {state.challenges.length ? (
                 <Progression j={j} state={state} workouts={workouts} circuits={data.circuits} exMap={data.exMap} preview={!!preview} canStart={canTrain && running} playUrl={playUrl}
-                  onRestore={() => { void guidedRepo.restoreWorkouts(j.id).then(() => toast(g.restored)); }} onTest={(ids) => setTest({ ids })} />
+                  onRestore={() => { void guidedRepo.restoreWorkouts(j.id).then(() => toast(g.restored)); }} onTest={(ids) => setTest({ ids })} onPath={!preview && j.path && def.path === 'adaptive' ? (ids) => void setPath(ids) : undefined} />
               ) : <p className="rounded-2xl border border-dashed border-line p-4 text-muted">{g.mapEmpty}</p>}
-            </Section>
+            </Section></div>
             {!preview && state.challenges.length > 0 && state.offPath.length > 0 && (
-              <details><summary className="flex min-h-11 cursor-pointer items-center font-semibold text-accent">{g.offPath} ({state.offPath.length})</summary><OffPath list={state.offPath} /></details>
+              <details><summary className="flex min-h-11 cursor-pointer items-center font-semibold text-accent">{g.offPath} ({state.offPath.length})</summary><OffPath list={state.offPath} onAdd={canTrain && running ? addToPath : undefined} /></details>
             )}
+            {!preview && <ChangeLog j={j} workouts={workouts} />}
           </div>
 
           <div className="min-w-0 space-y-3">
+            {!preview && running && <Section title={g.coach.title}><CoachNotes j={j} state={state} sessions={data.sessions} /></Section>}
             {!preview && def.tests.length > 0 && <Section title={g.testsTitle}><TestsSection j={j} state={state} canAdd={canTrain && running} onTest={(id) => setTest({ ids: [id] })} /></Section>}
             <Section title={g.about}>
               <div className="space-y-3 rounded-2xl border border-line bg-surface p-4">
