@@ -6,6 +6,7 @@ import type { VisualKind } from '../../domain/media/exerciseMedia';
 import type { Circuit, Exercise, Timeline } from '../../domain/types';
 import { Icon } from '../../ui/Icon';
 import { Stepper } from '../../ui/Stepper';
+import { enterLandscape } from './landscape';
 import { RingClock, formatClock } from './RingClock';
 import { PHASE_LABELS, phaseView } from './phaseView';
 import { AirPlayButton, TvOn } from '../tv/AirPlayButton';
@@ -57,6 +58,7 @@ export interface PlayerProps {
   actions: PlayerActions;
   /** The demo video was paused on its own, from the ⋯ menu. */
   videoPaused: boolean;
+  onVideoPaused: (paused: boolean) => void;
   /** Tells the ⋯ menu which kind of picture is on screen. */
   onShownKind: (kind: VisualKind) => void;
 }
@@ -72,6 +74,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, vi
       <div className="px-4">
         <div className="flex items-center gap-1">
           <h1 className="min-w-0 flex-1 truncate text-xl font-bold">{circuit.name}</h1>
+          <button onClick={() => void enterLandscape()} aria-label={t.landscape.open} className="flex size-12 shrink-0 items-center justify-center max-[359px]:w-10"><Icon name="rotate" /></button>
           <AirPlayButton inWorkout />
           <button onClick={actions.menu} aria-label={t.player.more} className="size-12 shrink-0 text-xl leading-none">⋯</button>
           <button onClick={actions.end} className="-mr-2 min-h-12 shrink-0 rounded-xl px-2 text-xl font-semibold text-danger">{t.player.end}</button>

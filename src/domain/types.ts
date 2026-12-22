@@ -320,6 +320,8 @@ export interface Settings {
   tvDisplay?: TvDisplay;
   /** Start the next exercise by itself when a rest is over. Missing = true. */
   autoNext?: boolean;
+  /** Landscape workout layout when the phone is turned. Missing = true. */
+  autoLandscape?: boolean;
   /** Seconds to get ready between two exercises that have no rest between them. Missing = 5, 0 = off. */
   transitionSec?: 0 | 5 | 10;
   voiceName?: string;

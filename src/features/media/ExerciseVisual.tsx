@@ -22,6 +22,8 @@ interface Props {
   periodSec?: number;
   /** Stops the demo video alone (the player's ⋯ menu); an animation or picture is not affected. */
   videoPaused?: boolean;
+  /** A higher number plays the demonstration again from the start. */
+  replay?: number;
   className?: string;
   /** Tells the parent which kind is on screen (after fallbacks). */
   onShown?: (kind: VisualKind) => void;
@@ -41,7 +43,7 @@ export function useChosenKind(visuals: ExerciseVisuals | undefined, failed?: Rea
  * animation, following the user's choice with automatic fallback. A file that fails to load
  * (offline, deleted) falls back to the next kind, so the area is never empty.
  */
-export function ExerciseVisual({ exercise, kind, paused = false, still = false, speed, periodSec, videoPaused = false, className = '', onShown }: Props) {
+export function ExerciseVisual({ exercise, kind, paused = false, still = false, speed, periodSec, videoPaused = false, replay = 0, className = '', onShown }: Props) {
   const visuals = useExerciseVisuals(exercise.id);
   // Files that failed to load, per exercise (a new exercise starts with a clean slate).
   const [failedFor, setFailedFor] = useState<{ id: string; kinds: Set<VisualKind> }>({ id: exercise.id, kinds: new Set() });
@@ -52,12 +54,12 @@ export function ExerciseVisual({ exercise, kind, paused = false, still = false, 
 
   if (visuals === undefined) return <div className={className} />;
   if (shown === 'video' && visuals.video) {
-    return <LoopVideo key={exercise.id} ref_={visuals.video} label={exercise.name} paused={paused || videoPaused} still={still} className={className} onError={() => fail('video')} />;
+    return <LoopVideo key={exercise.id} ref_={visuals.video} label={exercise.name} paused={paused || videoPaused} still={still} replay={replay} className={className} onError={() => fail('video')} />;
   }
   if (shown === 'illustration' && visuals.illustration) {
     return <Illustration ref_={visuals.illustration} label={exercise.name} className={className} onError={() => fail('illustration')} />;
   }
-  return <ExerciseAnimation exercise={exercise} paused={paused} still={still} speed={speed} periodSec={periodSec} className={className} />;
+  return <ExerciseAnimation key={replay} exercise={exercise} paused={paused} still={still} speed={speed} periodSec={periodSec} className={className} />;
 }
 
 /** URL for a shipped file, or an object URL for an upload on this device (revoked on unmount). */
@@ -85,7 +87,11 @@ function Illustration({ ref_, label, className, onError }: { ref_: VisualRef; la
     className={`${className} rounded-[var(--visual-radius,0.75rem)] object-contain`} />;
 }
 
-function LoopVideo({ ref_, label, paused, still, className, onError }: { ref_: VisualRef; label: string; paused: boolean; still: boolean; className: string; onError: () => void }) {
+/** Where a video was when its layout went away. The next layout (portrait or landscape) carries on from there. */
+let lastSpot: { src: string; time: number; at: number } | undefined;
+const SPOT_MS = 2000;
+
+function LoopVideo({ ref_, label, paused, still, replay, className, onError }: { ref_: VisualRef; label: string; paused: boolean; still: boolean; replay: number; className: string; onError: () => void }) {
   const url = useSourceUrl(ref_.src);
   const el = useRef<HTMLVideoElement>(null);
   const [ratioOf, setRatio] = useState<number>();
@@ -112,7 +118,16 @@ function LoopVideo({ ref_, label, paused, still, className, onError }: { ref_: V
     }
   }, [stopped, url, tv]);
   // Pause when this video leaves the screen (next exercise): the element unmounts, which stops it.
-  useEffect(() => { const v = el.current; return () => v?.pause(); }, [url]);
+  useEffect(() => {
+    const v = el.current;
+    const src = url?.startsWith('blob:') ? undefined : url;
+    if (v && src && lastSpot?.src === src && Date.now() - lastSpot.at < SPOT_MS) v.currentTime = lastSpot.time;
+    return () => {
+      if (v && src) lastSpot = { src, time: v.currentTime, at: Date.now() };
+      v?.pause();
+    };
+  }, [url]);
+  useEffect(() => { if (replay && el.current) el.current.currentTime = 0; }, [replay]);
   if (!url) return <div className={className} />;
   const ratio = ratioOf ?? (ref_.width && ref_.height ? ref_.width / ref_.height : 16 / 9);
   return (
