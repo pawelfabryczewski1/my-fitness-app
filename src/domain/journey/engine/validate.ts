@@ -25,7 +25,7 @@ export function problems(d: JourneyDefinition, known: (ref: string) => boolean):
   for (const [i, c] of d.challenges.entries()) {
     const name = c.name.trim() || `#${i + 1}`;
     if (!c.name.trim()) out.push({ kind: 'challengeName', name });
-    const must = c.steps.filter((s) => !s.optional);
+    const must = c.steps.filter((s) => !s.optional && !(c.mode === 'milestone' && s.foundation));
     if (!must.length) out.push({ kind: 'noWorkouts', name });
     if (c.steps.some((s) => !known(s.workout))) out.push({ kind: 'workoutGone', name });
     if (c.mode === 'sequential' && (c.minWorkouts ?? 0) > must.length) out.push({ kind: 'tooMany', name });

@@ -4,7 +4,7 @@ import { ulid } from 'ulid';
 import { useCan } from '../../../access/session';
 import { db } from '../../../data/db';
 import { definitions, definitionsRepo, refKnown, refName, refsOf, resolveRefs } from '../../../data/guidedRepo';
-import { useCircuits } from '../../../data/hooks';
+import { useCircuits, useExercises } from '../../../data/hooks';
 import { LEVELS } from '../../../domain/circuit/profile';
 import { newMediaAsset } from '../../../domain/exercise/custom';
 import { COLORS, GOALS, ICONS } from '../../../domain/journey/journey';
@@ -15,6 +15,7 @@ import { useToast } from '../../../state/toastStore';
 import { Chip } from '../../../ui/Chip';
 import { ConfirmDialog } from '../../../ui/Sheet';
 import { Stepper } from '../../../ui/Stepper';
+import { ExercisePicker } from '../../builder/ExercisePicker';
 import { processIllustration } from '../../media/processMediaFile';
 import { Cover } from '../guided/Cover';
 import { colorVar } from '../parts';
@@ -35,15 +36,25 @@ const blank = (): JourneyDefinition => ({
 function TestEditor({ x, i, n, onChange, onMove, onRemove }: { x: TestDef; i: number; n: number; onChange: (t: TestDef) => void; onMove: (by: number) => void; onRemove: () => void }) {
   const set = (patch: Partial<TestDef>) => onChange({ ...x, ...patch });
   const title = x.name || a.test(i + 1);
+  const [picking, setPicking] = useState(false);
+  const exercise = useExercises()?.find((e) => e.id === x.exerciseId)?.name;
   return (
     <li className="space-y-3 rounded-2xl border border-line p-3">
       <div className="flex items-center justify-between"><strong>{a.test(i + 1)}</strong><Moves name={title} i={i} n={n} onMove={onMove} onRemove={onRemove} /></div>
       <Labelled label={a.name}><input className={input} value={x.name} onChange={(e) => set({ name: e.target.value })} /></Labelled>
       <div className="grid grid-cols-[1fr_6rem] gap-2">
-        <Labelled label={a.kind}><Select label={a.kind} value={x.kind} onChange={(kind) => set({ kind, unit: UNITS[kind], levels: kind === 'skill' ? undefined : x.levels })} options={KINDS.map((k) => [k, g.kinds[k]])} /></Labelled>
+        <Labelled label={a.kind}><Select label={a.kind} value={x.kind} onChange={(kind) => set({ kind, exerciseId: undefined, unit: UNITS[kind], levels: kind === 'skill' ? undefined : x.levels })} options={KINDS.map((k) => [k, g.kinds[k]])} /></Labelled>
         {x.kind !== 'skill' && <Labelled label={a.unit}><input className={input} value={x.unit} onChange={(e) => set({ unit: e.target.value })} /></Labelled>}
       </div>
       <Labelled label={a.howTo}><textarea rows={2} className={`${input} h-auto py-2`} value={x.how} onChange={(e) => set({ how: e.target.value })} /></Labelled>
+      {(x.kind === 'reps' || x.kind === 'time' || x.kind === 'weight') && (
+        <Group label={a.exercise}>
+          <div className="flex items-center gap-2"><button type="button" onClick={() => setPicking(true)} className={`${small} min-w-0 flex-1 text-left`}>{exercise ?? a.choose}</button>
+            {x.exerciseId && <button type="button" onClick={() => set({ exerciseId: undefined })} aria-label={`${a.remove}: ${exercise ?? ''}`} className="flex size-11 items-center justify-center text-xl text-danger">✕</button>}</div>
+          <p className="mt-1 text-sm text-muted">{a.exerciseHint}</p>
+        </Group>
+      )}
+      {picking && <ExercisePicker onCancel={() => setPicking(false)} onAdd={([ex]) => { setPicking(false); if (ex) set({ exerciseId: ex.id }); }} />}
       {x.kind !== 'skill' && <Check label={a.lower} checked={!!x.lowerIsBetter} onChange={(on) => set({ lowerIsBetter: on || undefined })} />}
       <Labelled label={a.area}><Select label={a.area} value={x.area ?? ''} onChange={(v) => set({ area: (v || undefined) as Area | undefined, levels: v && x.kind !== 'skill' ? x.levels ?? { intermediate: x.lowerIsBetter ? 20 : 10, advanced: x.lowerIsBetter ? 10 : 20 } : undefined })} options={[['', a.noArea], ...AREAS.map((k): [string, string] => [k, g.areas[k]])]} /></Labelled>
       {x.levels && (

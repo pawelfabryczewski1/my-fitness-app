@@ -19,3 +19,16 @@
 - [ ] **⋯ → Plan on calendar**, then **Reschedule** to a later date: all open workouts move, done ones stay.
 - [ ] After the last workout, **Save** shows the celebration with badge, workouts, training time and gains. The badge is under Journeys → Completed. **Start again** begins a new run.
 - [ ] With "reduce motion" on, there is no confetti.
+
+## Milestone journeys
+
+- [ ] **Road to 20 Pull-Ups**: the page shows seven targets before you start. After a first result of 6, the targets below it say "Already there at the start" and 8 is open.
+- [ ] **Take the test → Guide me through the test**: warm-up, get ready, then the result. A time test counts the seconds itself and says "Measured by the app"; change the number and it becomes your own entry.
+- [ ] Add a photo or video to a result. It opens from **All results**, is in the backup, and goes away when the result is deleted.
+- [ ] After saving, a sheet says what changed since the last test and the start, what is left and what to train next. A reached target shows its badge.
+- [ ] Finish the suggested workouts without a test: no target is reached.
+- [ ] Enter two results in a row that are not better: an easier workout is suggested, with the reason. A better result brings the normal one back.
+- [ ] Test push-ups in one journey, then start another with the same test: **Use this result** is offered.
+- [ ] **Road to the Perfect Split**: a smaller gap is better; the last target is a skill (yes or no).
+- [ ] Reach the last target: celebration, first result against best, workouts, time and targets reached.
+- [ ] Editor: change a target's description, difficulty and workouts, mark a workout as **Easier workout**, choose the exercise a test measures.

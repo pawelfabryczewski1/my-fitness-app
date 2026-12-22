@@ -5,7 +5,7 @@ import { guidedRepo, refsOf, resolveRefs, workoutsOf } from '../../../data/guide
 import { useDefinitions } from '../../../data/hooks';
 import { journeysRepo } from '../../../data/repositories';
 import { createJourney, journeySessions } from '../../../domain/journey/journey';
-import { evaluate, route, type EngineWhy, type GuidedJourney } from '../../../domain/journey/engine/engine';
+import { evaluate, route, testStanding, type EngineWhy, type GuidedJourney } from '../../../domain/journey/engine/engine';
 import { summarizeCircuit } from '../../../domain/summary/summary';
 import { regionLabel, workoutRegions } from '../../../domain/calendar/regions';
 import { t } from '../../../i18n/en';
@@ -17,14 +17,17 @@ import { LevelBadge, useEquipmentMap } from '../../workouts/WorkoutMeta';
 import { JourneyHistory } from '../JourneyHistory';
 import { Cover } from './Cover';
 import { PathChoice } from './PathCard';
+import { formatTestValue, improvement } from './format';
 import { JourneyDone } from './JourneyDone';
 import { isSequence, SequenceMap } from './SequenceMap';
+import { isLadder, MilestoneMap } from './MilestoneMap';
 import { OffPath, StageMap, stepName } from './StageMap';
-import { TestSheet } from './TestSheet';
+import { KnownResultBox, TestSheet, useKnownResult } from './TestSheet';
 import { TestsSection } from './TestsSection';
 import { whyText } from './words';
 
 const g = t.guided;
+const m_ = g.milestones;
 const cta = 'flex min-h-16 w-full flex-col items-center justify-center rounded-2xl px-3 py-1.5 text-center text-lg font-bold leading-tight';
 
 function Section({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
@@ -85,7 +88,13 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
     return { equipment: [...keys].flatMap((k) => eqByKey.get(k)?.label ?? []), muscles: [...count].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => regionLabel(k)) };
   }, [way, workouts, data, eqByKey]);
   const total = def.path === 'fixed' || j.path ? way.reduce((n, c) => n + c.steps.length, 0) : 0;
-  const Progression = isSequence(def) ? SequenceMap : StageMap;
+  const ladder = isLadder(def);
+  const Progression = isSequence(def) ? SequenceMap : ladder ? MilestoneMap : StageMap;
+  const targets = state.challenges.flatMap((c) => c.milestones);
+  // The first result can come from somewhere else: offer it instead of another test.
+  const firstTest = !preview && next?.kind === 'test' && next.why[0]?.kind === 'baseline' && next.testIds.length === 1 ? def.tests.find((x) => x.id === next.testIds[0]) : undefined;
+  const known = useKnownResult(j, firstTest);
+  const gains = def.tests.map((x) => testStanding(x, j.run.tests)).filter((s) => s.def.kind !== 'skill' && s.results.length > 1);
   // Starting what is on today's calendar ticks it off there too.
   const playUrl = (workoutId: string) => {
     const entry = data.schedule.find((e) => e.journeyId === j.id && e.workoutId === workoutId && e.date === data.today && e.status === 'planned');
@@ -135,11 +144,15 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
             {(preview || !history.length) && <p className="mt-2">{def.description}</p>}
             {!preview && state.challenges.length > 0 && (
               <div className="mt-4">
-                <p className="flex items-baseline justify-between gap-3"><span className="min-w-0 truncate font-semibold">{current ? `${g.now}: ${current.def.name}` : state.complete ? g.status.done : ''}</span><span className="text-xl font-black tabular-nums">{Math.round(state.pct * 100)}%</span></p>
+                <p className="flex items-baseline justify-between gap-3"><span className="min-w-0 truncate font-semibold">{current ? `${g.now}: ${(ladder && targets.find((m) => m.status === 'current')?.def.name) || current.def.name}` : state.complete ? g.status.done : ''}</span><span className="text-xl font-black tabular-nums">{Math.round(state.pct * 100)}%</span></p>
                 <div className="mt-1.5 h-3 overflow-hidden rounded-full bg-line" role="progressbar" aria-label={def.name} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(state.pct * 100)}><div className="h-full rounded-full bg-done" style={{ width: `${state.pct * 100}%` }} /></div>
-                <p className="mt-2 flex flex-wrap gap-x-4 text-sm text-muted"><span>{g.challenges}: {g.challengesOf(state.challenges.filter((c) => c.status === 'done').length, state.challenges.length)}</span><span>{g.workouts}: {state.workouts.total && (state.complete || state.workouts.done < state.workouts.total) ? g.challengesOf(state.workouts.done, state.workouts.total) : history.length}</span></p>
+                <p className="mt-2 flex flex-wrap gap-x-4 text-sm text-muted"><span>{ladder ? m_.count(targets.filter((m) => m.status === 'done').length, targets.length) : `${g.challenges}: ${g.challengesOf(state.challenges.filter((c) => c.status === 'done').length, state.challenges.length)}`}</span><span>{g.workouts}: {state.workouts.total && (state.complete || state.workouts.done < state.workouts.total) ? g.challengesOf(state.workouts.done, state.workouts.total) : history.length}</span></p>
               </div>
             )}
+            {!preview && gains.length > 0 && (
+              <ul className="mt-3 space-y-1">{gains.map((s) => <li key={s.def.id} className="flex flex-wrap items-baseline justify-between gap-x-3 rounded-xl bg-surface-2 px-3 py-2"><span className="text-sm text-muted">{gains.length > 1 ? s.def.name : m_.improvement}</span><span className="font-bold tabular-nums">{formatTestValue(s.def, s.baseline!.value)} → {formatTestValue(s.def, s.best!.value)}{improvement(s.def, s.baseline!.value, s.best!.value) && <span className="text-done"> {improvement(s.def, s.baseline!.value, s.best!.value)}</span>}</span></li>)}</ul>
+            )}
+            {firstTest && known && canTrain && running && <div className="mt-4"><KnownResultBox test={firstTest} known={known} onUse={() => void guidedRepo.recordAssessment(j.id, firstTest.id, known.value, undefined, Date.now(), { source: known.source, at: known.at })} /></div>}
             {canTrain && !preview && j.status === 'completed' && <button disabled={busy} onClick={() => void enroll()} className="mt-4 min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{g.startAgain}</button>}
             {action && <div className="mt-4">{action}</div>}
             {running && !preview && why.length > 0 && <ul className="mt-3 space-y-0.5 text-[15px] text-muted">{why.map((w) => <li key={w.kind}>{whyText(w)}</li>)}</ul>}
@@ -177,7 +190,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
                 <div><h3 className="text-sm font-semibold text-muted">{g.how}</h3>
                   <ul>{[...new Set(def.challenges.map((c) => c.mode))].map((m) => <li key={m}><strong>{g.modes[m]}.</strong> {g.modeText[m]}</li>)}</ul></div>
                 <dl className="grid grid-cols-2 gap-2">
-                  {total > 0 && <Fact label={g.workouts}>{total}</Fact>}
+                  {ladder ? <Fact label={m_.title}>{targets.length}</Fact> : total > 0 && <Fact label={g.workouts}>{total}</Fact>}
                   <Fact label={g.duration}>{g.weeksN(def.weeks)}</Fact>
                   <Fact label={g.frequency}>{g.aWeek(def.perWeek)}</Fact>
                   {def.difficulty && <Fact label={t.library.difficulty}>{t.difficulty[def.difficulty]}</Fact>}
@@ -191,7 +204,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
         </div>
       </div>
 
-      {test && <TestSheet j={j} testIds={test.ids} why={test.why} onClose={() => setTest(undefined)} />}
+      {test && <TestSheet j={j} sessions={data.sessions} workoutName={name} testIds={test.ids} why={test.why} onClose={() => setTest(undefined)} />}
       {sheet === 'path' && <Sheet title={g.changePath} onClose={() => setSheet(null)}><div className="pb-4">{state.paths.length ? <PathChoice j={j} paths={state.paths} isNew={false} onDone={() => setSheet(null)} /> : <p className="text-muted">{g.noOther}</p>}</div></Sheet>}
       {sheet === 'plan' && <PlanJourneySheet j={j} onClose={() => setSheet(null)} onDone={(n) => { setSheet(null); toast(t.calendar.planned(n)); }} />}
       {sheet === 'menu' && (

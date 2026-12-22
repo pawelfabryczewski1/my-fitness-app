@@ -16,6 +16,7 @@ export function whyText(w: EngineWhy): string {
     case 'stepDown': return g.why.stepDown(t.difficulty[w.level]);
     case 'retest': return g.why.retest(w.workouts);
     case 'reassess': return g.why.reassess(w.weeks);
+    case 'foundation': return g.why.foundation(w.tries);
     case 'untested': return g.why.untested(w.done, w.of);
     default: return g.why[w.kind];
   }

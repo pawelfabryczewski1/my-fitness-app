@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createJourney, journeyProgress, journeyState, newMilestones, nextInJourney } from '../src/domain/journey/journey';
-import { changes, evaluate, remainingWorkouts, type GuidedJourney } from '../src/domain/journey/engine/engine';
+import { changes, evaluate, outcomeOf, remainingWorkouts, type GuidedJourney } from '../src/domain/journey/engine/engine';
 import { SHIPPED_JOURNEYS } from '../src/domain/journey/engine/definitions';
 import { problems } from '../src/domain/journey/engine/validate';
 import type { Assessment, ChallengeDef, JourneyDefinition } from '../src/domain/journey/engine/types';
@@ -240,5 +240,62 @@ describe('definitions', () => {
     expect(kinds({ challenges: [{ ...a, minWorkouts: 9 }] })).toEqual(['tooMany']);
     expect(kinds({ challenges: [{ ...a, unlock: [{ type: 'workouts', count: 2 }] }] })).toEqual(['neverMet']);
     expect(kinds({ path: 'adaptive' })).toContain('noTests');
+  });
+});
+
+describe('milestone training and results', () => {
+  const pull = def('def_20-pull-ups');
+  const now = (s: ReturnType<typeof status>) => s.challenges.flatMap((c) => c.milestones).find((m) => m.status === 'current')!;
+
+  it('the first result decides where you start', () => {
+    expect(now(status(run(pull, [result('pull-ups', 0, 1)]))).def.id).toBe('pull-1');
+    const s = status(run(pull, [result('pull-ups', 9, 1)]));
+    expect(now(s).def.id).toBe('pull-12');
+    expect(s.challenges.map((c) => c.status)).toEqual(['done', 'current', 'locked']);
+  });
+  it('recommends the workouts of the running target, harder ones as you go', () => {
+    expect(status(run(pull, [result('pull-ups', 0, 1)])).workout?.stepId).toBe('p1-1');
+    expect(status(run(pull, [result('pull-ups', 5, 1)])).challenges[1].pool).toEqual(['p2-1']);
+    expect(status(run(pull, [result('pull-ups', 8, 1)])).challenges[1].pool).toEqual(['p2-1', 'p2-2']);
+  });
+  it('suggests an easier workout after two tests without a better result, and stops when one is better', () => {
+    const tests = [result('pull-ups', 5, 1), result('pull-ups', 6, 2), result('pull-ups', 6, 3)];
+    expect(now(status(run(pull, tests))).stalled).toBe(1);
+    tests.push(result('pull-ups', 5, 4));
+    const s = status(run(pull, tests));
+    expect(s.workout).toMatchObject({ stepId: 'p2-easy', why: [{ kind: 'foundation', tries: 2 }, { kind: 'supports' }] });
+    expect(remainingWorkouts(s, 3, 1)).toEqual(['tpl:pull-assisted', 'tpl:pull-assisted', 'tpl:pull-assisted']);
+    expect(status(run(pull, [...tests, result('pull-ups', 7, 5)])).workout?.stepId).toBe('p2-1');
+  });
+  it('tests before a target was reached do not count against the next one', () => {
+    const s = status(run(pull, [result('pull-ups', 4, 1), result('pull-ups', 4, 2), result('pull-ups', 4, 3), result('pull-ups', 5, 4)]));
+    expect(now(s)).toMatchObject({ def: { id: 'pull-8' }, stalled: 0 });
+  });
+  it('works downwards and with a skill: the split closes to zero and is then held', () => {
+    const split = def('def_perfect-split');
+    const j = (...v: number[]) => run(split, v.map((x, i) => result('split-gap', x, i)));
+    expect(now(status(j(35))).def.id).toBe('split-30');
+    expect(now(status(j(40, 35))).pct).toBe(0.5);
+    const floor = j(35, 0);
+    expect(status(floor)).toMatchObject({ complete: false, next: { kind: 'test', testIds: ['split-hold'] } });
+    expect(status(run(split, [...floor.run.tests, result('split-hold', 0, 5)])).complete).toBe(false);
+    expect(status(run(split, [...floor.run.tests, result('split-hold', 1, 6)])).complete).toBe(true);
+  });
+  it('the bar moves between targets', () => {
+    const push = def('def_100-push-ups');
+    const pct = (...v: number[]) => status(run(push, v.map((x, i) => result('push-ups', x, i)))).pct;
+    expect(pct(0, 5)).toBeCloseTo(0.5 / 2 / 3);
+    expect(pct(0, 5)).toBeLessThan(pct(0, 8));
+    expect(pct(0, 20)).toBeCloseTo(1 / 3 + 0.5 / 2 / 3);
+  });
+  it('says what a result means', () => {
+    const tests = [result('pull-ups', 2, 1), result('pull-ups', 4, 2)];
+    const o = outcomeOf(run(pull, tests), [], result('pull-ups', 6, 3))!;
+    expect(o).toMatchObject({ record: true, sinceLast: 2, sinceStart: 4, finished: false, next: { id: 'pull-8' }, target: { need: 8, gap: 2 } });
+    expect(o.reached.map((m) => m.id)).toEqual(['pull-5']);
+    expect(outcomeOf(run(pull), [], result('pull-ups', 2, 1))).toMatchObject({ record: false, sinceLast: undefined, sinceStart: undefined });
+    expect(outcomeOf(run(pull, tests), [], result('pull-ups', 21, 3))).toMatchObject({ finished: true });
+    const split = outcomeOf(run(def('def_perfect-split'), [result('split-gap', 35, 1)]), [], result('split-gap', 38, 2))!;
+    expect(split).toMatchObject({ record: false, sinceLast: -3, target: { need: 30, gap: 8 } });
   });
 });
