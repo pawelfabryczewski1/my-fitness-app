@@ -23,6 +23,7 @@ export function EntrySheet({ e, data, onClose }: { e: ScheduledWorkout; data: Ca
   const c = data.circuits.get(e.workoutId);
   const j = e.journeyId ? data.journeys.get(e.journeyId) : undefined;
   const status = displayStatus(e, data.today);
+  const done = status === 'completed' ? data.shown.find((x) => x.id === e.id) : undefined;
   const rule = e.recurrenceRule ? parseRRule(e.recurrenceRule) : null;
   const playUrl = `/circuits/${e.workoutId}/play?schedule=${e.id}${e.journeyId && j ? `&journey=${e.journeyId}` : ''}`;
   const remove = async (scope: EditScope) => { await scheduleRepo.remove(e, scope); onClose(); };
@@ -52,6 +53,7 @@ export function EntrySheet({ e, data, onClose }: { e: ScheduledWorkout; data: Ca
         <span className="text-[17px]"><span className="font-semibold">{fmtDay(e.date, { weekday: 'long', day: 'numeric', month: 'long' })}</span><span className="text-muted"> · {timeLabel(e)} · {t.calendar.min(e.durationMin)}</span></span>
       </div>
       <dl className="mb-4 space-y-1 text-[15px]">
+        {done && <div className="font-semibold text-done">{t.calendar.trained(`${fmtDay(done.date)}, ${timeLabel(done)} · ${t.calendar.min(done.durationMin)}`)}</div>}
         {j && <div className="flex items-center gap-2"><dt className="text-muted">{t.calendar.journey}</dt><dd><JourneyMark j={j} /></dd></div>}
         {rule && <div className="flex gap-2"><dt className="text-muted">{t.calendar.repeats}</dt><dd>{describe(rule)}</dd></div>}
         <div className="flex gap-2"><dt className="text-muted">{t.calendar.reminders}</dt><dd>{e.reminderOffsets.length ? e.reminderOffsets.map(reminderLabel).join(', ') : t.calendar.noReminders}</dd></div>

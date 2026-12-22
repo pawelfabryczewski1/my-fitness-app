@@ -9,6 +9,8 @@ import type { ScheduledWorkout, WorkoutSession } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { TIME_CHOICES, useWorkoutsStore } from '../../state/workoutsStore';
 import { FoldSection } from '../../ui/FoldSection';
+import { isCompleted } from '../../domain/history/stats';
+import { DayStatusText, OverviewStrip, overviewOf } from './DayOverview';
 import { useScheduleUI, type CalendarData } from './calendarUI';
 import { JourneyMark, StatusPill, timeLabel } from './parts';
 import { workoutLevel } from '../../domain/circuit/profile';
@@ -25,7 +27,7 @@ type Origin = 'today' | 'workouts';
 export function TodayCard({ data, from, foldId }: { data: CalendarData; from: Origin; foldId?: string }) {
   const openSchedule = useScheduleUI((s) => s.open);
   const [openId, setOpenId] = useState<string | null>(null);
-  const today = data.schedule.filter((e) => e.date === data.today && e.status !== 'skipped').sort(sortEntries);
+  const today = data.shown.filter((e) => e.date === data.today && e.status !== 'skipped').sort(sortEntries);
   const doneUnplanned = unplannedSessions(data.sessions, data.schedule).filter((s) => dateIn(s.startedAt, data.cal.timeZone) === data.today);
   const next = today.find((e) => e.status === 'planned' && data.circuits.get(e.workoutId) && !data.circuits.get(e.workoutId)!.isDraft);
   const rest = today.filter((e) => e !== next);
@@ -35,13 +37,25 @@ export function TodayCard({ data, from, foldId }: { data: CalendarData; from: Or
   const nextName = nextCircuit?.name;
   const level = nextCircuit && workoutLevel(nextCircuit, data.exMap);
   const eqByKey = useEquipmentMap();
-  const allDone = !nothing && today.every((e) => e.status === 'completed');
+  const o = overviewOf(data.today, data);
+  const allDone = o.status === 'done';
+  const isRest = o.status === 'rest';
 
   return (
     <FoldSection title={t.calendar.todayTitle} accent foldId={foldId} className="rounded-3xl border border-line bg-surface px-4 pt-2 pb-3"
-      summary={next ? `${nextName} · ${timeLabel(next)}` : allDone ? t.calendar.status.completed : t.calendar.nothingPlanned}
+      summary={next ? `${nextName} · ${timeLabel(next)}` : t.calendar.dayStatus[o.status]}
       action={<Link to="/calendar" className="flex min-h-11 items-center px-2 text-sm font-semibold text-muted">{t.calendar.title} ›</Link>}>
-      {nothing && <NothingPlanned data={data} from={from} />}
+      {!nothing && <div className="mb-3 space-y-2"><DayStatusText o={o} /><OverviewStrip o={o} /></div>}
+      {nothing && !isRest && <NothingPlanned data={data} from={from} />}
+      {isRest && (
+        <>
+          <p className="font-semibold"><span aria-hidden className="text-rest">☾ </span>{t.calendar.restToday}</p>
+          <details className="group mt-1">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center font-semibold text-muted [&::-webkit-details-marker]:hidden">{t.calendar.restAnyway}<span aria-hidden className="ml-2 transition-transform group-open:rotate-90">›</span></summary>
+            <NothingPlanned data={data} from={from} />
+          </details>
+        </>
+      )}
       {next && (
         <div>
           <button onClick={() => setOpenId(next.id)} className="w-full text-left">
@@ -96,7 +110,7 @@ function DoneRow({ s, name }: { s: WorkoutSession; name?: string }) {
           <span className="block truncate text-[17px] font-semibold">{name ?? '—'}</span>
           <span className="block text-sm text-muted">{t.calendar.trainedFor(formatDuration(s.activeDurationMs / 1000))}</span>
         </span>
-        <StatusPill s="completed" />
+        <StatusPill s={isCompleted(s) ? 'completed' : 'partial'} />
         <span className="shrink-0 text-sm font-semibold text-muted">{t.calendar.seeSession} ›</span>
       </Link>
     </li>

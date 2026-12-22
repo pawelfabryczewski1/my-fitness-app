@@ -1,21 +1,38 @@
 import type { ReactNode } from 'react';
 import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { displayStatus } from '../../domain/calendar/schedule';
+import { timeIn } from '../../domain/calendar/time';
 import type { Journey, ScheduledWorkout, ScheduleStatus, WorkoutSession } from '../../domain/types';
+import { isCompleted } from '../../domain/history/stats';
 import { colorVar } from '../journeys/parts';
 import { t } from '../../i18n/en';
 import type { CalendarData } from './calendarUI';
 
-const STATUS_CLASS: Record<ScheduleStatus | 'unplanned', string> = {
+type ShownStatus = ScheduleStatus | 'unplanned' | 'partial';
+
+/** A sign next to the colour, so the status never depends on colour alone. */
+export const STATUS_SIGN: Record<ShownStatus | 'rest', string> = { planned: '○', completed: '✓', unplanned: '✓', partial: '◐', skipped: '–', missed: '!', rest: '☾' };
+
+const STATUS_CLASS: Record<ShownStatus, string> = {
   planned: 'bg-surface-2 text-text',
   completed: 'bg-done/20 text-done',
   unplanned: 'bg-done/20 text-done',
   skipped: 'bg-surface-2 text-muted line-through',
   missed: 'bg-ready/20 text-ready',
+  partial: 'bg-surface-2 text-muted',
 };
 
-export function StatusPill({ s }: { s: ScheduleStatus | 'unplanned' }) {
-  return <span className={`shrink-0 rounded-md px-2 py-0.5 text-[13px] font-semibold ${STATUS_CLASS[s]}`}>{t.calendar.status[s]}</span>;
+export function StatusPill({ s }: { s: ShownStatus }) {
+  return <span className={`shrink-0 rounded-md px-2 py-0.5 text-[13px] font-semibold ${STATUS_CLASS[s]}`}><span aria-hidden>{STATUS_SIGN[s]} </span>{t.calendar.status[s]}</span>;
+}
+
+export function Legend() {
+  return (
+    <ul aria-label={t.calendar.legend} className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-muted">
+      {(['planned', 'completed', 'missed', 'skipped'] as const).map((s) => <li key={s}><span aria-hidden className={`font-bold ${s === 'completed' ? 'text-done' : s === 'missed' ? 'text-ready' : ''}`}>{STATUS_SIGN[s]}</span> {t.calendar.status[s]}</li>)}
+      <li><span aria-hidden className="font-bold text-rest">{STATUS_SIGN.rest}</span> {t.calendar.restDay}</li>
+    </ul>
+  );
 }
 
 /** Journey colour stripe + icon. */
@@ -61,14 +78,14 @@ export function EntryCard({ e, data, onOpen, drag }: { e: ScheduledWorkout; data
 }
 
 /** A finished workout that wasn't on the calendar. */
-export function UnplannedCard({ s, onOpen }: { s: WorkoutSession; onOpen: () => void }) {
+export function UnplannedCard({ s, tz, onOpen }: { s: WorkoutSession; tz: string; onOpen: () => void }) {
   return (
     <button onClick={onOpen} className="flex w-full items-center gap-2 rounded-2xl border border-dashed border-line bg-surface px-3 py-2 text-left">
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[17px] font-semibold">{s.circuitSnapshot?.name ?? '—'}</span>
-        <span className="block text-[15px] text-muted">{new Date(s.startedAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} · {t.calendar.min(Math.max(1, Math.round(s.activeDurationMs / 60000)))}</span>
+        <span className="block text-[15px] text-muted">{timeIn(s.startedAt, tz)} · {t.calendar.min(Math.max(1, Math.round(s.activeDurationMs / 60000)))}</span>
       </span>
-      <StatusPill s="unplanned" />
+      <StatusPill s={isCompleted(s) ? 'unplanned' : 'partial'} />
     </button>
   );
 }

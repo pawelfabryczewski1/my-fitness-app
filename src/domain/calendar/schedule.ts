@@ -40,11 +40,11 @@ export function newEntry(i: EntryInput, now = Date.now()): ScheduledWorkout {
   });
 }
 
-/** One row per occurrence, all sharing a seriesId and the RRULE. */
-export function newSeries(i: EntryInput, r: Recurrence, now = Date.now()): ScheduledWorkout[] {
+/** One row per occurrence, all sharing a seriesId and the RRULE. Days marked as rest are left out. */
+export function newSeries(i: EntryInput, r: Recurrence, now = Date.now(), isRest: (date: string) => boolean = () => false): ScheduledWorkout[] {
   const seriesId = ulid();
   const rule = toRRule(r);
-  return expand(i.date, r).map((date) => ({ ...newEntry({ ...i, date }, now), seriesId, recurrenceRule: rule }));
+  return expand(i.date, r).filter((date) => !isRest(date)).map((date) => ({ ...newEntry({ ...i, date }, now), seriesId, recurrenceRule: rule }));
 }
 
 /** What to show: a planned workout whose day has passed is "missed". */
@@ -67,6 +67,8 @@ export interface EntryPatch {
   reminderOffsets?: number[];
   note?: string;
   workoutId?: string;
+  /** null = no longer part of a journey. */
+  journeyId?: string | null;
 }
 
 /**
@@ -88,6 +90,8 @@ export function editEntries(all: ScheduledWorkout[], target: ScheduledWorkout, p
     if (patch.reminderOffsets) next.reminderOffsets = patch.reminderOffsets;
     if (patch.note !== undefined) next.note = patch.note.trim() || undefined;
     if (patch.workoutId) next.workoutId = patch.workoutId;
+    if (patch.journeyId !== undefined && (patch.journeyId ?? undefined) !== e.journeyId) { next.journeyId = patch.journeyId ?? undefined; next.journeySlot = undefined; }
+    if (shift && next.status === 'skipped') next.status = 'planned'; // a new day is a new plan
     if (scope === 'this' && e.seriesId) next.recurrenceRule = undefined; // an exception, no longer follows the rule
     if (newSeriesId) next.seriesId = newSeriesId;
     return placed(next);
@@ -152,10 +156,10 @@ export function weeklySequence(j: Pick<Journey, 'workoutIds' | 'perWeek' | 'opti
   return out;
 }
 
-/** Dates on the plan's training days from `from` on (inclusive). */
-export function* slotDates(plan: Pick<JourneyPlan, 'daysPerWeek' | 'weekdays'>, from: string): Generator<string> {
+/** Dates on the plan's training days from `from` on (inclusive), without days marked as rest. */
+export function* slotDates(plan: Pick<JourneyPlan, 'daysPerWeek' | 'weekdays'>, from: string, isRest: (date: string) => boolean = () => false): Generator<string> {
   const days = new Set(trainingDays(plan));
-  for (let d = from, guard = 0; guard < 3660; d = plusDays(d, 1), guard++) if (days.has(weekdayOf(d))) yield d;
+  for (let d = from, guard = 0; guard < 3660; d = plusDays(d, 1), guard++) if (days.has(weekdayOf(d)) && !isRest(d)) yield d;
 }
 
 export interface PlanInput {
@@ -165,6 +169,8 @@ export interface PlanInput {
   liveIds?: Set<string>;
   timeZone: string;
   reminderOffsets: number[];
+  /** Days marked as rest stay free. */
+  isRest?: (date: string) => boolean;
 }
 
 /**
@@ -176,7 +182,7 @@ export function planJourney(p: PlanInput, now = Date.now()): ScheduledWorkout[] 
   if (!seq.length) return [];
   const total = seq.length * Math.max(1, p.plan.weeks);
   const order = Array.from({ length: total }, (_, i) => seq[i % seq.length]);
-  const dates = slotDates(p.plan, p.plan.startDate);
+  const dates = slotDates(p.plan, p.plan.startDate, p.isRest);
   return order.map((workoutId, i) => ({
     ...newEntry({ workoutId, journeyId: p.journey.id, date: dates.next().value as string, startTime: p.plan.startTime, durationMin: p.durationOf(workoutId), reminderOffsets: p.reminderOffsets, timeZone: p.timeZone }, now),
     journeySlot: i + 1,
@@ -187,12 +193,12 @@ export function planJourney(p: PlanInput, now = Date.now()): ScheduledWorkout[] 
  * "Shift the remaining plan forward": the missed workout and every open one after it move to the
  * next training days from today, keeping their order. Done and skipped days don't move.
  */
-export function shiftJourneyForward(all: ScheduledWorkout[], from: ScheduledWorkout, plan: Pick<JourneyPlan, 'daysPerWeek' | 'weekdays'>, today: string, now = Date.now()): ScheduledWorkout[] {
+export function shiftJourneyForward(all: ScheduledWorkout[], from: ScheduledWorkout, plan: Pick<JourneyPlan, 'daysPerWeek' | 'weekdays'>, today: string, now = Date.now(), isRest?: (date: string) => boolean): ScheduledWorkout[] {
   const rest = live(all)
     .filter((e) => e.journeyId === from.journeyId && e.status === 'planned' && (e.id === from.id || e.date > from.date || (e.date === from.date && (e.journeySlot ?? 0) > (from.journeySlot ?? 0))))
     .sort((a, b) => (a.journeySlot ?? 0) - (b.journeySlot ?? 0) || sortEntries(a, b));
   const taken = new Set(live(all).filter((e) => e.journeyId === from.journeyId && e.status !== 'planned').map((e) => e.date));
-  const dates = slotDates(plan, today < from.date ? from.date : today);
+  const dates = slotDates(plan, today < from.date ? from.date : today, isRest);
   return rest.map((e) => {
     let d = dates.next().value as string;
     while (taken.has(d)) d = dates.next().value as string;

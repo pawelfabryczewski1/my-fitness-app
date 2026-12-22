@@ -440,6 +440,10 @@ export interface CalendarSettings {
   feedPrivacy: 'full' | 'minimal';
   /** Warn when the same body region is trained on back-to-back days. */
   muscleWarning: boolean;
+  /** Rest days every week, 0 = Monday … 6 = Sunday. A workout planned on one makes it a training day. */
+  restWeekdays?: number[];
+  /** Single days (YYYY-MM-DD): true = marked as rest, false = not a rest day although its weekday is. */
+  restDates?: Record<string, boolean>;
 }
 
 /** Phone calendar subscription + web push (Supabase). The secret only lives on this phone and in backups. */
