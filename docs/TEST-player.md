@@ -16,3 +16,8 @@ Best on a real phone, with sound on.
 - [ ] Finish before half of the sets: it says the workout does not count towards the journey.
 - [ ] Start another workout while one is not saved: the app asks first.
 - [ ] Turn the phone sideways: all buttons can still be used.
+- [ ] The picture fills the width of the phone, at the same place in work and rest, and nothing covers it. Only the exercise name and the **i** are under it.
+- [ ] In rest, one **Skip rest** button takes the place of Skip and Next. Previous, Repeat and Pause stay where they were.
+- [ ] Reps and weight: large above Done during the set, small inside the ring in the rest before it.
+- [ ] ⋯ switches between Video, Picture and Animation and pauses the video alone. The main Pause stops the video and the timer.
+- [ ] iPhone in Low Power Mode: if a video does not start by itself, it starts at the next tap.

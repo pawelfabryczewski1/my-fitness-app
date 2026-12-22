@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ExerciseVisual, useChosenKind } from '../media/ExerciseVisual';
-import { KIND_ICON } from '../media/MediaKindSwitch';
+import { KIND_ICON } from '../media/kindIcon';
 import { useExerciseVisuals } from '../../data/exerciseMedia';
 import { availableKinds, type VisualKind } from '../../domain/media/exerciseMedia';
 import { useCircuits, useEquipment, useExercise } from '../../data/hooks';

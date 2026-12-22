@@ -5,13 +5,12 @@ First reopen the app and tap the update banner, so you are on the new version.
 ## Library
 - [ ] Every row in the Library has an **i** on the right. Tapping it opens the explainer; tapping the row still opens the exercise page.
 - [ ] The panel opens straight away (well under a quarter of a second) as a bottom sheet on the phone.
-- [ ] **Guide** shows: a short summary, form cues, numbered steps, common mistakes each with a fix, breathing and tempo, muscles with the body map, Easier / Harder links (where they exist) and a safety note.
-- [ ] Tap **Easier** or **Harder**: the panel switches to that exercise.
-- [ ] **Steps** shows Start → Peak → Return drawn from the animation, stacked on the phone and side by side on a wide screen. Each has a caption.
-- [ ] Tap a step: it opens large. Swipe left / right (or use ‹ ›) to move between the three steps. ✕ closes it.
+- [ ] It opens with the video or picture, then **How to do it** with every step, then breathing, without scrolling.
+- [ ] Below: common mistakes each with a fix, **Remember** (form tips), a safety note where there is one, and **More details**, folded.
+- [ ] **More details** has tempo, last time, equipment, a short summary, the movement in three steps, recommended sets (where set), muscles, Easier / Harder and videos.
+- [ ] Tap **Easier** or **Harder**: the panel switches to that exercise and starts at the top.
+- [ ] Tap one of the three drawings: it opens large. Swipe left / right (or use ‹ ›) to move between them. ✕ closes it.
 - [ ] Close the panel by swiping down on the top part, by tapping ✕, or by tapping the dimmed background.
-- [ ] Open another exercise: the tab you used last (e.g. Steps) opens again.
-- [ ] An exercise without a video shows only **Guide** and **Steps** (no empty Video tab).
 - [ ] The exercise page has an **i** next to the name and a "How to do it" button that open the same panel.
 - [ ] On a computer or iPad (wider than 900 px), the panel is a side panel on the right instead of a bottom sheet.
 
@@ -20,21 +19,21 @@ First reopen the app and tap the update banner, so you are on the new version.
 - [ ] In **+ Add exercises**, each row has an **i**. Tapping it opens the panel and does not tick the row.
 
 ## Workout player
-- [ ] A large **i** sits in the top-right corner of the picture during Get ready and Work; the exercise name stays centred.
-- [ ] During **Work**, tap **i**. The timer stops and the panel shows "Timer paused", big form cues first, the three steps, breathing and tempo, and "Full guide" folded below.
-- [ ] Open **Full guide**: the full text guide and video are there.
+- [ ] The **i** is beside the exercise name, in work and in rest.
+- [ ] During **Work**, tap **i**. The timer stops and the panel shows "Timer paused" with the picture, the steps and the breathing.
+- [ ] Your own notes for the exercise in this workout are under **More details**.
 - [ ] Tap **Resume · 3-2-1**. A big 3, 2, 1 counts down (with beeps if beeps are on) and the timer continues where it stopped.
 - [ ] Open the panel again during Work and close it with ✕. You are offered **Resume · 3-2-1** or **Stay paused**. Stay paused keeps the timer stopped.
-- [ ] During **Rest**, there is no **i**; a "How to do the next exercise" button does the job. It opens the next exercise's explainer and the rest timer keeps running (no pause, no countdown).
+- [ ] During **Rest**, **i** opens the next exercise's explainer and the rest timer keeps running (no pause, no countdown).
 - [ ] Settings → Workout cues → **Info panel during work: Keep running**. Now opening the panel during Work does not pause, and closing it does not count down.
 - [ ] Set it back to **Pause**.
 
 ## Video (needs an exercise with a video; add one in admin mode first, see below)
-- [ ] The Video tab shows a thumbnail with a play button, the title, channel and "Recommended". Nothing plays until you tap play.
+- [ ] More details → Videos shows a thumbnail with a play button, the title, channel and "Recommended". Nothing plays until you tap play.
 - [ ] Tap play: the video plays inside the app (youtube-nocookie.com), from the start time to the end time you set. Captions show where YouTube has them.
 - [ ] "Open in YouTube" opens the video in YouTube at the start time.
 - [ ] With 2 alternatives added, they are listed under the main video; tapping one plays it instead.
-- [ ] Turn on Airplane mode and open the panel: the video shows "Video available online", while Guide and Steps work fully.
+- [ ] Turn on Airplane mode and open the panel: the video shows "Video available online", while the rest works fully.
 
 ## Your own exercises
 - [ ] Library → **+ New**, create an exercise with steps, cues and mistakes. Its **i** panel shows them.

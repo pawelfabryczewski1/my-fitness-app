@@ -19,8 +19,8 @@ interface Props {
   still?: boolean;
   speed?: number;
   periodSec?: number;
-  /** Small pause and replay buttons on videos (player and detail). */
-  videoControls?: boolean;
+  /** Stops the demo video alone (the player's ⋯ menu); an animation or picture is not affected. */
+  videoPaused?: boolean;
   className?: string;
   /** Tells the parent which kind is on screen (after fallbacks). */
   onShown?: (kind: VisualKind) => void;
@@ -40,7 +40,7 @@ export function useChosenKind(visuals: ExerciseVisuals | undefined, failed?: Rea
  * animation, following the user's choice with automatic fallback. A file that fails to load
  * (offline, deleted) falls back to the next kind, so the area is never empty.
  */
-export function ExerciseVisual({ exercise, kind, paused = false, still = false, speed, periodSec, videoControls = false, className = '', onShown }: Props) {
+export function ExerciseVisual({ exercise, kind, paused = false, still = false, speed, periodSec, videoPaused = false, className = '', onShown }: Props) {
   const visuals = useExerciseVisuals(exercise.id);
   // Files that failed to load, per exercise (a new exercise starts with a clean slate).
   const [failedFor, setFailedFor] = useState<{ id: string; kinds: Set<VisualKind> }>({ id: exercise.id, kinds: new Set() });
@@ -51,7 +51,7 @@ export function ExerciseVisual({ exercise, kind, paused = false, still = false, 
 
   if (visuals === undefined) return <div className={className} />;
   if (shown === 'video' && visuals.video) {
-    return <LoopVideo key={exercise.id} ref_={visuals.video} label={exercise.name} paused={paused} still={still} controls={videoControls} className={className} onError={() => fail('video')} />;
+    return <LoopVideo key={exercise.id} ref_={visuals.video} label={exercise.name} paused={paused || videoPaused} still={still} className={className} onError={() => fail('video')} />;
   }
   if (shown === 'illustration' && visuals.illustration) {
     return <Illustration ref_={visuals.illustration} label={exercise.name} className={className} onError={() => fail('illustration')} />;
@@ -81,15 +81,14 @@ function Illustration({ ref_, label, className, onError }: { ref_: VisualRef; la
   if (!url) return <div className={className} />;
   // object-contain: the whole picture (both positions) stays visible, never cropped or stretched.
   return <img src={url} alt={t.media.illustrationAlt(label)} width={ref_.width} height={ref_.height} decoding="async" onError={onError}
-    className={`${className} rounded-xl object-contain`} />;
+    className={`${className} rounded-[var(--visual-radius,0.75rem)] object-contain`} />;
 }
 
-function LoopVideo({ ref_, label, paused, still, controls, className, onError }: { ref_: VisualRef; label: string; paused: boolean; still: boolean; controls: boolean; className: string; onError: () => void }) {
+function LoopVideo({ ref_, label, paused, still, className, onError }: { ref_: VisualRef; label: string; paused: boolean; still: boolean; className: string; onError: () => void }) {
   const url = useSourceUrl(ref_.src);
   const el = useRef<HTMLVideoElement>(null);
-  const [userPaused, setUserPaused] = useState(false);
   const [ratioOf, setRatio] = useState<number>();
-  const stopped = paused || still || userPaused;
+  const stopped = paused || still;
   useEffect(() => { if (url === null) onError(); }, [url, onError]);
   // The <video> asks for byte ranges, which the cache can't store; one full fetch keeps it for offline use.
   useEffect(() => prefetchVisual(ref_), [ref_]);
@@ -97,30 +96,31 @@ function LoopVideo({ ref_, label, paused, still, controls, className, onError }:
     const v = el.current;
     if (!v) return;
     if (stopped) v.pause();
-    else void v.play().catch(() => undefined); // autoplay can be refused (low power mode); the play button still works
+    else {
+      let left = false;
+      let retry: (() => void) | undefined;
+      // Low power mode can refuse autoplay: then it starts at the next tap anywhere.
+      void v.play().catch((e: unknown) => {
+        if (left || !(e instanceof DOMException) || e.name !== 'NotAllowedError') return;
+        retry = () => void v.play().catch(() => undefined);
+        document.addEventListener('click', retry, { once: true });
+      });
+      return () => { left = true; if (retry) document.removeEventListener('click', retry); };
+    }
   }, [stopped, url]);
   // Pause when this video leaves the screen (next exercise): the element unmounts, which stops it.
   useEffect(() => { const v = el.current; return () => v?.pause(); }, [url]);
   if (!url) return <div className={className} />;
-  const stop = (e: React.SyntheticEvent) => e.stopPropagation();
   const ratio = ratioOf ?? (ref_.width && ref_.height ? ref_.width / ref_.height : 16 / 9);
   return (
     // The outer box takes the space it is given; the inner box is the video's own size inside it
-    // (contain), so the buttons sit on the picture's corner on phones and wide screens alike.
+    // (contain), so the rounded corners follow the picture on phones and wide screens alike.
     <div className={`flex items-center justify-center ${className}`} style={{ containerType: 'size' }}>
       <div className="relative" style={{ width: `min(100cqw, calc(100cqh * ${ratio}))`, aspectRatio: String(ratio) }}>
         <video ref={el} src={`${url}#t=0.001`} muted loop playsInline autoPlay={!stopped} preload="auto" disablePictureInPicture disableRemotePlayback
           aria-label={t.media.videoAlt(label)} onError={onError}
           onLoadedMetadata={(e) => { const v = e.currentTarget; if (v.videoWidth && v.videoHeight) setRatio(v.videoWidth / v.videoHeight); }}
-          className="size-full rounded-xl bg-white object-contain" />
-        {controls && !still && (
-          <div className="absolute right-2 bottom-2 flex gap-1.5" onClick={stop}>
-            <button onClick={(e) => { stop(e); const v = el.current; if (v) { v.currentTime = 0; setUserPaused(false); void v.play().catch(() => undefined); } }}
-              aria-label={t.media.replay} className="flex size-11 items-center justify-center rounded-full bg-black/45 text-lg text-white backdrop-blur">↺</button>
-            <button onClick={(e) => { stop(e); setUserPaused((p) => !p); }} aria-label={userPaused ? t.media.playVideo : t.media.pauseVideo}
-              className="flex size-11 items-center justify-center rounded-full bg-black/45 text-base text-white backdrop-blur">{userPaused ? '▶' : '❚❚'}</button>
-          </div>
-        )}
+          className="size-full rounded-[var(--visual-radius,0.75rem)] bg-white object-contain" />
       </div>
     </div>
   );

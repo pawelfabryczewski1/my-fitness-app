@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react';
 import { rigFor } from '../../animation/ExerciseAnimation';
 import { RigStill } from '../../animation/rig/RigFigure';
 import { db } from '../../data/db';
@@ -11,53 +11,18 @@ import { BodyMap } from '../../ui/BodyMap';
 import { muscleLabel } from '../../ui/labels';
 import { useOnline } from '../../ui/useOnline';
 
-const H = 'mb-2 text-[13px] font-bold uppercase tracking-wider text-muted';
+/** The explainer uses three text sizes: the exercise name, text-lg for everything you read, text-sm for small labels. */
+export const Heading = ({ children }: { children: ReactNode }) => <h3 className="mb-2 text-lg font-bold">{children}</h3>;
 const STEP_KEYS = ['start', 'peak', 'end'] as const;
 
-// ---------- Guide ----------
-export function Cues({ cues, big = false }: { cues: string[]; big?: boolean }) {
-  if (!cues.length) return null;
+/** A small label with its value, on a quiet tile. */
+export function Fact({ label, children, help }: { label: string; children: ReactNode; help?: string }) {
   return (
-    <section>
-      {!big && <h3 className={H}>{t.explainer.formCues}</h3>}
-      <ul className={big ? 'space-y-2 text-[clamp(22px,6.5vw,30px)] font-bold leading-tight' : 'space-y-1.5 text-[17px] font-semibold'}>
-        {cues.map((c, i) => <li key={i}><span aria-hidden className="mr-2 text-done">✓</span>{c}</li>)}
-      </ul>
-    </section>
-  );
-}
-
-export function BreathTempo({ e, big = false }: { e: ExerciseExplainer; big?: boolean }) {
-  if (!e.breathing && !e.tempo) return null;
-  return (
-    <div className="grid grid-cols-2 gap-2">
-      {e.breathing && (
-        <div className={`rounded-xl bg-surface-2 px-3 py-2 ${e.tempo ? '' : 'col-span-2'}`}>
-          <div className="text-xs text-muted">{t.explainer.breathing}</div>
-          <div className={big ? 'text-lg' : ''}>{e.breathing}</div>
-        </div>
-      )}
-      {e.tempo && (
-        <div className={`rounded-xl bg-surface-2 px-3 py-2 ${e.breathing ? '' : 'col-span-2'}`}>
-          <div className="text-xs text-muted">{t.explainer.tempo}</div>
-          <div className="font-display text-2xl font-bold">{e.tempo}</div>
-          <div className="text-xs text-muted">{t.explainer.tempoHelp}</div>
-        </div>
-      )}
+    <div className="rounded-xl bg-surface-2 px-3 py-2">
+      <dt className="text-sm text-muted">{label}</dt>
+      <dd className="font-semibold">{children}</dd>
+      {help && <dd className="text-sm text-muted">{help}</dd>}
     </div>
-  );
-}
-
-function Dosage({ d }: { d: NonNullable<ExerciseExplainer['dosage']> }) {
-  return (
-    <section>
-      <h3 className={H}>{t.explainer.dosage}</h3>
-      <dl className="grid grid-cols-3 gap-2">
-        {([[t.explainer.sets, d.sets], [t.explainer.reps, d.reps], [t.explainer.rest, d.rest]] as const).map(([k, v]) => (
-          <div key={k} className="rounded-xl bg-surface-2 px-3 py-2"><dt className="text-xs text-muted">{k}</dt><dd className="font-semibold">{v}</dd></div>
-        ))}
-      </dl>
-    </section>
   );
 }
 
@@ -66,68 +31,36 @@ function LinkCard({ id, label, onOpen }: { id: string; label: string; onOpen: (i
   if (!ex || ex.deletedAt) return null;
   return (
     <button onClick={() => onOpen(id)} className="min-h-14 rounded-xl bg-surface-2 px-3 py-2 text-left">
-      <div className="text-xs text-muted">{label}</div>
+      <div className="text-sm text-muted">{label}</div>
       <div className="font-semibold text-accent">{ex.name} ›</div>
     </button>
   );
 }
 
-export function GuideSection({ ex, e, onOpen, skipCues = false }: { ex: Exercise; e: ExerciseExplainer; onOpen: (id: string) => void; skipCues?: boolean }) {
+export function LevelLinks({ e, onOpen }: { e: ExerciseExplainer; onOpen: (id: string) => void }) {
+  if (!e.regressionId && !e.progressionId) return null;
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      {e.regressionId && <LinkCard id={e.regressionId} label={t.explainer.easier} onOpen={onOpen} />}
+      {e.progressionId && <LinkCard id={e.progressionId} label={t.explainer.harder} onOpen={onOpen} />}
+    </div>
+  );
+}
+
+export function Muscles({ ex }: { ex: Exercise }) {
+  if (!ex.primaryMuscles.length && !ex.secondaryMuscles.length) return null;
   const intensity = Object.fromEntries([...ex.secondaryMuscles.map((m) => [m, 0.35]), ...ex.primaryMuscles.map((m) => [m, 1])]);
   return (
-    <div className="space-y-5 text-[16px] leading-snug">
-      {e.summary && <p className="text-[17px]">{e.summary}</p>}
-      {e.objective && <p className="rounded-xl bg-surface-2 px-3 py-2"><b>{t.explainer.objective}:</b> {e.objective}</p>}
-      {!skipCues && <Cues cues={e.cues} />}
-      {e.dosage && <Dosage d={e.dosage} />}
-      {e.startPosition && (
-        <section>
-          <h3 className={H}>{t.explainer.startPosition}</h3>
-          <p>{e.startPosition}</p>
-        </section>
-      )}
-      {e.steps.length > 0 && (
-        <section>
-          <h3 className={H}>{t.explainer.howTo}</h3>
-          <ol className="list-decimal space-y-1.5 pl-6">{e.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
-        </section>
-      )}
-      {e.mistakes.length > 0 && (
-        <section>
-          <h3 className={H}>{t.explainer.mistakes}</h3>
-          <ul className="space-y-2">
-            {e.mistakes.map((m, i) => (
-              <li key={i} className="rounded-xl bg-surface-2 px-3 py-2">
-                <div><span aria-hidden className="mr-1.5 text-danger">✕</span>{m.mistake}</div>
-                {m.fix && <div className="text-muted">{t.explainer.fix}: {m.fix}</div>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      <BreathTempo e={e} />
-      {(ex.primaryMuscles.length > 0 || ex.secondaryMuscles.length > 0) && (
-        <section>
-          <h3 className={H}>{t.explainer.muscles}</h3>
-          <div className="flex items-center gap-3">
-            <BodyMap intensity={intensity} className="h-36 shrink-0" />
-            <div className="space-y-1 text-[15px]">
-              {ex.primaryMuscles.length > 0 && <div><span className="text-muted">{t.explainer.primary}: </span>{ex.primaryMuscles.map(muscleLabel).join(', ')}</div>}
-              {ex.secondaryMuscles.length > 0 && <div><span className="text-muted">{t.explainer.secondary}: </span>{ex.secondaryMuscles.map(muscleLabel).join(', ')}</div>}
-            </div>
-          </div>
-        </section>
-      )}
-      {(e.regressionId || e.progressionId) && (
-        <div className="grid grid-cols-2 gap-2">
-          {e.regressionId && <LinkCard id={e.regressionId} label={t.explainer.easier} onOpen={onOpen} />}
-          {e.progressionId && <LinkCard id={e.progressionId} label={t.explainer.harder} onOpen={onOpen} />}
+    <section>
+      <Heading>{t.explainer.muscles}</Heading>
+      <div className="flex items-center gap-3">
+        <BodyMap intensity={intensity} className="h-36 shrink-0" />
+        <div className="space-y-1">
+          {ex.primaryMuscles.length > 0 && <div><span className="text-muted">{t.explainer.primary}: </span>{ex.primaryMuscles.map(muscleLabel).join(', ')}</div>}
+          {ex.secondaryMuscles.length > 0 && <div><span className="text-muted">{t.explainer.secondary}: </span>{ex.secondaryMuscles.map(muscleLabel).join(', ')}</div>}
         </div>
-      )}
-      {e.safetyNote && (
-        <div className="rounded-xl border border-ready px-3 py-2"><b className="text-ready">{t.explainer.safety}</b> · {e.safetyNote}</div>
-      )}
-    </div>
+      </div>
+    </section>
   );
 }
 
@@ -150,28 +83,24 @@ export function FramePicture({ ex, frame, i, className }: { ex: Exercise; frame:
   return <RigStill rig={rigFor(ex)} step={frame.source.pose ?? STEP_KEYS[i]} arrows={frame.arrows !== false} label={alt} className={className} />;
 }
 
-export function StepsSection({ ex, e, compact = false }: { ex: Exercise; e: ExerciseExplainer; compact?: boolean }) {
+export function StepsSection({ ex, e }: { ex: Exercise; e: ExerciseExplainer }) {
   const frames = diagramFrames(e);
   const [zoom, setZoom] = useState<number | null>(null);
   return (
-    <div>
-      {!compact && <p className="mb-3 text-sm text-muted">{t.explainer.stepsHelp}</p>}
-      <ol className={compact ? 'grid grid-cols-3 gap-2' : 'grid grid-cols-1 gap-2 min-[480px]:grid-cols-3'}>
+    <section>
+      <Heading>{t.explainer.drawings}</Heading>
+      <ol className="grid grid-cols-3 gap-2">
         {frames.map((f, i) => (
           <li key={i}>
-            <button onClick={() => setZoom(i)} className={`flex w-full items-center gap-3 rounded-2xl bg-surface-2 p-2 text-left ${compact ? 'flex-col gap-1' : 'min-[480px]:flex-col min-[480px]:gap-1'}`}>
-              <FramePicture ex={ex} frame={f} i={i} className={compact ? 'aspect-square w-full' : 'aspect-square w-32 shrink-0 min-[480px]:w-full'} />
-              <span className={compact ? 'text-center text-sm font-semibold' : 'min-[480px]:text-center'}>
-                <span className="block text-xs font-bold uppercase tracking-wider text-accent">{i + 1}</span>
-                {!compact && <span className="font-semibold">{f.caption}</span>}
-                {compact && <span>{f.caption.split(' ')[0]}</span>}
-              </span>
+            <button onClick={() => setZoom(i)} className="flex h-full w-full flex-col items-center gap-1 rounded-2xl bg-surface-2 p-2 text-center text-sm font-semibold">
+              <FramePicture ex={ex} frame={f} i={i} className="aspect-square w-full" />
+              <span><span className="text-accent">{i + 1}</span> {f.caption}</span>
             </button>
           </li>
         ))}
       </ol>
       {zoom !== null && <StepZoom ex={ex} frames={frames} index={zoom} onIndex={setZoom} onClose={() => setZoom(null)} />}
-    </div>
+    </section>
   );
 }
 
@@ -241,12 +170,12 @@ function VideoPlayer({ v, big }: { v: ExplainerVideo; big?: boolean }) {
                 <span className="rounded-full bg-bg/90 px-4 py-2 font-semibold">{t.explainer.offline}</span>
               )}
             </div>
-            {clip && <span className="absolute bottom-2 left-2 rounded-md bg-bg/90 px-2 py-0.5 text-xs tabular-nums">{clip}</span>}
+            {clip && <span className="absolute bottom-2 left-2 rounded-md bg-bg/90 px-2 py-0.5 text-sm tabular-nums">{clip}</span>}
           </>
         )}
       </div>
       <div>
-        <div className="text-[17px] font-semibold">{v.title}</div>
+        <div className="font-semibold">{v.title}</div>
         <div className="text-sm text-muted">
           {v.channel} · {t.explainer.onYouTube}{v.isRecommended ? ` · ${t.explainer.recommended}` : ''}
           {online && <> · <a href={watchUrl(v)} target="_blank" rel="noopener noreferrer" className="text-accent underline">{t.explainer.watchOnYouTube}</a></>}
@@ -268,7 +197,7 @@ export function VideoSection({ e }: { e: ExerciseExplainer }) {
       <p className="text-sm text-muted">{t.explainer.privacy}</p>
       {videos.length > 1 && (
         <section>
-          <h3 className={H}>{current === 0 ? t.explainer.alternatives : t.explainer.tabs.video}</h3>
+          <Heading>{current === 0 ? t.explainer.alternatives : t.explainer.videos}</Heading>
           <ul className="space-y-2">
             {videos.map((x, i) => i === current ? null : (
               <li key={x.youtubeId + i}>

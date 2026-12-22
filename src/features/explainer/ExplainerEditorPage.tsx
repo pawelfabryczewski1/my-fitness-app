@@ -10,7 +10,8 @@ import { t } from '../../i18n/en';
 import { ConfirmDialog } from '../../ui/Sheet';
 import { useCan } from '../../access/session';
 import { useOnline } from '../../ui/useOnline';
-import { FramePicture, GuideSection, StepsSection, Thumb, VideoSection } from './sections';
+import { HowToGuide } from './HowToGuide';
+import { FramePicture, Thumb } from './sections';
 
 const field = 'w-full rounded-xl border border-line bg-bg px-3 py-2.5 placeholder:text-muted';
 const label = 'mb-1 block text-sm font-semibold text-muted';
@@ -59,7 +60,6 @@ function Editor({ ex, mode, initial }: { ex: Exercise; mode: 'admin' | 'mine'; i
   const [videos, setVideos] = useState<VideoDraft[]>(initial.videos.map(toDraft));
   const [status, setStatus] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
-  const [previewTab, setPreviewTab] = useState<'guide' | 'steps' | 'video'>('guide');
 
   const built: ExerciseExplainer = useMemo(() => ({
     ...e,
@@ -202,14 +202,7 @@ function Editor({ ex, mode, initial }: { ex: Exercise; mode: 'admin' | 'mine'; i
         <aside aria-label={t.admin.preview} className="min-w-0 flex-[1_1_340px] self-start rounded-3xl bg-surface p-4 min-[900px]:sticky min-[900px]:top-20">
           <div className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">{t.admin.preview}</div>
           <h2 className="font-display text-2xl">{ex.name}</h2>
-          <div className="my-3 grid grid-cols-3 gap-1 rounded-2xl bg-surface-2 p-1">
-            {(['guide', 'steps', 'video'] as const).map((k) => (
-              <button key={k} onClick={() => setPreviewTab(k)} aria-pressed={previewTab === k} className={`min-h-10 rounded-xl text-sm font-semibold ${previewTab === k ? 'bg-accent text-on-accent' : ''}`}>{t.explainer.tabs[k]}</button>
-            ))}
-          </div>
-          {previewTab === 'guide' && <GuideSection ex={ex} e={built} onOpen={() => undefined} />}
-          {previewTab === 'steps' && <StepsSection ex={ex} e={built} />}
-          {previewTab === 'video' && (built.videos.length ? <VideoSection e={built} /> : <p className="text-muted">—</p>)}
+          <div className="mt-3"><HowToGuide ex={ex} e={built} picture="animated" onOpen={() => undefined} /></div>
         </aside>
       </div>
 

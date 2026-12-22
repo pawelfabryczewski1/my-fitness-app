@@ -16,6 +16,9 @@ import { journeyProgress, liveWorkoutIds, newMilestones } from '../../domain/jou
 import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
 import { cueCountdown, cueFinish, cuePhaseStart } from './cueDirector';
 import { milestoneName } from '../journeys/Milestones';
+import { MediaChoice } from '../media/MediaChoice';
+import type { VisualKind } from '../../domain/media/exerciseMedia';
+import { shownPhase } from '../../domain/clock/shownPhase';
 import { FinishScreen } from './FinishScreen';
 import { PlayerScreen } from './PlayerScreen';
 import { PreStart } from './PreStart';
@@ -59,6 +62,9 @@ export function PlayerPage() {
   const timeline = useMemo(() => (active ? buildTimeline(active, { transitionSec }) : null), [active, transitionSec]);
   const [now, setNow] = useState(() => Date.now());
   const [menu, setMenu] = useState(false);
+  const [shownKind, setShownKind] = useState<VisualKind>('animation');
+  /** Exercise whose demo video was paused from the menu; the next exercise plays again. */
+  const [videoPausedFor, setVideoPausedFor] = useState<string>();
   const [confirm, setConfirm] = useState<'end' | 'restart' | 'replace' | null>(null);
   const [saved, setSaved] = useState(false);
   const lastSeen = useRef(0);
@@ -251,9 +257,11 @@ export function PlayerPage() {
     );
   }
 
+  const shownId = shownPhase(timeline, state.phaseIndex).exerciseId;
+
   return (
     <>
-      <PlayerScreen circuit={active} timeline={timeline} state={state} now={now} exMap={exMap}
+      <PlayerScreen circuit={active} timeline={timeline} state={state} now={now} exMap={exMap} videoPaused={videoPausedFor === shownId} onShownKind={setShownKind}
         actions={{
           togglePause: () => {
             unlockAudio();
@@ -271,13 +279,14 @@ export function PlayerPage() {
             for (let i = s.phaseIndex - 1; i >= 0; i--) if (timeline.phases[i].kind === 'work') return clock.logResult(s, i, patch);
             return s;
           }),
-          openInfo: (exerciseId) => {
+          openInfo: (exerciseId, notes) => {
             const phase = timeline.phases[state.phaseIndex];
             const autoPause = phase.kind === 'work' && !clock.isPaused(state) && settings.infoPausesTimer !== false;
             if (autoPause) apply((s, n) => clock.pause(s, n));
             useExplainerUI.getState().open(exerciseId, {
               variant: 'player',
               autoPaused: autoPause,
+              notes,
               onClose: (resume) => {
                 if (!autoPause) return;
                 if (resume) setResumeIn(3);
@@ -306,6 +315,10 @@ export function PlayerPage() {
       {menu && (
         <Sheet title={t.player.menuTitle} onClose={() => setMenu(false)}>
           <div className="mb-3"><CueToggles settings={settings} /></div>
+          {shownId && settings.workoutPicture !== 'none' && (
+            <MediaChoice exerciseId={shownId} shown={shownKind} still={settings.workoutPicture === 'still'}
+              videoPaused={videoPausedFor === shownId} onVideoPaused={(v) => setVideoPausedFor(v ? shownId : undefined)} />
+          )}
           <SheetButton onClick={() => { setMenu(false); setConfirm('restart'); }}>↻ {t.player.restart}</SheetButton>
           <SheetButton danger onClick={() => { setMenu(false); setConfirm('end'); }}>{t.player.finishWorkout}</SheetButton>
         </Sheet>
