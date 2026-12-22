@@ -46,7 +46,7 @@ export function PlayerPage() {
   // Started from Today: go back there. Otherwise back to where the workout came from.
   /** The home screen it was started from, to return to. */
   const from = params.get('from');
-  const home = from === 'today' ? { to: '/', label: t.nav.today } : from === 'workouts' ? { to: '/workouts', label: t.builder.back } : undefined;
+  const home = from === 'today' ? { to: '/', label: t.nav.today } : from === 'coach' ? { to: '/coach', label: t.nav.coach } : from === 'workouts' ? { to: '/workouts', label: t.builder.back } : undefined;
   const exitTo = home ? home.to : scheduleId ? '/calendar' : journeyId ? `/journeys/${journeyId}` : '/workouts';
   const circuit = useCircuit(id);
   const exMap = useExerciseMap();

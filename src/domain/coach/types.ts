@@ -33,6 +33,8 @@ export interface CoachProfile {
   weightKg?: number;
   /** Weekdays (0 = Monday) free for a session. */
   freeDays: number[];
+  /** Sessions a week the coach plans. Missing = by level (3, 4 or 5). */
+  sessionsPerWeek?: number;
   /** Minutes for a session on a free day. */
   sessionMinutes: number;
   commitments: Commitment[];

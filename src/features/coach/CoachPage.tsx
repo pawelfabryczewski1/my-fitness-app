@@ -1,44 +1,50 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useSettings } from '../../data/hooks';
 import {
-  askGemini, availableEquipment, coachChatConfigured, coachServerStatus, copyToChatText, exerciseLinks, liveExercises,
-  loadChat, saveChat, saveCoachProfile, today, CoachChatError, type ChatMessage,
+  askGemini, coachChatConfigured, coachServerStatus, copyToChatText, loadChat, saveChat, saveCoachProfile, CoachChatError, type ChatMessage,
 } from '../../data/coachRepo';
 import { parsePlan } from '../../domain/coach/plan';
-import { todayPlan, weekPlan, type SessionKind } from '../../domain/coach/rules';
-import { defaultProfile, type CoachPlan, type CoachProfile, type Readiness } from '../../domain/coach/types';
+import { defaultProfile, type CoachPlan, type CoachProfile } from '../../domain/coach/types';
 import { Chip } from '../../ui/Chip';
-import { useCalendarData } from '../calendar/calendarUI';
-import { PlanView } from './PlanView';
+import { AreaView, RecoveryView } from './AreaViews';
+import { CoachHome, CreateView } from './CreateView';
+import type { CoachView } from './coachStore';
+import { FindView, NextView } from './FindView';
+import { GoalView } from './GoalView';
+import { ChatPlan } from './PlanView';
 import { ProfileForm } from './ProfileForm';
-import { SuggestionCard } from './SuggestionCard';
+import { WeekView } from './WeekView';
 import { t } from '../../i18n/en';
 
 const tc = t.coach;
 type Tab = 'plan' | 'chat' | 'profile';
-const KINDS = Object.keys(tc.kinds) as SessionKind[];
-const READY = Object.keys(tc.readiness) as Readiness[];
+
+const VIEWS = Object.keys(tc.views) as CoachView[];
 
 export function CoachPage() {
   const settings = useSettings();
-  // Today can open the planner with a focus already picked, e.g. /coach?focus=recovery.
-  const [params] = useSearchParams();
-  const focus = KINDS.find((k) => k === params.get('focus'));
-  const [tab, setTab] = useState<Tab>(() => (focus ? 'plan' : localStorage.getItem('coach-tab') as Tab) || 'plan');
+  // Each coach screen has its own address, so Back works and other screens can link to it.
+  const [params, setParams] = useSearchParams();
+  const view = VIEWS.find((v) => v === params.get('do'));
+  const [tab, setTab] = useState<Tab>(() => (view ? 'plan' : localStorage.getItem('coach-tab') as Tab) || 'plan');
   const [profile, setProfile] = useState<CoachProfile | null>(null);
   useEffect(() => { if (settings && !profile) setProfile(settings.coach ?? defaultProfile()); }, [settings, profile]);
-  // Autosave the profile 400 ms after the last change.
-  const first = useRef(true);
-  useEffect(() => {
-    if (!profile) return;
-    if (first.current) { first.current = false; return; }
-    const id = setTimeout(() => void saveCoachProfile(profile), 400);
-    return () => clearTimeout(id);
-  }, [profile]);
-  const go = (x: Tab) => { setTab(x); localStorage.setItem('coach-tab', x); };
+  // Autosave the profile 400 ms after the last change, or at once when you leave.
+  const pending = useRef<CoachProfile | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const flush = () => { window.clearTimeout(timer.current); if (pending.current) void saveCoachProfile(pending.current); pending.current = null; };
+  useEffect(() => flush, []);
+  const change = (p: CoachProfile) => {
+    setProfile(p);
+    pending.current = p;
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(flush, 400);
+  };
+  const go = (x: Tab) => { setTab(x); localStorage.setItem('coach-tab', x); if (view) setParams({}); };
   if (!profile) return <div className="p-6 text-muted">Loading…</div>;
 
+  const props = { profile, onProfile: change, openProfile: () => go('profile') };
   return (
     <div className="flex h-full flex-col">
       <header className="pt-safe border-b border-line px-4 pb-3">
@@ -46,91 +52,29 @@ export function CoachPage() {
           {(['plan', 'chat', 'profile'] as Tab[]).map((x) => <Chip key={x} active={tab === x} onClick={() => go(x)}>{tc.sections[x]}</Chip>)}
         </div>
       </header>
-      <div className="flex-1 overflow-y-auto">
-        {tab === 'profile' && <ProfileForm profile={profile} onChange={setProfile} />}
-        {tab === 'plan' && <PlanTab profile={profile} focus={focus} openProfile={() => go('profile')} />}
-        {tab === 'chat' && <ChatTab profile={profile} setProfile={setProfile} />}
+      <div key={`${tab}-${view}`} className="flex-1 overflow-y-auto">
+        {tab === 'profile' && <ProfileForm profile={profile} onChange={change} />}
+        {tab === 'chat' && <ChatTab profile={profile} setProfile={change} />}
+        {tab === 'plan' && !view && <CoachHome {...props} />}
+        {tab === 'plan' && view && (
+          <div className="space-y-4 px-4 pt-1 pb-6">
+            <div className="flex min-h-12 items-center gap-1">
+              <Link to="/coach" className="-ml-2 flex min-h-12 shrink-0 items-center px-2 text-lg text-accent">‹ {tc.back}</Link>
+              <h1 className="min-w-0 flex-1 text-right text-lg font-bold leading-tight">{tc.views[view].title}</h1>
+            </div>
+            {view === 'create' && <CreateView {...props} />}
+            {view === 'find' && <FindView {...props} />}
+            {view === 'plan' && <WeekView {...props} />}
+            {view === 'next' && <NextView {...props} />}
+            {view === 'goal' && <GoalView {...props} />}
+            {view === 'muscle' && <AreaView {...props} />}
+            {view === 'recovery' && <RecoveryView {...props} />}
+          </div>
+        )}
       </div>
     </div>
   );
 }
-
-// ---------- rule planner ----------
-
-function PlanTab({ profile, focus, openProfile }: { profile: CoachProfile; focus?: SessionKind; openProfile: () => void }) {
-  const data = useCalendarData();
-  const [kind, setKind] = useState<SessionKind | 'auto'>(focus ?? 'auto');
-  const [minutes, setMinutes] = useState(profile.sessionMinutes);
-  const [readiness, setReadiness] = useState<Readiness>('normal');
-  const [plan, setPlan] = useState<CoachPlan | null>(null);
-  const [runs, setRuns] = useState(0);
-  const [shuffle, setShuffle] = useState(0);
-  const [last, setLast] = useState<'today' | 'week' | null>(null);
-
-  async function run(what: 'today' | 'week', bump = 0) {
-    const [lib, eq, d] = await Promise.all([liveExercises(), availableEquipment(), today()]);
-    const links = await exerciseLinks(lib);
-    const seed = `${d.date}:${shuffle + bump}`;
-    if (what === 'week') setPlan(weekPlan(lib, eq, profile, d.date, seed, links));
-    else {
-      // "From my week": today's slot of the weekly plan, else a full-body session.
-      const week = kind === 'auto' ? weekPlan(lib, eq, profile, d.date, seed, links).sessions.find((s) => s.date === d.date && s.blocks.length) : undefined;
-      const k: SessionKind = kind !== 'auto' ? kind : week ? kindFromTitle(week.title) : 'fullBodyA';
-      setPlan(todayPlan(lib, eq, profile, { kind: k, minutes, readiness, seed, power: profile.goal === 'sport', why: week?.focus, date: d.date }, links));
-    }
-    setLast(what);
-    setRuns((n) => n + 1);
-    if (bump) setShuffle(shuffle + bump);
-  }
-
-  const incomplete = !profile.screen || !profile.freeDays.length;
-  return (
-    <div className="space-y-4 px-4 py-4">
-      {incomplete && (
-        <div className="rounded-xl border border-line bg-surface-2 p-3">
-          <p>{tc.setupFirst}</p>
-          <button onClick={openProfile} className="mt-2 min-h-11 font-semibold text-accent">{tc.openProfile} ›</button>
-        </div>
-      )}
-      {data && <SuggestionCard data={data} />}
-      <section className="space-y-3 rounded-2xl border border-line bg-surface p-4">
-        <h2 className="text-lg font-bold">{tc.today}</h2>
-        <div>
-          <span className="mb-1 block text-sm font-semibold uppercase tracking-wide text-muted">{tc.readinessQ}</span>
-          <div className="flex flex-wrap gap-2">{READY.map((r) => <Chip key={r} active={readiness === r} onClick={() => setReadiness(r)}>{tc.readiness[r]}</Chip>)}</div>
-        </div>
-        <div>
-          <span className="mb-1 block text-sm font-semibold uppercase tracking-wide text-muted">{tc.focus}</span>
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
-            <Chip active={kind === 'auto'} onClick={() => setKind('auto')}>{tc.auto}</Chip>
-            {KINDS.map((k) => <Chip key={k} active={kind === k} onClick={() => setKind(k)}>{tc.kinds[k]}</Chip>)}
-          </div>
-        </div>
-        <label className="flex items-center gap-3">
-          <span className="text-sm font-semibold uppercase tracking-wide text-muted">{tc.minutes}</span>
-          <input type="number" inputMode="numeric" min={10} max={180} value={minutes} onChange={(e) => setMinutes(Math.max(10, Math.min(180, Number(e.target.value) || 30)))}
-            className="h-12 w-24 rounded-xl border border-line bg-bg px-3 text-[17px]" />
-        </label>
-        <div className="grid grid-cols-2 gap-2">
-          <button onClick={() => run('today')} className="min-h-14 rounded-2xl bg-accent text-lg font-bold text-on-accent">{tc.buildToday}</button>
-          <button onClick={() => run('week')} className="min-h-14 rounded-2xl border border-accent text-lg font-bold text-accent">{tc.planWeek}</button>
-        </div>
-      </section>
-      {plan && (
-        <>
-          <PlanView key={runs} plan={plan} note={tc.ruleNote} />
-          {last && plan.sessions.length > 0 && <button onClick={() => run(last, 1)} className="min-h-12 w-full rounded-2xl bg-surface-2 font-semibold">{tc.shuffle}</button>}
-        </>
-      )}
-    </div>
-  );
-}
-
-const TITLE_TO_KIND: [RegExp, SessionKind][] = [
-  [/^Full body A/, 'fullBodyA'], [/^Full body B/, 'fullBodyB'], [/^Upper body \+ core/, 'upperCore'], [/^Upper/, 'upper'], [/^Lower/, 'lower'],
-  [/^Conditioning/, 'conditioning'], [/^Active recovery/, 'recovery'], [/^Activation/, 'activation'], [/^Mobility/, 'mobility'],
-];
-const kindFromTitle = (title: string): SessionKind => TITLE_TO_KIND.find(([r]) => r.test(title))?.[1] ?? 'fullBodyA';
 
 // ---------- AI: copy to chat, paste back, Gemini ----------
 
@@ -172,7 +116,7 @@ function ChatTab({ profile, setProfile }: { profile: CoachProfile; setProfile: (
         <button onClick={() => setPastedPlan(parsePlan(pasted) ?? 'bad')} className="min-h-12 w-full rounded-2xl border border-accent font-semibold text-accent">{tc.readPlan}</button>
         {pastedPlan === 'bad' && <p role="alert" className="text-danger">{tc.notAPlan}</p>}
       </section>
-      {pastedPlan && pastedPlan !== 'bad' && <PlanView key={pasted.length} plan={pastedPlan} />}
+      {pastedPlan && pastedPlan !== 'bad' && <ChatPlan key={pasted.length} plan={pastedPlan} />}
     </div>
   );
 }
@@ -228,7 +172,7 @@ function GeminiChat({ profile, setProfile }: { profile: CoachProfile; setProfile
           <li key={m.id} className={`rounded-xl p-3 text-[15px] ${m.role === 'user' ? 'ml-8 bg-surface-2' : 'mr-4 border border-line'}`}>
             <div className="text-xs font-semibold uppercase text-muted">{m.role === 'user' ? tc.you : tc.coach}</div>
             {m.plan ? (
-              shown === m.id ? <div className="mt-2"><PlanView plan={m.plan} /></div>
+              shown === m.id ? <div className="mt-2"><ChatPlan plan={m.plan} /></div>
                 : <><p className="whitespace-pre-line">{m.plan.summary}</p><button onClick={() => setShown(m.id)} className="mt-1 min-h-11 font-semibold text-accent">{tc.showPlan} ›</button></>
             ) : <p className="whitespace-pre-line">{m.text}</p>}
           </li>

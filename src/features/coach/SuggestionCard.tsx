@@ -1,44 +1,19 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { regionLabel } from '../../domain/calendar/regions';
-import { isCaution, suggestToday, type Reason } from '../../domain/coach/suggest';
+import { isCaution, suggestToday } from '../../domain/coach/suggest';
 import { summarizeCircuit } from '../../domain/summary/summary';
 import { t } from '../../i18n/en';
 import { EquipmentRow, useEquipmentMap, WorkoutFacts } from '../workouts/WorkoutMeta';
-import { fmtDay, type CalendarData } from '../calendar/calendarUI';
+import type { CalendarData } from '../calendar/calendarUI';
+import { ReasonRow, reasonText } from './reasons';
 
 const ts = t.coach.suggest;
-const list = (keys: string[]) => new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(keys.map(regionLabel));
-
-function reasonText(r: Reason): string {
-  switch (r.kind) {
-    case 'planned': return ts.planned;
-    case 'missed': return ts.missed(fmtDay(r.date, { weekday: 'long' }));
-    case 'behind': return ts.behind(r.journey, r.by);
-    case 'journey': return ts.journey(r.journey, r.done, r.perWeek);
-    case 'lastDone': return ts.lastDone(r.days);
-    case 'favourite': return ts.favourite;
-    case 'fresh': return ts.fresh(list(r.yesterday));
-    case 'overlap': return ts.overlap(list(r.regions));
-    case 'hardYesterday': return ts.hardYesterday(r.rpe);
-    case 'match': return ts.match[r.when];
-  }
-}
-
-function ReasonRow({ text, caution }: { text: string; caution: boolean }) {
-  return (
-    <li className="flex gap-2">
-      <span aria-hidden className={`w-3 shrink-0 text-center font-bold ${caution ? 'text-ready' : 'text-done'}`}>{caution ? '!' : '✓'}</span>
-      <span>{text}</span>
-    </li>
-  );
-}
 
 /**
- * The coach's pick for today and why. On Today (`onToday`) the calendar card above already offers
- * planned workouts, so then only reasons to be careful are shown.
+ * The coach's pick for today and why, on Today. The calendar card above it already offers planned
+ * workouts, so then only reasons to be careful are shown.
  */
-export function SuggestionCard({ data, onToday }: { data: CalendarData; onToday?: boolean }) {
+export function SuggestionCard({ data }: { data: CalendarData }) {
   const eqByKey = useEquipmentMap();
   const [index, setIndex] = useState(0);
   const all = useMemo(() => suggestToday({
@@ -47,8 +22,8 @@ export function SuggestionCard({ data, onToday }: { data: CalendarData; onToday?
   }), [data]);
   const s = all[index % (all.length || 1)];
   if (!s) return null;
-  if (onToday && s.reasons[0].kind === 'planned') {
-    const cautions = [...new Set(all.flatMap((x) => x.reasons.filter(isCaution).map(reasonText)))];
+  if (s.reasons[0].kind === 'planned') {
+    const cautions = [...new Set(all.flatMap((x) => x.reasons.filter(isCaution).map((r) => reasonText(r))))];
     if (!cautions.length) return null;
     return (
       <section className="rounded-3xl border border-line bg-surface p-4" aria-labelledby="suggestion-title">
@@ -80,7 +55,7 @@ export function SuggestionCard({ data, onToday }: { data: CalendarData; onToday?
       </div>
       <div className="mt-3 flex gap-2">
         {c && <Link to={`/circuits/${c.id}/play?${query}`} aria-label={`${t.player.start} ${c.name}`} className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-done px-3 font-bold text-on-done">▶ {t.player.start}</Link>}
-        {!c && onToday && <Link to="/coach?focus=recovery" className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-surface-2 px-3 text-center font-semibold">{ts.easy}</Link>}
+        {!c && <Link to="/coach?do=recovery" className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-surface-2 px-3 text-center font-semibold">{ts.easy}</Link>}
         {all.length > 1 && <button onClick={() => setIndex((index + 1) % all.length)} className="min-h-12 flex-1 rounded-xl bg-surface-2 px-3 font-semibold">{ts.other}</button>}
       </div>
     </section>

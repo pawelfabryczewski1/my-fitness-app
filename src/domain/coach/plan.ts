@@ -130,7 +130,9 @@ export function sessionToCircuit(s: PlanSession, match: (x: PlanExercise) => Exe
     if (b.name === 'cool-down') { cool.push(...list.map(({ ex, x }) => item(ex, x))); continue; }
     if (b.name === 'main' || b.name === 'accessory') {
       let loose: CircuitExercise[] = [];
-      const flush = () => { if (loose.length) blocks.push(createBlock('main', { name: b.name === 'main' ? 'Main' : 'Accessories', rounds: 1, restBetweenExercisesSec: 30, restBetweenRoundsSec: 0, exercises: loose })); loose = []; };
+      const singles = list.filter(({ x }) => Math.round(x.sets ?? 1) < 2).map(({ x }) => x.rest_sec);
+      const looseRest = singles.every((r) => r !== null) ? Math.round(Math.min(...singles)) : 30;
+      const flush = () => { if (loose.length) blocks.push(createBlock('main', { name: b.name === 'main' ? 'Main' : 'Accessories', rounds: 1, restBetweenExercisesSec: looseRest, restBetweenRoundsSec: 0, exercises: loose })); loose = []; };
       for (const { ex, x } of list) {
         const sets = Math.round(x.sets ?? 1);
         if (sets >= 2) {
