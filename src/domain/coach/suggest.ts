@@ -8,7 +8,7 @@ import { journeyProgress, journeySessions, journeyState, nextInJourney } from '.
 import { fitsMinutes, summarizeCircuit } from '../summary/summary';
 import { isMobilityWorkout } from '../circuit/profile';
 import { safetyOf } from './rules';
-import type { CoachProfile } from './types';
+import type { CoachGoal, CoachLevel, CoachProfile } from './types';
 
 export type Reason =
   | { kind: 'planned' }
@@ -18,9 +18,18 @@ export type Reason =
   | { kind: 'lastDone'; days: number }
   | { kind: 'favourite' }
   | { kind: 'fresh'; yesterday: string[] }
+  | { kind: 'neverDone' }
+  // What fits your wishes, see recommend.ts:
+  | { kind: 'time'; minutes: number; have: number }
+  | { kind: 'goal'; goal: CoachGoal; ok: boolean }
+  | { kind: 'category' | 'muscle'; keys: string[]; ok: boolean }
+  | { kind: 'level'; level?: CoachLevel; ok: boolean }
+  | { kind: 'equipment'; /** What you lack; empty = you have it all. */ keys: string[]; none: boolean }
+  | { kind: 'miss'; of: Reason }
   // Reasons to hold back:
   | { kind: 'overlap'; regions: string[] }
   | { kind: 'hardYesterday'; rpe: number }
+  | { kind: 'doneToday' }
   | { kind: 'match'; when: 'today' | 'tomorrow' | 'yesterday' };
 
 export interface Suggestion {
@@ -44,7 +53,7 @@ export interface SuggestInput {
   profile?: CoachProfile;
 }
 
-const HOLD = new Set<Reason['kind']>(['overlap', 'hardYesterday', 'match']);
+const HOLD = new Set<Reason['kind']>(['overlap', 'hardYesterday', 'match', 'doneToday', 'miss']);
 export const isCaution = (r: Reason) => HOLD.has(r.kind);
 /** Effort from which the day after should be easy. */
 const HARD_RPE = 9;
@@ -52,11 +61,11 @@ const HARD_RPE = 9;
 const CATCH_UP_DAYS = 3;
 const MAX = 4;
 
-const isUsable = (c: Circuit | undefined) => !!c && !c.deletedAt && !c.isDraft && c.blocks.some((b) => b.exercises.length > 0);
-const trained = (i: SuggestInput) => liveSessions(i.sessions).filter((s) => completed(s.sets).length > 0);
+export const isUsable = (c: Circuit | undefined) => !!c && !c.deletedAt && !c.isDraft && c.blocks.some((b) => b.exercises.length > 0);
+export const trained = (i: Pick<SuggestInput, 'sessions'>) => liveSessions(i.sessions).filter((s) => completed(s.sets).length > 0);
 
 /** How today sits with a workout: reasons to hold back, or that it trains something else than yesterday. */
-function dayFit(i: SuggestInput): (id: string) => Reason[] {
+export function dayFit(i: SuggestInput): (id: string) => Reason[] {
   const matchOn = (d: string) => i.profile?.commitments.some((c) => c.kind === 'match' && c.day === weekdayOf(d));
   const match = matchOn(i.today) ? 'today' : matchOn(plusDays(i.today, 1)) ? 'tomorrow' : matchOn(plusDays(i.today, -1)) ? 'yesterday' : undefined;
   const hard = trained(i).filter((s) => dateIn(s.startedAt, i.timeZone) === plusDays(i.today, -1) && !isMobilityWorkout(s.circuitSnapshot, i.exMap));

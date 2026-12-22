@@ -129,7 +129,7 @@ export function TodayPage() {
         <div className="space-y-4">
           <ContinueCard data={data} />
           <TodayCard data={data} from="today" />
-          <SuggestionCard data={data} onToday />
+          <SuggestionCard data={data} />
           <Journeys data={data} />
         </div>
         <div className="space-y-4">

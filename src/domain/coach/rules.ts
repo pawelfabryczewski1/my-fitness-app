@@ -44,7 +44,7 @@ export function patternsOf(e: Exercise): Pattern[] {
 
 // ---------- seeded choice ----------
 
-function rng(seed: string) {
+export function rng(seed: string) {
   let h = 1779033703 ^ seed.length;
   for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
   return () => {
@@ -53,7 +53,7 @@ function rng(seed: string) {
   };
 }
 
-const LEVEL_RANK: Record<CoachLevel, number> = { beginner: 0, intermediate: 1, advanced: 2 };
+export const LEVEL_RANK: Record<CoachLevel, number> = { beginner: 0, intermediate: 1, advanced: 2 };
 
 export interface Pool {
   byPattern: Map<Pattern, Exercise[]>;
@@ -96,8 +96,8 @@ function pick(pool: Pool, pattern: Pattern, role: Role): Exercise | undefined {
 
 // ---------- prescriptions (section 6.2 defaults) ----------
 
-type Role = 'warmup' | 'power' | 'main' | 'accessory' | 'core' | 'conditioning' | 'mobility';
-interface Rx { sets: number; reps: string | null; duration: number | null; intensity: string | null; rest: number }
+export type Role = 'warmup' | 'power' | 'main' | 'accessory' | 'core' | 'conditioning' | 'mobility';
+export interface Rx { sets: number; reps: string | null; duration: number | null; intensity: string | null; rest: number }
 
 const MAIN_RX: Record<'strength' | 'muscle' | 'sport' | 'endurance' | 'general', Record<CoachLevel, [number, string, string, number]>> = {
   strength: { beginner: [3, '8', 'RPE 6–7 (3–4 reps left)', 90], intermediate: [4, '5', 'RPE 7–8', 150], advanced: [5, '3', 'RPE 8 (≈85% 1RM)', 180] },
@@ -108,7 +108,7 @@ const MAIN_RX: Record<'strength' | 'muscle' | 'sport' | 'endurance' | 'general',
 };
 const goalRx = (g: CoachGoal) => (g === 'strength' || g === 'muscle' || g === 'sport' || g === 'endurance' ? g : 'general');
 
-function rx(role: Role, e: Exercise, goal: CoachGoal, level: CoachLevel): Rx {
+export function rx(role: Role, e: Exercise, goal: CoachGoal, level: CoachLevel): Rx {
   const side = e.isUnilateral ? '/side' : '';
   const timed = e.defaultMode === 'time';
   switch (role) {
@@ -136,7 +136,7 @@ function seconds(x: PlanExercise, unilateral: boolean): number {
   return (x.sets ?? 1) * (work + (x.rest_sec ?? 0));
 }
 
-function toPlanExercise(e: Exercise, r: Rx, links: Links): PlanExercise {
+export function toPlanExercise(e: Exercise, r: Rx, links: Links): PlanExercise {
   const easier = links(e.id).regression;
   const harder = links(e.id).progression;
   return {
@@ -147,7 +147,7 @@ function toPlanExercise(e: Exercise, r: Rx, links: Links): PlanExercise {
 
 /** Easier / harder exercise names, e.g. from the explainer links. */
 export type Links = (id: string) => { regression?: string; progression?: string };
-const noLinks: Links = () => ({});
+export const noLinks: Links = () => ({});
 
 // ---------- sessions ----------
 
@@ -170,7 +170,7 @@ export const KIND_TITLE: Record<SessionKind, string> = {
   fullBodyA: 'Full body A', fullBodyB: 'Full body B', upper: 'Upper body strength', lower: 'Lower body strength',
   upperCore: 'Upper body + core', conditioning: 'Conditioning intervals', recovery: 'Active recovery', activation: 'Activation', mobility: 'Mobility',
 };
-const KIND_INTENSITY: Record<SessionKind, PlanSession['intensity']> = {
+export const KIND_INTENSITY: Record<SessionKind, PlanSession['intensity']> = {
   fullBodyA: 'high', fullBodyB: 'high', upper: 'high', lower: 'high', upperCore: 'medium', conditioning: 'high', recovery: 'low', activation: 'low', mobility: 'low',
 };
 const STRENGTH_KINDS: SessionKind[] = ['fullBodyA', 'fullBodyB', 'upper', 'lower', 'upperCore'];
@@ -181,6 +181,8 @@ export interface SessionOptions {
   readiness?: Readiness;
   /** Short power work first (sport goal, fresh legs). */
   power?: boolean;
+  /** A moderate day next to a demanding one: fewer sets, easier effort. */
+  light?: boolean;
   why?: string;
   date?: string | null;
   day?: string | null;
@@ -218,7 +220,11 @@ export function buildSession(pool: Pool, o: SessionOptions, safety: Safety, link
   const slots: Slot[] = [...SLOTS[kind]];
   const allowPower = (o.power || kind === 'activation') && !easier && !safety.flagged && !(safety.underage && pool.level === 'beginner');
   if (o.power && allowPower && kind !== 'activation') slots.unshift(['power', 'power', 'main']);
-  const maxMain = easier ? 5 : pool.level === 'beginner' ? 6 : 8;
+  const gentle = kind === 'mobility' || kind === 'recovery';
+  const maxMain = gentle ? Math.max(8, Math.round(minutes / 1.4)) : easier ? 5 : pool.level === 'beginner' ? 6 : 8;
+  // Time left after the planned pieces: more mobility, or more accessory work for the same areas.
+  if (gentle) while (slots.length < maxMain) slots.push(['mobility', 'mobility', 'main']);
+  else if (kind !== 'activation' && kind !== 'conditioning') slots.push(...SLOTS[kind].filter(([, role]) => role !== 'core').map(([p]): Slot => [p, 'accessory', 'accessory']));
   let count = 0;
   for (const [pattern, role, block] of slots) {
     if (role === 'power' && !allowPower) continue;
@@ -228,6 +234,7 @@ export function buildSession(pool: Pool, o: SessionOptions, safety: Safety, link
     let r = rx(role, e, pool.goal, pool.level);
     if (safety.flagged || safety.underage) r = { ...r, intensity: role === 'main' || role === 'accessory' ? 'RPE 6–7, smooth technique' : r.intensity };
     if (easier && r.sets > 1) r = { ...r, sets: Math.max(1, Math.round(r.sets * 0.6)), intensity: r.intensity ? `${r.intensity}, 1–2 RPE easier today` : '1–2 RPE easier today' };
+    if (o.light && !easier) r = { ...r, sets: r.sets > 1 ? Math.max(2, Math.round(r.sets * 0.6)) : r.sets, intensity: role === 'main' || role === 'accessory' ? 'RPE 6–7, 3–4 reps left' : r.intensity };
     const x = toPlanExercise(e, r, links);
     const cost = seconds(x, e.isUnilateral);
     // Always keep the first two main pieces; after that, stop when the time is used.
@@ -261,7 +268,7 @@ export function buildSession(pool: Pool, o: SessionOptions, safety: Safety, link
 
   const order: PlanBlockName[] = ['warm-up', 'main', 'accessory', 'conditioning', 'core', 'cool-down'];
   const planBlocks: PlanBlock[] = order.filter((n) => blocks.get(n)?.length).map((n) => ({ name: n, exercises: blocks.get(n)! }));
-  const intensity = readiness === 'pain' || easier ? 'low' : KIND_INTENSITY[kind];
+  const intensity = readiness === 'pain' || easier ? 'low' : o.light && KIND_INTENSITY[kind] === 'high' ? 'medium' : KIND_INTENSITY[kind];
   const focus = [
     o.why,
     readiness === 'pain' ? 'Pain today: pain-free mobility only. Skip anything that hurts.' : '',
@@ -294,7 +301,7 @@ export function progressionLine(level: CoachLevel): string {
 
 // ---------- today's session ----------
 
-const RED_FLAG_TEXT = 'You reported chest pain, dizziness or fainting during exercise. Stop and get checked by a doctor before training. The coach will not plan around it.';
+export const RED_FLAG_TEXT = 'You reported chest pain, dizziness or fainting during exercise. Stop and get checked by a doctor before training. The coach will not plan around it.';
 const ILL_TEXT = 'Feeling ill: with symptoms below the neck (fever, chest symptoms) rest today. With a mild head cold only, an easy walk is fine.';
 
 export function todayPlan(library: Exercise[], available: Set<string>, profile: CoachProfile, o: SessionOptions & { seed: string }, links: Links = noLinks): CoachPlan {
@@ -308,13 +315,13 @@ export function todayPlan(library: Exercise[], available: Set<string>, profile: 
   return { type: 'workout', summary: progressionLine(level), ...base, sessions: [session] };
 }
 
-function assumptions(p: CoachProfile): string[] {
+export function assumptions(p: CoachProfile): string[] {
   const a: string[] = [];
   if (p.monthsTraining === undefined && !p.levelOverride) a.push('Training experience not given, so this starts at beginner level.');
   return a;
 }
 
-function questions(p: CoachProfile): string[] {
+export function questions(p: CoachProfile): string[] {
   const q: string[] = [];
   if (!p.screen) q.push('Please answer the six safety questions in your coach profile.');
   return q;
@@ -322,7 +329,20 @@ function questions(p: CoachProfile): string[] {
 
 // ---------- weekly plan (section 6.4) ----------
 
-interface DayInfo { date: string; wd: number; commits: Commitment[]; free: boolean }
+/** What the calendar already holds on a day. */
+export interface BusyDay { names: string[]; hard: boolean }
+export interface WeekOptions {
+  /** By date. Such a day gets nothing extra, and counts as one of the week's sessions. */
+  busy?: Map<string, BusyDay>;
+  /** Dates marked as rest on the calendar. */
+  rest?: Set<string>;
+  /** The day before the plan starts was demanding (from your history or calendar). */
+  hardBefore?: boolean;
+}
+
+export const SESSIONS_BY_LEVEL: Record<CoachLevel, number> = { beginner: 3, intermediate: 4, advanced: 5 };
+
+interface DayInfo { date: string; wd: number; commits: Commitment[]; free: boolean; busy?: BusyDay }
 
 const isHard = (c: Commitment) => c.kind === 'practice' || c.kind === 'match' || c.kind === 'shift';
 
@@ -336,9 +356,10 @@ function mdOffsets(wd: number, matchDays: number[]) {
  * Seven days from `today`. Matches use match-day logic: MD+1 recovery, MD-1 activation, MD-2 short
  * upper/core, the rest of the free days hold the 1–2 strength sessions. Without matches, sessions
  * are spread over the free days (beginner 3, intermediate 4, advanced 5), avoiding days after hard
- * commitments where possible, with focus rotating by level.
+ * commitments where possible, with focus rotating by level. Days with a workout on the calendar and
+ * rest days are left alone, and two demanding days never follow each other: the second becomes moderate or easy.
  */
-export function weekPlan(library: Exercise[], available: Set<string>, profile: CoachProfile, today: string, seed: string, links: Links = noLinks): CoachPlan {
+export function weekPlan(library: Exercise[], available: Set<string>, profile: CoachProfile, today: string, seed: string, links: Links = noLinks, o: WeekOptions = {}): CoachPlan {
   const s = safetyOf(profile);
   const level = coachLevel(profile);
   const base = { assumptions: assumptions(profile), safety_notes: safetyNotes(profile, s), questions_for_user: questions(profile) };
@@ -347,14 +368,16 @@ export function weekPlan(library: Exercise[], available: Set<string>, profile: C
   const days: DayInfo[] = Array.from({ length: 7 }, (_, i) => {
     const date = plusDays(today, i);
     const wd = weekdayOf(date);
-    return { date, wd, commits: profile.commitments.filter((c) => c.day === wd), free: profile.freeDays.includes(wd) };
+    return { date, wd, commits: profile.commitments.filter((c) => c.day === wd), free: profile.freeDays.includes(wd) && !o.rest?.has(date), busy: o.busy?.get(date) };
   });
+  const booked = days.filter((d) => d.busy).length;
+  const wanted = profile.sessionsPerWeek ?? SESSIONS_BY_LEVEL[level];
   const matchDays = [...new Set(profile.commitments.filter((c) => c.kind === 'match').map((c) => c.day))];
-  const kinds = new Map<string, { kind: SessionKind; why: string; minutes: number; power?: boolean }>();
+  const kinds = new Map<string, { kind: SessionKind; why: string; minutes: number; power?: boolean; light?: boolean }>();
   const mins = profile.sessionMinutes;
   const reasons: string[] = [];
 
-  const openDays = days.filter((d) => d.free && !d.commits.some((c) => c.kind === 'match'));
+  const openDays = days.filter((d) => d.free && !d.busy && !d.commits.some((c) => c.kind === 'match'));
   if (matchDays.length) {
     const strength: DayInfo[] = [];
     for (const d of openDays) {
@@ -374,13 +397,17 @@ export function weekPlan(library: Exercise[], available: Set<string>, profile: C
         ? { kind: 'fullBodyA', why: `${tag}: main strength session of the week (lower + upper body).`, minutes: mins, power: profile.goal === 'sport' && level !== 'beginner' }
         : { kind: 'upperCore', why: `${tag}: upper-body strength and core, with short power work if your legs feel fresh.`, minutes: mins, power: level !== 'beginner' && to >= 3 });
     });
+    // Fewer sessions wanted: the ones that matter least go first.
+    const least: SessionKind[] = ['activation', 'recovery', 'upperCore', 'fullBodyA'];
+    while (profile.sessionsPerWeek !== undefined && kinds.size > Math.max(0, wanted - booked)) kinds.delete([...kinds].sort((a, b) => least.indexOf(a[1].kind) - least.indexOf(b[1].kind))[0][0]);
     reasons.push('Match days set the week: strength sits on MD-4/MD-3 (or MD+2), activation on MD-1 and recovery on MD+1.');
     reasons.push('Team practices count as speed and conditioning, so no hard conditioning is added on top.');
   } else {
-    const target = { beginner: 3, intermediate: 4, advanced: 5 }[level];
-    const afterHard = (d: DayInfo) => days.some((x) => x.date === plusDays(d.date, -1) && x.commits.some(isHard));
+    const target = Math.max(0, wanted - booked);
+    const near = (d: DayInfo, by: number) => days.find((x) => x.date === plusDays(d.date, by));
+    const afterHard = (d: DayInfo) => { const y = near(d, -1); return y ? y.commits.some(isHard) || !!y.busy?.hard : !!o.hardBefore; };
     // Spread: take days in date order but skip a day right after a picked one when there is room.
-    const sorted = [...openDays].sort((a, b) => Number(afterHard(a)) - Number(afterHard(b)) || a.date.localeCompare(b.date));
+    const sorted = [...openDays].sort((a, b) => Number(afterHard(a) || !!near(a, 1)?.busy?.hard) - Number(afterHard(b) || !!near(b, 1)?.busy?.hard) || a.date.localeCompare(b.date));
     const picked: DayInfo[] = [];
     for (const d of sorted) {
       if (picked.length >= target) break;
@@ -389,33 +416,51 @@ export function weekPlan(library: Exercise[], available: Set<string>, profile: C
     }
     for (const d of sorted) if (picked.length < Math.min(target, openDays.length) && !picked.includes(d)) picked.push(d);
     picked.sort((a, b) => a.date.localeCompare(b.date));
-    const rotation: SessionKind[] =
+    const cycle: SessionKind[] =
       picked.length <= 3 || level === 'beginner' ? ['fullBodyA', 'fullBodyB', 'fullBodyA']
         : picked.length === 4 ? ['upper', 'lower', 'upper', 'lower']
-          : ['upper', 'lower', 'conditioning', 'upper', 'lower', 'conditioning'];
+          : ['upper', 'lower', 'conditioning', 'upper', 'lower', 'conditioning', 'upper'];
+    const rotation = picked.map((_, i) => cycle[i % cycle.length]);
     if ((profile.goal === 'fatLoss' || profile.goal === 'endurance') && picked.length >= 3) rotation[picked.length - 1] = 'conditioning';
     if (profile.goal === 'mobility') for (let i = 1; i < rotation.length; i += 2) rotation[i] = 'mobility';
     picked.forEach((d, i) => {
-      const kind = rotation[i % rotation.length];
+      const kind = rotation[i];
       const why = afterHard(d) ? 'Placed after a hard day, so keep it at the lower end of the targets.' : STRENGTH_KINDS.includes(kind) ? 'At least 48 h since the last heavy session for the same muscles.' : 'Different stress from the strength days, so they can recover.';
       kinds.set(d.date, { kind, why, minutes: mins, power: profile.goal === 'sport' && level !== 'beginner' && STRENGTH_KINDS.includes(kind) });
     });
-    reasons.push(`${picked.length} sessions on your free days, spread so hard days have recovery between them (high-low).`);
+    reasons.push(picked.length ? 'Sessions are on your free days, spread so hard days have recovery between them (high-low).' : 'No free day is left for another session this week.');
+    if (picked.length < target) reasons.push(`You asked for ${wanted}, but only ${picked.length} free ${picked.length === 1 ? 'day is' : 'days are'} open.`);
   }
+  if (booked) reasons.push(`${booked} ${booked === 1 ? 'day already has a workout' : 'days already have workouts'} on your calendar. Nothing is added there, and they count towards your week.`);
+
+  // Two demanding days in a row: the second one becomes moderate, or easy when it would train the same thing.
+  let before: { hard: boolean; kind?: SessionKind } = { hard: !!o.hardBefore };
+  days.forEach((d, n) => {
+    const k = kinds.get(d.date);
+    if (k && KIND_INTENSITY[k.kind] === 'high') {
+      const full = (x?: SessionKind) => x === 'fullBodyA' || x === 'fullBodyB';
+      const next = days[n + 1];
+      if (before.hard && (before.kind === k.kind || (full(before.kind) && full(k.kind)))) kinds.set(d.date, { ...k, kind: 'mobility', minutes: Math.min(k.minutes, 30), power: false, why: 'Easy on purpose: the day before is demanding and trains the same areas.' });
+      else if (before.hard || next?.busy?.hard) kinds.set(d.date, { ...k, light: true, power: false, why: before.hard ? 'Moderate on purpose: the day before is demanding.' : 'Moderate on purpose: a demanding workout is on your calendar the next day.' });
+    }
+    const now = kinds.get(d.date);
+    before = { hard: d.commits.some(isHard) || !!d.busy?.hard || (!!now && !now.light && KIND_INTENSITY[now.kind] === 'high'), kind: now?.kind };
+  });
 
   const sessions: PlanSession[] = days.map((d) => {
     const dayName = WEEKDAYS[d.wd];
     const k = kinds.get(d.date);
     const commits = d.commits.map((c) => `${c.label || c.kind}${c.time ? ` ${c.time}` : ''}`).join(', ');
     if (k) {
-      const session = buildSession(pool, { kind: k.kind, minutes: k.minutes, why: k.why, power: k.power, date: d.date, day: dayName }, s, links);
+      const session = buildSession(pool, { kind: k.kind, minutes: k.minutes, why: k.why, power: k.power, light: k.light, date: d.date, day: dayName }, s, links);
       return commits ? { ...session, focus: `${session.focus} Also today: ${commits}.` } : session;
     }
+    if (d.busy) return { day: dayName, date: d.date, title: d.busy.names.join(', '), focus: `Already on your calendar.${commits ? ` Also: ${commits}.` : ''}`, duration_min: 0, intensity: d.busy.hard ? 'high' : 'low', blocks: [] };
     if (d.commits.length) {
       const hard = d.commits.some(isHard);
       return { day: dayName, date: d.date, title: commits, focus: d.commits.some((c) => c.kind === 'match') ? 'Match day.' : d.commits.some((c) => c.kind === 'practice') ? 'Team practice counts as speed and conditioning load.' : 'Fixed commitment.', duration_min: 0, intensity: hard ? 'high' : 'low', blocks: [] };
     }
-    return { day: dayName, date: d.date, title: 'Rest', focus: d.free ? 'Optional: easy walk or 10 min of mobility.' : 'Rest day.', duration_min: 0, intensity: 'low', blocks: [] };
+    return { day: dayName, date: d.date, title: 'Rest', focus: o.rest?.has(d.date) ? 'Marked as a rest day on your calendar.' : d.free ? 'Optional: easy walk or 10 min of mobility.' : 'Rest day.', duration_min: 0, intensity: 'low', blocks: [] };
   });
   reasons.push(progressionLine(level));
   reasons.push('If something changes (extra match, missed day), make the plan again for the rest of the week rather than doubling up.');
