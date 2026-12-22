@@ -1,3 +1,4 @@
+import { EmptyState } from '../../ui/EmptyState';
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { isRestDay } from '../../domain/calendar/day';
@@ -18,7 +19,7 @@ const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 export function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="rounded-2xl bg-surface p-3">
-      <div className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</div>
+      <div className="text-[13px] leading-tight font-semibold uppercase tracking-wide text-muted">{label}</div>
       <div className="mt-1 text-lg font-bold leading-tight">{value}</div>
       {sub && <div className="text-sm text-muted">{sub}</div>}
     </div>
@@ -66,7 +67,7 @@ export function HistoryPage() {
         </div>
       </header>
 
-      {records ? <RecordsView sessions={sessions} /> : <>
+      {records ? <RecordsView sessions={sessions} /> : sessions.length === 0 ? <EmptyState icon="clock" title={t.ui.empty.history} text={t.ui.empty.historyText} actions={[{ label: t.ui.empty.findWorkout, to: '/workouts' }]} /> : <>
       <div className="grid grid-cols-6 gap-2 px-4 *:col-span-2 md:grid-cols-5 md:*:col-span-1! [&>:nth-child(n+4)]:col-span-3">
         <Stat label={t.history.thisWeek} value={t.history.workouts(week.workouts)} sub={t.history.minutes(week.minutes)} />
         <Stat label={t.history.thisMonth} value={t.history.workouts(month.workouts)} sub={t.history.minutes(month.minutes)} />
@@ -77,22 +78,23 @@ export function HistoryPage() {
       <p className="px-4 pt-2 text-sm text-muted">{t.history.restNote}</p>
 
       <div className="lg:grid lg:grid-cols-[26rem_minmax(0,1fr)] lg:items-start">
-      <section className="mx-4 mt-4 rounded-2xl bg-surface p-3 md:max-w-md">
+      <section className="mx-4 mt-4 rounded-2xl bg-surface p-3 max-[374px]:p-1 md:max-w-md">
         <div className="flex items-center justify-between">
           <button onClick={() => shift(-1)} className="min-h-11 min-w-11 text-2xl text-muted" aria-label={t.history.prevMonth}>‹</button>
           <div className="font-semibold">{monthFmt.format(new Date(cursor.y, cursor.m, 1))}</div>
           <button onClick={() => shift(1)} className="min-h-11 min-w-11 text-2xl text-muted" aria-label={t.history.nextMonth}>›</button>
         </div>
-        <div className="mt-1 grid grid-cols-7 text-center text-xs text-muted">{WEEKDAYS.map((d, i) => <div key={i}>{d}</div>)}</div>
-        <div className="mt-1 grid grid-cols-7 gap-1">
+        <div className="mt-1 grid grid-cols-7 text-center text-[13px] text-muted">{WEEKDAYS.map((d, i) => <div key={i}>{d}</div>)}</div>
+        <div className="mt-1 grid grid-cols-7 gap-1 max-[374px]:gap-0.5">
           {grid.map((d, i) => {
             if (!d) return <div key={i} />;
             const k = `${cursor.y}-${String(cursor.m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
             const n = byDay.get(k)?.length ?? 0;
             const sel = selectedDay === k;
             return (
-              <button key={i} onClick={() => setSelectedDay(sel || !n ? null : k)}
-                className={`flex aspect-square flex-col items-center justify-center rounded-lg text-sm ${n ? (byDay.get(k)!.some(isCompleted) ? 'bg-done/20 font-bold text-done' : 'bg-surface-2 font-bold') : 'text-muted'} ${sel ? 'ring-2 ring-accent' : ''} ${k === todayKey ? 'outline outline-1 outline-line' : ''}`}
+              // A day without a workout opens nothing, so it isn't a button to press.
+              <button key={i} disabled={!n} aria-pressed={n ? sel : undefined} onClick={() => setSelectedDay(sel ? null : k)}
+                className={`flex min-h-11 flex-col items-center justify-center rounded-lg text-sm ${n ? (byDay.get(k)!.some(isCompleted) ? 'bg-done/10 font-bold text-done' : 'bg-surface-2 font-bold') : 'text-muted'} ${sel ? 'ring-2 ring-accent' : ''} ${k === todayKey ? 'outline outline-1 outline-line' : ''}`}
                 aria-label={`${d}${n ? `, ${t.history.workouts(n)}` : ''}`}>
                 {d}
                 {n > 0 && <span className="mt-0.5 size-1.5 rounded-full bg-current" />}
@@ -103,7 +105,6 @@ export function HistoryPage() {
       </section>
 
       <div>
-      {sessions.length === 0 && <p className="px-4 pt-6 text-muted">{t.history.empty}</p>}
       {selectedDay && (
         <div className="mt-4 flex items-center gap-2 px-4">
           <h2 className="min-w-0 flex-1 text-lg font-bold">{t.history.onDay(fmtDay(selectedDay))}</h2>

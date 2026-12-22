@@ -1,3 +1,4 @@
+import { useDialog } from '../../ui/useDialog';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react';
 import { rigFor } from '../../animation/ExerciseAnimation';
@@ -105,13 +106,13 @@ export function StepsSection({ ex, e }: { ex: Exercise; e: ExerciseExplainer }) 
 }
 
 function StepZoom({ ex, frames, index, onIndex, onClose }: { ex: Exercise; frames: DiagramFrame[]; index: number; onIndex: (i: number) => void; onClose: () => void }) {
+  const dialog = useDialog(onClose);
   const startX = useRef<number | null>(null);
   const go = (d: number) => onIndex(Math.min(2, Math.max(0, index + d)));
   useEffect(() => {
     const key = (ev: KeyboardEvent) => {
       if (ev.key === 'ArrowRight') { ev.stopPropagation(); go(1); }
       if (ev.key === 'ArrowLeft') { ev.stopPropagation(); go(-1); }
-      if (ev.key === 'Escape') { ev.stopPropagation(); onClose(); }
     };
     window.addEventListener('keydown', key, true);
     return () => window.removeEventListener('keydown', key, true);
@@ -125,7 +126,7 @@ function StepZoom({ ex, frames, index, onIndex, onClose }: { ex: Exercise; frame
   };
   const f = frames[index];
   return (
-    <div className="fixed inset-0 z-[70] flex flex-col bg-bg" role="dialog" aria-modal="true" aria-label={t.explainer.stepN(index + 1)}>
+    <div ref={dialog} tabIndex={-1} className="fixed inset-0 z-[70] flex flex-col bg-bg" role="dialog" aria-modal="true" aria-label={t.explainer.stepN(index + 1)}>
       <div className="pt-safe flex items-center justify-between px-3">
         <span className="px-2 font-semibold text-muted">{t.explainer.stepN(index + 1)}</span>
         <button onClick={onClose} aria-label={t.explainer.close} className="size-14 text-2xl">✕</button>

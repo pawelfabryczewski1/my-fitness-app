@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { DndContext, KeyboardSensor, PointerSensor, TouchSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import type { Block, Exercise } from '../../domain/types';
 import { estimateBlock, formatDuration } from '../../domain/summary/summary';
 import { Stepper, secs } from '../../ui/Stepper';
+import { ConfirmDialog } from '../../ui/Sheet';
 import { ExerciseItem } from './ExerciseItem';
 import { t } from '../../i18n/en';
 
@@ -26,6 +28,7 @@ const KIND_STYLE: Record<Block['kind'], string> = {
 };
 
 export function BlockCard({ block, exMap, canMoveUp, canMoveDown, onChange, onRemove, onMove, onAddExercises, selection }: Props) {
+  const [ask, setAsk] = useState(false);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 120, tolerance: 6 } }),
@@ -89,9 +92,10 @@ export function BlockCard({ block, exMap, canMoveUp, canMoveDown, onChange, onRe
       {block.exercises.length === 0 && <p className="px-2 pt-3 text-muted">{t.builder.emptyBlock}</p>}
 
       {!selection && <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
-        <button onClick={onAddExercises} className="min-h-14 rounded-2xl bg-accent/15 text-lg font-semibold text-accent">{t.builder.addExercises}</button>
-        <button onClick={onRemove} className="min-h-14 rounded-2xl px-4 text-danger" aria-label={t.builder.removeBlock}>✕</button>
+        <button onClick={onAddExercises} className="min-h-14 rounded-2xl bg-accent/10 text-lg font-semibold text-accent">{t.builder.addExercises}</button>
+        <button onClick={() => (block.exercises.length ? setAsk(true) : onRemove())} className="min-h-14 rounded-2xl px-4 text-danger" aria-label={t.builder.removeBlock}>✕</button>
       </div>}
+      {ask && <ConfirmDialog title={t.ui.removeBlockTitle(block.name)} body={t.ui.removeBlockBody(block.exercises.length)} confirmLabel={t.builder.remove} onCancel={() => setAsk(false)} onConfirm={() => { setAsk(false); onRemove(); }} />}
     </section>
   );
 }

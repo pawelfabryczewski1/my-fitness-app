@@ -1,3 +1,4 @@
+import { EmptyState } from '../../ui/EmptyState';
 import { useMemo, useState } from 'react';
 import type { Circuit, JourneyColor } from '../../domain/types';
 import type { JourneyProgress, JourneyState } from '../../domain/journey/journey';
@@ -16,7 +17,7 @@ export function StateLabel({ s }: { s: JourneyState }) {
 export function ProgressBar({ p, color }: { p: JourneyProgress; color: JourneyColor }) {
   const pct = p.pct ?? (p.weekly ? Math.min(1, p.thisWeek / p.weekly) : 0);
   return (
-    <div className="h-3 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct * 100)}>
+    <div className="h-3 overflow-hidden rounded-full bg-line" role="progressbar" aria-label={t.journeys.progressTitle} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct * 100)}>
       <div className="h-full rounded-full" style={{ width: `${pct * 100}%`, background: colorVar(color) }} />
     </div>
   );
@@ -33,8 +34,9 @@ export function WorkoutPicker({ circuits, exclude, onAdd, onClose }: { circuits:
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   return (
     <Sheet title={t.journeys.pickTitle} onClose={onClose}>
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.journeys.search} type="search"
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.journeys.search} aria-label={t.journeys.search} type="search"
         className="mb-2 h-12 w-full rounded-xl border border-line bg-bg px-3" />
+      {list.length === 0 && <EmptyState icon="search" title={q.trim() ? t.workouts.noMatch(q.trim()) : t.ui.empty.workouts} text={q.trim() ? undefined : t.ui.empty.workoutsText} actions={[!!q.trim() && { label: t.ui.empty.clearSearch, onClick: () => setQ('') }]} />}
       <ul className="mb-3 max-h-[45vh] overflow-y-auto rounded-xl bg-surface-2">
         {list.map((c) => {
           const already = exclude.includes(c.id);

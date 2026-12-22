@@ -1,3 +1,4 @@
+import { ScrollRow } from '../../ui/ScrollRow';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { availableEquipment, exerciseLinks, liveExercises, planWeek, today } from '../../data/coachRepo';
@@ -181,10 +182,10 @@ function TodaySession({ profile }: ViewProps) {
         <ChipRow label={tc.readinessQ} active={readiness} onPick={setReadiness} options={READY.map((r) => ({ key: r, label: tc.readiness[r] }))} />
         <div role="group" aria-label={tc.focus}>
           <span className="mb-1 block text-sm font-semibold text-muted">{tc.focus}</span>
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+          <ScrollRow>
             <Chip active={kind === 'auto'} onClick={() => setKind('auto')}>{tc.auto}</Chip>
             {KINDS.map((k) => <Chip key={k} active={kind === k} onClick={() => setKind(k)}>{tc.kinds[k]}</Chip>)}
-          </div>
+          </ScrollRow>
         </div>
         <Stepper label={tc.minutes} value={minutes} step={5} min={10} max={180} onChange={setMinutes} />
         <button onClick={() => void run(0)} className={primary}>{tc.buildToday}</button>

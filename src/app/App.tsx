@@ -34,7 +34,7 @@ import { MirroringHelper, PrivateScreen } from '../features/tv/Mirroring';
 import { useMirroring } from '../tv/mirroring';
 import { TodayPage } from '../features/today/TodayPage';
 import { MainNav, SectionBar } from './Navigation';
-import { sectionRoot, visiblePillars } from './nav';
+import { screenTitle, sectionRoot, visiblePillars } from './nav';
 import { WorkoutReadOnly } from '../features/builder/WorkoutReadOnly';
 
 const AccountPage = lazy(() => import('../features/account/AccountPage').then((m) => ({ default: m.AccountPage })));
@@ -68,6 +68,7 @@ function AppShell() {
   const pillars = visiblePillars(can);
   const section = inPlayer ? undefined : sectionRoot(path, pillars);
   useEffect(() => notePath(path), [path]);
+  useEffect(() => { document.title = `${screenTitle(path)} · LevelApp`; }, [path]);
   // First screen is on the page: the splash may hand over now.
   useEffect(() => { launchHandle()?.ready(); }, []);
   const allowed = routeAllowed(path, can);
@@ -75,10 +76,12 @@ function AppShell() {
   const width = inPlayer || path.startsWith('/admin') ? '' : 'mx-auto w-full max-w-5xl';
   return (
     <div className="flex h-full flex-col">
+      <button type="button" onClick={() => document.getElementById('content')?.focus()}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:rounded-xl focus:bg-accent focus:px-4 focus:py-3 focus:font-semibold focus:text-on-accent">{t.ui.skipToContent}</button>
       <MirroringHelper inWorkout={inPlayer} />
       {offline && !inPlayer && <p role="status" className={`${mirroring ? '' : 'pt-safe'} bg-surface-2 px-4 py-1 text-center text-xs text-muted`}>{t.access.offline}</p>}
       <div className={`flex min-h-0 flex-1 flex-col md:flex-row ${strip ? 'safe-done' : ''}`}>
-      <main className={`flex min-h-0 min-w-0 flex-1 flex-col ${inPlayer ? '' : 'pr-[env(safe-area-inset-right)] max-md:pl-[env(safe-area-inset-left)]'} ${width}`}>
+      <main id="content" tabIndex={-1} className={`flex min-h-0 min-w-0 flex-1 flex-col ${inPlayer ? '' : 'pr-[env(safe-area-inset-right)] max-md:pl-[env(safe-area-inset-left)]'} ${width}`}>
         {section && allowed && <SectionBar pillar={section} />}
         <div className={`min-h-0 flex-1 ${section ? 'safe-done' : ''}`}>
         {!allowed ? <NotAllowed /> : <Suspense>

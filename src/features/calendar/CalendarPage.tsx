@@ -9,6 +9,9 @@ import { dateIn, firstOfMonth, mondayOf, monthCells, plusDays, plusMonths } from
 import type { ScheduledWorkout, WorkoutSession } from '../../domain/types';
 import { Icon } from '../../ui/Icon';
 import { Chip } from '../../ui/Chip';
+import { EmptyState } from '../../ui/EmptyState';
+import { ScrollRow } from '../../ui/ScrollRow';
+import { toast } from '../../state/toastStore';
 import { colorVar } from '../journeys/parts';
 import { t } from '../../i18n/en';
 import { fmtDay, useCalendarData, useScheduleUI, type CalendarData } from './calendarUI';
@@ -41,7 +44,6 @@ export function CalendarPage() {
   const [showFilters, setShowFilters] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const [dragging, setDragging] = useState<string | null>(null);
-  const [undo, setUndo] = useState<{ prev: ScheduledWorkout; text: string } | null>(null);
   const openSchedule = useScheduleUI((s) => s.open);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -54,12 +56,6 @@ export function CalendarPage() {
     const id = params.get('open');
     if (id) { setOpenId(id); params.delete('open'); setParams(params, { replace: true }); }
   }, [params, setParams]);
-
-  useEffect(() => {
-    if (!undo) return;
-    const h = window.setTimeout(() => setUndo(null), 6000);
-    return () => window.clearTimeout(h);
-  }, [undo]);
 
   const filtered = useMemo(() => {
     if (!data) return [];
@@ -115,15 +111,16 @@ export function CalendarPage() {
     const id = String(ev.active.id).slice('entry:'.length);
     const date = over.slice('day:'.length);
     const prev = await scheduleRepo.move(id, date);
-    if (prev) setUndo({ prev, text: t.calendar.moved(data.circuits.get(prev.workoutId)?.name ?? '', fmtDay(date)) });
+    if (prev) toast(t.calendar.moved(data.circuits.get(prev.workoutId)?.name ?? '', fmtDay(date)), { action: { label: t.ui.undo, run: () => db.schedule.put(prev) } });
   };
   const draggedEntry = dragging ? data.schedule.find((e) => `entry:${e.id}` === dragging) : undefined;
   const openEntry = openId ? data.schedule.find((e) => e.id === openId) : undefined;
   const toggleJourney = (id: string) => setJourneyFilter((f) => { const n = new Set(f); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const clearFilters = () => { setJourneyFilter(new Set()); setTag(null); setStatus('all'); };
   const filterCount = journeyFilter.size + (tag ? 1 : 0) + (status !== 'all' ? 1 : 0);
 
   return (
-    <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={(e) => { setUndo(null); setDragging(String(e.active.id)); }} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
+    <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={(e) => { setDragging(String(e.active.id)); }} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
     <div className="flex h-full flex-col">
       <header className="pt-safe border-b border-line px-4 pb-2 sideways:grid sideways:grid-cols-[minmax(0,1fr)_auto] sideways:gap-x-3">
         <div className="flex items-center justify-between gap-2 sideways:order-2">
@@ -146,20 +143,26 @@ export function CalendarPage() {
         </div>
         {showFilters && (
           <div className="mt-2 space-y-2 sideways:order-4 sideways:col-span-2 sideways:min-w-0">
-            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+            <ScrollRow label={t.calendar.filters}>
               {(['all', 'upcoming', 'completed'] as const).map((s) => (
                 <Chip key={s} active={status === s} onClick={() => setStatus(s)}>{s === 'all' ? t.calendar.filterAll : s === 'upcoming' ? t.calendar.filterUpcoming : t.calendar.filterCompleted}</Chip>
               ))}
-            </div>
+            </ScrollRow>
             {journeys.length > 0 && (
-              <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+              <ScrollRow label={t.journeys.title}>
                 {journeys.map((j) => <Chip key={j.id} active={journeyFilter.has(j.id)} onClick={() => toggleJourney(j.id)}>{j.icon} {j.name}</Chip>)}
                 <Chip active={journeyFilter.has('none')} onClick={() => toggleJourney('none')}>{t.journeys.noJourney}</Chip>
-              </div>
+              </ScrollRow>
             )}
             {allTags.length > 0 && (
-              <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+              <ScrollRow label={t.builder.tags}>
                 {allTags.map((tg) => <Chip key={tg} active={tag === tg} onClick={() => setTag(tag === tg ? null : tg)}>#{tg}</Chip>)}
+              </ScrollRow>
+            )}
+            {filterCount > 0 && (
+              <div className="flex items-center gap-2">
+                <p role="status" className="flex-1 text-sm font-semibold text-muted">{t.ui.results(filtered.length + [...unplannedByDay.values()].reduce((n, l) => n + l.length, 0))}</p>
+                <button onClick={clearFilters} className="min-h-11 px-2 font-semibold text-accent">{t.ui.clearAll}</button>
               </div>
             )}
           </div>
@@ -172,17 +175,9 @@ export function CalendarPage() {
         {view === 'day' && <DayView data={data} day={cur} byDay={byDay} unplanned={unplannedByDay} onOpen={setOpenId} onSession={(id) => navigate(`/history/${id}`)} onAdd={(d) => openSchedule({ date: d })} />}
         {view === 'month' && <MonthView data={data} cursor={cur} byDay={byDay} unplanned={unplannedByDay} selected={selectedDay} onSelect={setSelectedDay}
           onOpen={setOpenId} onSession={(id) => navigate(`/history/${id}`)} onAdd={(d) => openSchedule({ date: d })} />}
-        {view === 'agenda' && <AgendaView data={data} entries={filtered} unplanned={unplannedByDay} status={status} onOpen={setOpenId} onSession={(id) => navigate(`/history/${id}`)} />}
+        {view === 'agenda' && <AgendaView data={data} entries={filtered} unplanned={unplannedByDay} status={status} onAdd={() => openSchedule({ date: today })} onClear={filterCount ? clearFilters : undefined} onOpen={setOpenId} onSession={(id) => navigate(`/history/${id}`)} />}
       </div>
 
-      {undo && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-20 z-40 flex justify-center px-4" role="status">
-          <div className="pointer-events-auto flex max-w-md flex-1 items-center gap-3 rounded-2xl bg-surface-2 px-4 py-3 shadow-2xl">
-            <span className="min-w-0 flex-1 text-[15px]">{undo.text}</span>
-            <button onClick={async () => { await db.schedule.put(undo.prev); setUndo(null); }} className="min-h-11 rounded-xl px-3 font-bold text-accent">{t.calendar.undo}</button>
-          </div>
-        </div>
-      )}
       {openEntry && <EntrySheet e={openEntry} data={data} onClose={() => setOpenId(null)} />}
       <DragOverlay dropAnimation={null}>
         {draggedEntry && <div className="inline-block max-w-60 truncate rounded-2xl border-2 border-accent bg-surface-2 px-4 py-3 text-lg font-bold shadow-2xl">{data.circuits.get(draggedEntry.workoutId)?.name}</div>}
@@ -191,6 +186,8 @@ export function CalendarPage() {
     </DndContext>
   );
 }
+
+const te = t.ui.empty;
 
 interface ViewProps {
   data: CalendarData;
@@ -264,7 +261,7 @@ function MonthChip({ e, data, onTap }: { e: ScheduledWorkout; data: CalendarData
   const { setNodeRef, attributes, listeners } = useDraggable({ id: `entry:${e.id}`, disabled: s === 'completed' });
   return (
     <span ref={setNodeRef} {...attributes} {...listeners} onClick={onTap}
-      className={`block w-full touch-none truncate rounded px-0.5 text-left text-[10px] leading-4 font-semibold ${s === 'completed' ? 'bg-done/25 text-done' : s === 'missed' ? 'bg-ready/25 text-ready' : s === 'skipped' ? 'text-muted line-through' : 'bg-surface-2'}`}
+      className={`block w-full touch-none truncate rounded px-0.5 text-left text-[11px] leading-4 font-semibold ${s === 'completed' ? 'bg-done/10 text-done' : s === 'missed' ? 'bg-ready/10 text-ready' : s === 'skipped' ? 'text-muted line-through' : 'bg-surface-2'}`}
       style={j ? { borderLeft: `3px solid ${colorVar(j.color)}` } : undefined}>
       <span aria-hidden>{STATUS_SIGN[s]}</span><span className="sr-only">{t.calendar.status[s]}: </span> {data.circuits.get(e.workoutId)?.name ?? '—'}
     </span>
@@ -277,7 +274,7 @@ function MonthView(p: ViewProps & { cursor: string; selected: string | null; onS
   const sel = p.selected && p.selected.slice(0, 7) === month ? p.selected : null;
   return (
     <>
-      <div className="grid grid-cols-7 text-center text-xs text-muted">{t.calendar.weekdaysLetter.map((d, i) => <div key={i}>{d}</div>)}</div>
+      <div className="grid grid-cols-7 text-center text-[13px] text-muted">{t.calendar.weekdaysLetter.map((d, i) => <div key={i}>{d}</div>)}</div>
       <div className="mt-1 grid grid-cols-7 gap-1">
         {cells.map((d) => {
           const entries = p.byDay.get(d) ?? [];
@@ -291,8 +288,8 @@ function MonthView(p: ViewProps & { cursor: string; selected: string | null; onS
               </button>
               <div className="pointer-events-none relative mt-5 space-y-0.5 px-0.5 pb-0.5 [&>[role=button]]:pointer-events-auto">
                 {entries.slice(0, 3).map((e) => <MonthChip key={e.id} e={e} data={p.data} onTap={() => p.onSelect(d)} />)}
-                {entries.length > 3 && <span className="block text-[10px] text-muted">+{entries.length - 3}</span>}
-                {extra > 0 && <span className="block text-[10px] font-semibold text-done">✓ {extra}</span>}
+                {entries.length > 3 && <span className="block text-[11px] text-muted">+{entries.length - 3}</span>}
+                {extra > 0 && <span className="block text-[11px] font-semibold text-done">✓ {extra}</span>}
               </div>
             </DayDrop>
           );
@@ -305,7 +302,7 @@ function MonthView(p: ViewProps & { cursor: string; selected: string | null; onS
   );
 }
 
-function AgendaView(p: Omit<ViewProps, 'byDay'> & { entries: ScheduledWorkout[]; status: StatusFilter }) {
+function AgendaView(p: Omit<ViewProps, 'byDay'> & { entries: ScheduledWorkout[]; status: StatusFilter; onAdd: () => void; onClear?: () => void }) {
   const today = p.data.today;
   const past = p.status === 'completed';
   const list = past ? p.entries.filter((e) => e.date <= today).reverse() : p.entries.filter((e) => e.date >= today);
@@ -313,7 +310,10 @@ function AgendaView(p: Omit<ViewProps, 'byDay'> & { entries: ScheduledWorkout[];
     .sort((a, b) => (past ? b.localeCompare(a) : a.localeCompare(b))).slice(0, 90);
   const byDay = new Map<string, ScheduledWorkout[]>();
   for (const e of list) byDay.set(e.date, [...(byDay.get(e.date) ?? []), e]);
-  if (!days.length) return <p className="py-8 text-center text-muted">{t.calendar.agendaEmpty}</p>;
+  if (!days.length) {
+    if (p.onClear) return <EmptyState icon="calendar" title={past ? te.completedNone : te.plannedFiltered} actions={[{ label: te.clearFilters, onClick: p.onClear }]} />;
+    return <EmptyState icon="calendar" title={te.planned} text={te.plannedText} actions={[{ label: te.planWorkout, onClick: p.onAdd }, { label: te.toJourneys, to: '/journeys' }]} />;
+  }
   return (
     <div className="space-y-4">
       {days.map((d) => (

@@ -1,3 +1,4 @@
+import { EmptyState } from '../../ui/EmptyState';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { currentExplainer, explainersRepo, useExplainerEdit } from '../../data/explainers';
@@ -36,7 +37,6 @@ export function ExplainerEditorPage({ mode }: { mode: 'admin' | 'mine' }) {
   const { id } = useParams();
   const ex = useExercise(id);
   const settings = useSettings();
-  const navigate = useNavigate();
   const canEditBuiltIn = useCan('exercises.edit');
   const allowed = ex && (mode === 'mine' ? ex.isCustom : !ex.isCustom && canEditBuiltIn);
   const [draft, setDraft] = useState<ExerciseExplainer | null>(null);
@@ -47,7 +47,7 @@ export function ExplainerEditorPage({ mode }: { mode: 'admin' | 'mine' }) {
 
   if (ex === undefined || settings === undefined || (allowed && !draft)) return <div className="p-6 text-muted">…</div>;
   if (!ex || !allowed || !draft) {
-    return <div className="p-6">{t.detail.notFound} <button onClick={() => navigate('/library')} className="text-accent">{t.detail.back}</button></div>;
+    return <EmptyState page icon="exercises" title={ex ? t.access.notAllowed : t.detail.notFound} text={ex ? undefined : t.ui.notFoundText} actions={[{ label: t.ui.empty.allExercises, to: '/library' }]} />;
   }
   return <Editor ex={ex} mode={mode} initial={draft} />;
 }

@@ -1,3 +1,4 @@
+import { toast } from '../../state/toastStore';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { scheduleRepo } from '../../data/scheduleRepo';
@@ -18,29 +19,31 @@ export function reminderLabel(o: number) {
 export function EntrySheet({ e, data, onClose }: { e: ScheduledWorkout; data: CalendarData; onClose: () => void }) {
   const openSchedule = useScheduleUI((s) => s.open);
   const [askScope, setAskScope] = useState(false);
+  const [removeMany, setRemoveMany] = useState<'following' | 'all'>();
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [journeyChoice, setJourneyChoice] = useState(false);
   const c = data.circuits.get(e.workoutId);
+  const name = c?.name ?? t.calendar.workoutGone;
   const j = e.journeyId ? data.journeys.get(e.journeyId) : undefined;
   const status = displayStatus(e, data.today);
   const done = status === 'completed' ? data.shown.find((x) => x.id === e.id) : undefined;
   const rule = e.recurrenceRule ? parseRRule(e.recurrenceRule) : null;
   const playUrl = `/circuits/${e.workoutId}/play?schedule=${e.id}${e.journeyId && j ? `&journey=${e.journeyId}` : ''}`;
-  const remove = async (scope: EditScope) => { await scheduleRepo.remove(e, scope); onClose(); };
+  const remove = async (scope: EditScope) => { await scheduleRepo.remove(e, scope); onClose(); toast(scope === 'this' ? t.ui.done.entryRemoved(name) : t.ui.done.entriesRemoved); };
   const skip = async () => {
     await scheduleRepo.setStatus(e.id, 'skipped');
     if (e.journeyId) setJourneyChoice(true);
-    else onClose();
+    else { onClose(); toast(t.ui.done.entrySkipped(name), { action: { label: t.ui.undo, run: () => scheduleRepo.setStatus(e.id, 'planned') } }); }
   };
 
   if (journeyChoice) {
     return (
       <Sheet title={t.calendar.missedTitle(c?.name ?? '')} onClose={onClose}>
         <p className="mb-3 text-muted">{t.calendar.missedBody}</p>
-        <SheetButton onClick={async () => { await scheduleRepo.shiftJourney(e); onClose(); }}>
+        <SheetButton onClick={async () => { toast(t.calendar.shifted((await scheduleRepo.shiftJourney(e)).length)); onClose(); }}>
           <span><span className="block font-semibold">{t.calendar.shiftPlan}</span><span className="block text-sm text-muted">{t.calendar.shiftPlanHelp}</span></span>
         </SheetButton>
-        <SheetButton onClick={async () => { await scheduleRepo.setStatus(e.id, 'skipped'); onClose(); }}>{t.calendar.keepDates}</SheetButton>
+        <SheetButton onClick={async () => { await scheduleRepo.setStatus(e.id, 'skipped'); toast(t.ui.done.entrySkipped(name)); onClose(); }}>{t.calendar.keepDates}</SheetButton>
         <SheetButton onClick={async () => { await scheduleRepo.setStatus(e.id, 'planned'); onClose(); openSchedule({ edit: { ...e, status: 'planned' } }); }}>{t.calendar.rescheduleOne}</SheetButton>
       </Sheet>
     );
@@ -71,15 +74,16 @@ export function EntrySheet({ e, data, onClose }: { e: ScheduledWorkout; data: Ca
       )}
       {status !== 'completed' && <SheetButton onClick={() => { onClose(); openSchedule({ edit: e }); }}>{t.calendar.reschedule}</SheetButton>}
       {(status === 'planned' || status === 'missed') && <SheetButton onClick={skip}>{t.calendar.skip}</SheetButton>}
-      {status === 'skipped' && <SheetButton onClick={async () => { await scheduleRepo.setStatus(e.id, 'planned'); onClose(); }}>{t.calendar.unskip}</SheetButton>}
+      {status === 'skipped' && <SheetButton onClick={async () => { await scheduleRepo.setStatus(e.id, 'planned'); toast(t.ui.done.entryPlanned(name)); onClose(); }}>{t.calendar.unskip}</SheetButton>}
       <SheetButton onClick={() => exportIcs([e], data, data.cal.feedPrivacy, 'levelapp-workout.ics')}>{t.calendar.exportOne}</SheetButton>
       <SheetButton danger onClick={() => (e.seriesId ? setAskScope(true) : setConfirmRemove(true))}>{t.calendar.remove}</SheetButton>
 
       {askScope && (
         <Sheet title={t.calendar.scopeTitle} onClose={() => setAskScope(false)}>
-          {(['this', 'following', 'all'] as const).map((s) => <SheetButton key={s} danger onClick={() => remove(s)}>{t.calendar.remove}: {t.calendar.scope[s]}</SheetButton>)}
+          {(['this', 'following', 'all'] as const).map((s) => <SheetButton key={s} danger onClick={() => (s === 'this' ? void remove(s) : setRemoveMany(s))}>{t.calendar.remove}: {t.calendar.scope[s]}</SheetButton>)}
         </Sheet>
       )}
+      {removeMany && <ConfirmDialog title={t.ui.removeAllTitle[removeMany]} confirmLabel={t.calendar.remove} onCancel={() => setRemoveMany(undefined)} onConfirm={() => void remove(removeMany)} />}
       {confirmRemove && <ConfirmDialog title={`${t.calendar.remove}?`} confirmLabel={t.calendar.remove} onCancel={() => setConfirmRemove(false)} onConfirm={() => remove('this')} />}
     </Sheet>
   );

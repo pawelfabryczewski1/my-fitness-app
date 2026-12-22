@@ -1,3 +1,5 @@
+import { ConfirmDialog } from '../../ui/Sheet';
+import { toast } from '../../state/toastStore';
 import { useEffect, useMemo, useState } from 'react';
 import { MediaPreferenceSettings } from '../media/MediaPreferenceSettings';
 import { useCategories, useEquipment, useExercises, useSettings } from '../../data/hooks';
@@ -57,6 +59,7 @@ function LaunchSettings() {
 function EquipmentRow({ item, usedBy }: { item: Equipment; usedBy: number }) {
   const [editing, setEditing] = useState(false);
   const [label, setLabel] = useState(item.label);
+  const [ask, setAsk] = useState(false);
   return (
     <li className="flex min-h-16 items-center gap-3 border-b border-line px-4 py-2">
       <label className="flex min-h-12 min-w-12 items-center justify-center">
@@ -73,11 +76,12 @@ function EquipmentRow({ item, usedBy }: { item: Equipment; usedBy: number }) {
           className="flex flex-1 gap-2"
           onSubmit={(e) => {
             e.preventDefault();
-            equipmentRepo.rename(item.id, label);
+            void equipmentRepo.rename(item.id, label);
             setEditing(false);
+            if (label.trim() && label.trim() !== item.label) toast(t.ui.done.listRenamed(label.trim()));
           }}
         >
-          <input autoFocus value={label} onChange={(e) => setLabel(e.target.value)} className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3" />
+          <input autoFocus aria-label={t.settings.rename} value={label} onChange={(e) => setLabel(e.target.value)} className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3" />
           <button className="min-h-12 rounded-xl bg-accent px-4 font-semibold text-on-accent">{t.settings.save}</button>
         </form>
       ) : (
@@ -86,12 +90,14 @@ function EquipmentRow({ item, usedBy }: { item: Equipment; usedBy: number }) {
             <div className={`text-[17px] font-medium ${item.available ? '' : 'text-muted line-through'}`}>{item.label}</div>
             <div className="text-sm text-muted">{t.settings.usedBy(usedBy)}</div>
           </div>
-          <button onClick={() => setEditing(true)} className="min-h-12 px-3 text-accent">{t.settings.rename}</button>
+          <button onClick={() => setEditing(true)} aria-label={`${t.settings.rename}: ${item.label}`} className="min-h-12 px-3 text-accent">{t.settings.rename}</button>
           {item.isCustom && (
-            <button onClick={() => equipmentRepo.remove(item.id)} className="min-h-12 px-3 text-danger">{t.settings.remove}</button>
+            <button onClick={() => setAsk(true)} aria-label={`${t.settings.remove}: ${item.label}`} className="min-h-12 px-3 text-danger">{t.settings.remove}</button>
           )}
         </>
       )}
+      {ask && <ConfirmDialog title={t.ui.removeListTitle(item.label)} body={t.ui.removeListBody(usedBy)} confirmLabel={t.settings.remove} onCancel={() => setAsk(false)}
+        onConfirm={async () => { setAsk(false); await equipmentRepo.remove(item.id); toast(t.ui.done.listRemoved(item.label)); }} />}
     </li>
   );
 }
@@ -137,6 +143,7 @@ export function SettingsPage() {
           onSubmit={async (e) => {
             e.preventDefault();
             await equipmentRepo.add(newLabel);
+            toast(t.ui.done.listAdded(newLabel.trim()));
             setNewLabel('');
           }}
         >
@@ -199,7 +206,7 @@ export function SettingsPage() {
             <span className="text-[17px]">{t.settings.countdownBeeps}</span>
             <div className="flex gap-1">
               {([0, 3, 5] as const).map((n) => (
-                <button key={n} onClick={() => settingsRepo.update({ countdownBeeps: n })}
+                <button aria-pressed={settings.countdownBeeps === n} key={n} onClick={() => settingsRepo.update({ countdownBeeps: n })}
                   className={`min-h-11 min-w-12 rounded-xl font-semibold ${settings.countdownBeeps === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n === 0 ? t.settings.off : `${n} s`}</button>
               ))}
             </div>
@@ -256,7 +263,7 @@ export function SettingsPage() {
             <span className="text-[17px]">{t.settings.animationSpeed}</span>
             <div className="flex gap-1">
               {[0.5, 0.75, 1, 1.5].map((n) => (
-                <button key={n} onClick={() => settingsRepo.update({ animationSpeed: n })}
+                <button aria-pressed={settings.animationSpeed === n} key={n} onClick={() => settingsRepo.update({ animationSpeed: n })}
                   className={`min-h-11 min-w-12 rounded-xl font-semibold ${settings.animationSpeed === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n}x</button>
               ))}
             </div>

@@ -1,3 +1,4 @@
+import { toast } from '../../state/toastStore';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { db } from '../../data/db';
@@ -56,6 +57,7 @@ export function JourneyEditorPage() {
   const save = async () => {
     await journeysRepo.save({ ...j, name: j.name.trim() || t.journeys.untitled, objective: j.objective.trim(), description: j.description?.trim() || undefined,
       target: j.target?.metric.trim() ? { ...j.target, metric: j.target.metric.trim() } : undefined });
+    toast(id ? t.ui.done.journeySaved(j.name.trim() || t.journeys.untitled) : t.ui.done.journeyCreated(j.name.trim() || t.journeys.untitled));
     navigate(`/journeys/${j.id}${!id && j.workoutIds.length ? '?plan=1' : ''}`, { replace: true });
   };
 

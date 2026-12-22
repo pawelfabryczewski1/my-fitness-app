@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
+import { useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useExplainer } from '../../data/explainers';
 import { useExercise, useSettings } from '../../data/hooks';
 import type { Exercise } from '../../domain/types';
 import { t } from '../../i18n/en';
+import { useDialog } from '../../ui/useDialog';
 import { useExplainerUI } from './explainerStore';
 import { useCan } from '../../access/session';
 import { pointerY, useLandscape } from '../player/landscape';
@@ -21,27 +22,23 @@ export function ExplainerHost() {
 }
 
 function ExplainerPanel({ ex }: { ex: Exercise }) {
+  const e = useExplainer(ex);
+  return e ? <OpenPanel ex={ex} e={e} /> : null;
+}
+
+function OpenPanel({ ex, e }: { ex: Exercise; e: NonNullable<ReturnType<typeof useExplainer>> }) {
   const { variant, autoPaused, notes, close, swap } = useExplainerUI();
   const settings = useSettings();
-  const e = useExplainer(ex);
   const canEditBuiltIn = useCan('exercises.edit');
   const canTrain = useCan('training.personal');
   const navigate = useNavigate();
   const [suggest, setSuggest] = useState(false);
-  const sheet = useRef<HTMLDivElement>(null);
+  const sheet = useDialog(() => close(false));
   const drag = useRef<{ y: number; dy: number } | null>(null);
   const [dy, setDy] = useState(0);
   const player = variant === 'player';
   /** In the landscape workout it covers only the right side, so the demonstration stays in view. */
   const beside = useLandscape((l) => l.shown) && player;
-
-  // Escape closes; focus moves into the panel for keyboard and screen readers.
-  useEffect(() => {
-    const key = (ev: KeyboardEvent) => { if (ev.key === 'Escape') close(false); };
-    window.addEventListener('keydown', key);
-    sheet.current?.focus();
-    return () => window.removeEventListener('keydown', key);
-  }, [close]);
 
   // Swipe down on the handle or header to close.
   const down = (ev: RPointerEvent) => { drag.current = { y: pointerY(ev), dy: 0 }; (ev.target as Element).setPointerCapture?.(ev.pointerId); };
@@ -57,7 +54,6 @@ function ExplainerPanel({ ex }: { ex: Exercise }) {
     if (d > 90) close(false);
   };
 
-  if (!e) return null;
   const edit = ex.isCustom ? (canTrain ? `/library/${ex.id}/explainer` : null) : canEditBuiltIn ? `/admin/explainers/${ex.id}` : null;
   const openEdit = () => { close(false); if (edit) navigate(edit); };
 

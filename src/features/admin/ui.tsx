@@ -1,4 +1,5 @@
 // Small building blocks shared by the sign-in, account and administration screens.
+import { AlertBox } from '../../ui/Sheet';
 import { useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { AccountStatus } from '../../access/permissions';
@@ -85,7 +86,7 @@ export function when(iso: string | null | undefined, withTime = false): string {
 
 export function Notice({ msg, kind = 'info' }: { msg?: string | null; kind?: 'info' | 'error' }) {
   if (!msg) return null;
-  return <p role={kind === 'error' ? 'alert' : 'status'} className={`rounded-xl px-3 py-2 text-sm ${kind === 'error' ? 'bg-danger/15 text-danger' : 'bg-surface-2'}`}>{msg}</p>;
+  return <p role={kind === 'error' ? 'alert' : 'status'} className={`rounded-xl px-3 py-2 text-sm ${kind === 'error' ? 'bg-danger/10 text-danger' : 'bg-surface-2'}`}>{msg}</p>;
 }
 
 /**
@@ -102,10 +103,7 @@ export function ConfirmAction({ title, body, confirmLabel, danger, reason, until
   const [busy, setBusy] = useState(false);
   const ok = !typeToConfirm || typed.trim().toLowerCase() === typeToConfirm.toLowerCase();
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-scrim/70 px-6" role="alertdialog" aria-modal="true" aria-label={title}>
-      <div className="w-full max-w-md rounded-3xl bg-surface p-5">
-        <h2 className="text-xl font-bold">{title}</h2>
-        <p className="mt-2 text-muted">{body}</p>
+    <AlertBox title={title} body={body} onCancel={onCancel} wide>
         {reason && <Field label={t.access.reason}><TextInput value={why} onChange={(e) => setWhy(e.target.value)} maxLength={300} /></Field>}
         {until && <Field label={t.access.until}><TextInput type="date" value={date} onChange={(e) => setDate(e.target.value)} /></Field>}
         {typeToConfirm && <Field label={typeToConfirm}><TextInput value={typed} onChange={(e) => setTyped(e.target.value)} autoCapitalize="none" autoCorrect="off" /></Field>}
@@ -116,8 +114,7 @@ export function ConfirmAction({ title, body, confirmLabel, danger, reason, until
             try { await onConfirm({ reason: why || undefined, until: date ? new Date(`${date}T23:59:59`).toISOString() : null }); } finally { setBusy(false); }
           }} className={`min-h-14 rounded-2xl font-semibold disabled:opacity-50 ${danger ? 'bg-danger text-on-danger' : 'bg-accent text-on-accent'}`}>{confirmLabel}</button>
         </div>
-      </div>
-    </div>
+    </AlertBox>
   );
 }
 
@@ -125,7 +122,7 @@ export function NotAllowed() {
   const navigate = useNavigate();
   return (
     <div className="p-6">
-      <p className="text-lg">{t.access.notAllowed}</p>
+      <h1 className="text-lg font-semibold">{t.access.notAllowed}</h1>
       <button onClick={() => navigate('/')} className="mt-3 min-h-12 text-accent">{t.access.goHome}</button>
     </div>
   );

@@ -6,7 +6,7 @@ On an iPhone. Settings → App → **Workouts page**.
 - [ ] **Picture cards**: Up next, one large card, smaller cards, *Train for a goal*. No sideways movement of the page itself.
 - [ ] A card opens its workouts; the back button returns to the same place. Journeys are in their own section below.
 - [ ] Typing in the search field shows the list and the keyboard stays open. Clearing it brings the cards back.
-- [ ] **All**, **★ Favourites**, **My folders** and the filters show the list. Filter *Where*: At home, In a gym.
+- [ ] **All**, **★ Favourites**, **Folders** and the filters show the list. Filter *Where*: At home, In a gym.
 - [ ] Edit cards: move, hide, add a folder, choose an exercise picture, use a photo of your own. All kept after closing the app.
 - [ ] Create a workout that fits a card: its number goes up. A folder card without workouts isn't shown.
 - [ ] Settings → Compare the two: a visit is counted when you come from another tab, a start when you begin a workout opened from Workouts.

@@ -27,10 +27,11 @@ export function JourneyDefsPage() {
   const [confirm, setConfirm] = useState<JourneyDefinition>();
   if (!defs || !circuits || !own) return <div className="p-6 text-muted">Loading…</div>;
   const run = async (fn: () => Promise<unknown>) => { setMenu(undefined); await fn(); };
+  const setStatus = async (d: JourneyDefinition, s: JourneyDefinition['publication']) => { await definitionsRepo.setPublication(d.id, s); toast(t.ui.done.status(d.name, a.status[s])); };
   const publish = (d: JourneyDefinition) => run(async () => {
     const refs = resolveRefs(refsOf(d.challenges), circuits);
-    if (problems(d, (r) => refKnown(r, refs)).length) { toast(a.cantPublish); navigate(`/admin/journeys/${d.id}`); return; }
-    await definitionsRepo.setPublication(d.id, 'published');
+    if (problems(d, (r) => refKnown(r, refs)).length) { toast(a.cantPublish, { tone: 'error' }); navigate(`/admin/journeys/${d.id}`); return; }
+    await setStatus(d, 'published');
   });
   return (
     <div className="mx-auto h-full w-full max-w-3xl overflow-y-auto pb-8">
@@ -56,14 +57,14 @@ export function JourneyDefsPage() {
           <SheetButton onClick={() => navigate(`/journeys/guided/${menu.id}`)}>{a.preview}</SheetButton>
           <SheetButton onClick={() => run(async () => { const id = await definitionsRepo.duplicate(menu.id, a.copyOf); if (id) navigate(`/admin/journeys/${id}`); })}>{a.duplicate}</SheetButton>
           {canPublish && menu.publication !== 'published' && <SheetButton onClick={() => publish(menu)}>{a.publish}</SheetButton>}
-          {canPublish && menu.publication === 'published' && <SheetButton onClick={() => run(() => definitionsRepo.setPublication(menu.id, 'draft'))}>{a.unpublish}</SheetButton>}
-          {canPublish && menu.publication !== 'archived' && <SheetButton onClick={() => run(() => definitionsRepo.setPublication(menu.id, 'archived'))}>{a.archive}</SheetButton>}
+          {canPublish && menu.publication === 'published' && <SheetButton onClick={() => run(() => setStatus(menu, 'draft'))}>{a.unpublish}</SheetButton>}
+          {canPublish && menu.publication !== 'archived' && <SheetButton onClick={() => run(() => setStatus(menu, 'archived'))}>{a.archive}</SheetButton>}
           {isShipped(menu.id) ? own.has(menu.id) && <SheetButton danger onClick={() => { setConfirm(menu); setMenu(undefined); }}>{a.reset}</SheetButton>
             : <SheetButton danger onClick={() => { setConfirm(menu); setMenu(undefined); }}>{a.delete}</SheetButton>}
         </Sheet>
       )}
       {confirm && <ConfirmDialog title={`${isShipped(confirm.id) ? a.reset : a.delete}?`} body={isShipped(confirm.id) ? a.resetBody : a.deleteBody} confirmLabel={isShipped(confirm.id) ? a.reset : a.delete}
-        onCancel={() => setConfirm(undefined)} onConfirm={async () => { const d = confirm; setConfirm(undefined); if (!(await definitionsRepo.remove(d.id))) toast(a.inUse); }} />}
+        onCancel={() => setConfirm(undefined)} onConfirm={async () => { const d = confirm; setConfirm(undefined); if (await definitionsRepo.remove(d.id)) toast(isShipped(d.id) ? t.ui.done.journeySaved(d.name) : t.ui.done.journeyDeleted(d.name)); else toast(a.inUse, { tone: 'error' }); }} />}
     </div>
   );
 }

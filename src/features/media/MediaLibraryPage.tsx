@@ -1,3 +1,6 @@
+import { EmptyState } from '../../ui/EmptyState';
+import { ScrollRow } from '../../ui/ScrollRow';
+import { toast } from '../../state/toastStore';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BUILTIN_EXERCISE_MEDIA } from '../../data/seed/exerciseMedia';
@@ -8,7 +11,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { slugify, type ExerciseVisuals, type VisualKind } from '../../domain/media/exerciseMedia';
 import type { Exercise } from '../../domain/types';
 import { t } from '../../i18n/en';
-import { Sheet } from '../../ui/Sheet';
+import { ConfirmDialog, Sheet } from '../../ui/Sheet';
 import { useCan } from '../../access/session';
 import { ExerciseVisual } from './ExerciseVisual';
 import { BulkImportSheet } from './BulkImportSheet';
@@ -57,7 +60,7 @@ export function MediaLibraryPage() {
   useEffect(() => setLimit(PAGE), [filter, q]);
 
   if (settings && !canMedia) {
-    return <div className="p-6"><p>{t.admin.modeHelp}</p><button onClick={() => navigate('/settings')} className="mt-3 text-accent">‹ {t.detail.back}</button></div>;
+    return <div className="p-6"><h1 className="mb-2 text-2xl font-bold">{t.media.libraryTitle}</h1><p>{t.admin.modeHelp}</p><button onClick={() => navigate('/settings')} className="mt-3 min-h-12 text-lg text-accent">‹ {t.detail.back}</button></div>;
   }
   const openEx = live.find((e) => e.id === open);
 
@@ -71,12 +74,12 @@ export function MediaLibraryPage() {
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.media.search} aria-label={t.media.search} type="search"
             className="h-12 w-full rounded-xl border border-line bg-surface px-3 placeholder:text-muted" />
         </div>
-        <div className="mt-2 flex gap-2 overflow-x-auto px-3 pb-1">
+        <ScrollRow className="mt-1" inner="px-3" label={t.library.filters}>
           {FILTERS.map((f) => (
             <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f}
-              className={`min-h-10 shrink-0 rounded-full px-4 text-sm font-semibold ${filter === f ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{t.media.filters[f]}</button>
+              className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold ${filter === f ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{t.media.filters[f]}</button>
           ))}
-        </div>
+        </ScrollRow>
       </header>
 
       <div className="space-y-2 px-4 pt-2">
@@ -87,6 +90,7 @@ export function MediaLibraryPage() {
           onChange={(e) => { const files = [...(e.target.files ?? [])]; e.target.value = ''; if (files.length) setBulk(files); }} />
       </div>
 
+      {exercises && list.length === 0 && <EmptyState icon="search" title={q.trim() ? t.ui.empty.exercises(q.trim()) : t.ui.empty.exercisesFiltered} text={t.ui.empty.exercisesText} actions={[{ label: t.ui.empty.allExercises, onClick: () => { setQ(''); setFilter('all'); } }]} />}
       <ul className="mt-3 px-4">
         {list.slice(0, limit).map((e) => {
           const v = visuals?.get(e.id);
@@ -144,6 +148,7 @@ function KindEditor({ exercise, kind, visuals, hidden }: { exercise: Exercise; k
   const source = ref ? (ref.src.kind === 'builtin' ? t.media.builtin : t.media.uploaded) : hidden ? t.media.hidden : t.media.none;
   const hasBuiltin = !!BUILTIN_EXERCISE_MEDIA[exercise.id]?.[kind];
 
+  const [ask, setAsk] = useState(false);
   const confirm = async () => {
     if (!pending) return;
     setBusy(true);
@@ -182,13 +187,15 @@ function KindEditor({ exercise, kind, visuals, hidden }: { exercise: Exercise; k
           {ref && <div className="mt-2"><ExerciseVisual exercise={exercise} kind={kind} className="aspect-video w-full bg-white rounded-xl" /></div>}
           <div className="mt-2 flex gap-2">
             <button onClick={() => fileRef.current?.click()} className="min-h-12 flex-1 rounded-xl bg-surface font-semibold">{ref ? t.media.replace : t.media.upload(t.media.kindShort[kind])}</button>
-            {ref && <button onClick={() => exerciseMediaRepo.remove(exercise.id, kind)} className="min-h-12 flex-1 rounded-xl bg-surface font-semibold text-danger">{t.media.remove}</button>}
+            {ref && <button onClick={() => setAsk(true)} className="min-h-12 flex-1 rounded-xl bg-surface font-semibold text-danger">{t.media.remove}</button>}
             {!ref && hidden && hasBuiltin && <button onClick={() => exerciseMediaRepo.restoreBuiltin(exercise.id, kind)} className="min-h-12 flex-1 rounded-xl bg-surface font-semibold">{t.media.restore}</button>}
           </div>
         </>
       )}
       <input ref={fileRef} type="file" accept={MEDIA_ACCEPT[kind]} className="hidden"
         onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) setPending({ file: f, url: URL.createObjectURL(f) }); }} />
+      {ask && <ConfirmDialog title={t.ui.removeMediaTitle(t.media.kindShort[kind], exercise.name)} body={t.ui.removeMediaBody} confirmLabel={t.media.remove} onCancel={() => setAsk(false)}
+        onConfirm={async () => { setAsk(false); await exerciseMediaRepo.remove(exercise.id, kind); toast(t.ui.done.mediaRemoved); }} />}
       {msg && <p role="status" className="mt-2 text-sm">{msg}</p>}
     </section>
   );

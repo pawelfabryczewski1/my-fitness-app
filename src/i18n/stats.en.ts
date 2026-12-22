@@ -7,7 +7,7 @@ const and = (names: string[]) => names.join(' and ');
 
 export const statsEn = {
   title: 'Training stats',
-  empty: 'No workouts yet. Finish and save a workout, and your numbers show up here.',
+  emptyText: 'Finish and save a workout, and your numbers show up here.',
   toWorkouts: 'Choose a workout',
   rule: 'A workout counts when at least half of its sets were done. Training time includes workouts you stopped early.',
   // overview

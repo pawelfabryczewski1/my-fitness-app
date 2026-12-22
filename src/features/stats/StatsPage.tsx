@@ -1,3 +1,5 @@
+import { EmptyState } from '../../ui/EmptyState';
+import { ScrollRow } from '../../ui/ScrollRow';
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { isRestDay } from '../../domain/calendar/day';
@@ -72,8 +74,7 @@ export function StatsPage() {
     return (
       <div className="px-4 pt-6">
         <h1 className="sr-only">{t.stats.title}</h1>
-        <p className="text-muted">{t.stats.empty}</p>
-        <Link to="/workouts" className="mt-4 inline-flex min-h-12 items-center rounded-xl bg-accent px-5 font-semibold text-on-accent">{t.stats.toWorkouts}</Link>
+        <EmptyState icon="progress" title={t.ui.empty.history} text={t.stats.emptyText} actions={[{ label: t.stats.toWorkouts, to: '/workouts' }]} />
       </div>
     );
   }
@@ -95,10 +96,10 @@ export function StatsPage() {
       <p className="px-4 pt-2 text-sm text-muted">{t.stats.rule}</p>
 
       <div className="sticky top-0 z-10 mt-4 border-b border-line bg-bg py-2">
-        <div role="group" aria-label={t.stats.period} className="flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]">
+        <ScrollRow label={t.stats.period} className="">
           {KEYS.map((k) => <Chip key={k} active={period === k} onClick={() => setParams({ period: k }, { replace: true })}>{t.stats.periods[k]}</Chip>)}
           <Chip active={period === 'custom'} onClick={() => setCustom({})}>{t.stats.custom}</Chip>
-        </div>
+        </ScrollRow>
       </div>
       {period === 'custom' && (
         <div className="flex gap-2 px-4 pt-3 md:max-w-md">

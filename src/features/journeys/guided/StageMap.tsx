@@ -53,7 +53,7 @@ export function Conditions({ list, j }: { list: ConditionState[]; j: GuidedJourn
 }
 
 const TILE: Record<StepState['status'], string> = {
-  done: 'border-done bg-done/15 text-text',
+  done: 'border-done bg-done/10 text-text',
   next: 'border-accent bg-accent text-on-accent',
   open: 'border-line bg-surface-2 text-text',
   locked: 'border-line border-dashed bg-transparent text-muted',

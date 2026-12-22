@@ -7,6 +7,8 @@
   @media (max-height: 620px) { @slot; }
   html[data-turned] & { @slot; }
 }
+/* Tablets and computers: windows sit in the middle instead of at the bottom edge. */
+@custom-variant desk (@media (min-width: 768px) and (min-height: 600px));
 @custom-variant sideways {
   @media (max-height: 500px) and (min-width: 560px) { @slot; }
   html[data-turned] & { @slot; }
@@ -54,7 +56,6 @@ html[data-turned] body {
 }
 .exercise-in { animation: exercise-in .25s ease-out both; }
 @keyframes exercise-in { from { opacity: 0; transform: translateY(6px); } }
-@media (prefers-reduced-motion: reduce) { .exercise-in { animation: none; } }
 body {
   background: var(--color-bg);
   color: var(--color-text);
@@ -69,6 +70,16 @@ body {
 @utility px-safe { padding-inline: var(--safe-l) var(--safe-r); }
 /* Mirroring helper: single personal details (notes, test photos) are unreadable on the TV until touched. */
 [data-mirroring] [data-private]:not(:focus-within, :active) { filter: blur(9px); }
+/* Keyboard focus: the same clear ring everywhere, whatever a control's own styles say. Never after a tap. */
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.bg-accent:focus-visible, .bg-done:focus-visible, .bg-danger:focus-visible { outline-color: var(--color-text); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-width: 2px; outline-offset: 0; }
+/* Containers that take the focus only so that reading starts there. */
+[tabindex="-1"]:focus-visible { outline: none; }
+/* Less motion: nothing slides, fades or scrolls by itself. Moving exercise pictures have their own switch. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
 .pb-safe { padding-bottom: max(var(--safe-b), 8px); }
 @layer base {
   input, button, textarea { font: inherit; }

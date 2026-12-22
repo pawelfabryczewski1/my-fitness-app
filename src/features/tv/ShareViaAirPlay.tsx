@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useDialog } from '../../ui/useDialog';
 import { t } from '../../i18n/en';
 import { MirrorScene } from './MirrorScene';
 import { MirroringSwitch } from './Mirroring';
@@ -12,15 +13,11 @@ export function ShareViaAirPlay({ onClose, at }: { onClose: () => void; at?: 'di
   const [step, setStep] = useState<number>();
   const disconnect = useRef<HTMLElement>(null);
   useEffect(() => { if (at === 'disconnect') disconnect.current?.scrollIntoView({ block: 'start' }); }, [at]);
-  useEffect(() => {
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [onClose]);
+  const dialog = useDialog(onClose);
   const steps = t.tv.steps;
   const last = step === steps.length - 1;
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end bg-scrim/60 min-[600px]:justify-center min-[600px]:p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label={t.tv.shareTitle}>
+    <div ref={dialog} tabIndex={-1} className="fixed inset-0 z-50 flex flex-col justify-end bg-scrim/60 min-[600px]:justify-center min-[600px]:p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label={t.tv.shareTitle}>
       <div className="pb-safe mx-auto flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-surface min-[600px]:max-h-full min-[600px]:rounded-3xl sideways:max-w-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex shrink-0 items-center justify-between gap-2 py-2 pr-2 pl-5">
           <h2 className="font-display text-2xl">{t.tv.shareTitle}</h2>

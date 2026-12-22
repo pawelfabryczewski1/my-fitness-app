@@ -37,7 +37,7 @@ export function CalendarPrefs({ settings }: { settings: Settings }) {
       </label>
       <div className={row}>
         <div className="text-[17px]">{t.calendar.restWeekly}</div>
-        <div className="mt-2 grid grid-cols-7 gap-1">
+        <div className="mt-2 grid grid-cols-7 gap-1 max-[374px]:grid-cols-4">
           {t.calendar.weekdaysShort.map((d, i) => {
             const on = !!cal.restWeekdays?.includes(i);
             return <button key={d} onClick={() => set({ restWeekdays: on ? cal.restWeekdays!.filter((x) => x !== i) : [...(cal.restWeekdays ?? []), i].sort() })} aria-pressed={on}
@@ -56,7 +56,7 @@ export function CalendarPrefs({ settings }: { settings: Settings }) {
         </div>
       </div>
       <div className={row}>
-        <label className="flex items-center justify-between gap-3">
+        <label className="flex min-h-12 items-center justify-between gap-3">
           <span className="text-[17px]">{t.calendar.quietHours}</span>
           <input type="checkbox" checked={!!cal.quietHours} onChange={(e) => set({ quietHours: e.target.checked ? { start: '22:00', end: '07:00' } : undefined })} className="size-7 accent-[var(--color-accent)]" />
         </label>
@@ -137,7 +137,7 @@ export function PhoneSync({ settings }: { settings: Settings }) {
         <a href={outlookAddUrl(s.secret)} target="_blank" rel="noreferrer" className={btn}>{t.calendar.addOutlook}</a>
       </div>
       <details className="mt-3 rounded-xl bg-surface-2 p-3">
-        <summary className="min-h-8 font-semibold">{t.calendar.howTo}</summary>
+        <summary className="flex min-h-11 items-center font-semibold">{t.calendar.howTo}</summary>
         <ol className="mt-2 list-decimal space-y-2 pl-5 text-[15px]">{t.calendar.howToSteps.map((x) => <li key={x}>{x}</li>)}</ol>
       </details>
       <p className="mt-3 text-sm text-muted">

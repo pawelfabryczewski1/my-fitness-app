@@ -1,4 +1,5 @@
 // Self-service: My profile, Security (password, two-step verification, sessions), Preferences, Privacy.
+import { ScrollRow } from '../../ui/ScrollRow';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getClient, rpc } from '../../access/client';
@@ -18,17 +19,17 @@ export function AccountPage() {
   const navigate = useNavigate();
   const [tab, setTab] = useState<Tab>('profile');
   if (gate !== 'ready' || !me) {
-    return <div className="p-6"><p>{ta.guestBanner}</p><Button className="mt-3" onClick={() => navigate('/settings')}>{ta.back}</Button></div>;
+    return <div className="p-6"><h1 className="mb-2 text-2xl font-bold">{ta.account}</h1><p>{ta.guestBanner}</p><Button className="mt-3" onClick={() => navigate('/settings')}>{ta.back}</Button></div>;
   }
   return (
     <div className="h-full overflow-y-auto pb-10">
       <PageHeader title={ta.account} subtitle={ta.accountHelp(me.profile.email)} />
-      <div role="tablist" className="flex gap-2 overflow-x-auto px-4 pb-2">
+      <ScrollRow role="tablist" label={ta.account} className="pb-1">
         {(Object.keys(ta.tabs) as Tab[]).map((k) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-            className={`min-h-10 shrink-0 rounded-full px-4 text-sm font-semibold ${tab === k ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{ta.tabs[k]}</button>
+            className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold ${tab === k ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{ta.tabs[k]}</button>
         ))}
-      </div>
+      </ScrollRow>
       <div className="mx-auto max-w-2xl px-4">
         {tab === 'profile' && <ProfileTab />}
         {tab === 'security' && <SecurityTab />}

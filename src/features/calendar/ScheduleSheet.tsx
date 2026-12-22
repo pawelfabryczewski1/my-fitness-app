@@ -1,3 +1,4 @@
+import { toast } from '../../state/toastStore';
 import { useEffect, useMemo, useState } from 'react';
 import { scheduleRepo, workoutMinutes } from '../../data/scheduleRepo';
 import { isMarkedRest, isRestDay } from '../../domain/calendar/day';
@@ -113,6 +114,8 @@ function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeo
       await scheduleRepo.add(recurrence ? newSeries(input, recurrence, Date.now(), (d) => isMarkedRest(d, data.cal)) : [newEntry(input)]);
     }
     setSaving(false);
+    const name = data.circuits.get(workoutId)?.name ?? '';
+    toast(edit ? t.ui.done.entrySaved(name) : dates.length > 1 ? t.ui.done.scheduledMany(name, dates.length) : t.ui.done.scheduled(name, fmtDay(date)));
     onClose();
   };
 
@@ -171,7 +174,7 @@ function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeo
               ))}
             </div>
             {repeat === 'weekdays' && (
-              <div className="mt-2 grid grid-cols-7 gap-1">
+              <div className="mt-2 grid grid-cols-7 gap-1 max-[374px]:grid-cols-4">
                 {t.calendar.weekdaysShort.map((d, i) => (
                   <button key={d} type="button" onClick={() => setWeekdays((w) => toggle(w, i))} aria-pressed={weekdays.includes(i)}
                     className={`min-h-11 rounded-lg text-sm font-semibold ${weekdays.includes(i) ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{d}</button>

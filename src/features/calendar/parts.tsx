@@ -15,10 +15,10 @@ export const STATUS_SIGN: Record<ShownStatus | 'rest', string> = { planned: '○
 
 const STATUS_CLASS: Record<ShownStatus, string> = {
   planned: 'bg-surface-2 text-text',
-  completed: 'bg-done/20 text-done',
-  unplanned: 'bg-done/20 text-done',
+  completed: 'bg-done/10 text-done',
+  unplanned: 'bg-done/10 text-done',
   skipped: 'bg-surface-2 text-muted line-through',
-  missed: 'bg-ready/20 text-ready',
+  missed: 'bg-ready/10 text-ready',
   partial: 'bg-surface-2 text-muted',
 };
 

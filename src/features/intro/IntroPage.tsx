@@ -70,7 +70,7 @@ function BackgroundVideo({ onPlaying }: { onPlaying: (on: boolean) => void }) {
 
 function Icon({ children }: { children: ReactNode }) {
   return (
-    <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+    <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent">
       <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{children}</svg>
     </span>
   );

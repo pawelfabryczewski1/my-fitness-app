@@ -34,7 +34,7 @@ export function BigScreen({ circuit, timeline, state, now, exMap, actions, video
           <span className="min-w-0 truncate text-muted">{v.progressText}</span>
           <span className="shrink-0 text-muted tabular-nums">{v.timeText}</span>
         </div>
-        <div className="mt-1.5 h-[max(6px,1.500vmin)] overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v.done * 100)}>
+        <div className="mt-1.5 h-[max(6px,1.500vmin)] overflow-hidden rounded-full bg-line" role="progressbar" aria-label={t.nav.progress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v.done * 100)}>
           <div className="h-full rounded-full" style={{ width: `${v.done * 100}%`, background: color }} />
         </div>
       </div>

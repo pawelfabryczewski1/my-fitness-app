@@ -32,6 +32,8 @@ export function checkTheme(t: ThemeTokens): ContrastCheck[] {
   pairs.push(['button text on accent', t.onAccent, t.accent], ['button text on done', t.onDone, t.done], ['button text on danger', t.onDanger, t.danger]);
   const tint = restTint(t);
   pairs.push(['rest timer on rest background', t.rest, tint], ['text on rest background', t.text, tint], ['muted on rest background', t.muted, tint]);
+  // Labels in a colour on a light wash of the same colour (bg-done/10 and the like).
+  for (const k of ['accent', 'rest', 'ready', 'done', 'danger'] as const) for (const [name, bg] of [['bg', t.bg], ['surface', t.surface]] as const) pairs.push([`${k} on its own tint on ${name}`, t[k], mix(t[k], bg, 0.1)]);
   return pairs.map(([label, fg, bg]) => { const ratio = contrast(fg, bg); return { label, fg, bg, ratio, ok: ratio >= AA }; });
 }
 export const minContrast = (t: ThemeTokens) => Math.min(...checkTheme(t).map((c) => c.ratio));

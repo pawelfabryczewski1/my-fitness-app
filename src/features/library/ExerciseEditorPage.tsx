@@ -1,5 +1,5 @@
 import { categoryValue } from '../../domain/categories';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
 import { EXERCISE_RIG } from '../../animation/rig/exerciseClips';
@@ -9,6 +9,7 @@ import { exercisesRepo } from '../../data/repositories';
 import { MAX_UPLOAD_BYTES, blankExercise, lines, rigAnimationId, uploadKind, uploadedAssetId, validateExercise, withRig } from '../../domain/exercise/custom';
 import type { AssetLicense, Difficulty, Exercise, MuscleKey } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
+import { toast } from '../../state/toastStore';
 import { t } from '../../i18n/en';
 import { syncFromLegacy } from '../../domain/explainer/explainer';
 
@@ -17,9 +18,11 @@ const LICENSES: AssetLicense['type'][] = ['own-upload', 'CC0', 'CC-BY', 'CC-BY-S
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
 function Field({ label, children, help }: { label: string; children: React.ReactNode; help?: string }) {
+  // Names the controls inside, which have no label of their own.
+  const id = useId();
   return (
-    <section className="mt-6">
-      <h2 className="mb-2 text-[15px] font-semibold uppercase tracking-wide text-muted">{label}</h2>
+    <section className="mt-6" role="group" aria-labelledby={id}>
+      <h2 id={id} className="mb-2 text-[15px] font-semibold uppercase tracking-wide text-muted">{label}</h2>
       {help && <p className="-mt-1 mb-2 text-sm text-muted">{help}</p>}
       {children}
     </section>
@@ -44,6 +47,7 @@ export function ExerciseEditorPage() {
   const [errors, setErrors] = useState<string[]>([]);
   const [fileError, setFileError] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
+  const page = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!id) return;
@@ -91,16 +95,17 @@ export function ExerciseEditorPage() {
     next = { ...next, explainer: syncFromLegacy(next) };
     const errs = validateExercise(next);
     setErrors(errs);
-    if (errs.length) { window.scrollTo({ top: 0 }); return; }
+    if (errs.length) { page.current?.scrollTo({ top: 0 }); return; }
     if (removeUpload) next = await exercisesRepo.detachMedia(next);
     if (pending) next = await exercisesRepo.attachMedia(next, pending.blob, license);
     else if (uploadedAssetId(next)) await db.media.update(uploadedAssetId(next)!, { license, updatedAt: Date.now() });
     await exercisesRepo.saveCustom(next);
+    toast(t.ui.done.exerciseSaved(next.name));
     navigate(`/library/${next.id}`, { replace: true });
   };
 
   return (
-    <div className="h-full overflow-y-auto pb-28">
+    <div ref={page} className="h-full overflow-y-auto pb-28">
       <header className="pt-safe sticky top-0 z-10 flex items-center justify-between border-b border-line bg-bg/95 px-2 pb-2 backdrop-blur">
         <button onClick={() => navigate(-1)} className="min-h-12 px-3 text-lg text-muted">{t.editor.cancel}</button>
         <h1 className="text-lg font-bold">{id ? t.editor.editTitle : t.editor.newTitle}</h1>
@@ -115,10 +120,10 @@ export function ExerciseEditorPage() {
         )}
 
         <Field label={t.editor.name}>
-          <input className={input} value={ex.name} onChange={(e) => set({ name: e.target.value })} placeholder={t.editor.namePlaceholder} />
+          <input aria-label={t.editor.name} className={input} value={ex.name} onChange={(e) => set({ name: e.target.value })} placeholder={t.editor.namePlaceholder} />
         </Field>
         <Field label={t.editor.aliases}>
-          <input className={input} value={text.aliases} onChange={(e) => setText({ ...text, aliases: e.target.value })} />
+          <input aria-label={t.editor.aliases} className={input} value={text.aliases} onChange={(e) => setText({ ...text, aliases: e.target.value })} />
         </Field>
 
         <Field label={t.editor.media} help={t.editor.mediaHelp}>
@@ -145,8 +150,8 @@ export function ExerciseEditorPage() {
                 </label>
                 {license.type !== 'own-upload' && (
                   <>
-                    <input className={input} placeholder={t.editor.author} value={license.author ?? ''} onChange={(e) => setLicense({ ...license, author: e.target.value })} />
-                    <input className={input} placeholder={t.editor.sourceUrl} value={license.sourceUrl ?? ''} onChange={(e) => setLicense({ ...license, sourceUrl: e.target.value })} inputMode="url" />
+                    <input aria-label={t.editor.author} className={input} placeholder={t.editor.author} value={license.author ?? ''} onChange={(e) => setLicense({ ...license, author: e.target.value })} />
+                    <input aria-label={t.editor.sourceUrl} className={input} placeholder={t.editor.sourceUrl} value={license.sourceUrl ?? ''} onChange={(e) => setLicense({ ...license, sourceUrl: e.target.value })} inputMode="url" />
                   </>
                 )}
               </div>
@@ -155,13 +160,13 @@ export function ExerciseEditorPage() {
         </Field>
 
         <Field label={t.editor.animation} help={t.editor.animationHelp}>
-          <select className={input} value={rigAnimationId(ex) ?? ''} onChange={(e) => setEx(withRig(ex, e.target.value || undefined))}>
+          <select aria-label={t.editor.animation} className={input} value={rigAnimationId(ex) ?? ''} onChange={(e) => setEx(withRig(ex, e.target.value || undefined))}>
             <option value="">{t.editor.noAnimation}</option>
             {rigChoices.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
           </select>
         </Field>
 
-        <p className="mt-6 text-sm text-muted">{t.editor.listsHint} <Link to="/settings" className="text-accent">{t.tabs.settings}</Link></p>
+        <p className="mt-6 text-sm text-muted">{t.editor.listsHint} <Link to="/settings" className="inline-flex min-h-11 items-center px-1 font-semibold text-accent">{t.tabs.settings}</Link></p>
         <Field label={t.editor.bodyRegion}>
           <div className="flex flex-wrap gap-2">{regions.map((c) => <Chip key={c.key} active={ex.categoryKeys.includes(c.key)} onClick={() => set({ categoryKeys: toggle(ex.categoryKeys, c.key) })}>{c.label}</Chip>)}</div>
         </Field>
@@ -178,10 +183,10 @@ export function ExerciseEditorPage() {
           <div className="flex flex-wrap gap-2">{(equipment ?? []).map((e) => <Chip key={e.key} active={ex.equipmentKeys.includes(e.key)} onClick={() => set({ equipmentKeys: toggle(ex.equipmentKeys, e.key) })}>{e.label}</Chip>)}</div>
         </Field>
         <Field label={t.editor.difficulty}>
-          <div className="flex gap-2">{(['beginner', 'intermediate', 'advanced'] as Difficulty[]).map((d) => <Chip key={d} active={ex.difficulty === d} onClick={() => set({ difficulty: d })}>{t.difficulty[d]}</Chip>)}</div>
+          <div className="flex flex-wrap gap-2">{(['beginner', 'intermediate', 'advanced'] as Difficulty[]).map((d) => <Chip key={d} active={ex.difficulty === d} onClick={() => set({ difficulty: d })}>{t.difficulty[d]}</Chip>)}</div>
         </Field>
         <Field label={t.editor.defaultDose}>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Chip active={ex.defaultMode === 'time'} onClick={() => set({ defaultMode: 'time' })}>{t.editor.time}</Chip>
             <Chip active={ex.defaultMode === 'reps'} onClick={() => set({ defaultMode: 'reps' })}>{t.editor.reps}</Chip>
             <input
@@ -198,13 +203,13 @@ export function ExerciseEditorPage() {
           </label>
         </Field>
         <Field label={t.editor.instructions}>
-          <textarea rows={4} className={area} value={text.instructions} onChange={(e) => setText({ ...text, instructions: e.target.value })} />
+          <textarea rows={4} aria-label={t.editor.instructions} className={area} value={text.instructions} onChange={(e) => setText({ ...text, instructions: e.target.value })} />
         </Field>
         <Field label={t.editor.cues}>
-          <textarea rows={3} className={area} value={text.cues} onChange={(e) => setText({ ...text, cues: e.target.value })} />
+          <textarea rows={3} aria-label={t.editor.cues} className={area} value={text.cues} onChange={(e) => setText({ ...text, cues: e.target.value })} />
         </Field>
         <Field label={t.editor.mistakes}>
-          <textarea rows={3} className={area} value={text.mistakes} onChange={(e) => setText({ ...text, mistakes: e.target.value })} />
+          <textarea rows={3} aria-label={t.editor.mistakes} className={area} value={text.mistakes} onChange={(e) => setText({ ...text, mistakes: e.target.value })} />
         </Field>
         <button onClick={save} className="mt-8 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.editor.save}</button>
       </div>

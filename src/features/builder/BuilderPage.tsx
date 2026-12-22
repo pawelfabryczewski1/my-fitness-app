@@ -10,8 +10,10 @@ import { AddToWorkoutSheet } from '../workouts/AddToWorkoutSheet';
 import { summarizeCircuit } from '../../domain/summary/summary';
 import type { Block, BlockKind, Circuit, Exercise } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
-import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
+import { AlertBox, ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
 import { Stepper, secs } from '../../ui/Stepper';
+import { EmptyState } from '../../ui/EmptyState';
+import { toast } from '../../state/toastStore';
 import { BlockCard } from './BlockCard';
 import { ExercisePicker } from './ExercisePicker';
 import { SummaryBar } from './SummaryBar';
@@ -34,12 +36,13 @@ export function BuilderPage() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [tagInput, setTagInput] = useState('');
   const [leaveDraft, setLeaveDraft] = useState(false);
-  const [justSaved, setJustSaved] = useState(false);
   const [selectMode, setSelectMode] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
   const [multiSheet, setMultiSheet] = useState<'move' | 'copy' | 'remove' | null>(null);
   const saveTimer = useRef<number | undefined>(undefined);
   const pending = useRef<Circuit | null>(null);
+  /** Something was changed since the page opened, so leaving says it is saved. */
+  const changed = useRef(false);
 
   // Load once; after that the page owns the draft and autosaves it.
   useEffect(() => {
@@ -59,6 +62,7 @@ export function BuilderPage() {
       if (!prev) return prev;
       const next = fn(prev);
       pending.current = next;
+      changed.current = true;
       window.clearTimeout(saveTimer.current);
       saveTimer.current = window.setTimeout(flush, 400);
       return next;
@@ -72,14 +76,15 @@ export function BuilderPage() {
     pending.current = null;
     await circuitsRepo.save(next);
     setCircuit(next);
-    setJustSaved(true);
+    changed.current = false;
+    toast(t.ui.done.workoutCreated(next.name));
   };
 
   const eqByKey = useMemo(() => new Map((equipment ?? []).map((e) => [e.key, e])), [equipment]);
   const summary = useMemo(() => (circuit && exMap ? summarizeCircuit(circuit, (x) => exMap.get(x)) : null), [circuit, exMap]);
 
   if (circuit === undefined || !exMap) return <div className="p-6 text-muted">Loading…</div>;
-  if (circuit === null) return <div className="pt-safe p-6">Workout not found.</div>;
+  if (circuit === null) return <div className="pt-safe"><EmptyState page icon="train" title={t.ui.notFound} text={t.ui.notFoundText} actions={[{ label: t.ui.empty.showAll, to: '/workouts' }]} /></div>;
 
   const estimated = estimateLevel(circuit, exMap);
   const setBlock = (b: Block) => update((c) => ({ ...c, blocks: c.blocks.map((x) => (x.id === b.id ? b : x)) }));
@@ -107,7 +112,8 @@ export function BuilderPage() {
     <LastPerformanceContext.Provider value={lastPerf}>
     <div className="flex h-full flex-col">
       <header className="pt-safe flex items-center gap-1 border-b border-line bg-bg px-2 pb-2">
-        <button onClick={() => { if (circuit.isDraft) setLeaveDraft(true); else { flush(); navigate(home.to); } }} className="min-h-12 shrink-0 px-2 text-lg text-accent">‹ {home.label}</button>
+        <button onClick={() => { if (circuit.isDraft) setLeaveDraft(true); else { flush(); if (changed.current) toast(t.ui.done.workoutUpdated(circuit.name.trim() || t.builder.untitled)); navigate(home.to); } }} className="min-h-12 shrink-0 px-2 text-lg text-accent">‹ {home.label}</button>
+        <h1 className="sr-only">{circuit.name || t.builder.untitled}</h1>
         <input value={circuit.name} onChange={(e) => update((c) => ({ ...c, name: e.target.value }))} placeholder={t.builder.namePlaceholder}
           aria-label={t.builder.namePlaceholder} className="h-12 min-w-0 flex-1 rounded-xl bg-transparent px-2 text-xl font-bold outline-none focus:bg-surface" />
         {selectMode ? (
@@ -124,7 +130,7 @@ export function BuilderPage() {
       <div className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
         {circuit.description && (
           <details className="rounded-3xl bg-surface p-3 text-[15px]">
-            <summary className="min-h-8 cursor-pointer font-semibold">{t.builder.aboutWorkout}</summary>
+            <summary className="flex min-h-11 cursor-pointer items-center font-semibold">{t.builder.aboutWorkout}</summary>
             <p className="mt-2 whitespace-pre-line">{circuit.description}</p>
           </details>
         )}
@@ -151,7 +157,7 @@ export function BuilderPage() {
           <div key={b.id}>
             {i > 0 && (
               <div className="mb-4 flex justify-center">
-                <span className="rounded-full bg-rest/15 px-4 py-2 text-sm font-semibold text-rest">Rest {secs(circuit.restBetweenBlocksSec)}</span>
+                <span className="rounded-full bg-rest/10 px-4 py-2 text-sm font-semibold text-rest">Rest {secs(circuit.restBetweenBlocksSec)}</span>
               </div>
             )}
             <BlockCard
@@ -204,7 +210,6 @@ export function BuilderPage() {
           <button onClick={save} className="min-h-16 w-full rounded-3xl bg-accent text-2xl font-black text-on-accent">✓ {t.builder.save}</button>
         ) : (
           <>
-            {justSaved && <p className="text-center font-semibold text-done" role="status">✓ {t.builder.saved}</p>}
             <button onClick={() => { flush(); navigate(`/circuits/${circuit.id}/play`); }} disabled={!summary?.exerciseCount}
               className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-on-done disabled:opacity-40">▶ {t.player.start}</button>
             <p className="text-center text-sm text-muted">{t.builder.autosaved}</p>
@@ -247,10 +252,10 @@ export function BuilderPage() {
 
       {menu && (
         <Sheet title={circuit.name || t.builder.actions} onClose={() => setMenu(false)}>
-          <SheetButton onClick={() => { update((c) => ({ ...c, isFavorite: !c.isFavorite })); setMenu(false); }}>
+          <SheetButton onClick={() => { update((c) => ({ ...c, isFavorite: !c.isFavorite })); setMenu(false); toast(circuit.isFavorite ? t.ui.done.unfavorite(circuit.name) : t.ui.done.favorite(circuit.name)); }}>
             {circuit.isFavorite ? `☆ ${t.builder.unfavorite}` : `★ ${t.builder.favorite}`}
           </SheetButton>
-          <SheetButton onClick={async () => { flush(); const copy = await circuitsRepo.duplicate(circuit.id); setMenu(false); if (copy) { navigate(`/circuits/${copy.id}`, { replace: true }); setCircuit(copy); } }}>
+          <SheetButton onClick={async () => { flush(); const copy = await circuitsRepo.duplicate(circuit.id); setMenu(false); if (copy) { navigate(`/circuits/${copy.id}`, { replace: true }); setCircuit(copy); toast(t.workouts.duplicated(copy.name)); } }}>
             ⧉ {t.builder.duplicate}
           </SheetButton>
           {!circuit.isDraft && (
@@ -268,23 +273,19 @@ export function BuilderPage() {
       )}
 
       {leaveDraft && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-scrim/70 px-6" role="alertdialog" aria-modal="true" aria-label={t.builder.leaveTitle}>
-          <div className="w-full max-w-sm rounded-3xl bg-surface p-5">
-            <h2 className="text-xl font-bold">{t.builder.leaveTitle}</h2>
-            <p className="mt-2 text-muted">{t.builder.leaveBody}</p>
+        <AlertBox title={t.builder.leaveTitle} body={t.builder.leaveBody} onCancel={() => setLeaveDraft(false)}>
             <div className="mt-5 grid gap-3">
               <button onClick={async () => { await save(); navigate(home.to); }} className="min-h-14 rounded-2xl bg-accent font-bold text-on-accent">{t.builder.save}</button>
-              <button onClick={async () => { pending.current = null; window.clearTimeout(saveTimer.current); await db.circuits.delete(circuit.id); navigate(home.to, { replace: true }); }}
+              <button onClick={async () => { pending.current = null; window.clearTimeout(saveTimer.current); await db.circuits.delete(circuit.id); toast(t.ui.done.draftDiscarded); navigate(home.to, { replace: true }); }}
                 className="min-h-14 rounded-2xl bg-surface-2 font-semibold text-danger">{t.builder.discard}</button>
               <button onClick={() => setLeaveDraft(false)} className="min-h-12 rounded-2xl font-semibold text-muted">{t.builder.keepEditing}</button>
             </div>
-          </div>
-        </div>
+        </AlertBox>
       )}
       {confirmDelete && (
         <ConfirmDialog title={t.builder.deleteConfirm} body={t.builder.deleteBody} confirmLabel={t.builder.remove}
           onCancel={() => setConfirmDelete(false)}
-          onConfirm={async () => { pending.current = null; await circuitsRepo.remove(circuit.id); navigate(home.to, { replace: true }); }} />
+          onConfirm={async () => { pending.current = null; window.clearTimeout(saveTimer.current); await circuitsRepo.remove(circuit.id); toast(t.ui.done.workoutDeleted(circuit.name || t.builder.untitled), { action: { label: t.ui.undo, run: () => circuitsRepo.restore(circuit.id) } }); navigate(home.to, { replace: true }); }} />
       )}
     </div>
     </LastPerformanceContext.Provider>

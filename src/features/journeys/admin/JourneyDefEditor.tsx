@@ -98,7 +98,7 @@ export function JourneyDefEditor() {
   const back = () => navigate('/admin/journeys', { replace: true });
   const save = async (publication: JourneyDefinition['publication']) => {
     // A live journey must never become impossible to finish.
-    if (publication === 'published' && issues.length) { setTried(true); toast(a.cantPublish); return; }
+    if (publication === 'published' && issues.length) { setTried(true); toast(a.cantPublish, { tone: 'error' }); return; }
     await definitionsRepo.save({ ...d, publication, name: d.name.trim() || t.journeys.untitled, description: d.description.trim(), outcomes: d.outcomes.map((x) => x.trim()).filter(Boolean) });
     toast(a.saved);
     back();
@@ -109,7 +109,7 @@ export function JourneyDefEditor() {
       const asset = newMediaAsset(m.blob, { type: 'own-upload' });
       await db.media.add(asset);
       set({ cover: { assetId: asset.id } });
-    } catch { toast(a.coverFailed); }
+    } catch { toast(a.coverFailed, { tone: 'error' }); }
   };
   const issueText = (p: (typeof issues)[number]) => a.problems[p.kind]('name' in p ? p.name : 'n' in p ? String(p.n) : '');
 

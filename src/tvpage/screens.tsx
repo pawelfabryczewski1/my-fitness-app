@@ -86,7 +86,7 @@ function Progress({ scene, now, children }: { scene: TvScene; now?: number; chil
         {children}
         <span>{w.remaining(Math.round(p.left / 60000))}</span>
       </div>
-      <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p.done * 100)}><div style={{ width: `${p.done * 100}%` }} /></div>
+      <div className="bar" role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p.done * 100)}><div style={{ width: `${p.done * 100}%` }} /></div>
     </footer>
   );
 }

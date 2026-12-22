@@ -41,7 +41,7 @@ export function SectionBar({ pillar }: { pillar: Pillar }) {
         <nav aria-label={pillar.label} className={`flex min-w-0 flex-1 ${tight ? 'justify-between min-[430px]:justify-start min-[430px]:gap-5' : 'gap-3 min-[360px]:gap-5'}`}>
           {pillar.sections.map((s) => (
             <NavLink key={s.to} to={s.to}
-              className={({ isActive }) => `flex min-h-12 items-center border-b-[3px] font-bold ${tight ? 'text-[13px] min-[360px]:text-base min-[480px]:text-lg' : 'text-base min-[360px]:text-lg'} ${isActive ? 'border-accent text-text' : 'border-transparent text-muted'}`}>
+              className={({ isActive }) => `flex min-h-12 min-w-11 items-center justify-center border-b-[3px] font-bold ${tight ? 'text-[14px] min-[360px]:text-base min-[480px]:text-lg' : 'text-base min-[360px]:text-lg'} ${isActive ? 'border-accent text-text' : 'border-transparent text-muted'}`}>
               {s.label}
             </NavLink>
           ))}
