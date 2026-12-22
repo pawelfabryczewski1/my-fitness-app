@@ -3,8 +3,14 @@
 /* Phones and screens with room for more than the essentials. */
 @custom-variant tall (@media (min-height: 800px));
 /* Small phones, and phones held sideways. */
-@custom-variant short (@media (max-height: 620px));
-@custom-variant sideways (@media (max-height: 500px) and (min-width: 560px));
+@custom-variant short {
+  @media (max-height: 620px) { @slot; }
+  html[data-turned] & { @slot; }
+}
+@custom-variant sideways {
+  @media (max-height: 500px) and (min-width: 560px) { @slot; }
+  html[data-turned] & { @slot; }
+}
 
 @theme {
   --color-bg: #0b0d10;
@@ -28,6 +34,27 @@
 }
 
 html, body, #root { height: 100%; }
+/* The page's own height and safe areas. They change places when the page is turned. */
+:root {
+  --page-h: 100dvh;
+  --safe-t: env(safe-area-inset-top); --safe-r: env(safe-area-inset-right);
+  --safe-b: env(safe-area-inset-bottom); --safe-l: env(safe-area-inset-left);
+}
+/* Landscape workout on a phone whose screen stays upright (src/features/player/landscape.ts):
+   the whole page is turned, so menus and dialogs turn with it. */
+html[data-turned] {
+  --page-h: 100dvw;
+  --safe-t: env(safe-area-inset-right); --safe-r: env(safe-area-inset-bottom);
+  --safe-b: env(safe-area-inset-left); --safe-l: env(safe-area-inset-top);
+  overflow: hidden;
+}
+html[data-turned] body {
+  position: fixed; top: 0; left: 0; width: 100dvh; height: 100dvw;
+  transform-origin: 0 0; transform: translateX(100dvw) rotate(90deg);
+}
+.exercise-in { animation: exercise-in .25s ease-out both; }
+@keyframes exercise-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .exercise-in { animation: none; } }
 body {
   background: var(--color-bg);
   color: var(--color-text);
@@ -36,13 +63,13 @@ body {
   overscroll-behavior: none;
 }
 /* iPhone safe areas (notch, home indicator) */
-.pt-safe { padding-top: max(env(safe-area-inset-top), 12px); }
+.pt-safe { padding-top: max(var(--safe-t), 12px); }
 /* Something above already cleared the notch (section bar, offline note); full-screen dialogs still clear it themselves. */
 .safe-done .pt-safe:not([role="dialog"] .pt-safe) { padding-top: 6px; }
-@utility px-safe { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+@utility px-safe { padding-inline: var(--safe-l) var(--safe-r); }
 /* Mirroring helper: single personal details (notes, test photos) are unreadable on the TV until touched. */
 [data-mirroring] [data-private]:not(:focus-within, :active) { filter: blur(9px); }
-.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 8px); }
+.pb-safe { padding-bottom: max(var(--safe-b), 8px); }
 @layer base {
   input, button, textarea { font: inherit; }
 }

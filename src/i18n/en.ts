@@ -3,6 +3,7 @@ import { calendarEn } from './calendar.en';
 import { coachEn } from './coach.en';
 import { mediaEn } from './media.en';
 import { tvEn } from './tv.en';
+import { landscapeEn } from './landscape.en';
 import { tvLinkEn } from './tvLink.en';
 import { statsEn } from './stats.en';
 import { guidedEn } from './guided.en';
@@ -40,6 +41,7 @@ export const en = {
   media: mediaEn,
   tv: tvEn,
   tvLink: tvLinkEn,
+  landscape: landscapeEn,
   stats: statsEn,
   guided: guidedEn,
   access: accessEn,

@@ -58,6 +58,8 @@ export function phaseView(circuit: Circuit, timeline: Timeline, state: PlayerSta
     rem: remainingMs(timeline, state, now),
     len: phaseLengthMs(p, state),
     reps: p.kind === 'work' && p.durationMs === null,
+    /** Which exercise of the plan this is; an AMRAP is all of them at once. */
+    exercise: shown?.exerciseIndex !== undefined && shown.style !== 'amrap' ? { n: exerciseNumber(circuit, shown), of: exerciseTotal } : undefined,
     showLog: !!lastWork && !!lastResult && lastResult.status === 'completed' && lastWork.style === 'reps',
     done: progress(timeline, state, now),
     timeText: t.player.timeOf(seconds(activeMs(state, now)), seconds(timelineSec(timeline) * 1000)),

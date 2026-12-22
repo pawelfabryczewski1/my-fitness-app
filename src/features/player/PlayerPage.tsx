@@ -22,6 +22,8 @@ import { MediaChoice } from '../media/MediaChoice';
 import type { VisualKind } from '../../domain/media/exerciseMedia';
 import { shownPhase } from '../../domain/clock/shownPhase';
 import { FinishScreen } from './FinishScreen';
+import { LandscapeScreen } from './LandscapeScreen';
+import { enterLandscape, leaveLandscape, useLandscapeMode } from './landscape';
 import { PlayerScreen } from './PlayerScreen';
 import { PreStart } from './PreStart';
 import { BigScreen } from '../tv/BigScreen';
@@ -30,7 +32,8 @@ import { useTv } from '../../tv/airplay';
 import { useTvLink } from '../../tv/link/phone';
 import { TvController } from '../tv/TvController';
 import { TvLinkFeed } from '../tv/TvLinkFeed';
-import { TvScreenSheet } from '../tv/TvScreenSheet';
+import { Switch, TvScreenSheet } from '../tv/TvScreenSheet';
+import { settingsRepo } from '../../data/repositories';
 import { CueToggles, DEFAULT_TRANSITION_SEC } from './CueToggles';
 import { canResume, clearSaved, readSaved, resumeState, writeSaved, writeSeen } from './savedWorkout';
 import { t } from '../../i18n/en';
@@ -89,6 +92,8 @@ export function PlayerPage() {
   useWakeLock(playing);
   const bigScreen = useTv((s) => s.bigScreen);
   const tvLink = useTvLink();
+  const remote = tvLink.status === 'on' && !tvLink.plain;
+  const landscape = useLandscapeMode(playing && !remote, settings?.autoLandscape !== false);
   /** The phone goes quiet only while the TV really plays the beeps. */
   const cues = useMemo(() => (settings && settings.tvDisplay?.audio === 'tv' && tvLink.status === 'on' && tvLink.tvSound ? { ...settings, sound: false } : settings), [settings, tvLink.status, tvLink.tvSound]);
   useEffect(() => { if (!playing) useTv.setState({ bigScreen: false }); return () => useTv.setState({ bigScreen: false }); }, [playing]);
@@ -283,13 +288,13 @@ export function PlayerPage() {
   }
 
   const shownId = shownPhase(timeline, state.phaseIndex).exerciseId;
-  const Screen = bigScreen ? BigScreen : tvLink.status === 'on' && !tvLink.plain ? TvController : PlayerScreen;
+  const Screen = bigScreen ? BigScreen : remote ? TvController : landscape ? LandscapeScreen : PlayerScreen;
 
   return (
     <>
       {feed}
       <TvFeed exerciseId={shownId} playing={!clock.isPaused(state) && videoPausedFor !== shownId} />
-      <Screen circuit={active} timeline={timeline} state={state} now={now} exMap={exMap} videoPaused={videoPausedFor === shownId} onShownKind={setShownKind}
+      <Screen circuit={active} timeline={timeline} state={state} now={now} exMap={exMap} videoPaused={videoPausedFor === shownId} onShownKind={setShownKind} onVideoPaused={(v) => setVideoPausedFor(v ? shownId : undefined)}
         actions={{
           togglePause: () => {
             unlockAudio();
@@ -349,6 +354,9 @@ export function PlayerPage() {
             <MediaChoice exerciseId={shownId} shown={shownKind} still={settings.workoutPicture === 'still'}
               videoPaused={videoPausedFor === shownId} onVideoPaused={(v) => setVideoPausedFor(v ? shownId : undefined)} />
           )}
+          {!bigScreen && !remote && <SheetButton onClick={() => { setMenu(false); if (landscape) leaveLandscape(); else void enterLandscape(); }}>{landscape ? t.landscape.exit : t.landscape.open}</SheetButton>}
+          {landscape && <SheetButton onClick={() => { setMenu(false); apply((s, n) => clock.repeat(timeline, s, n)); }}>{t.landscape.repeatExercise}</SheetButton>}
+          <div className="mb-2 rounded-2xl bg-surface-2 px-4 py-2"><Switch label={t.landscape.auto} help={t.landscape.autoHelp} on={settings.autoLandscape !== false} onChange={(v) => void settingsRepo.update({ autoLandscape: v })} /></div>
           <SheetButton onClick={() => { setMenu(false); setTvSheet(true); }}>{t.tvLink.title}</SheetButton>
           <SheetButton onClick={() => { setMenu(false); useTv.setState({ bigScreen: !bigScreen }); }}>{bigScreen ? t.tv.bigOff : t.tv.bigOn}</SheetButton>
           <SheetButton onClick={() => { setMenu(false); setConfirm('restart'); }}>↻ {t.player.restart}</SheetButton>

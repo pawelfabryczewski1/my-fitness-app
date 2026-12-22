@@ -6,6 +6,7 @@ import type { Exercise } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { useExplainerUI } from './explainerStore';
 import { useCan } from '../../access/session';
+import { pointerY, useLandscape } from '../player/landscape';
 import { HowToGuide } from './HowToGuide';
 import { AirPlayButton } from '../tv/AirPlayButton';
 import { TvFeed } from '../tv/TvFeed';
@@ -31,6 +32,8 @@ function ExplainerPanel({ ex }: { ex: Exercise }) {
   const drag = useRef<{ y: number; dy: number } | null>(null);
   const [dy, setDy] = useState(0);
   const player = variant === 'player';
+  /** In the landscape workout it covers only the right side, so the demonstration stays in view. */
+  const beside = useLandscape((l) => l.shown) && player;
 
   // Escape closes; focus moves into the panel for keyboard and screen readers.
   useEffect(() => {
@@ -41,10 +44,10 @@ function ExplainerPanel({ ex }: { ex: Exercise }) {
   }, [close]);
 
   // Swipe down on the handle or header to close.
-  const down = (ev: RPointerEvent) => { drag.current = { y: ev.clientY, dy: 0 }; (ev.target as Element).setPointerCapture?.(ev.pointerId); };
+  const down = (ev: RPointerEvent) => { drag.current = { y: pointerY(ev), dy: 0 }; (ev.target as Element).setPointerCapture?.(ev.pointerId); };
   const move = (ev: RPointerEvent) => {
     if (!drag.current) return;
-    drag.current.dy = Math.max(0, ev.clientY - drag.current.y);
+    drag.current.dy = Math.max(0, pointerY(ev) - drag.current.y);
     setDy(drag.current.dy);
   };
   const up = () => {
@@ -59,7 +62,7 @@ function ExplainerPanel({ ex }: { ex: Exercise }) {
   const openEdit = () => { close(false); if (edit) navigate(edit); };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end bg-scrim/60 min-[900px]:flex-row min-[900px]:justify-end" onClick={() => close(false)}>
+    <div className={`fixed inset-0 z-50 flex justify-end ${beside ? 'flex-row bg-scrim/30' : 'flex-col bg-scrim/60 min-[900px]:flex-row min-[900px]:justify-end'}`} onClick={() => close(false)}>
       <div
         ref={sheet}
         tabIndex={-1}
@@ -68,7 +71,7 @@ function ExplainerPanel({ ex }: { ex: Exercise }) {
         aria-label={ex.name}
         onClick={(ev) => ev.stopPropagation()}
         style={dy ? { transform: `translateY(${dy}px)` } : undefined}
-        className={`max-[899px]:px-safe flex max-h-[96dvh] flex-col rounded-t-3xl bg-surface outline-none min-[900px]:h-full min-[900px]:max-h-none min-[900px]:w-[440px] min-[900px]:rounded-none min-[900px]:border-l min-[900px]:border-line min-[900px]:pr-[env(safe-area-inset-right)] ${dy ? '' : 'transition-transform'}`}
+        className={`flex flex-col bg-surface outline-none ${beside ? 'h-full w-[56%] border-l border-line pr-[var(--safe-r)]' : 'max-[899px]:px-safe max-h-[96dvh] rounded-t-3xl min-[900px]:h-full min-[900px]:max-h-none min-[900px]:w-[440px] min-[900px]:rounded-none min-[900px]:border-l min-[900px]:border-line min-[900px]:pr-[var(--safe-r)]'} ${dy ? '' : 'transition-transform'}`}
       >
         <header className="shrink-0 touch-none px-4 pt-2" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
           <div className="mx-auto mb-1 h-1.5 w-12 rounded-full bg-line min-[900px]:hidden" />
@@ -86,7 +89,7 @@ function ExplainerPanel({ ex }: { ex: Exercise }) {
         {/* Keyed by exercise: an easier or harder one opens at the top, with its details folded. */}
         <div key={ex.id} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-6">
           <TvFeed exerciseId={ex.id} playing />
-          <HowToGuide ex={ex} e={e} picture={player ? settings?.workoutPicture ?? 'animated' : 'animated'} notes={notes} onOpen={swap} />
+          <HowToGuide ex={ex} e={e} picture={beside ? 'none' : player ? settings?.workoutPicture ?? 'animated' : 'animated'} notes={notes} onOpen={swap} />
           <div className="mt-6 flex flex-col items-center gap-1">
             {edit && <button onClick={openEdit} className="min-h-12 px-4 font-semibold text-accent">✎ {ex.isCustom ? t.explainer.editMine : t.explainer.editAdmin}</button>}
             {!ex.isCustom && <button onClick={() => setSuggest(true)} className="min-h-12 px-4 text-sm text-muted underline">{t.explainer.suggest}</button>}

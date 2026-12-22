@@ -8,7 +8,7 @@ import { WorkoutFacts } from '../workouts/WorkoutMeta';
 import { CueToggles, TransitionPicker } from './CueToggles';
 import { t } from '../../i18n/en';
 import { AirPlayButton } from '../tv/AirPlayButton';
-import { AutoNextSwitch } from '../tv/TvScreenSheet';
+import { AutoNextSwitch, Switch } from '../tv/TvScreenSheet';
 import { TvFeed } from '../tv/TvFeed';
 
 interface Props {
@@ -106,6 +106,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
               <p className="mt-1 text-sm text-muted">{t.settings.transitionHelp}</p>
             </div>
             <AutoNextSwitch settings={settings} />
+            <Switch label={t.landscape.auto} help={t.landscape.autoHelp} on={settings.autoLandscape !== false} onChange={(v) => void settingsRepo.update({ autoLandscape: v })} />
             {picture !== 'none' && <MediaPreferencePicker settings={settings} compact />}
             <div className="grid grid-cols-3 gap-1 rounded-xl bg-bg p-1">
               {(['animated', 'still', 'none'] as const).map((m) => (

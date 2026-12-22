@@ -21,6 +21,7 @@ const PATHS = {
   previous: <path d="M6 5.5v13M18.5 6v12l-9-6z" />,
   next: <path d="M18 5.5v13M5.5 6v12l9-6z" />,
   repeat: <path d="M4.6 12a7.4 7.4 0 1 1 2.3 5.4M4.5 19.5v-4.6h4.6" />,
+  rotate: <><path d="M4.5 9.5h15v8h-15zM16.5 12.5v2" /><path d="M8 6a6 6 0 0 1 8-1.5M16.5 2v3h-3" /></>,
   airplay: <><path d="M6.5 17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-1.5" /><path d="m12 14.5 4.5 5.5h-9z" fill="currentColor" /></>,
   skip: <path d="M4.5 17a7.2 7.2 0 0 1 14-2.6M19.5 9.5v5.2h-5.2" />,
 };
