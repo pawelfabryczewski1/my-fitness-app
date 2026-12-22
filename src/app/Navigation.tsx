@@ -2,6 +2,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LogoMark } from '../brand/Logo';
 import { t } from '../i18n/en';
 import { Icon, type IconName } from '../ui/Icon';
+import { ShareButton } from '../features/tv/Mirroring';
 import { pillarOf, type Pillar } from './nav';
 
 const SETTINGS_PATHS = /^\/(settings|account|admin)(\/|$)/;
@@ -21,8 +22,8 @@ export function MainNav({ pillars }: { pillars: Pillar[] }) {
   const path = useLocation().pathname;
   const current = pillarOf(path);
   return (
-    <nav aria-label={t.nav.main} className="pb-safe flex border-t border-line bg-surface md:pt-safe md:order-first md:w-24 md:flex-col md:gap-1 md:border-t-0 md:border-r md:px-2 lg:w-56 lg:px-3">
-      <div className="hidden justify-center py-3 md:flex lg:justify-start lg:px-3"><LogoMark size={36} /></div>
+    <nav aria-label={t.nav.main} className="pb-safe flex border-t border-line bg-surface md:pt-safe md:order-first md:w-[calc(6rem+env(safe-area-inset-left))] md:flex-col md:gap-1 md:border-t-0 md:border-r md:pr-2 md:pl-[calc(0.5rem+env(safe-area-inset-left))] lg:w-56 lg:px-3">
+      <div className="hidden justify-center py-3 md:flex sideways:hidden lg:justify-start lg:px-3"><LogoMark size={36} /></div>
       {pillars.map((p) => <NavItem key={p.key} to={p.sections[0].to} icon={p.icon} label={p.label} active={current === p.key} />)}
       <NavItem to="/settings" icon="settings" label={t.tabs.settings} active={SETTINGS_PATHS.test(path)} className="hidden md:mt-auto md:flex" />
     </nav>
@@ -35,17 +36,19 @@ export function SectionBar({ pillar }: { pillar: Pillar }) {
   /** Four or more need the whole width of a phone. */
   const tight = pillar.sections.length > 3;
   return (
-    <div className="pt-safe flex shrink-0 items-center gap-2 pr-2 pl-4 md:pr-4">
+    <div className="pt-safe flex shrink-0 items-center pr-2 pl-4 md:pr-4">
       {many ? (
         <nav aria-label={pillar.label} className={`flex min-w-0 flex-1 ${tight ? 'justify-between min-[430px]:justify-start min-[430px]:gap-5' : 'gap-3 min-[360px]:gap-5'}`}>
           {pillar.sections.map((s) => (
             <NavLink key={s.to} to={s.to}
-              className={({ isActive }) => `flex min-h-12 items-center border-b-[3px] font-bold ${tight ? 'text-[13px] min-[360px]:text-base min-[430px]:text-lg' : 'text-base min-[360px]:text-lg'} ${isActive ? 'border-accent text-text' : 'border-transparent text-muted'}`}>
+              className={({ isActive }) => `flex min-h-12 items-center border-b-[3px] font-bold ${tight ? 'text-[13px] min-[360px]:text-base min-[480px]:text-lg' : 'text-base min-[360px]:text-lg'} ${isActive ? 'border-accent text-text' : 'border-transparent text-muted'}`}>
               {s.label}
             </NavLink>
           ))}
         </nav>
       ) : <h1 className="flex min-h-12 flex-1 items-center text-2xl font-bold">{pillar.sections[0].label}</h1>}
+      {/* Four sections need a small phone's whole width; Settings has it too. */}
+      <ShareButton className={many ? (tight ? 'max-[389px]:hidden' : '') : ''} />
       <Link to="/settings" aria-label={t.tabs.settings} className="flex size-12 shrink-0 items-center justify-center rounded-xl text-muted md:hidden"><Icon name="settings" /></Link>
     </div>
   );

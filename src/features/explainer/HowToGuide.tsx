@@ -27,14 +27,14 @@ export function HowToGuide({ ex, e, picture, notes, onOpen }: Props) {
   const settings = useSettings();
   const parts = availableTabs(e, !!CLIPS[rigFor(ex).clip]);
   return (
-    <div className="space-y-5 text-lg leading-[1.3]">
+    <div className="space-y-5 text-lg leading-[1.3] sideways:max-[899px]:[&>section]:flow-root">
       {picture !== 'none' && (
         <ExerciseVisual exercise={ex} still={picture === 'still'} speed={settings?.animationSpeed ?? 1}
-          className="mx-auto aspect-video w-full max-w-[min(100%,46dvh)]" />
+          className="mx-auto aspect-video w-full max-w-[min(100%,46dvh)] sideways:max-[899px]:float-left sideways:max-[899px]:mr-5 sideways:max-[899px]:max-w-[45%]" />
       )}
       {!parts.length && <p className="text-muted">{t.explainer.empty}</p>}
       {(e.startPosition || e.steps.length > 0) && (
-        <section className="-mt-3">
+        <section className="-mt-3 sideways:max-[899px]:mt-0">
           <h3 className="mb-1 text-lg font-bold">{t.explainer.howTo}</h3>
           {e.startPosition && <p className="mb-1.5"><b>{t.explainer.startPosition}:</b> {e.startPosition}</p>}
           <ol className="space-y-1.5">
@@ -89,7 +89,7 @@ function MoreDetails({ ex, e, notes, drawings, onOpen }: Pick<Props, 'ex' | 'e' 
             {last && <Fact label={t.explainer.lastTime}>{last}</Fact>}
             {gear && <Fact label={t.explainer.equipment}>{gear}</Fact>}
           </dl>}
-          {notes && <p><b>{t.explainer.notes}:</b> {notes}</p>}
+          {notes && <p data-private><b>{t.explainer.notes}:</b> {notes}</p>}
           {e.summary && <p>{e.summary}</p>}
           {e.objective && <p><b>{t.explainer.objective}:</b> {e.objective}</p>}
           {drawings && <StepsSection ex={ex} e={e} />}

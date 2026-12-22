@@ -25,7 +25,7 @@ export function TvSheet({ inWorkout, firstTime, onClose }: { inWorkout: boolean;
   const pick = () => { if (tvPlayer.pick()) { keep('stream'); onClose(); } };
   const big = () => { useTv.setState({ bigScreen: !bigScreen }); onClose(); };
 
-  if (guide) return <ShareViaAirPlay onClose={onClose} onBigScreen={inWorkout && !bigScreen ? big : undefined} />;
+  if (guide) return <ShareViaAirPlay onClose={onClose} />;
   const problem = !canAirPlay() ? t.tv.noAirPlay : !canStream ? t.tv.noVideo : found === 'no' ? t.tv.none : undefined;
   let stream: ReactNode;
   if (on) stream = <Way title={t.tv.onTitle} body={canStream ? t.tv.onBody : t.tv.onCard} action={t.tv.change} onClick={pick} strong />;

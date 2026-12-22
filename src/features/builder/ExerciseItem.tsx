@@ -62,7 +62,7 @@ export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onT
             {dose}
             {item.splitSides ? ` ${t.builder.perSide}` : ''}
             {item.weightKg ? ` · ${item.weightKg} kg` : ''}
-            {item.notes ? ` · ${item.notes}` : ''}
+            {item.notes && <span data-private> · {item.notes}</span>}
           </div>
           {lastText && <div className="truncate text-sm text-rest">{t.history.last(lastText)}</div>}
         </button>
@@ -91,7 +91,7 @@ export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onT
               <input type="checkbox" checked={item.splitSides} onChange={(e) => onChange({ ...item, splitSides: e.target.checked })} className="size-7 accent-[var(--color-accent)]" />
             </label>
           )}
-          <input value={item.notes ?? ''} onChange={(e) => onChange({ ...item, notes: e.target.value || undefined })} placeholder={t.builder.notesPlaceholder}
+          <input data-private value={item.notes ?? ''} onChange={(e) => onChange({ ...item, notes: e.target.value || undefined })} placeholder={t.builder.notesPlaceholder}
             aria-label={t.builder.notes} className="h-12 w-full rounded-xl border border-line bg-bg px-3 placeholder:text-muted" />
           <button onClick={onRemove} className="min-h-12 w-full rounded-xl text-danger">{t.builder.remove}</button>
         </div>

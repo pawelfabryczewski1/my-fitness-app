@@ -48,7 +48,7 @@ export function FinishScreen({ complete, activeMs, exercises, sets, rounds, reco
   };
   const again = <button onClick={onRepeat} className="min-h-14 flex-1 rounded-2xl bg-surface-2 px-3 text-[17px] font-semibold">↻ {t.finish.again}</button>;
   return (
-    <div className="flex h-full flex-col">
+    <div className="px-safe flex h-full flex-col">
       <div className="pt-safe min-h-0 flex-1 overflow-y-auto px-4 pb-4">
         <div className="mx-auto w-full max-w-2xl">
           <h1 className={`mt-4 text-4xl font-black ${complete ? 'text-done' : ''}`}>{complete ? t.finish.title : t.finish.endedEarly}</h1>
@@ -105,7 +105,7 @@ export function FinishScreen({ complete, activeMs, exercises, sets, rounds, reco
                 ))}
               </div>
               <h2 className="mt-6 mb-2 font-semibold">{t.finish.notes}</h2>
-              <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t.finish.notesPlaceholder} aria-label={t.finish.notes} rows={3}
+              <textarea data-private value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t.finish.notesPlaceholder} aria-label={t.finish.notes} rows={3}
                 className="w-full rounded-2xl border border-line bg-surface p-3 text-[17px] placeholder:text-muted" />
             </>
           )}

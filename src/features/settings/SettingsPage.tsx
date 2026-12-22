@@ -10,6 +10,10 @@ import { audioStatus, setCueAudioMode, unlockAudio, sounds } from '../../cues/au
 import { speak, unlockSpeech, voiceStatus } from '../../cues/speech';
 import type { Equipment } from '../../domain/types';
 import { TransitionPicker } from '../player/CueToggles';
+import { isAppleDevice } from '../../tv/airplay';
+import { MirroringSwitch } from '../tv/Mirroring';
+import { ShareViaAirPlay } from '../tv/ShareViaAirPlay';
+import { Icon } from '../../ui/Icon';
 import { t } from '../../i18n/en';
 import { LibraryTransfer } from './LibraryTransfer';
 import { AccountSection } from './AccountSection';
@@ -97,6 +101,7 @@ export function SettingsPage() {
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const settings = useSettings();
   const [diag, setDiag] = useState('');
+  const [airPlay, setAirPlay] = useState(false);
   const accounts = useAccess((s) => s.gate) !== 'local';
   const contentAdmin = useCan(['exercises.edit', 'exercises.upload_media', 'media.upload_images', 'media.upload_videos']);
 
@@ -154,6 +159,17 @@ export function SettingsPage() {
       </Collapsible>
 
       <h2 className="px-4 pt-6 pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{t.settings.app}</h2>
+
+      {isAppleDevice() && (
+        <Collapsible id="airplay" title={t.tv.shareTitle} summary={t.tv.settingsSummary}>
+          <div className="space-y-3 px-4 pb-3">
+            <button onClick={() => setAirPlay(true)} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 font-bold text-on-accent"><Icon name="airplay" />{t.tv.mirrorAction}</button>
+            <p><b>{t.tv.disconnectTitle}:</b> {t.tv.stop}</p>
+            <MirroringSwitch />
+          </div>
+        </Collapsible>
+      )}
+      {airPlay && <ShareViaAirPlay onClose={() => setAirPlay(false)} />}
 
       {settings && (
         <Collapsible id="appearance" title={t.appearance.title} summary={themeById(settings.themeId).name}>

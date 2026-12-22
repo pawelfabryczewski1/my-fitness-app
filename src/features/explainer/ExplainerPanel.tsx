@@ -68,7 +68,7 @@ function ExplainerPanel({ ex }: { ex: Exercise }) {
         aria-label={ex.name}
         onClick={(ev) => ev.stopPropagation()}
         style={dy ? { transform: `translateY(${dy}px)` } : undefined}
-        className={`flex max-h-[96dvh] flex-col rounded-t-3xl bg-surface outline-none min-[900px]:h-full min-[900px]:max-h-none min-[900px]:w-[440px] min-[900px]:rounded-none min-[900px]:border-l min-[900px]:border-line ${dy ? '' : 'transition-transform'}`}
+        className={`max-[899px]:px-safe flex max-h-[96dvh] flex-col rounded-t-3xl bg-surface outline-none min-[900px]:h-full min-[900px]:max-h-none min-[900px]:w-[440px] min-[900px]:rounded-none min-[900px]:border-l min-[900px]:border-line min-[900px]:pr-[env(safe-area-inset-right)] ${dy ? '' : 'transition-transform'}`}
       >
         <header className="shrink-0 touch-none px-4 pt-2" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
           <div className="mx-auto mb-1 h-1.5 w-12 rounded-full bg-line min-[900px]:hidden" />

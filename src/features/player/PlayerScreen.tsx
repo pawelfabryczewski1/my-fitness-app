@@ -30,7 +30,7 @@ export interface PlayerActions {
 }
 
 /** The player uses three text sizes: this one, text-xl and the exercise name. The countdown number is on its own. */
-const SMALL = 'text-[12px] min-[360px]:text-[14px]';
+const SMALL = 'text-[12px] min-[360px]:text-[14px] sideways:text-base';
 
 function Ctl({ label, onClick, icon }: { label: string; onClick: () => void; icon: React.ReactNode }) {
   return (
@@ -65,7 +65,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, vi
   const { p, paused, color, isRest, shown, ex, block, cx, rem, len, reps, progressText, target, upcomingId, lastWork, lastResult, showLog, timeText, done } = phaseView(circuit, timeline, state, now, exMap);
 
   return (
-    <div className="pt-safe pb-safe flex h-full flex-col select-none" style={{ background: isRest && p.kind !== 'getReady' ? 'color-mix(in srgb, var(--color-rest) 14%, var(--color-bg))' : undefined }}>
+    <div className="pt-safe pb-safe px-safe flex h-full flex-col select-none" style={{ background: isRest && p.kind !== 'getReady' ? 'color-mix(in srgb, var(--color-rest) 14%, var(--color-bg))' : undefined }}>
       {/* progress */}
       <div className="px-4">
         <div className="flex items-center gap-1">
@@ -94,7 +94,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, vi
       </div>
 
       {/* Picture, name, log and ring. Sideways: the picture on the left, the rest beside it. */}
-      <div className="flex min-h-0 flex-1 flex-col sideways:grid sideways:grid-cols-[minmax(0,1fr)_minmax(344px,1fr)] sideways:grid-rows-[auto_auto_minmax(0,1fr)]">
+      <div className="flex min-h-0 flex-1 flex-col sideways:grid sideways:grid-cols-[minmax(0,1fr)_minmax(344px,40%)] sideways:grid-rows-[auto_auto_minmax(0,1fr)]">
         {/* Full width at 16:9, the same in work and rest. The ring gives up its space first; the picture shrinks
             only when the ring is at its smallest. Tapping it pauses (the Pause button is the accessible way). */}
         {picture !== 'none' && ex && (

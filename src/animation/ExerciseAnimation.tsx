@@ -70,6 +70,6 @@ function UploadedMedia({ assetId, kind, paused, label, className, fallback, size
   }
   if (!url) return <div className={className} />;
   const fit = `${className} object-contain rounded-xl`;
-  if (kind === 'video') return <video ref={setVideoEl} src={url} className={fit} muted loop playsInline autoPlay={!paused && size === 'large'} aria-label={`${label} video`} />;
+  if (kind === 'video') return <video ref={setVideoEl} src={url} className={fit} muted loop playsInline disableRemotePlayback autoPlay={!paused && size === 'large'} aria-label={`${label} video`} />;
   return <img src={url} alt={`${label} demonstration`} className={fit} />;
 }

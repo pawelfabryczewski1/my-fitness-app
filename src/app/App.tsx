@@ -29,6 +29,8 @@ import { homePath, routeAllowed } from '../access/permissions';
 import { NotAllowed } from '../features/admin/ui';
 import { ToastHost } from '../ui/ToastHost';
 import { TvNotices } from '../features/tv/TvNotices';
+import { MirroringHelper, PrivateScreen } from '../features/tv/Mirroring';
+import { useMirroring } from '../tv/mirroring';
 import { TodayPage } from '../features/today/TodayPage';
 import { MainNav, SectionBar } from './Navigation';
 import { sectionRoot, visiblePillars } from './nav';
@@ -57,6 +59,9 @@ function AppShell() {
   const introOpen = useIntroOpen();
   const perms = usePermissions();
   const offline = useAccess((s) => s.offline);
+  const mirroring = useMirroring((s) => s.on);
+  /** A strip above the page already cleared the notch. */
+  const strip = (offline || mirroring) && !inPlayer;
   const can = (p: Parameters<typeof perms.has>[0]) => perms.has(p);
   const pillars = visiblePillars(can);
   const section = inPlayer ? undefined : sectionRoot(path, pillars);
@@ -67,9 +72,10 @@ function AppShell() {
   const width = inPlayer || path.startsWith('/admin') ? '' : 'mx-auto w-full max-w-5xl';
   return (
     <div className="flex h-full flex-col">
-      {offline && !inPlayer && <p role="status" className="pt-safe bg-surface-2 px-4 py-1 text-center text-xs text-muted">{t.access.offline}</p>}
-      <div className={`flex min-h-0 flex-1 flex-col md:flex-row ${offline && !inPlayer ? 'safe-done' : ''}`}>
-      <main className={`flex min-h-0 min-w-0 flex-1 flex-col ${width}`}>
+      <MirroringHelper inWorkout={inPlayer} />
+      {offline && !inPlayer && <p role="status" className={`${mirroring ? '' : 'pt-safe'} bg-surface-2 px-4 py-1 text-center text-xs text-muted`}>{t.access.offline}</p>}
+      <div className={`flex min-h-0 flex-1 flex-col md:flex-row ${strip ? 'safe-done' : ''}`}>
+      <main className={`flex min-h-0 min-w-0 flex-1 flex-col ${inPlayer ? '' : 'pr-[env(safe-area-inset-right)] max-md:pl-[env(safe-area-inset-left)]'} ${width}`}>
         {section && allowed && <SectionBar pillar={section} />}
         <div className={`min-h-0 flex-1 ${section ? 'safe-done' : ''}`}>
         {!allowed ? <NotAllowed /> : <Suspense>
@@ -100,13 +106,13 @@ function AppShell() {
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/coach" element={<CoachPage />} />
           {RigGallery && <Route path="/dev/rig" element={<Suspense><RigGallery /></Suspense>} />}
-          <Route path="/account" element={<AccountPage />} />
+          <Route path="/account" element={<PrivateScreen><AccountPage /></PrivateScreen>} />
           <Route path="/admin" element={<Navigate to="/admin/users" replace />} />
-          <Route path="/admin/users" element={<UsersPage />} />
-          <Route path="/admin/users/:id" element={<UserDetailPage />} />
+          <Route path="/admin/users" element={<PrivateScreen><UsersPage /></PrivateScreen>} />
+          <Route path="/admin/users/:id" element={<PrivateScreen><UserDetailPage /></PrivateScreen>} />
           <Route path="/admin/roles" element={<RolesPage />} />
-          <Route path="/admin/invitations" element={<InvitationsPage />} />
-          <Route path="/admin/audit" element={<AuditPage />} />
+          <Route path="/admin/invitations" element={<PrivateScreen><InvitationsPage /></PrivateScreen>} />
+          <Route path="/admin/audit" element={<PrivateScreen><AuditPage /></PrivateScreen>} />
           <Route path="/admin/settings" element={<AccessSettingsPage />} />
           <Route path="*" element={<Navigate to={can('exercises.view') ? '/library' : homePath(can)} replace />} />
         </Routes>
