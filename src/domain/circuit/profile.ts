@@ -4,7 +4,7 @@ import { patternsOf } from '../coach/rules';
 
 export const LEVELS: Difficulty[] = ['beginner', 'intermediate', 'advanced'];
 
-const mainItems = (c: Circuit | undefined): CircuitExercise[] => (c?.blocks ?? []).filter((b) => b.kind === 'main').flatMap((b) => b.exercises);
+export const mainItems = (c: Circuit | undefined): CircuitExercise[] => (c?.blocks ?? []).filter((b) => b.kind === 'main').flatMap((b) => b.exercises);
 
 /** The level its main exercises suggest: advanced from a third of them, intermediate when at least half are above beginner. */
 export function estimateLevel(c: Circuit, exMap: Map<string, Exercise>): Difficulty | undefined {

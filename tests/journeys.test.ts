@@ -6,12 +6,12 @@ import { ensureSeeded } from '../src/data/seed/seedDb';
 import { ensurePresetCircuits } from '../src/data/seed/presetCircuits';
 import { journeysRepo } from '../src/data/repositories';
 import { createBackup, restoreBackup } from '../src/data/backup';
-import { JOURNEY_TEMPLATES, addDays, createJourney, daysBetween, duplicateJourney, journeyProgress, journeyState, matchesJourneyFilter } from '../src/domain/journey/journey';
+import { JOURNEY_TEMPLATES, addDays, createJourney, daysBetween, duplicateJourney, journeyMilestones, journeyProgress, journeyState, newMilestones, nextInJourney } from '../src/domain/journey/journey';
 import type { Journey, WorkoutSession } from '../src/domain/types';
 
 const day = (d: string, h = 12) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd, h).getTime(); };
-const session = (journeyId: string | undefined, at: number): WorkoutSession => ({
-  id: `s${at}`, circuitId: 'c1', journeyId, circuitSnapshot: {} as never, startedAt: at, endedAt: at + 1, activeDurationMs: 1, endedEarly: false, sets: [], createdAt: at, updatedAt: at,
+const session = (journeyId: string | undefined, at: number, circuitId = 'a', patch: Partial<WorkoutSession> = {}): WorkoutSession => ({
+  id: `s${at}`, circuitId, journeyId, circuitSnapshot: {} as never, startedAt: at, endedAt: at + 1, activeDurationMs: 1, endedEarly: false, sets: [], createdAt: at, updatedAt: at, ...patch,
 });
 
 describe('journey maths', () => {
@@ -38,7 +38,7 @@ describe('journey maths', () => {
   it('state: on track, behind and the ends of a journey', () => {
     const at = (d: string, n: number, patch: Partial<Journey> = {}) => {
       const jj = { ...j, ...patch };
-      return journeyState(jj, journeyProgress(jj, Array.from({ length: n }, (_, i) => session('j1', day('2026-12-07') + i)), day(d)), day(d));
+      return journeyState(jj, journeyProgress(jj, Array.from({ length: n }, (_, i) => session('j1', day('2026-12-07') + i, i % 3 === 2 ? 'b' : 'a')), day(d)), day(d));
     };
     expect(at('2026-12-13', 0)).toEqual({ kind: 'onTrack' }); // the first week is still running
     expect(at('2026-12-14', 1)).toEqual({ kind: 'behind', by: 2 }); // week 1 planned 3
@@ -53,14 +53,64 @@ describe('journey maths', () => {
     expect(at('2026-12-20', 0, { workoutIds: [] })).toEqual({ kind: 'open' });
     expect(at('2027-03-01', 60, { endDate: undefined })).toEqual({ kind: 'onTrack' });
   });
-  it('journey filter: OR across journeys, plus No journey', () => {
-    const js = [j, createJourney({ id: 'j2', workoutIds: ['b', 'c'] })];
-    expect(matchesJourneyFilter('a', new Set(), js)).toBe(true);
-    expect(matchesJourneyFilter('a', new Set(['j2']), js)).toBe(false);
-    expect(matchesJourneyFilter('b', new Set(['j2']), js)).toBe(true);
-    expect(matchesJourneyFilter('z', new Set(['none']), js)).toBe(true);
-    expect(matchesJourneyFilter('a', new Set(['none']), js)).toBe(false);
-    expect(matchesJourneyFilter('a', new Set(['none', 'j1']), js)).toBe(true);
+  const at0 = day('2026-12-08');
+  const many = (id: string, n: number, from = 0) => Array.from({ length: n }, (_, i) => session('j1', at0 + from + i, id));
+  const now = day('2026-12-15');
+  it('repeating one workout does not stand in for the others', () => {
+    const p = journeyProgress(j, many('a', 10), now);
+    expect(p).toMatchObject({ done: 8, planned: 12, extra: 2 });
+    expect(p.workouts.get('a')).toMatchObject({ done: 10, goal: 8 });
+  });
+  it('adding and removing workouts updates the total; work already done stays', () => {
+    const s = many('a', 3);
+    expect(journeyProgress({ ...j, workoutIds: ['a', 'b', 'c'] }, s, now)).toMatchObject({ done: 3, planned: 16 });
+    expect(journeyProgress({ ...j, workoutIds: ['b'] }, s, now)).toMatchObject({ done: 3, planned: 7 });
+    expect(journeyProgress({ ...j, workoutIds: ['a'] }, s, now)).toMatchObject({ done: 3, planned: 8 });
+  });
+  it('a workout counts when at least half of its sets were done', () => {
+    const sets = (n: number) => Array.from({ length: 4 }, (_, i) => ({ status: i < n ? 'completed' : 'skipped' })) as WorkoutSession['sets'];
+    const list = [session('j1', at0, 'a', { endedEarly: true, sets: sets(2) }), session('j1', at0 + 1, 'a', { endedEarly: true, sets: sets(1) }), session('j1', at0 + 2, 'a', { endedEarly: true })];
+    expect(journeyProgress(j, list, now).done).toBe(1);
+  });
+  it('optional workouts leave the plan, the pace and the next workout alone', () => {
+    const o = { ...j, optionalIds: ['a'] };
+    const p = journeyProgress(o, [...many('a', 2), ...many('b', 1, 9)], now);
+    expect(p).toMatchObject({ planned: 4, done: 1, extra: 2, weekly: 1 });
+    expect(nextInJourney(o, [], new Set(['a', 'b']), now)).toBe('b');
+  });
+  it('skipping makes the plan smaller and moves on to the next workout', () => {
+    const live = new Set(['a', 'b']);
+    const skips = [{ workoutId: 'a', at: now }, { workoutId: 'a', at: now }];
+    expect(nextInJourney(j, [], live, now)).toBe('a');
+    expect(nextInJourney({ ...j, skips }, [], live, now)).toBe('b');
+    const p = journeyProgress({ ...j, skips }, [], now);
+    expect(p).toMatchObject({ planned: 10, done: 0, skipped: 2 });
+    expect(journeyState({ ...j, skips }, p, now)).toEqual({ kind: 'behind', by: 1 }); // week 1 planned 3, 2 skipped
+    // A skipped session that is done after all counts.
+    expect(journeyProgress({ ...j, skips }, many('a', 8), now)).toMatchObject({ planned: 12, done: 8 });
+  });
+  it('locks only when the journey asks for it', () => {
+    const three = { ...j, workoutIds: ['a', 'b', 'c'] };
+    const locked = (x: Journey, s: WorkoutSession[] = []) => [...journeyProgress(x, s, now).workouts].filter(([, w]) => w.locked).map(([id]) => id);
+    expect(locked(three)).toEqual([]);
+    expect(locked({ ...three, inOrder: true })).toEqual(['b', 'c']);
+    expect(locked({ ...three, inOrder: true }, many('a', 1))).toEqual(['c']);
+    expect(locked({ ...three, inOrder: true, optionalIds: ['a'] })).toEqual(['c']);
+    expect(locked({ ...three, inOrder: true, skips: [{ workoutId: 'a', at: 1 }] })).toEqual(['c']);
+  });
+  it('milestones: reached at the right workout, your own included', () => {
+    const own = { ...j, milestones: [{ id: 'm1', name: 'Two done', workouts: 2 }, { id: 'm2', name: 'Touch my toes' }] };
+    const list = [...many('a', 2), session('j1', at0 + 50, 'b')];
+    const keys = (s: WorkoutSession[]) => journeyMilestones(own, journeyProgress(own, s, now)).filter((m) => m.at).map((m) => m.key);
+    expect(journeyMilestones(own, journeyProgress(own, [], now)).map((m) => [m.key, m.need])).toEqual([['first', 1], ['m1', 2], ['p25', 3], ['p50', 6], ['p75', 9], ['finish', 12], ['m2', undefined]]);
+    expect(keys(list)).toEqual(['first', 'm1', 'p25']);
+    expect(journeyMilestones(own, journeyProgress(own, list, now)).find((m) => m.key === 'p25')!.at).toBe(at0 + 51);
+    expect(newMilestones(own, list.slice(0, 2), list[2], new Set(['a', 'b'])).map((m) => m.key)).toEqual(['p25']);
+    expect(newMilestones(own, list, session('j1', now, 'a', { endedEarly: true }), new Set(['a', 'b']))).toEqual([]);
+  });
+  it('without an end date there are no quarters, only the first workout and your own', () => {
+    const o = { ...j, endDate: undefined, milestones: [{ id: 'm', name: 'Ten', workouts: 10 }] };
+    expect(journeyMilestones(o, journeyProgress(o, [], now)).map((m) => m.key)).toEqual(['first', 'm']);
   });
   it('duplicate keeps the length and restarts today', () => {
     const d = duplicateJourney(j, day('2027-01-04'));
@@ -111,6 +161,22 @@ describe('journeys in the database', () => {
     await journeysRepo.toggleWorkout(j.id, ids[0]);
     got = (await db.journeys.get(j.id))!;
     expect(got.workoutIds).toEqual([ids[2], ids[1], ids[0]]);
+  });
+
+  it('optional, skip, undo and milestones are saved', async () => {
+    const j = await journeysRepo.fromTemplate(JOURNEY_TEMPLATES[2]);
+    const [a, b] = j.workoutIds;
+    await journeysRepo.setOptional(j.id, a, true);
+    await journeysRepo.skipOnce(j.id, b, 1000);
+    await journeysRepo.skipOnce(j.id, b, 2000);
+    await journeysRepo.undoSkip(j.id, b);
+    await journeysRepo.setMilestones(j.id, [{ id: 'm', name: 'Mine', workouts: 3 }]);
+    expect(await db.journeys.get(j.id)).toMatchObject({ optionalIds: [a], skips: [{ workoutId: b, at: 1000 }], milestones: [{ name: 'Mine' }] });
+    await journeysRepo.setPerWeek(j.id, a, 0);
+    await journeysRepo.setOptional(j.id, a, false);
+    expect(await db.journeys.get(j.id)).toMatchObject({ optionalIds: [], perWeek: { [a]: 1 } });
+    await journeysRepo.removeWorkout(j.id, b);
+    expect((await db.journeys.get(j.id))!.skips).toEqual([]);
   });
 
   it('deleting a journey keeps its workouts and sessions', async () => {

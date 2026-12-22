@@ -1,9 +1,9 @@
 import { create } from 'zustand';
+import { NO_FILTERS, type FilterGroup, type WorkoutFilters } from '../domain/search/workoutFilters';
 import { WORKOUT_SORTS, type WorkoutSort } from '../domain/search/workoutSort';
 
-/** 'all', 'none' (in no folder) or a folder id. */
-export type FolderFilter = string;
-export type WorkoutView = 'list' | 'grid';
+export const WORKOUT_VIEWS = ['compact', 'list', 'grid'] as const;
+export type WorkoutView = (typeof WORKOUT_VIEWS)[number];
 /** Minutes offered for "time you have" and the length filter. */
 export const TIME_CHOICES = [10, 15, 20, 30, 45, 60];
 
@@ -11,32 +11,25 @@ interface Prefs { view: WorkoutView; sort: WorkoutSort; /** Time you have today.
 
 interface WorkoutsState extends Prefs {
   query: string;
-  folderId: FolderFilter;
-  favoritesOnly: boolean;
-  /** OR within the group, like journeys ('none' = in no journey). */
-  tags: string[];
-  journeys: string[];
-  /** Difficulty levels, any of them. */
-  levels: string[];
-  /** Only workouts that fit in this many minutes. */
-  maxMinutes?: number;
+  /** While searching, the best match comes first until you pick another order. */
+  bestFirst: boolean;
+  filters: WorkoutFilters;
   setQuery: (q: string) => void;
-  setFolder: (f: FolderFilter) => void;
-  toggleFavorites: () => void;
-  toggle: (group: 'tags' | 'journeys' | 'levels', value: string) => void;
-  setMaxMinutes: (m: number | undefined) => void;
+  setBestFirst: (on: boolean) => void;
+  setFilters: (f: Partial<WorkoutFilters>) => void;
+  toggle: (group: FilterGroup, value: string) => void;
   setPrefs: (p: Partial<Prefs>) => void;
+  clearFilters: () => void;
+  /** Search and filters. */
   clear: () => void;
 }
-
-const EMPTY = { query: '', folderId: 'all', favoritesOnly: false, tags: [] as string[], journeys: [] as string[], levels: [] as string[], maxMinutes: undefined };
 
 const PREFS_KEY = 'workouts-view';
 function readPrefs(): Prefs {
   let p: Partial<Prefs> | null = null;
   try { p = JSON.parse(localStorage.getItem(PREFS_KEY) ?? 'null') as Partial<Prefs> | null; } catch { /* broken value: use the defaults */ }
   return {
-    view: p?.view === 'grid' ? 'grid' : 'list',
+    view: WORKOUT_VIEWS.find((v) => v === p?.view) ?? 'list',
     sort: WORKOUT_SORTS.find((s) => s === p?.sort) ?? 'changed',
     minutes: TIME_CHOICES.find((m) => m === p?.minutes) ?? 30,
   };
@@ -47,17 +40,22 @@ function readPrefs(): Prefs {
  * doesn't lose them; view, sorting and your usual time are remembered on this phone.
  */
 export const useWorkoutsStore = create<WorkoutsState>()((set, get) => ({
-  ...EMPTY,
+  query: '',
+  bestFirst: true,
+  filters: NO_FILTERS,
   ...readPrefs(),
-  setQuery: (query) => set({ query }),
-  setFolder: (folderId) => set({ folderId }),
-  toggleFavorites: () => set((s) => ({ favoritesOnly: !s.favoritesOnly })),
-  toggle: (group, value) => set((s) => ({ [group]: s[group].includes(value) ? s[group].filter((v) => v !== value) : [...s[group], value] })),
-  setMaxMinutes: (maxMinutes) => set({ maxMinutes }),
+  setQuery: (query) => set(query.trim() ? { query } : { query, bestFirst: true }),
+  setBestFirst: (bestFirst) => set({ bestFirst }),
+  setFilters: (f) => set((s) => ({ filters: { ...s.filters, ...f } })),
+  toggle: (group, value) => set((s) => {
+    const now = s.filters[group];
+    return { filters: { ...s.filters, [group]: now.includes(value) ? now.filter((v) => v !== value) : [...now, value] } };
+  }),
   setPrefs: (p) => {
     set(p);
     const { view, sort, minutes } = get();
     localStorage.setItem(PREFS_KEY, JSON.stringify({ view, sort, minutes }));
   },
-  clear: () => set(EMPTY),
+  clearFilters: () => set({ filters: NO_FILTERS }),
+  clear: () => set({ query: '', bestFirst: true, filters: NO_FILTERS }),
 }));

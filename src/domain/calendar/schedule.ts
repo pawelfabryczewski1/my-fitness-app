@@ -140,9 +140,9 @@ export function trainingDays(plan: Pick<JourneyPlan, 'daysPerWeek' | 'weekdays'>
   return chosen.sort();
 }
 
-/** The journey's workouts in order, each repeated per its weekly count, round-robin: A B C A … */
-export function weeklySequence(j: Pick<Journey, 'workoutIds' | 'perWeek'>, liveIds?: Set<string>): string[] {
-  const ids = j.workoutIds.filter((id) => !liveIds || liveIds.has(id));
+/** The journey's workouts in order, each repeated per its weekly count, round-robin: A B C A … Optional ones are left out. */
+export function weeklySequence(j: Pick<Journey, 'workoutIds' | 'perWeek' | 'optionalIds'>, liveIds?: Set<string>): string[] {
+  const ids = j.workoutIds.filter((id) => (!liveIds || liveIds.has(id)) && !j.optionalIds?.includes(id));
   const left = new Map(ids.map((id) => [id, j.perWeek?.[id] ?? 1]));
   const out: string[] = [];
   for (let more = true; more;) {

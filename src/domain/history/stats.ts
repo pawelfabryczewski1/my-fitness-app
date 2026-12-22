@@ -124,3 +124,13 @@ export function formatLast(p: LastPerformance | undefined): string | undefined {
   if (p.reps) return `${p.reps} reps`;
   return undefined;
 }
+
+/**
+ * Whether a session counts as having done the workout. `endedEarly` is also set when a single set was
+ * skipped, so a workout with at least half of its sets done still counts.
+ */
+export function isCompleted(s: WorkoutSession): boolean {
+  if (!s.endedEarly) return true;
+  const sets = s.sets ?? [];
+  return sets.length > 0 && completed(sets).length / sets.length >= 1 / 2;
+}

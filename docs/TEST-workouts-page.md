@@ -9,7 +9,7 @@
 - [ ] Search **squat**: workouts with a squat inside appear, with "Contains …" on the card. Try a tag, a folder, a journey and **#abs** too.
 - [ ] Search **zzzz**: it says no workouts match, and Show all workouts brings everything back.
 - [ ] My folders: pick one, make a new one, rename it, delete it. Deleting keeps its workouts.
-- [ ] Advanced filters: pick a length and a tag. The button shows how many workouts you will see. Remove each with ✕, or tap All.
+- [ ] Advanced filters, sorting and views: see TEST-workout-search.md.
 - [ ] Open a workout and come back: the filters are still on.
 - [ ] Try each sorting, and list and grid. Close and open the app: both are remembered.
 - [ ] ⋯ on a card: see TEST-workout-cards.md.

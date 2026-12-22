@@ -1,6 +1,6 @@
 import { LastPerformanceContext, useLastPerformanceMap } from '../../data/lastPerformance';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { db } from '../../data/db';
 import { useEquipment, useExerciseMap, useFolders } from '../../data/hooks';
 import { circuitsRepo } from '../../data/repositories';
@@ -22,6 +22,9 @@ export function BuilderPage() {
   const lastPerf = useLastPerformanceMap();
   const { id } = useParams();
   const navigate = useNavigate();
+  // Opened from a journey: go back there.
+  const journeyId = (useLocation().state as { journey?: string } | null)?.journey;
+  const home = journeyId ? { to: `/journeys/${journeyId}`, label: t.journeys.back } : { to: '/workouts', label: t.builder.back };
   const exMap = useExerciseMap();
   const equipment = useEquipment();
   const folders = useFolders();
@@ -104,7 +107,7 @@ export function BuilderPage() {
     <LastPerformanceContext.Provider value={lastPerf}>
     <div className="flex h-full flex-col">
       <header className="pt-safe flex items-center gap-1 border-b border-line bg-bg px-2 pb-2">
-        <button onClick={() => { if (circuit.isDraft) setLeaveDraft(true); else { flush(); navigate('/workouts'); } }} className="min-h-12 shrink-0 px-2 text-lg text-accent">‹ {t.builder.back}</button>
+        <button onClick={() => { if (circuit.isDraft) setLeaveDraft(true); else { flush(); navigate(home.to); } }} className="min-h-12 shrink-0 px-2 text-lg text-accent">‹ {home.label}</button>
         <input value={circuit.name} onChange={(e) => update((c) => ({ ...c, name: e.target.value }))} placeholder={t.builder.namePlaceholder}
           aria-label={t.builder.namePlaceholder} className="h-12 min-w-0 flex-1 rounded-xl bg-transparent px-2 text-xl font-bold outline-none focus:bg-surface" />
         {selectMode ? (
@@ -270,8 +273,8 @@ export function BuilderPage() {
             <h2 className="text-xl font-bold">{t.builder.leaveTitle}</h2>
             <p className="mt-2 text-muted">{t.builder.leaveBody}</p>
             <div className="mt-5 grid gap-3">
-              <button onClick={async () => { await save(); navigate('/workouts'); }} className="min-h-14 rounded-2xl bg-accent font-bold text-on-accent">{t.builder.save}</button>
-              <button onClick={async () => { pending.current = null; window.clearTimeout(saveTimer.current); await db.circuits.delete(circuit.id); navigate('/workouts', { replace: true }); }}
+              <button onClick={async () => { await save(); navigate(home.to); }} className="min-h-14 rounded-2xl bg-accent font-bold text-on-accent">{t.builder.save}</button>
+              <button onClick={async () => { pending.current = null; window.clearTimeout(saveTimer.current); await db.circuits.delete(circuit.id); navigate(home.to, { replace: true }); }}
                 className="min-h-14 rounded-2xl bg-surface-2 font-semibold text-danger">{t.builder.discard}</button>
               <button onClick={() => setLeaveDraft(false)} className="min-h-12 rounded-2xl font-semibold text-muted">{t.builder.keepEditing}</button>
             </div>
@@ -281,7 +284,7 @@ export function BuilderPage() {
       {confirmDelete && (
         <ConfirmDialog title={t.builder.deleteConfirm} body={t.builder.deleteBody} confirmLabel={t.builder.remove}
           onCancel={() => setConfirmDelete(false)}
-          onConfirm={async () => { pending.current = null; await circuitsRepo.remove(circuit.id); navigate('/workouts', { replace: true }); }} />
+          onConfirm={async () => { pending.current = null; await circuitsRepo.remove(circuit.id); navigate(home.to, { replace: true }); }} />
       )}
     </div>
     </LastPerformanceContext.Provider>

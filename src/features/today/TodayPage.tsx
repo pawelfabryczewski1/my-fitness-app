@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { quickStart, totals, weekStart, weekStreak } from '../../domain/history/stats';
-import { journeyProgress, journeyState, nextInJourney } from '../../domain/journey/journey';
+import { journeyProgress, journeyState, liveWorkoutIds, nextInJourney } from '../../domain/journey/journey';
 import { summarizeCircuit } from '../../domain/summary/summary';
 import type { Circuit, Exercise } from '../../domain/types';
 import { t } from '../../i18n/en';
@@ -41,7 +41,7 @@ function StartRow({ c, exMap, to, label }: { c: Circuit; exMap: Map<string, Exer
 
 function Journeys({ data }: { data: CalendarData }) {
   const active = [...data.journeys.values()].filter((j) => j.status === 'active');
-  const liveIds = new Set([...data.circuits.values()].filter((c) => !c.isDraft).map((c) => c.id));
+  const liveIds = liveWorkoutIds(data.circuits.values());
   return (
     <section>
       <SectionTitle to="/journeys" link={t.today.allJourneys}>{t.today.journeys}</SectionTitle>

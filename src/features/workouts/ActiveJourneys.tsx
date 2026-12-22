@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
-import { journeyProgress, journeyState, nextInJourney } from '../../domain/journey/journey';
+import { liveWorkoutIds } from '../../domain/journey/journey';
 import type { Journey } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { FoldSection } from '../../ui/FoldSection';
 import { fmtDay, type CalendarData } from '../calendar/calendarUI';
+import { journeyView } from '../journeys/JourneyCard';
 import { ProgressBar, StateLabel } from '../journeys/parts';
 
 const MAX = 3;
@@ -12,7 +13,7 @@ const th = t.workouts.home;
 /** Your active journeys side by side, each with its progress and a way straight into the next workout. */
 export function ActiveJourneys({ data }: { data: CalendarData }) {
   const active = [...data.journeys.values()].filter((j) => j.status === 'active');
-  const liveIds = new Set([...data.circuits.values()].filter((c) => !c.isDraft).map((c) => c.id));
+  const liveIds = liveWorkoutIds(data.circuits.values());
   const cards = active.slice(0, MAX).map((j) => <li key={j.id} className={`flex snap-start ${active.length > 1 ? 'w-[86%] max-w-sm shrink-0' : 'w-full'}`}><JourneyCard j={j} data={data} liveIds={liveIds} /></li>);
   return (
     <FoldSection title={th.journeys} foldId="workouts-journeys" summary={active.length ? active.map((j) => j.name).join(', ') : th.none}
@@ -31,12 +32,7 @@ export function ActiveJourneys({ data }: { data: CalendarData }) {
 }
 
 function JourneyCard({ j, data, liveIds }: { j: Journey; data: CalendarData; liveIds: Set<string> }) {
-  const p = journeyProgress(j, data.sessions, Date.now(), liveIds);
-  const state = journeyState(j, p);
-  // What the calendar says for today wins, so starting here also ticks it off there.
-  const planned = data.schedule.find((e) => e.journeyId === j.id && e.date === data.today && e.status === 'planned' && liveIds.has(e.workoutId));
-  const next = p.day > 0 ? data.circuits.get(planned?.workoutId ?? nextInJourney(j, data.sessions, liveIds) ?? '') : undefined;
-  const query = new URLSearchParams({ ...(planned && { schedule: planned.id }), journey: j.id, from: 'workouts' });
+  const { p, state, next, nextQuery } = journeyView(j, data, liveIds);
   return (
     <div className="flex min-w-0 flex-1 flex-col rounded-2xl border border-line bg-surface p-3">
       <Link to={`/journeys/${j.id}`} className="block">
@@ -58,7 +54,7 @@ function JourneyCard({ j, data, liveIds }: { j: Journey; data: CalendarData; liv
           ) : <span className="block text-sm text-muted">{p.day < 1 ? t.today.startsOn(fmtDay(j.startDate, { day: 'numeric', month: 'short' })) : p.weekly > 0 ? t.today.weekDone : th.noNext}</span>}
         </span>
         {next
-          ? <Link to={`/circuits/${next.id}/play?${query}`} aria-label={th.continueWith(j.name, next.name)} className="flex min-h-12 shrink-0 items-center rounded-xl bg-accent px-4 font-bold text-on-accent">{th.continue}</Link>
+          ? <Link to={`/circuits/${next.id}/play?${nextQuery}&from=workouts`} aria-label={th.continueWith(j.name, next.name)} className="flex min-h-12 shrink-0 items-center rounded-xl bg-accent px-4 font-bold text-on-accent">{th.continue}</Link>
           : <Link to={`/journeys/${j.id}`} aria-label={`${th.open}: ${j.name}`} className="flex min-h-12 shrink-0 items-center rounded-xl bg-surface-2 px-4 font-semibold">{th.open}</Link>}
       </div>
     </div>

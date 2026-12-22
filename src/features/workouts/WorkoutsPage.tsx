@@ -2,9 +2,9 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode 
 import { DndContext, DragOverlay, PointerSensor, TouchSensor, pointerWithin, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { db } from '../../data/db';
-import { useCircuits, useExerciseMap, useFolders, useJourneys } from '../../data/hooks';
+import { useCategories, useCircuits, useEquipment, useExerciseMap, useFolders, useJourneys } from '../../data/hooks';
 import { circuitsRepo, foldersRepo } from '../../data/repositories';
-import { matchesJourneyFilter } from '../../domain/journey/journey';
+import { DONE_STATES, DURATIONS, FILTER_GROUPS, NO_EQUIPMENT, NO_FILTERS, TYPE_KINDS, categoryOptions, doneByWorkout, filterCount, matchesWorkout, muscleOptions, workoutFacets, type FilterGroup, type WorkoutFilters } from '../../domain/search/workoutFilters';
 import { searchWorkouts } from '../../domain/search/workoutSearch';
 import { sortWorkouts, WORKOUT_SORTS, type WorkoutSort } from '../../domain/search/workoutSort';
 import { createCircuit } from '../../domain/circuit/factory';
@@ -17,14 +17,14 @@ import { t } from '../../i18n/en';
 import { useCalendarData } from '../calendar/calendarUI';
 import { TodayCard } from '../calendar/TodayCard';
 import { ContinueCard } from '../player/ContinueCard';
-import { useWorkoutsStore } from '../../state/workoutsStore';
+import { useWorkoutsStore, WORKOUT_VIEWS } from '../../state/workoutsStore';
 import { Icon } from '../../ui/Icon';
 import { ActiveJourneys } from './ActiveJourneys';
 import { useToast } from '../../state/toastStore';
-import { LEVELS, workoutLevel } from '../../domain/circuit/profile';
+import { LEVELS } from '../../domain/circuit/profile';
 import { useEquipmentMap } from './WorkoutMeta';
 import { WorkoutCard, type WorkoutCardProps } from './WorkoutCard';
-import { FolderSheet, WorkoutFilterSheet } from './WorkoutFilterSheet';
+import { FolderSheet, WorkoutFilterSheet, type FilterOptions } from './WorkoutFilterSheet';
 import { useCan } from '../../access/session';
 
 function DropTarget({ id, active, onClick, children }: { id: string; active?: boolean; onClick?: () => void; children: ReactNode }) {
@@ -52,9 +52,14 @@ export function WorkoutsPage() {
   const folders = useFolders();
   const allJourneys = useJourneys();
   const journeys = useMemo(() => (allJourneys ?? []).filter((j) => j.status !== 'archived'), [allJourneys]);
-  const { levels, query, setQuery, folderId, setFolder: setFolderId, favoritesOnly, toggleFavorites, tags, journeys: pickedJourneys, toggle, maxMinutes, setMaxMinutes, view, sort, setPrefs, clear: clearAll } = useWorkoutsStore();
-  // A journey archived or deleted since it was picked no longer filters.
-  const journeyFilter = useMemo(() => pickedJourneys.filter((id) => id === 'none' || journeys.some((j) => j.id === id)), [pickedJourneys, journeys]);
+  const { query, setQuery, bestFirst, setBestFirst, filters: picked, setFilters, toggle, view, sort, setPrefs, clear: clearAll } = useWorkoutsStore();
+  // A journey or folder archived or deleted since it was picked no longer filters.
+  const filters = useMemo<WorkoutFilters>(() => ({
+    ...picked,
+    journeys: picked.journeys.filter((id) => id === 'none' || journeys.some((j) => j.id === id)),
+    folderId: picked.folderId === 'none' || (folders ?? []).some((f) => f.id === picked.folderId) ? picked.folderId : 'all',
+  }), [picked, journeys, folders]);
+  const { folderId, favoritesOnly } = filters;
   const [showFilters, setShowFilters] = useState(false);
   const [showFolders, setShowFolders] = useState(false);
   const data = useCalendarData();
@@ -69,7 +74,8 @@ export function WorkoutsPage() {
   const [renameTo, setRenameTo] = useState('');
 
   const eqByKey = useEquipmentMap();
-  const allTags = useMemo(() => [...new Set((circuits ?? []).flatMap((c) => c.tags))].sort(), [circuits]);
+  const categories = useCategories();
+  const equipment = useEquipment();
   const [dragging, setDragging] = useState<string | null>(null);
   const setToast = useToast((x) => x.show);
   const sensors = useSensors(
@@ -77,29 +83,38 @@ export function WorkoutsPage() {
     useSensor(TouchSensor, { activationConstraint: { delay: 120, tolerance: 6 } }),
   );
   const summaries = useMemo(() => new Map((circuits ?? []).map((c) => [c.id, summarizeCircuit(c, (id) => exMap?.get(id))])), [circuits, exMap]);
-  const lastDone = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const s of data?.sessions ?? []) m.set(s.circuitId, Math.max(m.get(s.circuitId) ?? 0, s.startedAt));
-    return m;
-  }, [data?.sessions]);
-  const visible = useMemo(() => {
-    const seconds = (id: string) => summaries.get(id)?.totalSec ?? 0;
-    const filtered = (circuits ?? []).filter(
-        (c) =>
-          (folderId === 'all' || (folderId === 'none' ? !c.folderId || !(folders ?? []).some((f) => f.id === c.folderId) : c.folderId === folderId))
-          && (!favoritesOnly || c.isFavorite) && (!tags.length || tags.some((x) => c.tags.includes(x)))
-          && (!levels.length || (!!exMap && levels.some((l) => l === workoutLevel(c, exMap))))
-          && (!maxMinutes || (fitsMinutes(seconds(c.id), maxMinutes) && seconds(c.id) > 0))
-          && matchesJourneyFilter(c.id, new Set(journeyFilter), journeys),
-    );
-    return searchWorkouts(sortWorkouts(filtered, sort, { seconds, lastDone: (id) => lastDone.get(id) }), deferredQuery, {
-      exercise: (id) => exMap?.get(id),
-      folderName: (c) => folders?.find((f) => f.id === c.folderId)?.name,
-      journeyNames: (c) => journeys.filter((j) => j.workoutIds.includes(c.id)).map((j) => j.name),
+  const facets = useMemo(() => {
+    const ctx = { exMap: exMap ?? new Map(), categories: categories ?? [], folders: folders ?? [], journeys, done: doneByWorkout(data?.sessions ?? []) };
+    return new Map((circuits ?? []).map((c) => [c.id, workoutFacets(c, summaries.get(c.id)!, ctx)]));
+  }, [circuits, summaries, exMap, categories, folders, journeys, data?.sessions]);
+  const options = useMemo<FilterOptions>(() => ({
+    durations: DURATIONS.map((d) => ({ key: d.key, label: t.workouts.filters.range(d.from, d.to) })),
+    levels: LEVELS.map((l) => ({ key: l, label: t.difficulty[l] })),
+    categories: categoryOptions(circuits ?? [], categories ?? []),
+    types: TYPE_KINDS,
+    muscles: muscleOptions(categories ?? []),
+    equipment: [{ key: NO_EQUIPMENT, label: t.workouts.filters.noEquipment }, ...(equipment ?? []).filter((e) => e.key !== 'bodyweight').map((e) => ({ key: e.key, label: e.label }))],
+    journeys: [...journeys.map((j) => ({ key: j.id, label: `${j.icon} ${j.name}` })), { key: 'none', label: t.journeys.noJourney }],
+    done: DONE_STATES.map((d) => ({ key: d, label: t.workouts.filters.doneStates[d] })),
+  }), [circuits, categories, equipment, journeys]);
+  // Search first, over everything; the filters then narrow down what it found.
+  const found = useMemo(() => {
+    const sorted = sortWorkouts(circuits ?? [], sort, {
+      seconds: (id) => facets.get(id)?.seconds ?? 0, lastDone: (id) => facets.get(id)?.lastDone, timesDone: (id) => facets.get(id)?.timesDone ?? 0,
     });
-  }, [circuits, folders, folderId, favoritesOnly, tags, journeyFilter, journeys, deferredQuery, exMap, maxMinutes, levels, summaries, sort, lastDone]);
-  const advancedCount = levels.length + tags.length + journeyFilter.length + (maxMinutes ? 1 : 0);
-  const unfiltered = folderId === 'all' && !favoritesOnly && advancedCount === 0 && !query.trim();
+    const named = (group: FilterGroup, keys: string[]) => options[group].filter((o) => keys.includes(o.key)).map((o) => o.label);
+    return searchWorkouts(sorted, deferredQuery, {
+      exercise: (id) => exMap?.get(id),
+      bestFirst,
+      labels: (c) => {
+        const w = facets.get(c.id);
+        return w ? [folders?.find((f) => f.id === w.folderId)?.name ?? '', ...named('journeys', w.journeys.filter((id) => id !== 'none')), ...named('categories', w.categories), ...named('equipment', w.equipment)] : [];
+      },
+    });
+  }, [circuits, sort, facets, options, deferredQuery, bestFirst, exMap, folders]);
+  const visible = useMemo(() => found.filter(({ c }) => matchesWorkout(facets.get(c.id)!, filters, fitsMinutes)), [found, facets, filters]);
+  const activeCount = filterCount(filters);
+  const unfiltered = activeCount === 0 && !query.trim();
 
   // "Find a workout" (here or on Today) goes straight to the collection.
   const { state } = useLocation() as { state: { find?: boolean } | null };
@@ -120,10 +135,10 @@ export function WorkoutsPage() {
   if (!circuits || !folders || !exMap || !data) return <div className="p-6 text-muted">Loading…</div>;
 
   const activeChips = [
-    ...(maxMinutes ? [{ key: 'time', label: t.workouts.upTo(maxMinutes), off: () => setMaxMinutes(undefined) }] : []),
-    ...LEVELS.filter((l) => levels.includes(l)).map((l) => ({ key: `l-${l}`, label: t.difficulty[l], off: () => toggle('levels', l) })),
-    ...tags.map((x) => ({ key: `t-${x}`, label: `#${x}`, off: () => toggle('tags', x) })),
-    ...journeyFilter.map((id) => { const j = journeys.find((x) => x.id === id); return { key: `j-${id}`, label: j ? `${j.icon} ${j.name}` : t.journeys.noJourney, off: () => toggle('journeys', id) }; }),
+    ...(favoritesOnly ? [{ key: 'fav', label: `★ ${t.workouts.favorites}`, off: () => setFilters({ favoritesOnly: false }) }] : []),
+    ...(folderId !== 'all' ? [{ key: 'folder', label: folders.find((f) => f.id === folderId)?.name ?? t.builder.noFolder, off: () => setFilters({ folderId: 'all' }) }] : []),
+    ...(filters.maxMinutes ? [{ key: 'time', label: t.workouts.upTo(filters.maxMinutes), off: () => setFilters({ maxMinutes: undefined }) }] : []),
+    ...FILTER_GROUPS.flatMap((g) => filters[g].map((x) => ({ key: `${g}-${x}`, label: options[g].find((o) => o.key === x)?.label ?? x.replace(/^tag:/, ''), off: () => toggle(g, x) }))),
   ];
   const activeFolder = folders.find((f) => f.id === folderId);
   const inActive = activeFolder ? circuits.filter((c) => c.folderId === activeFolder.id).length : 0;
@@ -172,19 +187,31 @@ export function WorkoutsPage() {
         ) : (
           <>
             <div className="flex gap-2">
-              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.workouts.searchPlaceholder} aria-label={t.journeys.search}
-                className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 placeholder:text-muted" />
-              <button onClick={() => setShowFilters(true)} aria-label={`${t.workouts.advancedFilters}${advancedCount ? ` (${advancedCount})` : ''}`}
-                className={`flex min-h-12 min-w-12 items-center justify-center gap-1 rounded-xl border px-3 font-bold ${advancedCount ? 'border-accent bg-accent text-on-accent' : 'border-line bg-surface'}`}>
-                <Icon name="filter" />{advancedCount > 0 && advancedCount}
+              <div className="relative min-w-0 flex-1">
+                <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.workouts.searchPlaceholder} aria-label={t.journeys.search} enterKeyHint="search"
+                  className="h-12 w-full rounded-xl border border-line bg-surface pr-12 pl-3 placeholder:text-muted [&::-webkit-search-cancel-button]:hidden" />
+                {query && <button onClick={() => setQuery('')} aria-label={t.workouts.clearSearch} className="absolute top-0 right-0 flex size-12 items-center justify-center text-xl text-muted">✕</button>}
+              </div>
+              <button onClick={() => setShowFilters(true)} aria-label={`${t.workouts.advancedFilters}${activeCount ? ` (${activeCount})` : ''}`}
+                className={`flex min-h-12 min-w-12 items-center justify-center gap-1 rounded-xl border px-3 font-bold ${activeCount ? 'border-accent bg-accent text-on-accent' : 'border-line bg-surface'}`}>
+                <Icon name="filter" />{activeCount > 0 && activeCount}
               </button>
             </div>
             <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4">
               <Chip active={unfiltered} onClick={clearAll}>{t.workouts.all}</Chip>
-              <Chip active={favoritesOnly} onClick={toggleFavorites}>★ {t.workouts.favorites}</Chip>
+              <Chip active={favoritesOnly} onClick={() => setFilters({ favoritesOnly: !favoritesOnly })}>★ {t.workouts.favorites}</Chip>
               <Chip active={folderId !== 'all'} onClick={() => setShowFolders(true)}>{folderId === 'all' ? t.workouts.myFolders : activeFolder?.name ?? t.builder.noFolder} ▾</Chip>
-              {activeChips.map((c) => <Chip key={c.key} active onClick={c.off}>{c.label} ✕</Chip>)}
             </div>
+            {activeChips.length > 0 && (
+              <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4" role="group" aria-label={t.workouts.advancedFilters}>
+                <button onClick={() => setFilters(NO_FILTERS)} className="min-h-11 shrink-0 px-1 font-semibold text-accent">{t.library.clearAll}</button>
+                {activeChips.map((c) => (
+                  <button key={c.key} onClick={c.off} aria-label={t.workouts.removeFilter(c.label)} className="flex min-h-11 max-w-56 shrink-0 items-center gap-2 rounded-full border border-accent px-3 text-[15px] font-medium">
+                    <span className="truncate">{c.label}</span><span aria-hidden className="text-muted">✕</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </>
         )}
       </div>
@@ -192,13 +219,16 @@ export function WorkoutsPage() {
       {/* Full height while filtering, so a short result can still reach the top of the screen. */}
       <div className={`px-4 pt-1 pb-6 ${unfiltered ? '' : 'min-h-full'}`}>
         {circuits.length > 0 && (
-          <div className="flex min-h-12 items-center gap-2">
-            <p className="flex-1 text-sm font-semibold whitespace-nowrap text-muted" role="status">{t.workouts.count(visible.length)}</p>
-            <select value={sort} onChange={(e) => setPrefs({ sort: e.target.value as WorkoutSort })} aria-label={t.workouts.sortBy} className="h-11 min-w-0 rounded-xl border border-line bg-surface px-2 text-[15px] font-medium">
+          <div className="flex min-h-12 flex-wrap items-center gap-x-2 pb-1">
+            <p className="basis-full pt-1 text-sm font-semibold whitespace-nowrap text-muted sm:flex-1 sm:basis-auto sm:pt-0" role="status">{unfiltered ? t.workouts.count(visible.length) : t.workouts.countOf(visible.length, circuits.length)}</p>
+            <select value={query.trim() && bestFirst ? 'best' : sort} aria-label={t.workouts.sortBy}
+              onChange={(e) => { if (e.target.value === 'best') { setBestFirst(true); return; } setBestFirst(false); setPrefs({ sort: e.target.value as WorkoutSort }); }}
+              className="h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface px-2 text-[15px] font-medium sm:flex-none">
+              {query.trim() && <option value="best">{t.workouts.bestMatch}</option>}
               {WORKOUT_SORTS.map((x) => <option key={x} value={x}>{t.workouts.sorts[x]}</option>)}
             </select>
             <div role="group" aria-label={t.workouts.viewLabel} className="flex rounded-xl border border-line bg-surface">
-              {(['list', 'grid'] as const).map((v) => (
+              {WORKOUT_VIEWS.map((v) => (
                 <button key={v} onClick={() => setPrefs({ view: v })} aria-pressed={view === v} aria-label={t.workouts.views[v]}
                   className={`flex size-11 items-center justify-center rounded-xl ${view === v ? 'bg-surface-2 text-accent' : 'text-muted'}`}><Icon name={v} /></button>
               ))}
@@ -214,14 +244,14 @@ export function WorkoutsPage() {
             <button onClick={clearAll} className="mt-4 min-h-12 rounded-xl bg-surface-2 px-5 font-semibold">{t.workouts.showAll}</button>
           </div>
         ) : (
-          <ul className={view === 'grid' ? 'grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4' : 'grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3'}>
+          <ul className={view === 'grid' ? 'grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4' : `grid grid-cols-1 lg:grid-cols-2 ${view === 'compact' ? 'gap-1.5 lg:gap-x-3' : 'gap-2 lg:gap-3'}`}>
             {visible.map(({ c, via }) => <DraggableCard key={c.id} c={c} summary={summaries.get(c.id)} via={via} exMap={exMap} eqByKey={eqByKey} journeys={journeys} view={view} />)}
           </ul>
         )}
       </div>
 
       {showFilters && (
-        <WorkoutFilterSheet journeys={journeys} tags={allTags} resultCount={visible.length} onClose={() => setShowFilters(false)} />
+        <WorkoutFilterSheet options={options} folders={folders} facets={found.map(({ c }) => facets.get(c.id)!)} resultCount={visible.length} onClose={() => setShowFilters(false)} />
       )}
       {showFolders && (
         <FolderSheet circuits={circuits} folders={folders} onClose={() => setShowFolders(false)}
@@ -258,7 +288,7 @@ export function WorkoutsPage() {
               const f = await foldersRepo.add(folderName);
               setFolderName('');
               setShowFolder(false);
-              if (f) setFolderId(f.id);
+              if (f) setFilters({ folderId: f.id });
             }}
           >
             <input autoFocus value={folderName} onChange={(e) => setFolderName(e.target.value)} placeholder={t.workouts.folderName}
@@ -294,7 +324,7 @@ export function WorkoutsPage() {
                 const name = activeFolder.name;
                 await foldersRepo.remove(activeFolder.id);
                 setFolderSheet(null);
-                setFolderId(inActive ? 'none' : 'all');
+                setFilters({ folderId: inActive ? 'none' : 'all' });
                 setToast(t.workouts.folderDeleted(name, inActive));
               }}
               className="min-h-12 rounded-xl bg-danger font-semibold text-on-danger"

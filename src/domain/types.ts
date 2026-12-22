@@ -350,11 +350,18 @@ export type JourneyGoal = 'strength' | 'fatLoss' | 'endurance' | 'mobility' | 's
 export type JourneyStatus = 'active' | 'paused' | 'completed' | 'archived';
 /** Theme colour token, so journey colours follow the theme and keep their contrast. */
 export type JourneyColor = 'accent' | 'rest' | 'ready' | 'done' | 'danger' | 'muted';
+/** One session of a workout you decided not to do. */
+export interface JourneySkip { workoutId: ID; at: number }
+/** Your own milestone: reached after `workouts` completed workouts, or ticked by hand when that is missing. */
+export interface JourneyMilestone { id: ID; name: string; workouts?: number; doneAt?: number }
 export interface JourneyTarget { metric: string; value: number; unit?: string }
 
 export interface Journey extends SyncMeta {
   name: string;
   objective: string;
+  description?: string;
+  /** Your choice; missing = estimated from its workouts. */
+  difficulty?: Difficulty;
   goal: JourneyGoal;
   target?: JourneyTarget;
   startDate: string; // YYYY-MM-DD, local
@@ -366,6 +373,12 @@ export interface Journey extends SyncMeta {
   workoutIds: ID[];
   /** Planned sessions per week for a workout; missing = 1. */
   perWeek?: Record<ID, number>;
+  /** Workouts that don't count towards the plan. */
+  optionalIds?: ID[];
+  skips?: JourneySkip[];
+  /** Each workout unlocks once the ones before it were done or skipped. Missing = train in any order. */
+  inOrder?: boolean;
+  milestones?: JourneyMilestone[];
   templateKey?: string;
   /** Set by "Plan this journey". */
   plan?: JourneyPlan;
