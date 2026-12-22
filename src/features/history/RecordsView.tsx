@@ -42,7 +42,7 @@ export function RecordsView({ sessions }: { sessions: WorkoutSession[] }) {
   );
 }
 
-function RecordRow({ h, name }: { h: ExerciseHistory; name: string }) {
+export function RecordRow({ h, name }: { h: ExerciseHistory; name: string }) {
   const gain = formatGain(h);
   return (
     <Link to={`/library/${h.exerciseId}`} className="flex min-h-16 items-center gap-3 rounded-2xl bg-surface p-3">

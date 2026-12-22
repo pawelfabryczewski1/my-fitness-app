@@ -2,10 +2,11 @@
 import { calendarEn } from './calendar.en';
 import { coachEn } from './coach.en';
 import { mediaEn } from './media.en';
+import { statsEn } from './stats.en';
 import { accessEn } from './access.en';
 export const en = {
   appName: 'LevelApp',
-  tabs: { workouts: 'Workouts', calendar: 'Calendar', journeys: 'Journeys', library: 'Exercises', history: 'History', settings: 'Settings', coach: 'Coach' },
+  tabs: { workouts: 'Workouts', calendar: 'Calendar', journeys: 'Journeys', library: 'Exercises', history: 'History', stats: 'Stats', settings: 'Settings', coach: 'Coach' },
   nav: { main: 'Main', today: 'Today', train: 'Train', progress: 'Progress', coach: 'Coach' },
   today: {
     continueTitle: 'Workout in progress',
@@ -34,6 +35,7 @@ export const en = {
   calendar: calendarEn,
   coach: coachEn,
   media: mediaEn,
+  stats: statsEn,
   access: accessEn,
   library: {
     title: 'Exercises',

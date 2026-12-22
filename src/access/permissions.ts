@@ -49,6 +49,7 @@ export const TAB_PERMISSION: Record<string, Permission | null> = {
   '/coach': 'training.personal',
   '/library': 'exercises.view',
   '/history': 'training.personal',
+  '/stats': 'training.personal',
   '/settings': null,
 };
 
@@ -69,7 +70,7 @@ export const ROUTE_PERMISSIONS: [RegExp, Permission | Permission[]][] = [
   [/^\/library\/(new|[^/]+\/edit|[^/]+\/explainer)/, 'training.personal'],
   [/^\/library/, 'exercises.view'],
   [/^\/workouts/, 'workouts.view'],
-  [/^\/(today|calendar|coach|history)/, 'training.personal'],
+  [/^\/(today|calendar|coach|history|stats)/, 'training.personal'],
 ];
 
 export function routeAllowed(path: string, can: (p: Permission) => boolean): boolean {

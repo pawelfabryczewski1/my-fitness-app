@@ -30,6 +30,14 @@ export function exerciseTally(circuit: Circuit, sets: SetLog[]): { done: number;
   return { done, skipped: total - done };
 }
 
+/** Done and skipped exercises; a session without its plan is counted from its sets. */
+export function sessionTally(s: WorkoutSession): { done: number; skipped: number } {
+  if (s.circuitSnapshot?.blocks?.length) return exerciseTally(s.circuitSnapshot, s.sets);
+  const all = new Set(s.sets.map((x) => x.exerciseId));
+  const done = new Set(s.sets.filter((x) => x.status === 'completed').map((x) => x.exerciseId)).size;
+  return { done, skipped: all.size - done };
+}
+
 /** Personal records this workout sets. A first result has nothing to beat, so it is not one. */
 export function newRecords(sessions: WorkoutSession[], s: WorkoutSession): ExerciseHistory[] {
   const all = exerciseHistories([...liveSessions(sessions).filter((x) => x.id !== s.id), s]);
