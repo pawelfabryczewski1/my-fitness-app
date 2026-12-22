@@ -1,14 +1,18 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { guidedRepo } from '../../../data/guidedRepo';
+import { LEVELS } from '../../../domain/circuit/profile';
 import type { ChallengeState, ConditionState, EngineState, GuidedJourney, StepState } from '../../../domain/journey/engine/engine';
 import type { ChallengeDef, WorkoutStep } from '../../../domain/journey/engine/types';
 import type { Circuit, Exercise } from '../../../domain/types';
 import { t } from '../../../i18n/en';
 import { WorkoutDetails } from './WorkoutDetails';
 import { Icon } from '../../../ui/Icon';
+import { Chip } from '../../../ui/Chip';
 import { Sheet } from '../../../ui/Sheet';
 import { LevelBadge } from '../../workouts/WorkoutMeta';
 import { activityDate } from '../JourneyCard';
+import { TrackFork } from './Branches';
 import { conditionText, whyText } from './words';
 
 const g = t.guided;
@@ -27,6 +31,8 @@ export interface MapProps {
   playUrl: (workoutId: string) => string;
   onRestore: () => void;
   onTest: (testIds: string[]) => void;
+  /** Personal paths: put a challenge on your path or take it off. */
+  onPath?: (ids: string[]) => void;
 }
 
 /** The name a workout has in this journey, or its own. */
@@ -95,11 +101,19 @@ export function StepSheet({ c, s, p, onClose }: { c: ChallengeState; s: StepStat
         {locked && <p className="flex items-start gap-2 rounded-2xl bg-surface-2 p-3"><Icon name="lock" className="mt-0.5 size-5 shrink-0" />
           {c.status !== 'locked' ? g.finishFirst(before ? stepName(before, p) : '') : waits?.cond.type === 'challenge' ? g.challengeLocked(conditionText(waits, p.j.run.def)) : g.lockedOther}</p>}
         {s.status === 'missing' && !p.preview && <><p className="text-muted">{g.restoreHint}</p><button onClick={() => { p.onRestore(); onClose(); }} className={`${big} bg-accent text-on-accent`}>{g.restore}</button></>}
-        {w && <WorkoutDetails w={w} exMap={p.exMap} goal={s.def.goal} />}
+        {w && <WorkoutDetails w={w} exMap={p.exMap} goal={s.def.goal} others={!p.preview} />}
         {start && s.alternatives.length > 0 && (
           <div><Label>{g.instead}</Label>
             <ul className="space-y-2">{s.alternatives.map((id) => <li key={id}><Link to={p.playUrl(id)} className="flex min-h-12 items-center justify-center rounded-2xl bg-surface-2 px-3 font-semibold">{g.startInstead(p.circuits.get(id)?.name ?? '')}</Link></li>)}</ul>
           </div>
+        )}
+        {start && c.def.mode === 'adaptive' && c.status !== 'done' && c.steps.filter((x) => c.pool.includes(x.def.id) && (!x.away || x === s)).length > 1 && (
+          <button onClick={() => {
+            // The one closest in level takes its place.
+            const near = c.steps.filter((x) => x !== s && !x.away && c.pool.includes(x.def.id)).sort((a, b) => Math.abs(LEVELS.indexOf(a.def.level!) - LEVELS.indexOf(s.def.level!)) - Math.abs(LEVELS.indexOf(b.def.level!) - LEVELS.indexOf(s.def.level!)))[0];
+            void guidedRepo.adjust(p.j.id, { kind: 'swap', challengeId: c.def.id, stepId: s.def.id, to: s.away ? undefined : near?.def.workout }, true, 'you');
+            onClose();
+          }} className="min-h-12 w-full rounded-2xl bg-surface-2 px-3 font-semibold">{s.away ? g.adapt.suggestAgain : g.adapt.dontSuggest}</button>
         )}
         {s.workoutId && !p.preview && <Link to={`/circuits/${s.workoutId}`} className="flex min-h-12 items-center justify-center font-semibold text-accent">{g.seeWorkout} ›</Link>}
       </div>
@@ -112,14 +126,25 @@ function StageBody({ c, p }: { c: ChallengeState; p: MapProps }) {
   const name = (s: StepState) => stepName(s.def, p);
   const picked = c.steps.find((s) => s.def.id === pick);
   const extra = c.goals.filter((x) => x.cond.type !== 'milestones');
+  const running = !p.preview && c.status !== 'locked' && c.status !== 'done';
+  // With several ways, only yours is shown here; the others open from their branch.
+  const shown = c.track ? c.steps.filter((s) => c.track!.def.steps.includes(s.def.id)) : c.steps;
+  const levels = LEVELS.filter((l) => shown.some((s) => s.def.level === l));
+  const way = p.j.path?.ids ?? [];
   return (
     <div className="space-y-4 border-t border-line p-4">
       {c.def.description && <p>{c.def.description}</p>}
       {c.status === 'locked' && !p.preview && c.gates.some((x) => !x.met) && <div><Label>{g.opensAfter}</Label><Conditions list={c.gates.filter((x) => !x.met)} j={p.j} /></div>}
-      {!p.preview && c.def.mode === 'adaptive' && c.status !== 'locked' && c.status !== 'done' && (
+      {c.tracks.length > 0 && <TrackFork c={c} p={p} />}
+      {running && c.def.mode === 'adaptive' && (!c.tracks.length || c.track) && (
         <div className="rounded-2xl bg-surface-2 p-3">
           <p className="font-bold">{g.forLevel(t.difficulty[c.level!])}</p>
           {c.levelWhy.map((w) => <p key={w.kind} className="text-[15px] text-muted">{whyText(w)}</p>)}
+          {p.canStart && levels.length > 1 && (
+            <div role="group" aria-label={g.adapt.difficulty} className="mt-2 flex flex-wrap gap-2">
+              {levels.map((l) => <Chip key={l} active={c.level === l} onClick={() => { if (c.level !== l) void guidedRepo.adjust(p.j.id, { kind: 'level', challengeId: c.def.id, level: l }, true, 'you'); }}>{t.difficulty[l]}</Chip>)}
+            </div>
+          )}
           <p className="mt-1 text-sm text-muted">{g.allOpen}</p>
         </div>
       )}
@@ -145,11 +170,13 @@ function StageBody({ c, p }: { c: ChallengeState; p: MapProps }) {
           </ol>
         </div>
       )}
-      <div>
+      {(!c.tracks.length || c.track) && <div>
         <Label>{c.def.mode === 'milestone' ? g.supporting : g.workouts}</Label>
-        <WorkoutGrid steps={c.steps} name={name} preview={p.preview} onPick={(s) => setPick(s.def.id)} />
-      </div>
-      {!p.preview && c.status !== 'done' && c.status !== 'locked' && extra.length > 0 && <div><Label>{g.toFinish}</Label><Conditions list={extra} j={p.j} /></div>}
+        <WorkoutGrid steps={shown} name={name} preview={p.preview} onPick={(s) => setPick(s.def.id)} />
+        {c.status === 'done' && p.canStart && <p className="mt-2 text-sm text-muted">{g.adapt.repeat}</p>}
+      </div>}
+      {running && extra.length > 0 && <div><Label>{g.toFinish}</Label><Conditions list={extra} j={p.j} /></div>}
+      {p.onPath && p.canStart && c.status !== 'done' && !c.def.finale && way.length > 2 && <button onClick={() => p.onPath!(way.filter((x) => x !== c.def.id))} className="min-h-11 font-semibold text-danger">{g.adapt.removeFromPath}</button>}
       {picked && <StepSheet c={c} s={picked} p={p} onClose={() => setPick(undefined)} />}
     </div>
   );
@@ -160,17 +187,18 @@ const NODE: Record<ChallengeState['status'], string> = { done: 'bg-done text-on-
 /** The whole way as stages on one line: done, now, locked. The running one is open. */
 export function StageMap(p: MapProps) {
   const current = p.state.current?.def.id;
-  const first = p.preview ? undefined : current ?? undefined;
+  // Before starting, a challenge that splits shows its ways at once.
+  const first = p.preview ? p.state.challenges.find((c) => c.tracks.length)?.def.id : current;
   const [open, setOpen] = useState<string | undefined>(first);
   useEffect(() => { setOpen(first); }, [first]);
   return (
     <ol className="relative">
-      {p.state.challenges.map((c, i, all) => {
+      {p.state.challenges.map((c, i) => {
         const on = open === c.def.id;
         const status = p.preview ? 'open' : c.status;
         return (
           <li key={c.def.id} className="relative flex gap-3 pb-3">
-            {i < all.length - 1 && <span aria-hidden className={`absolute top-10 bottom-0 left-[1.1875rem] w-0.5 ${c.status === 'done' ? 'bg-done' : 'bg-line'}`} />}
+            <span aria-hidden className={`absolute top-10 bottom-0 left-[1.1875rem] w-0.5 ${c.status === 'done' ? 'bg-done' : 'bg-line'}`} />
             <span aria-hidden className={`relative mt-3 flex size-10 shrink-0 items-center justify-center rounded-full font-bold ${NODE[status]}`}>
               {status === 'done' ? <Icon name="check" /> : status === 'locked' ? <Icon name="lock" className="size-5" /> : i + 1}
             </span>
@@ -183,6 +211,7 @@ export function StageMap(p: MapProps) {
                       {!p.preview && <span className={status === 'done' ? 'font-semibold text-done' : status === 'current' ? 'font-semibold text-accent' : ''}>{g.status[status]}</span>}
                       <span>{g.modes[c.def.mode]}</span>
                       {c.def.level && <LevelBadge level={c.def.level} />}
+                      {c.track && !p.preview && <span className="font-semibold text-text">{c.track.def.name}</span>}
                       {!p.preview && status !== 'locked' && status !== 'done' && <span className="tabular-nums">{Math.round(c.pct * 100)}%</span>}
                     </span>
                     {!p.preview && status === 'current' && <span className="mt-2 block h-2 overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full bg-accent" style={{ width: `${c.pct * 100}%` }} /></span>}
@@ -195,18 +224,23 @@ export function StageMap(p: MapProps) {
           </li>
         );
       })}
+      <li className="flex gap-3">
+        <span aria-hidden className={`flex size-10 shrink-0 items-center justify-center rounded-full ${p.state.complete ? 'bg-done text-on-done' : 'border-2 border-dashed border-muted text-muted'}`}><Icon name="target" className="size-5" /></span>
+        <div className="min-w-0 flex-1 py-2"><h3 className="text-sm font-semibold text-muted">{g.fork.goal}</h3><p className="font-bold leading-tight">{p.j.run.def.outcomes.join(' · ') || p.j.run.def.name}</p></div>
+      </li>
     </ol>
   );
 }
 
 /** Adaptive journeys: the branches that are not on your way. */
-export function OffPath({ list }: { list: ChallengeDef[] }) {
+export function OffPath({ list, onAdd }: { list: ChallengeDef[]; onAdd?: (id: string) => void }) {
   return (
     <ul className="space-y-2 border-l-2 border-dashed border-line pl-4">
       {list.map((c) => (
         <li key={c.id} className="rounded-2xl border border-dashed border-line p-3">
           <span className="block font-semibold leading-tight">{c.name}</span>
           <span className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-muted">{c.area && <span>{g.areas[c.area]}</span>}{c.level && <LevelBadge level={c.level} />}</span>
+          {onAdd && <button onClick={() => onAdd(c.id)} aria-label={`${g.adapt.addToPath}: ${c.name}`} className="mt-1 min-h-11 font-semibold text-accent">{g.adapt.addToPath}</button>}
         </li>
       ))}
     </ul>

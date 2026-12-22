@@ -1,4 +1,4 @@
-import type { JourneyPath, JourneyRun } from './journey/engine/types';
+import type { Adjustment, JourneyPath, JourneyRun, TrackChoice } from './journey/engine/types';
 // Domain model for My Fitness App.
 import type { CoachProfile } from './coach/types';
 import type { MediaPreference, VisualKind } from './media/exerciseMedia';
@@ -392,6 +392,10 @@ export interface Journey extends SyncMeta {
   defId?: ID;
   /** The path you accepted, for journeys that adapt to your tests. */
   path?: JourneyPath;
+  /** The way you picked in challenges that have several, by challenge id. */
+  tracks?: Record<ID, TrackChoice>;
+  /** Difficulty, workouts and pace as you accepted, declined or set them, oldest first. */
+  adjustments?: Adjustment[];
   /** Challenges that were unlocked for you; they stay open when the definition changes later. */
   opened?: ID[];
   /** When a guided journey was finished; earns its badge. */

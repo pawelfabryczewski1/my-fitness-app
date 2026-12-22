@@ -32,3 +32,19 @@
 - [ ] **Road to the Perfect Split**: a smaller gap is better; the last target is a skill (yes or no).
 - [ ] Reach the last target: celebration, first result against best, workouts, time and targets reached.
 - [ ] Editor: change a target's description, difficulty and workouts, mark a workout as **Easier workout**, choose the exercise a test measures.
+
+## Adaptive journeys
+
+- [ ] **Road to Lower Body Performance**, before starting: the first stage shows its four ways, each opens with its workouts.
+- [ ] After two or more tests, **Where you stand** shows a level per area, what to improve first and the difficulty to start with. Results from other journeys are offered with one button.
+- [ ] **Choose your way**: one is recommended with its reason. Choose another, train once, switch back: the workouts still count.
+- [ ] Rate two workouts in a row with effort 6 or less: **Suggested changes** offers a harder level. **Keep it as it is** changes nothing; **Yes, change it** does. One easy workout suggests nothing.
+- [ ] Set the difficulty yourself in the stage. A new test result sets it again.
+- [ ] Skip the same planned workout twice on the calendar: another one is offered instead.
+- [ ] In a workout: **Don't suggest this one**, and **Other exercises for the same job**.
+- [ ] Untick equipment in Settings: workouts that need it are no longer suggested first, and the reason is shown.
+- [ ] Finish the first stage: new tests are asked for before the next split.
+- [ ] The last stage ends only when two tests beat your first results. The report shows start and now per area, challenges, workouts, gains, what is left to develop and a next journey.
+- [ ] **Road to Better Athletic Performance**: your path and the others are branches. Add a challenge from **Not on your path**, take one off. After new results, the suggestion says what changed.
+- [ ] Coach tab: running guided journeys with the reason for the next step. **Changes so far** lists every choice.
+- [ ] Editor: add ways to a *Your level* challenge, set when a harder level or another workout is suggested, use *Tests improved* as a goal.

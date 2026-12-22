@@ -3,7 +3,7 @@
 import type { Difficulty, ID, JourneyColor, JourneyGoal, SyncMeta } from '../../types';
 
 export type ProgressionMode = 'sequential' | 'milestone' | 'adaptive';
-export type Area = 'strength' | 'power' | 'speed' | 'agility' | 'mobility' | 'flexibility' | 'stability' | 'endurance';
+export type Area = 'strength' | 'power' | 'speed' | 'agility' | 'mobility' | 'flexibility' | 'stability' | 'endurance' | 'balance' | 'coordination' | 'core';
 export type MeasureKind = 'reps' | 'time' | 'distance' | 'weight' | 'height' | 'flexibility' | 'angle' | 'score' | 'skill';
 
 /** A workout by id, or 'tpl:<key>' for a ready-made one, so a definition works on every phone. */
@@ -32,6 +32,8 @@ export type Condition =
   | { type: 'level'; area: Area; level: Difficulty }
   | { type: 'steps'; count: number }
   | { type: 'milestones'; count: number }
+  /** Tests with a better result than your first one. */
+  | { type: 'improved'; count: number }
   | { type: 'challenge'; challengeId: ID };
 
 export interface WorkoutStep {
@@ -61,6 +63,17 @@ export interface MilestoneDef {
   steps?: ID[];
 }
 
+/** One of several ways to do the same challenge. */
+export interface TrackDef {
+  id: ID;
+  name: string;
+  description: string;
+  /** What it develops; your tests of these decide which way is recommended. */
+  areas: Area[];
+  /** Its workouts (step ids of the challenge). */
+  steps: ID[];
+}
+
 export interface ChallengeDef {
   id: ID;
   name: string;
@@ -68,6 +81,8 @@ export interface ChallengeDef {
   mode: ProgressionMode;
   steps: WorkoutStep[];
   milestones: MilestoneDef[];
+  /** Different ways through this challenge. You pick one and can change it; every workout keeps counting. */
+  tracks?: TrackDef[];
   /** Adaptive paths choose challenges by area and level. */
   area?: Area;
   level?: Difficulty;
@@ -91,10 +106,14 @@ export interface AdaptiveRules {
   maxAreas: number;
   /** Ask for new tests after this many weeks. */
   reassessWeeks: number;
-  /** Easy workouts in a row before a harder one is suggested. */
+  /** Easy workouts in a row before a harder level is proposed. */
   easyToLevelUp: number;
+  /** Very hard or stopped workouts in a row before an easier level is proposed. */
+  hardToEase: number;
+  /** Times a workout is skipped or stopped before another one is proposed. */
+  skipsToSwap: number;
 }
-export const DEFAULT_ADAPTIVE: AdaptiveRules = { weakestGets: 2, maxAreas: 3, reassessWeeks: 4, easyToLevelUp: 2 };
+export const DEFAULT_ADAPTIVE: AdaptiveRules = { weakestGets: 2, maxAreas: 3, reassessWeeks: 4, easyToLevelUp: 2, hardToEase: 2, skipsToSwap: 2 };
 
 export type Publication = 'draft' | 'published' | 'archived';
 
@@ -141,9 +160,30 @@ export interface JourneyPath {
   at: number;
 }
 
+/** The way you picked through a challenge. */
+export interface TrackChoice { id: ID; at: number }
+
+export type Change =
+  | { kind: 'level'; challengeId: ID; level: Difficulty }
+  /** Another workout instead of a step; without `to` the step is back. */
+  | { kind: 'swap'; challengeId: ID; stepId: ID; to?: WorkoutRef }
+  | { kind: 'pace'; perWeek: number };
+/** Your answer to a proposal, or a change you made yourself. Kept as a list, so you can see what changed and when. */
+export interface Adjustment { id: ID; at: number; change: Change; accepted: boolean; by: 'you' | 'coach' }
+
+/** What else on this phone matters for recommendations. */
+export interface RunContext {
+  /** Per workout: days it was planned in this journey but skipped or missed. */
+  skips: Map<ID, number[]>;
+  /** Workouts that need equipment you unticked in Settings. */
+  lacking: Set<ID>;
+  favourites: Set<ID>;
+}
+
 export interface JourneyRun {
   def: JourneyDefinition;
   tests: Assessment[];
   /** Which workout on this phone a reference stands for. */
   circuits: Map<WorkoutRef, ID>;
+  context?: RunContext;
 }

@@ -1,13 +1,15 @@
+import { useMemo } from 'react';
+import { alternatives } from '../../../domain/coach/edit';
 import type { Circuit, Exercise } from '../../../domain/types';
 import { formatDuration, summarizeCircuit } from '../../../domain/summary/summary';
 import { t } from '../../../i18n/en';
 import { openExplainer } from '../../explainer/explainerStore';
-import { WorkoutFacts } from '../../workouts/WorkoutMeta';
+import { useEquipmentMap, WorkoutFacts } from '../../workouts/WorkoutMeta';
 
 const d = t.guided.details;
 
 /** What a workout is for and what is in it. Every exercise opens its instructions. */
-export function WorkoutDetails({ w, exMap, goal }: { w: Circuit; exMap: Map<string, Exercise>; goal?: string }) {
+export function WorkoutDetails({ w, exMap, goal, others }: { w: Circuit; exMap: Map<string, Exercise>; goal?: string; /** Also name exercises that could stand in. */ others?: boolean }) {
   const objective = goal ?? w.description;
   return (
     <div className="space-y-3">
@@ -40,6 +42,28 @@ export function WorkoutDetails({ w, exMap, goal }: { w: Circuit; exMap: Map<stri
           </section>
         );
       })}
+      {others && <Others w={w} exMap={exMap} />}
     </div>
+  );
+}
+
+/** For each exercise of the main part up to two others for the same muscles and movement, with your equipment. */
+function Others({ w, exMap }: { w: Circuit; exMap: Map<string, Exercise> }) {
+  const equipment = useEquipmentMap();
+  const rows = useMemo(() => {
+    const have = new Set(['bodyweight', ...[...equipment.values()].filter((e) => e.available).map((e) => e.key)]);
+    const main = w.blocks.filter((b) => b.kind !== 'warmup').flatMap((b) => b.exercises.map((x) => x.exerciseId));
+    const used = new Set(main);
+    return [...used].flatMap((id) => { const e = exMap.get(id); const list = e ? alternatives(e, [...exMap.values()], have, e.difficulty, used, 2) : []; return list.length ? [{ e: e!, list }] : []; });
+  }, [w, exMap, equipment]);
+  if (!rows.length) return null;
+  return (
+    <details>
+      <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-accent">{t.guided.coach.otherExercises}</summary>
+      <ul className="space-y-2">{rows.map(({ e, list }) => (
+        <li key={e.id}><span className="text-sm text-muted">{e.name}</span>
+          <span className="flex flex-wrap gap-2">{list.map((x) => <button key={x.id} onClick={() => openExplainer(x.id)} className="min-h-11 rounded-xl bg-surface-2 px-3 text-left text-[15px] font-medium">{x.name}</button>)}</span></li>
+      ))}</ul>
+    </details>
   );
 }

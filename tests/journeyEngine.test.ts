@@ -3,11 +3,14 @@ import { createJourney, journeyProgress, journeyState, newMilestones, nextInJour
 import { changes, evaluate, outcomeOf, remainingWorkouts, type GuidedJourney } from '../src/domain/journey/engine/engine';
 import { SHIPPED_JOURNEYS } from '../src/domain/journey/engine/definitions';
 import { problems } from '../src/domain/journey/engine/validate';
-import type { Assessment, ChallengeDef, JourneyDefinition } from '../src/domain/journey/engine/types';
+import { levelChanges, nextJourney, profileOf } from '../src/domain/journey/engine/profile';
+import { insights } from '../src/domain/journey/engine/insights';
+import { recommendTrack } from '../src/domain/journey/engine/tracks';
+import type { Adjustment, Assessment, ChallengeDef, JourneyDefinition } from '../src/domain/journey/engine/types';
 import { GUIDED_TEMPLATES } from '../src/domain/templates/guided';
 import { TEMPLATES } from '../src/domain/templates/templates';
 import { EXERCISE_SEEDS } from '../src/data/seed/exercises';
-import type { WorkoutSession } from '../src/domain/types';
+import type { Difficulty, WorkoutSession } from '../src/domain/types';
 
 const T0 = new Date(2026, 11, 1, 12).getTime();
 const H = 3_600_000;
@@ -155,13 +158,24 @@ describe('adaptive', () => {
     expect(status(later).challenges.map((c) => c.def.id)).toEqual(path.ids);
     expect(status(later).suggestions[0].ids).not.toEqual(path.ids);
   });
-  it('raises the level after easy workouts and lowers it after a very hard one', () => {
-    const j = run(ath, A, { path: { ids: ['mobility-1', 'integrated'], at: T0 + 4 * H } });
-    const at = (rpes: (number | undefined)[]) => { const s = status(j, rpes.map((rpe, i) => did('hips-01', 5 + i, { rpe }))); return s.challenges[0]; };
-    expect(at([]).level).toBe('beginner');
-    expect(at([5, 5])).toMatchObject({ level: 'intermediate', levelWhy: [{ kind: 'stepUp', easy: 2 }] });
-    expect(at([5, 5, 9]).level).toBe('beginner');
-    expect(at([undefined, undefined, undefined]).level).toBe('beginner');
+  it('proposes a level after easy or hard workouts in a row, never after one, and changes nothing without a yes', () => {
+    const at = (rpes: (number | undefined)[], adjustments: Adjustment[] = []) => status(run(ath, A, { path: { ids: ['mobility-1', 'integrated'], at: T0 + 4 * H }, adjustments }), rpes.map((rpe, i) => did('hips-01', 5 + i, { rpe })));
+    const yes = (level: Difficulty, hour: number, accepted = true): Adjustment => ({ id: `x${hour}`, at: T0 + hour * H, change: { kind: 'level', challengeId: 'mobility-1', level }, accepted, by: 'coach' });
+    expect(at([5]).proposals).toEqual([]);
+    expect(at([undefined, undefined, undefined]).proposals).toEqual([]);
+    expect(at([5, 5])).toMatchObject({ current: { level: 'beginner' }, proposals: [{ change: { kind: 'level', level: 'intermediate' }, why: { kind: 'easy', n: 2 }, from: 'beginner' }] });
+    expect(at([5, 5], [yes('intermediate', 7)])).toMatchObject({ current: { level: 'intermediate', levelWhy: [{ kind: 'adjusted' }] }, proposals: [] });
+    // A no is remembered: only new signs bring it back.
+    expect(at([5, 5], [yes('intermediate', 7, false)])).toMatchObject({ current: { level: 'beginner' }, proposals: [] });
+    expect(at([5, 5, 5, 5], [yes('intermediate', 6.5, false)]).proposals).toHaveLength(1);
+    expect(at([5, 5, 9], [yes('intermediate', 6.5)]).proposals).toEqual([]);
+    expect(at([5, 5, 9, 10], [yes('intermediate', 6.5)]).proposals[0]).toMatchObject({ change: { level: 'beginner' }, why: { kind: 'hard', n: 2 } });
+  });
+  it('a newer test says more than the level you agreed on', () => {
+    const adjustments: Adjustment[] = [{ id: 'x', at: T0 + 6 * H, change: { kind: 'level', challengeId: 'mobility-1', level: 'advanced' }, accepted: true, by: 'you' }];
+    const path = { ids: ['mobility-1', 'integrated'], at: T0 + 4 * H };
+    expect(status(run(ath, A, { path, adjustments })).current?.level).toBe('advanced');
+    expect(status(run(ath, [...A, result('deep-squat', 40, 9)], { path, adjustments })).current?.level).toBe('intermediate');
   });
   it('finishes after its number of workouts and asks for new tests after some weeks', () => {
     const j = run(ath, A, { path: { ids: ['mobility-1', 'integrated'], at: T0 + 4 * H } });
@@ -297,5 +311,96 @@ describe('milestone training and results', () => {
     expect(outcomeOf(run(pull, tests), [], result('pull-ups', 21, 3))).toMatchObject({ finished: true });
     const split = outcomeOf(run(def('def_perfect-split'), [result('split-gap', 35, 1)]), [], result('split-gap', 38, 2))!;
     expect(split).toMatchObject({ record: false, sinceLast: -3, target: { need: 30, gap: 8 } });
+  });
+});
+
+describe('ways through a challenge', () => {
+  const low = def('def_lower-body');
+  const D = 24 * H;
+  /** Strong legs, weak jump. */
+  const T = [result('squats', 40, 1), result('broad-jump', 120, 2), result('deep-squat', 60, 3), result('one-leg', 15, 4)];
+  const way = (id: string, challenge = 'lb-develop', at = T0 + 5 * H) => ({ [challenge]: { id, at } });
+
+  it('tests first, then a recommendation with its reason, and you choose', () => {
+    expect(status(run(low)).next).toMatchObject({ kind: 'test', why: [{ kind: 'untested', done: 0, of: 4 }] });
+    const s = status(run(low, T));
+    expect(s.next).toEqual({ kind: 'track', challengeId: 'lb-develop' });
+    expect(s.workout).toBeUndefined();
+    expect(s.current!.tracks).toHaveLength(4);
+    expect(s.current!.tracks.filter((x) => x.recommended).map((x) => [x.def.id, x.recommended])).toEqual([['lbd-power', { kind: 'weakest', area: 'power', level: 'beginner' }]]);
+  });
+  it('recommends the combined way when no area stands out, and nothing without tests', () => {
+    const even = [result('squats', 5, 1), result('broad-jump', 100, 2), result('deep-squat', 5, 3), result('one-leg', 2, 4)];
+    expect(recommendTrack(low.challenges[0], status(run(low, even)).areas)).toEqual({ id: 'lbd-combined', why: { kind: 'even', level: 'beginner' } });
+    expect(recommendTrack(low.challenges[0], status(run(low)).areas)).toBeUndefined();
+  });
+  it('trains the way you chose, and switching keeps every workout', () => {
+    const s = status(run(low, T, { tracks: way('lbd-power') }), [did('feet-01', 6)]);
+    expect(s.workout).toMatchObject({ workoutId: 'tpl:feet-01', why: [{ kind: 'track', track: 'Explosive Power' }, { kind: 'level', area: 'power', level: 'beginner' }] });
+    const other = status(run(low, T, { tracks: way('lbd-mobility') }), [did('feet-01', 6)]);
+    expect(other.current!.workouts).toBe(1);
+    expect(other.workout?.workoutId).toBe('tpl:hips-02');
+  });
+  it('does not repeat one workout again and again without a reason', () => {
+    const s = status(run(low, T, { tracks: way('lbd-power') }), [did('feet-01', 6), did('feet-01', 7)]);
+    expect(s.workout?.workoutId).toBe('tpl:power-01');
+    expect(s.workout?.why).toContainEqual({ kind: 'variety' });
+  });
+  it('asks for new tests before the next split, and finishes only when results improved', () => {
+    const first = Array.from({ length: 8 }, (_, i) => did(i % 2 ? 'power-01' : 'feet-01', 6 + i));
+    const tracks = { ...way('lbd-power'), ...way('lbs-strength', 'lb-sharpen', T0 + 21 * H) };
+    expect(status(run(low, T, { tracks: way('lbd-power') }), first)).toMatchObject({ current: { def: { id: 'lb-sharpen' } }, next: { kind: 'test', why: [{ kind: 'fork' }] } });
+    const again = [...T, result('broad-jump', 170, 20)];
+    expect(status(run(low, again, { tracks: way('lbd-power') }), first).next).toEqual({ kind: 'track', challengeId: 'lb-sharpen' });
+    const all = [...first, ...Array.from({ length: 6 }, (_, i) => did('legs-07', 30 + i)), ...['legs-08', 'power-01', 'control-01', 'mix-02'].map((k, i) => did(k, 40 + i))];
+    const s = status(run(low, again, { tracks }), all, T0 + 60 * H);
+    expect(s).toMatchObject({ complete: false, next: { kind: 'test' } });
+    expect(s.next).toMatchObject({ testIds: ['squats', 'deep-squat', 'one-leg'] });
+    // A test that shows nothing new sends you back to training, not to the same test.
+    expect(status(run(low, [...again, result('squats', 40, 50), result('deep-squat', 60, 50), result('one-leg', 15, 50)], { tracks }), all, T0 + 60 * H).next?.kind).toBe('workout');
+    expect(status(run(low, [...again, result('squats', 45, 50)], { tracks }), all, T0 + 60 * H).complete).toBe(true);
+  });
+  it('offers another workout for one you keep skipping, and a substitute when equipment is missing', () => {
+    const j = (skips: number[], adjustments: Adjustment[] = [], lacking: string[] = []) => {
+      const x = run(low, T, { tracks: way('lbd-strength'), adjustments });
+      x.run.context = { skips: new Map([['tpl:legs-06', skips]]), lacking: new Set(lacking), favourites: new Set() };
+      return x;
+    };
+    expect(status(j([T0 + 2 * D])).proposals).toEqual([]);
+    const [p] = status(j([T0 + 2 * D, T0 + 3 * D])).proposals;
+    expect(p).toEqual({ change: { kind: 'swap', challengeId: 'lb-develop', stepId: 'lbd-3', to: 'tpl:legs-09' }, why: { kind: 'skipped', n: 2 } });
+    const s = status(j([T0 + 2 * D, T0 + 3 * D], [{ id: 'x', at: T0 + 4 * D, change: p.change, accepted: true, by: 'coach' }]));
+    expect(s.proposals).toEqual([]);
+    expect(s.workout?.workoutId).toBe('tpl:legs-09');
+    expect(status(j([], [], ['tpl:legs-06'])).workout?.workoutId).toBe('tpl:legs-09');
+    expect(status(j([], [], ['tpl:legs-06', 'tpl:legs-09'])).workout).toMatchObject({ workoutId: 'tpl:legs-01', why: expect.arrayContaining([{ kind: 'gearSkip' }]) });
+    expect(status(j([], [], ['01', '04', '06', '09', '10'].map((k) => `tpl:legs-${k}`))).workout?.why).toContainEqual({ kind: 'needsGear' });
+  });
+  it('suggests another pace only after three weeks that point the same way', () => {
+    const j = (adjustments: Adjustment[] = []) => run(low, T, { tracks: way('lbd-power'), adjustments });
+    const weekly = (days: number[]) => days.map((d) => did('feet-01', d * 24));
+    expect(status(j(), weekly([1, 8, 15]), T0 + 15 * D).proposals).toEqual([]);
+    const s = status(j(), weekly([1, 8, 15]), T0 + 22.5 * D);
+    expect(s.proposals).toMatchObject([{ change: { kind: 'pace', perWeek: 1 }, from: 3 }]);
+    // Two weeks off is a break, not a slower pace.
+    expect(status(j(), weekly([1]), T0 + 30 * D).proposals).toEqual([]);
+    expect(status(j([{ id: 'x', at: T0 + 22.5 * D, change: { kind: 'pace', perWeek: 1 }, accepted: true, by: 'coach' }]), weekly([1, 8, 15]), T0 + 23 * D)).toMatchObject({ pace: 1, proposals: [] });
+  });
+  it('reports the profile, what changed and what to do next', () => {
+    const later = [...T, result('broad-jump', 170, 50)];
+    const p = profileOf(low, later);
+    expect(p).toMatchObject({ strongest: [], weakest: [], startLevel: 'beginner' });
+    expect(profileOf(low, T)).toMatchObject({ weakest: ['power'], strongest: ['strength', 'mobility', 'stability'] });
+    expect(p.tested.find((a) => a.area === 'power')).toMatchObject({ start: 'beginner', now: 'intermediate' });
+    expect(levelChanges(low, later, T0 + 10 * H)).toEqual([{ area: 'power', from: 'beginner', to: 'intermediate' }]);
+    expect(nextJourney(low, profileOf(low, T), SHIPPED_JOURNEYS, [])).toMatchObject({ area: 'power', def: { id: 'def_explosive-performance' } });
+    expect(nextJourney(low, profileOf(low, T), SHIPPED_JOURNEYS, ['def_explosive-performance'])).toMatchObject({ def: { id: 'def_athletic-performance' } });
+    const j = run(low, later, { tracks: way('lbd-power') });
+    expect(insights(j, status(j), [], T0 + 60 * H).map((x) => x.kind)).toEqual(['better', 'nextChallenge']);
+  });
+  it('a way without workouts or areas cannot be published', () => {
+    const c = low.challenges[0];
+    const bad = { ...low, challenges: [{ ...c, tracks: [{ id: 'a', name: '', description: '', areas: [], steps: [] }] }] };
+    expect(problems(bad, () => true).map((x) => x.kind)).toEqual(expect.arrayContaining(['fewTracks', 'trackName', 'trackAreas', 'trackSteps']));
   });
 });

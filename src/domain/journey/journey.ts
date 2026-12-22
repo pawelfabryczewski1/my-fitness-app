@@ -3,6 +3,7 @@ import type { Circuit, Difficulty, Exercise, Journey, JourneyColor, JourneyGoal,
 import { dayKey, isCompleted, weekStart, weekStreak } from '../history/stats';
 import { LEVELS, workoutLevel } from '../circuit/profile';
 import { changes, evaluate, isGuided, type GuidedJourney } from './engine/engine';
+import { paceOf } from './engine/adapt';
 
 export const GOALS: JourneyGoal[] = ['strength', 'fatLoss', 'endurance', 'mobility', 'skill', 'custom'];
 export const COLORS: JourneyColor[] = ['accent', 'rest', 'ready', 'done', 'danger', 'muted'];
@@ -165,7 +166,7 @@ function guidedProgress(j: GuidedJourney, sessions: WorkoutSession[], all: Worko
   const day = dayOf(j, now);
   return {
     done: mine.length, extra: 0, skipped: 0, pct: s.pct, complete: s.complete, day, totalDays: totalDays(j), streak: weekStreak(mine, now),
-    thisWeek: mine.filter((x) => x.startedAt > now - 7 * DAY).length, weekly: j.run.def.perWeek, frequency: mine.length / Math.max(1, day / 7),
+    thisWeek: mine.filter((x) => x.startedAt > now - 7 * DAY).length, weekly: s.pace, frequency: mine.length / Math.max(1, day / 7),
     lastActivity: all[0]?.startedAt, workouts, timeline: [...mine].reverse().map((x) => x.endedAt),
   };
 }
@@ -249,7 +250,7 @@ export function nextInJourney(j: Journey, sessions: WorkoutSession[], liveIds: S
   const from = weekStart(now);
   if (isGuided(j)) {
     const week = journeySessions(j, sessions).filter((s) => s.startedAt >= from && isCompleted(s)).length;
-    return week < j.run.def.perWeek ? evaluate(j, sessions, now).workout?.workoutId : undefined;
+    return week < paceOf(j.adjustments, j.run.def.perWeek) ? evaluate(j, sessions, now).workout?.workoutId : undefined;
   }
   const p = journeyProgress(j, sessions, now, liveIds);
   const mine = journeySessions(j, sessions).filter((s) => s.startedAt >= from && isCompleted(s));

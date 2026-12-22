@@ -174,7 +174,9 @@ export function JourneyDefEditor() {
               <h2 className="text-lg font-bold">{a.rules}</h2>
               {d.path === 'adaptive' && <><Stepper label={a.weakestGets} value={rules.weakestGets} min={1} max={3} onChange={(weakestGets) => setRule({ weakestGets })} /><Stepper label={a.maxAreas} value={rules.maxAreas} min={1} max={8} onChange={(maxAreas) => setRule({ maxAreas })} /></>}
               <Stepper label={a.reassess} value={rules.reassessWeeks} min={1} max={26} onChange={(reassessWeeks) => setRule({ reassessWeeks })} format={a.weeksN} />
-              <Stepper label={a.easy} value={rules.easyToLevelUp} min={1} max={6} onChange={(easyToLevelUp) => setRule({ easyToLevelUp })} />
+              <Stepper label={a.easy} value={Math.max(2, rules.easyToLevelUp)} min={2} max={6} onChange={(easyToLevelUp) => setRule({ easyToLevelUp })} />
+              <Stepper label={a.hard} value={rules.hardToEase} min={2} max={6} onChange={(hardToEase) => setRule({ hardToEase })} />
+              <Stepper label={a.skips} value={rules.skipsToSwap} min={2} max={6} onChange={(skipsToSwap) => setRule({ skipsToSwap })} />
             </section>
           )}
 

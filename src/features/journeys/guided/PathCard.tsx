@@ -5,6 +5,7 @@ import type { PathSuggestion } from '../../../domain/journey/engine/paths';
 import { t } from '../../../i18n/en';
 import { useToast } from '../../../state/toastStore';
 import { Chip } from '../../../ui/Chip';
+import { levelChanges } from '../../../domain/journey/engine/profile';
 import { pathWhyText } from './words';
 
 const g = t.guided;
@@ -17,8 +18,11 @@ export function PathChoice({ j, paths, isNew, onDone }: { j: GuidedJourney; path
   const [busy, setBusy] = useState(false);
   const p = paths[Math.min(at, paths.length - 1)];
   const accept = async () => { setBusy(true); await guidedRepo.choosePath(j.id, p.ids); toast(g.pathSet); setBusy(false); onDone?.(); };
+  // Why there is something new to decide: what your tests say now and said when you chose.
+  const moved = isNew && j.path ? levelChanges(j.run.def, j.run.tests, j.path.at) : [];
   return (
     <div className="space-y-3">
+      {moved.length > 0 && <div className="rounded-xl bg-surface-2 p-3"><h3 className="text-sm font-semibold text-muted">{g.adapt.sinceChoice}</h3><ul>{moved.map((m) => <li key={m.area}>{g.adapt.areaChange(g.areas[m.area], m.from ? t.difficulty[m.from] : g.notTested, t.difficulty[m.to])}</li>)}</ul></div>}
       {paths.length > 1 && (
         <div role="group" aria-label={g.others} className="flex flex-wrap gap-2">
           {paths.map((x, i) => <Chip key={x.ids.join()} active={x === p} onClick={() => setAt(i)}>{i === 0 && isNew ? g.recommended : x.focus ? g.startWith(g.areas[x.focus]) : g.recommended}</Chip>)}

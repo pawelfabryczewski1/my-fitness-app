@@ -25,7 +25,7 @@ export function PlanJourneySheet(props: { j: Journey; onClose: () => void; onDon
 function PlanForm({ j, onClose, onDone, data }: { j: Journey; onClose: () => void; onDone: (n: number) => void; data: CalendarData }) {
   const liveIds = useMemo(() => new Set([...(data?.circuits.values() ?? [])].filter((c) => !c.isDraft).map((c) => c.id)), [data]);
   const guided = useMemo(() => (isGuided(j) ? evaluate(j, data.sessions) : undefined), [j, data.sessions]);
-  const perWeek = isGuided(j) ? (remainingWorkouts(guided!, 1, 1).length ? j.run.def.perWeek : 0) : weeklySequence(j, liveIds).length;
+  const perWeek = isGuided(j) ? (remainingWorkouts(guided!, 1, 1).length ? guided!.pace : 0) : weeklySequence(j, liveIds).length;
   const prev = j.plan;
   const [startDate, setStartDate] = useState(prev?.startDate && data && prev.startDate >= data.today ? prev.startDate : data.today);
   const [days, setDays] = useState(prev?.daysPerWeek ?? Math.min(7, Math.max(1, perWeek || 3)));

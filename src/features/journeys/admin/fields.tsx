@@ -50,7 +50,8 @@ export function Conditions({ value, onChange, d, workouts }: { value: Condition[
     ...(workouts ? [['workouts', a.condition.workouts] as [Condition['type'], string]] : []),
     ...(areas.length ? [['level', a.condition.level] as [Condition['type'], string]] : []),
   ];
-  const make = (type: Condition['type']): Condition => (type === 'workouts' ? { type, count: 4 } : type === 'level' ? { type, area: areas[0], level: 'intermediate' } : { type: 'test', testId: d.tests[0].id, target: NaN });
+  if (d.tests.length > 1) types.push(['improved', a.condition.improved]);
+  const make = (type: Condition['type']): Condition => (type === 'workouts' ? { type, count: 4 } : type === 'improved' ? { type, count: 1 } : type === 'level' ? { type, area: areas[0], level: 'intermediate' } : { type: 'test', testId: d.tests[0].id, target: NaN });
   return (
     <div className="space-y-2">
       {value.map((c, i) => {
@@ -69,6 +70,7 @@ export function Conditions({ value, onChange, d, workouts }: { value: Condition[
               </div>
             )}
             {c.type === 'workouts' && <div className="[&_button]:bg-surface"><Stepper label={a.condition.workouts} value={c.count} min={1} max={100} onChange={(count) => set({ ...c, count })} /></div>}
+            {c.type === 'improved' && <div className="[&_button]:bg-surface"><Stepper label={a.condition.improved} value={c.count} min={1} max={Math.max(1, d.tests.length)} onChange={(count) => set({ ...c, count })} /></div>}
             {c.type === 'level' && (
               <div className="grid grid-cols-2 gap-2">
                 <Select label={a.area} value={c.area} onChange={(area) => set({ ...c, area })} options={areas.map((x) => [x, t.guided.areas[x]])} />
