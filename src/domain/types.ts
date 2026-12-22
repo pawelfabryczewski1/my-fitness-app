@@ -394,6 +394,8 @@ export interface Journey extends SyncMeta {
   path?: JourneyPath;
   /** Challenges that were unlocked for you; they stay open when the definition changes later. */
   opened?: ID[];
+  /** When a guided journey was finished; earns its badge. */
+  completedAt?: number;
   /** Joined on reading, never stored. */
   run?: JourneyRun;
 }

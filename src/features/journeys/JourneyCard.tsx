@@ -38,7 +38,7 @@ export function JourneyProgressLine({ v }: { v: JourneyView }) {
       <span className="flex items-baseline justify-between gap-3">
         <span className="text-[15px] font-semibold">{t.journeys.progress(p.done, p.planned)}</span>
         {p.pct !== undefined && <span className="text-xl font-black tabular-nums">{Math.round(p.pct * 100)}%</span>}
-        {p.planned === undefined && p.weekly > 0 && <span className="text-sm text-muted">{t.journeys.last7}: {t.journeys.ofPlan(p.thisWeek, p.weekly)}</span>}
+        {p.planned === undefined && p.pct === undefined && p.weekly > 0 && <span className="text-sm text-muted">{t.journeys.last7}: {t.journeys.ofPlan(p.thisWeek, p.weekly)}</span>}
       </span>
       <span className="mt-1.5 block"><ProgressBar p={p} color={j.color} /></span>
       <span className="mt-2 flex flex-wrap gap-x-4 gap-y-0.5 text-sm">

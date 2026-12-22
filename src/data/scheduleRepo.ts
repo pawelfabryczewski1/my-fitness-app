@@ -103,7 +103,8 @@ export const scheduleRepo = {
     const rows = planJourney({ journey: j, plan, sequence, durationOf: (id) => minutes.get(id) ?? 30, liveIds, timeZone: cs.timeZone, reminderOffsets: cs.defaultReminders, isRest: (d) => isMarkedRest(d, cs) });
     const now = Date.now();
     await db.transaction('rw', [db.schedule, db.journeys], async () => {
-      const old = live(await db.schedule.where('journeyId').equals(journeyId).toArray()).filter((e) => e.status === 'planned' && e.date >= plan.startDate);
+      // A sequence is planned again as a whole: everything still open moves, or a later start would leave the old dates behind.
+      const old = live(await db.schedule.where('journeyId').equals(journeyId).toArray()).filter((e) => e.status === 'planned' && (sequence || e.date >= plan.startDate));
       await db.schedule.bulkPut(old.map((e) => ({ ...e, deletedAt: now, updatedAt: now })));
       await db.schedule.bulkPut(rows);
       await db.journeys.update(journeyId, { plan, updatedAt: now });

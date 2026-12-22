@@ -11,3 +11,11 @@
 - [ ] Change a journey that comes with the app, then **Back to the original**.
 - [ ] Back up, restore on another phone: journeys, results and progress are there.
 - [ ] Light and dark theme, phone upright and sideways.
+
+## Sequential journeys
+
+- [ ] **Road to Advanced Core Strength**: before starting, the page shows four weeks with 16 numbered workouts, muscles, equipment, length and frequency. Tapping a workout shows its exercises, without Start.
+- [ ] Started: done workouts have a check mark, the next one is highlighted, later ones are locked. Tap the next one: objective, exercises, rounds, reps, rest, length and **Start workout**. An exercise opens its instructions.
+- [ ] **⋯ → Plan on calendar**, then **Reschedule** to a later date: all open workouts move, done ones stay.
+- [ ] After the last workout, **Save** shows the celebration with badge, workouts, training time and gains. The badge is under Journeys → Completed. **Start again** begins a new run.
+- [ ] With "reduce motion" on, there is no confetti.

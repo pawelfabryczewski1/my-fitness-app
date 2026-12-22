@@ -35,6 +35,10 @@ export type Condition =
 export interface WorkoutStep {
   id: ID;
   workout: WorkoutRef;
+  /** What it is called in this journey, e.g. "Introduction". Missing = the workout's own name. */
+  name?: string;
+  /** What it is for at this point of the journey. */
+  goal?: string;
   optional?: boolean;
   /** Adaptive challenges: who it is for. Missing = everyone. */
   level?: Difficulty;

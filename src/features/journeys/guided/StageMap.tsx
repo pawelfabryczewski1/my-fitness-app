@@ -1,11 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { refName } from '../../../data/guidedRepo';
 import type { ChallengeState, ConditionState, EngineState, GuidedJourney, StepState } from '../../../domain/journey/engine/engine';
-import type { ChallengeDef } from '../../../domain/journey/engine/types';
-import { formatDuration, summarizeCircuit } from '../../../domain/summary/summary';
+import type { ChallengeDef, WorkoutStep } from '../../../domain/journey/engine/types';
 import type { Circuit, Exercise } from '../../../domain/types';
 import { t } from '../../../i18n/en';
+import { WorkoutDetails } from './WorkoutDetails';
 import { Icon } from '../../../ui/Icon';
 import { Sheet } from '../../../ui/Sheet';
 import { LevelBadge } from '../../workouts/WorkoutMeta';
@@ -19,7 +18,9 @@ export interface MapProps {
   state: EngineState;
   circuits: Map<string, Circuit>;
   exMap: Map<string, Exercise>;
-  /** Before starting: shows what is in it, nothing to tap. */
+  /** Every workout of the journey by its reference, also before it was added to this phone. */
+  workouts: Map<string, Circuit>;
+  /** Before starting: shows what is in it, nothing to start. */
   preview?: boolean;
   /** Paused, finished or no permission: look, but don't start. */
   canStart: boolean;
@@ -27,6 +28,9 @@ export interface MapProps {
   onRestore: () => void;
   onTest: (testIds: string[]) => void;
 }
+
+/** The name a workout has in this journey, or its own. */
+export const stepName = (s: WorkoutStep, p: Pick<MapProps, 'workouts'>) => s.name ?? p.workouts.get(s.workout)?.name ?? g.step.missing;
 
 const Label = ({ children }: { children: ReactNode }) => <h4 className="mb-2 text-sm font-semibold text-muted">{children}</h4>;
 
@@ -52,51 +56,52 @@ const TILE: Record<StepState['status'], string> = {
 const TILE_ICON = { done: 'check', next: 'play', open: 'play', locked: 'lock', missing: 'repeat' } as const;
 
 /** Every workout of a challenge in its order; the number of tiles follows the definition. */
-function WorkoutGrid({ steps, name, preview, onPick }: { steps: StepState[]; name: (s: StepState) => string; preview?: boolean; onPick: (s: StepState) => void }) {
+export function WorkoutGrid({ steps, from = 0, name, preview, onPick }: { steps: StepState[]; /** Workouts before this grid, for numbering through. */ from?: number; name: (s: StepState) => string; preview?: boolean; onPick: (s: StepState) => void }) {
   return (
-    <ol className="grid grid-cols-[repeat(auto-fill,minmax(5.75rem,1fr))] gap-2">
+    <ol className="grid grid-cols-[repeat(auto-fill,minmax(5rem,1fr))] gap-2 sm:grid-cols-4">
       {steps.map((s, i) => {
         const status = preview ? 'open' : s.status;
         const body = (
           <>
-            <span className="flex w-full items-center justify-between"><span className="text-sm font-bold tabular-nums opacity-80">{i + 1}</span>{!preview && <Icon name={TILE_ICON[status]} className={status === 'next' ? 'size-7' : 'size-5'} />}</span>
-            <span className="line-clamp-3 w-full text-left text-[13px] font-semibold leading-tight break-words">{name(s)}</span>
+            <span className="flex w-full items-center justify-between"><span className="text-sm font-bold tabular-nums opacity-80">{from + i + 1}</span>{!preview && <Icon name={TILE_ICON[status]} className={status === 'next' ? 'size-6' : 'size-5'} />}</span>
+            <span className="line-clamp-3 w-full text-left text-xs font-semibold leading-tight tracking-tight break-words hyphens-auto sm:text-[15px]">{name(s)}</span>
             {(s.def.optional || s.def.level) && <span className="w-full text-left text-xs opacity-80">{[s.def.optional && g.optional, s.def.level && t.difficulty[s.def.level]].filter(Boolean).join(' · ')}</span>}
           </>
         );
-        const cls = `flex min-h-24 w-full flex-col justify-between gap-1 rounded-2xl border-2 p-2 ${TILE[status]}`;
-        return <li key={s.def.id} className="flex">{preview ? <div className={cls}>{body}</div>
-          : <button onClick={() => onPick(s)} aria-label={g.stepLabel(i + 1, name(s), g.step[status])} className={cls}>{body}</button>}</li>;
+        const cls = `flex min-h-24 w-full min-w-0 flex-col justify-between gap-1 rounded-xl border-2 p-1 sm:rounded-2xl sm:p-3 ${TILE[status]}`;
+        return <li key={s.def.id} className="flex min-w-0"><button onClick={() => onPick(s)} aria-label={preview ? g.stepPreview(from + i + 1, name(s)) : g.stepLabel(from + i + 1, name(s), g.step[status])} className={cls}>{body}</button></li>;
       })}
     </ol>
   );
 }
 
-function StepSheet({ c, s, p, onClose }: { c: ChallengeState; s: StepState; p: MapProps; onClose: () => void }) {
-  const w = s.workoutId ? p.circuits.get(s.workoutId) : undefined;
+/** One workout of the journey: what it is for, what is in it, and Start when it is open. */
+export function StepSheet({ c, s, p, onClose }: { c: ChallengeState; s: StepState; p: MapProps; onClose: () => void }) {
+  const w = p.workouts.get(s.def.workout);
   const before = c.def.steps.slice(0, c.steps.indexOf(s)).find((x) => !x.optional && c.steps.find((y) => y.def === x)?.status !== 'done');
-  const name = (ref: string) => refName(ref, p.circuits, p.j.run.circuits) ?? '';
   const waits = c.gates.find((x) => !x.met);
-  const start = s.status !== 'locked' && s.status !== 'missing' && p.canStart;
+  const locked = s.status === 'locked' && !p.preview;
+  const start = !p.preview && !locked && s.status !== 'missing' && p.canStart;
   const big = 'flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl px-3 text-lg font-bold';
   return (
-    <Sheet title={w?.name ?? name(s.def.workout)} onClose={onClose}>
+    <Sheet title={stepName(s.def, p)} onClose={onClose}
+      footer={start && <Link to={p.playUrl(s.workoutId!)} className={`${big} mb-3 ${s.status === 'done' ? 'bg-surface-2' : 'bg-done text-on-done'}`}><span aria-hidden>▶</span>{s.doneAt ? g.again : g.startWorkout}</Link>}>
       <div className="space-y-3 pb-4">
         <p className="flex flex-wrap items-center gap-x-3 text-muted">
-          <span className={`font-semibold ${s.status === 'done' ? 'text-done' : ''}`}>{s.doneAt ? g.doneTimes(s.times, activityDate(s.doneAt)) : g.step[s.status]}</span>
-          {w && <span>{formatDuration(summarizeCircuit(w, (x) => p.exMap.get(x)).totalSec)}</span>}
+          {!p.preview && <span className={`font-semibold ${s.status === 'done' ? 'text-done' : ''}`}>{s.doneAt ? g.doneTimes(s.times, activityDate(s.doneAt)) : g.step[s.status]}</span>}
+          {w && s.def.name && w.name !== s.def.name && <span>{w.name}</span>}
           {s.def.optional && <span>{g.optional}</span>}{s.def.level && <LevelBadge level={s.def.level} />}
         </p>
-        {s.status === 'locked' && <p className="flex items-start gap-2 rounded-2xl bg-surface-2 p-3"><Icon name="lock" className="mt-0.5 size-5 shrink-0" />
-          {c.status !== 'locked' ? g.finishFirst(before ? name(before.workout) : '') : waits?.cond.type === 'challenge' ? g.challengeLocked(conditionText(waits, p.j.run.def)) : g.lockedOther}</p>}
-        {s.status === 'missing' && <><p className="text-muted">{g.restoreHint}</p><button onClick={() => { p.onRestore(); onClose(); }} className={`${big} bg-accent text-on-accent`}>{g.restore}</button></>}
-        {start && <Link to={p.playUrl(s.workoutId!)} className={`${big} ${s.status === 'done' ? 'bg-surface-2' : 'bg-done text-on-done'}`}><span aria-hidden>▶</span>{s.doneAt ? g.again : g.startWorkout}</Link>}
+        {locked && <p className="flex items-start gap-2 rounded-2xl bg-surface-2 p-3"><Icon name="lock" className="mt-0.5 size-5 shrink-0" />
+          {c.status !== 'locked' ? g.finishFirst(before ? stepName(before, p) : '') : waits?.cond.type === 'challenge' ? g.challengeLocked(conditionText(waits, p.j.run.def)) : g.lockedOther}</p>}
+        {s.status === 'missing' && !p.preview && <><p className="text-muted">{g.restoreHint}</p><button onClick={() => { p.onRestore(); onClose(); }} className={`${big} bg-accent text-on-accent`}>{g.restore}</button></>}
+        {w && <WorkoutDetails w={w} exMap={p.exMap} goal={s.def.goal} />}
         {start && s.alternatives.length > 0 && (
           <div><Label>{g.instead}</Label>
             <ul className="space-y-2">{s.alternatives.map((id) => <li key={id}><Link to={p.playUrl(id)} className="flex min-h-12 items-center justify-center rounded-2xl bg-surface-2 px-3 font-semibold">{g.startInstead(p.circuits.get(id)?.name ?? '')}</Link></li>)}</ul>
           </div>
         )}
-        {w && <Link to={`/circuits/${w.id}`} className="flex min-h-12 items-center justify-center font-semibold text-accent">{g.seeWorkout} ›</Link>}
+        {s.workoutId && !p.preview && <Link to={`/circuits/${s.workoutId}`} className="flex min-h-12 items-center justify-center font-semibold text-accent">{g.seeWorkout} ›</Link>}
       </div>
     </Sheet>
   );
@@ -104,7 +109,7 @@ function StepSheet({ c, s, p, onClose }: { c: ChallengeState; s: StepState; p: M
 
 function StageBody({ c, p }: { c: ChallengeState; p: MapProps }) {
   const [pick, setPick] = useState<string>();
-  const name = (s: StepState) => refName(s.def.workout, p.circuits, p.j.run.circuits) ?? g.step.missing;
+  const name = (s: StepState) => stepName(s.def, p);
   const picked = c.steps.find((s) => s.def.id === pick);
   const extra = c.goals.filter((x) => x.cond.type !== 'milestones');
   return (
