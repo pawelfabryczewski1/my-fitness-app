@@ -20,7 +20,7 @@ const Btn = ({ label, onClick, children, className = 'bg-surface-2' }: { label: 
 export function BigScreen({ circuit, timeline, state, now, exMap, actions, videoPaused, onShownKind }: PlayerProps) {
   const settings = useSettings();
   const v = phaseView(circuit, timeline, state, now, exMap);
-  const { p, ex, shown, isRest, paused, color, reps } = v;
+  const { p, ex, shown, isRest, paused, held, color, reps } = v;
   const steps = useExplainer(ex)?.steps.slice(0, 3) ?? [];
   const amrap = shown?.style === 'amrap';
   const picture = settings?.workoutPicture ?? 'animated';
@@ -30,7 +30,7 @@ export function BigScreen({ circuit, timeline, state, now, exMap, actions, video
       style={{ paddingInline: 'max(12px, env(safe-area-inset-left), env(safe-area-inset-right))', background: isRest && p.kind !== 'getReady' ? 'color-mix(in srgb, var(--color-rest) 14%, var(--color-bg))' : undefined }}>
       <div className="shrink-0 pt-2">
         <div className="flex items-baseline justify-between gap-4 text-[clamp(14px,4.200vmin,34px)] leading-tight font-semibold">
-          <span className="shrink-0 font-black tracking-wider" style={{ color }}>{paused ? t.player.pausedShort : PHASE_LABELS[p.kind]}{side && p.kind !== 'getReady' && ` · ${side}`}</span>
+          <span className="shrink-0 font-black tracking-wider" style={{ color }}>{held ? t.tvLink.heldShort : paused ? t.player.pausedShort : PHASE_LABELS[p.kind]}{side && p.kind !== 'getReady' && ` · ${side}`}</span>
           <span className="min-w-0 truncate text-muted">{v.progressText}</span>
           <span className="shrink-0 text-muted tabular-nums">{v.timeText}</span>
         </div>

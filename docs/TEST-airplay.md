@@ -38,3 +38,22 @@ Needs an iPhone, and an Apple TV or a Smart TV with AirPlay on the same Wi-Fi. N
 - [ ] Open and close Control Center during a work interval: the timer kept running.
 - [ ] Stop mirroring during a workout: it carries on.
 - [ ] **Mirroring helper** on: the screen stays awake for 5 minutes on Today; Account and the coach profile are covered; notes are blurred until touched. The strip shows how to disconnect. Closing the app turns it off.
+
+## TV screen and remote
+
+Needs a TV with a web browser, or a computer connected to the TV. Phone and TV need internet, not the same Wi-Fi.
+
+- [ ] In a workout, tap the TV icon → **TV screen and remote → Set up**. Open the address in the TV's browser: it shows a six-character code. Note the TV's make and year.
+- [ ] Type the code: the phone says *Connected to your TV*, the TV shows the workout and its first exercise.
+- [ ] Press **OK** on **Full screen**. Everything is readable from 3 metres, nothing is cut off at the edges, the video plays smoothly.
+- [ ] Start: the phone becomes the remote. Exercise, set, repetitions and countdown agree on both. Look at both during the last three seconds of a rest.
+- [ ] **Set done**: the TV shows the rest, the next exercise with its video, and what follows. The next exercise starts by itself.
+- [ ] Reps − and +, −10 s and +10 s, Pause, Resume, Previous, Repeat, Skip, Next: the TV follows at once.
+- [ ] Lock the iPhone during a rest for 20 seconds and open it again: the TV says it is waiting, then both are right again.
+- [ ] Close the page on the TV: within 12 seconds the phone shows the normal workout view. Open the page again: the remote comes back by itself.
+- [ ] Turn off the phone's internet for 20 seconds: the workout goes on. Turn it on: the TV catches up.
+- [ ] TV settings: size, timer, progress, instructions change on the TV at once. **Beeps play on: TV**, then OK on the TV's remote: the beeps come from the TV and the phone is quiet. Turn the TV page off: the phone beeps again.
+- [ ] **Start the next exercise automatically** off: after a rest both wait until **Start** is tapped.
+- [ ] Finish: the TV shows the summary. Save on the phone: one workout in the history.
+- [ ] The next workout connects to the TV by itself. **Disconnect the TV** forgets it.
+- [ ] The TV doesn't switch itself off or start a screen saver during a workout.

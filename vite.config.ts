@@ -16,11 +16,11 @@ export default defineConfig({
     {
       // Splash + theme colours inline in index.html, so they paint with the very first frame.
       name: 'launch-splash',
-      transformIndexHtml: () => [
+      transformIndexHtml: (_html, ctx) => (ctx.path.startsWith('/tv/') ? [] : [
         { tag: 'style', children: SPLASH_CSS, injectTo: 'head' },
         { tag: 'script', children: bootScript(), injectTo: 'head' },
         { tag: 'div', attrs: { 'data-splash-host': '' }, children: SPLASH_MARKUP, injectTo: 'body-prepend' },
-      ],
+      ]),
     },
     react(),
     tailwindcss(),
@@ -65,6 +65,8 @@ export default defineConfig({
           options: { cacheName: 'video-thumbnails', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 90 } },
         }],
         navigateFallback: `${base}index.html`,
+        // The TV page is a page of its own (vite.tv.config.ts).
+        navigateFallbackDenylist: [/\/tv\//],
         // Push reminders for the training calendar.
         importScripts: ['push-sw.js'],
       },

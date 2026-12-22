@@ -16,7 +16,7 @@ import { isGuided } from '../../domain/journey/engine/engine';
 import { JourneyDone } from '../journeys/guided/JourneyDone';
 import { journeyProgress, liveWorkoutIds, newMilestones } from '../../domain/journey/journey';
 import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
-import { cueCountdown, cueFinish, cuePhaseStart } from './cueDirector';
+import { cueCountdown, cueFinish, cueHeld, cuePhaseStart } from './cueDirector';
 import { milestoneName } from '../journeys/Milestones';
 import { MediaChoice } from '../media/MediaChoice';
 import type { VisualKind } from '../../domain/media/exerciseMedia';
@@ -27,6 +27,10 @@ import { PreStart } from './PreStart';
 import { BigScreen } from '../tv/BigScreen';
 import { TvFeed } from '../tv/TvFeed';
 import { useTv } from '../../tv/airplay';
+import { useTvLink } from '../../tv/link/phone';
+import { TvController } from '../tv/TvController';
+import { TvLinkFeed } from '../tv/TvLinkFeed';
+import { TvScreenSheet } from '../tv/TvScreenSheet';
 import { CueToggles, DEFAULT_TRANSITION_SEC } from './CueToggles';
 import { canResume, clearSaved, readSaved, resumeState, writeSaved, writeSeen } from './savedWorkout';
 import { t } from '../../i18n/en';
@@ -67,6 +71,7 @@ export function PlayerPage() {
   const timeline = useMemo(() => (active ? buildTimeline(active, { transitionSec }) : null), [active, transitionSec]);
   const [now, setNow] = useState(() => Date.now());
   const [menu, setMenu] = useState(false);
+  const [tvSheet, setTvSheet] = useState(false);
   const [shownKind, setShownKind] = useState<VisualKind>('animation');
   /** Exercise whose demo video was paused from the menu; the next exercise plays again. */
   const [videoPausedFor, setVideoPausedFor] = useState<string>();
@@ -83,6 +88,9 @@ export function PlayerPage() {
   const playing = !!state && !clock.isFinished(state);
   useWakeLock(playing);
   const bigScreen = useTv((s) => s.bigScreen);
+  const tvLink = useTvLink();
+  /** The phone goes quiet only while the TV really plays the beeps. */
+  const cues = useMemo(() => (settings && settings.tvDisplay?.audio === 'tv' && tvLink.status === 'on' && tvLink.tvSound ? { ...settings, sound: false } : settings), [settings, tvLink.status, tvLink.tvSound]);
   useEffect(() => { if (!playing) useTv.setState({ bigScreen: false }); return () => useTv.setState({ bigScreen: false }); }, [playing]);
 
   // Continue a workout that was interrupted (app closed, phone restarted), or show the summary of one not saved yet.
@@ -105,13 +113,14 @@ export function PlayerPage() {
 
   const handleEvents = useCallback(
     (events: PlayerEvent[], st: PlayerState) => {
-      if (!timeline || !settings || !exMap || !events.length) return;
+      if (!timeline || !cues || !exMap || !events.length) return;
       const last = events.at(-1)!;
       // After coming back from the background, only announce what is happening now.
-      if (last.type === 'finished') cueFinish(settings);
-      else if (Date.now() - st.phaseStartedAt < 2000) cuePhaseStart(timeline, last.phaseIndex, exMap, settings);
+      if (last.type === 'finished') cueFinish(cues);
+      else if (last.type === 'held') cueHeld(cues);
+      else if (Date.now() - st.phaseStartedAt < 2000) cuePhaseStart(timeline, last.phaseIndex, exMap, cues);
     },
-    [timeline, settings, exMap],
+    [timeline, cues, exMap],
   );
 
   // The loop only re-renders; time always comes from Date.now().
@@ -120,7 +129,7 @@ export function PlayerPage() {
     const iv = window.setInterval(() => {
       const n = Date.now();
       const cur = stateRef.current!;
-      const { state: next, events } = clock.tick(timeline, cur, n);
+      const { state: next, events } = clock.tick(timeline, cur, n, settings.autoNext === false);
       if (next !== cur) {
         setState(next);
         handleEvents(events, next);
@@ -131,14 +140,14 @@ export function PlayerPage() {
         const key = `${next.phaseIndex}:${sec}`;
         if (sec >= 1 && sec <= settings.countdownBeeps && key !== lastBeep.current && rem > 0) {
           lastBeep.current = key;
-          cueCountdown(settings);
+          cueCountdown(cues ?? settings);
         }
       }
       if (n - lastSeen.current >= 1000) { lastSeen.current = n; writeSeen(n); }
       setNow(n);
     }, 100);
     return () => window.clearInterval(iv);
-  }, [playing, timeline, settings, handleEvents]);
+  }, [playing, timeline, settings, cues, handleEvents]);
 
   // Leaving the player closes an open explainer without running its callback.
   useEffect(() => () => { useExplainerUI.setState({ exerciseId: undefined, onClose: undefined, autoPaused: false }); }, []);
@@ -189,7 +198,7 @@ export function PlayerPage() {
     const st = clock.startPlayer(n);
     setState(st);
     setNow(n);
-    cuePhaseStart(timeline, 0, exMap, settings);
+    cuePhaseStart(timeline, 0, exMap, cues ?? settings);
   };
 
   /** Same plan from the beginning, as a new workout. */
@@ -197,7 +206,7 @@ export function PlayerPage() {
     const n = Date.now();
     setState(clock.startPlayer(n));
     setNow(n);
-    cuePhaseStart(timeline, 0, exMap, settings);
+    cuePhaseStart(timeline, 0, exMap, cues ?? settings);
   };
 
   /** Back to the start screen of the same workout. The calendar entry was used up by the first one. */
@@ -211,6 +220,9 @@ export function PlayerPage() {
     q.delete('schedule');
     setParams(q, { replace: true });
   };
+
+  // First in each of the three screens below, so the TV stays connected from the start screen to the summary.
+  const feed = <TvLinkFeed circuit={active} timeline={timeline} state={state} minutes={Math.max(1, Math.round(timelineSec(timeline) / 60))} exMap={exMap} settings={settings} />;
 
   const journeyView = (s: WorkoutSession) => {
     if (!journey || journey.deletedAt || !sessions || !circuits) return undefined;
@@ -228,6 +240,7 @@ export function PlayerPage() {
   if (!state) {
     const other = confirm === 'replace' ? circuits?.find((c) => c.id === readSaved()?.circuitId) : undefined;
     return <>
+    {feed}
     <PreStart circuit={circuit} summary={{ ...summary, totalSec: timelineSec(timeline) }} exMap={exMap} eqByKey={eqByKey} settings={settings} onStart={() => start()}
       journeyName={journey && !journey.deletedAt ? journey.name : undefined}
       backLabel={home?.label}
@@ -247,6 +260,8 @@ export function PlayerPage() {
     });
     const session = finished(now);
     return (
+      <>
+      {feed}
       <FinishScreen complete={isCompleted(session)} activeMs={session.activeDurationMs} exercises={exerciseTally(active, sets)} sets={{ done: done.length, total: sets.length }}
         rounds={amrapRounds || (done.at(-1)?.round ?? 0)} records={newRecords(sessions ?? [], session)} exerciseName={(x) => exMap.get(x)?.name ?? ''}
         journey={journeyView(session)} saved={saved || !!stored}
@@ -263,26 +278,30 @@ export function PlayerPage() {
           setSaved(true);
           clearSaved();
         }} />
+      </>
     );
   }
 
   const shownId = shownPhase(timeline, state.phaseIndex).exerciseId;
-  const Screen = bigScreen ? BigScreen : PlayerScreen;
+  const Screen = bigScreen ? BigScreen : tvLink.status === 'on' && !tvLink.plain ? TvController : PlayerScreen;
 
   return (
     <>
+      {feed}
       <TvFeed exerciseId={shownId} playing={!clock.isPaused(state) && videoPausedFor !== shownId} />
       <Screen circuit={active} timeline={timeline} state={state} now={now} exMap={exMap} videoPaused={videoPausedFor === shownId} onShownKind={setShownKind}
         actions={{
           togglePause: () => {
             unlockAudio();
-            apply((s, n) => (clock.isPaused(s) ? clock.resume(s, n) : clock.pause(s, n)));
+            apply((s, n) => (clock.isHeld(timeline, s) ? clock.next(timeline, s, n) : clock.isPaused(s) ? clock.resume(s, n) : clock.pause(s, n)));
           },
           next: () => apply((s, n) => clock.next(timeline, s, n)),
           skip: () => apply((s, n) => clock.skip(timeline, s, n)),
           repeat: () => apply((s, n) => clock.repeat(timeline, s, n)),
           previous: () => apply((s, n) => clock.previous(timeline, s, n)),
-          adjust: (ms) => apply((s, n) => clock.adjust(timeline, s, n, ms)),
+          // More rest after a rest that was over: it runs on.
+          adjust: (ms) => apply((s, n) => (clock.isHeld(timeline, s) && ms > 0 ? clock.adjust(timeline, clock.resume(s, n), n, ms) : clock.adjust(timeline, s, n, ms))),
+          setReps: (reps) => apply((s) => clock.setReps(timeline, s, reps)),
           done: () => apply((s, n) => clock.done(timeline, s, n)),
           end: () => setConfirm('end'),
           menu: () => setMenu(true),
@@ -330,11 +349,13 @@ export function PlayerPage() {
             <MediaChoice exerciseId={shownId} shown={shownKind} still={settings.workoutPicture === 'still'}
               videoPaused={videoPausedFor === shownId} onVideoPaused={(v) => setVideoPausedFor(v ? shownId : undefined)} />
           )}
+          <SheetButton onClick={() => { setMenu(false); setTvSheet(true); }}>{t.tvLink.title}</SheetButton>
           <SheetButton onClick={() => { setMenu(false); useTv.setState({ bigScreen: !bigScreen }); }}>{bigScreen ? t.tv.bigOff : t.tv.bigOn}</SheetButton>
           <SheetButton onClick={() => { setMenu(false); setConfirm('restart'); }}>↻ {t.player.restart}</SheetButton>
           <SheetButton danger onClick={() => { setMenu(false); setConfirm('end'); }}>{t.player.finishWorkout}</SheetButton>
         </Sheet>
       )}
+      {tvSheet && <TvScreenSheet onClose={() => setTvSheet(false)} />}
       {confirm === 'end' && (
         <ConfirmDialog title={t.player.endConfirm} body={t.player.endBody} confirmLabel={t.player.endYes}
           onCancel={() => setConfirm(null)}

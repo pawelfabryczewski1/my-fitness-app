@@ -8,6 +8,7 @@ import { WorkoutFacts } from '../workouts/WorkoutMeta';
 import { CueToggles, TransitionPicker } from './CueToggles';
 import { t } from '../../i18n/en';
 import { AirPlayButton } from '../tv/AirPlayButton';
+import { AutoNextSwitch } from '../tv/TvScreenSheet';
 import { TvFeed } from '../tv/TvFeed';
 
 interface Props {
@@ -36,7 +37,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
     <div className="px-safe flex h-full flex-col">
       <header className="pt-safe flex items-center justify-between px-2 pb-2">
         <button onClick={onBack} className="min-h-12 px-2 text-lg text-accent">‹ {backLabel ? backLabel : journeyName ? t.journeys.back : t.builder.back}</button>
-        {firstId && <AirPlayButton />}
+        {firstId && <AirPlayButton workout />}
       </header>
       <TvFeed exerciseId={firstId} playing />
       <div className="flex-1 overflow-y-auto px-4">
@@ -104,6 +105,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
               <TransitionPicker settings={settings} />
               <p className="mt-1 text-sm text-muted">{t.settings.transitionHelp}</p>
             </div>
+            <AutoNextSwitch settings={settings} />
             {picture !== 'none' && <MediaPreferencePicker settings={settings} compact />}
             <div className="grid grid-cols-3 gap-1 rounded-xl bg-bg p-1">
               {(['animated', 'still', 'none'] as const).map((m) => (

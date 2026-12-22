@@ -35,6 +35,13 @@ export function cuePhaseStart(tl: Timeline, index: number, exMap: Map<string, Ex
   }
 }
 
+/** A rest is over and the next exercise waits for a tap. */
+export function cueHeld(s: Settings) {
+  if (s.sound) sounds.switchSides();
+  if (s.vibration) vibrate(400);
+  if (s.voice) speak(t.player.sayHeld);
+}
+
 export function cueCountdown(s: Settings) {
   if (s.sound) sounds.countdown();
   if (s.vibration) vibrate(60);
