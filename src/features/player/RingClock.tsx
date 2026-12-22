@@ -24,7 +24,7 @@ export function RingClock({ fraction, color, label, caption }: Props) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-black leading-none tabular-nums" style={{ fontSize: label.length > 3 ? '22cqh' : '34cqh', color }}>{label}</span>
-        {caption && <span className="mt-1 text-[5cqh] font-semibold text-muted">{caption}</span>}
+        {caption && <span className="max-w-[80%] text-center text-[clamp(12px,8cqh,20px)] leading-tight font-semibold text-muted">{caption}</span>}
       </div>
     </div>
   );

@@ -12,9 +12,7 @@ export const mediaEn = {
   priorityHelp: 'Automatic shows the first kind an exercise has.',
   moveUp: (k: string) => `Move ${k} up`,
   moveDown: (k: string) => `Move ${k} down`,
-  switchShown: (k: string) => `Showing ${k}. Tap to change what workouts show.`,
   // player / detail
-  replay: 'Replay demo',
   pauseVideo: 'Pause video',
   playVideo: 'Play video',
   videoAlt: (name: string) => `${name} demonstration video`,
