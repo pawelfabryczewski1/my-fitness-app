@@ -67,6 +67,7 @@ export function WorkoutFilterSheet({ options, folders, facets, resultCount, onCl
       ))}
       {group('levels', t.library.difficulty, true)}
       {group('categories', t.workouts.filters.categories, true)}
+      {group('places', t.workouts.filters.place, true)}
       {group('equipment', t.library.equipment)}
       {group('muscles', t.workouts.filters.muscles)}
       {group('types', t.library.type)}

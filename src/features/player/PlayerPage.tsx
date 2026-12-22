@@ -28,6 +28,7 @@ import { PlayerScreen } from './PlayerScreen';
 import { PreStart } from './PreStart';
 import { BigScreen } from '../tv/BigScreen';
 import { TvFeed } from '../tv/TvFeed';
+import { noteStart } from '../../state/pageCompare';
 import { useTv } from '../../tv/airplay';
 import { useTvLink } from '../../tv/link/phone';
 import { TvController } from '../tv/TvController';
@@ -198,6 +199,7 @@ export function PlayerPage() {
     if (!force && kept && kept.circuitId !== circuit.id && canResume(kept, circuits?.find((c) => c.id === kept.circuitId), Date.now())) { setConfirm('replace'); return; }
     const n = Date.now();
     writeSeen(n);
+    noteStart();
     setFrozen(circuit);
     setStartedWith(transitionSec);
     const st = clock.startPlayer(n);
