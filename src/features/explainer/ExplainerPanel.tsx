@@ -7,6 +7,8 @@ import { t } from '../../i18n/en';
 import { useExplainerUI } from './explainerStore';
 import { useCan } from '../../access/session';
 import { HowToGuide } from './HowToGuide';
+import { AirPlayButton } from '../tv/AirPlayButton';
+import { TvFeed } from '../tv/TvFeed';
 import { SuggestSheet } from './SuggestSheet';
 
 /** Mounted once in App: shows the explainer of whichever exercise was opened. */
@@ -75,6 +77,7 @@ function ExplainerPanel({ ex }: { ex: Exercise }) {
               <h2 className="line-clamp-2 font-display text-2xl leading-tight">{ex.name}</h2>
               {player && <p className={`text-sm font-semibold ${autoPaused ? 'text-ready' : 'text-muted'}`}>{autoPaused ? t.explainer.timerPaused : t.explainer.timerRunning}</p>}
             </div>
+            <AirPlayButton />
             <button onPointerDown={(ev) => ev.stopPropagation()} onClick={() => close(false)} aria-label={t.explainer.close}
               className="size-12 shrink-0 rounded-full bg-surface-2 text-lg">✕</button>
           </div>
@@ -82,6 +85,7 @@ function ExplainerPanel({ ex }: { ex: Exercise }) {
 
         {/* Keyed by exercise: an easier or harder one opens at the top, with its details folded. */}
         <div key={ex.id} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-6">
+          <TvFeed exerciseId={ex.id} playing />
           <HowToGuide ex={ex} e={e} picture={player ? settings?.workoutPicture ?? 'animated' : 'animated'} notes={notes} onOpen={swap} />
           <div className="mt-6 flex flex-col items-center gap-1">
             {edit && <button onClick={openEdit} className="min-h-12 px-4 font-semibold text-accent">✎ {ex.isCustom ? t.explainer.editMine : t.explainer.editAdmin}</button>}

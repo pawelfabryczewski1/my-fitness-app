@@ -7,6 +7,8 @@ import { EquipmentIcon } from '../../ui/EquipmentIcon';
 import { WorkoutFacts } from '../workouts/WorkoutMeta';
 import { CueToggles, TransitionPicker } from './CueToggles';
 import { t } from '../../i18n/en';
+import { AirPlayButton } from '../tv/AirPlayButton';
+import { TvFeed } from '../tv/TvFeed';
 
 interface Props {
   circuit: Circuit;
@@ -24,15 +26,19 @@ interface Props {
 export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, onBack, journeyName, backLabel }: Props) {
   const [checked, setChecked] = useState<string[]>([]);
   const picture = settings.workoutPicture ?? 'animated';
+  /** Connecting before the start is easiest: the first exercise is already on the TV. */
+  const firstId = circuit.blocks.flatMap((b) => b.exercises)[0]?.exerciseId;
   const chosen = [
     settings.sound || settings.voice ? [settings.sound && t.player.soundOn, settings.voice && t.player.voiceOn].filter(Boolean).join(' + ') : t.player.silent,
     picture === 'animated' ? t.media.pref[settings.exerciseMedia ?? 'auto'] : t.settings.picture[picture],
   ].join(' · ');
   return (
     <div className="flex h-full flex-col">
-      <header className="pt-safe flex items-center px-2 pb-2">
+      <header className="pt-safe flex items-center justify-between px-2 pb-2">
         <button onClick={onBack} className="min-h-12 px-2 text-lg text-accent">‹ {backLabel ? backLabel : journeyName ? t.journeys.back : t.builder.back}</button>
+        {firstId && <AirPlayButton />}
       </header>
+      <TvFeed exerciseId={firstId} playing />
       <div className="flex-1 overflow-y-auto px-4">
         {journeyName && <div className="mb-1 text-[15px] font-semibold text-accent">{t.journeys.startedFrom(journeyName)}</div>}
         <h1 className="text-3xl font-black leading-tight">{circuit.name}</h1>

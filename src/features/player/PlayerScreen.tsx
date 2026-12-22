@@ -1,15 +1,14 @@
 import { useSettings } from '../../data/hooks';
 import { SEC_PER_REP } from '../../domain/summary/summary';
 import { ExerciseVisual, PrefetchExerciseVisual } from '../media/ExerciseVisual';
-import { activeMs, elapsedMs, isPaused, phaseLengthMs, progress, remainingMs, type PlayerState } from '../../domain/clock/playerClock';
+import { elapsedMs, type PlayerState } from '../../domain/clock/playerClock';
 import type { VisualKind } from '../../domain/media/exerciseMedia';
-import type { Circuit, Exercise, Phase, Timeline } from '../../domain/types';
-import { shownPhase } from '../../domain/clock/shownPhase';
-import { exerciseNumber } from '../../domain/history/outcome';
-import { timelineSec } from '../../domain/timeline/buildTimeline';
+import type { Circuit, Exercise, Timeline } from '../../domain/types';
 import { Icon } from '../../ui/Icon';
 import { Stepper } from '../../ui/Stepper';
 import { RingClock, formatClock } from './RingClock';
+import { PHASE_LABELS, phaseView } from './phaseView';
+import { AirPlayButton, TvOn } from '../tv/AirPlayButton';
 import { t } from '../../i18n/en';
 import { InfoButton } from '../explainer/InfoButton';
 
@@ -30,24 +29,6 @@ export interface PlayerActions {
   openInfo: (exerciseId: string, notes?: string) => void;
 }
 
-const COLORS: Record<Phase['kind'], string> = {
-  getReady: 'var(--color-ready)',
-  work: 'var(--color-accent)',
-  sideSwitch: 'var(--color-ready)',
-  rest: 'var(--color-rest)',
-  roundRest: 'var(--color-rest)',
-  blockRest: 'var(--color-rest)',
-};
-
-const LABELS: Record<Phase['kind'], string> = {
-  getReady: t.player.getReady,
-  work: t.player.work,
-  sideSwitch: t.player.sideSwitch,
-  rest: t.player.rest,
-  roundRest: t.player.roundRest,
-  blockRest: t.player.blockRest,
-};
-
 /** The player uses three text sizes: this one, text-xl and the exercise name. The countdown number is on its own. */
 const SMALL = 'text-[12px] min-[360px]:text-[14px]';
 
@@ -65,7 +46,7 @@ const Adjust = ({ label, text, onClick }: { label: string; text: string; onClick
   <button onClick={(e) => { e.stopPropagation(); onClick(); }} aria-label={label} className="size-14 shrink-0 rounded-full bg-surface-2 text-xl font-bold active:bg-line">{text}</button>
 );
 
-interface Props {
+export interface PlayerProps {
   circuit: Circuit;
   timeline: Timeline;
   state: PlayerState;
@@ -78,48 +59,10 @@ interface Props {
   onShownKind: (kind: VisualKind) => void;
 }
 
-export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, videoPaused, onShownKind }: Props) {
+export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, videoPaused, onShownKind }: PlayerProps) {
   const settings = useSettings();
   const picture = settings?.workoutPicture ?? 'animated';
-  const p = timeline.phases[state.phaseIndex];
-  const paused = isPaused(state);
-  const color = COLORS[p.kind];
-  const isRest = p.kind === 'rest' || p.kind === 'roundRest' || p.kind === 'blockRest' || p.kind === 'getReady';
-  const shown = shownPhase(timeline, state.phaseIndex);
-  const ex = shown?.exerciseId ? exMap.get(shown.exerciseId) : undefined;
-  const block = circuit.blocks[shown?.blockIndex ?? p.blockIndex];
-  const cx = block?.exercises.find((x) => x.id === shown?.circuitExerciseId);
-  const rem = remainingMs(timeline, state, now);
-  const len = phaseLengthMs(p, state);
-  const reps = p.kind === 'work' && p.durationMs === null;
-
-  // Last reps work phase before this rest: offer quick kg/reps logging.
-  let lastWork: Phase | undefined;
-  for (let i = state.phaseIndex - 1; i >= 0 && isRest; i--) {
-    if (timeline.phases[i].kind === 'work') { lastWork = timeline.phases[i]; break; }
-  }
-  const lastResult = lastWork ? state.results[lastWork.index] : undefined;
-  const showLog = !!lastWork && !!lastResult && lastResult.status === 'completed' && lastWork.style === 'reps';
-
-  const exerciseTotal = circuit.blocks.reduce((n, b) => n + b.exercises.length, 0);
-  const seconds = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
-
-  const progressText = [
-    shown?.exerciseIndex !== undefined ? t.player.exercise(exerciseNumber(circuit, shown), exerciseTotal) : null,
-    p.style === 'emom' ? t.player.minute(p.round, p.roundsInBlock) : shown && shown.roundsInBlock > 1 ? t.player.round(shown.round, shown.roundsInBlock) : null,
-    block?.name,
-  ].filter(Boolean).join(' · ');
-
-  /** Target reps and weight of the exercise on screen, shown inside the ring. */
-  const target = shown && shown.style !== 'amrap'
-    ? [shown.targetReps ? t.player.reps(shown.targetReps) : '', shown.weightKg ? `${shown.weightKg}\u00a0kg` : ''].filter(Boolean).join(' · ') || undefined
-    : undefined;
-  /** The next different exercise after the one on screen, so its video or picture is ready in time. */
-  let upcomingId: string | undefined;
-  for (let i = (shown?.index ?? p.index) + 1; i < timeline.phases.length; i++) {
-    const id = timeline.phases[i].exerciseId;
-    if (timeline.phases[i].kind === 'work' && id && id !== ex?.id) { upcomingId = id; break; }
-  }
+  const { p, paused, color, isRest, shown, ex, block, cx, rem, len, reps, progressText, target, upcomingId, lastWork, lastResult, showLog, timeText, done } = phaseView(circuit, timeline, state, now, exMap);
 
   return (
     <div className="pt-safe pb-safe flex h-full flex-col select-none" style={{ background: isRest && p.kind !== 'getReady' ? 'color-mix(in srgb, var(--color-rest) 14%, var(--color-bg))' : undefined }}>
@@ -127,21 +70,23 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, vi
       <div className="px-4">
         <div className="flex items-center gap-1">
           <h1 className="min-w-0 flex-1 truncate text-xl font-bold">{circuit.name}</h1>
+          <AirPlayButton inWorkout />
           <button onClick={actions.menu} aria-label={t.player.more} className="size-12 shrink-0 text-xl leading-none">⋯</button>
           <button onClick={actions.end} className="-mr-2 min-h-12 shrink-0 rounded-xl px-2 text-xl font-semibold text-danger">{t.player.end}</button>
         </div>
         <div className={`flex items-baseline justify-between gap-3 text-muted ${SMALL}`}>
           <span className="min-w-0 truncate font-semibold">{progressText}</span>
-          <span className="shrink-0 tabular-nums">{t.player.timeOf(seconds(activeMs(state, now)), seconds(timelineSec(timeline) * 1000))}</span>
+          <TvOn />
+          <span className="shrink-0 tabular-nums">{timeText}</span>
         </div>
-        <div className="mt-1 h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress(timeline, state, now) * 100)}>
-          <div className="h-full rounded-full" style={{ width: `${progress(timeline, state, now) * 100}%`, background: color }} />
+        <div className="mt-1 h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(done * 100)}>
+          <div className="h-full rounded-full" style={{ width: `${done * 100}%`, background: color }} />
         </div>
       </div>
 
       {/* phase, and what comes next, on one line above the picture */}
       <div className="flex min-h-9 shrink-0 items-center justify-center gap-2 px-4 text-center text-xl sideways:min-h-7">
-        <span className="font-black tracking-widest" style={{ color }}>{paused ? t.player.paused : LABELS[p.kind]}</span>
+        <span className="font-black tracking-widest" style={{ color }}>{paused ? t.player.paused : PHASE_LABELS[p.kind]}</span>
         {!paused && isRest && ex && <span className="font-semibold text-muted">{state.phaseIndex === 0 ? t.player.firstUp : t.player.nextUp}</span>}
         {!paused && shown?.side && shown.side !== 'both' && p.kind !== 'getReady' && (
           <span className="font-black tracking-widest" style={{ color }}>· {shown.side === 'left' ? t.player.left : t.player.right}</span>

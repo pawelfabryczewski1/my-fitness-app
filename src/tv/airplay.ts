@@ -1,0 +1,167 @@
+import { create } from 'zustand';
+import { setStreamingAudio } from '../cues/audio';
+import type { ExerciseVisuals } from '../domain/media/exerciseMedia';
+
+/**
+ * AirPlay for exercise videos, through Safari's own support (WebKit playback targets). See DECISIONS.md D132.
+ *
+ * One hidden <video> belongs to the TV. The phone keeps playing its own copy, so nothing on the phone
+ * depends on the connection: when the TV goes away, the picture, the timer and the workout just carry on.
+ * The same element is used for every exercise, because the connection belongs to the element.
+ *
+ * The TV fetches the file itself, so only files with a public address can be sent: not uploads kept
+ * on this device, not drawings and not pictures. For those the TV shows a card pointing to the iPhone.
+ */
+
+interface WebKitVideo extends HTMLVideoElement {
+  webkitShowPlaybackTargetPicker?: () => void;
+  webkitCurrentPlaybackTargetIsWireless?: boolean;
+}
+
+/** off: not connected. on: Safari reports the video is on a TV. lost: it ended without being asked to. */
+export type TvStatus = 'off' | 'on' | 'lost';
+
+interface TvState {
+  /** Safari hasn't said yet / a TV is in reach / none is. */
+  found: 'unknown' | 'yes' | 'no';
+  status: TvStatus;
+  /** The exercise on screen has a video that a TV can fetch. */
+  canStream: boolean;
+  /** Big-screen layout of the running workout (for screen mirroring). */
+  bigScreen: boolean;
+}
+
+export const useTv = create<TvState>()(() => ({ found: 'unknown', status: 'off', canStream: false, bigScreen: false }));
+
+export const canAirPlay = () => typeof HTMLVideoElement !== 'undefined' && 'webkitShowPlaybackTargetPicker' in HTMLVideoElement.prototype;
+/** Where the AirPlay button makes sense: Safari with AirPlay, or an iPhone or iPad that can at least mirror. */
+export const isAppleDevice = () => canAirPlay() || (typeof navigator !== 'undefined' && /iPhone|iPad|iPod/.test(navigator.userAgent));
+
+/** Address a TV can fetch the demo video from, if this exercise has one. */
+export function streamUrl(visuals: ExerciseVisuals | undefined, pageUrl: string): string | null {
+  const src = visuals?.video?.src;
+  return src?.kind === 'builtin' ? new URL(src.url, pageUrl).href : null;
+}
+
+export interface TvSource { url: string | null; playing: boolean }
+
+/** A picker opened this recently means that a disconnect was the user's own choice. */
+const ASKED_MS = 60_000;
+/** Leaving the exercise ends the stream after this long, so another exercise can take over first. */
+const IDLE_MS = 60_000;
+
+export function createTvPlayer(makeVideo: () => WebKitVideo, cardUrl: () => string, onAudio: (streaming: boolean) => void) {
+  let video: WebKitVideo | undefined;
+  let listeners = 0;
+  let askedAt = -Infinity;
+  let idle: ReturnType<typeof setTimeout> | undefined;
+  let audioBack: ReturnType<typeof setTimeout> | undefined;
+  /** Opened later wins: an explainer over a workout shows its own exercise until it closes. */
+  const sources: { key: object; src: TvSource }[] = [];
+  const failed = new Set<string>();
+
+  const onFound = (e: Event) => useTv.setState({ found: (e as Event & { availability?: string }).availability === 'available' ? 'yes' : 'no' });
+
+  const onTarget = () => {
+    const on = !!video?.webkitCurrentPlaybackTargetIsWireless;
+    const was = useTv.getState().status;
+    if (on === (was === 'on')) return;
+    clearTimeout(audioBack);
+    onAudio(on);
+    useTv.setState({ status: on ? 'on' : Date.now() - askedAt < ASKED_MS ? 'off' : 'lost' });
+    sync();
+  };
+
+  const get = () => {
+    if (video) return video;
+    video = makeVideo();
+    video.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', onTarget);
+    // Some receivers stop at the end instead of looping.
+    video.addEventListener('ended', () => { video!.currentTime = 0; sync(); });
+    video.addEventListener('error', () => {
+      const url = video!.src;
+      // The card failing too means there is nothing to show; the phone carries on by itself.
+      if (!url || url === cardUrl() || failed.has(url)) return;
+      failed.add(url);
+      sync();
+    });
+    return video;
+  };
+
+  /** Brings the TV in line with what is on the phone. */
+  function sync() {
+    const top = sources.at(-1)?.src;
+    const usable = top?.url && !failed.has(top.url) ? top.url : null;
+    useTv.setState({ canStream: !!usable });
+    clearTimeout(idle);
+    if (useTv.getState().status !== 'on') { video?.pause(); return; }
+    const v = get();
+    if (!top) { v.pause(); idle = setTimeout(stop, IDLE_MS); return; }
+    const want = usable ?? cardUrl();
+    if (v.src !== want) v.src = want;
+    if (top.playing || !usable) void v.play().catch(() => undefined);
+    else v.pause();
+  }
+
+  /** Ends the stream; Safari then reports the change like any other disconnect. */
+  function stop() {
+    askedAt = Date.now();
+    video?.pause();
+    video?.removeAttribute('src');
+    video?.load();
+  }
+
+  return {
+    /** Shows a source on the TV until the returned function is called. */
+    show(src: TvSource) {
+      const entry = { key: {}, src };
+      sources.push(entry);
+      sync();
+      return {
+        update(next: TvSource) { entry.src = next; sync(); },
+        remove() { const i = sources.indexOf(entry); if (i >= 0) sources.splice(i, 1); sync(); },
+      };
+    },
+    /** Looks for TVs only while a button is on screen, because searching uses the battery. */
+    watch() {
+      const v = get();
+      if (listeners++ === 0) v.addEventListener('webkitplaybacktargetavailabilitychanged', onFound);
+      return () => { if (--listeners === 0) v.removeEventListener('webkitplaybacktargetavailabilitychanged', onFound); };
+    },
+    /** Safari's own list of TVs. Must run inside a tap. False = there is nothing to send or no AirPlay here. */
+    pick(): boolean {
+      const v = get();
+      const url = sources.at(-1)?.src.url;
+      if (!v.webkitShowPlaybackTargetPicker || (useTv.getState().status !== 'on' && !url)) return false;
+      if (useTv.getState().status !== 'on') {
+        if (v.src !== url) v.src = url!;
+        onAudio(true);
+        clearTimeout(audioBack);
+        // Closed without choosing a TV: Safari doesn't tell, so the sound setting goes back by itself.
+        audioBack = setTimeout(() => { if (useTv.getState().status !== 'on') onAudio(false); }, ASKED_MS);
+      }
+      askedAt = Date.now();
+      v.webkitShowPlaybackTargetPicker();
+      return true;
+    },
+    stop,
+  };
+}
+
+function makeVideo(): WebKitVideo {
+  const v = document.createElement('video') as WebKitVideo;
+  v.setAttribute('x-webkit-airplay', 'allow');
+  v.setAttribute('playsinline', '');
+  v.setAttribute('muted', '');
+  v.setAttribute('aria-hidden', 'true');
+  v.muted = true;
+  v.loop = true;
+  v.preload = 'auto';
+  v.tabIndex = -1;
+  v.dataset.tv = '';
+  v.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.append(v);
+  return v;
+}
+
+export const tvPlayer = createTvPlayer(makeVideo, () => new URL(`${import.meta.env?.BASE_URL ?? '/'}tv/follow-on-iphone.mp4`, location.href).href, setStreamingAudio);
