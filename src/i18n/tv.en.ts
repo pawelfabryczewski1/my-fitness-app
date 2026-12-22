@@ -19,6 +19,7 @@ export const tvEn = {
   change: 'Change or disconnect',
   none: 'No TV found nearby. Check that it is on and uses the same Wi-Fi as your iPhone.',
   noVideo: 'This exercise has no video to send. Mirroring works for every exercise.',
+  soundOnly: 'TV shows only a music note? Then it got the sound but no video. Choose your iPhone in the list, close LevelApp completely and try again, or mirror your iPhone instead.',
   noAirPlay: 'This browser can\'t send videos. Mirroring still works.',
   lookAgain: 'Open the list anyway',
   connected: 'Now playing on your TV.',

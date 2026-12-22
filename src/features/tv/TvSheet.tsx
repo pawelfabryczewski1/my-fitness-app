@@ -20,7 +20,7 @@ function Way({ title, body, note, action, onClick, strong }: { title: string; bo
 
 /** The ways to a TV, the state of the connection, and what to do when no TV is found. */
 export function TvSheet({ workout, inWorkout, firstTime, onClose }: { workout: boolean; inWorkout: boolean; firstTime: boolean; onClose: () => void }) {
-  const { status, found, canStream, bigScreen } = useTv();
+  const { status, found, canStream, bigScreen, tried } = useTv();
   const link = useTvLink((s) => s.status);
   const linked = link === 'on' || link === 'lost';
   const [guide, setGuide] = useState(false);
@@ -34,9 +34,10 @@ export function TvSheet({ workout, inWorkout, firstTime, onClose }: { workout: b
   if (screen) return <TvScreenSheet onClose={onClose} />;
   if (guide) return <ShareViaAirPlay onClose={onClose} />;
   const problem = !canAirPlay() ? t.tv.noAirPlay : !canStream ? t.tv.noVideo : found === 'no' ? t.tv.none : undefined;
+  const hint = !problem && tried ? t.tv.soundOnly : undefined;
   let stream: ReactNode;
   if (on) stream = <Way title={t.tv.onTitle} body={canStream ? t.tv.onBody : t.tv.onCard} action={t.tv.change} onClick={pick} strong />;
-  else stream = <Way title={t.tv.streamTitle} body={t.tv.streamBody} note={problem} action={found === 'no' ? t.tv.lookAgain : t.tv.streamAction}
+  else stream = <Way title={t.tv.streamTitle} body={t.tv.streamBody} note={problem ?? hint} action={found === 'no' ? t.tv.lookAgain : t.tv.streamAction}
     onClick={canAirPlay() && canStream ? pick : undefined} strong={!problem} />;
   return (
     <Sheet title={t.tv.title} onClose={onClose}>

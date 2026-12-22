@@ -23,27 +23,30 @@ const setup = () => {
   return { v, audio, tv: createTvPlayer(() => v as unknown as HTMLVideoElement, () => CARD, (on) => audio.push(on)) };
 };
 
-beforeEach(() => { vi.useFakeTimers(); useTv.setState({ found: 'unknown', status: 'off', canStream: false, bigScreen: false }); });
+beforeEach(() => { vi.useFakeTimers(); useTv.setState({ found: 'unknown', status: 'off', tried: false, canStream: false, bigScreen: false }); });
 afterEach(() => { vi.useRealTimers(); });
 
 describe('AirPlay', () => {
   it('sends only shipped videos, with a full address the TV can fetch itself', () => {
     const entry = { video: { file: 'x/x.mp4', w: 1, h: 1, ms: 1 }, illustration: { file: 'x/x.webp', w: 1, h: 1 } };
-    expect(streamUrl(mergeVisuals(entry, undefined, '/app/m/'), 'https://me.test/app/play/1')).toBe('https://me.test/app/m/x/x.mp4');
+    expect(streamUrl(mergeVisuals(entry, undefined, '/app/m/'), 'https://me.test/app/play/1')).toBe('https://me.test/app/m/x/x.mp4?tv');
     expect(streamUrl(mergeVisuals({ illustration: entry.illustration }, undefined, '/'), 'https://me.test/')).toBeNull();
     // An upload lives on this device only.
     expect(streamUrl(mergeVisuals(entry, { id: 'x', videoAssetId: 'a', createdAt: 0, updatedAt: 0 }, '/'), 'https://me.test/')).toBeNull();
   });
 
-  it('opening the list is not a connection, and nothing plays until Safari reports a TV', () => {
+  it('opening the list is not a connection, and the video already plays, or iPhone sends only sound', () => {
     const { v, tv, audio } = setup();
     expect(tv.pick()).toBe(false);
     tv.show({ url: A, playing: true });
     expect(tv.pick()).toBe(true);
-    expect([v.pickers, v.src, v.playing, useTv.getState().status]).toEqual([1, A, false, 'off']);
+    expect([v.pickers, v.src, v.playing, useTv.getState().status]).toEqual([1, A, true, 'off']);
     expect(audio).toEqual([true]);
+    // Pausing the workout or closing the list must not end it while a TV is being chosen.
+    tv.show({ url: B, playing: false }).remove();
+    expect(v.playing).toBe(true);
     vi.advanceTimersByTime(61_000);
-    expect(audio).toEqual([true, false]);
+    expect([audio, v.playing, useTv.getState().tried]).toEqual([[true, false], false, true]);
   });
 
   it('follows pause, resume and the next exercise on one connection; no video shows the card', () => {

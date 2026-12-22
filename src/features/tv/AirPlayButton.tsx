@@ -17,14 +17,15 @@ const stop = (e: { stopPropagation: () => void }) => e.stopPropagation();
  */
 export function AirPlayButton({ inWorkout = false, workout = inWorkout }: { inWorkout?: boolean; workout?: boolean }) {
   const [open, setOpen] = useState(false);
-  const { status, found, canStream } = useTv();
+  const { status, found, canStream, tried } = useTv();
   const tv = useSettings()?.tv;
   useEffect(() => (canAirPlay() ? tvPlayer.watch() : undefined), []);
   const screen = useTvLink((s) => s.status === 'on');
   if (!isAppleDevice() && !workout) return null;
   const on = status === 'on' || screen;
   const tap = () => {
-    if (!on && tv?.way === 'stream' && canStream && found !== 'no' && tvPlayer.pick()) return;
+    // After a try that brought no video, the sheet with its hint comes first.
+    if (!on && !tried && tv?.way === 'stream' && canStream && found !== 'no' && tvPlayer.pick()) return;
     setOpen(true);
     if (!tv?.introSeen) void settingsRepo.update({ tv: { ...tv, introSeen: true } });
   };
