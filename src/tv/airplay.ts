@@ -9,6 +9,12 @@ import type { ExerciseVisuals } from '../domain/media/exerciseMedia';
  * depends on the connection: when the TV goes away, the picture, the timer and the workout just carry on.
  * The same element is used for every exercise, because the connection belongs to the element.
  *
+ * iPhone gives the TV's picture only to the page's "now playing" video: one that is playing, has a sound
+ * track and isn't muted (WebKit, MediaElementSession::canShowControlsManager). Otherwise the TV gets just
+ * the sound and shows a music note. So this video is not muted, already plays when the list opens, and is
+ * fetched as `?tv`: the published files have a silent sound track (scripts/tv-sound.sh), but an older
+ * copy without one may still be in the phone's cache.
+ *
  * The TV fetches the file itself, so only files with a public address can be sent: not uploads kept
  * on this device, not drawings and not pictures. For those the TV shows a card pointing to the iPhone.
  */
@@ -25,13 +31,15 @@ interface TvState {
   /** Safari hasn't said yet / a TV is in reach / none is. */
   found: 'unknown' | 'yes' | 'no';
   status: TvStatus;
+  /** The list was opened and Safari never reported a video on the TV. */
+  tried: boolean;
   /** The exercise on screen has a video that a TV can fetch. */
   canStream: boolean;
   /** Big-screen layout of the running workout (for screen mirroring). */
   bigScreen: boolean;
 }
 
-export const useTv = create<TvState>()(() => ({ found: 'unknown', status: 'off', canStream: false, bigScreen: false }));
+export const useTv = create<TvState>()(() => ({ found: 'unknown', status: 'off', tried: false, canStream: false, bigScreen: false }));
 
 export const canAirPlay = () => typeof HTMLVideoElement !== 'undefined' && 'webkitShowPlaybackTargetPicker' in HTMLVideoElement.prototype;
 /** Where the AirPlay button makes sense: Safari with AirPlay, or an iPhone or iPad that can at least mirror. */
@@ -40,7 +48,7 @@ export const isAppleDevice = () => canAirPlay() || (typeof navigator !== 'undefi
 /** Address a TV can fetch the demo video from, if this exercise has one. */
 export function streamUrl(visuals: ExerciseVisuals | undefined, pageUrl: string): string | null {
   const src = visuals?.video?.src;
-  return src?.kind === 'builtin' ? new URL(src.url, pageUrl).href : null;
+  return src?.kind === 'builtin' ? `${new URL(src.url, pageUrl).href}?tv` : null;
 }
 
 export interface TvSource { url: string | null; playing: boolean }
@@ -54,6 +62,8 @@ export function createTvPlayer(makeVideo: () => WebKitVideo, cardUrl: () => stri
   let video: WebKitVideo | undefined;
   let listeners = 0;
   let askedAt = -Infinity;
+  /** The list is open, or was closed a moment ago: the video has to keep playing, silently. */
+  let asking = false;
   let idle: ReturnType<typeof setTimeout> | undefined;
   let audioBack: ReturnType<typeof setTimeout> | undefined;
   /** Opened later wins: an explainer over a workout shows its own exercise until it closes. */
@@ -67,8 +77,9 @@ export function createTvPlayer(makeVideo: () => WebKitVideo, cardUrl: () => stri
     const was = useTv.getState().status;
     if (on === (was === 'on')) return;
     clearTimeout(audioBack);
+    asking = false;
     onAudio(on);
-    useTv.setState({ status: on ? 'on' : Date.now() - askedAt < ASKED_MS ? 'off' : 'lost' });
+    useTv.setState({ tried: false, status: on ? 'on' : Date.now() - askedAt < ASKED_MS ? 'off' : 'lost' });
     sync();
   };
 
@@ -94,7 +105,7 @@ export function createTvPlayer(makeVideo: () => WebKitVideo, cardUrl: () => stri
     const usable = top?.url && !failed.has(top.url) ? top.url : null;
     useTv.setState({ canStream: !!usable });
     clearTimeout(idle);
-    if (useTv.getState().status !== 'on') { video?.pause(); return; }
+    if (useTv.getState().status !== 'on') { if (!asking) video?.pause(); return; }
     const v = get();
     if (!top) { v.pause(); idle = setTimeout(stop, IDLE_MS); return; }
     const want = usable ?? cardUrl();
@@ -137,8 +148,11 @@ export function createTvPlayer(makeVideo: () => WebKitVideo, cardUrl: () => stri
         if (v.src !== url) v.src = url!;
         onAudio(true);
         clearTimeout(audioBack);
-        // Closed without choosing a TV: Safari doesn't tell, so the sound setting goes back by itself.
-        audioBack = setTimeout(() => { if (useTv.getState().status !== 'on') onAudio(false); }, ASKED_MS);
+        asking = true;
+        useTv.setState({ tried: true });
+        void v.play().catch(() => undefined);
+        // Closed without choosing a TV: Safari doesn't tell, so video and sound setting go back by themselves.
+        audioBack = setTimeout(() => { asking = false; if (useTv.getState().status !== 'on') { onAudio(false); sync(); } }, ASKED_MS);
       }
       askedAt = Date.now();
       v.webkitShowPlaybackTargetPicker();
@@ -152,9 +166,7 @@ function makeVideo(): WebKitVideo {
   const v = document.createElement('video') as WebKitVideo;
   v.setAttribute('x-webkit-airplay', 'allow');
   v.setAttribute('playsinline', '');
-  v.setAttribute('muted', '');
   v.setAttribute('aria-hidden', 'true');
-  v.muted = true;
   v.loop = true;
   v.preload = 'auto';
   v.tabIndex = -1;

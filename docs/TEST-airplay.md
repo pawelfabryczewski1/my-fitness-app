@@ -6,7 +6,7 @@ Needs an iPhone, and an Apple TV or a Smart TV with AirPlay on the same Wi-Fi. N
 
 - [ ] Open a workout: the AirPlay icon is at the top, before the start and during the workout. Also on an exercise with a video, and in its "i" panel.
 - [ ] First tap: **Show on TV** explains the two ways. **Choose a TV** opens iPhone's own list.
-- [ ] Choose the Apple TV: the demo plays on it, the icon is filled, **On TV** shows next to the workout time.
+- [ ] Choose the Apple TV: the demo **video** plays on it (not a music note with "LevelApp"), the icon is filled, **On TV** shows next to the workout time.
 - [ ] The same on a Smart TV with AirPlay.
 - [ ] The short video repeats on the TV without stopping. Note any black gap or controls that appear on each repeat.
 - [ ] Pause and resume on the iPhone: the TV follows.

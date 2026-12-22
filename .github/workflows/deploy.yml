@@ -51,6 +51,9 @@ jobs:
           # User accounts (docs/SETUP-accounts.md). Off until ACCOUNTS_ENABLED is 'true'; the app then works without sign-in, as before.
           VITE_SUPABASE_URL: ${{ vars.ACCOUNTS_ENABLED == 'true' && vars.SUPABASE_PROJECT_REF != '' && format('https://{0}.supabase.co', vars.SUPABASE_PROJECT_REF) || '' }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.ACCOUNTS_ENABLED == 'true' && vars.SUPABASE_ANON_KEY || '' }}
+      # AirPlay sends a video to a TV only if it has a sound track (D136).
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - run: scripts/tv-sound.sh dist
       # GitHub Pages has no SPA routing: serve index.html for unknown paths.
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
