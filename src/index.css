@@ -74,3 +74,5 @@ body {
   .intro-ring { opacity: .25; }
   .intro-out { animation-duration: .01s; }
 }
+.confetti { position: absolute; top: -1rem; width: .55rem; height: .9rem; border-radius: 2px; opacity: 0; animation: confetti 2.6s ease-in both; }
+@keyframes confetti { 0% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate3d(1.5rem, 105vh, 0) rotate(640deg); } }

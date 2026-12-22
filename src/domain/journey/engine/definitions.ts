@@ -27,6 +27,24 @@ const STRONGER_LEGS: JourneyDefinition = {
   ],
 };
 
+/** A week of a longer sequence: its workouts continue the numbering of the week before. */
+const week = (n: number, name: string, description: string, from: number, names: string[]): ChallengeDef => ({
+  id: `core-week-${n}`, name: `Week ${n} – ${name}`, description, mode: 'sequential', milestones: [],
+  steps: names.map((x, i) => step(`cw-${from + i}`, `core-${String(from + i).padStart(2, '0')}`, { name: x })),
+});
+const ADVANCED_CORE: JourneyDefinition = {
+  ...base, id: 'def_advanced-core', name: 'Road to Advanced Core Strength', category: 'strength', difficulty: I, icon: '🛡️', color: 'rest', cover: { exerciseId: 'ex_hollow-body-hold' },
+  description: 'Four weeks from a first plank to hollow holds, leg raises and moving planks. Four workouts a week, on the days that suit you. Test your plank before the first and after the last workout to see what changed.',
+  weeks: 4, perWeek: 4, outcomes: ['A longer plank with good form', 'More control of your hips and lower back', 'A base for harder core exercises'], path: 'fixed',
+  tests: [{ id: 'plank-hold', name: 'Forearm plank', kind: 'time', unit: 's', how: 'Forearms and toes on the floor, body in one line. Start the time and stop when your hips drop or rise.' }],
+  challenges: [
+    week(1, 'Foundation', 'Learn to brace and to stay still.', 1, ['Introduction', 'Basic Strength', 'Mobility', 'Stability']),
+    week(2, 'Development', 'Longer holds, and rotation.', 5, ['Progressive Strength', 'Rotation', 'Advanced Mobility', 'Combined Training']),
+    week(3, 'Control', 'Harder positions, more rounds.', 9, ['Hollow Hold', 'Side Strength', 'Control', 'Strength Endurance']),
+    week(4, 'Peak', 'The hardest week, with an easy day before the end.', 13, ['Leg Raises', 'Dynamic Planks', 'Recovery', 'Final Challenge']),
+  ],
+};
+
 // ---------- 2. milestones ----------
 const HUNDRED: JourneyDefinition = {
   ...base, id: 'def_100-push-ups', name: 'Road to 100 Push-Ups', category: 'strength', icon: '💪', color: 'done', cover: { exerciseId: 'ex_push-up' },
@@ -101,4 +119,4 @@ const EXPLOSIVE: JourneyDefinition = {
   ],
 };
 
-export const SHIPPED_JOURNEYS: JourneyDefinition[] = [STRONGER_LEGS, HUNDRED, ATHLETIC, EXPLOSIVE];
+export const SHIPPED_JOURNEYS: JourneyDefinition[] = [ADVANCED_CORE, STRONGER_LEGS, HUNDRED, ATHLETIC, EXPLOSIVE];

@@ -88,7 +88,7 @@ function PlanForm({ j, onClose, onDone, data }: { j: Journey; onClose: () => voi
               {warnings.map((w) => t.calendar.backToBack(name(w.first.workoutId), name(w.second.workoutId), w.regions.map(regionLabel).join(', '))).join(' ')}
             </div>
           )}
-          {prev && <p className="text-sm text-muted">{t.calendar.planReplace}</p>}
+          {prev && <p className="text-sm text-muted">{guided ? t.guided.replan : t.calendar.planReplace}</p>}
           <button disabled={!valid || saving} onClick={async () => { setSaving(true); const rows = await scheduleRepo.planJourney(j.id, plan); setSaving(false); onDone(rows.length); }}
             className="min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent disabled:opacity-40">{t.calendar.planSave}</button>
         </div>

@@ -4,10 +4,11 @@ import { db } from '../src/data/db';
 import { ensureSeeded } from '../src/data/seed/seedDb';
 import { ensurePresetCircuits } from '../src/data/seed/presetCircuits';
 import { circuitsRepo, journeysRepo, sessionsRepo } from '../src/data/repositories';
-import { definitions, definitionsRepo, guidedRepo, loadJourney } from '../src/data/guidedRepo';
+import { definitions, definitionsRepo, guidedRepo, loadJourney, refsOf, workoutsOf } from '../src/data/guidedRepo';
 import { scheduleRepo } from '../src/data/scheduleRepo';
 import { createBackup, restoreBackup } from '../src/data/backup';
 import { evaluate, type GuidedJourney } from '../src/domain/journey/engine/engine';
+import { journeyResults } from '../src/domain/journey/engine/results';
 import type { WorkoutSession } from '../src/domain/types';
 
 const LEGS = 'def_stronger-legs';
@@ -117,5 +118,48 @@ describe('guided journeys on the phone', () => {
     await restoreBackup(file);
     expect((await state(id)).challenges[0].milestones[0].status).toBe('done');
     expect(await db.journeyDefs.count()).toBe(1);
+  });
+  it('finishes a sequence by itself after its last workout, once, with its results', async () => {
+    const id = (await guidedRepo.enroll('def_advanced-core'))!;
+    await guidedRepo.recordAssessment(id, 'plank-hold', 40);
+    for (let i = 0; i < 15; i++) await finish(id, (await state(id)).workout!.workoutId);
+    expect((await db.journeys.get(id))!).toMatchObject({ status: 'active' });
+    expect((await state(id)).workouts).toMatchObject({ done: 15, total: 16 });
+    await guidedRepo.recordAssessment(id, 'plank-hold', 75);
+    await finish(id, (await state(id)).workout!.workoutId);
+    const row = (await db.journeys.get(id))!;
+    expect(row.status).toBe('completed');
+    expect(row.completedAt).toBeGreaterThan(0);
+    await guidedRepo.advance(id, Date.now() + 99_999);
+    expect((await db.journeys.get(id))!.completedAt).toBe(row.completedAt);
+    const exMap = new Map((await db.exercises.toArray()).map((e) => [e.id, e]));
+    const all = await db.sessions.toArray();
+    const j = (await loadJourney(id)) as GuidedJourney;
+    const r = journeyResults(j, all, exMap);
+    expect(r).toMatchObject({ workouts: 16, ms: 16, exercises: [] });
+    expect(r.tests.map((x) => [x.baseline!.value, x.best!.value])).toEqual([[40, 75]]);
+    // Logged sets: a longer plank is a gain, a longer stretch is not.
+    const log = (ms: number) => ['ex_plank', 'ex_cat-cow'].map((exerciseId, i) => ({ circuitExerciseId: `${i}`, exerciseId, blockIndex: 0, round: 1, status: 'completed' as const, actualDurationMs: ms }));
+    const logged = all.sort((a, b) => a.startedAt - b.startedAt).map((s, i) => ({ ...s, sets: i === 0 ? log(20_000) : i === 15 ? log(60_000) : [] }));
+    expect(journeyResults(j, logged, exMap).exercises.map((x) => [x.h.exerciseId, x.first.value, x.h.record.value])).toEqual([['ex_plank', 20_000, 60_000]]);
+    expect(await guidedRepo.enroll('def_advanced-core')).not.toBe(id);
+  });
+  it('rescheduling moves every open workout, also to a later start', async () => {
+    const id = (await guidedRepo.enroll('def_advanced-core'))!;
+    const plan = { daysPerWeek: 4, weekdays: [0, 1, 3, 5], weeks: 4 };
+    await scheduleRepo.planJourney(id, { ...plan, startDate: '2099-01-05' });
+    await scheduleRepo.planJourney(id, { ...plan, startDate: '2099-01-19' });
+    const open = (await db.schedule.where('journeyId').equals(id).toArray()).filter((e) => !e.deletedAt);
+    expect(open).toHaveLength(16);
+    expect(open.every((e) => e.date >= '2099-01-19')).toBe(true);
+  });
+  it('shows a journey before it is started, without adding anything', async () => {
+    const def = (await definitions()).find((d) => d.id === 'def_advanced-core')!;
+    const before = await db.circuits.count();
+    const refs = refsOf(def.challenges);
+    const ws = workoutsOf(refs, new Map(), new Map(), new Map((await db.exercises.toArray()).map((e) => [e.id, e])));
+    expect(ws.size).toBe(16);
+    expect([...ws.values()].every((c) => c.description && c.blocks[1].exercises.length >= 3)).toBe(true);
+    expect(await db.circuits.count()).toBe(before);
   });
 });

@@ -1,12 +1,13 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useCan } from '../../../access/session';
-import { guidedRepo, refsOf, resolveRefs } from '../../../data/guidedRepo';
+import { guidedRepo, refsOf, resolveRefs, workoutsOf } from '../../../data/guidedRepo';
 import { useDefinitions } from '../../../data/hooks';
 import { journeysRepo } from '../../../data/repositories';
 import { createJourney, journeySessions } from '../../../domain/journey/journey';
-import { evaluate, type EngineWhy, type GuidedJourney } from '../../../domain/journey/engine/engine';
+import { evaluate, route, type EngineWhy, type GuidedJourney } from '../../../domain/journey/engine/engine';
 import { summarizeCircuit } from '../../../domain/summary/summary';
+import { regionLabel, workoutRegions } from '../../../domain/calendar/regions';
 import { t } from '../../../i18n/en';
 import { useToast } from '../../../state/toastStore';
 import { ConfirmDialog, Sheet, SheetButton } from '../../../ui/Sheet';
@@ -16,7 +17,9 @@ import { LevelBadge, useEquipmentMap } from '../../workouts/WorkoutMeta';
 import { JourneyHistory } from '../JourneyHistory';
 import { Cover } from './Cover';
 import { PathChoice } from './PathCard';
-import { OffPath, StageMap } from './StageMap';
+import { JourneyDone } from './JourneyDone';
+import { isSequence, SequenceMap } from './SequenceMap';
+import { OffPath, StageMap, stepName } from './StageMap';
 import { TestSheet } from './TestSheet';
 import { TestsSection } from './TestsSection';
 import { whyText } from './words';
@@ -32,6 +35,8 @@ function Section({ title, action, children }: { title: string; action?: ReactNod
     </section>
   );
 }
+/** Only right after finishing, not on every later visit. */
+const sinceNow = (at: number) => Date.now() - at < 60_000;
 const Fact = ({ label, children }: { label: string; children: ReactNode }) => <div className="min-w-0 rounded-xl bg-surface-2 p-3"><dt className="text-sm text-muted">{label}</dt><dd className="text-lg font-bold leading-tight break-words">{children}</dd></div>;
 
 /** What a guided journey offers, before starting it. */
@@ -69,10 +74,18 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
   const { next, current } = state;
   const running = j.status === 'active';
   const history = journeySessions(j, data.sessions);
-  const equipment = useMemo(() => {
-    const keys = new Set([...j.run.circuits.values()].flatMap((id) => { const c = data.circuits.get(id); return c ? summarizeCircuit(c, (x) => data.exMap.get(x)).equipmentKeys : []; }));
-    return [...keys].flatMap((k) => eqByKey.get(k)?.label ?? []);
-  }, [j, data, eqByKey]);
+  const way = useMemo(() => { const w = route(j); return w.length ? w : def.challenges; }, [j, def]);
+  const workouts = useMemo(() => workoutsOf(refsOf(def.challenges), data.circuits, j.run.circuits, data.exMap), [def, data, j]);
+  const { equipment, muscles } = useMemo(() => {
+    const steps = way.flatMap((c) => c.steps.flatMap((s) => workouts.get(s.workout) ?? []));
+    const keys = new Set(steps.flatMap((c) => summarizeCircuit(c, (x) => data.exMap.get(x)).equipmentKeys));
+    // The regions most of its workouts train, the most frequent first.
+    const count = new Map<string, number>();
+    for (const r of steps.flatMap((c) => workoutRegions(c, data.exMap))) count.set(r, (count.get(r) ?? 0) + 1);
+    return { equipment: [...keys].flatMap((k) => eqByKey.get(k)?.label ?? []), muscles: [...count].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => regionLabel(k)) };
+  }, [way, workouts, data, eqByKey]);
+  const total = def.path === 'fixed' || j.path ? way.reduce((n, c) => n + c.steps.length, 0) : 0;
+  const Progression = isSequence(def) ? SequenceMap : StageMap;
   // Starting what is on today's calendar ticks it off there too.
   const playUrl = (workoutId: string) => {
     const entry = data.schedule.find((e) => e.journeyId === j.id && e.workoutId === workoutId && e.date === data.today && e.status === 'planned');
@@ -87,13 +100,15 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
     if (id) navigate(`/journeys/${id}`, { replace: true });
   };
   const act = async (fn: () => Promise<unknown>) => { await fn(); setSheet(null); };
+  // The name it has in this journey, when it has one.
+  const nextName = (w: { workoutId: string }) => { const s = state.challenges.flatMap((c) => c.steps).find((x) => x.workoutId === w.workoutId && x.status === 'next'); return s ? stepName(s.def, { workouts }) : name(w.workoutId); };
   const why = next && 'why' in next ? next.why : [];
 
   const action = !canTrain ? null : preview ? (
     preview.mine ? <Link to={`/journeys/${preview.mine}`} className={`${cta} bg-accent text-on-accent`}>{g.open}</Link>
       : <button disabled={busy} onClick={() => void enroll()} className={`${cta} bg-accent text-on-accent disabled:opacity-40`}>{g.start}</button>
   ) : j.status === 'paused' ? <button onClick={() => void journeysRepo.setStatus(j.id, 'active')} className={`${cta} bg-accent text-on-accent`}>{g.resume}</button>
-    : next?.kind === 'workout' ? <Link to={playUrl(next.workoutId)} className={`${cta} bg-done text-on-done`}><span>▶ {g.continue}</span><span className="line-clamp-1 text-sm font-semibold">{name(next.workoutId)}</span></Link>
+    : next?.kind === 'workout' ? <Link to={playUrl(next.workoutId)} className={`${cta} bg-done text-on-done`}><span>▶ {g.continue}</span><span className="line-clamp-1 text-sm font-semibold">{nextName(next)}</span></Link>
       : next?.kind === 'test' ? (
         <>
           <button onClick={() => setTest({ ids: next.testIds, why: next.why })} className={`${cta} bg-accent text-on-accent`}><span>{g.takeTest}</span><span className="line-clamp-1 text-sm font-semibold">{next.testIds.length === 1 ? def.tests.find((x) => x.id === next.testIds[0])?.name : g.tests(next.testIds.length)}</span></button>
@@ -111,6 +126,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
         {canTrain && !preview && <button onClick={() => setSheet('menu')} className="flex size-12 items-center justify-center rounded-xl text-2xl" aria-label={t.journeys.actions}>⋯</button>}
       </header>
       <div className="flex-1 overflow-y-auto px-4 pb-8">
+        {j.completedAt && !preview && <div className="mt-4"><JourneyDone j={j} sessions={data.sessions} exMap={data.exMap} celebrate={sinceNow(j.completedAt)} /></div>}
         <section className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface">
           <Cover def={def} className="h-40 sm:h-56 short:hidden" />
           <div className="p-4">
@@ -124,13 +140,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
                 <p className="mt-2 flex flex-wrap gap-x-4 text-sm text-muted"><span>{g.challenges}: {g.challengesOf(state.challenges.filter((c) => c.status === 'done').length, state.challenges.length)}</span><span>{g.workouts}: {state.workouts.total && (state.complete || state.workouts.done < state.workouts.total) ? g.challengesOf(state.workouts.done, state.workouts.total) : history.length}</span></p>
               </div>
             )}
-            {state.complete && !preview && (
-              <div className="mt-4 rounded-2xl bg-surface-2 p-3">
-                <p className="font-bold text-done">{g.allDone}</p>
-                {canTrain && running && <button onClick={async () => { await journeysRepo.setStatus(j.id, 'completed'); toast(t.journeys.completedToast(def.name)); }} className="mt-2 min-h-12 w-full rounded-xl bg-done font-bold text-on-done">{t.journeys.complete}</button>}
-                {canTrain && j.status === 'completed' && <button disabled={busy} onClick={() => void enroll()} className="mt-2 min-h-12 w-full rounded-xl bg-surface font-semibold">{g.startAgain}</button>}
-              </div>
-            )}
+            {canTrain && !preview && j.status === 'completed' && <button disabled={busy} onClick={() => void enroll()} className="mt-4 min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{g.startAgain}</button>}
             {action && <div className="mt-4">{action}</div>}
             {running && !preview && why.length > 0 && <ul className="mt-3 space-y-0.5 text-[15px] text-muted">{why.map((w) => <li key={w.kind}>{whyText(w)}</li>)}</ul>}
             {upcoming && !preview && <p className="mt-2 text-sm text-muted">{t.calendar.nextUp}: {fmtDay(upcoming.date)}{upcoming.startTime ? ` ${upcoming.startTime}` : ''} · {name(upcoming.workoutId)}</p>}
@@ -149,7 +159,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
             <Section title={preview ? g.mapPreview : g.map} action={!preview && canTrain && j.path && running && <button onClick={() => setSheet('path')} className="min-h-11 px-2 text-sm font-semibold text-accent">{g.changePath}</button>}>
               {preview?.adaptive && <p className="mb-3 text-muted">{g.allChallenges}</p>}
               {state.challenges.length ? (
-                <StageMap j={j} state={state} circuits={data.circuits} exMap={data.exMap} preview={!!preview} canStart={canTrain && running} playUrl={playUrl}
+                <Progression j={j} state={state} workouts={workouts} circuits={data.circuits} exMap={data.exMap} preview={!!preview} canStart={canTrain && running} playUrl={playUrl}
                   onRestore={() => { void guidedRepo.restoreWorkouts(j.id).then(() => toast(g.restored)); }} onTest={(ids) => setTest({ ids })} />
               ) : <p className="rounded-2xl border border-dashed border-line p-4 text-muted">{g.mapEmpty}</p>}
             </Section>
@@ -166,7 +176,14 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
                 {def.outcomes.length > 0 && <div><h3 className="text-sm font-semibold text-muted">{g.outcomes}</h3><ul className="list-disc pl-5">{def.outcomes.map((o) => <li key={o}>{o}</li>)}</ul></div>}
                 <div><h3 className="text-sm font-semibold text-muted">{g.how}</h3>
                   <ul>{[...new Set(def.challenges.map((c) => c.mode))].map((m) => <li key={m}><strong>{g.modes[m]}.</strong> {g.modeText[m]}</li>)}</ul></div>
-                {!preview && <dl className="grid grid-cols-1 gap-2"><Fact label={g.equipment}>{equipment.join(', ') || g.noEquipment}</Fact></dl>}
+                <dl className="grid grid-cols-2 gap-2">
+                  {total > 0 && <Fact label={g.workouts}>{total}</Fact>}
+                  <Fact label={g.duration}>{g.weeksN(def.weeks)}</Fact>
+                  <Fact label={g.frequency}>{g.aWeek(def.perWeek)}</Fact>
+                  {def.difficulty && <Fact label={t.library.difficulty}>{t.difficulty[def.difficulty]}</Fact>}
+                  {muscles.length > 0 && <div className="col-span-2"><Fact label={g.muscles}>{muscles.join(', ')}</Fact></div>}
+                  <div className="col-span-2"><Fact label={g.equipment}>{equipment.join(', ') || g.noEquipment}</Fact></div>
+                </dl>
               </div>
             </Section>
             {!preview && <Section title={t.journeys.history}><JourneyHistory sessions={history} /></Section>}
@@ -179,7 +196,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
       {sheet === 'plan' && <PlanJourneySheet j={j} onClose={() => setSheet(null)} onDone={(n) => { setSheet(null); toast(t.calendar.planned(n)); }} />}
       {sheet === 'menu' && (
         <Sheet title={t.journeys.actions} onClose={() => setSheet(null)}>
-          {running && state.challenges.length > 0 && !state.complete && <SheetButton onClick={() => setSheet('plan')}>{t.calendar.planJourney}</SheetButton>}
+          {running && state.challenges.length > 0 && !state.complete && <SheetButton onClick={() => setSheet('plan')}>{j.plan ? g.reschedule : t.calendar.planJourney}</SheetButton>}
           {running && <SheetButton onClick={() => act(() => journeysRepo.setStatus(j.id, 'paused'))}>{t.journeys.pause}</SheetButton>}
           {!running && !state.complete && <SheetButton onClick={() => act(() => journeysRepo.setStatus(j.id, 'active'))}>{j.status === 'archived' ? t.journeys.unarchive : t.journeys.resume}</SheetButton>}
           {j.status !== 'archived' && <SheetButton onClick={() => act(() => journeysRepo.setStatus(j.id, 'archived'))}>{t.journeys.archive}</SheetButton>}

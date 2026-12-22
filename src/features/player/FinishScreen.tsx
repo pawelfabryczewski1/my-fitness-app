@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { formatClock } from './RingClock';
 import { ConfirmDialog } from '../../ui/Sheet';
 import { formatBest, formatGain, type ExerciseHistory } from '../../domain/history/records';
@@ -14,7 +14,7 @@ interface Props {
   records: ExerciseHistory[];
   exerciseName: (id: string) => string;
   /** The journey it was started from. */
-  journey?: { name: string; before: number; progress: string; milestones: string[] };
+  journey?: { name: string; before: number; progress: string; milestones: string[]; /** This workout was the last one: the end of the journey. */ finale?: ReactNode };
   saved: boolean;
   onSave: (rpe: number | undefined, notes: string) => Promise<void>;
   onDiscard: () => void;
@@ -52,6 +52,7 @@ export function FinishScreen({ complete, activeMs, exercises, sets, rounds, reco
       <div className="pt-safe min-h-0 flex-1 overflow-y-auto px-4 pb-4">
         <div className="mx-auto w-full max-w-2xl">
           <h1 className={`mt-4 text-4xl font-black ${complete ? 'text-done' : ''}`}>{complete ? t.finish.title : t.finish.endedEarly}</h1>
+          {saved && journey?.finale && <div className="mt-4">{journey.finale}</div>}
           {saved && <p role="status" className="mt-2 text-lg font-semibold text-done">✓ {t.finish.savedTitle}</p>}
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {stat(t.finish.time, clockText(activeMs))}
@@ -60,7 +61,7 @@ export function FinishScreen({ complete, activeMs, exercises, sets, rounds, reco
             {stat(t.finish.skipped, String(exercises.skipped))}
           </div>
           <p className="mt-2 text-center text-[15px] text-muted">{t.finish.sets(sets.done, sets.total)}</p>
-          {journey && !nothing && (
+          {journey && !nothing && !(saved && journey.finale) && (
             <section className={`mt-4 rounded-2xl bg-surface p-4 ${journey.milestones.length ? 'border-2 border-done' : ''}`}>
               {journey.milestones.length > 0 && (
                 <div role="status" className="mb-3">
@@ -70,6 +71,7 @@ export function FinishScreen({ complete, activeMs, exercises, sets, rounds, reco
               )}
               <h2 className="text-sm font-semibold text-muted">{saved && complete ? t.finish.journeySaved : t.finish.journey}</h2>
               <p className="font-semibold">{journey.name}</p>
+              {journey.finale && <p className="mt-1 font-semibold text-done">{t.guided.done.saveFirst}</p>}
               <p className="text-[15px] text-muted">{complete ? t.finish.journeyChange(journey.before, journey.progress) : t.finish.journeyHalf}</p>
             </section>
           )}

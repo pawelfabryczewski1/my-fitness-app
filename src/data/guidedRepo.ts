@@ -2,7 +2,7 @@
 // Rules live in domain/journey/engine; this file only reads, writes and calls it.
 import { ulid } from 'ulid';
 import { db } from './db';
-import type { Circuit, Folder, ID, Journey } from '../domain/types';
+import type { Circuit, Exercise, Folder, ID, Journey } from '../domain/types';
 import { addDays, createJourney } from '../domain/journey/journey';
 import { dayKey } from '../domain/history/stats';
 import { SHIPPED_JOURNEYS } from '../domain/journey/engine/definitions';
@@ -34,6 +34,14 @@ export function resolveRefs(refs: WorkoutRef[], circuits: Circuit[]): Map<Workou
 }
 /** What a workout is called before it was added to this phone. */
 export const refName = (ref: WorkoutRef, circuits: Map<ID, Circuit>, resolved: Map<WorkoutRef, ID>) => circuits.get(resolved.get(ref) ?? '')?.name ?? templateOf(ref)?.name;
+/** Every workout of these challenges as it is on this phone, or as it will be once added, so a journey can be looked at before it starts. */
+export function workoutsOf(refs: WorkoutRef[], circuits: Map<ID, Circuit>, resolved: Map<WorkoutRef, ID>, exMap: Map<ID, Exercise>): Map<WorkoutRef, Circuit> {
+  return new Map(refs.flatMap((ref) => {
+    const tpl = templateOf(ref);
+    const c = circuits.get(resolved.get(ref) ?? '') ?? (tpl && circuitFromTemplate(tpl, (id) => exMap.get(id), 0));
+    return c ? [[ref, c] as const] : [];
+  }));
+}
 export const refKnown = (ref: WorkoutRef, resolved: Map<WorkoutRef, ID>) => resolved.has(ref) || !!templateOf(ref);
 
 /** Your record with the shared definition joined in. The result is for reading only; nothing of the definition is stored with you. */
@@ -139,7 +147,9 @@ export const guidedRepo = {
     if (!j) return;
     const state = evaluate(j, await sessionsOf(journeyId), now);
     const opened = [...new Set([...(j.opened ?? []), ...openedIds(state)])];
-    if (opened.length !== (j.opened?.length ?? 0)) await db.journeys.update(journeyId, { opened, updatedAt: now });
+    // The last workout or target finishes the journey by itself.
+    const finished = state.complete && j.status === 'active' ? { status: 'completed' as const, completedAt: j.completedAt ?? now } : {};
+    if (opened.length !== (j.opened?.length ?? 0) || finished.status) await db.journeys.update(journeyId, { opened, ...finished, updatedAt: now });
     return state;
   },
 };

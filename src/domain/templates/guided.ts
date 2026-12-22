@@ -13,6 +13,19 @@ const legs = (n: number, name: string, items: Item[], rounds = 3, rest = 45): Te
   ],
 });
 
+const core = (n: number, name: string, description: string, items: Item[], rounds: number, rest: number): TemplateDef => {
+  const main = legs(n, name, items, rounds, rest).blocks[1];
+  return {
+    key: `core-${String(n).padStart(2, '0')}`, name: `Core ${n}: ${name}`, tags: rest < 20 ? ['Core', 'Mobility'] : ['Core', 'Strength'], getReadySec: 30, folder: 'Journey workouts', description,
+    summary: `${items.length} exercises × ${rounds} rounds, ${rest} s between exercises`,
+    blocks: [
+      { kind: 'warmup', name: 'Warm-up', rounds: 1, restBetweenExercisesSec: 0, restBetweenRoundsSec: 0, format: { type: 'circuit' },
+        items: [{ id: 'ex_cat-cow', mode: 'time', durationSec: 40 }, { id: 'ex_hip-circles', mode: 'time', durationSec: 30 }] },
+      { ...main, restBetweenRoundsSec: rest < 20 ? 20 : 60 },
+    ],
+  };
+};
+
 export const GUIDED_TEMPLATES: TemplateDef[] = [
   legs(1, 'Bodyweight Squats', [['bodyweight-squat', 12, 'reps'], ['glute-bridge', 12, 'reps'], ['wall-sit', 20]]),
   legs(2, 'Reverse Lunges', [['reverse-lunge', 8, 'reps'], ['bodyweight-squat', 12, 'reps'], ['bird-dog', 30]]),
@@ -24,4 +37,21 @@ export const GUIDED_TEMPLATES: TemplateDef[] = [
   legs(8, 'Step-Ups', [['step-up', 10, 'reps'], ['goblet-squat', 10, 'reps'], ['single-leg-glute-bridge', 10, 'reps']], 3, 60),
   legs(9, 'Romanian Deadlifts', [['dumbbell-romanian-deadlift', 10, 'reps'], ['step-up', 10, 'reps'], ['lateral-lunge', 10, 'reps']], 3, 60),
   legs(10, 'Single-Leg Squats', [['single-leg-squat-to-bench', 6, 'reps'], ['dumbbell-romanian-deadlift', 10, 'reps'], ['bulgarian-split-squat', 8, 'reps']], 3, 60),
+  // ---------- core ----------
+  core(1, 'Introduction', 'Learn to brace your middle and keep your lower back still.', [['dead-bug', 8, 'reps'], ['plank', 20], ['glute-bridge', 12, 'reps']], 2, 30),
+  core(2, 'Basic Strength', 'First strength sets for the front of your core.', [['crunch', 12, 'reps'], ['plank', 25], ['reverse-crunch', 10, 'reps']], 3, 30),
+  core(3, 'Mobility', 'Move your spine and hips freely, so you can train the core through its full range.', [['cat-cow', 40], ['supine-twist', 40], ['hip-flexor-stretch', 40], ['childs-pose', 45]], 2, 10),
+  core(4, 'Stability', 'Stay steady while arms and legs move.', [['bird-dog', 30], ['side-plank', 20], ['dead-bug', 10, 'reps']], 3, 30),
+  core(5, 'Progressive Strength', 'The same patterns with longer holds and more work.', [['plank', 35], ['bicycle-crunch', 16, 'reps'], ['reverse-crunch', 12, 'reps']], 3, 30),
+  core(6, 'Rotation', 'Strength for turning, and for stopping a turn.', [['crunch-with-twist', 16, 'reps'], ['plank-shoulder-tap', 16, 'reps'], ['heel-tap-crunch', 20, 'reps']], 3, 30),
+  core(7, 'Advanced Mobility', 'Longer stretches for hips and spine after a week of strength.', [['worlds-greatest-stretch', 60], ['cat-cow', 45], ['supine-twist', 60], ['hip-flexor-stretch', 60]], 2, 10),
+  core(8, 'Combined Training', 'Front, sides and rotation in one session.', [['plank', 40], ['side-plank', 30], ['mountain-climber', 30], ['bicycle-crunch', 16, 'reps']], 3, 30),
+  core(9, 'Hollow Hold', 'The body position behind most advanced core exercises.', [['hollow-body-hold', 20], ['dead-bug', 12, 'reps'], ['lying-leg-raise', 8, 'reps']], 3, 40),
+  core(10, 'Side Strength', 'Strong sides for running, jumping and turning.', [['side-plank-with-hip-dips', 10, 'reps'], ['side-plank', 40], ['cross-body-mountain-climber', 30]], 3, 40),
+  core(11, 'Control', 'Keep your hips level while you move.', [['plank-reach-out', 12, 'reps'], ['spiderman-plank', 12, 'reps'], ['bird-dog', 40]], 3, 40),
+  core(12, 'Strength Endurance', 'Good form when you get tired.', [['plank', 50], ['mountain-climber', 40], ['bicycle-crunch', 20, 'reps'], ['up-down-plank', 10, 'reps']], 3, 40),
+  core(13, 'Leg Raises', 'More load on the lower part of your core.', [['lying-leg-raise', 12, 'reps'], ['hollow-body-hold', 30], ['reverse-crunch', 15, 'reps']], 4, 40),
+  core(14, 'Dynamic Planks', 'Planks that move, with your middle still.', [['up-down-plank', 12, 'reps'], ['plank-shoulder-tap', 20, 'reps'], ['side-plank-with-hip-dips', 12, 'reps']], 4, 40),
+  core(15, 'Recovery', 'An easy session before the last one.', [['childs-pose', 60], ['cat-cow', 45], ['supine-twist', 60], ['hip-flexor-stretch', 60]], 2, 10),
+  core(16, 'Final Challenge', 'Everything you built in four weeks.', [['v-up', 10, 'reps'], ['hollow-body-hold', 40], ['plank', 60], ['side-plank-with-hip-dips', 12, 'reps'], ['mountain-climber', 45]], 4, 45),
 ];

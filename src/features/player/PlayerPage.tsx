@@ -12,6 +12,8 @@ import { buildTimeline, timelineSec } from '../../domain/timeline/buildTimeline'
 import { exerciseTally, newRecords, sessionSets } from '../../domain/history/outcome';
 import { isCompleted } from '../../domain/history/stats';
 import type { WorkoutSession } from '../../domain/types';
+import { isGuided } from '../../domain/journey/engine/engine';
+import { JourneyDone } from '../journeys/guided/JourneyDone';
 import { journeyProgress, liveWorkoutIds, newMilestones } from '../../domain/journey/journey';
 import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
 import { cueCountdown, cueFinish, cuePhaseStart } from './cueDirector';
@@ -209,10 +211,12 @@ export function PlayerPage() {
     if (!journey || journey.deletedAt || !sessions || !circuits) return undefined;
     const live = liveWorkoutIds(circuits);
     const others = sessions.filter((x) => x.id !== s.id);
+    const reached = newMilestones(journey, others, s, live);
     const after = journeyProgress(journey, [...others, s], s.endedAt, live);
     return {
       name: journey.name, before: journeyProgress(journey, others, s.endedAt, live).done, progress: t.journeys.progress(after.done, after.planned),
-      milestones: newMilestones(journey, others, s, live).map(milestoneName),
+      milestones: reached.map(milestoneName),
+      finale: isGuided(journey) && reached.some((m) => m.kind === 'finish') ? <JourneyDone j={journey} sessions={[...others, s]} exMap={exMap} celebrate /> : undefined,
     };
   };
 

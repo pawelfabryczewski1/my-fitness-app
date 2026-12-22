@@ -9,6 +9,7 @@ import { Chip } from '../../ui/Chip';
 import { Sheet, SheetButton } from '../../ui/Sheet';
 import { useCalendarData } from '../calendar/calendarUI';
 import { Stat } from '../history/HistoryPage';
+import { Badges } from './guided/Badge';
 import { GuidedList } from './guided/GuidedList';
 import { JourneyCard, journeyView } from './JourneyCard';
 import { t } from '../../i18n/en';
@@ -63,6 +64,7 @@ export function JourneysPage() {
             <Stat label={t.journeys.milestones.title} value={String(sum((v) => journeyMilestones(v.j, v.p, data.sessions).filter((m) => m.at).length))} sub={t.journeys.milestones.reached} />
           </div>
         )}
+        {group === 'completed' && <Badges journeys={rows.map((r) => r.v.j)} />}
         {group === 'notStarted' && <GuidedList defs={offered} canEdit={canEdit} />}
         {group !== 'notStarted' && visible.length === 0 ? <p className="py-8 text-center text-muted">{t.journeys.empty}</p> : (
           <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">{visible.map(({ v }) => <li key={v.j.id} className="min-w-0"><JourneyCard v={v} /></li>)}</ul>

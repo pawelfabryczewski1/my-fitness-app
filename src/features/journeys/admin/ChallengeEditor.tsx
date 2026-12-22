@@ -75,6 +75,10 @@ export function ChallengeEditor({ d, c, i, circuits, refName, toRef, onChange, o
                 <li key={s.id} className="rounded-xl bg-surface-2 p-2 pl-3">
                   <div className="flex items-center gap-1"><span className="min-w-0 flex-1 font-semibold break-words">{k + 1}. {nameOf(s.workout)}</span>
                     <Moves name={nameOf(s.workout)} i={k} n={c.steps.length} onMove={(by) => set({ steps: moved(c.steps, k, by) })} onRemove={() => set({ steps: c.steps.filter((_, x) => x !== k) })} /></div>
+                  <div className="mb-1 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <input aria-label={`${a.stepName}: ${nameOf(s.workout)}`} placeholder={a.stepName} className={input} value={s.name ?? ''} onChange={(e) => setStep(k, { name: e.target.value || undefined })} />
+                    <input aria-label={`${a.stepGoal}: ${nameOf(s.workout)}`} placeholder={a.stepGoal} className={input} value={s.goal ?? ''} onChange={(e) => setStep(k, { goal: e.target.value || undefined })} />
+                  </div>
                   <Check label={a.optional} checked={!!s.optional} onChange={(on) => setStep(k, { optional: on || undefined })} />
                   {c.mode === 'adaptive' && <Select label={`${a.level}: ${nameOf(s.workout)}`} value={s.level ?? ''} onChange={(v) => setStep(k, { level: (v || undefined) as Difficulty | undefined })} options={[['', a.anyLevel], ...levelOptions]} />}
                   <div className="mt-2 flex flex-wrap items-center gap-2">
