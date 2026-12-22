@@ -40,13 +40,13 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
         {firstId && <AirPlayButton workout />}
       </header>
       <TvFeed exerciseId={firstId} playing />
-      <div className="flex-1 overflow-y-auto px-4">
+      <div tabIndex={0} role="region" aria-label={t.builder.aboutWorkout} className="flex-1 overflow-y-auto px-4">
         {journeyName && <div className="mb-1 text-[15px] font-semibold text-accent">{t.journeys.startedFrom(journeyName)}</div>}
         <h1 className="text-3xl font-black leading-tight">{circuit.name}</h1>
         <WorkoutFacts c={circuit} s={summary} exMap={exMap} className="mt-2" />
         {circuit.description && (
           <details className="mt-3 rounded-2xl bg-surface p-3 text-[15px]">
-            <summary className="min-h-8 cursor-pointer font-semibold">{t.builder.aboutWorkout}</summary>
+            <summary className="flex min-h-11 items-center cursor-pointer font-semibold">{t.builder.aboutWorkout}</summary>
             <p className="mt-2 whitespace-pre-line">{circuit.description}</p>
           </details>
         )}
@@ -110,7 +110,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
             {picture !== 'none' && <MediaPreferencePicker settings={settings} compact />}
             <div className="grid grid-cols-3 gap-1 rounded-xl bg-bg p-1">
               {(['animated', 'still', 'none'] as const).map((m) => (
-                <button key={m} onClick={() => settingsRepo.update({ workoutPicture: m })}
+                <button aria-pressed={picture === m} key={m} onClick={() => settingsRepo.update({ workoutPicture: m })}
                   className={`min-h-11 rounded-lg text-[15px] font-semibold ${picture === m ? 'bg-accent text-on-accent' : 'text-muted'}`}>{t.settings.picture[m]}</button>
               ))}
             </div>

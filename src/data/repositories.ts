@@ -138,6 +138,10 @@ export const circuitsRepo = {
   async remove(id: string) {
     await db.circuits.update(id, { deletedAt: Date.now(), updatedAt: Date.now() });
   },
+  /** Takes a delete back. */
+  async restore(id: string) {
+    await db.circuits.update(id, { deletedAt: undefined, updatedAt: Date.now() });
+  },
   async toggleFavorite(id: string) {
     const c = await db.circuits.get(id);
     if (c) await db.circuits.update(id, { isFavorite: !c.isFavorite });

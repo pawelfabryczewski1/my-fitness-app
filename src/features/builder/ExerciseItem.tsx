@@ -38,7 +38,7 @@ export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onT
 
   if (onToggleSelect) {
     return (
-      <li ref={setNodeRef} className={`rounded-2xl ${selected ? 'bg-accent/15 ring-2 ring-accent' : 'bg-surface-2'}`}>
+      <li ref={setNodeRef} className={`rounded-2xl ${selected ? 'bg-accent/10 ring-2 ring-accent' : 'bg-surface-2'}`}>
         <button onClick={onToggleSelect} aria-pressed={!!selected} className="flex w-full items-center gap-2 p-2 text-left">
           <span className={`flex size-10 shrink-0 items-center justify-center rounded-full border-2 text-lg font-bold ${selected ? 'border-accent bg-accent text-on-accent' : 'border-line'}`}>{selected ? '✓' : ''}</span>
           <div className="size-12 shrink-0 rounded-lg bg-bg p-0.5">{exercise && <ExerciseAnimation exercise={exercise} size="thumb" className="size-full" />}</div>
@@ -53,11 +53,11 @@ export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onT
 
   return (
     <li ref={setNodeRef} style={style} className={`rounded-2xl bg-surface-2 ${isDragging ? 'shadow-2xl ring-2 ring-accent' : ''}`}>
-      <div className="flex items-center gap-2 p-2">
-        <button {...attributes} {...listeners} className="flex h-14 w-10 shrink-0 touch-none items-center justify-center text-2xl text-muted" aria-label="Drag to reorder">⠿</button>
-        <div className="size-12 shrink-0 rounded-lg bg-bg p-0.5">{exercise && <ExerciseAnimation exercise={exercise} size="thumb" className="size-full" />}</div>
-        <button className="min-w-0 flex-1 text-left" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-          <div className="truncate text-[17px] font-semibold">{exercise?.name ?? 'Missing exercise'}</div>
+      <div className="flex items-center gap-2 p-2 max-[389px]:gap-0">
+        <button {...attributes} {...listeners} className="flex h-14 w-11 shrink-0 touch-none items-center justify-center text-2xl text-muted" aria-label={`${t.journeys.reorder}: ${exercise?.name ?? ''}`}>⠿</button>
+        <div className="size-12 shrink-0 rounded-lg bg-bg p-0.5 max-[389px]:hidden">{exercise && <ExerciseAnimation exercise={exercise} size="thumb" className="size-full" />}</div>
+        <button className="min-h-12 min-w-0 flex-1 text-left" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+          <div className="line-clamp-2 text-[17px] leading-tight font-semibold">{exercise?.name ?? 'Missing exercise'}</div>
           <div className="truncate text-sm text-muted">
             {dose}
             {item.splitSides ? ` ${t.builder.perSide}` : ''}
@@ -67,13 +67,13 @@ export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onT
           {lastText && <div className="truncate text-sm text-rest">{t.history.last(lastText)}</div>}
         </button>
         {exercise && <InfoButton exerciseId={exercise.id} name={exercise.name} />}
-        <button onClick={() => setOpen((o) => !o)} className="flex size-12 shrink-0 items-center justify-center text-xl text-muted" aria-label="Edit">{open ? '▴' : '▾'}</button>
+        <button onClick={() => setOpen((o) => !o)} className="flex size-12 shrink-0 items-center justify-center text-xl text-muted" aria-expanded={open} aria-label={`${t.builder.settingsOf}: ${exercise?.name ?? ''}`}>{open ? '▴' : '▾'}</button>
       </div>
       {open && (
         <div className="space-y-3 border-t border-line px-3 pt-3 pb-3">
           <div className="grid grid-cols-2 gap-2 rounded-xl bg-bg p-1">
             {(['time', 'reps'] as const).map((m) => (
-              <button key={m} onClick={() => setMode(m)} className={`min-h-11 rounded-lg font-semibold ${item.mode === m ? 'bg-accent text-on-accent' : 'text-muted'}`}>
+              <button key={m} onClick={() => setMode(m)} aria-pressed={item.mode === m} className={`min-h-11 rounded-lg font-semibold ${item.mode === m ? 'bg-accent text-on-accent' : 'text-muted'}`}>
                 {m === 'time' ? t.builder.time : t.builder.reps}
               </button>
             ))}

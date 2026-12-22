@@ -31,7 +31,7 @@ export function AirPlayButton({ inWorkout = false, workout = inWorkout }: { inWo
   };
   return (
     <>
-      <button type="button" onClick={(e) => { stop(e); tap(); }} onPointerDown={stop} aria-label={on ? t.tv.buttonOn : isAppleDevice() ? t.tv.button : t.tv.buttonPlain}
+      <button aria-pressed={!!on} type="button" onClick={(e) => { stop(e); tap(); }} onPointerDown={stop} aria-label={on ? t.tv.buttonOn : isAppleDevice() ? t.tv.button : t.tv.buttonPlain}
         className={`flex size-12 shrink-0 items-center justify-center rounded-full ${on ? 'bg-accent text-on-accent' : ''}`}>
         <Icon name="airplay" />
       </button>

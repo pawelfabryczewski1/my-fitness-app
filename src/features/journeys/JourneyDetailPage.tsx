@@ -1,3 +1,4 @@
+import { EmptyState } from '../../ui/EmptyState';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { DndContext, KeyboardSensor, PointerSensor, TouchSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
@@ -77,8 +78,8 @@ function WorkoutOptions({ j, c, w, onClose }: { j: Journey; c: Circuit; w?: Work
       {canSkip && <SheetButton onClick={async () => { onClose(); await journeysRepo.skipOnce(j.id, c.id); toast(t.journeys.skippedToast(c.name)); }}>
         <span className="py-2"><span className="block">{t.journeys.skipOnce}</span><span className="block text-sm text-muted">{t.journeys.skipHint}</span></span>
       </SheetButton>}
-      {!!w?.skipped && <SheetButton onClick={async () => { onClose(); await journeysRepo.undoSkip(j.id, c.id); }}>{t.journeys.undoSkip}</SheetButton>}
-      <SheetButton danger onClick={async () => { onClose(); await journeysRepo.removeWorkout(j.id, c.id); toast(t.journeys.removed(c.name)); }}>{t.journeys.remove}</SheetButton>
+      {!!w?.skipped && <SheetButton onClick={async () => { onClose(); await journeysRepo.undoSkip(j.id, c.id); toast(t.ui.done.skipUndone(c.name)); }}>{t.journeys.undoSkip}</SheetButton>}
+      <SheetButton danger onClick={async () => { onClose(); await journeysRepo.removeWorkout(j.id, c.id); toast(t.journeys.removed(c.name), { action: { label: t.ui.undo, run: () => journeysRepo.save(j) } }); }}>{t.journeys.remove}</SheetButton>
     </Sheet>
   );
 }
@@ -118,7 +119,7 @@ export function JourneyDetailPage() {
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
   if (!data || !circuits) return <div className="p-6 text-muted">Loading…</div>;
-  if (!j || !v) return <div className="p-6 text-muted">Journey not found. <Link className="text-accent" to="/journeys">{t.journeys.back}</Link></div>;
+  if (!j || !v) return <EmptyState page icon="target" title={t.ui.notFound} text={t.ui.notFoundText} actions={[{ label: t.ui.empty.toJourneys, to: '/journeys' }]} />;
   if (isGuided(j)) return <GuidedPage j={j} data={data} />;
   if (j.defId) return <div className="p-6 text-muted">{t.guided.notFound} <Link className="text-accent" to="/journeys">{t.journeys.back}</Link></div>;
 
@@ -150,6 +151,7 @@ export function JourneyDetailPage() {
     navigate(`/circuits/${c.id}`, { state: { journey: j.id } });
   };
   const act = async (fn: () => Promise<unknown>) => { await fn(); setSheet(null); };
+  const status = (s: Journey['status']) => act(async () => { await journeysRepo.setStatus(j.id, s); toast(t.ui.done.journeyStatus[s](j.name)); });
 
   return (
     <div className="flex h-full flex-col">
@@ -286,21 +288,21 @@ export function JourneyDetailPage() {
         </Sheet>
       )}
       {sheet === 'picker' && <WorkoutPicker circuits={circuits} exclude={j.workoutIds} onClose={() => setSheet(null)}
-        onAdd={async (ids) => { await journeysRepo.addWorkouts(j.id, ids); setSheet(null); }} />}
+        onAdd={async (ids) => { await journeysRepo.addWorkouts(j.id, ids); setSheet(null); toast(t.ui.done.journeyWorkouts(ids.length)); }} />}
       {sheet === 'menu' && (
         <Sheet title={t.journeys.actions} onClose={() => setSheet(null)}>
           <SheetButton onClick={() => navigate(`/journeys/${j.id}/edit`)}>{t.journeys.edit}</SheetButton>
           <SheetButton onClick={() => { setSheet(null); setPlanning(true); }}>{t.calendar.planJourney}</SheetButton>
-          <SheetButton onClick={() => act(async () => { const c = await journeysRepo.duplicate(j.id); if (c) navigate(`/journeys/${c.id}`); })}>{t.journeys.duplicate}</SheetButton>
-          {j.status === 'active' && <SheetButton onClick={() => act(() => journeysRepo.setStatus(j.id, 'paused'))}>{t.journeys.pause}</SheetButton>}
-          {j.status !== 'active' && <SheetButton onClick={() => act(() => journeysRepo.setStatus(j.id, 'active'))}>{j.status === 'archived' ? t.journeys.unarchive : t.journeys.resume}</SheetButton>}
-          {j.status !== 'completed' && <SheetButton onClick={() => act(() => journeysRepo.setStatus(j.id, 'completed'))}>{t.journeys.complete}</SheetButton>}
-          {j.status !== 'archived' && <SheetButton onClick={() => act(() => journeysRepo.setStatus(j.id, 'archived'))}>{t.journeys.archive}</SheetButton>}
+          <SheetButton onClick={() => act(async () => { const c = await journeysRepo.duplicate(j.id); if (c) { navigate(`/journeys/${c.id}`); toast(t.ui.done.journeyCreated(c.name)); } })}>{t.journeys.duplicate}</SheetButton>
+          {j.status === 'active' && <SheetButton onClick={() => status('paused')}>{t.journeys.pause}</SheetButton>}
+          {j.status !== 'active' && <SheetButton onClick={() => status('active')}>{j.status === 'archived' ? t.journeys.unarchive : t.journeys.resume}</SheetButton>}
+          {j.status !== 'completed' && <SheetButton onClick={() => status('completed')}>{t.journeys.complete}</SheetButton>}
+          {j.status !== 'archived' && <SheetButton onClick={() => status('archived')}>{t.journeys.archive}</SheetButton>}
           <SheetButton danger onClick={() => setSheet('delete')}>{t.journeys.delete}</SheetButton>
         </Sheet>
       )}
       {sheet === 'delete' && <ConfirmDialog title={`${t.journeys.delete}?`} body={t.journeys.deleteBody} confirmLabel={t.journeys.delete}
-        onCancel={() => setSheet(null)} onConfirm={async () => { await journeysRepo.remove(j.id); navigate('/journeys', { replace: true }); }} />}
+        onCancel={() => setSheet(null)} onConfirm={async () => { await journeysRepo.remove(j.id); toast(t.ui.done.journeyDeleted(j.name)); navigate('/journeys', { replace: true }); }} />}
     </div>
   );
 }

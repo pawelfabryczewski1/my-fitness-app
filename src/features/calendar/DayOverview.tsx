@@ -1,3 +1,4 @@
+import { toast } from '../../state/toastStore';
 import { useState } from 'react';
 import { scheduleRepo } from '../../data/scheduleRepo';
 import { dayOverview, isRestDay, type DayOverview as Overview } from '../../domain/calendar/day';
@@ -45,10 +46,10 @@ export function RestToggle({ date, data }: { date: string; data: CalendarData })
   const entries = data.schedule.filter((e) => e.date === date);
   const planned = entries.filter((e) => e.status === 'planned').length;
   const style = 'min-h-12 flex-1 rounded-xl bg-surface-2 px-3 font-semibold';
-  if (isRestDay(date, data.cal, entries)) return <button onClick={() => void scheduleRepo.unmarkRest(date)} className={style}>{t.calendar.unmarkRest}</button>;
+  if (isRestDay(date, data.cal, entries)) return <button onClick={async () => { await scheduleRepo.unmarkRest(date); toast(t.ui.done.restOff(fmtDay(date))); }} className={style}>{t.calendar.unmarkRest}</button>;
   // A day with a finished workout was a training day.
   if (entries.some((e) => e.status === 'completed')) return null;
-  const mark = async (every: boolean) => { await scheduleRepo.markRest(date, { every, open: choice }); setOpen(false); };
+  const mark = async (every: boolean) => { await scheduleRepo.markRest(date, { every, open: choice }); setOpen(false); toast(t.ui.done.restOn(fmtDay(date))); };
   return (
     <>
       <button onClick={() => setOpen(true)} className={style}><span aria-hidden>☾ </span>{t.calendar.markRest}</button>

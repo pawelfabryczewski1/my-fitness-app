@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useCategories, useEquipment, useExercises } from '../../data/hooks';
-import { activeFilterCount, searchExercises } from '../../domain/search/search';
+import { EMPTY_FILTERS, activeFilterCount, searchExercises } from '../../domain/search/search';
 import { useLibraryStore } from '../../state/libraryStore';
 import { Chip } from '../../ui/Chip';
+import { ScrollRow } from '../../ui/ScrollRow';
+import { SearchField } from '../../ui/SearchField';
+import { NoExercises } from './NoExercises';
 import { t } from '../../i18n/en';
 import { useProgressiveList } from '../../ui/useProgressiveList';
 import { ExerciseRow, SelectableExerciseRow } from './ExerciseRow';
@@ -15,7 +18,7 @@ export function LibraryPage() {
   const exercises = useExercises();
   const equipment = useEquipment();
   const categories = useCategories();
-  const { query, setQuery, filters, setFilters, toggle, recentIds } = useLibraryStore();
+  const { query, setQuery, filters, setFilters, toggle, clearFilters, recentIds } = useLibraryStore();
   const deferredQuery = useDeferredValue(query);
   const [showFilters, setShowFilters] = useState(false);
   const [selectMode, setSelectMode] = useState(false);
@@ -64,25 +67,20 @@ export function LibraryPage() {
             )}
           </div>
         </div>
-        <input
-          type="search"
-          inputMode="search"
-          autoCorrect="off"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t.library.searchPlaceholder}
-          className="h-12 w-full sideways:h-11 sideways:w-auto sideways:flex-1 rounded-xl border border-line bg-surface px-4 text-[17px] outline-none placeholder:text-muted focus:border-accent"
-        />
-        <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 sideways:order-3 sideways:mt-0 sideways:w-[calc(100%+2rem)] sideways:pb-0">
+        <SearchField value={query} onChange={setQuery} placeholder={t.library.searchPlaceholder} className="sideways:flex-1" />
+        <ScrollRow className="-mx-4 mt-2 sideways:order-3 sideways:mt-0 sideways:w-[calc(100%+2rem)]" label={t.library.filters}>
           <Chip active={count > 0} onClick={() => setShowFilters(true)}>
             {t.library.filters}{count > 0 ? ` (${count})` : ''}
           </Chip>
-          <Chip active={filters.favoritesOnly} onClick={() => setFilters({ ...filters, favoritesOnly: !filters.favoritesOnly })}>★</Chip>
+          <Chip active={filters.favoritesOnly} onClick={() => setFilters({ ...filters, favoritesOnly: !filters.favoritesOnly })}>★ {t.library.favorites}</Chip>
           <Chip active={filters.onlyAvailable} onClick={() => setFilters({ ...filters, onlyAvailable: !filters.onlyAvailable })}>{t.library.onlyAvailable}</Chip>
           {activeChips.map((c) => (
-            <Chip key={c.k} active onClick={c.off}>{c.label} ✕</Chip>
+            <button key={c.k} onClick={c.off} aria-label={t.workouts.removeFilter(c.label)} className="flex min-h-11 max-w-56 shrink-0 items-center gap-2 rounded-full border border-accent px-3 text-[15px] font-medium">
+              <span className="truncate">{c.label}</span><span aria-hidden className="text-muted">✕</span>
+            </button>
           ))}
-        </div>
+          {count > 0 && <button onClick={clearFilters} className="min-h-11 shrink-0 px-2 font-semibold text-accent">{t.ui.clearAll}</button>}
+        </ScrollRow>
       </header>
 
       <div ref={list.scrollRef} className="flex-1 overflow-y-auto">
@@ -92,9 +90,9 @@ export function LibraryPage() {
             <ul className="lg:grid lg:grid-cols-2 lg:gap-x-6">{recent.map((ex) => <ExerciseRow key={`r-${ex.id}`} ex={ex} equipmentByKey={equipmentByKey} />)}</ul>
           </section>
         )}
-        <h2 className="px-4 pt-4 pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{t.library.results(results.length)}</h2>
+        <h2 className="px-4 pt-4 pb-1 text-sm font-semibold uppercase tracking-wide text-muted"><span role="status">{t.library.results(results.length)}</span></h2>
         {results.length === 0 ? (
-          <p className="px-4 py-8 text-muted">{t.library.noResults}</p>
+          <NoExercises query={query} favorites={filters.favoritesOnly} onClear={() => { setQuery(''); setFilters(EMPTY_FILTERS); }} create={selectMode ? undefined : { label: t.ui.empty.addExercise, to: '/library/new' }} />
         ) : (
           <ul className="lg:grid lg:grid-cols-2 lg:gap-x-6">{list.shown.map((ex) => (selectMode
             ? <SelectableExerciseRow key={ex.id} ex={ex} equipmentByKey={equipmentByKey} order={selected.indexOf(ex.id)} onToggle={() => toggleSelected(ex.id)} />

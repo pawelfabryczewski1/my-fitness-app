@@ -2,10 +2,14 @@ import { useMemo, useState } from 'react';
 import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
 import { InfoButton } from '../explainer/InfoButton';
 import { useCategories, useEquipment, useExercises } from '../../data/hooks';
-import { EMPTY_FILTERS, searchExercises, type LibraryFilters } from '../../domain/search/search';
+import { EMPTY_FILTERS, activeFilterCount, searchExercises, type LibraryFilters } from '../../domain/search/search';
 import type { Exercise } from '../../domain/types';
 import { useProgressiveList } from '../../ui/useProgressiveList';
 import { Chip } from '../../ui/Chip';
+import { ScrollRow } from '../../ui/ScrollRow';
+import { SearchField } from '../../ui/SearchField';
+import { useDialog } from '../../ui/useDialog';
+import { NoExercises } from '../library/NoExercises';
 import { muscleLabel } from '../../ui/labels';
 import { t } from '../../i18n/en';
 
@@ -14,6 +18,7 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
   const exercises = useExercises();
   const equipment = useEquipment();
   const categories = useCategories();
+  const dialog = useDialog(onCancel);
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState<LibraryFilters>(EMPTY_FILTERS);
   const [selected, setSelected] = useState<string[]>([]);
@@ -22,20 +27,21 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
   const results = useMemo(() => searchExercises(exercises ?? [], query, filters, available), [exercises, query, filters, available]);
   const list = useProgressiveList(results, `${query}|${JSON.stringify(filters)}`);
   const regions = (categories ?? []).filter((c) => c.group === 'bodyRegion').sort((a, b) => a.sortOrder - b.sortOrder);
+  const active = activeFilterCount(filters);
   const toggle = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-bg" role="dialog" aria-modal="true" aria-label={t.picker.title}>
+    <div ref={dialog} tabIndex={-1} className="fixed inset-0 z-50 flex flex-col bg-bg" role="dialog" aria-modal="true" aria-label={t.picker.title}>
       <header className="pt-safe border-b border-line px-4 pb-3">
         <div className="mb-3 flex items-center justify-between">
           <button onClick={onCancel} className="min-h-12 pr-3 text-lg text-accent">{t.picker.cancel}</button>
           <h2 className="text-lg font-semibold">{t.picker.title}</h2>
           <span className="w-16" />
         </div>
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.library.searchPlaceholder}
-          className="h-12 w-full rounded-xl border border-line bg-surface px-4 text-[17px] outline-none placeholder:text-muted focus:border-accent" />
-        <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
-          <Chip active={filters.favoritesOnly} onClick={() => setFilters({ ...filters, favoritesOnly: !filters.favoritesOnly })}>★</Chip>
+        <SearchField value={query} onChange={setQuery} placeholder={t.library.searchPlaceholder} />
+        <ScrollRow className="-mx-4 mt-2" label={t.library.filters}>
+          {active > 0 && <button onClick={() => setFilters(EMPTY_FILTERS)} className="min-h-11 shrink-0 px-1 font-semibold text-accent">{t.ui.clearAll}</button>}
+          <Chip active={filters.favoritesOnly} onClick={() => setFilters({ ...filters, favoritesOnly: !filters.favoritesOnly })}>★ {t.library.favorites}</Chip>
           <Chip active={filters.onlyAvailable} onClick={() => setFilters({ ...filters, onlyAvailable: !filters.onlyAvailable })}>{t.library.onlyAvailable}</Chip>
           {regions.map((c) => (
             <Chip key={c.key} active={filters.regions.includes(c.key)}
@@ -43,9 +49,11 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
               {c.label}
             </Chip>
           ))}
-        </div>
+        </ScrollRow>
+        <p role="status" className="mt-1 text-sm font-semibold text-muted">{t.ui.results(results.length)}</p>
       </header>
       <div ref={list.scrollRef} className="flex-1 overflow-y-auto">
+      {exercises && results.length === 0 && <NoExercises query={query} favorites={filters.favoritesOnly} onClear={() => { setQuery(''); setFilters(EMPTY_FILTERS); }} />}
       <ul>
         {list.shown.map((ex) => {
           const idx = selected.indexOf(ex.id);

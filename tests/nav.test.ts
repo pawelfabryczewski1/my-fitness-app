@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_ROLE_PERMISSIONS, type Permission } from '../src/access/permissions';
-import { pillarOf, sectionRoot, visiblePillars } from '../src/app/nav';
+import { pillarOf, screenTitle, sectionRoot, visiblePillars } from '../src/app/nav';
 import { quickStart } from '../src/domain/history/stats';
 import { createJourney, nextInJourney } from '../src/domain/journey/journey';
 import { createCircuit } from '../src/domain/circuit/factory';
@@ -22,6 +22,9 @@ describe('main navigation', () => {
     expect(pillarOf('/library/ex_1')).toBe('train');
     expect(pillarOf('/history/1')).toBe('progress');
     expect(pillarOf('/settings')).toBeUndefined();
+  });
+  it('names every screen for the browser tab and screen readers', () => {
+    expect(['/today', '/circuits/x/play', '/library/ex_1', '/history/1', '/admin/users', '/x'].map(screenTitle)).toEqual(['Today', 'Workouts', 'Exercises', 'History', 'Settings', 'Today']);
   });
   it('shows the section bar on main screens only', () => {
     expect(sectionRoot('/calendar', as('user'))?.key).toBe('progress');

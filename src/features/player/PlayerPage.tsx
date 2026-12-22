@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useDialog } from '../../ui/useDialog';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { unlockAudio } from '../../cues/audio';
 import { unlockSpeech } from '../../cues/speech';
@@ -337,7 +338,7 @@ export function PlayerPage() {
           }),
         }} />
       {(resumeIn !== null || offerResume) && (
-        <div className="fixed inset-0 z-[55] flex flex-col items-center justify-center gap-3 bg-scrim/80 px-6 text-center" role="dialog" aria-modal="true" aria-label={t.explainer.resume}>
+        <ResumeOverlay onClose={() => { setResumeIn(null); setOfferResume(false); }}>
           {resumeIn !== null ? (
             <>
               <div className="font-display text-[160px] leading-none text-ready tabular-nums" aria-live="assertive">{resumeIn}</div>
@@ -347,7 +348,7 @@ export function PlayerPage() {
             <button onClick={() => { setOfferResume(false); setResumeIn(3); }} className="min-h-20 w-full max-w-sm rounded-3xl bg-accent text-2xl font-black text-on-accent">▶ {t.explainer.resume321}</button>
           )}
           <button onClick={() => { setResumeIn(null); setOfferResume(false); }} className="mt-2 min-h-14 rounded-2xl bg-surface-2 px-6 text-lg font-semibold">{t.explainer.stayPaused}</button>
-        </div>
+        </ResumeOverlay>
       )}
       {menu && (
         <Sheet title={t.player.menuTitle} onClose={() => setMenu(false)}>
@@ -376,5 +377,15 @@ export function PlayerPage() {
           onCancel={() => setConfirm(null)} onConfirm={() => { setConfirm(null); restart(); }} />
       )}
     </>
+  );
+}
+
+/** After the "how to" panel closes: continue with a countdown, or stay paused (also with Escape). */
+function ResumeOverlay({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+  const dialog = useDialog(onClose);
+  return (
+    <div ref={dialog} tabIndex={-1} className="fixed inset-0 z-[55] flex flex-col items-center justify-center gap-3 bg-scrim/80 px-6 text-center" role="dialog" aria-modal="true" aria-label={t.explainer.resume}>
+      {children}
+    </div>
   );
 }

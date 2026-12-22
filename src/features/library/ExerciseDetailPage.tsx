@@ -13,6 +13,8 @@ import { db } from '../../data/db';
 import { uploadedAssetId } from '../../domain/exercise/custom';
 import { useLibraryStore } from '../../state/libraryStore';
 import { Tag } from '../../ui/Chip';
+import { EmptyState } from '../../ui/EmptyState';
+import { toast } from '../../state/toastStore';
 import { muscleLabel } from '../../ui/labels';
 import { t } from '../../i18n/en';
 import { AirPlayButton } from '../tv/AirPlayButton';
@@ -55,7 +57,7 @@ export function ExerciseDetailPage() {
   if (ex === undefined && id) {
     return <div className="p-6 text-muted">…</div>;
   }
-  if (!ex || ex.deletedAt) return <div className="p-6">{t.detail.notFound} <button onClick={() => navigate('/library')} className="text-accent">{t.detail.back}</button></div>;
+  if (!ex || ex.deletedAt) return <EmptyState page icon="exercises" title={t.detail.notFound} text={t.ui.notFoundText} actions={[{ label: t.ui.empty.allExercises, to: '/library' }]} />;
 
   const eqLabels = ex.equipmentKeys.map((k) => equipment?.find((e) => e.key === k)?.label ?? k);
   const dose = ex.defaultMode === 'time' ? t.detail.seconds(ex.defaultDurationSec ?? 30) : t.detail.reps(ex.defaultReps ?? 10);
@@ -65,7 +67,7 @@ export function ExerciseDetailPage() {
       <header className="pt-safe sticky top-0 z-10 flex items-center justify-between bg-bg/95 px-2 pb-2 backdrop-blur">
         <button onClick={back} className="min-h-12 min-w-12 px-3 text-lg text-accent">‹ {t.detail.back}</button>
         <button
-          onClick={() => exercisesRepo.toggleFavorite(ex.id)}
+          onClick={async () => { await exercisesRepo.toggleFavorite(ex.id); toast(ex.isFavorite ? t.ui.done.unfavorite(ex.name) : t.ui.done.favorite(ex.name)); }}
           className={`min-h-12 rounded-full px-4 text-base font-semibold ${ex.isFavorite ? 'text-accent' : 'text-muted'}`}
           aria-pressed={ex.isFavorite}
         >
@@ -98,7 +100,7 @@ export function ExerciseDetailPage() {
             {shownKind === 'animation' && (
               <div className="flex gap-1">
                 {SPEEDS.map((s) => (
-                  <button key={s} onClick={() => setSpeed(s)} className={`min-h-12 min-w-14 rounded-xl font-semibold ${speed === s ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>
+                  <button key={s} onClick={() => setSpeed(s)} aria-pressed={speed === s} className={`min-h-12 min-w-14 rounded-xl font-semibold ${speed === s ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>
                     {s}x
                   </button>
                 ))}
@@ -107,8 +109,8 @@ export function ExerciseDetailPage() {
           </div>
         )}
         <TvFeed exerciseId={ex.id} playing={!paused} />
-        <p className="mt-2 text-center text-xs text-muted">{shownKind === 'animation' ? (license ? t.detail.uploadNote(t.editor.licenses[license.type]) : t.detail.rigNote) : t.media.detailNote[shownKind]}</p>
-        <div className="mt-2 flex justify-center gap-3 text-xs" aria-label={t.media.available}>
+        <p className="mt-2 text-center text-[13px] text-muted">{shownKind === 'animation' ? (license ? t.detail.uploadNote(t.editor.licenses[license.type]) : t.detail.rigNote) : t.media.detailNote[shownKind]}</p>
+        <div className="mt-2 flex justify-center gap-3 text-[13px]">
           {(['video', 'illustration'] as const).map((k) => (
             <span key={k} className={kinds.includes(k) ? 'text-done' : 'text-muted'}>
               {kinds.includes(k) ? '●' : '○'} {kinds.includes(k) ? t.media.has(t.media.kindShort[k]) : t.media.missing(t.media.kindShort[k])}
@@ -141,7 +143,7 @@ export function ExerciseDetailPage() {
         <div className={`mt-3 grid gap-2 ${ex.isCustom ? 'grid-cols-3' : 'grid-cols-1'}`}>
           {ex.isCustom && <button onClick={() => navigate(`/library/${ex.id}/edit`)} className="min-h-12 rounded-xl bg-surface-2 font-semibold">✎ {t.detail.edit}</button>}
           <button
-            onClick={async () => { const copy = await exercisesRepo.duplicate(ex.id); if (copy) navigate(`/library/${copy.id}/edit`); }}
+            onClick={async () => { const copy = await exercisesRepo.duplicate(ex.id); if (copy) { toast(t.ui.done.exerciseCopied); navigate(`/library/${copy.id}/edit`); } }}
             className="min-h-12 rounded-xl bg-surface-2 font-semibold"
           >⧉ {t.detail.duplicate}</button>
           {ex.isCustom && <button onClick={() => setConfirmDelete(true)} className="min-h-12 rounded-xl bg-surface-2 font-semibold text-danger">{t.detail.delete}</button>}
@@ -166,12 +168,12 @@ export function ExerciseDetailPage() {
           body={t.detail.deleteBody}
           confirmLabel={t.detail.delete}
           onCancel={() => setConfirmDelete(false)}
-          onConfirm={async () => { await exercisesRepo.remove(ex.id); navigate('/library', { replace: true }); }}
+          onConfirm={async () => { await exercisesRepo.remove(ex.id); toast(t.ui.done.exerciseDeleted(ex.name)); navigate('/library', { replace: true }); }}
         />
       )}
       {addOpen && (
         <Sheet title={t.detail.addToCircuit} onClose={() => setAddOpen(false)}>
-          {(circuits ?? []).length === 0 && <p className="pb-4 text-muted">{t.workouts.empty}</p>}
+          {(circuits ?? []).length === 0 && <EmptyState icon="train" title={t.ui.empty.workouts} text={t.ui.empty.workoutsText} actions={[{ label: t.nav.train, to: '/workouts' }]} />}
           {(circuits ?? []).map((c) => (
             <SheetButton
               key={c.id}

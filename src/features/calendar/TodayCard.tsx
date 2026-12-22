@@ -134,7 +134,7 @@ function NothingPlanned({ data, from }: { data: CalendarData; from: Origin }) {
   return (
     <div>
       <p>{t.calendar.todayFree}</p>
-      <div role="group" aria-label={t.calendar.timeYouHave} className="mt-2 grid grid-cols-6 gap-1 rounded-xl bg-surface-2 p-1">
+      <div role="group" aria-label={t.calendar.timeYouHave} className="mt-2 grid grid-cols-6 gap-1 rounded-xl max-[374px]:grid-cols-3 bg-surface-2 p-1">
         {TIME_CHOICES.map((m) => (
           <button key={m} onClick={() => setPrefs({ minutes: m })} aria-pressed={minutes === m} aria-label={t.calendar.min(m)}
             className={`min-h-11 rounded-lg font-semibold tabular-nums ${minutes === m ? 'bg-accent text-on-accent' : ''}`}>{m}</button>

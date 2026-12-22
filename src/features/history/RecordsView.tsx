@@ -1,3 +1,4 @@
+import { EmptyState } from '../../ui/EmptyState';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useExerciseMap } from '../../data/hooks';
@@ -17,7 +18,7 @@ export function RecordsView({ sessions }: { sessions: WorkoutSession[] }) {
   if (!exercises) return <p className="p-4 text-muted">…</p>;
   // Exercises you deleted keep their sets in history, but have no page to open.
   const shown = all.flatMap((h) => { const ex = exercises.get(h.exerciseId); return ex && !ex.deletedAt ? [{ h, name: ex.name }] : []; });
-  if (!shown.length) return <p className="px-4 pt-6 text-muted">{t.records.empty}</p>;
+  if (!shown.length) return <EmptyState icon="progress" title={t.ui.empty.records} text={t.ui.empty.recordsText} actions={[{ label: t.ui.empty.findWorkout, to: '/workouts' }]} />;
 
   return (
     <div className="px-4 pt-4">

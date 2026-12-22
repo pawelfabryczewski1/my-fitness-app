@@ -62,7 +62,7 @@ function PlanForm({ j, onClose, onDone, data }: { j: Journey; onClose: () => voi
           <Stepper label={t.calendar.planDaysPerWeek} value={days} min={1} max={7} onChange={(n) => { setDays(n); if (weekdays.length !== n) setWeekdays(SPREAD[n]); }} />
           <fieldset>
             <legend className={label}>{t.calendar.planPreferred}</legend>
-            <div className="grid grid-cols-7 gap-1">
+            <div className="grid grid-cols-7 gap-1 max-[374px]:grid-cols-4">
               {t.calendar.weekdaysShort.map((d, i) => (
                 <button key={d} type="button" onClick={() => toggleDay(i)} aria-pressed={weekdays.includes(i)}
                   className={`min-h-11 rounded-lg text-sm font-semibold ${weekdays.includes(i) ? 'bg-accent text-on-accent' : used.includes(i) ? 'bg-accent/30' : 'bg-surface-2'}`}>{d}</button>

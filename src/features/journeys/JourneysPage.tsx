@@ -6,6 +6,9 @@ import { journeysRepo } from '../../data/repositories';
 import { JOURNEY_TEMPLATES, journeyMilestones, liveWorkoutIds } from '../../domain/journey/journey';
 import { ROAD_JOURNEYS } from '../../domain/journey/roads';
 import { Chip } from '../../ui/Chip';
+import { EmptyState } from '../../ui/EmptyState';
+import { ScrollRow } from '../../ui/ScrollRow';
+import { toast } from '../../state/toastStore';
 import { Sheet, SheetButton } from '../../ui/Sheet';
 import { useCalendarData } from '../calendar/calendarUI';
 import { Stat } from '../history/HistoryPage';
@@ -23,6 +26,7 @@ export function JourneysPage() {
   const navigate = useNavigate();
   const defs = useDefinitions();
   const canEdit = useCan('journeys.edit');
+  const canTrain = useCan('training.personal');
   const [picked, setGroup] = useState<Group | null>(null);
   const [showNew, setShowNew] = useState(false);
   const rows = useMemo(() => {
@@ -50,11 +54,11 @@ export function JourneysPage() {
           <h1 className="text-2xl font-bold">{t.journeys.title}</h1>
           <button onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {t.journeys.new}</button>
         </div>
-        <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
+        <ScrollRow className="-mx-4 mt-2" label={t.journeys.title}>
           {GROUPS.map((g) => (
             <Chip key={g} active={group === g} onClick={() => setGroup(g)}>{t.journeys.tabs[g]}{counts[g] ? ` · ${counts[g]}` : ''}</Chip>
           ))}
-        </div>
+        </ScrollRow>
       </header>
       <div className="flex-1 overflow-y-auto px-4 py-4">
         {group === 'active' && active.length > 0 && (
@@ -66,7 +70,10 @@ export function JourneysPage() {
         )}
         {group === 'completed' && <Badges journeys={rows.map((r) => r.v.j)} />}
         {group === 'notStarted' && <GuidedList defs={offered} canEdit={canEdit} />}
-        {group !== 'notStarted' && visible.length === 0 ? <p className="py-8 text-center text-muted">{t.journeys.empty}</p> : (
+        {group !== 'notStarted' && visible.length === 0 ? (
+          <EmptyState icon="target" title={t.ui.empty.journeys[group][0]} text={t.ui.empty.journeys[group][1]}
+            actions={[canTrain && (group === 'active' || !counts.active) ? { label: t.ui.empty.newJourney, onClick: () => setShowNew(true) } : { label: t.ui.empty.showActive, onClick: () => setGroup('active') }]} />
+        ) : (
           <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">{visible.map(({ v }) => <li key={v.j.id} className="min-w-0"><JourneyCard v={v} /></li>)}</ul>
         )}
         {group === 'active' && <GuidedList defs={offered} canEdit={canEdit} />}
@@ -84,7 +91,7 @@ export function JourneysPage() {
           <h3 className="mt-4 text-sm font-semibold uppercase tracking-wide text-muted">{t.journeys.templates}</h3>
           <p className="mb-2 text-sm text-muted">{t.journeys.templatesHint}</p>
           {[...JOURNEY_TEMPLATES, ...ROAD_JOURNEYS].map((tpl) => (
-            <SheetButton key={tpl.key} onClick={async () => { const j = await journeysRepo.fromTemplate(tpl); setShowNew(false); navigate(`/journeys/${j.id}?plan=1`); }}>
+            <SheetButton key={tpl.key} onClick={async () => { const j = await journeysRepo.fromTemplate(tpl); setShowNew(false); toast(t.ui.done.journeyCreated(j.name)); navigate(`/journeys/${j.id}?plan=1`); }}>
               <span className="mr-3 text-2xl" aria-hidden>{tpl.icon}</span>
               <span>
                 <span className="block font-semibold">{tpl.name}</span>

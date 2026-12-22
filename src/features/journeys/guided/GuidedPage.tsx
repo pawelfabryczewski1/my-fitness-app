@@ -46,7 +46,7 @@ function Section({ title, action, children }: { title: string; action?: ReactNod
 }
 /** Only right after finishing, not on every later visit. */
 const sinceNow = (at: number) => Date.now() - at < 60_000;
-const Fact = ({ label, children }: { label: string; children: ReactNode }) => <div className="min-w-0 rounded-xl bg-surface-2 p-3"><dt className="text-sm text-muted">{label}</dt><dd className="text-lg font-bold leading-tight break-words">{children}</dd></div>;
+const Fact = ({ label, children, wide }: { label: string; children: ReactNode; wide?: boolean }) => <div className={`min-w-0 rounded-xl bg-surface-2 p-3 ${wide ? 'col-span-2' : ''}`}><dt className="text-sm text-muted">{label}</dt><dd className="text-lg font-bold leading-tight break-words">{children}</dd></div>;
 
 /** What a guided journey offers, before starting it. */
 export function GuidedPreviewPage() {
@@ -114,7 +114,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
     setBusy(false);
     if (id) navigate(`/journeys/${id}`, { replace: true });
   };
-  const act = async (fn: () => Promise<unknown>) => { await fn(); setSheet(null); };
+  const setStatus = async (s: GuidedJourney['status']) => { await journeysRepo.setStatus(j.id, s); setSheet(null); toast(t.ui.done.journeyStatus[s](j.name)); };
   // The name it has in this journey, when it has one.
   const nextName = (w: { workoutId: string }) => { const s = state.challenges.flatMap((c) => c.steps).find((x) => x.workoutId === w.workoutId && x.status === 'next'); return s ? stepName(s.def, { workouts }) : name(w.workoutId); };
   const why = next && 'why' in next ? next.why : [];
@@ -221,8 +221,8 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
                   <Fact label={g.duration}>{g.weeksN(def.weeks)}</Fact>
                   <Fact label={g.frequency}>{g.aWeek(def.perWeek)}</Fact>
                   {def.difficulty && <Fact label={t.library.difficulty}>{t.difficulty[def.difficulty]}</Fact>}
-                  {muscles.length > 0 && <div className="col-span-2"><Fact label={g.muscles}>{muscles.join(', ')}</Fact></div>}
-                  <div className="col-span-2"><Fact label={g.equipment}>{equipment.join(', ') || g.noEquipment}</Fact></div>
+                  {muscles.length > 0 && <Fact wide label={g.muscles}>{muscles.join(', ')}</Fact>}
+                  <Fact wide label={g.equipment}>{equipment.join(', ') || g.noEquipment}</Fact>
                 </dl>
               </div>
             </Section>
@@ -237,14 +237,14 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
       {sheet === 'menu' && (
         <Sheet title={t.journeys.actions} onClose={() => setSheet(null)}>
           {running && state.challenges.length > 0 && !state.complete && <SheetButton onClick={() => setSheet('plan')}>{j.plan ? g.reschedule : t.calendar.planJourney}</SheetButton>}
-          {running && <SheetButton onClick={() => act(() => journeysRepo.setStatus(j.id, 'paused'))}>{t.journeys.pause}</SheetButton>}
-          {!running && !state.complete && <SheetButton onClick={() => act(() => journeysRepo.setStatus(j.id, 'active'))}>{j.status === 'archived' ? t.journeys.unarchive : t.journeys.resume}</SheetButton>}
-          {j.status !== 'archived' && <SheetButton onClick={() => act(() => journeysRepo.setStatus(j.id, 'archived'))}>{t.journeys.archive}</SheetButton>}
+          {running && <SheetButton onClick={() => setStatus('paused')}>{t.journeys.pause}</SheetButton>}
+          {!running && !state.complete && <SheetButton onClick={() => setStatus('active')}>{j.status === 'archived' ? t.journeys.unarchive : t.journeys.resume}</SheetButton>}
+          {j.status !== 'archived' && <SheetButton onClick={() => setStatus('archived')}>{t.journeys.archive}</SheetButton>}
           <SheetButton danger onClick={() => setSheet('delete')}>{t.journeys.delete}</SheetButton>
         </Sheet>
       )}
       {sheet === 'delete' && <ConfirmDialog title={`${t.journeys.delete}?`} body={t.journeys.deleteBody} confirmLabel={t.journeys.delete}
-        onCancel={() => setSheet(null)} onConfirm={async () => { await journeysRepo.remove(j.id); navigate('/journeys', { replace: true }); }} />}
+        onCancel={() => setSheet(null)} onConfirm={async () => { await journeysRepo.remove(j.id); toast(t.ui.done.journeyDeleted(j.name)); navigate('/journeys', { replace: true }); }} />}
     </div>
   );
 }

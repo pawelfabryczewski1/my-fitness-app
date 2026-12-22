@@ -1,3 +1,4 @@
+import { ScrollRow } from '../../ui/ScrollRow';
 import type { ReactNode } from 'react';
 import type { CoachProfile } from '../../domain/coach/types';
 import { t } from '../../i18n/en';
@@ -17,12 +18,11 @@ export const Heading = ({ children }: { children: ReactNode }) => <h2 className=
 /** One question with its answers as chips. `scroll` keeps a long list on one line. */
 export function ChipRow<T extends string | number>({ label, options, active, onPick, scroll }: { label: string; options: { key: T; label: string }[]; active: T | T[]; onPick: (key: T) => void; scroll?: boolean }) {
   const on = Array.isArray(active) ? active : [active];
+  const chips = options.map((o) => <Chip key={o.key} active={on.includes(o.key)} onClick={() => onPick(o.key)}>{o.label}</Chip>);
   return (
     <div role="group" aria-label={label}>
       <span className="mb-1 block text-sm font-semibold text-muted">{label}</span>
-      <div className={scroll ? '-mx-4 flex gap-2 overflow-x-auto px-4 pb-1' : 'flex flex-wrap gap-2'}>
-        {options.map((o) => <Chip key={o.key} active={on.includes(o.key)} onClick={() => onPick(o.key)}>{o.label}</Chip>)}
-      </div>
+      {scroll ? <ScrollRow>{chips}</ScrollRow> : <div className="flex flex-wrap gap-2">{chips}</div>}
     </div>
   );
 }

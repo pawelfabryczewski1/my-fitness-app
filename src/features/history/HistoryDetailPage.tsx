@@ -1,3 +1,5 @@
+import { EmptyState } from '../../ui/EmptyState';
+import { toast } from '../../state/toastStore';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useCircuit, useExerciseMap, useJourney, useSession, useSettings } from '../../data/hooks';
@@ -27,7 +29,7 @@ export function HistoryDetailPage() {
   useEffect(() => { if (s) setNotes(s.notes ?? ''); }, [s?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (s === undefined && id) return <div className="p-6 text-muted">…</div>;
-  if (!s || s.deletedAt) return <div className="p-6">—</div>;
+  if (!s || s.deletedAt) return <EmptyState page icon="clock" title={t.ui.notFound} text={t.ui.notFoundText} actions={[{ label: t.history.back, to: '/history' }]} />;
   const vol = Math.round(volume(s.sets));
   const again = repeatUrl(s, circuit ?? undefined, journey ?? undefined);
   const tally = sessionTally(s);
@@ -51,9 +53,9 @@ export function HistoryDetailPage() {
         {journey && !journey.deletedAt && <Link to={`/journeys/${journey.id}`} aria-label={`${t.history.journey}: ${journey.name}`} className="mt-2 inline-flex min-h-11 items-center"><JourneyMark j={journey} /></Link>}
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.rpe}</h2>
-        <div className="grid grid-cols-10 gap-1">
+        <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10" role="group" aria-label={t.history.rpe}>
           {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
-            <button key={n} onClick={() => sessionsRepo.update(s.id, { rpe: s.rpe === n ? undefined : n })}
+            <button key={n} aria-pressed={s.rpe === n} onClick={async () => { await sessionsRepo.update(s.id, { rpe: s.rpe === n ? undefined : n }); toast(t.ui.done.effort); }}
               className={`min-h-11 rounded-lg font-semibold ${s.rpe === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n}</button>
           ))}
         </div>
@@ -79,7 +81,7 @@ export function HistoryDetailPage() {
         </ul>
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.notes}</h2>
-        <textarea data-private rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => sessionsRepo.update(s.id, { notes: notes.trim() || undefined })}
+        <textarea data-private aria-label={t.history.notes} rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={async () => { if (notes.trim() === (s.notes ?? '')) return; await sessionsRepo.update(s.id, { notes: notes.trim() || undefined }); toast(t.ui.done.notes); }}
           className="w-full rounded-xl border border-line bg-surface p-3 text-[17px] outline-none focus:border-accent" />
 
         {again
@@ -88,7 +90,7 @@ export function HistoryDetailPage() {
         <button onClick={() => setConfirm(true)} className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold text-danger">{t.history.delete}</button>
       </div>
       {confirm && <ConfirmDialog title={t.history.deleteTitle} body={t.history.deleteBody} confirmLabel={t.history.delete}
-        onCancel={() => setConfirm(false)} onConfirm={async () => { await sessionsRepo.remove(s.id); navigate('/history', { replace: true }); }} />}
+        onCancel={() => setConfirm(false)} onConfirm={async () => { await sessionsRepo.remove(s.id); toast(t.ui.done.historyDeleted); navigate('/history', { replace: true }); }} />}
     </div>
   );
 }

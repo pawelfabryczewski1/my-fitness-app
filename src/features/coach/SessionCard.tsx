@@ -18,7 +18,7 @@ import { InfoButton } from '../explainer/InfoButton';
 import { SaveSheet } from './SaveSheet';
 
 const tc = t.coach;
-const INTENSITY_CLS = { low: 'bg-done/15 text-done', medium: 'bg-ready/15 text-ready', high: 'bg-danger/15 text-danger' };
+const INTENSITY_CLS = { low: 'bg-done/10 text-done', medium: 'bg-ready/10 text-ready', high: 'bg-danger/10 text-danger' };
 
 function dose(x: PlanExercise) {
   const work = x.duration_sec ? `${x.duration_sec} s` : x.reps ?? x.distance ?? '';

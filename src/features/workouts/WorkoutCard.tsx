@@ -1,3 +1,4 @@
+import { toast } from '../../state/toastStore';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useCan } from '../../access/session';
@@ -61,11 +62,11 @@ export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', s
     </h3>
   );
   const star = (
-    <button onClick={() => circuitsRepo.toggleFavorite(c.id)} aria-pressed={c.isFavorite} aria-label={`${c.isFavorite ? t.builder.unfavorite : t.builder.favorite}: ${name}`}
+    <button onClick={async () => { await circuitsRepo.toggleFavorite(c.id); toast(c.isFavorite ? t.ui.done.unfavorite(name) : t.ui.done.favorite(name)); }} aria-pressed={c.isFavorite} aria-label={`${c.isFavorite ? t.builder.unfavorite : t.builder.favorite}: ${name}`}
       className={`${above} ${c.isFavorite ? 'text-accent' : 'text-muted'}`}>{c.isFavorite ? '★' : '☆'}</button>
   );
   const more = canTrain && <button onClick={() => setMenu(true)} aria-haspopup="dialog" aria-label={`${t.builder.actions}: ${name}`} className={`${above} text-muted`}>⋯</button>;
-  const start = c.isDraft ? <span className="flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-ready/20 px-3 font-semibold text-ready">{t.builder.draft}</span>
+  const start = c.isDraft ? <span className="flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-ready/10 px-3 font-semibold text-ready">{t.builder.draft}</span>
     : locked && canTrain ? <span className="flex min-h-12 shrink-0 items-center gap-1.5 rounded-xl bg-surface-2 px-3 font-semibold text-muted"><span aria-hidden>🔒</span>{locked}</span>
     : canTrain && s.exerciseCount > 0 && (
       <Link to={play} aria-label={`${t.calendar.startWorkout}: ${name}`}

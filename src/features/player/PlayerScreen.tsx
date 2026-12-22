@@ -74,7 +74,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, vi
       <div className="px-4">
         <div className="flex items-center gap-1">
           <h1 className="min-w-0 flex-1 truncate text-xl font-bold">{circuit.name}</h1>
-          <button onClick={() => void enterLandscape()} aria-label={t.landscape.open} className="flex size-12 shrink-0 items-center justify-center max-[359px]:w-10"><Icon name="rotate" /></button>
+          <button onClick={() => void enterLandscape()} aria-label={t.landscape.open} className="flex size-12 shrink-0 items-center justify-center max-[359px]:w-11"><Icon name="rotate" /></button>
           <AirPlayButton inWorkout />
           <button onClick={actions.menu} aria-label={t.player.more} className="size-12 shrink-0 text-xl leading-none">⋯</button>
           <button onClick={actions.end} className="-mr-2 min-h-12 shrink-0 rounded-xl px-2 text-xl font-semibold text-danger">{t.player.end}</button>
@@ -84,7 +84,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, vi
           <TvOn />
           <span className="shrink-0 tabular-nums">{timeText}</span>
         </div>
-        <div className="mt-1 h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(done * 100)}>
+        <div className="mt-1 h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-label={t.nav.progress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(done * 100)}>
           <div className="h-full rounded-full" style={{ width: `${done * 100}%`, background: color }} />
         </div>
       </div>

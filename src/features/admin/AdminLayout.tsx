@@ -1,5 +1,6 @@
 // Administration → User management, Roles & permissions, Invitations, Audit log, Access settings.
 // Each section is shown only to users with its permission; the server checks again on every call.
+import { ScrollRow } from '../../ui/ScrollRow';
 import type { ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { ADMIN_SECTIONS, type Permission } from '../../access/permissions';
@@ -29,13 +30,13 @@ export function AdminLayout({ need, title, subtitle, actions, children }: { need
           </div>
           {actions}
         </div>
-        <nav aria-label={t.access.admin} className="mt-2 flex gap-2 overflow-x-auto px-5 pb-1">
+        <nav aria-label={t.access.admin} className="mt-1"><ScrollRow className="" inner="px-5">
           {sections.map((s) => (
-            <NavLink key={s.path} to={s.path} className={({ isActive }) => `flex min-h-10 shrink-0 items-center rounded-full px-4 text-sm font-semibold ${isActive ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>
+            <NavLink key={s.path} to={s.path} className={({ isActive }) => `flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-semibold ${isActive ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>
               {t.access.sections[KEYS[s.path]]}
             </NavLink>
           ))}
-        </nav>
+        </ScrollRow></nav>
         </div>
       </header>
       <div className="mx-auto max-w-6xl px-5 pt-3">{children}</div>

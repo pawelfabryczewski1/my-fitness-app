@@ -84,7 +84,7 @@ function PictureSheet({ item: { c, workouts }, s, set, onClose }: { item: Item; 
       const asset = newMediaAsset(m.blob, { type: 'own-upload' });
       await db.media.add(asset);
       choose({ assetId: asset.id });
-    } catch { toast(td.photoFailed); }
+    } catch { toast(td.photoFailed, { tone: 'error' }); }
   };
   return (
     <Sheet title={td.pictureTitle(nameOf(c))} onClose={onClose}>

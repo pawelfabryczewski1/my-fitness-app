@@ -5,6 +5,7 @@ import { mediaEn } from './media.en';
 import { tvEn } from './tv.en';
 import { landscapeEn } from './landscape.en';
 import { tvLinkEn } from './tvLink.en';
+import { uiEn } from './ui.en';
 import { discoverEn } from './discover.en';
 import { statsEn } from './stats.en';
 import { guidedEn } from './guided.en';
@@ -45,6 +46,7 @@ export const en = {
   landscape: landscapeEn,
   stats: statsEn,
   discover: discoverEn,
+  ui: uiEn,
   guided: guidedEn,
   access: accessEn,
   library: {
@@ -544,7 +546,6 @@ export const en = {
     dropOnFolder: 'Drop on a folder',
     movedTo: (name: string, folder: string) => `Moved ${name} to ${folder}`,
     removedFromFolder: (name: string) => `${name} is no longer in a folder`,
-    addedToFavorites: (name: string) => `${name} is a favourite`,
     title: 'Workouts',
     newTitle: 'New workout',
     blank: 'Blank workout',
@@ -568,11 +569,12 @@ export const en = {
     duplicated: (name: string) => `Created ${name}`,
     deleteTitle: (name: string) => `Delete ${name}?`,
     deleteBody: 'It is removed from your workouts and journeys. Your history is kept.',
-    deleted: (name: string) => `Deleted ${name}`,
     showN: (n: number) => `Show ${n} workout${n === 1 ? '' : 's'}`,
     favorites: 'Favourites',
     all: 'All',
     myFolders: 'My folders',
+    folders: 'Folders',
+    show: 'Show',
     allFolders: 'All folders',
     advancedFilters: 'Advanced filters',
     removeFilter: (name: string) => `Remove filter ${name}`,
@@ -628,6 +630,7 @@ export const en = {
     startSoon: 'Start arrives with the player in M3',
   },
   builder: {
+    settingsOf: 'Sets, time and notes',
     difficulty: 'Difficulty',
     difficultyAuto: (level?: string) => (level ? `Auto: ${level}` : 'Auto'),
     difficultyHelp: 'Auto estimates it from the exercises.',

@@ -104,6 +104,7 @@ export function FolderSheet({ circuits, folders, onNew, onRename, onDelete, onCl
           </li>
         ))}
       </ul>
+      {folders.length === 0 && <p className="mb-3 px-1 text-muted">{t.ui.empty.folders}</p>}
       <SheetButton onClick={onNew}>{t.workouts.newFolder}</SheetButton>
       {current && <SheetButton onClick={onRename}>{t.workouts.renameFolder} {current.name}</SheetButton>}
       {current && <SheetButton danger onClick={onDelete}>{t.workouts.deleteFolder} {current.name}</SheetButton>}

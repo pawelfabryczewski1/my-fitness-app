@@ -20,6 +20,8 @@ import { ContinueCard } from '../player/ContinueCard';
 import { useWorkoutsStore, WORKOUT_VIEWS } from '../../state/workoutsStore';
 import { Icon } from '../../ui/Icon';
 import { ActiveJourneys } from './ActiveJourneys';
+import { EmptyState } from '../../ui/EmptyState';
+import { ScrollRow } from '../../ui/ScrollRow';
 import { Discover } from './Discover';
 import { useWorkoutFacets } from './useWorkoutFacets';
 import { noteWorkoutsPage } from '../../state/pageCompare';
@@ -49,6 +51,8 @@ function DraggableCard(props: WorkoutCardProps) {
     </li>
   );
 }
+
+const te = t.ui.empty;
 
 export function WorkoutsPage() {
   const circuits = useCircuits();
@@ -153,7 +157,7 @@ export function WorkoutsPage() {
     const target = e.over?.id ? String(e.over.id) : null;
     const c = circuits.find((x) => x.id === e.active.id);
     if (!target || !c) return;
-    if (target === 'fav') { if (!c.isFavorite) await circuitsRepo.toggleFavorite(c.id); setToast(t.workouts.addedToFavorites(c.name)); return; }
+    if (target === 'fav') { if (!c.isFavorite) await circuitsRepo.toggleFavorite(c.id); setToast(t.ui.done.favorite(c.name)); return; }
     const fid = target === 'folder:none' ? undefined : target.slice('folder:'.length);
     if (c.folderId === fid) return;
     await circuitsRepo.save({ ...c, folderId: fid });
@@ -202,21 +206,21 @@ export function WorkoutsPage() {
                 <Icon name="filter" />{activeCount > 0 && activeCount}
               </button>
             </div>
-            <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4">
+            <ScrollRow className="-mx-4 mt-1" label={t.workouts.show}>
               {cards && <Chip active={browsing} onClick={() => { clearAll(); setShowList(false); }}>{t.discover.browse}</Chip>}
               <Chip active={unfiltered && !browsing} onClick={() => { clearAll(); setShowList(true); }}>{t.workouts.all}</Chip>
               <Chip active={favoritesOnly} onClick={() => setFilters({ favoritesOnly: !favoritesOnly })}>★ {t.workouts.favorites}</Chip>
-              <Chip active={folderId !== 'all'} onClick={() => setShowFolders(true)}>{folderId === 'all' ? t.workouts.myFolders : activeFolder?.name ?? t.builder.noFolder} ▾</Chip>
-            </div>
+              <Chip active={folderId !== 'all'} onClick={() => setShowFolders(true)}>{folderId === 'all' ? t.workouts.folders : activeFolder?.name ?? t.builder.noFolder} ▾</Chip>
+            </ScrollRow>
             {activeChips.length > 0 && (
-              <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4" role="group" aria-label={t.workouts.advancedFilters}>
+              <ScrollRow className="-mx-4 mt-1" label={t.workouts.advancedFilters}>
                 <button onClick={() => setFilters(NO_FILTERS)} className="min-h-11 shrink-0 px-1 font-semibold text-accent">{t.library.clearAll}</button>
                 {activeChips.map((c) => (
                   <button key={c.key} onClick={c.off} aria-label={t.workouts.removeFilter(c.label)} className="flex min-h-11 max-w-56 shrink-0 items-center gap-2 rounded-full border border-accent px-3 text-[15px] font-medium">
                     <span className="truncate">{c.label}</span><span aria-hidden className="text-muted">✕</span>
                   </button>
                 ))}
-              </div>
+              </ScrollRow>
             )}
           </>
         )}
@@ -243,13 +247,12 @@ export function WorkoutsPage() {
           </div>
         )}
         {circuits.length === 0 ? (
-          <p className="py-8 text-center text-muted">{t.workouts.empty}</p>
+          <EmptyState icon="train" title={te.workouts} text={te.workoutsText} actions={[canTrain && { label: te.newWorkout, onClick: () => setShowNew(true) }]} />
         ) : visible.length === 0 ? (
-          <div className="py-8 text-center">
-            <p className="font-semibold">{query.trim() ? t.workouts.noMatch(query.trim()) : t.workouts.noneHere}</p>
-            <p className="mt-1 text-muted">{t.workouts.noMatchHint}</p>
-            <button onClick={clearAll} className="mt-4 min-h-12 rounded-xl bg-surface-2 px-5 font-semibold">{t.workouts.showAll}</button>
-          </div>
+          !query.trim() && favoritesOnly && !circuits.some((c) => c.isFavorite) ? <EmptyState icon="train" title={te.favorites} text={te.favoritesText} actions={[{ label: te.showAll, onClick: clearAll }]} />
+            : !query.trim() && activeFolder && inActive === 0 ? <EmptyState icon="train" title={te.folder(activeFolder.name)} text={te.folderText} actions={[{ label: te.showAll, onClick: clearAll }, canTrain && { label: te.newWorkout, onClick: () => setShowNew(true) }]} />
+              : <EmptyState icon="search" title={query.trim() ? t.workouts.noMatch(query.trim()) : t.workouts.noneHere} text={t.workouts.noMatchHint}
+                  actions={[{ label: te.showAll, onClick: clearAll }, !!query.trim() && activeCount > 0 && { label: te.clearFilters, onClick: () => setFilters(NO_FILTERS) }]} />
         ) : (
           <ul className={view === 'grid' ? 'grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4' : `grid grid-cols-1 lg:grid-cols-2 ${view === 'compact' ? 'gap-1.5 lg:gap-x-3' : 'gap-2 lg:gap-3'}`}>
             {visible.map(({ c, via }) => <DraggableCard key={c.id} c={c} summary={summaries.get(c.id)} via={via} exMap={exMap} eqByKey={eqByKey} journeys={journeys} view={view} />)}
@@ -296,10 +299,10 @@ export function WorkoutsPage() {
               const f = await foldersRepo.add(folderName);
               setFolderName('');
               setShowFolder(false);
-              if (f) setFilters({ folderId: f.id });
+              if (f) { setFilters({ folderId: f.id }); setToast(t.ui.done.folderCreated(f.name)); }
             }}
           >
-            <input autoFocus value={folderName} onChange={(e) => setFolderName(e.target.value)} placeholder={t.workouts.folderName}
+            <input autoFocus value={folderName} onChange={(e) => setFolderName(e.target.value)} placeholder={t.workouts.folderName} aria-label={t.workouts.folderName}
               className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-bg px-3" />
             <button disabled={!folderName.trim()} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-on-accent disabled:opacity-40">{t.settings.add}</button>
           </form>
@@ -316,7 +319,7 @@ export function WorkoutsPage() {
               setToast(t.workouts.folderRenamed(renameTo.trim()));
             }}
           >
-            <input autoFocus value={renameTo} onChange={(e) => setRenameTo(e.target.value)} placeholder={t.workouts.folderName}
+            <input autoFocus value={renameTo} onChange={(e) => setRenameTo(e.target.value)} placeholder={t.workouts.folderName} aria-label={t.workouts.folderName}
               className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-bg px-3" />
             <button disabled={!renameTo.trim() || renameTo.trim() === activeFolder.name} className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-on-accent disabled:opacity-40">{t.workouts.renameSave}</button>
           </form>

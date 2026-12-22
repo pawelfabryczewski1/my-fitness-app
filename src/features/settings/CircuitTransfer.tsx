@@ -48,7 +48,7 @@ export function CircuitTransfer() {
         <>
           <div className="mt-3 flex items-center justify-between text-sm">
             <span className="text-muted">{t.circuitTransfer.selected(chosen.length, list.length)}</span>
-            <button className="min-h-10 px-2 font-semibold text-accent" onClick={() => setUnticked(chosen.length === list.length ? new Set(list.map((c) => c.id)) : new Set())}>
+            <button className="min-h-11 px-2 font-semibold text-accent" onClick={() => setUnticked(chosen.length === list.length ? new Set(list.map((c) => c.id)) : new Set())}>
               {chosen.length === list.length ? t.circuitTransfer.none : t.circuitTransfer.all}
             </button>
           </div>

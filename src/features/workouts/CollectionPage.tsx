@@ -9,6 +9,8 @@ import { t } from '../../i18n/en';
 import { noteWorkoutsPage } from '../../state/pageCompare';
 import { Chip } from '../../ui/Chip';
 import { useCalendarData } from '../calendar/calendarUI';
+import { EmptyState } from '../../ui/EmptyState';
+import { ScrollRow } from '../../ui/ScrollRow';
 import { WorkoutCard } from './WorkoutCard';
 import { useEquipmentMap } from './WorkoutMeta';
 import { coverFallback } from './covers';
@@ -39,7 +41,7 @@ export function CollectionPage() {
   const c = allCollections(folders, s).find((x) => x.key === key);
   // Opened from a link there is nothing to go back to.
   const back = () => ((window.history.state as { idx?: number } | null)?.idx ? navigate(-1) : navigate('/workouts', { replace: true }));
-  if (!c) return <div className="pt-safe p-6"><p>{td.notFound}</p><Link to="/workouts" replace className="mt-3 flex min-h-12 items-center font-semibold text-accent">‹ {td.back}</Link></div>;
+  if (!c) return <div className="pt-safe"><EmptyState page icon="train" title={td.notFound} actions={[{ label: t.ui.empty.showAll, to: '/workouts' }]} /></div>;
 
   // Yours first: what you do most, then the shorter ones.
   const workouts = sortWorkouts(inCollection(c, circuits, facets), 'mostDone', { seconds: (id) => facets.get(id)?.seconds ?? 0, lastDone: (id) => facets.get(id)?.lastDone, timesDone: (id) => facets.get(id)?.timesDone ?? 0 });
@@ -67,13 +69,13 @@ export function CollectionPage() {
           <h2 className="text-xl font-bold">{td.workouts}</h2>
           <p className="mb-2 text-[15px] text-muted">{td.workoutsHint}</p>
           {levelsHere.length > 1 && (
-            <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4">
+            <ScrollRow className="-mx-4 mb-2" label={t.library.difficulty}>
               <Chip active={!at} onClick={() => setLevel(undefined)}>{td.allShort}</Chip>
               {levelsHere.map((l) => <Chip key={l} active={at === l} onClick={() => setLevel(l)}>{t.difficulty[l]}</Chip>)}
-            </div>
+            </ScrollRow>
           )}
           {workouts.length === 0
-            ? <p className="rounded-2xl bg-surface p-4"><span className="font-semibold">{td.empty}</span> <span className="text-muted">{td.emptyHint}</span></p>
+            ? <EmptyState icon="train" title={td.empty} text={td.emptyHint} actions={[{ label: t.ui.empty.showAll, to: '/workouts' }]} />
             : <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3">{visible.map((w) => <li key={w.id} className="min-w-0"><WorkoutCard c={w} summary={summaries.get(w.id)} exMap={exMap} eqByKey={eqByKey} journeys={journeys} /></li>)}</ul>}
         </section>
         {hasJourneys && (

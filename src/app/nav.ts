@@ -28,6 +28,14 @@ export function pillarOf(path: string): PillarKey | undefined {
   return PILLARS.find((p) => p.sections.some((s) => s.to === root))?.key;
 }
 
+/** What the browser tab and a screen reader call this screen: its section, or the area it belongs to. */
+export function screenTitle(path: string): string {
+  const root = `/${path.split('/')[1] ?? ''}`;
+  if (root === '/circuits') return t.tabs.workouts;
+  if (root === '/settings' || root === '/account' || root === '/admin') return t.tabs.settings;
+  return PILLARS.flatMap((p) => p.sections).find((s) => s.to === root)?.label ?? t.nav.today;
+}
+
 /** The pillar whose top-level screen this is (these show the section bar); undefined on detail screens. */
 export function sectionRoot(path: string, pillars: Pillar[]): Pillar | undefined {
   const clean = path.replace(/\/+$/, '');

@@ -44,7 +44,7 @@ export function TvController({ circuit, timeline, state, now, exMap, actions }: 
           <button onClick={actions.menu} aria-label={t.player.more} className="size-12 shrink-0 text-xl leading-none">⋯</button>
           <button onClick={actions.end} className="-mr-2 min-h-12 shrink-0 rounded-xl px-2 text-lg font-semibold text-danger">{t.player.end}</button>
         </div>
-        <div className="h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v.done * 100)}>
+        <div className="h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-label={t.nav.progress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v.done * 100)}>
           <div className="h-full rounded-full" style={{ width: `${v.done * 100}%`, background: color }} />
         </div>
         <dl className="mt-2 grid grid-cols-4 gap-1 [@media(max-height:360px)]:hidden">

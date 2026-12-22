@@ -22,14 +22,14 @@ export function WorkoutMenu({ c, onClose }: { c: Circuit; onClose: () => void })
   if (step === 'journey') return <JourneyStep c={c} onClose={onClose} />;
   if (step === 'delete') {
     return <ConfirmDialog title={t.workouts.deleteTitle(name)} body={t.workouts.deleteBody} confirmLabel={t.builder.remove} onCancel={onClose}
-      onConfirm={async () => { onClose(); await circuitsRepo.remove(c.id); toast(t.workouts.deleted(name)); }} />;
+      onConfirm={async () => { onClose(); await circuitsRepo.remove(c.id); toast(t.ui.done.workoutDeleted(name), { action: { label: t.ui.undo, run: () => circuitsRepo.restore(c.id) } }); }} />;
   }
   const share = async () => {
     onClose();
     try {
       const file = await exportCircuitsFile('json', [c.id], c.name);
       await shareBlob(file.blob, file.name);
-    } catch { toast(t.workouts.shareFailed); }
+    } catch { toast(t.workouts.shareFailed, { tone: 'error' }); }
   };
   return (
     <Sheet title={name} onClose={onClose}>
