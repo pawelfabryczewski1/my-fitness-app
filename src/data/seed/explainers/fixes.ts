@@ -779,6 +779,16 @@ const EXACT: Record<string, string> = {
   'a gap between the legs': 'Bring the dropped knee close to the other heel.',
   'rounding to reach the foot': 'Tip forward from the hips and reach less.',
   'dropping hard onto one hip': 'Use your hands and move slowly.',
+  'breathing high into the chest': 'Send the air down until the lower hand rises first.',
+  'forcing very big breaths': 'Take normal breaths and only make them slower.',
+  'hips too close, so the back lifts': 'Slide a little away until your lower back rests on the floor.',
+  'sprinting from the first step': 'Take the first 10 metres as an easy jog.',
+  'stopping suddenly': 'Use at least 10 metres to slow down.',
+  'bending only the back': 'Bend your knees and sink down to the ball.',
+  'leaving a gap between the legs': 'Turn the back knee in beside the front heel.',
+  'waiting until the ball drops': 'Jump earlier and reach up with straight arms.',
+  'landing on the elbow': 'Reach long so the thigh, hip and side land first.',
+  'rolling onto the stomach': 'Keep your chest facing forward the whole time.',
 };
 
 /** Patterns for phrasings not listed exactly. */

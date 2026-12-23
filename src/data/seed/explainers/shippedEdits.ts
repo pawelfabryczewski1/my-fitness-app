@@ -8745,6 +8745,64 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_belly-breathing",
+    "explainer": {
+      "summary": "Lie down and breathe slowly into your belly to calm down before sleep or after hard work.",
+      "steps": [
+        "Lie on your back, knees bent, feet flat.",
+        "Put one hand on your chest, one on your belly.",
+        "Breathe in through your nose so the belly hand rises.",
+        "Breathe out slowly and let the belly sink."
+      ],
+      "cues": [
+        "Belly rises, chest stays quiet",
+        "Long breath out",
+        "Relax your jaw"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Breathing high into the chest",
+          "fix": "Send the air down until the lower hand rises first."
+        },
+        {
+          "mistake": "Forcing very big breaths",
+          "fix": "Take normal breaths and only make them slower."
+        }
+      ],
+      "breathing": "In through the nose for four, out slowly for six.",
+      "safetyNote": "Breathe normally again if you feel dizzy.",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands on chest and belly",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Breathe in, belly rises",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Breathe out slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000000,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_bench-dip",
     "explainer": {
       "summary": "Lowering and pressing your body with hands on a bench behind you, working the triceps.",
@@ -10194,6 +10252,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797724800000,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_build-up-run",
+    "explainer": {
+      "summary": "Start at an easy jog and speed up smoothly until you run almost flat out.",
+      "steps": [
+        "Start with an easy jog, about 30 metres free.",
+        "Speed up a little with every few steps.",
+        "Reach about 90 percent of your top speed.",
+        "Slow down gradually and walk back."
+      ],
+      "cues": [
+        "Smooth, not sudden",
+        "Tall chest, relaxed shoulders",
+        "Quick arms"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Sprinting from the first step",
+          "fix": "Take the first 10 metres as an easy jog."
+        },
+        {
+          "mistake": "Stopping suddenly",
+          "fix": "Use at least 10 metres to slow down."
+        }
+      ],
+      "breathing": "Breathe freely; never hold your breath.",
+      "safetyNote": "Warm up first, and stop if you feel a pull in a muscle.",
+      "regressionId": "ex_jog-in-place",
+      "progressionId": "ex_sprint-intervals",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Easy jog",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Speed up smoothly",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Almost top speed",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000002,
       "updatedBy": "admin"
     }
   },
@@ -24662,6 +24780,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_high-ball-catch",
+    "explainer": {
+      "summary": "Goalkeeper basic: throw the ball up, jump off one leg and catch it at the highest point.",
+      "steps": [
+        "Throw the ball straight up, above your head.",
+        "Bend your knees and swing your arms up.",
+        "Jump off one leg, other knee up.",
+        "Catch it high, land softly, hug the ball."
+      ],
+      "cues": [
+        "Catch at the highest point",
+        "Thumbs close together",
+        "Soft landing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Waiting until the ball drops",
+          "fix": "Jump earlier and reach up with straight arms."
+        },
+        {
+          "mistake": "Landing on stiff legs",
+          "fix": "Bend your knees and land quietly."
+        }
+      ],
+      "breathing": "Breathe out as you jump.",
+      "safetyNote": "Check that the space around you is free.",
+      "regressionId": "ex_vertical-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Eyes on the ball",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump, knee up, catch",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land and hug it",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000004,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_high-knee-fast-feet",
     "explainer": {
       "summary": "Running on the spot with very quick steps and knees at hip height, building speed and fitness.",
@@ -32927,6 +33104,65 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_kneeling-side-dive",
+    "explainer": {
+      "summary": "Goalkeeper basic: from your knees, fall softly to one side and stop the ball with both hands.",
+      "steps": [
+        "Kneel tall, ball about an arm length beside you.",
+        "Reach both hands towards the ball.",
+        "Roll down over thigh, hip and shoulder.",
+        "Hold the ball, then push back up."
+      ],
+      "cues": [
+        "Hands lead",
+        "Land on your side",
+        "Ball in front of you"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Landing on the elbow",
+          "fix": "Reach long so the thigh, hip and side land first."
+        },
+        {
+          "mistake": "Rolling onto the stomach",
+          "fix": "Keep your chest facing forward the whole time."
+        }
+      ],
+      "breathing": "Breathe out as you go down.",
+      "safetyNote": "Use grass or a mat. Skip it if your shoulder hurts.",
+      "regressionId": "ex_low-ball-scoop",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneel tall, hands ready",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Fall softly, hands lead",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hold the ball",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000005,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_kneeling-side-leg-sit-back",
     "explainer": {
       "summary": "Kneel tall with one leg straight to the side and sit back to lengthen the inner thigh.",
@@ -36165,6 +36401,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_legs-up-the-wall",
+    "explainer": {
+      "summary": "Rest on your back with straight legs up a wall to unload tired legs.",
+      "steps": [
+        "Sit sideways next to a wall.",
+        "Turn onto your back and swing your legs up.",
+        "Move your hips as close as feels comfortable.",
+        "Rest your arms by your sides and relax."
+      ],
+      "cues": [
+        "Legs heavy against the wall",
+        "Lower back relaxed",
+        "Breathe slowly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips too close, so the back lifts",
+          "fix": "Slide a little away until your lower back rests on the floor."
+        },
+        {
+          "mistake": "Locking the knees hard",
+          "fix": "Keep the knees soft and let the wall hold your legs."
+        }
+      ],
+      "breathing": "In through the nose for four, out slowly for six.",
+      "safetyNote": "Come down slowly and rest on your side before you stand up.",
+      "regressionId": "ex_lying-knee-to-chest",
+      "progressionId": "ex_wall-split-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet on the wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Legs straight up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Rest and breathe",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000001,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_lizard-extension-to-twist",
     "explainer": {
       "summary": "From a lizard pose, straightening the front leg and then twisting open, stretching hips and upper back.",
@@ -36353,6 +36649,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800145,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_low-ball-scoop",
+    "explainer": {
+      "summary": "Goalkeeper basic: drop one knee behind the ball, scoop it up and hug it to your chest.",
+      "steps": [
+        "Roll the ball ahead or against a wall.",
+        "Step behind it and drop one knee inward.",
+        "Scoop with both palms up, little fingers together.",
+        "Hug the ball to your chest and stand."
+      ],
+      "cues": [
+        "Body behind the ball",
+        "Close the gap",
+        "Hug it tight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending only the back",
+          "fix": "Bend your knees and sink down to the ball."
+        },
+        {
+          "mistake": "Leaving a gap between the legs",
+          "fix": "Turn the back knee in beside the front heel."
+        }
+      ],
+      "breathing": "Breathe out as you scoop.",
+      "safetyNote": "Use grass or a mat, and lower the knee softly.",
+      "regressionId": "ex_squat-with-floor-touch",
+      "progressionId": "ex_kneeling-side-dive",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Ready, ball rolls in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee in, palms under",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Ball safe at the chest",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000003,
       "updatedBy": "admin"
     }
   },

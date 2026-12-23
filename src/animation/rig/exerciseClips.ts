@@ -1011,6 +1011,14 @@ export const EXERCISE_RIG: Record<string, ExerciseRig> = {
   'kneeling-block-slide': r('kneelBlock'),
   'drop-to-k-block': r('kBlock'),
   'hurdle-sit-switch': r('hurdleSitSwitch'),
+
+  // daily and game day (seed v30)
+  'belly-breathing': r('bellyBreath'),
+  'legs-up-the-wall': r('legsUpWall', 'wall'),
+  'build-up-run': r('buildUpRun'),
+  'low-ball-scoop': r('lowScoop', 'medball'),
+  'high-ball-catch': r('highCatch', 'medball'),
+  'kneeling-side-dive': r('kneelDive', 'medball'),
 };
 
 /** Fallback for custom exercises: guess a clip from the categories. */
