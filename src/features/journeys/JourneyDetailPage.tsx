@@ -28,6 +28,7 @@ import { JourneyHistory } from './JourneyHistory';
 import { milestoneName, MilestonesEditor } from './Milestones';
 import { WorkoutPicker } from './parts';
 import { t } from '../../i18n/en';
+import { WorkoutMix } from '../balance/WorkoutMix';
 import { JourneyIcon } from './JourneyIcon';
 import { journeyTint } from './tint';
 
@@ -135,6 +136,7 @@ export function JourneyDetailPage() {
   const notStarted = state.kind === 'notStarted';
   const history = journeySessions(j, data.sessions);
   const milestones = journeyMilestones(j, p);
+  const mixWeek = workouts.map((c) => ({ c, times: perWeekOf(j, c.id) }));
   const upcoming = data.schedule.filter((e) => e.journeyId === j.id && e.status === 'planned' && e.date >= data.today).sort((a, b) => a.date.localeCompare(b.date));
   const nextMilestone = milestones.find((m) => !m.at && m.need);
   const optioned = optionsFor ? data.circuits.get(optionsFor) : undefined;
@@ -201,6 +203,7 @@ export function JourneyDetailPage() {
                 {j.description && <p className="mt-3 whitespace-pre-line text-[15px] text-muted">{j.description}</p>}
                 <h3 className={`text-sm font-semibold text-muted ${j.objective || j.target || j.description ? 'mt-3' : ''}`}>{t.journeys.expected}</h3>
                 <p className="text-[15px]">{p.weekly ? t.journeys.expectedText(p.weekly, formatDuration(Math.round(weekSec / 60) * 60), weeks) : t.journeys.expectedNone}{j.endDate && !notStarted && p.weekly > 0 ? ` ${t.journeys.expectedEnd(fmtDay(j.endDate, { day: 'numeric', month: 'long' }))}` : ''}{j.inOrder ? ` ${t.journeys.inOrderNote}` : ''}</p>
+                <WorkoutMix week={mixWeek} exMap={data.exMap} title={t.balance.journeyMix} className="mt-4" />
                 <dl className="mt-3 grid grid-cols-2 gap-2">
                   <Fact label={t.journeys.totalWorkouts} value={p.planned ?? t.journeys.perWeekN(p.weekly)} />
                   <Fact label={t.journeys.totalTime} value={p.planned !== undefined ? formatDuration(Math.round(totalSec / 60) * 60) : t.journeys.timePerWeek(formatDuration(Math.round(weekSec / 60) * 60))} />

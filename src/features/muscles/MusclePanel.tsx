@@ -1,22 +1,23 @@
-import { useMemo, type ReactNode, type Ref } from 'react';
+import { useCallback, useMemo, type ReactNode, type Ref } from 'react';
 import { Link } from 'react-router-dom';
 import { useCan } from '../../access/session';
 import { exercisesRepo } from '../../data/repositories';
-import { refsOf, resolveRefs, workoutsOf } from '../../data/guidedRepo';
-import { useCategories, useDefinitions } from '../../data/hooks';
+import { useCategories } from '../../data/hooks';
+import { classOf } from '../../domain/balance/analysis';
+import type { Dimension } from '../../domain/balance/taxonomy';
 import { diffDays } from '../../domain/calendar/time';
 import { LEVELS } from '../../domain/circuit/profile';
 import { workoutMuscles, type MuscleShare, type MuscleStat } from '../../domain/muscles/analysis';
 import { isMobility, roleOf, type MuscleGroupDef, type Role } from '../../domain/muscles/taxonomy';
-import type { Circuit, Exercise, JourneyColor, JourneyGoal } from '../../domain/types';
+import type { Circuit, Exercise } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { toast } from '../../state/toastStore';
 import { Chip, Tag } from '../../ui/Chip';
 import { EmptyState } from '../../ui/EmptyState';
 import { ScrollRow } from '../../ui/ScrollRow';
+import { areaLink } from '../balance/parts';
 import { fmtDay, type CalendarData } from '../calendar/calendarUI';
-import { JourneyIcon } from '../journeys/JourneyIcon';
-import { journeyTint } from '../journeys/tint';
+import { JourneyHits } from '../journeys/JourneyHits';
 import { ExerciseThumb } from '../media/ExerciseVisual';
 import { WorkoutCard } from '../workouts/WorkoutCard';
 import { LevelBadge, useEquipmentMap } from '../workouts/WorkoutMeta';
@@ -61,6 +62,13 @@ export function MusclePanel({ group, data, stat, mobilityOnly, side, p, onBuild,
     return (categories ?? []).filter((c) => c.group === 'type' && n.has(c.key)).sort((a, b) => n.get(b.key)! - n.get(a.key)!).slice(0, 5);
   }, [exercises, categories]);
 
+  // The training areas most of them belong to, as on the balance page.
+  const areas = useMemo(() => {
+    const n = new Map<Dimension, number>();
+    for (const { e, role } of exercises) if (role === 'primary') n.set(classOf(e).main, (n.get(classOf(e).main) ?? 0) + 1);
+    return [...n].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([d]) => d);
+  }, [exercises]);
+
   const tabs = (['exercises', 'workouts', 'journeys'] as const).filter((k) => (k === 'exercises' || (k === 'workouts' ? canWorkouts : canJourneys)));
   const tab = tabs.find((k) => k === p.get('tab')) ?? 'exercises';
   const allHistory = p.get('log') === 'all';
@@ -80,6 +88,8 @@ export function MusclePanel({ group, data, stat, mobilityOnly, side, p, onBuild,
       {group.description && <p className="mt-2 text-[17px] leading-snug">{group.description}</p>}
       {group.action && <><h3 className={H3}>{tm.what}</h3><p className="text-[17px] leading-snug">{group.action}</p></>}
       {kinds.length > 0 && <><h3 className={H3}>{tm.categories}</h3><p className="flex flex-wrap gap-2">{kinds.map((c) => <Tag key={c.key} strong>{c.label}</Tag>)}</p></>}
+
+      {canTrain && areas.length > 0 && <p className="mt-2 flex flex-wrap items-center gap-x-4"><span className="text-sm text-muted">{t.balance.muscleLink}</span>{areas.map((d) => <Link key={d} to={areaLink(d)} className="flex min-h-11 items-center font-semibold underline decoration-line underline-offset-4">{t.balance.areas[d]}</Link>)}</p>}
 
       {canTrain && (
         <>
@@ -207,43 +217,8 @@ function Workouts({ group, data, p }: { group: MuscleGroupDef; data: CalendarDat
 }
 const Emphasis = ({ r }: { r: MuscleShare }) => <p className="px-4 py-2 text-sm"><RoleMark role="primary" label={tm.workoutFact(r.primary, r.share)} /></p>;
 
-interface JourneyRow { id: string; to: string; name: string; icon: string; tint: string; state?: string; hits: number; of: number }
 function Journeys({ group, data }: { group: MuscleGroupDef; data: CalendarData }) {
-  const defs = useDefinitions();
   const all = useGroups();
-  const rows = useMemo(() => {
-    if (!defs) return undefined;
-    const known = new Map<Circuit, boolean>();
-    const targets = (c: Circuit) => {
-      if (!known.has(c)) known.set(c, !!workoutMuscles(c, data.exMap, all).find((x) => x.group.key === group.key)?.targeted);
-      return known.get(c)!;
-    };
-    const row = (x: { name: string; icon: string; color: JourneyColor } & ({ goal: JourneyGoal } | { category: JourneyGoal }), id: string, to: string, workouts: Circuit[], state?: string): JourneyRow =>
-      ({ id, to, name: x.name, icon: x.icon, tint: journeyTint(x), state, hits: workouts.filter(targets).length, of: workouts.length });
-    const mine = [...data.journeys.values()].filter((j) => j.status !== 'archived');
-    const have = new Set(mine.filter((j) => j.status !== 'completed').map((j) => j.defId));
-    const circuits = [...data.circuits.values()];
-    return [
-      ...mine.map((j) => row(j, j.id, `/journeys/${j.id}`, j.workoutIds.flatMap((id) => data.circuits.get(id) ?? []), j.status === 'paused' && !data.sessions.some((s) => s.journeyId === j.id) ? undefined : t.journeys.status[j.status])),
-      ...defs.filter((d) => d.publication === 'published' && !have.has(d.id)).map((d) => {
-        const refs = refsOf(d.challenges);
-        return row(d, d.id, `/journeys/guided/${d.id}`, [...workoutsOf(refs, data.circuits, resolveRefs(refs, circuits), data.exMap).values()]);
-      }),
-    ].filter((r) => r.hits > 0).sort((a, b) => Number(!!b.state) - Number(!!a.state) || b.hits / b.of - a.hits / a.of);
-  }, [defs, data, all, group]);
-  if (!rows) return <p className="text-muted">…</p>;
-  if (!rows.length) return <EmptyState icon="target" title={tm.noJourneys} text={tm.noJourneysText} />;
-  return (
-    <ul className="grid gap-2">
-      {rows.map((r) => (
-        <li key={r.id}>
-          <Link to={r.to} className="flex min-h-16 items-center gap-3 rounded-2xl border border-line bg-surface p-3">
-            <JourneyIcon icon={r.icon} tint={r.tint} className="size-11 shrink-0" />
-            <span className="min-w-0 flex-1"><span className="block font-semibold">{r.name}</span><span className="block text-sm text-muted">{r.state ? `${r.state} · ` : ''}{tm.journeyFact(r.hits, r.of)}</span></span>
-            <span aria-hidden className="text-muted">›</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
+  const targets = useCallback((c: Circuit) => !!workoutMuscles(c, data.exMap, all).find((x) => x.group.key === group.key)?.targeted, [data.exMap, all, group]);
+  return <JourneyHits data={data} targets={targets} fact={tm.journeyFact} none={tm.noJourneys} noneText={tm.noJourneysText} />;
 }

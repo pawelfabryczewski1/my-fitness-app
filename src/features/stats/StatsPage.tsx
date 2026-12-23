@@ -114,6 +114,11 @@ export function StatsPage() {
 
       {range ? <PeriodView data={data} log={log} range={range} /> : <p role="alert" className="px-4 pt-4 font-semibold text-danger">{t.stats.badRange}</p>}
 
+      <Link to={`/balance${period === 'custom' ? '' : `?period=${period}`}`} className="mx-4 mt-6 flex min-h-16 items-center gap-3 rounded-2xl bg-surface p-4">
+        <span className="min-w-0 flex-1"><span className="block text-[17px] font-semibold">{t.balance.title}</span><span className="block text-sm text-muted">{t.balance.statsLink}</span></span>
+        <span aria-hidden className="text-xl text-muted">›</span>
+      </Link>
+
       <h2 className={H2}>{t.stats.compare}</h2>
       <Comparisons items={[
         { title: t.stats.compareWeek, c: all.week }, { title: t.stats.compareMonth, c: all.month },

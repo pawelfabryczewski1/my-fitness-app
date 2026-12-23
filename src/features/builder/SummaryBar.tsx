@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Circuit, Difficulty, Equipment, Exercise } from '../../domain/types';
 import { formatDuration, type CircuitSummary } from '../../domain/summary/summary';
+import { WorkoutMix } from '../balance/WorkoutMix';
 import { WorkoutEmphasis } from '../muscles/WorkoutEmphasis';
 import { EquipmentRow, LevelBadge } from '../workouts/WorkoutMeta';
 import { t } from '../../i18n/en';
@@ -33,6 +34,7 @@ export function SummaryBar({ circuit, exMap, summary, eqByKey, level }: { circui
       {open && (
         <div className="px-4 pb-4">
           <WorkoutEmphasis c={circuit} exMap={exMap} />
+          <WorkoutMix c={circuit} exMap={exMap} className="mt-3" />
           <h3 className="mt-2 text-xs uppercase tracking-wide text-muted">{t.builder.equipmentNeeded}</h3>
           <p className="text-[15px]">{eq.length ? eq.join(', ') : t.builder.bodyweightOnly}</p>
         </div>

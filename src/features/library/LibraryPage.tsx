@@ -47,6 +47,7 @@ export function LibraryPage() {
   const activeChips = [
     ...filters.regions.map((k) => ({ k, label: categoryByKey.get(k)?.label ?? k, off: () => toggle('regions', k) })),
     ...filters.types.map((k) => ({ k, label: categoryByKey.get(k)?.label ?? k, off: () => toggle('types', k) })),
+    ...(filters.areas ?? []).map((k) => ({ k: `area-${k}`, label: t.balance.areas[k], off: () => toggle('areas', k) })),
     ...filters.equipment.map((k) => ({ k, label: equipmentByKey.get(k)?.label ?? k, off: () => toggle('equipment', k) })),
     ...filters.difficulty.map((k) => ({ k, label: t.difficulty[k], off: () => toggle('difficulty', k) })),
   ];

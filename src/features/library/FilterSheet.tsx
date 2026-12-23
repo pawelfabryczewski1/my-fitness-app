@@ -1,3 +1,4 @@
+import { DIMENSIONS } from '../../domain/balance/taxonomy';
 import type { Category, Difficulty, Equipment } from '../../domain/types';
 import { useLibraryStore } from '../../state/libraryStore';
 import { Chip } from '../../ui/Chip';
@@ -40,6 +41,9 @@ export function FilterSheet({ categories, equipment, onClose, resultCount }: {
           {regions.map((c) => (
             <Chip key={c.key} active={filters.regions.includes(c.key)} onClick={() => toggle('regions', c.key)}>{c.label}</Chip>
           ))}
+        </Section>
+        <Section title={t.balance.libraryFilter}>
+          {DIMENSIONS.map((d) => <Chip key={d} active={!!filters.areas?.includes(d)} onClick={() => toggle('areas', d)}>{t.balance.areas[d]}</Chip>)}
         </Section>
         <Section title={t.library.type}>
           {types.map((c) => (
