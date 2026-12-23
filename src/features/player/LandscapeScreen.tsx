@@ -98,21 +98,21 @@ export function LandscapeScreen({ circuit, timeline, state, now, exMap, actions,
         <TurnHint />
         <div className="pb-safe grid h-full grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_max(52px,15cqh)] gap-x-[2cqw] gap-y-2 px-3 pt-2">
           {/* demonstration */}
-          <section className="flex min-h-0 min-w-0 flex-col" aria-label={ex?.name}>
+          <section className="group/demo flex min-h-0 min-w-0 flex-col has-[>div_[data-tall]]:flex-row has-[>div_[data-tall]]:gap-[2cqw]" aria-label={ex?.name}>
             {amrap ? (
               <ol className="my-auto overflow-y-auto text-[clamp(18px,6cqh,44px)] leading-snug font-black">
                 {v.block?.exercises.map((x) => <li key={x.id}>{exMap.get(x.exerciseId)?.name} × {x.reps ?? `${x.durationSec} s`}{x.weightKg ? ` · ${x.weightKg}\u00a0kg` : ''}</li>)}
               </ol>
             ) : ex && picture !== 'none' ? (
-              <div onClick={actions.togglePause} className="min-h-0 flex-1">
+              <div onClick={actions.togglePause} className="min-h-0 min-w-0 flex-1">
                 <ExerciseVisual key={ex.id} exercise={ex} paused={paused || (videoPaused && kind === 'animation')} videoPaused={videoPaused} still={picture === 'still'} replay={replay} onShown={kindShown}
                   speed={settings?.animationSpeed ?? 1} periodSec={settings?.syncAnimationToTempo && shown?.style === 'reps' ? SEC_PER_REP : undefined} className="size-full" />
               </div>
             ) : <div className="flex-1" />}
             {ex && !amrap && (
-              <div className={`flex shrink-0 items-center gap-1 pt-1 ${picture === 'none' ? 'mb-auto' : ''}`}>
-                <div key={ex.id} className="exercise-in min-w-0 flex-1">
-                  <h1 className={`line-clamp-2 leading-[1.1] font-black text-balance ${ex.name.length > 24 ? 'text-[clamp(15px,4.6cqh,30px)]' : 'text-[clamp(19px,6.4cqh,44px)]'}`}>
+              <div className={`flex shrink-0 items-center gap-1 pt-1 group-has-[[data-tall]]/demo:min-w-0 group-has-[[data-tall]]/demo:flex-1 group-has-[[data-tall]]/demo:flex-col group-has-[[data-tall]]/demo:items-start group-has-[[data-tall]]/demo:justify-center ${picture === 'none' ? 'mb-auto' : ''}`}>
+                <div key={ex.id} className="exercise-in min-w-0 flex-1 group-has-[[data-tall]]/demo:w-full group-has-[[data-tall]]/demo:flex-none">
+                  <h1 className={`line-clamp-2 group-has-[[data-tall]]/demo:line-clamp-4 leading-[1.1] font-black text-balance ${ex.name.length > 24 ? 'text-[clamp(15px,4.6cqh,30px)]' : 'text-[clamp(19px,6.4cqh,44px)]'}`}>
                     {ex.name}
                   </h1>
                   <p className="truncate text-[clamp(12px,3.5cqh,20px)] text-muted">
@@ -156,7 +156,7 @@ export function LandscapeScreen({ circuit, timeline, state, now, exMap, actions,
                 <button onClick={() => actions.amrapRound(1)} className="min-h-12 w-full rounded-2xl bg-accent text-lg font-black text-on-accent">{t.player.amrapAdd} ({state.results[p.index]?.amrapRounds ?? 0})</button>
               ) : upcoming && (
                 <div className="flex w-full min-w-0 items-center gap-2 rounded-2xl bg-surface p-1.5">
-                  <ExerciseVisual key={upcoming.id} exercise={upcoming} kind="illustration" still className="h-[max(32px,10cqh)] !w-[max(57px,17.8cqh)] shrink-0 [--visual-radius:6px]" />
+                  <ExerciseVisual key={upcoming.id} exercise={upcoming} kind="illustration" small still className="h-[max(32px,10cqh)] !w-[max(57px,17.8cqh)] shrink-0 data-tall:h-[max(45px,14cqh)] data-tall:!w-[max(36px,11.2cqh)] [--visual-radius:6px]" />
                   <p className="line-clamp-2 min-w-0 text-[clamp(13px,3.8cqh,22px)] leading-tight font-semibold"><span className="text-muted">{isRest ? t.landscape.then : t.player.nextUp}: </span>{upcoming.name}</p>
                 </div>
               )}

@@ -87,9 +87,9 @@ export function ExerciseDetailPage() {
           </div>
         )}
         <button className="block w-full" onClick={() => setPaused((p) => !p)} aria-label={paused ? t.detail.play : t.detail.pause}>
-          {/* Video and illustration keep their own aspect ratio (16:9 here); the animation stays square. */}
+          {/* Video and illustration keep their own aspect ratio (16:9 unless the file is a realistic one); the animation stays square. */}
           <ExerciseVisual exercise={ex} kind={shownKind} paused={paused} speed={speed}
-            className={shownKind === 'animation' ? 'mx-auto aspect-square w-full max-w-80' : 'mx-auto aspect-video max-h-[60vh] w-full bg-white rounded-xl'} />
+            className={shownKind === 'animation' ? 'mx-auto aspect-square w-full max-w-80' : 'mx-auto aspect-[var(--media-ratio,16/9)] max-h-[60vh] w-full bg-white rounded-xl'} />
         </button>
         {shownKind !== 'illustration' && (
           <div className="mt-3 flex items-center justify-between gap-2">
@@ -109,7 +109,7 @@ export function ExerciseDetailPage() {
           </div>
         )}
         <TvFeed exerciseId={ex.id} playing={!paused} />
-        <p className="mt-2 text-center text-[13px] text-muted">{shownKind === 'animation' ? (license ? t.detail.uploadNote(t.editor.licenses[license.type]) : t.detail.rigNote) : t.media.detailNote[shownKind]}</p>
+        <p className="mt-2 text-center text-[13px] text-muted">{shownKind === 'animation' ? (license ? t.detail.uploadNote(t.editor.licenses[license.type]) : t.detail.rigNote) : visuals?.[shownKind]?.style === 'realistic' ? t.media.realisticNote[shownKind] : t.media.detailNote[shownKind]}</p>
         <div className="mt-2 flex justify-center gap-3 text-[13px]">
           {(['video', 'illustration'] as const).map((k) => (
             <span key={k} className={kinds.includes(k) ? 'text-done' : 'text-muted'}>

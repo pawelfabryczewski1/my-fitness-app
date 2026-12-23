@@ -1,10 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
 import { db } from '../../data/db';
-import { useExerciseVisuals } from '../../data/exerciseMedia';
+import { useExerciseVisuals, usePictureStyle } from '../../data/exerciseMedia';
 import { useSettings } from '../../data/hooks';
-import { availableKinds, pickVisual, type ExerciseVisuals, type MediaSourceRef, type VisualKind, type VisualRef } from '../../domain/media/exerciseMedia';
+import { chooseVisual, sourceKey, withoutFailed, type ExerciseVisuals, type MediaSourceRef, type PictureStyle, type VisualKind, type VisualRef } from '../../domain/media/exerciseMedia';
 import { t } from '../../i18n/en';
 import { useTv } from '../../tv/airplay';
 
@@ -25,41 +25,68 @@ interface Props {
   /** A higher number plays the demonstration again from the start. */
   replay?: number;
   className?: string;
+  /** A certain picture style instead of the one in the settings (media library). */
+  pictureStyle?: PictureStyle;
+  /** Small picture in a list: loads the small file. */
+  small?: boolean;
   /** Tells the parent which kind is on screen (after fallbacks). */
   onShown?: (kind: VisualKind) => void;
 }
 
-const NONE: ReadonlySet<VisualKind> = new Set();
+const NONE: ReadonlySet<string> = new Set();
 
 /** The kind the user's settings choose for these visuals. Shared by the player, prefetch and the detail page. */
-export function useChosenKind(visuals: ExerciseVisuals | undefined, failed?: ReadonlySet<VisualKind>, forced?: VisualKind): VisualKind {
+export function useChosenKind(visuals: ExerciseVisuals | undefined, forced?: VisualKind): VisualKind {
   const settings = useSettings();
-  const available = availableKinds(visuals, failed);
-  return pickVisual(forced ?? settings?.exerciseMedia ?? 'auto', available, settings?.mediaPriority, visuals?.preferred);
+  return chooseVisual(visuals, forced ?? settings?.exerciseMedia ?? 'auto', settings?.mediaPriority);
 }
 
 /**
  * One media area for every exercise: demo video, anatomical illustration or the original
  * animation, following the user's choice with automatic fallback. A file that fails to load
- * (offline, deleted) falls back to the next kind, so the area is never empty.
+ * (offline, deleted) falls back to the illustrated one of the same kind, then to the next kind,
+ * so the area is never empty. Realistic files keep their own shape: `--media-ratio` tells the
+ * surrounding box, and `data-tall` marks an upright one so a screen can give it more height.
  */
-export function ExerciseVisual({ exercise, kind, paused = false, still = false, speed, periodSec, videoPaused = false, replay = 0, className = '', onShown }: Props) {
-  const visuals = useExerciseVisuals(exercise.id);
+export function ExerciseVisual({ exercise, kind, paused = false, still = false, speed, periodSec, videoPaused = false, replay = 0, className = '', pictureStyle, small, onShown }: Props) {
+  const all = useExerciseVisuals(exercise.id, pictureStyle);
   // Files that failed to load, per exercise (a new exercise starts with a clean slate).
-  const [failedFor, setFailedFor] = useState<{ id: string; kinds: Set<VisualKind> }>({ id: exercise.id, kinds: new Set() });
-  const failed = failedFor.id === exercise.id ? failedFor.kinds : NONE;
-  const shown = useChosenKind(visuals, failed, kind);
+  const [failedFor, setFailedFor] = useState<{ id: string; files: Set<string> }>({ id: exercise.id, files: new Set() });
+  const failed = failedFor.id === exercise.id ? failedFor.files : NONE;
+  const visuals = useMemo(() => all && withoutFailed(all, failed), [all, failed]);
+  const shown = useChosenKind(visuals, kind);
   useEffect(() => { if (visuals) onShown?.(shown); }, [shown, visuals, onShown]);
-  const fail = (k: VisualKind) => setFailedFor((f) => ({ id: exercise.id, kinds: new Set(f.id === exercise.id ? f.kinds : []).add(k) }));
+  const fail = (r: VisualRef) => setFailedFor((f) => ({ id: exercise.id, files: new Set(f.id === exercise.id ? f.files : []).add(sourceKey(r.src)) }));
 
   if (visuals === undefined) return <div className={className} />;
   if (shown === 'video' && visuals.video) {
-    return <LoopVideo key={exercise.id} ref_={visuals.video} label={exercise.name} paused={paused || videoPaused} still={still} replay={replay} className={className} onError={() => fail('video')} />;
+    const r = visuals.video;
+    return <LoopVideo key={exercise.id} ref_={r} label={exercise.name} paused={paused || videoPaused} still={still} replay={replay} className={className} onError={() => fail(r)} />;
   }
   if (shown === 'illustration' && visuals.illustration) {
-    return <Illustration ref_={visuals.illustration} label={exercise.name} className={className} onError={() => fail('illustration')} />;
+    const r = visuals.illustration;
+    return <Illustration ref_={r} small={small} label={exercise.name} className={className} onError={() => fail(r)} />;
   }
   return <ExerciseAnimation key={replay} exercise={exercise} paused={paused} still={still} speed={speed} periodSec={periodSec} className={className} />;
+}
+
+/**
+ * An exercise in a list (library, workout builder). The realistic picture when that style is chosen and the
+ * exercise has one, otherwise the drawing as before. An upright picture gets a taller box from the list
+ * (`has-[[data-tall]]`), so both positions stay recognisable.
+ */
+export function ExerciseThumb({ exercise, className = '' }: Pick<Props, 'exercise' | 'className'>) {
+  return usePictureStyle() === 'realistic' ? <RealisticThumb key={exercise.id} exercise={exercise} className={className} /> : <ExerciseAnimation exercise={exercise} size="thumb" className={className} />;
+}
+
+function RealisticThumb({ exercise, className }: Required<Pick<Props, 'exercise' | 'className'>>) {
+  const visuals = useExerciseVisuals(exercise.id, 'realistic');
+  const kind = useChosenKind(visuals);
+  const [failed, setFailed] = useState(false);
+  if (!visuals) return <div className={className} />;
+  const r = visuals.illustration;
+  if (r?.style === 'realistic' && kind !== 'animation' && !failed) return <Illustration ref_={r} small label={exercise.name} className={className} onError={() => setFailed(true)} />;
+  return <ExerciseAnimation exercise={exercise} size="thumb" className={className} />;
 }
 
 /** URL for a shipped file, or an object URL for an upload on this device (revoked on unmount). */
@@ -78,10 +105,31 @@ function useSourceUrl(src: MediaSourceRef): string | undefined | null {
   return url;
 }
 
-function Illustration({ ref_, label, className, onError }: { ref_: VisualRef; label: string; className: string; onError: () => void }) {
-  const url = useSourceUrl(ref_.src);
+/** The box takes the space it is given; the file sits inside it in its own shape, so rounded corners follow the picture. */
+function Fitted({ ratio, realistic, className, children }: { ratio: number; realistic: boolean; className: string; children: ReactNode }) {
+  const own = realistic ? { '--media-ratio': String(ratio) } as CSSProperties : undefined;
+  return (
+    <div data-tall={realistic && ratio < 1 ? '' : undefined} className={`flex items-center justify-center ${className} ${realistic ? '!bg-transparent' : ''}`} style={{ containerType: 'size', ...own }}>
+      <div className="relative" style={{ width: `min(100cqw, calc(100cqh * ${ratio}))`, aspectRatio: String(ratio) }}>{children}</div>
+    </div>
+  );
+}
+
+function Illustration({ ref_, small, label, className, onError }: { ref_: VisualRef; small?: boolean; label: string; className: string; onError: () => void }) {
+  const url = useSourceUrl((small && ref_.thumb) || ref_.src);
+  const [ratioOf, setRatio] = useState<number>();
   useEffect(() => { if (url === null) onError(); }, [url, onError]);
   if (!url) return <div className={className} />;
+  if (ref_.style === 'realistic') {
+    const ratio = ratioOf ?? (ref_.width && ref_.height ? ref_.width / ref_.height : 4 / 5);
+    return (
+      <Fitted ratio={ratio} realistic className={className}>
+        <img src={url} alt={small ? '' : t.media.realisticAlt(label)} decoding="async" onError={onError}
+          onLoad={(e) => { const i = e.currentTarget; if (i.naturalWidth && i.naturalHeight) setRatio(i.naturalWidth / i.naturalHeight); }}
+          className="size-full rounded-[var(--visual-radius,0.75rem)] object-contain" />
+      </Fitted>
+    );
+  }
   // object-contain: the whole picture (both positions) stays visible, never cropped or stretched.
   return <img src={url} alt={t.media.illustrationAlt(label)} width={ref_.width} height={ref_.height} decoding="async" onError={onError}
     className={`${className} rounded-[var(--visual-radius,0.75rem)] object-contain`} />;
@@ -131,16 +179,12 @@ function LoopVideo({ ref_, label, paused, still, replay, className, onError }: {
   if (!url) return <div className={className} />;
   const ratio = ratioOf ?? (ref_.width && ref_.height ? ref_.width / ref_.height : 16 / 9);
   return (
-    // The outer box takes the space it is given; the inner box is the video's own size inside it
-    // (contain), so the rounded corners follow the picture on phones and wide screens alike.
-    <div className={`flex items-center justify-center ${className}`} style={{ containerType: 'size' }}>
-      <div className="relative" style={{ width: `min(100cqw, calc(100cqh * ${ratio}))`, aspectRatio: String(ratio) }}>
-        <video ref={el} src={`${url}#t=0.001`} muted loop playsInline autoPlay={!stopped} preload="auto" disablePictureInPicture disableRemotePlayback
-          aria-label={t.media.videoAlt(label)} onError={onError}
-          onLoadedMetadata={(e) => { const v = e.currentTarget; if (v.videoWidth && v.videoHeight) setRatio(v.videoWidth / v.videoHeight); }}
-          className="size-full rounded-[var(--visual-radius,0.75rem)] bg-white object-contain" />
-      </div>
-    </div>
+    <Fitted ratio={ratio} realistic={ref_.style === 'realistic'} className={className}>
+      <video ref={el} src={`${url}#t=0.001`} muted loop playsInline autoPlay={!stopped} preload="auto" disablePictureInPicture disableRemotePlayback
+        aria-label={t.media.videoAlt(label)} onError={onError}
+        onLoadedMetadata={(e) => { const v = e.currentTarget; if (v.videoWidth && v.videoHeight) setRatio(v.videoWidth / v.videoHeight); }}
+        className="size-full rounded-[var(--visual-radius,0.75rem)] bg-white object-contain" />
+    </Fitted>
   );
 }
 

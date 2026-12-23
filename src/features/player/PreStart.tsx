@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MediaPreferencePicker } from '../media/MediaPreferenceSettings';
+import { MediaPreferencePicker, StylePicker } from '../media/MediaPreferenceSettings';
 import type { Circuit, Equipment, Exercise, Settings } from '../../domain/types';
 import { formatDuration, type CircuitSummary } from '../../domain/summary/summary';
 import { settingsRepo } from '../../data/repositories';
@@ -107,6 +107,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
             </div>
             <AutoNextSwitch settings={settings} />
             <Switch label={t.landscape.auto} help={t.landscape.autoHelp} on={settings.autoLandscape !== false} onChange={(v) => void settingsRepo.update({ autoLandscape: v })} />
+            {picture !== 'none' && <StylePicker compact label={t.media.styleTitle} value={settings.pictureStyle ?? 'illustrated'} onChange={(pictureStyle) => void settingsRepo.update({ pictureStyle })} />}
             {picture !== 'none' && <MediaPreferencePicker settings={settings} compact />}
             <div className="grid grid-cols-3 gap-1 rounded-xl bg-bg p-1">
               {(['animated', 'still', 'none'] as const).map((m) => (

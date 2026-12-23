@@ -11,7 +11,8 @@
     "test": "vitest run",
     "explainers:links": "tsx scripts/gen-explainer-links.ts",
     "explainers:ship": "tsx scripts/ship-explainer-edits.ts",
-    "media:import": "tsx scripts/import-exercise-media.ts"
+    "media:import": "tsx scripts/import-exercise-media.ts",
+    "media:realistic": "tsx scripts/import-realistic-media.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { setStreamingAudio } from '../cues/audio';
-import type { ExerciseVisuals } from '../domain/media/exerciseMedia';
+import { shippedOnly, type ExerciseVisuals } from '../domain/media/exerciseMedia';
 
 /**
  * AirPlay for exercise videos, through Safari's own support (WebKit playback targets). See DECISIONS.md D132.
@@ -47,7 +47,7 @@ export const isAppleDevice = () => canAirPlay() || (typeof navigator !== 'undefi
 
 /** Address a TV can fetch the demo video from, if this exercise has one. */
 export function streamUrl(visuals: ExerciseVisuals | undefined, pageUrl: string): string | null {
-  const src = visuals?.video?.src;
+  const src = visuals && shippedOnly(visuals).video?.src;
   return src?.kind === 'builtin' ? `${new URL(src.url, pageUrl).href}?tv` : null;
 }
 
