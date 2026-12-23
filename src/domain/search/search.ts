@@ -1,9 +1,13 @@
+import { classOf } from '../balance/analysis';
+import type { Dimension } from '../balance/taxonomy';
 import Fuse from 'fuse.js';
 import type { Difficulty, Exercise } from '../types';
 
 export interface LibraryFilters {
   regions: string[]; // OR within the group
   types: string[];
+  /** Main training area (domain/balance). Missing = any; older saved filters don't have it. */
+  areas?: Dimension[];
   equipment: string[];
   difficulty: Difficulty[];
   favoritesOnly: boolean;
@@ -20,7 +24,7 @@ export const EMPTY_FILTERS: LibraryFilters = {
 };
 
 export function activeFilterCount(f: LibraryFilters): number {
-  return f.regions.length + f.types.length + f.equipment.length + f.difficulty.length + (f.favoritesOnly ? 1 : 0) + (f.onlyAvailable ? 1 : 0);
+  return f.regions.length + f.types.length + (f.areas?.length ?? 0) + f.equipment.length + f.difficulty.length + (f.favoritesOnly ? 1 : 0) + (f.onlyAvailable ? 1 : 0);
 }
 
 export const normalize = (s: string) =>
@@ -39,6 +43,7 @@ export function matchesFilters(ex: Exercise, f: LibraryFilters, availableEquipme
   if (f.favoritesOnly && !ex.isFavorite) return false;
   if (f.regions.length && !intersects(ex.categoryKeys, f.regions)) return false;
   if (f.types.length && !intersects(ex.categoryKeys, f.types)) return false;
+  if (f.areas?.length && !f.areas.includes(classOf(ex).main)) return false;
   if (f.equipment.length && !intersects(ex.equipmentKeys, f.equipment)) return false;
   if (f.difficulty.length && !f.difficulty.includes(ex.difficulty)) return false;
   if (f.onlyAvailable && !ex.equipmentKeys.every((k) => availableEquipment.has(k))) return false;

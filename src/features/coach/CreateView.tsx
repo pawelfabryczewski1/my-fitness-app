@@ -70,6 +70,13 @@ export function CoachHome({ profile, openProfile }: ViewProps) {
               </Link>
             </li>
           ))}
+          <li>
+            <Link to="/balance?view=plan" className="flex h-full min-h-16 items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 active:bg-surface-2">
+              <Icon name="progress" className="size-6 shrink-0 text-accent" />
+              <span className="min-w-0 flex-1"><span className="block text-[17px] font-bold leading-tight">{t.balance.planWeek}</span><span className="block text-sm text-muted">{t.balance.coachText}</span></span>
+              <span aria-hidden className="text-xl text-muted">›</span>
+            </Link>
+          </li>
         </ul>
       </section>
       <p className="text-sm text-muted">{tc.howItWorks}</p>

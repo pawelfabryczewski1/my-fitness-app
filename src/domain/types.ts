@@ -1,5 +1,6 @@
 import type { Adjustment, JourneyPath, JourneyRun, TrackChoice } from './journey/engine/types';
 // Domain model for My Fitness App.
+import type { BalanceSettings } from './balance/goals';
 import type { CoachProfile } from './coach/types';
 import type { Crop } from './discovery/photoCovers';
 import type { MediaPreference, PictureStyle, VisualKind } from './media/exerciseMedia';
@@ -354,6 +355,8 @@ export interface Settings {
   journeyUpdatesDone?: string[];
   /** The Workouts page: which version, and your changes to its picture cards. Missing = classic. */
   workoutsPage?: WorkoutsPageSettings;
+  /** Training balance: goals, target mix and suggestions put aside. Missing = follows the coach profile. */
+  balance?: BalanceSettings;
   /** Colour theme id (src/theme/themes.ts). Missing = Midnight. */
   themeId?: string;
   /** Opening the info panel during a work interval pauses the timer. Missing = true. */

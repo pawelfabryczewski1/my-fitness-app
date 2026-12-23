@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { DndContext, DragOverlay, PointerSensor, TouchSensor, pointerWithin, useDraggable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { db } from '../../data/db';
 import { scheduleRepo } from '../../data/scheduleRepo';
@@ -177,6 +177,7 @@ export function CalendarPage() {
         {view === 'month' && <MonthView data={data} cursor={cur} byDay={byDay} unplanned={unplannedByDay} selected={selectedDay} onSelect={setSelectedDay}
           onOpen={setOpenId} onSession={(id) => navigate(`/history/${id}`)} onAdd={(d) => openSchedule({ date: d })} />}
         {view === 'agenda' && <AgendaView data={data} entries={filtered} unplanned={unplannedByDay} status={status} onAdd={() => openSchedule({ date: today })} onClear={filterCount ? clearFilters : undefined} onOpen={setOpenId} onSession={(id) => navigate(`/history/${id}`)} />}
+        {(view === 'week' || view === 'agenda') && <Link to="/balance?view=plan" className="mt-4 flex min-h-14 items-center gap-3 rounded-2xl border border-line px-4 font-semibold"><span className="flex-1">{t.balance.planWeek}</span><span aria-hidden className="text-xl text-muted">›</span></Link>}
       </div>
 
       {openEntry && <EntrySheet e={openEntry} data={data} onClose={() => setOpenId(null)} />}

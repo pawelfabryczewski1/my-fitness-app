@@ -1,3 +1,4 @@
+import { BalanceCard } from '../balance/BalanceCard';
 import { MapCard } from '../muscles/MapCard';
 import { useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
@@ -137,6 +138,7 @@ export function TodayPage() {
         </div>
         <div className="space-y-4">
           <Week data={data} />
+          <BalanceCard data={data} />
           <MapCard data={data} />
           <QuickStart data={data} />
         </div>

@@ -8,7 +8,7 @@ interface LibraryState {
   recentIds: string[];
   setQuery: (q: string) => void;
   setFilters: (f: LibraryFilters) => void;
-  toggle: <K extends 'regions' | 'types' | 'equipment' | 'difficulty'>(group: K, value: LibraryFilters[K][number]) => void;
+  toggle: <K extends 'regions' | 'types' | 'areas' | 'equipment' | 'difficulty'>(group: K, value: NonNullable<LibraryFilters[K]>[number]) => void;
   clearFilters: () => void;
   markViewed: (id: string) => void;
 }
@@ -23,7 +23,7 @@ export const useLibraryStore = create<LibraryState>()(
       setFilters: (filters) => set({ filters }),
       toggle: (group, value) =>
         set((s) => {
-          const list = s.filters[group] as string[];
+          const list = (s.filters[group] ?? []) as string[];
           const next = list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
           return { filters: { ...s.filters, [group]: next } };
         }),

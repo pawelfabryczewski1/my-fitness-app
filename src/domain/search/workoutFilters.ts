@@ -1,5 +1,6 @@
 // Workouts page filters. A workout stores only its tags and an optional level; everything else is
 // worked out from its exercises here, so no workout has to be labelled by hand.
+import { workoutMix } from '../balance/analysis';
 import { mainItems, workoutCategory, workoutLevel } from '../circuit/profile';
 import { categoryValue } from '../categories';
 import { isCompleted } from '../history/stats';
@@ -127,6 +128,7 @@ export function workoutFacets(c: Circuit, summary: CircuitSummary, ctx: FacetCon
   const isKind = (k: Kind) => tagged(k.label) || !!k.tags?.some(tagged)
     || share((e) => e.categoryKeys.some((x) => k.from.includes(x)) || !!k.equipment?.some((x) => e.equipmentKeys.includes(x))) >= 1 / 2;
   const trains = (regions: string[], muscles: string[]) => share((e) => e.categoryKeys.some((x) => regions.includes(x)) || e.primaryMuscles.some((x) => muscles.includes(x))) >= 1 / 3;
+  const mix = workoutMix(c, ctx.exMap);
   const level = workoutLevel(c, ctx.exMap);
   const needs = summary.equipmentKeys.filter((k) => k !== 'bodyweight');
   const minutes = summary.totalSec / 60;
@@ -142,7 +144,8 @@ export function workoutFacets(c: Circuit, summary: CircuitSummary, ctx: FacetCon
       ...c.tags.map(tagKey),
       ...ofGroup(ctx.categories, ['type']).filter((x) => isKind({ key: x.key, label: x.label, from: [x.key] })).map((x) => x.key),
     ],
-    types: TYPE_KINDS.filter(isKind).map((k) => k.key),
+    // Speed and balance are also recognised by what the workout trains, as on the balance page.
+    types: TYPE_KINDS.filter((k) => isKind(k) || (mix && (k.key === 'speed' || k.key === 'balance') && mix.share[k.key] >= 1 / 3)).map((k) => k.key),
     muscles: [
       ...MUSCLE_GROUPS.filter((g) => trains(g.regions, g.muscles) || (g.key === 'fullBody' && (tagged(g.label) || workoutCategory(c, ctx.exMap) === 'Full body'))).map((g) => g.key),
       ...ofGroup(ctx.categories, ['bodyRegion', 'muscle']).filter((x) => trains([categoryValue(x)], [categoryValue(x)])).map((x) => x.key),

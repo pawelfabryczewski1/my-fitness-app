@@ -19,6 +19,7 @@ import { t } from '../../i18n/en';
 import { AirPlayButton } from '../tv/AirPlayButton';
 import { TvFeed } from '../tv/TvFeed';
 import { InfoButton } from '../explainer/InfoButton';
+import { ExerciseAreas } from '../balance/ExerciseAreas';
 import { ExerciseMuscles } from '../muscles/ExerciseMuscles';
 import { MyProgress } from '../history/MyProgress';
 import { openExplainer } from '../explainer/explainerStore';
@@ -151,6 +152,7 @@ export function ExerciseDetailPage() {
           <span className="ml-auto text-muted" aria-hidden>›</span>
         </button>
         <ExerciseMuscles ex={ex} />
+        <ExerciseAreas ex={ex} />
         <MyProgress exerciseId={ex.id} name={ex.name} />
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.cues}</h2>
         <ul className="space-y-2 text-[17px]">

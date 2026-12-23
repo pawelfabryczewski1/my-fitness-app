@@ -11,6 +11,7 @@ import { dateIn, timeIn } from '../../domain/calendar/time';
 import { fmtDay } from '../calendar/calendarUI';
 import { JourneyMark } from '../calendar/parts';
 import { repeatUrl } from './HistoryRow';
+import { WorkoutMix } from '../balance/WorkoutMix';
 import { sessionTally } from '../../domain/history/outcome';
 import { ConfirmDialog } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
@@ -59,6 +60,13 @@ export function HistoryDetailPage() {
               className={`min-h-11 rounded-lg font-semibold ${s.rpe === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n}</button>
           ))}
         </div>
+
+        {exMap && completed(s.sets).length > 0 && (
+          <details className="group mt-6 rounded-2xl bg-surface px-4 py-1">
+            <summary className="flex min-h-11 cursor-pointer items-center text-lg font-semibold"><span className="flex-1">{t.balance.mixTitle}</span><span aria-hidden className="text-muted transition-transform group-open:rotate-90">›</span></summary>
+            <WorkoutMix session={s} exMap={exMap} title={null} className="pb-3" />
+          </details>
+        )}
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.exercises}</h2>
         <ul className="space-y-2">
