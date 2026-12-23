@@ -9,6 +9,7 @@ import { db } from './data/db';
 import { ensureSeeded } from './data/seed/seedDb';
 import { liveQuery } from 'dexie';
 import { applyCachedTheme, applyTheme } from './theme/applyTheme';
+import { themeFor } from './theme/themes';
 import { ensurePresetCircuits } from './data/seed/presetCircuits';
 import { installTapUnlock, playSplashCue, setCueAudioMode } from './cues/audio';
 import { getLaunchPrefs, launchHandle, trackActivity } from './app/launch/prefs';
@@ -30,7 +31,7 @@ async function start() {
   let splashCueTried = false;
   liveQuery(() => db.settings.get('settings')).subscribe((st) => {
     setCueAudioMode(st?.cueAudioMode ?? 'mix');
-    applyTheme(st?.themeId);
+    applyTheme(themeFor(st).id);
     // Optional splash sound: off by default and only with the global Sound setting on.
     const launch = launchHandle();
     if (!splashCueTried && launch?.plan.splash === 'full' && !launch.done && getLaunchPrefs().splashSound && st?.sound) {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { SuggestInput } from '../src/domain/coach/suggest';
-import { TODAY_STYLES, beatPaths, focusOf, headlineSize, poseOf, shortWorkouts, todayStyleOf } from '../src/domain/today/today';
+import { TODAY_STYLES, todayStyleOf } from '../src/domain/today/style';
+import { beatPaths, focusOf, headlineSize, poseOf, shortWorkouts } from '../src/domain/today/today';
 import type { Circuit, Exercise, ScheduledWorkout, WorkoutSession } from '../src/domain/types';
 import { LOOKS, PAINT } from '../src/features/today/styles/looks';
 import { AA, checkTheme, contrast } from '../src/theme/contrast';

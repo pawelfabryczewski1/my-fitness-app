@@ -3,14 +3,17 @@
 First reopen the app and tap the update banner, so you are on the new version.
 
 ## Themes (Settings → App → Appearance)
-- [ ] There are 10 theme cards. Each card has a mini list row with Work/Rest/Get-ready bars, a small orange-style timer ring, and "AA x.x".
+- [ ] **Match the Today page** is on top, then 18 theme cards in three groups. Each card has a mini list row with Work/Rest/Get-ready bars, a small orange-style timer ring, and "AA x.x".
 - [ ] Tap **Pure Light**. Every screen changes straight away: Workouts, Library, History, Settings, sheets and dialogs.
 - [ ] Close the app completely and reopen it. The theme is still Pure Light, with no flash of the dark theme.
 - [ ] Start a workout. The Get ready ring and digits use the Get-ready colour, Work uses the accent colour, and Rest tints the background. At 1–2 m away the digits are easy to read.
 - [ ] The stick figure and its equipment are visible on the light background.
 - [ ] Try **Mono Black & White** and **Neon Lime** in the player as well.
 - [ ] Red items (Delete buttons, error messages) are readable in every theme.
-- [ ] Go back to **Midnight**.
+- [ ] Tap **Match the Today page**. Then change Settings → Today page: the whole app changes colour with it (Standard = Midnight).
+- [ ] Pick a theme again and change the Today page: the app keeps your theme.
+- [ ] A theme you had picked before this update is still there after it.
+- [ ] iPhone: on Today in a picture style the status bar has the page's colour, and on other tabs the theme's.
 
 ## Journeys tab
 - [ ] There is a new **Journeys** tab in the bottom bar (5 tabs).

@@ -359,7 +359,7 @@ export interface Settings {
   todayStyle?: TodayStyle;
   /** Training balance: goals, target mix and suggestions put aside. Missing = follows the coach profile. */
   balance?: BalanceSettings;
-  /** Colour theme id (src/theme/themes.ts). Missing = Midnight. */
+  /** Colour theme id (src/theme/themes.ts). Missing = goes with the Today page style. */
   themeId?: string;
   /** Opening the info panel during a work interval pauses the timer. Missing = true. */
   infoPausesTimer?: boolean;

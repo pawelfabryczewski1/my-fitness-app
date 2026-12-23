@@ -7,11 +7,7 @@ import { sortEntries } from '../calendar/schedule';
 import { dayFit, isCaution, isUsable, suggestToday, trained, type Reason, type SuggestInput } from '../coach/suggest';
 import { dateIn, diffDays } from '../calendar/time';
 import { summarizeCircuit } from '../summary/summary';
-import type { Circuit, Exercise, ScheduledWorkout, TodayStyle } from '../types';
-
-export const TODAY_STYLES: TodayStyle[] = ['standard', 'cover', 'poster', 'heartbeat', 'deck'];
-/** The style to draw; anything unknown (an older or newer backup) is Standard. */
-export const todayStyleOf = (s: unknown): TodayStyle => TODAY_STYLES.find((x) => x === s) ?? 'standard';
+import type { Circuit, Exercise, ScheduledWorkout } from '../types';
 
 // ---------- today's one thing ----------
 export type Focus =

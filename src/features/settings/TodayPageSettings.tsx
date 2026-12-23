@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { settingsRepo } from '../../data/repositories';
-import { TODAY_STYLES, todayStyleOf } from '../../domain/today/today';
+import { TODAY_STYLES, todayStyleOf } from '../../domain/today/style';
 import type { Settings, TodayStyle } from '../../domain/types';
 import { t } from '../../i18n/en';
+import { pickedTheme } from '../../theme/themes';
 import { Collapsible } from '../../ui/Collapsible';
 import cover from './today-previews/cover.webp';
 import deck from './today-previews/deck.webp';
@@ -29,7 +30,7 @@ export function TodayPageSettings({ settings }: { settings: Settings }) {
           ))}
         </div>
         <p className="mt-2 text-sm text-muted">{ts.help[style]}</p>
-        {style !== 'standard' && <p className="text-sm text-muted">{ts.colours}</p>}
+        <p className="text-sm text-muted">{ts.colours(style, pickedTheme(settings)?.name)}</p>
         <Link to="/today" className="mt-1 inline-flex min-h-12 items-center font-semibold text-accent">{ts.open} ›</Link>
       </div>
     </Collapsible>

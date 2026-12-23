@@ -10,13 +10,16 @@ export const todayStylesEn = {
   title: 'Today page',
   names: { standard: 'Standard', cover: 'Studio cover', poster: 'Colour poster', heartbeat: 'Heartbeat', deck: 'Card deck' } satisfies Record<TodayStyle, string>,
   help: {
-    standard: 'The original page with everything in cards. Follows your colour theme.',
+    standard: 'The original page with everything in cards. Follows the colours in Appearance.',
     cover: 'Like a magazine cover: one workout, one picture.',
     poster: 'Big letters and blocks of colour.',
     heartbeat: 'No photos. Your days are the line, today is the dot.',
     deck: 'One card at a time. Swipe for your journey, week and short workouts.',
   } satisfies Record<TodayStyle, string>,
-  colours: 'Every style except Standard has its own colours. The rest of the app keeps your theme.',
+  colours: (style: TodayStyle, picked?: string) =>
+    !picked ? 'The rest of the app takes matching colours. To choose your own, open Appearance.'
+      : style === 'standard' ? `Shown in your theme, ${picked}.`
+        : `This style keeps its own colours. The rest of the app uses your theme, ${picked}. To match them, choose Match the Today page in Appearance.`,
   open: 'Open Today',
   // today's one thing
   exercises: (n: number) => `${n} exercise${n === 1 ? '' : 's'}`,
