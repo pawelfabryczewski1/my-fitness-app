@@ -935,6 +935,18 @@ export const EXERCISE_RIG: Record<string, ExerciseRig> = {
   'single-leg-bounds': r('pogo'),
   'lateral-bound-with-stick-landing': r('skater'),
   'single-leg-balance-with-reach': r('singleLegRdl'),
+
+  // reels (seed v26)
+  'squat-with-floor-touch': r('squatFloorTouch'),
+  'knee-drive-push-up': r('kneeDrivePushup'),
+  'high-knees-to-single-leg-rdl': r('highKneesRdl'),
+  'kneeling-jump-to-tuck-jump': r('kneelTuckJump'),
+  'kneeling-180-to-tuck-jump': r('kneel180Tuck'),
+  'in-and-out-step-jumps': r('stepInOut'),
+  'split-squat-front-foot-lift': r('frontFootLift'),
+  'squat-to-hip-twist-jump': r('hipTwistJump'),
+  'push-up-burpee': r('pushupBurpee'),
+  'tuck-jump-burpee': r('tuckBurpee'),
 };
 
 /** Fallback for custom exercises: guess a clip from the categories. */

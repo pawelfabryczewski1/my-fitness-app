@@ -22770,6 +22770,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_high-knees-to-single-leg-rdl",
+    "explainer": {
+      "summary": "Quick high knees that stop into a single-leg hinge, training speed, balance and hamstring control.",
+      "steps": [
+        "Run on the spot with three or four quick high knees.",
+        "Stop on one leg, knee soft.",
+        "Hinge forward and send the other leg straight back.",
+        "Drive back up and go into high knees again."
+      ],
+      "cues": [
+        "Fast knees, still hinge",
+        "Hips level",
+        "Long line, head to heel"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rushing into the hinge",
+          "fix": "Stop and find your balance first, then hinge."
+        },
+        {
+          "mistake": "Rounding the back in the hinge",
+          "fix": "Keep your chest long and stop when your back wants to round."
+        },
+        {
+          "mistake": "Hip opening to the side",
+          "fix": "Point both hip bones and your back toes at the floor."
+        }
+      ],
+      "breathing": "Breathe fast and light on the high knees, in as you hinge, out as you come up.",
+      "safetyNote": "Tap the back foot down if you lose balance; stop if your hamstring or back hurts.",
+      "regressionId": "ex_high-knees",
+      "progressionId": "ex_single-leg-rdl-to-lateral-step",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Fast high knees",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Stop on one leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hinge, leg straight back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000002,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_high-plank",
     "explainer": {
       "summary": "A plank on straight arms that builds core, shoulder and chest endurance.",
@@ -23830,6 +23894,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800119,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_in-and-out-step-jumps",
+    "explainer": {
+      "summary": "Quick jumps from two feet on a low step to feet either side, for springy, fast legs.",
+      "steps": [
+        "Stand on a low step with your feet together.",
+        "Jump your feet out to the floor on each side.",
+        "Bounce straight back onto the step.",
+        "Keep a quick, even rhythm."
+      ],
+      "cues": [
+        "Light and quick",
+        "Knees soft",
+        "Eyes on the step"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Step too high",
+          "fix": "Use a low, stable step, about 10–20 cm."
+        },
+        {
+          "mistake": "Heavy, flat landings",
+          "fix": "Land softly on the balls of your feet."
+        },
+        {
+          "mistake": "Feet landing on the edge",
+          "fix": "Slow down and place both feet in the middle of the step."
+        }
+      ],
+      "breathing": "Breathe steadily, one breath every two or three jumps.",
+      "safetyNote": "Check that the step cannot slide or tip; stop if your ankles or knees hurt.",
+      "regressionId": "ex_in-and-out-feet",
+      "progressionId": "ex_reactive-box-jumps",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Feet together on step",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump out to the floor",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Spring back up",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000005,
       "updatedBy": "admin"
     }
   },
@@ -29283,6 +29411,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_knee-drive-push-up",
+    "explainer": {
+      "summary": "A push-up, then a fast step through that drives one knee to your chest as the hand lifts.",
+      "steps": [
+        "Start in a high plank, hands under your shoulders.",
+        "Lower your chest and push up fast.",
+        "Step one foot forward and lift the same-side hand.",
+        "Step back to the plank, push up, swap sides."
+      ],
+      "cues": [
+        "Push the floor away",
+        "Knee to chest",
+        "Land the foot softly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rushing the push-up",
+          "fix": "Finish the full push-up before you step."
+        },
+        {
+          "mistake": "Hips dropping on the way back",
+          "fix": "Brace your abs as the foot goes back."
+        },
+        {
+          "mistake": "Foot landing too far behind the hands",
+          "fix": "Drive your knee higher so the foot lands near your hands."
+        }
+      ],
+      "breathing": "Breathe in as you lower, out as you push and drive the knee.",
+      "safetyNote": "Do the push-up on your knees if your hips sag; stop if your wrists or shoulders hurt.",
+      "regressionId": "ex_push-up",
+      "progressionId": "ex_jumping-kick-through",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Chest down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Push up fast",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive one knee through",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000001,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_knee-plank",
     "explainer": {
       "summary": "A forearm plank on your knees, an easier way to build core strength.",
@@ -29460,6 +29652,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kneeling-180-to-tuck-jump",
+    "explainer": {
+      "summary": "Jump from your knees with a half turn, land on your feet and explode into a tuck jump.",
+      "steps": [
+        "Kneel tall and wind your arms to one side.",
+        "Swing your arms round and jump up off your knees.",
+        "Turn halfway and land on your feet in a squat.",
+        "Go straight into a tuck jump.",
+        "Land softly, kneel, and turn the other way."
+      ],
+      "cues": [
+        "Arms start the turn",
+        "Land in a squat",
+        "Eyes find the new front"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Turning with the knees after landing",
+          "fix": "Finish the turn in the air so both feet land pointing forward."
+        },
+        {
+          "mistake": "Landing with knees caving in",
+          "fix": "Land hip-width with your knees over your toes."
+        },
+        {
+          "mistake": "Always turning the same way",
+          "fix": "Change direction every rep."
+        }
+      ],
+      "breathing": "Breathe out hard on each jump.",
+      "safetyNote": "Learn the kneeling jump without the turn first and use a mat; skip it if your knees hurt.",
+      "regressionId": "ex_kneeling-jump-to-tuck-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneel, wind up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Half turn, land low",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Tuck jump",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000004,
       "updatedBy": "admin"
     }
   },
@@ -29962,6 +30218,71 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800122,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kneeling-jump-to-tuck-jump",
+    "explainer": {
+      "summary": "Jump from both knees straight to your feet, then into a tuck jump: pure hip power.",
+      "steps": [
+        "Kneel tall on a soft surface.",
+        "Sit back a little and swing your arms behind you.",
+        "Throw your arms up and jump to your feet in a squat.",
+        "Jump again right away and pull your knees up.",
+        "Land softly and step back to kneeling."
+      ],
+      "cues": [
+        "Arms lead the jump",
+        "Snap the hips",
+        "Land in a squat"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rolling over the toes instead of jumping",
+          "fix": "Swing your arms harder and snap your hips forward."
+        },
+        {
+          "mistake": "Landing with knees caving in",
+          "fix": "Land hip-width with your knees over your toes."
+        },
+        {
+          "mistake": "Pausing before the tuck jump",
+          "fix": "Go straight from the squat into the jump."
+        }
+      ],
+      "breathing": "Breathe out hard on each jump.",
+      "safetyNote": "Use a mat or grass and learn the jump to the feet first; skip it if your knees hurt.",
+      "regressionId": "ex_squat-to-tuck-jump",
+      "progressionId": "ex_kneeling-180-to-tuck-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneel, arms back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Jump to your feet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Tuck jump",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000003,
       "updatedBy": "admin"
     }
   },
@@ -39914,6 +40235,71 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_push-up-burpee",
+    "explainer": {
+      "summary": "The classic burpee with a full push-up at the bottom: more chest and arms, more work per rep.",
+      "steps": [
+        "Squat and put your hands on the floor.",
+        "Jump your feet back to a high plank.",
+        "Do one full push-up.",
+        "Jump your feet back to your hands.",
+        "Jump up with your arms overhead."
+      ],
+      "cues": [
+        "Tight plank",
+        "Full push-up",
+        "Land softly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips sagging in the push-up",
+          "fix": "Squeeze your glutes and abs; drop to your knees if you need to."
+        },
+        {
+          "mistake": "Half push-ups when tired",
+          "fix": "Slow down, or switch to normal burpees."
+        },
+        {
+          "mistake": "Landing hard",
+          "fix": "Land on the balls of your feet with your knees bent."
+        }
+      ],
+      "breathing": "Breathe in on the way down, out on the push-up and the jump.",
+      "safetyNote": "Step your feet back instead of jumping if your back or wrists hurt.",
+      "regressionId": "ex_burpee",
+      "progressionId": "ex_jumping-push-up-to-pike",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands down, feet back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One full push-up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Jump up tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000008,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_quad-roll",
     "explainer": {
       "summary": "Rolling the front of your thighs on a foam roller to ease tight quads.",
@@ -47065,6 +47451,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_split-squat-front-foot-lift",
+    "explainer": {
+      "summary": "From a deep split squat, push off so the front foot pops up, then land back in the lunge.",
+      "steps": [
+        "Lower into a deep split squat, back knee just off the floor.",
+        "Push hard through the front foot.",
+        "Let the front foot lift off as your hips rise a little.",
+        "Land softly on the same spot and sink back down."
+      ],
+      "cues": [
+        "Stay low",
+        "Push, pop, catch",
+        "Chest tall"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Standing up between reps",
+          "fix": "Keep your hips low; only the front foot leaves the floor."
+        },
+        {
+          "mistake": "Stomping the front foot down",
+          "fix": "Catch the landing with a bent knee and a quiet foot."
+        },
+        {
+          "mistake": "Front knee caving in",
+          "fix": "Keep it over your middle toes."
+        }
+      ],
+      "breathing": "Breathe out as you push off, in as you land.",
+      "safetyNote": "Make the lift smaller if your front knee complains; stop if it hurts.",
+      "regressionId": "ex_split-squat",
+      "progressionId": "ex_split-squat-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Deep split squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Push, front foot lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land back low",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000006,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_split-squat-hold",
     "explainer": {
       "summary": "A held split squat with the back knee hovering, building leg strength and endurance.",
@@ -48009,6 +48459,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_squat-to-hip-twist-jump",
+    "explainer": {
+      "summary": "Squats linked by quick hops that turn your hips to the side while your chest faces forward.",
+      "steps": [
+        "Sink into a squat with your arms ready.",
+        "Hop up and turn your hips and feet to one side.",
+        "Hop back to the front and land in a squat.",
+        "Do a straight jump squat, then twist the other way."
+      ],
+      "cues": [
+        "Hips turn, chest stays",
+        "Small, quick hop",
+        "Back to a square squat"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Turning the whole body",
+          "fix": "Keep your chest facing forward and swing your arms the other way."
+        },
+        {
+          "mistake": "Twisting on a planted foot",
+          "fix": "Turn only while both feet are in the air."
+        },
+        {
+          "mistake": "Landing on stiff legs",
+          "fix": "Bend your knees every time you land."
+        }
+      ],
+      "breathing": "Breathe out on every hop and jump.",
+      "safetyNote": "Keep the turn small at first; stop if your knees or lower back hurt.",
+      "regressionId": "ex_jump-squat",
+      "progressionId": "ex_180-jump",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Squat, face front",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hop, hips to side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Land square, jump",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000007,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_squat-to-jumping-jack",
     "explainer": {
       "summary": "One full squat followed by two jumping jacks, mixing leg strength and cardio.",
@@ -48445,6 +48959,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800130,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_squat-with-floor-touch",
+    "explainer": {
+      "summary": "A squat with one hand reaching to the floor each rep, adding depth, rhythm and a light core challenge.",
+      "steps": [
+        "Stand with feet a little wider than your shoulders.",
+        "Squat down with your chest up.",
+        "Tap the floor between your feet with one hand.",
+        "Stand up tall, then tap with the other hand."
+      ],
+      "cues": [
+        "Hips down, not back rounded",
+        "Chest up",
+        "Swap hands every rep"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the back to reach the floor",
+          "fix": "Sink your hips lower, or tap a block or box instead."
+        },
+        {
+          "mistake": "Heels lifting",
+          "fix": "Widen your stance and keep your weight on the mid-foot."
+        },
+        {
+          "mistake": "Knees caving in",
+          "fix": "Push your knees out over your toes."
+        }
+      ],
+      "breathing": "Breathe in on the way down, out as you stand up.",
+      "safetyNote": "Go only as low as your back stays flat; stop if your knees or back hurt.",
+      "regressionId": "ex_bodyweight-squat",
+      "progressionId": "ex_jump-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Stand tall, feet wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Squat and tap the floor",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand, swap hands",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000000,
       "updatedBy": "admin"
     }
   },
@@ -54721,6 +55299,70 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800119,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_tuck-jump-burpee",
+    "explainer": {
+      "summary": "A burpee that finishes with a tuck jump instead of a plain jump, for maximum leg power.",
+      "steps": [
+        "Squat and put your hands on the floor.",
+        "Jump your feet back to a high plank.",
+        "Jump your feet back to your hands.",
+        "Swing your arms, jump and pull your knees up.",
+        "Land softly and go into the next rep."
+      ],
+      "cues": [
+        "Tight plank",
+        "Knees up, chest tall",
+        "Land soft, then go"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Folding the chest to the knees",
+          "fix": "Drive your knees up instead."
+        },
+        {
+          "mistake": "Weak jump from a rounded crouch",
+          "fix": "Bring your feet flat to the floor and lift your chest before you jump."
+        },
+        {
+          "mistake": "Landing on stiff legs",
+          "fix": "Bend your knees every time you land."
+        }
+      ],
+      "breathing": "Breathe out as you jump, in as you go down.",
+      "safetyNote": "Switch to normal burpees when the landings get loud; stop if your knees hurt.",
+      "regressionId": "ex_burpee",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands down, feet back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Feet in, chest up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Tuck jump",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000009,
       "updatedBy": "admin"
     }
   },
