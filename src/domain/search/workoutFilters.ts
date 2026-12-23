@@ -33,7 +33,7 @@ export const TYPE_KINDS: Kind[] = [
 /** In a workout when at least a third of its main exercises train it, like the calendar's muscle warnings. */
 interface MuscleGroup extends Option { regions: string[]; muscles: string[] }
 export const MUSCLE_GROUPS: MuscleGroup[] = [
-  { key: 'abs', label: 'Abs', regions: ['core'], muscles: ['abs', 'obliques'] },
+  { key: 'abs', label: 'Abs', regions: ['core'], muscles: ['abs', 'obliques', 'transverse'] },
   { key: 'legs', label: 'Legs', regions: ['quads', 'hamstrings', 'calves', 'glutes'], muscles: ['quads', 'hamstrings', 'calves', 'glutes', 'adductors', 'abductors'] },
   { key: 'glutes', label: 'Glutes', regions: ['glutes'], muscles: ['glutes'] },
   { key: 'hips', label: 'Hips', regions: [], muscles: ['hipFlexors', 'adductors', 'abductors'] },

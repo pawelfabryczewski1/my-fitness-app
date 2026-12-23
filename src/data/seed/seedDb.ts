@@ -62,6 +62,8 @@ export async function ensureSeeded(db: FitnessDB, now = Date.now()): Promise<voi
         isFavorite: prev?.isFavorite ?? false,
         lastUsedAt: prev?.lastUsedAt,
         deletedAt: prev?.deletedAt,
+        // Muscles you corrected yourself stay as you set them.
+        ...(prev?.musclesEdited && { musclesEdited: true, primaryMuscles: prev.primaryMuscles, secondaryMuscles: prev.secondaryMuscles }),
         createdAt: prev?.createdAt ?? now,
         updatedAt: now,
       };

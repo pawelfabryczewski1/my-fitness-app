@@ -125,7 +125,7 @@ export function BuilderPage() {
           </>
         )}
       </header>
-      {summary && <SummaryBar summary={summary} eqByKey={eqByKey} level={workoutLevel(circuit, exMap)} />}
+      {summary && <SummaryBar circuit={circuit} exMap={exMap} summary={summary} eqByKey={eqByKey} level={workoutLevel(circuit, exMap)} />}
 
       <div className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
         {circuit.description && (

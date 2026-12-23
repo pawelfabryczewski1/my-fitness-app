@@ -1,7 +1,7 @@
 import { currentExplainer } from './explainers';
 import { ulid } from 'ulid';
 import { db } from './db';
-import type { AssetLicense, Category, CategoryGroup, Circuit, Equipment, Exercise, Folder, Settings, WorkoutSession } from '../domain/types';
+import type { AssetLicense, Category, CategoryGroup, Circuit, Equipment, Exercise, Folder, MuscleKey, Settings, WorkoutSession } from '../domain/types';
 import { categoryKey } from '../domain/categories';
 import { duplicateExercise, newMediaAsset, uploadedAssetId, withUpload, withoutUploads } from '../domain/exercise/custom';
 import { duplicateCircuit } from '../domain/circuit/factory';
@@ -22,6 +22,17 @@ export const exercisesRepo = {
   async saveCustom(ex: Exercise) {
     if (!ex.isCustom) throw new Error('Only custom exercises can be edited');
     await db.exercises.put({ ...ex, name: ex.name.trim(), updatedAt: Date.now() });
+  },
+  /** Changes which muscles an exercise trains, also of built-in ones; library updates then keep your choice. */
+  async setMuscles(id: string, primaryMuscles: MuscleKey[], secondaryMuscles: MuscleKey[]) {
+    const ex = await db.exercises.get(id);
+    if (ex && primaryMuscles.length) await db.exercises.update(id, { primaryMuscles, secondaryMuscles: secondaryMuscles.filter((m) => !primaryMuscles.includes(m)), musclesEdited: ex.isCustom ? undefined : true, updatedAt: Date.now() });
+  },
+  /** Back to the muscles the exercise came with. */
+  async resetMuscles(id: string) {
+    const { EXERCISE_SEEDS } = await import('./seed/exercises');
+    const seed = EXERCISE_SEEDS.find((e) => e.id === id);
+    if (seed) await db.exercises.update(id, { primaryMuscles: seed.primaryMuscles, secondaryMuscles: seed.secondaryMuscles, musclesEdited: undefined, updatedAt: Date.now() });
   },
   async duplicate(id: string): Promise<Exercise | undefined> {
     const ex = await db.exercises.get(id);

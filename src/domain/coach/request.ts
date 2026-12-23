@@ -12,6 +12,8 @@ export interface WorkoutRequest {
   theme?: Theme;
   /** Empty = full body. */
   areas: Area[];
+  /** Picked on the muscle map, instead of areas: exercises must have one of these as a main muscle. */
+  muscles?: { keys: string[]; names: string[] };
   minutes?: number;
   level?: CoachLevel;
   /** Equipment asked for by name. */

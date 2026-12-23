@@ -1,4 +1,5 @@
 import type { Block, Circuit, CircuitExercise, Exercise } from '../types';
+import { WEIGHT } from '../muscles/taxonomy';
 import { SIDE_SWITCH_SEC } from '../timeline/buildTimeline';
 
 /** Rough time per rep, used only for estimates of rep-based work. */
@@ -59,7 +60,7 @@ export function summarizeCircuit(c: Circuit, lookup: (id: string) => Exercise | 
       if (!ex) continue;
       const weight = b.kind === 'main' ? b.rounds : 0.5;
       for (const m of ex.primaryMuscles) load[m] = (load[m] ?? 0) + weight;
-      for (const m of ex.secondaryMuscles) load[m] = (load[m] ?? 0) + weight * 0.4;
+      for (const m of ex.secondaryMuscles) load[m] = (load[m] ?? 0) + weight * WEIGHT.secondary;
       for (const k of ex.equipmentKeys) if (k !== 'bodyweight') equipment.add(k);
     }
   });

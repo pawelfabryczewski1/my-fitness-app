@@ -6,6 +6,7 @@ import { useExerciseMap } from '../../data/hooks';
 import { t } from '../../i18n/en';
 import { summarizeCircuit } from '../../domain/summary/summary';
 import { EquipmentRow, useEquipmentMap, WorkoutFacts } from '../workouts/WorkoutMeta';
+import { WorkoutEmphasis } from '../muscles/WorkoutEmphasis';
 import { PageHeader } from '../admin/ui';
 
 export function WorkoutReadOnly() {
@@ -22,6 +23,7 @@ export function WorkoutReadOnly() {
         <div className="space-y-1 px-4 pt-2">
           <WorkoutFacts c={circuit} s={summary} exMap={exMap} />
           <EquipmentRow keys={summary.equipmentKeys} eqByKey={eqByKey} />
+          <WorkoutEmphasis c={circuit} exMap={exMap} />
         </div>
       )}
       {circuit.blocks.map((b) => (
