@@ -10,8 +10,19 @@ const SURFACE: Record<string, [number, number, number]> = {
   bulgarian: [6, 30, 0], benchDip: [12, 36, 66], hipThrust: [12, 38, 66],
   stepUp: [46, 72, 0], boxJump: [50, 76, 0],
   hipAirplaneHold: [66, 92, 70], hipHike: [34, 48, 83], benchHipRotate: [56, 80, 0], fig4Stand: [26, 48, 78], elevatedSideLunge: [62, 86, 0],
+  pullover: [24, 60, 71], dragonFlag: [12, 62, 71], seatedKneeLift: [30, 54, 71], seatedFigure4: [28, 52, 69],
   elevatedPigeonDrive: [58, 88, 0], ballFootFlare: [34, 66, 59],
 };
+
+/** Foam roller x = start + half the distance the body travels, as a real roller does; 'top' = seen from above. */
+const ROLLER: Record<string, { from: number; k: number; top?: number }> = {
+  calfRoll: { from: 47, k: 0.5 }, hamstringRoll: { from: 32, k: 0.5 }, quadRoll: { from: 15, k: 0.5 }, latRoll: { from: 39, k: 0.5 },
+  backRoll: { from: 11, k: 0.5 }, tSpineRoller: { from: 38, k: 0 }, adductorRoll: { from: 39, k: 0.5, top: 62 },
+};
+/** Wall seen from the side (x), or 'back' when the figure faces the viewer in front of it. */
+const WALL: Record<string, number | 'back'> = { ankleCircle: 78, wallLatStretch: 86, wallLegLift: 36, wallAngels: 'back', wallSplit: 'back' };
+/** Which side a high cable or band anchor stands on. */
+const HIGH_POST: Record<string, number> = { crunchStanding: 8 };
 
 const ink = 'var(--color-floor)';
 const metal = 'var(--color-muted)';
@@ -31,7 +42,7 @@ export function surfaceTop(clip: string, s: Skeleton, kind: 'bench' | 'box'): [n
 export function renderProps(kinds: PropKind[], s: Skeleton, view: View, clip: string): { back: ReactNode[]; front: ReactNode[] } {
   const back: ReactNode[] = [];
   const front: ReactNode[] = [];
-  const hands = midpoint(s.handN, s.handF);
+  const hands = s.grip ?? midpoint(s.handN, s.handF);
   for (const k of kinds) {
     switch (k) {
       case 'bench':
@@ -105,6 +116,37 @@ export function renderProps(kinds: PropKind[], s: Skeleton, view: View, clip: st
         break;
       case 'treadmill':
         back.push(<g key={k} stroke={ink} strokeWidth={2.2} strokeLinecap="round" fill="none"><rect x={18} y={FLOOR - 1} width={64} height={4} rx={2} fill="var(--color-surface-2)" /><line x1={80} y1={FLOOR} x2={74} y2={48} /><line x1={74} y1={48} x2={66} y2={48} /></g>);
+        break;
+      case 'roller': {
+        const { from, k: roll, top } = ROLLER[clip] ?? { from: 50, k: 0 };
+        const x = from + roll * s.pelvis[0];
+        back.push(top !== undefined
+          ? <rect key={k} x={x - 4} y={top - 13} width={8} height={26} rx={2} fill="var(--color-rest)" stroke={metal} strokeWidth={1.2} />
+          : <g key={k} fill="var(--color-rest)" stroke={metal} strokeWidth={1.2}><circle cx={x} cy={FLOOR - 3.5} r={4.5} /><circle cx={x} cy={FLOOR - 3.5} r={1.5} fill="none" /></g>);
+        break;
+      }
+      case 'wheel':
+        front.push(<g key={k} fill="var(--color-surface-2)" stroke={metal} strokeWidth={1.6}><circle cx={s.handN[0]} cy={FLOOR - 3.5} r={5} /><circle cx={s.handN[0]} cy={FLOOR - 3.5} r={1} /></g>);
+        break;
+      case 'wall': {
+        const w = WALL[clip] ?? 90;
+        back.push(w === 'back'
+          ? <rect key={k} x={14} y={4} width={72} height={clip === 'wallSplit' ? 56 : FLOOR - 2} rx={1.5} fill="var(--color-surface-2)" stroke={ink} strokeWidth={1.5} />
+          : <line key={k} x1={w} y1={6} x2={w} y2={FLOOR + 1} stroke={ink} strokeWidth={3.5} strokeLinecap="round" />);
+        break;
+      }
+      case 'towel':
+        front.push(<path key={k} d={`M${s.handN[0]} ${s.handN[1] - 3} L ${s.handN[0]} ${s.handN[1]} L ${s.footN[0] + 2} ${s.footN[1]}`} stroke={metal} strokeWidth={2} strokeLinecap="round" fill="none" />);
+        break;
+      case 'highCable':
+      case 'highBand': {
+        const postX = HIGH_POST[clip] ?? 92;
+        back.push(<g key={k} stroke={ink} strokeWidth={2.4} strokeLinecap="round"><line x1={postX} y1={6} x2={postX} y2={FLOOR} /><line x1={postX - 4} y1={FLOOR} x2={postX + 4} y2={FLOOR} /></g>);
+        front.push(<line key={`${k}-line`} x1={postX} y1={9} x2={s.handN[0]} y2={s.handN[1]} {...(k === 'highBand' ? { stroke: 'var(--color-done)', strokeWidth: 1.4 } : { stroke: metal, strokeWidth: 1, strokeDasharray: '2 1.5' })} />);
+        break;
+      }
+      case 'ankleBand':
+        front.push(<g key={k} strokeLinecap="round"><line x1={6} y1={FLOOR - 14} x2={6} y2={FLOOR} stroke={ink} strokeWidth={2.4} /><line x1={6} y1={FLOOR - 6} x2={s.footN[0]} y2={s.footN[1]} stroke="var(--color-done)" strokeWidth={1.4} /></g>);
         break;
       case 'none':
         break;

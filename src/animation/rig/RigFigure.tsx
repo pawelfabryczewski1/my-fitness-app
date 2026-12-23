@@ -51,7 +51,7 @@ export function RigFigure({ rig, label, playing, speed = 1, periodSec, showMotio
 
   return (
     <svg viewBox="0 0 100 100" className={className} role="img" aria-label={`${label} demonstration`}>
-      <line x1="4" y1="94" x2="96" y2="94" stroke="var(--color-floor)" strokeWidth="1.5" strokeLinecap="round" />
+      <Ground mat={clip.mat} />
       {props.back}
       {ghost && <Figure s={ghost} w={w} accent={clip.accent} ghost />}
       <Figure s={s} w={w} accent={clip.accent} />
@@ -70,7 +70,7 @@ export function RigStill({ rig, step, label, arrows = true, className = '' }: { 
   const props = renderProps(rig.props ?? [], s, clip.view, rig.clip);
   return (
     <svg viewBox="0 0 100 100" className={className} role="img" aria-label={label}>
-      <line x1="4" y1="94" x2="96" y2="94" stroke="var(--color-floor)" strokeWidth="1.5" strokeLinecap="round" />
+      <Ground mat={clip.mat} />
       {props.back}
       {ghost && <Figure s={ghost} w={4.2} accent={clip.accent} ghost />}
       <Figure s={s} w={4.2} accent={clip.accent} />
@@ -78,6 +78,13 @@ export function RigStill({ rig, step, label, arrows = true, className = '' }: { 
       {ghost && <MotionArrow from={ghost} to={s} />}
     </svg>
   );
+}
+
+/** The floor line, or a mat for clips seen from above. */
+function Ground({ mat = false }: { mat?: boolean }) {
+  return mat
+    ? <rect x="10" y="4" width="80" height="92" rx="5" fill="var(--color-surface-2)" stroke="var(--color-floor)" strokeWidth="1.5" />
+    : <line x1="4" y1="94" x2="96" y2="94" stroke="var(--color-floor)" strokeWidth="1.5" strokeLinecap="round" />;
 }
 
 function Figure({ s, w, accent, ghost = false }: { s: Skeleton; w: number; accent?: Clip['accent']; ghost?: boolean }) {
@@ -88,6 +95,7 @@ function Figure({ s, w, accent, ghost = false }: { s: Skeleton; w: number; accen
     <g strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={ghost ? 0.28 : 1}>
       {seg(s.shoulderF, s.elbowF, 'uaF', col('arms'), far)}
       {seg(s.elbowF, s.handF, 'faF', col('arms'), far)}
+      {s.palmF && seg(s.handF, s.palmF, 'paF', col('arms'), far)}
       {seg(s.hipF, s.kneeF, 'thF', col('legs'), far)}
       {seg(s.kneeF, s.footF, 'shF', col('legs'), far)}
       {seg(s.footF, s.toeF, 'toF', col('legs'), far)}
@@ -100,15 +108,17 @@ function Figure({ s, w, accent, ghost = false }: { s: Skeleton; w: number; accen
       {seg(s.footN, s.toeN, 'toN', col('legs'))}
       {seg(s.shoulderN, s.elbowN, 'uaN', col('arms'))}
       {seg(s.elbowN, s.handN, 'faN', col('arms'))}
+      {s.palmN && seg(s.handN, s.palmN, 'paN', col('arms'))}
     </g>
   );
 }
 
-const MOVERS: (keyof Skeleton)[] = ['handN', 'handF', 'footN', 'footF', 'kneeN', 'kneeF', 'head', 'pelvis'];
+type Joint = Exclude<keyof Skeleton, 'palmN' | 'palmF' | 'grip'>;
+const MOVERS: Joint[] = ['handN', 'handF', 'footN', 'footF', 'kneeN', 'kneeF', 'head', 'pelvis'];
 
 /** Arrow on the joint that moves the most between the start and key pose. */
 function MotionArrow({ from, to }: { from: Skeleton; to: Skeleton }) {
-  let best: keyof Skeleton = 'handN';
+  let best: Joint = 'handN';
   let d = 0;
   for (const j of MOVERS) {
     const dj = Math.hypot(to[j][0] - from[j][0], to[j][1] - from[j][1]);
