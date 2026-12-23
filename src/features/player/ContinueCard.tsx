@@ -1,18 +1,16 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { isFinished } from '../../domain/clock/playerClock';
 import { t } from '../../i18n/en';
 import { ConfirmDialog } from '../../ui/Sheet';
 import type { CalendarData } from '../calendar/calendarUI';
-import { canResume, clearSaved, readSaved } from './savedWorkout';
+import { useUnsaved } from './useUnsaved';
 
 /** The workout that was not saved yet, if there is one: continue it, or open its summary when it was finished. */
 export function ContinueCard({ data }: { data: CalendarData }) {
-  const [saved, setSaved] = useState(readSaved);
+  const { unsaved, drop } = useUnsaved(data);
   const [confirm, setConfirm] = useState(false);
-  const c = saved ? data.circuits.get(saved.circuitId) : undefined;
-  if (!c || !canResume(saved, c, Date.now())) return null;
-  const finished = isFinished(saved.state);
+  if (!unsaved) return null;
+  const { c, finished, to } = unsaved;
   return (
     <section className="rounded-3xl border-2 border-accent bg-surface p-4">
       <div className="flex items-start gap-2">
@@ -21,9 +19,13 @@ export function ContinueCard({ data }: { data: CalendarData }) {
       </div>
       <p className="truncate text-xl font-bold">{c.name}</p>
       <p className="text-[15px] text-muted">{finished ? t.today.finishedHint : t.today.continueHint}</p>
-      <Link to={`/circuits/${c.id}/play${saved.query ? `?${saved.query}` : ''}`} className="mt-3 flex min-h-14 items-center justify-center rounded-2xl bg-accent text-lg font-bold text-on-accent">{finished ? t.today.finishedOpen : `▶ ${t.today.continue}`}</Link>
-      {confirm && <ConfirmDialog title={t.finish.discardConfirm} body={t.today.dropBody} confirmLabel={t.finish.discard}
-        onCancel={() => setConfirm(false)} onConfirm={() => { clearSaved(); setSaved(null); setConfirm(false); }} />}
+      <Link to={to} className="mt-3 flex min-h-14 items-center justify-center rounded-2xl bg-accent text-lg font-bold text-on-accent">{finished ? t.today.finishedOpen : `▶ ${t.today.continue}`}</Link>
+      {confirm && <DropDialog onClose={() => setConfirm(false)} onDrop={drop} />}
     </section>
   );
 }
+
+/** Asks before the unsaved workout is thrown away. */
+export const DropDialog = ({ onClose, onDrop }: { onClose: () => void; onDrop: () => void }) => (
+  <ConfirmDialog title={t.finish.discardConfirm} body={t.today.dropBody} confirmLabel={t.finish.discard} onCancel={onClose} onConfirm={() => { onDrop(); onClose(); }} />
+);

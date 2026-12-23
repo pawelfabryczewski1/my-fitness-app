@@ -355,6 +355,8 @@ export interface Settings {
   journeyUpdatesDone?: string[];
   /** The Workouts page: which version, and your changes to its picture cards. Missing = classic. */
   workoutsPage?: WorkoutsPageSettings;
+  /** Look of the Today page. Missing = standard. */
+  todayStyle?: TodayStyle;
   /** Training balance: goals, target mix and suggestions put aside. Missing = follows the coach profile. */
   balance?: BalanceSettings;
   /** Colour theme id (src/theme/themes.ts). Missing = Midnight. */
@@ -370,6 +372,9 @@ export interface Settings {
   /** AI coach profile (goals, availability, safety screen). Missing = not set up yet. */
   coach?: CoachProfile;
 }
+
+/** How the Today page looks. 'standard' is the original page. */
+export type TodayStyle = 'standard' | 'cover' | 'poster' | 'heartbeat' | 'deck';
 
 export interface CardCover { assetId?: ID; exerciseId?: ID; crop?: Crop }
 

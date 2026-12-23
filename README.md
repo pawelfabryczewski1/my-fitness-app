@@ -71,6 +71,10 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
 - On a phone, admin mode → Open exercise media library adds, replaces and removes media on that device only. Code: `src/features/media/`, logic in `src/domain/media/exerciseMedia.ts`.
 - Manual test checklist: `docs/TEST-exercise-media.md`.
 
+## Today page styles
+- Settings → Today page: Standard (follows the colour theme), Studio cover, Colour poster, Heartbeat or Card deck. Code: `src/features/today/styles/`; `view.ts` works out what is shown, the four pages only draw it. Rules in `src/domain/today/today.ts`.
+- Manual test checklist: `docs/TEST-today-styles.md`.
+
 ## Training calendar
 - Progress → Calendar (Month / Week / Agenda), today's training on the Today screen, scheduling with repeats, journey planning. Logic in `src/domain/calendar/` (time zones, RRULE, scheduling, .ics), screens in `src/features/calendar/`.
 - Phone calendar subscription feed and push reminders run on Supabase (`supabase/`): setup in [docs/SETUP-calendar-sync.md](docs/SETUP-calendar-sync.md). Without it, .ics export still works.

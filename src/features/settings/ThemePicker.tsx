@@ -1,13 +1,12 @@
 import type { CSSProperties } from 'react';
 import { settingsRepo } from '../../data/repositories';
 import { applyTheme } from '../../theme/applyTheme';
-import { THEMES, cssVarName, type Theme } from '../../theme/themes';
+import { THEMES, tokenVars, type Theme } from '../../theme/themes';
 import { minContrast } from '../../theme/contrast';
 import { t } from '../../i18n/en';
 
 /** Scopes a theme's CSS variables to one element, so the preview uses the same classes as the real screens. */
-const scoped = (theme: Theme): CSSProperties =>
-  Object.fromEntries(Object.entries(theme.tokens).map(([k, v]) => [cssVarName(k), v])) as CSSProperties;
+const scoped = (theme: Theme): CSSProperties => tokenVars(theme.tokens);
 
 function MiniRing() {
   const r = 15, c = 2 * Math.PI * r;
