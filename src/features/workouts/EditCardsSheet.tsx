@@ -3,13 +3,14 @@ import { db } from '../../data/db';
 import { useExerciseMap } from '../../data/hooks';
 import { settingsRepo } from '../../data/repositories';
 import { isShown, moveCollection, type Collection } from '../../domain/discovery/collections';
-import type { Circuit, WorkoutsPageSettings } from '../../domain/types';
+import type { CardCover, Circuit, WorkoutsPageSettings } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { useToast } from '../../state/toastStore';
 import { Sheet } from '../../ui/Sheet';
 import { newMediaAsset } from '../../domain/exercise/custom';
 import { processIllustration } from '../media/processMediaFile';
 import { CollectionPicture, illustrationOf, nameOf } from './PictureCard';
+import { RealisticCoverSheet } from './RealisticCover';
 import { coverChoices, coverFallback } from './covers';
 
 const td = t.discover;
@@ -73,7 +74,8 @@ function PictureSheet({ item: { c, workouts }, s, set, onClose }: { item: Item; 
   const exMap = useExerciseMap();
   const toast = useToast((x) => x.show);
   const own = s?.covers?.[c.key];
-  const choose = (cover?: { assetId?: string; exerciseId?: string }) => {
+  const [realistic, setRealistic] = useState(false);
+  const choose = (cover?: CardCover) => {
     const covers = { ...s?.covers };
     if (cover) covers[c.key] = cover; else delete covers[c.key];
     set({ covers });
@@ -86,18 +88,20 @@ function PictureSheet({ item: { c, workouts }, s, set, onClose }: { item: Item; 
       choose({ assetId: asset.id });
     } catch { toast(td.photoFailed, { tone: 'error' }); }
   };
+  if (realistic) return <RealisticCoverSheet name={nameOf(c)} detail={t.workouts.count(workouts.length)} current={own} onChoose={(x) => { choose(x); setRealistic(false); }} onClose={() => setRealistic(false)} />;
   return (
     <Sheet title={td.pictureTitle(nameOf(c))} onClose={onClose}>
       <div className="relative mb-3 h-40 overflow-hidden rounded-3xl"><CollectionPicture c={c} s={s} fallback={coverFallback(workouts)} /></div>
       <p className="mb-3 text-muted">{td.pictureHint}</p>
       <div className="mb-3 flex flex-wrap gap-2">
         <label className="flex min-h-12 cursor-pointer items-center rounded-xl bg-accent px-4 font-bold text-on-accent has-focus-visible:outline-2">{td.photo}<input type="file" accept="image/*" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void photo(f); }} /></label>
+        <button onClick={() => setRealistic(true)} className="min-h-12 rounded-xl bg-surface-2 px-4 font-semibold">{td.realistic}</button>
         {own && <button onClick={() => choose()} className="min-h-12 rounded-xl bg-surface-2 px-4 font-semibold">{td.original}</button>}
       </div>
       <ul className="grid grid-cols-2 gap-2 pb-4 sm:grid-cols-3">
         {coverChoices(workouts).slice(0, 12).map((id) => (
           <li key={id}>
-            <button onClick={() => choose({ exerciseId: id })} aria-pressed={own?.exerciseId === id} className={`w-full overflow-hidden rounded-xl border-2 text-left ${own?.exerciseId === id ? 'border-accent' : 'border-line'}`}>
+            <button onClick={() => choose({ exerciseId: id })} aria-pressed={!own?.crop && own?.exerciseId === id} className={`w-full overflow-hidden rounded-xl border-2 text-left ${!own?.crop && own?.exerciseId === id ? 'border-accent' : 'border-line'}`}>
               <img src={illustrationOf(id)} alt="" loading="lazy" className="aspect-video w-full bg-white object-contain" />
               <span className="line-clamp-1 px-2 py-1.5 text-sm font-medium">{exMap?.get(id)?.name}</span>
             </button>

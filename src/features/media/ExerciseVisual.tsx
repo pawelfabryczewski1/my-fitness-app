@@ -90,7 +90,7 @@ function RealisticThumb({ exercise, className }: Required<Pick<Props, 'exercise'
 }
 
 /** URL for a shipped file, or an object URL for an upload on this device (revoked on unmount). */
-function useSourceUrl(src: MediaSourceRef): string | undefined | null {
+export function useSourceUrl(src: MediaSourceRef): string | undefined | null {
   const assetId = src.kind === 'asset' ? src.assetId : undefined;
   const asset = useLiveQuery(async () => (assetId ? ((await db.media.get(assetId)) ?? null) : undefined), [assetId]);
   const [url, setUrl] = useState<string>();
