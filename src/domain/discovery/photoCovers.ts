@@ -25,6 +25,8 @@ export const PHOTO_COVERS: Record<string, PhotoCover> = {
   hips: { exerciseId: 'ex_90-90-hip-switch', hash: '29a5def81b52', crop: { x: 0, y: 0.1, w: 0.34, h: 0.85 } },
   upperBody: { exerciseId: 'ex_single-arm-dumbbell-row', hash: 'ffebd75b57c2', crop: { x: 0.21, y: 0.497, w: 0.52, h: 0.503 } },
   speed: { exerciseId: 'ex_ali-shuffle', hash: 'c7bded15e512', crop: { x: 0.02, y: 0, w: 0.51, h: 1 } },
+  // Stands in until there is a picture of a balance exercise.
+  balance: { exerciseId: 'ex_ankle-circles', hash: '9dbdaee0ad39', crop: { x: 0.33, y: 0, w: 0.34, h: 1 } },
 };
 
 /** How far you can zoom in: the longer side of the frame is at least this part of the picture. */

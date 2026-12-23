@@ -17,7 +17,7 @@ describe('standard realistic covers', () => {
       // A replaced picture needs a new crop: look at it, then change crop and hash together.
       expect(shippedFingerprint(REALISTIC_EXERCISE_MEDIA[p.exerciseId]?.illustration?.file), key).toBe(p.hash);
     }
-    expect([...cards].filter((k) => !PHOTO_COVERS[k])).toEqual(['balance']);
+    expect([...cards].filter((k) => !PHOTO_COVERS[k])).toEqual([]);
   });
 });
 
