@@ -119,7 +119,10 @@ describe('shipped media', () => {
       for (const f of [m.video?.file, m.illustration?.file].filter(Boolean) as string[]) {
         expect(existsSync(new URL(`../public/exercise-media/${f}`, import.meta.url)), f).toBe(true);
       }
-      if (m.video) expect(m.video.ms).toBeLessThanOrEqual(10_000);
+      if (m.video) {
+        expect(m.video.ms, `${id} looks cut off`).toBeGreaterThanOrEqual(3_000);
+        expect(m.video.ms).toBeLessThanOrEqual(10_000);
+      }
     }
   });
 });
