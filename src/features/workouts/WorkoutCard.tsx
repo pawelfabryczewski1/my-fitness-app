@@ -83,7 +83,7 @@ export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', s
         </span>
       )}
       {category && <span className={grid ? 'min-w-0 truncate' : 'shrink-0'}>{mine.length > 0 && <span aria-hidden>· </span>}{category}</span>}
-      {!grid && tags.length > 0 && <span className="max-w-[40%] min-w-0 shrink-0 truncate">{tags.map((tag) => `#${tag}`).join(' ')}</span>}
+      {!grid && tags.length > 0 && <span className={`min-w-0 truncate ${mine.length > 0 ? 'max-w-[40%] shrink-0' : ''}`}>{tags.map((tag) => `#${tag}`).join(' ')}</span>}
     </span>
   );
 
