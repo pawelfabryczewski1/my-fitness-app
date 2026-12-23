@@ -1,7 +1,7 @@
 import { currentExplainer } from './explainers';
 import { ulid } from 'ulid';
 import { db } from './db';
-import type { AssetLicense, Category, CategoryGroup, Circuit, Equipment, Exercise, Folder, MuscleKey, Settings, WorkoutSession } from '../domain/types';
+import type { AssetLicense, Category, CategoryGroup, Circuit, Equipment, Exercise, Folder, MuscleKey, ScheduledWorkout, Settings, WorkoutSession } from '../domain/types';
 import { categoryKey } from '../domain/categories';
 import { duplicateExercise, newMediaAsset, uploadedAssetId, withUpload, withoutUploads } from '../domain/exercise/custom';
 import { duplicateCircuit } from '../domain/circuit/factory';
@@ -135,9 +135,28 @@ export const categoriesRepo = {
 
 // ---------- circuits ----------
 
+const UNSAVED = 'unsaved-workout';
+
 export const circuitsRepo = {
   async save(c: Circuit) {
     await db.circuits.put({ ...c, updatedAt: Date.now() });
+  },
+  /** Save while the app is closing. The database may be cut off halfway, so a copy waits until it is really in. */
+  async saveOnLeave(c: Circuit) {
+    try { localStorage.setItem(UNSAVED, JSON.stringify({ ...c, updatedAt: Date.now() })); } catch { /* storage full: the normal save still runs */ }
+    await circuitsRepo.save(c);
+    localStorage.removeItem(UNSAVED);
+  },
+  /** At start: the last change of a workout that didn't make it into the database. */
+  async recoverUnsaved() {
+    const raw = localStorage.getItem(UNSAVED);
+    if (!raw) return;
+    localStorage.removeItem(UNSAVED);
+    try {
+      const c = JSON.parse(raw) as Circuit;
+      const has = await db.circuits.get(c.id);
+      if (has && !has.deletedAt && has.updatedAt < c.updatedAt) await db.circuits.put(c);
+    } catch { /* not readable: nothing to bring back */ }
   },
   async duplicate(id: string): Promise<Circuit | undefined> {
     const c = await db.circuits.get(id);
@@ -146,12 +165,20 @@ export const circuitsRepo = {
     await db.circuits.add(copy);
     return copy;
   },
-  async remove(id: string) {
-    await db.circuits.update(id, { deletedAt: Date.now(), updatedAt: Date.now() });
+  /** Soft delete. What is still planned with it leaves the calendar too; history stays. */
+  async remove(id: string, now = Date.now()) {
+    await db.transaction('rw', db.circuits, db.schedule, async () => {
+      await db.circuits.update(id, { deletedAt: now, updatedAt: now });
+      await scheduleRepo.removeOpen((e) => e.workoutId === id, now);
+    });
   },
-  /** Takes a delete back. */
+  /** Takes a delete back, with its calendar entries. */
   async restore(id: string) {
-    await db.circuits.update(id, { deletedAt: undefined, updatedAt: Date.now() });
+    await db.transaction('rw', db.circuits, db.schedule, async () => {
+      const at = (await db.circuits.get(id))?.deletedAt;
+      await db.circuits.update(id, { deletedAt: undefined, updatedAt: Date.now() });
+      if (at) await scheduleRepo.restoreOpen((e) => e.workoutId === id, at);
+    });
   },
   async toggleFavorite(id: string) {
     const c = await db.circuits.get(id);
@@ -159,17 +186,28 @@ export const circuitsRepo = {
   },
 };
 
+const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+const folderNamed = async (name: string) => (await db.folders.toArray()).find((f) => !f.deletedAt && sameName(f.name, name));
+
 export const foldersRepo = {
+  /** A name you already have gives that folder back, so there are never two that look the same. */
   async add(name: string): Promise<Folder | undefined> {
     const clean = name.trim();
     if (!clean) return;
+    const has = await folderNamed(clean);
+    if (has) return has;
     const now = Date.now();
     const f: Folder = { id: ulid(), name: clean, sortOrder: await db.folders.count(), createdAt: now, updatedAt: now };
     await db.folders.add(f);
     return f;
   },
-  async rename(id: string, name: string) {
-    if (name.trim()) await db.folders.update(id, { name: name.trim(), updatedAt: Date.now() });
+  /** False when another folder already has that name. */
+  async rename(id: string, name: string): Promise<boolean> {
+    if (!name.trim()) return false;
+    const has = await folderNamed(name);
+    if (has && has.id !== id) return false;
+    await db.folders.update(id, { name: name.trim(), updatedAt: Date.now() });
+    return true;
   },
   /** Removes the folder; its circuits move back to "All". */
   async remove(id: string) {
@@ -226,8 +264,21 @@ export const journeysRepo = {
     await db.journeys.add(copy);
     return copy;
   },
-  /** Soft delete. Workouts and session history stay. */
-  async remove(id: string) { await touch(id, { deletedAt: Date.now() }); },
+  /** Soft delete. Workouts and session history stay; what was still planned for it leaves the calendar. */
+  async remove(id: string, now = Date.now()) {
+    await db.transaction('rw', db.journeys, db.schedule, async () => {
+      await touch(id, { deletedAt: now });
+      await scheduleRepo.removeOpen((e) => e.journeyId === id, now);
+    });
+  },
+  /** Takes a delete back, with its calendar entries. */
+  async restore(id: string) {
+    await db.transaction('rw', db.journeys, db.schedule, async () => {
+      const at = (await db.journeys.get(id))?.deletedAt;
+      await touch(id, { deletedAt: undefined });
+      if (at) await scheduleRepo.restoreOpen((e) => e.journeyId === id, at);
+    });
+  },
   /** Resuming a journey with no sessions yet restarts its dates from today, keeping its length. */
   async setStatus(id: string, status: JourneyStatus, now = Date.now()) {
     const j = await db.journeys.get(id);
@@ -243,12 +294,16 @@ export const journeysRepo = {
     if (!j) return;
     await touch(id, { workoutIds: [...j.workoutIds, ...circuitIds.filter((c) => !j.workoutIds.includes(c))] });
   },
-  async removeWorkout(id: string, circuitId: string) {
+  /** Also takes this journey's open entries of the workout off the calendar. Returns how to take it back. */
+  async removeWorkout(id: string, circuitId: string, now = Date.now()): Promise<(() => Promise<void>) | undefined> {
     const j = await db.journeys.get(id);
     if (!j) return;
     const perWeek = { ...j.perWeek };
     delete perWeek[circuitId];
     await touch(id, { workoutIds: j.workoutIds.filter((c) => c !== circuitId), perWeek, optionalIds: j.optionalIds?.filter((c) => c !== circuitId), skips: j.skips?.filter((x) => x.workoutId !== circuitId) });
+    const mine = (e: ScheduledWorkout) => e.journeyId === id && e.workoutId === circuitId;
+    await scheduleRepo.removeOpen(mine, now);
+    return async () => { await journeysRepo.save(j); await scheduleRepo.restoreOpen(mine, now); };
   },
   async reorder(id: string, workoutIds: string[]) { await touch(id, { workoutIds }); },
   async setPerWeek(id: string, circuitId: string, n: number) {

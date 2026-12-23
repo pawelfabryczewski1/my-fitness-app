@@ -65,10 +65,10 @@ export function TodayCard({ data, from, foldId }: { data: CalendarData; from: Or
             </span>
             {nextCircuit && <EquipmentRow keys={summarizeCircuit(nextCircuit, (id) => data.exMap.get(id)).equipmentKeys} eqByKey={eqByKey} />}
           </button>
-          <div className="mt-3 flex gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             <Link to={`/circuits/${next.workoutId}/play?schedule=${next.id}${next.journeyId && data.journeys.has(next.journeyId) ? `&journey=${next.journeyId}` : ''}&from=${from}`}
-              aria-label={`${t.calendar.startWorkout}: ${nextName}`} className="flex min-h-14 flex-1 items-center justify-center rounded-2xl bg-done px-2 text-lg font-bold text-on-done">▶ {t.calendar.startWorkout}</Link>
-            <button onClick={() => openSchedule({ edit: next })} className="min-h-14 rounded-2xl bg-surface-2 px-4 font-semibold">{t.calendar.reschedule}</button>
+              aria-label={`${t.calendar.startWorkout}: ${nextName}`} className="flex min-h-14 flex-1 items-center justify-center rounded-2xl bg-done px-3 text-lg whitespace-nowrap font-bold text-on-done">▶ {t.calendar.startWorkout}</Link>
+            <button onClick={() => openSchedule({ edit: next })} className="min-h-14 rounded-2xl bg-surface-2 px-4 font-semibold max-[359px]:flex-1">{t.calendar.reschedule}</button>
           </div>
         </div>
       )}

@@ -77,6 +77,23 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-widt
 /* Containers that take the focus only so that reading starts there. */
 [tabindex="-1"]:focus-visible { outline: none; }
 /* Less motion: nothing slides, fades or scrolls by itself. Moving exercise pictures have their own switch. */
+/* One checkbox everywhere, in the theme's colours. */
+input[type="checkbox"] {
+  appearance: none; flex-shrink: 0; width: 1.625rem; height: 1.625rem; cursor: pointer;
+  display: inline-grid; place-content: center;
+  border: 2px solid var(--color-muted); border-radius: .5rem; background: var(--color-bg);
+}
+input[type="checkbox"]::before {
+  content: ''; width: .95rem; height: .95rem; background: var(--color-on-accent); transform: scale(0);
+  clip-path: polygon(14% 48%, 4% 60%, 40% 92%, 98% 20%, 86% 9%, 39% 68%);
+}
+input[type="checkbox"]:checked { background: var(--color-accent); border-color: var(--color-accent); }
+input[type="checkbox"]:checked::before { transform: none; }
+input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
+@media (forced-colors: active) { input[type="checkbox"] { appearance: auto; } }
+/* Words that only matter when something takes a moment. */
+.loading-in { animation: loading-in .2s .15s both; }
+@keyframes loading-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }

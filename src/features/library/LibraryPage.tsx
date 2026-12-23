@@ -13,6 +13,7 @@ import { ExerciseRow, SelectableExerciseRow } from './ExerciseRow';
 import { AddToWorkoutSheet } from '../workouts/AddToWorkoutSheet';
 import { appendExercises } from '../../domain/circuit/factory';
 import { FilterSheet } from './FilterSheet';
+import { Loading } from '../../ui/Loading';
 
 export function LibraryPage() {
   const exercises = useExercises();
@@ -42,7 +43,7 @@ export function LibraryPage() {
   const count = activeFilterCount(filters);
   const showRecent = !selectMode && !query && count === 0 && recent.length > 0;
 
-  if (!exercises || !equipment || !categories) return <div className="p-6 text-muted">Loading…</div>;
+  if (!exercises || !equipment || !categories) return <Loading />;
 
   const activeChips = [
     ...filters.regions.map((k) => ({ k, label: categoryByKey.get(k)?.label ?? k, off: () => toggle('regions', k) })),
@@ -62,8 +63,8 @@ export function LibraryPage() {
               <button onClick={exitSelect} className="flex min-h-11 items-center rounded-xl bg-surface-2 px-4 font-semibold text-accent">{t.multi.cancel}</button>
             ) : (
               <>
-                <button onClick={() => setSelectMode(true)} className="flex min-h-11 items-center rounded-xl bg-surface-2 px-4 font-semibold text-accent">☑ {t.multi.select}</button>
-                <Link to="/library/new" className="flex min-h-11 items-center rounded-xl bg-surface-2 px-4 font-semibold text-accent">+ {t.library.newExercise}</Link>
+                <button onClick={() => setSelectMode(true)} className="flex min-h-11 items-center rounded-xl bg-surface-2 px-4 font-semibold whitespace-nowrap text-accent max-[359px]:px-3">☑ {t.multi.select}</button>
+                <Link to="/library/new" className="flex min-h-11 items-center rounded-xl bg-surface-2 px-4 font-semibold whitespace-nowrap text-accent max-[359px]:px-3">+ {t.library.newExercise}</Link>
               </>
             )}
           </div>

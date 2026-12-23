@@ -15,6 +15,7 @@ import { getLaunchPrefs, launchHandle, trackActivity } from './app/launch/prefs'
 import { unlockSpeech } from './cues/speech';
 import { setMuscleLabels } from './ui/labels';
 import { preloadExplainers } from './data/explainers';
+import { circuitsRepo } from './data/repositories';
 import { startAutoSync } from './data/calendarSync';
 import { startAccess } from './access/session';
 
@@ -25,6 +26,7 @@ trackActivity();
 async function start() {
   await ensureSeeded(db);
   await ensurePresetCircuits(db).catch((e) => console.error('ready-made circuits', e));
+  await circuitsRepo.recoverUnsaved().catch(() => undefined);
   let splashCueTried = false;
   liveQuery(() => db.settings.get('settings')).subscribe((st) => {
     setCueAudioMode(st?.cueAudioMode ?? 'mix');

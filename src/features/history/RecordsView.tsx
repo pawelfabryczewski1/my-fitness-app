@@ -5,6 +5,7 @@ import { useExerciseMap } from '../../data/hooks';
 import { exerciseHistories, formatBest, formatGain, type ExerciseHistory, type RecordKind } from '../../domain/history/records';
 import type { WorkoutSession } from '../../domain/types';
 import { t } from '../../i18n/en';
+import { Loading } from '../../ui/Loading';
 
 const KINDS: RecordKind[] = ['weight', 'reps', 'time'];
 const FIRST = 8;
@@ -15,7 +16,7 @@ export function RecordsView({ sessions }: { sessions: WorkoutSession[] }) {
   const exercises = useExerciseMap();
   const [open, setOpen] = useState<RecordKind[]>([]);
   const all = useMemo(() => [...exerciseHistories(sessions).values()].sort((a, b) => b.record.at - a.record.at), [sessions]);
-  if (!exercises) return <p className="p-4 text-muted">…</p>;
+  if (!exercises) return <Loading className="p-4" />;
   // Exercises you deleted keep their sets in history, but have no page to open.
   const shown = all.flatMap((h) => { const ex = exercises.get(h.exerciseId); return ex && !ex.deletedAt ? [{ h, name: ex.name }] : []; });
   if (!shown.length) return <EmptyState icon="progress" title={t.ui.empty.records} text={t.ui.empty.recordsText} actions={[{ label: t.ui.empty.findWorkout, to: '/workouts' }]} />;

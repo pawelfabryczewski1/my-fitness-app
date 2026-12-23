@@ -47,12 +47,14 @@ export async function buildUpload(now = Date.now()): Promise<UploadBody> {
   const today = dateIn(now, cal.timeZone);
   const from = plusDays(today, -PAST_DAYS);
   const to = plusDays(today, FUTURE_DAYS);
-  const entries = (await db.schedule.where('date').between(from, to, true, true).toArray()).filter((e) => !e.deletedAt);
   const lookups: Lookups = {
     circuits: new Map((await db.circuits.toArray()).map((c) => [c.id, c])),
     journeys: new Map((await loadJourneys()).map((j) => [j.id, j])),
     exMap: new Map((await db.exercises.toArray()).map((x) => [x.id, x])),
   };
+  // Nobody should be reminded of a workout that was deleted (older versions left its entries on the calendar).
+  const entries = (await db.schedule.where('date').between(from, to, true, true).toArray())
+    .filter((e) => !e.deletedAt && (e.status !== 'planned' || (lookups.circuits.has(e.workoutId) && !lookups.circuits.get(e.workoutId)!.deletedAt)));
   const ics = buildIcs(icsEvents(entries, lookups, cal.feedPrivacy), { name: t.calendar.icsName, refreshHours: 1 });
   const jobs: UploadBody['jobs'] = [];
   if (settings?.calendarSync?.push) {

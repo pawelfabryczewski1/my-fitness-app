@@ -12,6 +12,7 @@ import { Chip } from '../../ui/Chip';
 import { toast } from '../../state/toastStore';
 import { t } from '../../i18n/en';
 import { syncFromLegacy } from '../../domain/explainer/explainer';
+import { Loading } from '../../ui/Loading';
 
 const LICENSES: AssetLicense['type'][] = ['own-upload', 'CC0', 'CC-BY', 'CC-BY-SA', 'other'];
 
@@ -67,7 +68,7 @@ export function ExerciseEditorPage() {
     [all],
   );
 
-  if (!ex) return <div className="p-6 text-muted">…</div>;
+  if (!ex) return <Loading />;
   const set = (patch: Partial<Exercise>) => setEx({ ...ex, ...patch });
   const regions = (categories ?? []).filter((c) => c.group === 'bodyRegion');
   const types = (categories ?? []).filter((c) => c.group === 'type');

@@ -33,6 +33,8 @@ import { TestsSection } from './TestsSection';
 import { whyText } from './words';
 import { JourneyIcon } from '../JourneyIcon';
 import { journeyTint } from '../tint';
+import { Loading } from '../../../ui/Loading';
+import { EmptyState } from '../../../ui/EmptyState';
 
 const g = t.guided;
 const m_ = g.milestones;
@@ -63,8 +65,8 @@ export function GuidedPreviewPage() {
     const shown = { ...def, path: 'fixed' as const };
     return { ...createJourney({ id: 'preview', defId: def.id }), run: { def: shown, tests: [], circuits: resolveRefs(refsOf(def.challenges), [...data.circuits.values()]) } } as GuidedJourney;
   }, [def, data]);
-  if (!data || !defs) return <div className="p-6 text-muted">Loading…</div>;
-  if (!def || !j || (def.publication !== 'published' && !canEdit)) return <div className="p-6 text-muted">{g.notFound} <Link className="text-accent" to="/journeys">{t.journeys.back}</Link></div>;
+  if (!data || !defs) return <Loading />;
+  if (!def || !j || (def.publication !== 'published' && !canEdit)) return <div className="pt-safe"><EmptyState page icon="target" title={g.notFound} actions={[{ label: t.journeys.back, to: '/journeys' }]} /></div>;
   const mine = [...data.journeys.values()].find((x) => x.defId === def.id && (x.status === 'active' || x.status === 'paused'));
   return <Page j={j} data={data} preview={{ adaptive: def.path === 'adaptive', mine: mine?.id }} />;
 }
@@ -246,7 +248,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
         </Sheet>
       )}
       {sheet === 'delete' && <ConfirmDialog title={`${t.journeys.delete}?`} body={t.journeys.deleteBody} confirmLabel={t.journeys.delete}
-        onCancel={() => setSheet(null)} onConfirm={async () => { await journeysRepo.remove(j.id); toast(t.ui.done.journeyDeleted(j.name)); navigate('/journeys', { replace: true }); }} />}
+        onCancel={() => setSheet(null)} onConfirm={async () => { await journeysRepo.remove(j.id); toast(t.ui.done.journeyDeleted(j.name), { action: { label: t.ui.undo, run: () => journeysRepo.restore(j.id) } }); navigate('/journeys', { replace: true }); }} />}
     </div>
   );
 }

@@ -9,8 +9,9 @@ const places = new Map<string, { top: number; count: number; resetKey: string }>
  * Draws a long list a screenful at a time as you scroll, instead of every row at once.
  * Put `scrollRef` on the scrolling element and `endRef` on an element after the last row.
  * A new `resetKey` (search or filters) starts again from the top; `place` names a list to come back to.
+ * `listTop`: where the list begins on a page with more above it; a new key then goes up no further than that.
  */
-export function useProgressiveList<T>(items: T[], resetKey: string, place?: string) {
+export function useProgressiveList<T>(items: T[], resetKey: string, place?: string, listTop?: () => number) {
   const isBack = useNavigationType() === 'POP';
   const [saved] = useState(() => {
     const p = place && isBack ? places.get(place) : undefined;
@@ -23,13 +24,16 @@ export function useProgressiveList<T>(items: T[], resetKey: string, place?: stri
   const latest = useRef({ count, resetKey });
   latest.current = { count, resetKey };
 
+  const top = useRef(listTop);
+  top.current = listTop;
+
   // Back: same place. New search or filter: top.
   const restored = useRef(false);
   const lastKey = useRef(resetKey);
   useLayoutEffect(() => {
     if (!scroller) return;
     if (!restored.current) { restored.current = true; if (saved) scroller.scrollTop = saved.top; }
-    if (lastKey.current !== resetKey) { lastKey.current = resetKey; scroller.scrollTop = 0; }
+    if (lastKey.current !== resetKey) { lastKey.current = resetKey; scroller.scrollTop = Math.min(scroller.scrollTop, top.current?.() ?? 0); }
   }, [scroller, saved, resetKey]);
 
   useEffect(() => {

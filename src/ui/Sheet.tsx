@@ -24,7 +24,7 @@ export function Sheet({ title, onClose, children, footer }: { title: string; onC
 
 export function SheetButton({ onClick, children, danger }: { onClick: () => void; children: ReactNode; danger?: boolean }) {
   return (
-    <button onClick={onClick} className={`mb-2 flex min-h-14 w-full items-center rounded-2xl bg-surface-2 px-4 text-left text-[17px] font-medium ${danger ? 'text-danger' : ''}`}>
+    <button onClick={onClick} className={`mb-2 flex min-h-14 w-full items-center rounded-2xl bg-surface-2 px-4 py-2 text-left text-[17px] font-medium ${danger ? 'text-danger' : ''}`}>
       {children}
     </button>
   );

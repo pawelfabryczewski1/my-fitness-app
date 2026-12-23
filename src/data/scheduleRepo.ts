@@ -140,6 +140,16 @@ export const scheduleRepo = {
     if (e.journeyId && !s.journeyId) await db.sessions.update(s.id, { journeyId: e.journeyId, updatedAt: now });
     return e;
   },
+  /** Takes the open entries of something that is being deleted off the calendar. Done and skipped ones stay as history. */
+  async removeOpen(match: (e: ScheduledWorkout) => boolean, now = Date.now()) {
+    const rows = await db.schedule.filter((e) => !e.deletedAt && e.status === 'planned' && match(e)).toArray();
+    await db.schedule.bulkPut(rows.map((e) => ({ ...e, deletedAt: now, updatedAt: now })));
+    return rows;
+  },
+  /** Undo of removeOpen: puts back exactly what went at that moment. */
+  async restoreOpen(match: (e: ScheduledWorkout) => boolean, deletedAt: number) {
+    await db.schedule.filter((e) => e.deletedAt === deletedAt && match(e)).modify((e) => { delete e.deletedAt; e.updatedAt = Date.now(); });
+  },
   /** A deleted session gives its entry back as planned. */
   async unlinkSession(sessionId: string) {
     const rows = await db.schedule.where('completedSessionId').equals(sessionId).toArray();

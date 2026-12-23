@@ -15,6 +15,7 @@ import { WorkoutMix } from '../balance/WorkoutMix';
 import { sessionTally } from '../../domain/history/outcome';
 import { ConfirmDialog } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
+import { Loading } from '../../ui/Loading';
 
 
 export function HistoryDetailPage() {
@@ -29,7 +30,7 @@ export function HistoryDetailPage() {
   const [confirm, setConfirm] = useState(false);
   useEffect(() => { if (s) setNotes(s.notes ?? ''); }, [s?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (s === undefined && id) return <div className="p-6 text-muted">…</div>;
+  if (s === undefined && id) return <Loading />;
   if (!s || s.deletedAt) return <EmptyState page icon="clock" title={t.ui.notFound} text={t.ui.notFoundText} actions={[{ label: t.history.back, to: '/history' }]} />;
   const vol = Math.round(volume(s.sets));
   const again = repeatUrl(s, circuit ?? undefined, journey ?? undefined);

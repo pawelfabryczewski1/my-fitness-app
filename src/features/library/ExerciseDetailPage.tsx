@@ -24,6 +24,7 @@ import { ExerciseMuscles } from '../muscles/ExerciseMuscles';
 import { MyProgress } from '../history/MyProgress';
 import { openExplainer } from '../explainer/explainerStore';
 import { useExplainer } from '../../data/explainers';
+import { Loading } from '../../ui/Loading';
 
 const SPEEDS = [0.5, 1, 1.5];
 
@@ -56,7 +57,7 @@ export function ExerciseDetailPage() {
   const back = () => (history.length > 1 ? navigate(-1) : navigate('/library'));
 
   if (ex === undefined && id) {
-    return <div className="p-6 text-muted">…</div>;
+    return <Loading />;
   }
   if (!ex || ex.deletedAt) return <EmptyState page icon="exercises" title={t.detail.notFound} text={t.ui.notFoundText} actions={[{ label: t.ui.empty.allExercises, to: '/library' }]} />;
 

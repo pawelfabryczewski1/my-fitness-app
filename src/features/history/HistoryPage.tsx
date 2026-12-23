@@ -12,14 +12,15 @@ import { useProgressiveList } from '../../ui/useProgressiveList';
 import { fmtDay, useCalendarData } from '../calendar/calendarUI';
 import { HistoryRow } from './HistoryRow';
 import { RecordsView } from './RecordsView';
+import { Loading } from '../../ui/Loading';
 
 const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
 const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 export function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-2xl bg-surface p-3">
-      <div className="text-[13px] leading-tight font-semibold uppercase tracking-wide text-muted">{label}</div>
+    <div className="min-w-0 rounded-2xl bg-surface p-3 max-[359px]:p-2">
+      <div className="text-[13px] leading-tight font-semibold uppercase tracking-wide text-muted max-[359px]:text-xs max-[359px]:normal-case max-[359px]:tracking-normal">{label}</div>
       <div className="mt-1 text-lg font-bold leading-tight">{value}</div>
       {sub && <div className="text-sm text-muted">{sub}</div>}
     </div>
@@ -45,7 +46,7 @@ export function HistoryPage() {
   const list = selectedDay ? byDay.get(selectedDay) ?? [] : sessions;
   const { shown, scrollRef, endRef } = useProgressiveList(list, '', 'history');
 
-  if (!data || !numbers) return <div className="p-6 text-muted">…</div>;
+  if (!data || !numbers) return <Loading />;
   const { week, month, total, streak, perWeek } = numbers;
   const grid = monthGrid(cursor.y, cursor.m);
   const todayKey = data.today;

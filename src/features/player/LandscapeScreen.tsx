@@ -150,7 +150,7 @@ export function LandscapeScreen({ circuit, timeline, state, now, exMap, actions,
               {showLog ? (
                 <div className="flex w-full justify-between rounded-2xl bg-surface p-1" aria-label={`${t.player.logTitle}: ${exMap.get(lastWork!.exerciseId!)?.name}`} role="group">
                   <Stepper tight label={t.builder.reps} value={lastResult!.reps ?? 0} max={200} format={(n) => `${n}×`} onChange={(n) => actions.logLast({ reps: n })} />
-                  <Stepper tight label={t.builder.kg} value={lastResult!.weightKg ?? 0} step={2.5} max={500} format={(n) => `${n}kg`} onChange={(n) => actions.logLast({ weightKg: n })} />
+                  <Stepper tight label={t.builder.kg} value={lastResult!.weightKg ?? 0} step={2.5} max={500} format={(n) => `${n}\u00a0kg`} onChange={(n) => actions.logLast({ weightKg: n })} />
                 </div>
               ) : p.style === 'amrap' && p.kind === 'work' ? (
                 <button onClick={() => actions.amrapRound(1)} className="min-h-12 w-full rounded-2xl bg-accent text-lg font-black text-on-accent">{t.player.amrapAdd} ({state.results[p.index]?.amrapRounds ?? 0})</button>

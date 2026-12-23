@@ -83,7 +83,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
                 </span>
               </div>
               <div className="text-[15px] text-muted">
-                {b.exercises.map((x) => `${exMap.get(x.exerciseId)?.name ?? '?'} ${x.mode === 'time' ? `${x.durationSec}s` : `×${x.reps}`}${x.weightKg ? ` @${x.weightKg}kg` : ''}`).join(' · ')}
+                {b.exercises.map((x) => `${exMap.get(x.exerciseId)?.name ?? '?'} ${x.mode === 'time' ? `${x.durationSec}s` : `×${x.reps}`}${x.weightKg ? ` @ ${x.weightKg}\u00a0kg` : ''}`).join(' · ')}
               </div>
             </li>
           ))}

@@ -1,17 +1,9 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { LibraryPage } from '../features/library/LibraryPage';
 import { ExerciseDetailPage } from '../features/library/ExerciseDetailPage';
-import { ExerciseEditorPage } from '../features/library/ExerciseEditorPage';
-import { SettingsPage } from '../features/settings/SettingsPage';
 import { WorkoutsPage } from '../features/workouts/WorkoutsPage';
-import { BuilderPage } from '../features/builder/BuilderPage';
-import { PlayerPage } from '../features/player/PlayerPage';
 import { HistoryPage } from '../features/history/HistoryPage';
-import { HistoryDetailPage } from '../features/history/HistoryDetailPage';
 import { JourneysPage } from '../features/journeys/JourneysPage';
-import { JourneyDetailPage } from '../features/journeys/JourneyDetailPage';
-import { GuidedPreviewPage } from '../features/journeys/guided/GuidedPage';
-import { JourneyEditorPage } from '../features/journeys/JourneyEditorPage';
 import { lazy, Suspense, useEffect } from 'react';
 import { launchHandle } from './launch/prefs';
 import { t } from '../i18n/en';
@@ -19,10 +11,8 @@ import { UpdateBanner } from './UpdateBanner';
 import { IntroPage } from '../features/intro/IntroPage';
 import { useIntroOpen } from '../features/intro/introState';
 import { ExplainerHost } from '../features/explainer/ExplainerPanel';
-import { ExplainerEditorPage } from '../features/explainer/ExplainerEditorPage';
 import { CalendarPage } from '../features/calendar/CalendarPage';
 import { ScheduleHost } from '../features/calendar/ScheduleSheet';
-import { CoachPage } from '../features/coach/CoachPage';
 import { notePath } from '../state/pageCompare';
 import { AuthGate } from '../features/auth/AuthGate';
 import { usePermissions, useAccess } from '../access/session';
@@ -35,8 +25,26 @@ import { useMirroring } from '../tv/mirroring';
 import { TodayPage } from '../features/today/TodayPage';
 import { MainNav, SectionBar } from './Navigation';
 import { screenTitle, sectionRoot, visiblePillars } from './nav';
-import { WorkoutReadOnly } from '../features/builder/WorkoutReadOnly';
+import { ErrorBoundary } from './ErrorBoundary';
+import { Loading } from '../ui/Loading';
 
+const ExerciseEditorPage = lazy(() => import('../features/library/ExerciseEditorPage').then((m) => ({ default: m.ExerciseEditorPage })));
+const settingsPage = () => import('../features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage }));
+const SettingsPage = lazy(settingsPage);
+const builderPage = () => import('../features/builder/BuilderPage').then((m) => ({ default: m.BuilderPage }));
+const BuilderPage = lazy(builderPage);
+const playerPage = () => import('../features/player/PlayerPage').then((m) => ({ default: m.PlayerPage }));
+const PlayerPage = lazy(playerPage);
+const historyDetailPage = () => import('../features/history/HistoryDetailPage').then((m) => ({ default: m.HistoryDetailPage }));
+const HistoryDetailPage = lazy(historyDetailPage);
+const GuidedPreviewPage = lazy(() => import('../features/journeys/guided/GuidedPage').then((m) => ({ default: m.GuidedPreviewPage })));
+const JourneyEditorPage = lazy(() => import('../features/journeys/JourneyEditorPage').then((m) => ({ default: m.JourneyEditorPage })));
+const ExplainerEditorPage = lazy(() => import('../features/explainer/ExplainerEditorPage').then((m) => ({ default: m.ExplainerEditorPage })));
+const coachPage = () => import('../features/coach/CoachPage').then((m) => ({ default: m.CoachPage }));
+const CoachPage = lazy(coachPage);
+const WorkoutReadOnly = lazy(() => import('../features/builder/WorkoutReadOnly').then((m) => ({ default: m.WorkoutReadOnly })));
+const journeyDetailPage = () => import('../features/journeys/JourneyDetailPage').then((m) => ({ default: m.JourneyDetailPage }));
+const JourneyDetailPage = lazy(journeyDetailPage);
 const AccountPage = lazy(() => import('../features/account/AccountPage').then((m) => ({ default: m.AccountPage })));
 const UsersPage = lazy(() => import('../features/admin/UsersPage').then((m) => ({ default: m.UsersPage })));
 const UserDetailPage = lazy(() => import('../features/admin/UserDetailPage').then((m) => ({ default: m.UserDetailPage })));
@@ -51,6 +59,9 @@ const CollectionPage = lazy(() => import('../features/workouts/CollectionPage').
 const StatsPage = lazy(() => import('../features/stats/StatsPage').then((m) => ({ default: m.StatsPage })));
 const BalancePage = lazy(() => import('../features/balance/BalancePage').then((m) => ({ default: m.BalancePage })));
 const MusclesPage = lazy(() => import('../features/muscles/MusclesPage').then((m) => ({ default: m.MusclesPage })));
+/** The screens most people open next, fetched once the first one is up, so they open without a wait. */
+const NEXT = [playerPage, builderPage, journeyDetailPage, coachPage, settingsPage, historyDetailPage];
+
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
 export function App() {
@@ -73,6 +84,10 @@ function AppShell() {
   useEffect(() => { document.title = `${screenTitle(path)} · LevelApp`; }, [path]);
   // First screen is on the page: the splash may hand over now.
   useEffect(() => { launchHandle()?.ready(); }, []);
+  useEffect(() => {
+    const timer = window.setTimeout(() => { for (const load of NEXT) load().catch(() => undefined); }, 1500);
+    return () => window.clearTimeout(timer);
+  }, []);
   const allowed = routeAllowed(path, can);
   // Lists and forms stay readable on wide screens; the player and the admin tables use the full width.
   const width = inPlayer || path.startsWith('/admin') ? '' : 'mx-auto w-full max-w-5xl';
@@ -86,7 +101,7 @@ function AppShell() {
       <main id="content" tabIndex={-1} className={`flex min-h-0 min-w-0 flex-1 flex-col ${inPlayer ? '' : 'pr-[env(safe-area-inset-right)] max-md:pl-[env(safe-area-inset-left)]'} ${width}`}>
         {section && allowed && <SectionBar pillar={section} />}
         <div className={`min-h-0 flex-1 ${section ? 'safe-done' : ''}`}>
-        {!allowed ? <NotAllowed /> : <Suspense>
+        {!allowed ? <NotAllowed /> : <ErrorBoundary resetKey={path}><Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<Navigate to={homePath(can)} replace />} />
           <Route path="/today" element={<TodayPage />} />
@@ -127,7 +142,7 @@ function AppShell() {
           <Route path="/admin/settings" element={<AccessSettingsPage />} />
           <Route path="*" element={<Navigate to={can('exercises.view') ? '/library' : homePath(can)} replace />} />
         </Routes>
-        </Suspense>}
+        </Suspense></ErrorBoundary>}
         </div>
         {!inPlayer && <UpdateBanner />}
       </main>

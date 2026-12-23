@@ -8,6 +8,7 @@ import { EmptyState } from '../../ui/EmptyState';
 import type { CalendarData } from '../calendar/calendarUI';
 import { JourneyIcon } from './JourneyIcon';
 import { journeyTint } from './tint';
+import { Loading } from '../../ui/Loading';
 
 interface JourneyRow { id: string; to: string; name: string; icon: string; tint: string; state?: string; hits: number; of: number }
 
@@ -34,7 +35,7 @@ export function JourneyHits({ data, targets: test, fact, none, noneText }: { dat
       }),
     ].filter((r) => r.hits > 0).sort((a, b) => Number(!!b.state) - Number(!!a.state) || b.hits / b.of - a.hits / a.of);
   }, [defs, data, test]);
-  if (!rows) return <p className="text-muted">…</p>;
+  if (!rows) return <Loading className="p-4" />;
   if (!rows.length) return <EmptyState icon="target" title={none} text={noneText} />;
   return (
     <ul className="grid gap-2">

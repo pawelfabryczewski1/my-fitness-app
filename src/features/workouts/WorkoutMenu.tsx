@@ -23,7 +23,7 @@ export function WorkoutMenu({ c, onClose }: { c: Circuit; onClose: () => void })
   if (step === 'folder') return <FolderStep c={c} onClose={onClose} />;
   if (step === 'journey') return <JourneyStep c={c} onClose={onClose} />;
   if (step === 'delete') {
-    return <ConfirmDialog title={t.workouts.deleteTitle(name)} body={t.workouts.deleteBody} confirmLabel={t.builder.remove} onCancel={onClose}
+    return <ConfirmDialog title={t.workouts.deleteTitle(name)} body={t.workouts.deleteBody} confirmLabel={t.ui.delete} onCancel={onClose}
       onConfirm={async () => { onClose(); await circuitsRepo.remove(c.id); toast(t.ui.done.workoutDeleted(name), { action: { label: t.ui.undo, run: () => circuitsRepo.restore(c.id) } }); }} />;
   }
   const share = async () => {

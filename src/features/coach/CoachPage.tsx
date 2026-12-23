@@ -17,6 +17,8 @@ import { ProfileForm } from './ProfileForm';
 import { PrivateScreen } from '../tv/Mirroring';
 import { WeekView } from './WeekView';
 import { t } from '../../i18n/en';
+import { Loading } from '../../ui/Loading';
+import { useFlushOnLeave } from '../../ui/useFlushOnLeave';
 
 const tc = t.coach;
 type Tab = 'plan' | 'chat' | 'profile';
@@ -28,22 +30,22 @@ export function CoachPage() {
   // Each coach screen has its own address, so Back works and other screens can link to it.
   const [params, setParams] = useSearchParams();
   const view = VIEWS.find((v) => v === params.get('do'));
-  const [tab, setTab] = useState<Tab>(() => (view ? 'plan' : localStorage.getItem('coach-tab') as Tab) || 'plan');
+  const [tab, setTab] = useState<Tab>(() => (view ? 'plan' : (localStorage.getItem('coach-tab') === 'chat' ? 'chat' : 'plan')));
   const [profile, setProfile] = useState<CoachProfile | null>(null);
   useEffect(() => { if (settings && !profile) setProfile(settings.coach ?? defaultProfile()); }, [settings, profile]);
   // Autosave the profile 400 ms after the last change, or at once when you leave.
   const pending = useRef<CoachProfile | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const flush = () => { window.clearTimeout(timer.current); if (pending.current) void saveCoachProfile(pending.current); pending.current = null; };
-  useEffect(() => flush, []);
+  useFlushOnLeave(flush);
   const change = (p: CoachProfile) => {
     setProfile(p);
     pending.current = p;
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(flush, 400);
   };
-  const go = (x: Tab) => { setTab(x); localStorage.setItem('coach-tab', x); if (view) setParams({}); };
-  if (!profile) return <div className="p-6 text-muted">Loading…</div>;
+  const go = (x: Tab) => { setTab(x); if (x !== 'profile') localStorage.setItem('coach-tab', x); if (view) setParams({}); };
+  if (!profile) return <Loading />;
 
   const props = { profile, onProfile: change, openProfile: () => go('profile') };
   return (

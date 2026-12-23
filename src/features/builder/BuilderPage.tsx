@@ -19,6 +19,8 @@ import { ExercisePicker } from './ExercisePicker';
 import { SummaryBar } from './SummaryBar';
 import { t } from '../../i18n/en';
 import { useScheduleUI } from '../calendar/calendarUI';
+import { Loading } from '../../ui/Loading';
+import { useFlushOnLeave } from '../../ui/useFlushOnLeave';
 
 export function BuilderPage() {
   const lastPerf = useLastPerformanceMap();
@@ -50,12 +52,12 @@ export function BuilderPage() {
     db.circuits.get(id).then((c) => setCircuit(c && !c.deletedAt ? c : null));
   }, [id]);
 
-  const flush = () => {
+  const flush = (leaving?: boolean) => {
     window.clearTimeout(saveTimer.current);
-    if (pending.current) circuitsRepo.save(pending.current);
+    if (pending.current) void (leaving ? circuitsRepo.saveOnLeave(pending.current) : circuitsRepo.save(pending.current));
     pending.current = null;
   };
-  useEffect(() => flush, []);
+  useFlushOnLeave(flush);
 
   const update = (fn: (c: Circuit) => Circuit) =>
     setCircuit((prev) => {
@@ -64,7 +66,7 @@ export function BuilderPage() {
       pending.current = next;
       changed.current = true;
       window.clearTimeout(saveTimer.current);
-      saveTimer.current = window.setTimeout(flush, 400);
+      saveTimer.current = window.setTimeout(() => flush(), 400);
       return next;
     });
 
@@ -83,7 +85,7 @@ export function BuilderPage() {
   const eqByKey = useMemo(() => new Map((equipment ?? []).map((e) => [e.key, e])), [equipment]);
   const summary = useMemo(() => (circuit && exMap ? summarizeCircuit(circuit, (x) => exMap.get(x)) : null), [circuit, exMap]);
 
-  if (circuit === undefined || !exMap) return <div className="p-6 text-muted">Loading…</div>;
+  if (circuit === undefined || !exMap) return <Loading />;
   if (circuit === null) return <div className="pt-safe"><EmptyState page icon="train" title={t.ui.notFound} text={t.ui.notFoundText} actions={[{ label: t.ui.empty.showAll, to: '/workouts' }]} /></div>;
 
   const estimated = estimateLevel(circuit, exMap);
@@ -112,7 +114,7 @@ export function BuilderPage() {
     <LastPerformanceContext.Provider value={lastPerf}>
     <div className="flex h-full flex-col">
       <header className="pt-safe flex items-center gap-1 border-b border-line bg-bg px-2 pb-2">
-        <button onClick={() => { if (circuit.isDraft) setLeaveDraft(true); else { flush(); if (changed.current) toast(t.ui.done.workoutUpdated(circuit.name.trim() || t.builder.untitled)); navigate(home.to); } }} className="min-h-12 shrink-0 px-2 text-lg text-accent">‹ {home.label}</button>
+        <button onClick={() => { if (circuit.isDraft) setLeaveDraft(true); else { flush(); if (changed.current) toast(t.ui.done.workoutUpdated(circuit.name.trim() || t.builder.untitled)); navigate(home.to); } }} className="min-h-12 min-w-12 shrink-0 px-2 text-lg text-accent max-sm:text-3xl max-sm:leading-none"><span aria-hidden>‹</span><span className="max-sm:sr-only"> {home.label}</span></button>
         <h1 className="sr-only">{circuit.name || t.builder.untitled}</h1>
         <input value={circuit.name} onChange={(e) => update((c) => ({ ...c, name: e.target.value }))} placeholder={t.builder.namePlaceholder}
           aria-label={t.builder.namePlaceholder} className="h-12 min-w-0 flex-1 rounded-xl bg-transparent px-2 text-xl font-bold outline-none focus:bg-surface" />
@@ -283,7 +285,7 @@ export function BuilderPage() {
         </AlertBox>
       )}
       {confirmDelete && (
-        <ConfirmDialog title={t.builder.deleteConfirm} body={t.builder.deleteBody} confirmLabel={t.builder.remove}
+        <ConfirmDialog title={t.builder.deleteConfirm} body={t.builder.deleteBody} confirmLabel={t.ui.delete}
           onCancel={() => setConfirmDelete(false)}
           onConfirm={async () => { pending.current = null; window.clearTimeout(saveTimer.current); await circuitsRepo.remove(circuit.id); toast(t.ui.done.workoutDeleted(circuit.name || t.builder.untitled), { action: { label: t.ui.undo, run: () => circuitsRepo.restore(circuit.id) } }); navigate(home.to, { replace: true }); }} />
       )}

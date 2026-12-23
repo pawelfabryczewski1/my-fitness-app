@@ -20,6 +20,7 @@ import { RecordRow } from '../history/RecordsView';
 import { BarChart, ShareBars } from './BarChart';
 import { Comparisons } from './Comparisons';
 import { JourneyCompletion, PersonalRecords } from './Achievements';
+import { Loading } from '../../ui/Loading';
 
 const KEYS = Object.keys(PERIODS) as PeriodKey[];
 const MAX_CATEGORIES = 6;
@@ -57,7 +58,7 @@ export function StatsPage() {
     };
   }, [data]);
 
-  if (!data || !all) return <div className="p-6 text-muted">…</div>;
+  if (!data || !all) return <Loading />;
   const { today } = data;
   const { log, totals, numbers, records } = all;
 

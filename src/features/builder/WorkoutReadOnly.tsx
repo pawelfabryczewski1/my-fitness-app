@@ -1,21 +1,22 @@
 // A workout for people who may view but not edit or run workouts (the Viewer role).
-import { useLiveQuery } from 'dexie-react-hooks';
 import { useParams } from 'react-router-dom';
-import { db } from '../../data/db';
-import { useExerciseMap } from '../../data/hooks';
+import { useCircuit, useExerciseMap } from '../../data/hooks';
 import { t } from '../../i18n/en';
 import { summarizeCircuit } from '../../domain/summary/summary';
 import { EquipmentRow, useEquipmentMap, WorkoutFacts } from '../workouts/WorkoutMeta';
 import { WorkoutMix } from '../balance/WorkoutMix';
 import { WorkoutEmphasis } from '../muscles/WorkoutEmphasis';
 import { PageHeader } from '../admin/ui';
+import { Loading } from '../../ui/Loading';
+import { EmptyState } from '../../ui/EmptyState';
 
 export function WorkoutReadOnly() {
   const { id } = useParams();
-  const circuit = useLiveQuery(() => (id ? db.circuits.get(id) : undefined), [id]);
+  const circuit = useCircuit(id);
   const exMap = useExerciseMap();
   const eqByKey = useEquipmentMap();
-  if (!circuit || circuit.deletedAt) return <div className="p-6 text-muted">…</div>;
+  if (circuit === undefined) return <Loading />;
+  if (!circuit || circuit.deletedAt) return <div className="pt-safe"><EmptyState page icon="train" title={t.ui.notFound} text={t.ui.notFoundText} actions={[{ label: t.ui.empty.showAll, to: '/workouts' }]} /></div>;
   const summary = exMap && summarizeCircuit(circuit, (x) => exMap.get(x));
   return (
     <div className="h-full overflow-y-auto pb-10">

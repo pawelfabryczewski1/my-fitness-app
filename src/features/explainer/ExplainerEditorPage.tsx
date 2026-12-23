@@ -13,6 +13,7 @@ import { useCan } from '../../access/session';
 import { useOnline } from '../../ui/useOnline';
 import { HowToGuide } from './HowToGuide';
 import { FramePicture, Thumb } from './sections';
+import { Loading } from '../../ui/Loading';
 
 const field = 'w-full rounded-xl border border-line bg-bg px-3 py-2.5 placeholder:text-muted';
 const label = 'mb-1 block text-sm font-semibold text-muted';
@@ -45,7 +46,7 @@ export function ExplainerEditorPage({ mode }: { mode: 'admin' | 'mine' }) {
     if (ex && !draft) void currentExplainer(ex).then(setDraft);
   }, [ex, draft]);
 
-  if (ex === undefined || settings === undefined || (allowed && !draft)) return <div className="p-6 text-muted">…</div>;
+  if (ex === undefined || settings === undefined || (allowed && !draft)) return <Loading />;
   if (!ex || !allowed || !draft) {
     return <EmptyState page icon="exercises" title={ex ? t.access.notAllowed : t.detail.notFound} text={ex ? undefined : t.ui.notFoundText} actions={[{ label: t.ui.empty.allExercises, to: '/library' }]} />;
   }

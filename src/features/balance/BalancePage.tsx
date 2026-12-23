@@ -22,6 +22,7 @@ import { PickCard } from './PickCard';
 import { Radar } from './Radar';
 import { dayInput, periodView, saveBalance, useBalance, type BalanceData, type PeriodView } from './useBalance';
 import { WeekPlanner } from './WeekPlanner';
+import { Loading } from '../../ui/Loading';
 
 const tb = t.balance;
 const KEYS = Object.keys(PERIODS) as PeriodKey[];
@@ -31,7 +32,7 @@ const MAX_FINDINGS = 3;
 export function BalancePage() {
   const b = useBalance();
   const [params, setParams] = useSearchParams();
-  if (!b) return <div className="p-6 text-muted">…</div>;
+  if (!b) return <Loading />;
   const period = KEYS.find((k) => k === params.get('period')) ?? '30d';
   const area = DIMENSIONS.find((d) => d === params.get('area'));
   const view = params.get('view');

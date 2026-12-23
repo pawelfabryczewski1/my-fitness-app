@@ -31,6 +31,8 @@ import { useEquipmentMap } from './WorkoutMeta';
 import { WorkoutCard, type WorkoutCardProps } from './WorkoutCard';
 import { FolderSheet, WorkoutFilterSheet, type FilterOptions } from './WorkoutFilterSheet';
 import { useCan } from '../../access/session';
+import { Loading } from '../../ui/Loading';
+import { useProgressiveList } from '../../ui/useProgressiveList';
 
 function DropTarget({ id, active, onClick, children }: { id: string; active?: boolean; onClick?: () => void; children: ReactNode }) {
   const { setNodeRef, isOver } = useDroppable({ id });
@@ -124,9 +126,11 @@ export function WorkoutsPage() {
   /** The picture cards, until something is searched, filtered or the whole list is asked for. */
   const browsing = cards && unfiltered && !showList;
 
+  const collection = useRef<HTMLDivElement>(null);
+  const list = useProgressiveList(visible, JSON.stringify([browsing, deferredQuery, bestFirst, sort, filters]), 'workouts', () => collection.current?.offsetTop ?? 0);
+
   // "Find a workout" (here or on Today) goes straight to the collection.
   const { state } = useLocation() as { state: { find?: boolean } | null };
-  const collection = useRef<HTMLDivElement>(null);
   const ready = !!(circuits && folders && exMap && data);
   useEffect(() => { if (ready) noteWorkoutsPage(style); }, [ready, style]);
   useEffect(() => {
@@ -135,13 +139,16 @@ export function WorkoutsPage() {
     navigate('/workouts', { replace: true }); // once only: a reload starts at the top again
   }, [ready, state, navigate]);
 
+  const creating = useRef(false);
   const createAndOpen = async (c: Circuit) => {
+    if (creating.current) return; // a double tap makes one workout
+    creating.current = true;
     await db.circuits.add({ ...c, isDraft: true });
     setShowNew(false);
     navigate(`/circuits/${c.id}`);
   };
 
-  if (!circuits || !folders || !exMap || !data) return <div className="p-6 text-muted">Loading…</div>;
+  if (!circuits || !folders || !exMap || !data) return <Loading />;
 
   const activeChips = [
     ...(favoritesOnly ? [{ key: 'fav', label: `★ ${t.workouts.favorites}`, off: () => setFilters({ favoritesOnly: false }) }] : []),
@@ -166,7 +173,7 @@ export function WorkoutsPage() {
 
   return (
     <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={(e) => { useToast.getState().hide(); setDragging(String(e.active.id)); }} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
-    <div className="h-full overflow-y-auto">
+    <div ref={list.scrollRef} className="relative h-full overflow-y-auto">
       <header className="flex items-center gap-3 px-4 py-2">
         <h1 className="min-w-0 flex-1 text-2xl font-bold">{t.workouts.title}</h1>
         <button onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-4 text-[17px] font-bold text-on-accent">+ {t.workouts.newTitle}</button>
@@ -255,11 +262,12 @@ export function WorkoutsPage() {
                   actions={[{ label: te.showAll, onClick: clearAll }, !!query.trim() && activeCount > 0 && { label: te.clearFilters, onClick: () => setFilters(NO_FILTERS) }]} />
         ) : (
           <ul className={view === 'grid' ? 'grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4' : `grid grid-cols-1 lg:grid-cols-2 ${view === 'compact' ? 'gap-1.5 lg:gap-x-3' : 'gap-2 lg:gap-3'}`}>
-            {visible.map(({ c, via }) => <DraggableCard key={c.id} c={c} summary={summaries.get(c.id)} via={via} exMap={exMap} eqByKey={eqByKey} journeys={journeys} view={view} />)}
+            {list.shown.map(({ c, via }) => <DraggableCard key={c.id} c={c} summary={summaries.get(c.id)} via={via} exMap={exMap} eqByKey={eqByKey} journeys={journeys} view={view} />)}
           </ul>
         )}
       </div>
       )}
+      <div ref={list.endRef} />
 
       {showFilters && (
         <WorkoutFilterSheet options={options} folders={folders} facets={found.map(({ c }) => facets.get(c.id)!)} resultCount={visible.length} onClose={() => setShowFilters(false)} />
@@ -296,10 +304,11 @@ export function WorkoutsPage() {
             className="flex gap-2 pb-4"
             onSubmit={async (e) => {
               e.preventDefault();
+              const had = folders.map((x) => x.id);
               const f = await foldersRepo.add(folderName);
               setFolderName('');
               setShowFolder(false);
-              if (f) { setFilters({ folderId: f.id }); setToast(t.ui.done.folderCreated(f.name)); }
+              if (f) { setFilters({ folderId: f.id }); setToast(had.includes(f.id) ? t.ui.done.folderExists(f.name) : t.ui.done.folderCreated(f.name)); }
             }}
           >
             <input autoFocus value={folderName} onChange={(e) => setFolderName(e.target.value)} placeholder={t.workouts.folderName} aria-label={t.workouts.folderName}
@@ -314,7 +323,7 @@ export function WorkoutsPage() {
             className="flex gap-2 pb-4"
             onSubmit={async (e) => {
               e.preventDefault();
-              await foldersRepo.rename(activeFolder.id, renameTo);
+              if (!(await foldersRepo.rename(activeFolder.id, renameTo))) { setToast(t.ui.done.folderExists(renameTo.trim()), { tone: 'error' }); return; }
               setFolderSheet(null);
               setToast(t.workouts.folderRenamed(renameTo.trim()));
             }}

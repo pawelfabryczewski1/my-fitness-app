@@ -40,6 +40,8 @@ import { CueToggles, DEFAULT_TRANSITION_SEC } from './CueToggles';
 import { canResume, clearSaved, readSaved, resumeState, writeSaved, writeSeen } from './savedWorkout';
 import { t } from '../../i18n/en';
 import { useExplainerUI } from '../explainer/explainerStore';
+import { Loading } from '../../ui/Loading';
+import { EmptyState } from '../../ui/EmptyState';
 
 export function PlayerPage() {
   const { id } = useParams();
@@ -176,9 +178,9 @@ export function PlayerPage() {
     return () => window.clearTimeout(id);
   }, [resumeIn, settings]);
 
-  if (!circuit || !exMap || !equipment || !settings || !timeline || !active) {
-    return <div className="p-6 text-muted">{circuit === null ? 'Workout not found.' : 'Loading…'}</div>;
-  }
+  // A workout that is already running goes on, also when it was deleted meanwhile.
+  if (circuit === null || (circuit?.deletedAt && !state)) return <div className="pt-safe"><EmptyState page icon="train" title={t.ui.notFound} text={t.ui.notFoundText} actions={[{ label: t.ui.empty.showAll, to: '/workouts' }]} /></div>;
+  if (!circuit || !exMap || !equipment || !settings || !timeline || !active) return <Loading />;
 
   const eqByKey = new Map(equipment.map((e) => [e.key, e]));
   const summary = summarizeCircuit(active, (x) => exMap.get(x));

@@ -151,6 +151,16 @@ describe('journey planning', () => {
     expect(moved.map((r) => r.journeySlot)).toEqual([2, 3, 4, 5, 6, 7, 8]);
     expect(moved.map((r) => r.date)).toEqual(['2026-12-18', '2026-12-21', '2026-12-23', '2026-12-25', '2026-12-28', '2026-12-30', '2027-01-01']);
   });
+  it('shifts from a workout that was just skipped, before or on its day', () => {
+    const plan = { startDate: '2026-12-14', daysPerWeek: 3, weekdays: [0, 2, 4], weeks: 1 };
+    const rows = planJourney({ journey: j, plan, durationOf: () => 20, timeZone: TZ, reminderOffsets: [] });
+    rows[0] = { ...rows[0], status: 'skipped' }; // an older skip keeps its day
+    rows[1] = { ...rows[1], status: 'skipped' }; // Wed 16, skipped just now
+    for (const today of ['2026-12-15', '2026-12-16']) {
+      const moved = shiftJourneyForward(rows, rows[1], plan, today);
+      expect(moved.map((r) => [r.journeySlot, r.date, r.status])).toEqual([[2, '2026-12-18', 'planned'], [3, '2026-12-21', 'planned'], [4, '2026-12-23', 'planned']]);
+    }
+  });
   it('warns about the same region on back-to-back days', () => {
     const r: Record<string, string[]> = { a: ['legs', 'core'], b: ['legs'], c: ['arms'] };
     const rows = [entry({ workoutId: 'a', date: '2026-12-14' }), entry({ workoutId: 'b', date: '2026-12-15' }), entry({ workoutId: 'c', date: '2026-12-16' })];
