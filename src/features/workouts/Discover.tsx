@@ -12,6 +12,7 @@ import { reasonText } from '../coach/reasons';
 import type { CalendarData } from '../calendar/calendarUI';
 import { EditCardsSheet } from './EditCardsSheet';
 import { coverFallback } from './covers';
+import { usePictureStyle } from '../../data/exerciseMedia';
 import { PictureCard } from './PictureCard';
 
 const td = t.discover;
@@ -20,6 +21,8 @@ const td = t.discover;
 export function Discover({ data, circuits, folders, facets, onList }: { data: CalendarData; circuits: Circuit[]; folders: Folder[]; facets: Map<string, WorkoutFacets>; onList: () => void }) {
   const canTrain = useCan('training.personal');
   const defs = useDefinitions();
+  // A whole person above the words needs a little more height than a drawing behind them.
+  const tall = usePictureStyle() === 'realistic';
   const [editing, setEditing] = useState(false);
   const s = data.settings.workoutsPage;
   const all = useMemo(() => allCollections(folders, s).map((c) => ({ c, workouts: inCollection(c, circuits, facets) })), [folders, s, circuits, facets]);
@@ -42,7 +45,7 @@ export function Discover({ data, circuits, folders, facets, onList }: { data: Ca
           </div>
           <div className="mt-1 grid grid-cols-2 gap-3 md:grid-cols-4">
             {browse.map(({ c, workouts }, i) => (
-              <PictureCard key={c.key} c={c} s={s} big={i === 0} fallback={coverFallback(workouts)} detail={t.workouts.count(workouts.length)} className={i === 0 ? 'col-span-2 h-48 md:row-span-2 md:h-full md:min-h-72' : 'h-36'} />
+              <PictureCard key={c.key} c={c} s={s} big={i === 0} fallback={coverFallback(workouts)} detail={t.workouts.count(workouts.length)} className={i === 0 ? 'col-span-2 h-48 md:row-span-2 md:h-full md:min-h-72' : tall ? 'h-48' : 'h-36'} />
             ))}
           </div>
         </section>
@@ -52,7 +55,7 @@ export function Discover({ data, circuits, folders, facets, onList }: { data: Ca
           <h2 id="discover-goals" className="text-xl font-bold">{td.goals}</h2>
           <p className="text-[15px] text-muted">{td.goalsHint}</p>
           <ul className="-mx-4 mt-3 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:grid lg:grid-cols-3 lg:px-0">
-            {goals.map(({ c, workouts }) => <li key={c.key} className="w-52 shrink-0 snap-start lg:w-auto"><PictureCard c={c} s={s} detail={goalDetail(c, workouts)} className="h-40" /></li>)}
+            {goals.map(({ c, workouts }) => <li key={c.key} className="w-52 shrink-0 snap-start lg:w-auto"><PictureCard c={c} s={s} detail={goalDetail(c, workouts)} className={tall ? 'h-56' : 'h-40'} /></li>)}
           </ul>
         </section>
       )}

@@ -1,6 +1,7 @@
 import type { Adjustment, JourneyPath, JourneyRun, TrackChoice } from './journey/engine/types';
 // Domain model for My Fitness App.
 import type { CoachProfile } from './coach/types';
+import type { Crop } from './discovery/photoCovers';
 import type { MediaPreference, PictureStyle, VisualKind } from './media/exerciseMedia';
 import type { TvDisplay } from './tv/protocol';
 // Pure TypeScript: no React, no Dexie. See DECISIONS.md D4, D8.
@@ -367,6 +368,8 @@ export interface Settings {
   coach?: CoachProfile;
 }
 
+export interface CardCover { assetId?: ID; exerciseId?: ID; crop?: Crop }
+
 export interface WorkoutsPageSettings {
   style?: 'classic' | 'cards';
   /** Collection keys (domain/discovery/collections.ts). Ones not listed come after, in their original order. */
@@ -374,8 +377,8 @@ export interface WorkoutsPageSettings {
   hidden?: string[];
   /** Folders shown as cards. */
   added?: string[];
-  /** Your picture for a card: a photo in `media`, or the illustration of an exercise. */
-  covers?: Record<string, { assetId?: ID; exerciseId?: ID }>;
+  /** Your picture for a card: a photo in `media`, the illustration of an exercise, or with `crop` that part of its realistic picture. */
+  covers?: Record<string, CardCover>;
 }
 
 // ---------- journeys ----------

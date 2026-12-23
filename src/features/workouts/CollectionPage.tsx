@@ -14,7 +14,7 @@ import { ScrollRow } from '../../ui/ScrollRow';
 import { WorkoutCard } from './WorkoutCard';
 import { useEquipmentMap } from './WorkoutMeta';
 import { coverFallback } from './covers';
-import { CollectionPicture, nameOf, textOf } from './PictureCard';
+import { CollectionHeader, nameOf } from './PictureCard';
 import { useWorkoutFacets } from './useWorkoutFacets';
 import { journeyTint } from '../journeys/tint';
 import { JourneyIcon } from '../journeys/JourneyIcon';
@@ -54,12 +54,9 @@ export function CollectionPage() {
   const hasJourneys = j.mine.length + j.offered.length > 0;
   return (
     <div className="h-full overflow-y-auto pb-8">
-      <header className="relative isolate flex min-h-60 flex-col justify-end overflow-hidden px-4 pt-20 pb-4 text-white md:mt-4 md:rounded-3xl">
-        <CollectionPicture c={c} s={s} fallback={coverFallback(workouts)} />
-        <button onClick={back} className="absolute top-[max(.5rem,env(safe-area-inset-top))] left-3 flex min-h-12 items-center gap-1 rounded-full bg-black/60 pr-4 pl-3 font-semibold">‹ {td.back}</button>
-        <h1 className="relative text-3xl leading-tight font-bold break-words [text-shadow:0_1px_3px_rgb(0_0_0/.6)]">{nameOf(c)}</h1>
-        <p className="relative mt-1 [text-shadow:0_1px_3px_rgb(0_0_0/.6)]">{textOf(c)}</p>
-      </header>
+      <CollectionHeader c={c} s={s} fallback={coverFallback(workouts)}>
+        <button onClick={back} className="absolute z-10 top-[max(.5rem,env(safe-area-inset-top))] left-3 flex min-h-12 items-center gap-1 rounded-full bg-black/60 pr-4 pl-3 font-semibold">‹ {td.back}</button>
+      </CollectionHeader>
       <div className="px-4 pt-4">
         {hasJourneys && (
           <nav className="mb-3 grid grid-cols-2 gap-2" aria-label={nameOf(c)}>
