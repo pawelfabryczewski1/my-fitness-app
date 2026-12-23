@@ -98,7 +98,7 @@ export function WorkoutsPage() {
     places: PLACES.map((p) => ({ key: p, label: t.workouts.filters.places[p] })),
     muscles: muscleOptions(categories ?? []),
     equipment: [{ key: NO_EQUIPMENT, label: t.workouts.filters.noEquipment }, ...(equipment ?? []).filter((e) => e.key !== 'bodyweight').map((e) => ({ key: e.key, label: e.label }))],
-    journeys: [...journeys.map((j) => ({ key: j.id, label: `${j.icon} ${j.name}` })), { key: 'none', label: t.journeys.noJourney }],
+    journeys: [...journeys.map((j) => ({ key: j.id, label: j.name, journey: j })), { key: 'none', label: t.journeys.noJourney }],
     done: DONE_STATES.map((d) => ({ key: d, label: t.workouts.filters.doneStates[d] })),
   }), [circuits, categories, equipment, journeys]);
   // Search first, over everything; the filters then narrow down what it found.

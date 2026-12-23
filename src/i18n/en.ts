@@ -276,6 +276,7 @@ export const en = {
     ends: (d: string) => `Ends ${d}`,
     color: 'Colour',
     icon: 'Icon',
+    icons: { target: 'Target', flame: 'Flame', arm: 'Strong arm', runner: 'Runner', meditation: 'Sitting cross-legged', leg: 'Leg', bolt: 'Lightning', mountain: 'Mountain', lifter: 'Weightlifter', cartwheel: 'Cartwheel', butterfly: 'Butterfly', leaf: 'Leaf', glove: 'Glove', scales: 'Scales', football: 'Football', heart: 'Heart', tree: 'Tree', shield: 'Shield', climber: 'Climber' },
     save: 'Save journey',
     cancel: 'Cancel',
     // picker

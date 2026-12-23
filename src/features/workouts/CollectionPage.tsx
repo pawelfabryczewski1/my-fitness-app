@@ -4,7 +4,7 @@ import { useCategories, useCircuits, useDefinitions, useExerciseMap, useFolders 
 import { LEVELS } from '../../domain/circuit/profile';
 import { allCollections, inCollection, journeysFor } from '../../domain/discovery/collections';
 import { sortWorkouts } from '../../domain/search/workoutSort';
-import type { Difficulty } from '../../domain/types';
+import type { Difficulty, JourneyColor } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { noteWorkoutsPage } from '../../state/pageCompare';
 import { Chip } from '../../ui/Chip';
@@ -16,6 +16,7 @@ import { useEquipmentMap } from './WorkoutMeta';
 import { coverFallback } from './covers';
 import { CollectionPicture, nameOf, textOf } from './PictureCard';
 import { useWorkoutFacets } from './useWorkoutFacets';
+import { JourneyIcon } from '../journeys/JourneyIcon';
 
 const td = t.discover;
 
@@ -83,8 +84,8 @@ export function CollectionPage() {
             <h2 className="text-xl font-bold">{td.journeysTitle}</h2>
             <p className="mb-2 text-[15px] text-muted">{td.journeysHint}</p>
             <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3">
-              {j.mine.map((x) => <li key={x.id}><JourneyRow to={`/journeys/${x.id}`} icon={x.icon} name={x.name} text={x.objective} tag={x.status === 'active' ? t.journeys.tabs.active : undefined} /></li>)}
-              {j.offered.map((d) => <li key={d.id}><JourneyRow to={`/journeys/guided/${d.id}`} icon={d.icon} name={d.name} text={d.description} tag={td.weeks(d.weeks, d.perWeek)} /></li>)}
+              {j.mine.map((x) => <li key={x.id}><JourneyRow to={`/journeys/${x.id}`} icon={x.icon} color={x.color} name={x.name} text={x.objective} tag={x.status === 'active' ? t.journeys.tabs.active : undefined} /></li>)}
+              {j.offered.map((d) => <li key={d.id}><JourneyRow to={`/journeys/guided/${d.id}`} icon={d.icon} color={d.color} name={d.name} text={d.description} tag={td.weeks(d.weeks, d.perWeek)} /></li>)}
             </ul>
           </section>
         )}
@@ -93,10 +94,10 @@ export function CollectionPage() {
   );
 }
 
-function JourneyRow({ to, icon, name, text, tag }: { to: string; icon: string; name: string; text: string; tag?: string }) {
+function JourneyRow({ to, icon, color, name, text, tag }: { to: string; icon: string; color: JourneyColor; name: string; text: string; tag?: string }) {
   return (
     <Link to={to} className="flex h-full min-h-20 items-center gap-3 rounded-2xl border border-line bg-surface p-3 active:bg-surface-2">
-      <span aria-hidden className="text-3xl">{icon}</span>
+      <JourneyIcon icon={icon} color={color} className="size-9" />
       <span className="min-w-0 flex-1">
         <span className="block leading-tight font-bold break-words">{name}</span>
         {tag && <span className="block text-sm font-semibold text-accent">{tag}</span>}

@@ -21,6 +21,7 @@ import { Cover } from '../guided/Cover';
 import { colorVar } from '../parts';
 import { AREAS, ChallengeEditor } from './ChallengeEditor';
 import { Check, Group, input, Labelled, moved, Moves, NumberInput, replaced, Select, small } from './fields';
+import { JourneyIcon, journeyIconName } from '../JourneyIcon';
 
 const g = t.guided;
 const a = g.admin;
@@ -133,7 +134,7 @@ export function JourneyDefEditor() {
                 {d.cover && <button onClick={() => set({ cover: undefined })} className={small}>{a.noCover}</button>}
               </div>
             </Group>
-            <Group label={a.icon}><div className="flex flex-wrap gap-2">{[...new Set([...ICONS, d.icon])].map((x) => <button key={x} onClick={() => set({ icon: x })} aria-pressed={d.icon === x} aria-label={`${a.icon} ${x}`} className={`size-12 rounded-xl text-2xl ${d.icon === x ? 'bg-accent' : 'bg-surface-2'}`}>{x}</button>)}</div></Group>
+            <Group label={a.icon}><div className="flex flex-wrap gap-2">{[...new Set([...ICONS, d.icon])].map((x) => <button key={x} onClick={() => set({ icon: x })} aria-pressed={d.icon === x} aria-label={`${a.icon}: ${journeyIconName(x)}`} className={`flex size-12 items-center justify-center rounded-xl ${d.icon === x ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}><JourneyIcon icon={x} className="size-7" /></button>)}</div></Group>
             <Group label={a.color}><div className="flex flex-wrap gap-3">{COLORS.map((c) => <button key={c} onClick={() => set({ color: c })} aria-label={c} aria-pressed={d.color === c} className={`size-12 rounded-full border-4 ${d.color === c ? 'border-text' : 'border-transparent'}`} style={{ background: colorVar(c) }} />)}</div></Group>
             <Group label={a.category}><div className="flex flex-wrap gap-2">{GOALS.map((x) => <Chip key={x} active={d.category === x} onClick={() => set({ category: x })}>{t.journeys.goal[x]}</Chip>)}</div></Group>
             <Group label={a.difficulty}><div className="flex flex-wrap gap-2"><Chip active={!d.difficulty} onClick={() => set({ difficulty: undefined })}>{a.auto}</Chip>{LEVELS.map((l) => <Chip key={l} active={d.difficulty === l} onClick={() => set({ difficulty: l })}>{t.difficulty[l]}</Chip>)}</div></Group>

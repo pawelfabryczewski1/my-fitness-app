@@ -6,6 +6,7 @@ import { foldersRepo } from '../../data/repositories';
 import { t } from '../../i18n/en';
 import { Chip } from '../../ui/Chip';
 import { Sheet } from '../../ui/Sheet';
+import { JourneyIcon } from '../journeys/JourneyIcon';
 
 const tc = t.coach;
 const label = 'mb-1 block text-sm font-semibold text-muted';
@@ -67,7 +68,7 @@ export function SaveSheet({ title, name: startName, week, onSave, onClose }: {
             <span className={label}>{tc.journey}</span>
             <select value={journeyIds[0] ?? ''} onChange={(e) => setJourneyIds(e.target.value ? [e.target.value] : [])} className={field}>
               <option value="">{tc.noJourney}</option>
-              {journeys.map((j) => <option key={j.id} value={j.id}>{j.icon} {j.name}</option>)}
+              {journeys.map((j) => <option key={j.id} value={j.id}>{j.name}</option>)}
             </select>
           </label>
         ) : (
@@ -78,7 +79,7 @@ export function SaveSheet({ title, name: startName, week, onSave, onClose }: {
                 <li key={j.id}>
                   <label className="flex min-h-12 items-center gap-3 rounded-xl bg-surface-2 px-3">
                     <input type="checkbox" className="size-6 shrink-0 accent-[var(--color-accent)]" checked={journeyIds.includes(j.id)} onChange={() => setJourneyIds((l) => (l.includes(j.id) ? l.filter((x) => x !== j.id) : [...l, j.id]))} />
-                    <span aria-hidden>{j.icon}</span><span className="min-w-0 flex-1 truncate font-medium">{j.name}</span>
+                    <JourneyIcon icon={j.icon} color={j.color} className="size-5" /><span className="min-w-0 flex-1 truncate font-medium">{j.name}</span>
                   </label>
                 </li>
               ))}

@@ -3,6 +3,7 @@ import type { JourneyDefinition } from '../../../domain/journey/engine/types';
 import { t } from '../../../i18n/en';
 import { LevelBadge } from '../../workouts/WorkoutMeta';
 import { Cover } from './Cover';
+import { JourneyIcon } from '../JourneyIcon';
 
 const g = t.guided;
 
@@ -19,7 +20,7 @@ export function GuidedList({ defs, canEdit }: { defs: JourneyDefinition[]; canEd
             <Link to={`/journeys/guided/${d.id}`} className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface active:bg-surface-2">
               <Cover def={d} className="h-32" />
               <span className="flex flex-1 flex-col p-4">
-                <span className="text-xl font-bold leading-tight break-words"><span aria-hidden>{d.icon} </span>{d.name}</span>
+                <span className="text-xl font-bold leading-tight break-words"><JourneyIcon icon={d.icon} color={d.color} className="mr-2 size-6 align-[-0.25em]" />{d.name}</span>
                 <span className="mt-1 flex flex-wrap gap-x-3 text-sm text-muted">{d.difficulty && <LevelBadge level={d.difficulty} />}<span>{g.weekPlan(d.weeks, d.perWeek)}</span><span>{d.path === 'adaptive' ? g.admin.paths.adaptive : [...new Set(d.challenges.map((c) => g.modes[c.mode]))].join(', ')}</span></span>
                 <span className="mt-2 line-clamp-3 text-[15px]">{d.description}</span>
               </span>

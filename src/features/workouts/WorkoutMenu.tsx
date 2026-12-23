@@ -9,6 +9,7 @@ import { useToast } from '../../state/toastStore';
 import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
 import { shareBlob } from '../../ui/shareFile';
 import { useScheduleUI } from '../calendar/calendarUI';
+import { JourneyIcon } from '../journeys/JourneyIcon';
 
 /** Everything you can do with a workout from its card. The same menu on every screen. */
 export function WorkoutMenu({ c, onClose }: { c: Circuit; onClose: () => void }) {
@@ -78,7 +79,7 @@ function JourneyStep({ c, onClose }: { c: Circuit; onClose: () => void }) {
           <li key={j.id}>
             <label className="flex min-h-14 items-center gap-3 rounded-2xl bg-surface-2 px-4">
               <input type="checkbox" className="size-6 accent-[var(--color-accent)]" checked={j.workoutIds.includes(c.id)} onChange={() => journeysRepo.toggleWorkout(j.id, c.id)} />
-              <span className="text-xl" aria-hidden>{j.icon}</span>
+              <JourneyIcon icon={j.icon} color={j.color} className="size-6" />
               <span className="min-w-0 flex-1 truncate text-[17px] font-medium">{j.name}</span>
             </label>
           </li>

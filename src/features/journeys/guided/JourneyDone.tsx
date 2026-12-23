@@ -10,6 +10,7 @@ import { t } from '../../../i18n/en';
 import { Medal } from './Badge';
 import { formatTestValue, improvement } from './format';
 import { AreaList, areaNames } from './ProfileCard';
+import { JourneyIcon } from '../JourneyIcon';
 
 const d = t.guided.done;
 const COLORS = ['accent', 'done', 'ready', 'rest'];
@@ -57,7 +58,7 @@ export function JourneyDone({ j, sessions, exMap, celebrate }: { j: GuidedJourne
       ) : <p className="mt-3 text-sm text-muted">{d.noGains}</p>}
       {next && (
         <Link to={`/journeys/guided/${next.def.id}`} className="mt-4 flex min-h-16 items-center gap-3 rounded-2xl bg-surface-2 p-3 text-left">
-          <span aria-hidden className="text-3xl">{next.def.icon}</span>
+          <JourneyIcon icon={next.def.icon} color={next.def.color} className="size-9" />
           <span className="min-w-0 flex-1"><span className="block text-sm text-muted">{d.nextJourney}</span><span className="block font-bold leading-tight">{next.def.name}</span>{next.area && <span className="block text-sm text-muted">{d.nextArea(t.guided.areas[next.area])}</span>}</span>
           <span aria-hidden className="text-xl text-muted">›</span>
         </Link>

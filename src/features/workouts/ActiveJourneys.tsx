@@ -6,6 +6,7 @@ import { FoldSection } from '../../ui/FoldSection';
 import { fmtDay, type CalendarData } from '../calendar/calendarUI';
 import { journeyView } from '../journeys/JourneyCard';
 import { ProgressBar, StateLabel } from '../journeys/parts';
+import { JourneyIcon } from '../journeys/JourneyIcon';
 
 const MAX = 3;
 const th = t.workouts.home;
@@ -37,7 +38,7 @@ function JourneyCard({ j, data, liveIds }: { j: Journey; data: CalendarData; liv
     <div className="flex min-w-0 flex-1 flex-col rounded-2xl border border-line bg-surface p-3">
       <Link to={`/journeys/${j.id}`} className="block">
         <span className="flex items-center gap-2">
-          <span className="text-xl" aria-hidden>{j.icon}</span>
+          <JourneyIcon icon={j.icon} color={j.color} className="size-6" />
           <span className="min-w-0 flex-1 truncate text-[17px] font-bold">{j.name}</span>
           {p.pct !== undefined && <span className="shrink-0 font-bold tabular-nums">{Math.round(p.pct * 100)}%</span>}
         </span>

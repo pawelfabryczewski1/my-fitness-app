@@ -28,6 +28,7 @@ import { JourneyHistory } from './JourneyHistory';
 import { milestoneName, MilestonesEditor } from './Milestones';
 import { colorVar, WorkoutPicker } from './parts';
 import { t } from '../../i18n/en';
+import { JourneyIcon } from './JourneyIcon';
 
 /** "3 of 16 done", "Optional", "Skipped"… */
 function standingText(w: WorkoutStanding): { text: string; tone: string } {
@@ -165,7 +166,7 @@ export function JourneyDetailPage() {
           <div className="h-1.5" style={{ background: colorVar(j.color) }} />
           <div className="p-4">
             <div className="flex items-start gap-3">
-              <span className="text-4xl leading-none" aria-hidden>{j.icon}</span>
+              <JourneyIcon icon={j.icon} color={j.color} className="size-10" />
               <div className="min-w-0 flex-1">
                 <h1 className="text-2xl font-bold leading-tight break-words">{j.name}</h1>
                 <p className="mt-1 flex flex-wrap items-center gap-x-3 text-[15px] text-muted"><span>{t.journeys.goal[j.goal]}</span>{level && <LevelBadge level={level} />}{notStarted && <span>{t.journeys.state.notStarted}</span>}</p>

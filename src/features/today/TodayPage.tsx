@@ -15,6 +15,7 @@ import { ProgressBar, StateLabel } from '../journeys/parts';
 import { WorkoutCard } from '../workouts/WorkoutCard';
 import { useEquipmentMap, WorkoutFacts } from '../workouts/WorkoutMeta';
 import { ContinueCard } from '../player/ContinueCard';
+import { JourneyIcon } from '../journeys/JourneyIcon';
 
 const MAX_JOURNEYS = 3;
 
@@ -64,7 +65,7 @@ function Journeys({ data }: { data: CalendarData }) {
             <li key={j.id} className="rounded-2xl bg-surface p-4">
               <Link to={`/journeys/${j.id}`} className="block">
                 <span className="flex items-center gap-2">
-                  <span className="text-xl" aria-hidden>{j.icon}</span>
+                  <JourneyIcon icon={j.icon} color={j.color} className="size-6" />
                   <span className="min-w-0 flex-1 truncate text-[17px] font-bold">{j.name}</span>
                   <span className="shrink-0 text-sm text-muted">{started ? t.journeys.day(p.day, p.totalDays) : t.today.startsOn(fmtDay(j.startDate, { day: 'numeric', month: 'short' }))}</span>
                 </span>

@@ -13,6 +13,7 @@ import { useScheduleUI } from '../calendar/calendarUI';
 import { colorVar } from '../journeys/parts';
 import { EquipmentRow, WorkoutFacts } from './WorkoutMeta';
 import { WorkoutMenu } from './WorkoutMenu';
+import { JourneyIcon } from '../journeys/JourneyIcon';
 
 export interface WorkoutCardProps {
   c: Circuit;
@@ -77,7 +78,7 @@ export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', s
       {mine.length > 0 && (
         <span className="flex min-w-0 items-center gap-1 font-semibold" title={mine.map((j) => j.name).join(', ')}>
           <span aria-hidden className="h-3.5 w-1 shrink-0 rounded-full" style={{ background: colorVar(mine[0].color) }} />
-          <span aria-hidden>{mine[0].icon}</span>
+          <JourneyIcon icon={mine[0].icon} color={mine[0].color} className="size-4" />
           <span className={grid ? 'sr-only' : 'min-w-0 truncate'}><span className="sr-only">{t.journeys.filter}: </span>{mine[0].name}</span>
           {mine.length > 1 && <span className="shrink-0">+{mine.length - 1}</span>}
         </span>

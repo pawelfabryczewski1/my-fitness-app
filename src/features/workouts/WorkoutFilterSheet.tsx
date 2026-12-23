@@ -1,13 +1,14 @@
 import { useState, type ReactNode } from 'react';
-import type { Circuit, Folder } from '../../domain/types';
+import type { Circuit, Folder, Journey } from '../../domain/types';
 import { matchesWorkout, type FilterGroup, type WorkoutFacets } from '../../domain/search/workoutFilters';
 import { fitsMinutes } from '../../domain/summary/summary';
 import { TIME_CHOICES, useWorkoutsStore } from '../../state/workoutsStore';
 import { Chip } from '../../ui/Chip';
 import { Sheet, SheetButton } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
+import { JourneyIcon } from '../journeys/JourneyIcon';
 
-export interface FilterOption { key: string; label: string }
+export interface FilterOption { key: string; label: string; journey?: Pick<Journey, 'icon' | 'color'> }
 export type FilterOptions = Record<FilterGroup, FilterOption[]>;
 
 /** One group of options. Closed, it still says what is picked. */
@@ -41,7 +42,7 @@ export function WorkoutFilterSheet({ options, folders, facets, resultCount, onCl
         {options[g].map((o) => {
           const on = f[g].includes(o.key);
           const n = pool.filter((w) => (w[g] as string[]).includes(o.key)).length;
-          return <Chip key={o.key} active={on} disabled={!on && n === 0} onClick={() => toggle(g, o.key)}>{o.label} <span className={on ? '' : 'text-muted'}>{n}</span></Chip>;
+          return <Chip key={o.key} active={on} disabled={!on && n === 0} onClick={() => toggle(g, o.key)}>{o.journey && <JourneyIcon icon={o.journey.icon} color={on ? undefined : o.journey.color} className="mr-1.5 size-5 align-[-0.3em]" />}{o.label} <span className={on ? '' : 'text-muted'}>{n}</span></Chip>;
         })}
         {extra}
       </Group>

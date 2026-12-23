@@ -13,6 +13,7 @@ import { Stepper } from '../../ui/Stepper';
 import { MilestonesEditor } from './Milestones';
 import { colorVar, WorkoutPicker } from './parts';
 import { t } from '../../i18n/en';
+import { JourneyIcon, journeyIconName } from './JourneyIcon';
 
 const field = 'h-12 w-full rounded-xl border border-line bg-bg px-3 text-[17px]';
 const area = 'w-full rounded-xl border border-line bg-bg p-3 text-[17px]';
@@ -87,8 +88,8 @@ export function JourneyEditorPage() {
               <span className={label}>{t.journeys.icon}</span>
               <div className="flex flex-wrap gap-2">
                 {[...new Set([...ICONS, j.icon])].map((ic) => (
-                  <button key={ic} onClick={() => set({ icon: ic })} aria-pressed={j.icon === ic} aria-label={`${t.journeys.icon} ${ic}`}
-                    className={`size-12 rounded-xl text-2xl ${j.icon === ic ? 'bg-accent' : 'bg-surface-2'}`}>{ic}</button>
+                  <button key={ic} onClick={() => set({ icon: ic })} aria-pressed={j.icon === ic} aria-label={`${t.journeys.icon}: ${journeyIconName(ic)}`}
+                    className={`flex size-12 items-center justify-center rounded-xl ${j.icon === ic ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}><JourneyIcon icon={ic} className="size-7" /></button>
                 ))}
               </div>
             </div>

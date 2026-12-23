@@ -7,6 +7,7 @@ import { isCompleted } from '../../domain/history/stats';
 import { colorVar } from '../journeys/parts';
 import { t } from '../../i18n/en';
 import type { CalendarData } from './calendarUI';
+import { JourneyIcon } from '../journeys/JourneyIcon';
 
 type ShownStatus = ScheduleStatus | 'unplanned' | 'partial';
 
@@ -40,7 +41,7 @@ export function JourneyMark({ j }: { j?: Journey }) {
   if (!j) return null;
   return (
     <span className="inline-flex max-w-40 items-center gap-1 rounded-md border px-1.5 text-[13px] font-semibold" style={{ borderColor: colorVar(j.color), color: colorVar(j.color) }}>
-      <span aria-hidden>{j.icon}</span><span className="truncate">{j.name}</span>
+      <JourneyIcon icon={j.icon} className="size-4" /><span className="truncate">{j.name}</span>
     </span>
   );
 }
