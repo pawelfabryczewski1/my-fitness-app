@@ -15,6 +15,7 @@ const DRAWINGS: Record<string, ReactNode> = {
   bench: <path d="M3 12h13l4.5-6.5M6 12v7M14 12v7" />,
   box: <path d="m12 3.5 8 4.3v8.4l-8 4.3-8-4.3V7.8zM4 7.8l8 4.4 8-4.4M12 12.2v8.3" />,
   medball: <><circle cx="12" cy="12" r="8.5" /><path d="M4.5 8c5 3.5 10 3.5 15 0M4.5 16c5-3.5 10-3.5 15 0" /></>,
+  ball: <><circle cx="12" cy="12" r="8.5" /><path d="M12 8.2l3.6 2.6-1.4 4.2H9.8l-1.4-4.2zM12 8.2V3.6M15.6 10.8l4.3-1.4M14.2 15l2.7 3.7M9.8 15l-2.7 3.7M8.4 10.8L4.1 9.4" /></>,
   trx: <path d="M12 2.5v4L7 16M12 6.5 17 16M4 20l3-4 3 4zM14 20l3-4 3 4z" />,
   stabilityBall: <><circle cx="12" cy="12" r="9" /><path d="M7 10.5A5.5 5.5 0 0 1 11.5 6.5" /></>,
   jumpRope: <path d="M5.5 3v6M18.5 3v6M5.5 9c0 15.5 13 15.5 13 0" />,

@@ -16,22 +16,22 @@ beforeEach(async () => {
 describe('workouts export / import', () => {
   it('round-trips: imported copies get new ids, unique names and their folder', async () => {
     const { file, count } = await exportCircuits();
-    expect(count).toBe(64);
+    expect(count).toBe(78);
     const before = await db.circuits.count();
     const r = await importCircuits(JSON.parse(JSON.stringify(file)));
-    expect(r.added).toBe(64);
+    expect(r.added).toBe(78);
     expect(r.names).toContain('ABS-01 (2)');
     const all = await db.circuits.toArray();
-    expect(all).toHaveLength(before + 64);
+    expect(all).toHaveLength(before + 78);
     expect(new Set(all.map((c) => c.id)).size).toBe(all.length);
-    expect(await db.folders.count()).toBe(7); // reused "Ready-made", "Journey workouts", "Mobility sets", "Strength sets", "Road to a Stronger Goal Kick", "Speed & Power" and "Hip Mobility"
+    expect(await db.folders.count()).toBe(8); // reused "Ready-made", "Journey workouts", "Mobility sets", "Strength sets", "Road to a Stronger Goal Kick", "Speed & Power", "Hip Mobility" and "Daily & Game Day"
   });
 
   it('exports only the chosen workouts and skips drafts', async () => {
     const abs = (await db.circuits.toArray()).find((c) => c.name === 'ABS-01')!;
     await db.circuits.update(abs.id, { isDraft: true });
     const { count } = await exportCircuits();
-    expect(count).toBe(63);
+    expect(count).toBe(77);
     const mix = (await db.circuits.toArray()).find((c) => c.name === 'MIX-01')!;
     expect((await exportCircuits([mix.id])).count).toBe(1);
   });
