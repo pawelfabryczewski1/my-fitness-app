@@ -1,0 +1,38 @@
+import { useEffect, useMemo } from 'react';
+import { useEquipment } from '../../../data/hooks';
+import type { TodayStyle } from '../../../domain/types';
+import { Loading } from '../../../ui/Loading';
+import type { CalendarData } from '../../calendar/calendarUI';
+import { useCalendarData } from '../../calendar/calendarUI';
+import { useUnsaved } from '../../player/useUnsaved';
+import { Cover } from './Cover';
+import { Deck } from './Deck';
+import { FIGURES } from './figures';
+import { Heartbeat } from './Heartbeat';
+import { Poster } from './Poster';
+import { todayView } from './view';
+
+type Styled = Exclude<TodayStyle, 'standard'>;
+const PAGES = { cover: Cover, poster: Poster, heartbeat: Heartbeat, deck: Deck };
+
+/** Today in one of the picture styles; the same data as the Standard page. */
+export function StyledToday({ style }: { style: Styled }) {
+  const data = useCalendarData();
+  const equipment = useEquipment();
+  useEffect(() => {
+    if (style === 'heartbeat') return;
+    // Fetches the other people as well, so tomorrow's page is complete without a connection.
+    const timer = window.setTimeout(() => { for (const f of Object.values(FIGURES)) new Image().src = f.src; }, 2500);
+    return () => window.clearTimeout(timer);
+  }, [style]);
+  const available = useMemo(() => new Set((equipment ?? []).filter((e) => e.available).map((e) => e.key)), [equipment]);
+  return data && equipment ? <Page style={style} data={data} available={available} /> : <Loading />;
+}
+
+function Page({ style, data, available }: { style: Styled; data: CalendarData; available: Set<string> }) {
+  const { unsaved, drop } = useUnsaved(data);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `unsaved` is a new object each time; its parts say when it changed
+  const v = useMemo(() => todayView(data, unsaved, available), [data, available, unsaved?.to, unsaved?.finished]);
+  const Style = PAGES[style];
+  return <Style v={v} onDrop={drop} />;
+}

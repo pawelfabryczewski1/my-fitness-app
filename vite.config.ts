@@ -49,6 +49,11 @@ export default defineConfig({
         globIgnores: ['splash/**', 'exercise-media/**'],
         // Intro clips (if added) are cached the first time they play, never precached.
         runtimeCaching: [{
+          // The people on the Today page styles: only fetched once one of those styles is on.
+          urlPattern: /\/assets\/.*\.webp$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'today-figures', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 40 } },
+        }, {
           urlPattern: /\/intro\/.*\.(?:webm|mp4|jpg|webp)$/,
           handler: 'CacheFirst',
           options: { cacheName: 'intro-media', rangeRequests: true, cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 6 } },

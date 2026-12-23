@@ -81,3 +81,6 @@ export const themeById = (id: string | undefined): Theme => THEMES.find((t) => t
 
 /** surface2 → surface-2, onAccent → on-accent */
 export const cssVarName = (key: string) => `--color-${key.replace(/([A-Z])/g, '-$1').replace(/(\d)/, '-$1').toLowerCase()}`;
+
+/** Tokens as CSS variables for one part of the page, which then has its own colours. */
+export const tokenVars = (tokens: ThemeTokens) => Object.fromEntries(Object.entries(tokens).map(([k, v]) => [cssVarName(k), v])) as Record<string, string>;

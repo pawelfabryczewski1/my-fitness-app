@@ -43,6 +43,8 @@ The clip is never precached. It loads after the splash, only on a decent connect
 
 Files in `public/exercise-media/realistic/` are supplied by Pawel. The originals are not in this repository.
 
+The cut-out people on the Today page (`src/features/today/figures/`) are made from twelve of these pictures with `scripts/cut-today-figures.py`. The small pictures in Settings (`src/features/settings/today-previews/`) are screenshots of the app.
+
 ## Body drawing of the muscle map
 
 `src/features/muscles/bodyShapes.ts` is based on [react-native-body-highlighter](https://www.npmjs.com/package/react-native-body-highlighter) 3.2.0, changed for LevelApp: sides renamed to the person's own left and right; lats, hip flexors, hip abductors and flanks made separate; outer hip added. The deep belly muscle in `BodyFigure.tsx` is our own. Licence of the original:

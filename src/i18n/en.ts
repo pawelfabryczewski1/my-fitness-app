@@ -7,6 +7,7 @@ import { landscapeEn } from './landscape.en';
 import { tvLinkEn } from './tvLink.en';
 import { uiEn } from './ui.en';
 import { discoverEn } from './discover.en';
+import { todayStylesEn } from './todayStyles.en';
 import { statsEn } from './stats.en';
 import { musclesEn } from './muscles.en';
 import { balanceEn } from './balance.en';
@@ -50,6 +51,7 @@ export const en = {
   muscles: musclesEn,
   balance: balanceEn,
   discover: discoverEn,
+  todayStyles: todayStylesEn,
   ui: uiEn,
   guided: guidedEn,
   access: accessEn,

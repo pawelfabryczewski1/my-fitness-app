@@ -4,7 +4,7 @@ import { ExerciseDetailPage } from '../features/library/ExerciseDetailPage';
 import { WorkoutsPage } from '../features/workouts/WorkoutsPage';
 import { HistoryPage } from '../features/history/HistoryPage';
 import { JourneysPage } from '../features/journeys/JourneysPage';
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, type CSSProperties } from 'react';
 import { launchHandle } from './launch/prefs';
 import { t } from '../i18n/en';
 import { UpdateBanner } from './UpdateBanner';
@@ -23,6 +23,9 @@ import { TvNotices } from '../features/tv/TvNotices';
 import { MirroringHelper, PrivateScreen } from '../features/tv/Mirroring';
 import { useMirroring } from '../tv/mirroring';
 import { TodayPage } from '../features/today/TodayPage';
+import { LOOKS } from '../features/today/styles/looks';
+import { useTodayStyle } from '../features/today/styles/useTodayStyle';
+import { tokenVars } from '../theme/themes';
 import { MainNav, SectionBar } from './Navigation';
 import { screenTitle, sectionRoot, visiblePillars } from './nav';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -59,6 +62,7 @@ const CollectionPage = lazy(() => import('../features/workouts/CollectionPage').
 const StatsPage = lazy(() => import('../features/stats/StatsPage').then((m) => ({ default: m.StatsPage })));
 const BalancePage = lazy(() => import('../features/balance/BalancePage').then((m) => ({ default: m.BalancePage })));
 const MusclesPage = lazy(() => import('../features/muscles/MusclesPage').then((m) => ({ default: m.MusclesPage })));
+const StyledToday = lazy(() => import('../features/today/styles/StyledToday').then((m) => ({ default: m.StyledToday })));
 /** The screens most people open next, fetched once the first one is up, so they open without a wait. */
 const NEXT = [playerPage, builderPage, journeyDetailPage, coachPage, settingsPage, historyDetailPage];
 
@@ -79,7 +83,20 @@ function AppShell() {
   const strip = (offline || mirroring) && !inPlayer;
   const can = (p: Parameters<typeof perms.has>[0]) => perms.has(p);
   const pillars = visiblePillars(can);
-  const section = inPlayer ? undefined : sectionRoot(path, pillars);
+  const allowed = routeAllowed(path, can);
+  // Today in a picture style brings its own top and its own colours, tabs included.
+  const todayStyle = useTodayStyle();
+  const styled = path.replace(/\/+$/, '') === '/today' && allowed && todayStyle !== 'standard' ? todayStyle : undefined;
+  const look = styled && LOOKS[styled];
+  const section = inPlayer || styled ? undefined : sectionRoot(path, pillars);
+  const ground = look?.top;
+  useEffect(() => {
+    const bar = document.querySelector('meta[name="theme-color"]');
+    const before = bar?.getAttribute('content');
+    if (!bar || !before || !ground) return;
+    bar.setAttribute('content', ground);
+    return () => bar.setAttribute('content', before);
+  }, [ground]);
   useEffect(() => notePath(path), [path]);
   useEffect(() => { document.title = `${screenTitle(path)} · LevelApp`; }, [path]);
   // First screen is on the page: the splash may hand over now.
@@ -88,11 +105,10 @@ function AppShell() {
     const timer = window.setTimeout(() => { for (const load of NEXT) load().catch(() => undefined); }, 1500);
     return () => window.clearTimeout(timer);
   }, []);
-  const allowed = routeAllowed(path, can);
   // Lists and forms stay readable on wide screens; the player and the admin tables use the full width.
-  const width = inPlayer || path.startsWith('/admin') ? '' : 'mx-auto w-full max-w-5xl';
+  const width = inPlayer || path.startsWith('/admin') ? '' : styled ? 'w-full' : 'mx-auto w-full max-w-5xl';
   return (
-    <div className="flex h-full flex-col">
+    <div className={`flex h-full flex-col ${look ? 'bg-bg text-text' : ''}`} style={look && { ...tokenVars(look.tokens), colorScheme: look.kind } as CSSProperties}>
       <button type="button" onClick={() => document.getElementById('content')?.focus()}
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:rounded-xl focus:bg-accent focus:px-4 focus:py-3 focus:font-semibold focus:text-on-accent">{t.ui.skipToContent}</button>
       <MirroringHelper inWorkout={inPlayer} />
@@ -104,7 +120,7 @@ function AppShell() {
         {!allowed ? <NotAllowed /> : <ErrorBoundary resetKey={path}><Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<Navigate to={homePath(can)} replace />} />
-          <Route path="/today" element={<TodayPage />} />
+          <Route path="/today" element={todayStyle === 'standard' ? <TodayPage /> : <StyledToday style={todayStyle} />} />
           <Route path="/workouts" element={<WorkoutsPage />} />
           <Route path="/workouts/c/:key" element={<CollectionPage />} />
           <Route path="/circuits/:id" element={can('training.personal') ? <BuilderPage /> : <WorkoutReadOnly />} />
