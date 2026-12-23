@@ -9,6 +9,8 @@ const SURFACE: Record<string, [number, number, number]> = {
   oneArmRow: [38, 72, 68], concentrationCurl: [30, 56, 73], wristCurl: [30, 56, 73],
   bulgarian: [6, 30, 0], benchDip: [12, 36, 66], hipThrust: [12, 38, 66],
   stepUp: [46, 72, 0], boxJump: [50, 76, 0],
+  hipAirplaneHold: [66, 92, 70], hipHike: [34, 48, 83], benchHipRotate: [56, 80, 0], fig4Stand: [26, 48, 78], elevatedSideLunge: [62, 86, 0],
+  elevatedPigeonDrive: [58, 88, 0], ballFootFlare: [34, 66, 59],
 };
 
 const ink = 'var(--color-floor)';

@@ -198,6 +198,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_90-90-external-rotation-lift",
+    "explainer": {
+      "summary": "From 90/90, lift the front foot off the floor to build strength in outward hip rotation.",
+      "steps": [
+        "Sit in 90/90, both knees bent at right angles.",
+        "Sit tall over the front leg.",
+        "Press the front knee down and lift the front foot.",
+        "Hold for two seconds and lower slowly."
+      ],
+      "cues": [
+        "Knee down, foot up",
+        "Chest tall",
+        "Small lift counts"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back to get higher",
+          "fix": "Sit tall and lift only as high as you can without leaning."
+        },
+        {
+          "mistake": "The front knee comes up too",
+          "fix": "Press the knee into the floor before you lift the foot."
+        }
+      ],
+      "breathing": "Breathe out as you lift, in as you lower.",
+      "safetyNote": "Move only in a pain-free range; stop if your knee hurts.",
+      "regressionId": "ex_90-90-hip-opener",
+      "progressionId": "ex_90-90-hip-lift",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Sit tall in 90/90",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Front foot lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000036,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_90-90-hamstring-flush",
     "explainer": {
       "summary": "Straightening and bending the knee with the hip held at 90°, warming up the hamstring.",
@@ -256,6 +316,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800125,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_90-90-hip-hurdle",
+    "explainer": {
+      "summary": "From 90/90, lift the whole back leg and carry it to the front as if over a hurdle.",
+      "steps": [
+        "Sit in 90/90, hands on the floor if you need them.",
+        "Lift the back knee and foot off the floor.",
+        "Carry the leg around to the front.",
+        "Touch the foot down, then carry it back."
+      ],
+      "cues": [
+        "Knee and foot together",
+        "Chest tall",
+        "Quiet landing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Dragging the foot on the floor",
+          "fix": "Lift first, then move; use your hands behind you to help."
+        },
+        {
+          "mistake": "Leaning back to get higher",
+          "fix": "Sit tall and lift only as high as you can without leaning."
+        }
+      ],
+      "breathing": "Breathe out as the leg travels.",
+      "safetyNote": "Move only in a pain-free range; stop if your knee hurts.",
+      "regressionId": "ex_90-90-internal-rotation-lift",
+      "progressionId": "ex_shin-box-get-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Sit in 90/90",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Back leg lifts over",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Foot lands in front",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000038,
       "updatedBy": "admin"
     }
   },
@@ -454,6 +574,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797724800000,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_90-90-internal-rotation-lift",
+    "explainer": {
+      "summary": "From 90/90, lift the back foot while the knee stays down to train inward hip rotation.",
+      "steps": [
+        "Sit in 90/90 with your chest tall.",
+        "Keep the back knee on the floor.",
+        "Lift the back foot off the floor.",
+        "Hold for two seconds and lower slowly."
+      ],
+      "cues": [
+        "Back knee stays down",
+        "Lift the heel",
+        "Stay tall"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Tipping over to the front side",
+          "fix": "Put one hand on the floor and keep your chest over your hips."
+        },
+        {
+          "mistake": "Lifting the whole leg",
+          "fix": "Press the back knee down and raise only the foot."
+        }
+      ],
+      "breathing": "Breathe out as you lift, in as you lower.",
+      "safetyNote": "A cramp is common at first; rest and make the lift smaller. Stop if your knee hurts.",
+      "regressionId": "ex_half-kneeling-hip-internal-rotation",
+      "progressionId": "ex_90-90-hip-hurdle",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Sit tall in 90/90",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Back foot lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000037,
       "updatedBy": "admin"
     }
   },
@@ -2983,6 +3163,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_banded-bridge-march",
+    "explainer": {
+      "summary": "Hold a bridge and lift one knee at a time against a mini band around your feet.",
+      "steps": [
+        "Lie on your back, mini band around your feet.",
+        "Lift your hips into a bridge.",
+        "Pull one knee towards you against the band.",
+        "Put it down and change legs."
+      ],
+      "cues": [
+        "Hips stay up",
+        "Knee to chest",
+        "Slow change"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Hips drop when the foot lifts",
+          "fix": "Squeeze the standing glute before you lift."
+        },
+        {
+          "mistake": "Rocking side to side",
+          "fix": "Move slower and keep both hip bones level."
+        }
+      ],
+      "breathing": "Breathe out as the knee comes in.",
+      "safetyNote": "Use a light band; stop if your lower back tightens.",
+      "regressionId": "ex_banded-glute-bridge",
+      "progressionId": "ex_banded-single-leg-glute-bridge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bridge, band on feet",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One knee drives in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Change legs",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000067,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_banded-burpee",
     "explainer": {
       "summary": "Burpees with a mini band above the knees, adding work for your hips.",
@@ -3492,6 +3732,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_banded-drop-squat",
+    "explainer": {
+      "summary": "Drop fast from narrow feet into a wide squat and push the band apart.",
+      "steps": [
+        "Put a mini band above your knees, feet narrow.",
+        "Rise tall, then drop and jump the feet wide.",
+        "Land in a half squat, knees pushed out.",
+        "Hold for a second and hop back in."
+      ],
+      "cues": [
+        "Drop fast, land quiet",
+        "Knees out",
+        "Hold the landing"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Knees caving in",
+          "fix": "Push your knees out over your toes when you load and land."
+        },
+        {
+          "mistake": "Landing on stiff legs",
+          "fix": "Bend your knees every time you land."
+        }
+      ],
+      "breathing": "Breathe out as you land.",
+      "safetyNote": "Use a light band and stop when landings get loud.",
+      "regressionId": "ex_snap-down-landing",
+      "progressionId": "ex_banded-jump-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Tall, feet narrow",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Drop wide, knees out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Hop back in",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000069,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_banded-face-pull",
     "explainer": {
       "summary": "Pulling a band towards your forehead with elbows high, building rear shoulders and upper back.",
@@ -3807,6 +4107,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800169,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_banded-half-kneeling-hip-opener",
+    "explainer": {
+      "summary": "Half-kneel with a mini band above your knees and open the front knee against it.",
+      "steps": [
+        "Put a mini band just above your knees.",
+        "Kneel on one knee, front foot flat.",
+        "Step the front foot and knee out wide.",
+        "Step back in with control."
+      ],
+      "cues": [
+        "Lead with the knee",
+        "Hips face forward",
+        "Fight the band back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "The band pulls you back fast",
+          "fix": "Take two seconds to come in."
+        },
+        {
+          "mistake": "Leaning to the side",
+          "fix": "Squeeze the back glute and stay tall."
+        }
+      ],
+      "breathing": "Breathe out as you open.",
+      "safetyNote": "Kneel on a soft mat.",
+      "regressionId": "ex_half-kneeling-side-lunge-rock",
+      "progressionId": "ex_banded-hip-opener",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Band above the knees",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Front leg opens wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Step in slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000068,
       "updatedBy": "admin"
     }
   },
@@ -8325,6 +8685,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_bear-to-downward-dog",
+    "explainer": {
+      "summary": "Push from a low bear hover up into downward dog to wake up shoulders and hamstrings.",
+      "steps": [
+        "Kneel on all fours, toes tucked.",
+        "Lift your knees just off the floor.",
+        "Push your hips up and back, legs long.",
+        "Bend your knees and return to the hover."
+      ],
+      "cues": [
+        "Push the floor away",
+        "Hips high",
+        "Knees hover"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shoulders by the ears",
+          "fix": "Turn the elbows in and push the hands down."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Bend your knees a little and lift the hips higher."
+        }
+      ],
+      "breathing": "Breathe out as the hips rise.",
+      "safetyNote": "Use fists or handles if your wrists hurt.",
+      "regressionId": "ex_cat-cow",
+      "progressionId": "ex_plank-to-downward-dog",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Bear, knees hover",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips up, legs long",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to the hover",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000061,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_bench-dip",
     "explainer": {
       "summary": "Lowering and pressing your body with hands on a bench behind you, working the triceps.",
@@ -8386,6 +8806,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800194,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_bench-hip-rotation",
+    "explainer": {
+      "summary": "Put one foot on a bench and move the knee in and out for easy hip rotation.",
+      "steps": [
+        "Stand and put one foot on a bench.",
+        "Put your hands on your hips.",
+        "Move the raised knee out to the side.",
+        "Bring it back across the middle."
+      ],
+      "cues": [
+        "Foot stays flat",
+        "Hips face forward",
+        "Big, slow moves"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Turning the whole body",
+          "fix": "Keep your belt buckle pointing forward."
+        },
+        {
+          "mistake": "Rolling the foot over",
+          "fix": "Press the whole foot into the bench."
+        }
+      ],
+      "breathing": "Breathe slowly; breathe out as you move into the stretch.",
+      "safetyNote": "Use a bench or chair that cannot slide.",
+      "regressionId": "ex_single-leg-hip-opener",
+      "progressionId": "ex_elevated-side-lunge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Foot on the bench",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee opens out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Knee crosses in",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000062,
       "updatedBy": "admin"
     }
   },
@@ -13470,6 +13950,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_crossed-knee-sit-back",
+    "explainer": {
+      "summary": "Cross one knee behind the other on all fours and sit back to release glutes and lower back.",
+      "steps": [
+        "Kneel on all fours.",
+        "Place one knee behind and across the other.",
+        "Move your feet apart to the sides.",
+        "Sit back and walk your hands forward."
+      ],
+      "cues": [
+        "Knees crossed",
+        "Sit straight back",
+        "Long arms"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Forcing the hips down",
+          "fix": "Stop where the stretch is mild and breathe."
+        },
+        {
+          "mistake": "Feet too close together",
+          "fix": "Move the feet wider so your hips fit between."
+        }
+      ],
+      "breathing": "Five long breaths each side.",
+      "safetyNote": "Move only in a pain-free range; stop if your knee hurts.",
+      "regressionId": "ex_childs-pose",
+      "progressionId": "ex_pigeon-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Cross the knees",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sit back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Reach the arms long",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000059,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_crow-pose",
     "explainer": {
       "summary": "An arm balance with knees resting on your upper arms that builds wrist, arm and core strength.",
@@ -14228,6 +14768,246 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800111,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_deep-squat-knee-drops",
+    "explainer": {
+      "summary": "Stay low in a squat and turn one knee down at a time to free inward hip rotation.",
+      "steps": [
+        "Sit in a deep squat, feet wide.",
+        "Hold your arms in front for balance.",
+        "Turn one knee in and down to the floor.",
+        "Lift it back and change sides."
+      ],
+      "cues": [
+        "Stay low",
+        "Turn on the toes",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Standing up between sides",
+          "fix": "Stay as low as you can the whole time."
+        },
+        {
+          "mistake": "Dropping the knee hard",
+          "fix": "Lower it slowly until it just touches."
+        }
+      ],
+      "breathing": "Breathe in a steady rhythm.",
+      "safetyNote": "Use a mat or hold on to a post if your knees feel sore.",
+      "regressionId": "ex_supported-90-90-hip-switch",
+      "progressionId": "ex_shin-box-get-up",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Deep squat, feet wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One knee turns down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Up and change",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000046,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_deep-squat-reach",
+    "explainer": {
+      "summary": "Hold a deep squat and reach one arm to the ceiling to open hips and upper back.",
+      "steps": [
+        "Sit in a deep squat, one hand on the floor.",
+        "Press that arm against the inner knee.",
+        "Turn your chest and reach the other arm up.",
+        "Come back and change sides."
+      ],
+      "cues": [
+        "Heels down",
+        "Turn from the chest",
+        "Eyes follow the hand"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Heels lifting",
+          "fix": "Put a thin plate or folded mat under your heels."
+        },
+        {
+          "mistake": "Only lifting the arm",
+          "fix": "Turn your ribs first; the arm follows."
+        }
+      ],
+      "breathing": "Breathe out as you turn.",
+      "safetyNote": "Hold a post if you cannot stay balanced.",
+      "regressionId": "ex_deep-squat-hold",
+      "progressionId": "ex_worlds-greatest-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Deep squat, hand down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Turn and reach up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back, change sides",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000047,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_deep-squat-side-shift",
+    "explainer": {
+      "summary": "Sit low in a squat and shift your weight from foot to foot to loosen hips and ankles.",
+      "steps": [
+        "Sit in a deep squat, elbows inside your knees.",
+        "Bring your palms together.",
+        "Shift your hips over one foot.",
+        "Glide across to the other foot."
+      ],
+      "cues": [
+        "Stay low",
+        "Both heels down",
+        "Elbows push out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rising as you shift",
+          "fix": "Keep your hips at the same height all the way."
+        },
+        {
+          "mistake": "Knees falling in",
+          "fix": "Push your elbows into your knees."
+        }
+      ],
+      "breathing": "Breathe slowly; breathe out as you move into the stretch.",
+      "safetyNote": "Move only in a pain-free range; stop if your knee hurts.",
+      "regressionId": "ex_deep-squat-hold",
+      "progressionId": "ex_cossack-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Deep squat, palms together",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Shift to one foot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Glide to the other",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000048,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_deep-squat-to-forward-fold",
+    "explainer": {
+      "summary": "Go from a deep squat to a straight-leg fold and back to open hips and hamstrings.",
+      "steps": [
+        "Stand a bit wider than your hips and fold down.",
+        "Hold your toes or ankles.",
+        "Pull yourself into a deep squat, chest up.",
+        "Lift your hips and straighten your legs."
+      ],
+      "cues": [
+        "Hold your toes",
+        "Chest up in the squat",
+        "Hips high in the fold"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Heels lifting in the squat",
+          "fix": "Widen your stance or put a thin plate under the heels."
+        },
+        {
+          "mistake": "Locking the knees hard",
+          "fix": "Straighten only until you feel a stretch."
+        }
+      ],
+      "breathing": "Breathe in down, out as you fold.",
+      "safetyNote": "Come up slowly if you get dizzy.",
+      "regressionId": "ex_standing-forward-fold-pulse",
+      "progressionId": "ex_deep-squat-reach",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Deep squat, chest up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips up, legs long",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back into the squat",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000045,
       "updatedBy": "admin"
     }
   },
@@ -15619,6 +16399,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800120,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_drop-to-k-block",
+    "explainer": {
+      "summary": "Drop from a ready stance into a goalkeeper K-block: one knee down, other leg closing the space.",
+      "steps": [
+        "Stand in a low, wide ready stance.",
+        "Turn one knee in and drop it down.",
+        "Keep the other foot out and bent.",
+        "Spread your arms low, then stand up again."
+      ],
+      "cues": [
+        "Drop straight down",
+        "Close the gap",
+        "Chest up, arms wide"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Falling onto the knee",
+          "fix": "Lower yourself with the other leg and use a mat."
+        },
+        {
+          "mistake": "A gap between the legs",
+          "fix": "Bring the dropped knee close to the other heel."
+        }
+      ],
+      "breathing": "Breathe out as you drop.",
+      "safetyNote": "Learn it slowly on grass or a mat; skip it with sore knees.",
+      "regressionId": "ex_deep-squat-knee-drops",
+      "progressionId": "ex_lateral-shuffle",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Low ready stance",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee drops, arms wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Up and change",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000071,
       "updatedBy": "admin"
     }
   },
@@ -17979,6 +18819,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_elevated-pigeon-hip-drive",
+    "explainer": {
+      "summary": "With your front shin on a bench, sink into pigeon and drive the hips up again.",
+      "steps": [
+        "Put one shin across a bench in front of you.",
+        "Step the other foot back.",
+        "Bend the back knee and sink your hips.",
+        "Press the shin down and drive up tall."
+      ],
+      "cues": [
+        "Shin presses down",
+        "Hips forward",
+        "Chest tall"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Pushing only with the back leg",
+          "fix": "Press the front shin into the bench first."
+        },
+        {
+          "mistake": "Twisting the hips open",
+          "fix": "Point both hip bones to the front."
+        }
+      ],
+      "breathing": "Breathe out as you drive up.",
+      "safetyNote": "Pad the bench and bring the foot closer if your knee hurts.",
+      "regressionId": "ex_pigeon-stretch",
+      "progressionId": "ex_elevated-pigeon-pnf-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Shin on the bench",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sink down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Drive up tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000065,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_elevated-pigeon-pnf-stretch",
     "explainer": {
       "summary": "A pigeon stretch with the front shin on a bench, using press-and-relax PNF to open the glute.",
@@ -18161,6 +19061,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800126,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_elevated-side-lunge",
+    "explainer": {
+      "summary": "Rest one straight leg on a bench beside you and squat on the other leg.",
+      "steps": [
+        "Stand beside a bench, one heel on top.",
+        "Keep that leg straight, toes up.",
+        "Bend the standing knee and sit back.",
+        "Push up through the standing foot."
+      ],
+      "cues": [
+        "Raised leg straight",
+        "Sit back",
+        "Chest up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Going too deep too soon",
+          "fix": "Use a lower box and stop at a mild stretch."
+        },
+        {
+          "mistake": "The knee caves in",
+          "fix": "Push the standing knee out over the toes."
+        }
+      ],
+      "breathing": "Breathe in down, out up.",
+      "safetyNote": "Use a low, stable box first; stop at any sharp groin pull.",
+      "regressionId": "ex_lateral-lunge",
+      "progressionId": "ex_elevated-adductor-lift",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Heel on the bench",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sit into the hip",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push up tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000064,
       "updatedBy": "admin"
     }
   },
@@ -18921,6 +19881,126 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_figure-four-reverse-tabletop",
+    "explainer": {
+      "summary": "Cross one ankle over the other knee and lift your hips from a seated crab position.",
+      "steps": [
+        "Sit with your hands behind you, feet flat.",
+        "Cross one ankle over the other knee.",
+        "Push through the foot and lift your hips.",
+        "Lower slowly to just above the floor."
+      ],
+      "cues": [
+        "Push through the heel",
+        "Chest open",
+        "Knee stays out"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Sinking into the shoulders",
+          "fix": "Push the floor away with your hands."
+        },
+        {
+          "mistake": "Half a lift",
+          "fix": "Squeeze the glute until hips and chest are level."
+        }
+      ],
+      "breathing": "Breathe out as you lift, in as you lower.",
+      "safetyNote": "Turn your fingers outward if your wrists hurt.",
+      "regressionId": "ex_reverse-tabletop",
+      "progressionId": "ex_single-leg-glute-bridge",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Ankle over the knee",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips lift high",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower with control",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000054,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_figure-four-sit-to-stand",
+    "explainer": {
+      "summary": "Stand up from a bench on one leg with the other ankle crossed over the knee.",
+      "steps": [
+        "Sit on a bench and cross one ankle over the knee.",
+        "Lean your chest forward, arms in front.",
+        "Stand up on the bottom leg.",
+        "Sit back down slowly."
+      ],
+      "cues": [
+        "Chest forward",
+        "Push through the heel",
+        "Sit down slowly"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Dropping onto the bench",
+          "fix": "Count three seconds down or use a higher seat."
+        },
+        {
+          "mistake": "The knee caves in",
+          "fix": "Push the standing knee out over the toes."
+        }
+      ],
+      "breathing": "Breathe out as you stand.",
+      "safetyNote": "Hold a wall or use a higher seat at first.",
+      "regressionId": "ex_seated-figure-4-stretch",
+      "progressionId": "ex_single-leg-squat-to-bench",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Sit, ankle crossed",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Stand on one leg",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Sit down slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000063,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_fingertip-push-up",
     "explainer": {
       "summary": "A push-up on your fingertips, building chest strength and grip.",
@@ -19610,6 +20690,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800144,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_frog-foot-lifts",
+    "explainer": {
+      "summary": "Hold the frog position and lift one foot at a time to strengthen the end of your range.",
+      "steps": [
+        "Go on your forearms with your knees wide.",
+        "Line up each foot behind its knee.",
+        "Lift one foot without moving the knee.",
+        "Lower slowly and change sides."
+      ],
+      "cues": [
+        "Knees stay heavy",
+        "Lift the foot only",
+        "Flat back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rocking the hips to lift higher",
+          "fix": "Keep your hips level and lift a few centimetres."
+        },
+        {
+          "mistake": "Arching the lower back",
+          "fix": "Tighten your stomach before each lift."
+        }
+      ],
+      "breathing": "Breathe out as you lift, in as you lower.",
+      "safetyNote": "Put a mat under your knees; bring the knees closer if your groin pinches.",
+      "regressionId": "ex_frog-stretch",
+      "progressionId": "ex_prone-internal-rotation-with-adductor-squeeze",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Frog, knees wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "One foot lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower and change",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000040,
       "updatedBy": "admin"
     }
   },
@@ -22030,6 +23170,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_half-kneeling-hip-cars",
+    "explainer": {
+      "summary": "Kneel beside a wall and draw the biggest controlled circle you can with the free leg.",
+      "steps": [
+        "Half-kneel beside a wall and hold it.",
+        "Lift the front knee to hip height.",
+        "Open the knee to the side and back.",
+        "Bring the leg through to the front again."
+      ],
+      "cues": [
+        "Big, slow circle",
+        "Hips stay still",
+        "Squeeze the kneeling glute"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Turning the whole body",
+          "fix": "Make the circle smaller until only the hip moves."
+        },
+        {
+          "mistake": "Going fast",
+          "fix": "Count four seconds for each circle."
+        }
+      ],
+      "breathing": "Keep breathing; do not hold your breath.",
+      "safetyNote": "Stay out of any pinching spot by making the circle smaller.",
+      "regressionId": "ex_quadruped-hip-cars",
+      "progressionId": "ex_hip-cars",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Half kneel at a wall",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee opens to the side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Leg passes behind",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000052,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_half-kneeling-hip-flexor-reach",
     "explainer": {
       "summary": "A kneeling hip flexor stretch with an overhead side reach that opens the hip and side body.",
@@ -22093,6 +23293,126 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_half-kneeling-hip-internal-rotation",
+    "explainer": {
+      "summary": "In a half-kneeling position, guide the front knee in and back out to open inward rotation.",
+      "steps": [
+        "Kneel on one knee, front foot flat and slightly wide.",
+        "Put your hands on your hips.",
+        "Turn the front knee in as the hip shifts out.",
+        "Return and open the knee slightly outward."
+      ],
+      "cues": [
+        "Foot stays flat",
+        "Knee in, hip out",
+        "Tall chest"
+      ],
+      "mistakes": [
+        {
+          "mistake": "The foot rolls in",
+          "fix": "Keep the big toe and little toe pressed down."
+        },
+        {
+          "mistake": "Twisting only the knee",
+          "fix": "Turn the whole thigh from the hip and make it smaller."
+        }
+      ],
+      "breathing": "Breathe slowly; breathe out as you move into the stretch.",
+      "safetyNote": "Move only in a pain-free range; stop if your knee hurts.",
+      "regressionId": "ex_single-leg-hip-opener",
+      "progressionId": "ex_90-90-internal-rotation-lift",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Half kneel, foot flat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee turns in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to the middle",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000039,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_half-kneeling-leg-over-lift",
+    "explainer": {
+      "summary": "Half-kneel and lift the front foot over an object to build hip lift strength and balance.",
+      "steps": [
+        "Kneel on one knee, front foot flat.",
+        "Put a block beside the front foot.",
+        "Lift the foot up and over the block.",
+        "Tap the floor and lift it back."
+      ],
+      "cues": [
+        "Squeeze the back glute",
+        "Lift the knee high",
+        "Stay tall"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning away from the leg",
+          "fix": "Hold a wall and keep your ribs over your hips."
+        },
+        {
+          "mistake": "Swinging the foot around",
+          "fix": "Lift the knee first, then move sideways."
+        }
+      ],
+      "breathing": "Breathe out as you lift, in as you lower.",
+      "safetyNote": "Kneel on a soft mat; use a wall for balance.",
+      "regressionId": "ex_seated-leg-over-lift",
+      "progressionId": "ex_half-kneeling-hip-cars",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Half kneel by the block",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Foot lifts over",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Tap the other side",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000051,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_half-kneeling-pallof-press",
     "explainer": {
       "summary": "A Pallof press on one knee, making your core resist twisting with less help from the legs.",
@@ -22148,6 +23468,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_half-kneeling-side-lunge-rock",
+    "explainer": {
+      "summary": "From half-kneeling with the front foot turned out, rock sideways to open the groin and hip.",
+      "steps": [
+        "Kneel on one knee, the other foot out to the side.",
+        "Point that foot and knee outward.",
+        "Push your hips sideways over the foot.",
+        "Rock back to the start."
+      ],
+      "cues": [
+        "Knee follows the toes",
+        "Chest tall",
+        "Push from the hip"
+      ],
+      "mistakes": [
+        {
+          "mistake": "The heel lifts",
+          "fix": "Move the foot further out and keep the heel down."
+        },
+        {
+          "mistake": "Bending forward",
+          "fix": "Keep your chest up and rock only from the hips."
+        }
+      ],
+      "breathing": "Breathe slowly; breathe out as you move into the stretch.",
+      "safetyNote": "Move only in a pain-free range; stop if your knee hurts.",
+      "regressionId": "ex_kneeling-adductor-stretch",
+      "progressionId": "ex_cossack-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Foot out to the side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Rock over the foot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Back to the middle",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000043,
       "updatedBy": "admin"
     }
   },
@@ -24412,6 +25792,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800158,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_hurdle-sit-switch",
+    "explainer": {
+      "summary": "Change from one hurdle sit to the other, reaching over the long leg each time.",
+      "steps": [
+        "Sit with one leg long, the other bent behind.",
+        "Reach over the long leg.",
+        "Sit up and swing both legs through the middle.",
+        "Land in the hurdle sit on the other side."
+      ],
+      "cues": [
+        "Sit tall first",
+        "Legs move together",
+        "Reach long"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding to reach the foot",
+          "fix": "Tip forward from the hips and reach less."
+        },
+        {
+          "mistake": "Dropping hard onto one hip",
+          "fix": "Use your hands and move slowly."
+        }
+      ],
+      "breathing": "Breathe out as you reach.",
+      "safetyNote": "Move only in a pain-free range; stop if your knee hurts.",
+      "regressionId": "ex_90-90-hip-switch",
+      "progressionId": "ex_middle-split-hold",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hurdle sit, reach",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Swing through the middle",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Other side, reach",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000072,
       "updatedBy": "admin"
     }
   },
@@ -30358,6 +31798,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_kneel-to-squat-rock",
+    "explainer": {
+      "summary": "Rock from kneeling on your toes back into a low squat to train ankles, knees and hips.",
+      "steps": [
+        "Kneel with your toes tucked, hips near your heels.",
+        "Reach your arms forward.",
+        "Rock back until your knees leave the floor.",
+        "Settle in a low squat, then rock forward."
+      ],
+      "cues": [
+        "Arms reach forward",
+        "Hips stay low",
+        "Slow knees down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Falling backward",
+          "fix": "Reach further forward or hold a post."
+        },
+        {
+          "mistake": "Dropping onto the knees",
+          "fix": "Use a mat and lower with control."
+        }
+      ],
+      "breathing": "Breathe out as you rock back.",
+      "safetyNote": "Always use a mat; skip it with sore knees or toes.",
+      "regressionId": "ex_deep-squat-hold",
+      "progressionId": "ex_kneeling-jump-to-squat",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneel, toes tucked",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Rock back to squat",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Knees down softly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000049,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_kneeling-180-to-tuck-jump",
     "explainer": {
       "summary": "Jump from your knees with a half turn, land on your feet and explode into a tuck jump.",
@@ -30735,6 +32235,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800137,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kneeling-block-slide",
+    "explainer": {
+      "summary": "From kneeling, slide one leg out to the side and spread your arms like a goalkeeper block.",
+      "steps": [
+        "Kneel tall with your hands ready in front.",
+        "Slide one leg straight out to the side.",
+        "Sink low, spread your arms, chest up.",
+        "Pull the leg back and change sides."
+      ],
+      "cues": [
+        "Chest big",
+        "Hands beside the body",
+        "Pull back with inner thigh"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Falling back on the hip",
+          "fix": "Lean your chest slightly forward over the knee."
+        },
+        {
+          "mistake": "Hands too high",
+          "fix": "Keep your hands low beside the legs."
+        }
+      ],
+      "breathing": "Breathe out as you slide.",
+      "safetyNote": "Warm up your groin first; wear knee pads or use a mat.",
+      "regressionId": "ex_kneeling-side-leg-sit-back",
+      "progressionId": "ex_drop-to-k-block",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneel, hands ready",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Leg slides, arms wide",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Pull back and change",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000070,
       "updatedBy": "admin"
     }
   },
@@ -31363,6 +32923,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800194,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_kneeling-side-leg-sit-back",
+    "explainer": {
+      "summary": "Kneel tall with one leg straight to the side and sit back to lengthen the inner thigh.",
+      "steps": [
+        "Kneel tall and put one leg straight out to the side.",
+        "Reach your arms forward.",
+        "Push your hips back towards your heel.",
+        "Squeeze your glutes and come up tall."
+      ],
+      "cues": [
+        "Hips go back",
+        "Long spine",
+        "Side leg straight"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding the back",
+          "fix": "Stop where your back stays flat."
+        },
+        {
+          "mistake": "Turning the hips to one side",
+          "fix": "Keep both hip bones facing forward."
+        }
+      ],
+      "breathing": "Breathe slowly; breathe out as you move into the stretch.",
+      "safetyNote": "Kneel on a soft mat; ease off if the inner knee pulls.",
+      "regressionId": "ex_kneeling-adductor-stretch",
+      "progressionId": "ex_kneeling-adductor-slide",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Kneel tall, leg out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Sit back, arms forward",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Come up tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000042,
       "updatedBy": "admin"
     }
   },
@@ -38533,6 +40153,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_pigeon-push-up",
+    "explainer": {
+      "summary": "Lower and press your chest over the front shin in pigeon to load the hip as it stretches.",
+      "steps": [
+        "Start in pigeon, front shin across, back leg long.",
+        "Put your hands on both sides of the shin.",
+        "Bend your elbows and lower your chest.",
+        "Press up tall again."
+      ],
+      "cues": [
+        "Hips stay square",
+        "Chest over the shin",
+        "Press the shin down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Falling onto one hip",
+          "fix": "Put a cushion under the front hip."
+        },
+        {
+          "mistake": "Rounding down",
+          "fix": "Lead with your chest, not your head."
+        }
+      ],
+      "breathing": "Breathe in down, out up.",
+      "safetyNote": "Bring the front foot closer to you if your knee hurts.",
+      "regressionId": "ex_pigeon-stretch",
+      "progressionId": "ex_elevated-pigeon-hip-drive",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Pigeon, arms long",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Chest lowers",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up tall",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000058,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_pigeon-stretch",
     "explainer": {
       "summary": "A floor stretch with one shin across in front that opens the glute and outer hip.",
@@ -43911,6 +45591,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_seated-ball-squeeze-hip-rotation",
+    "explainer": {
+      "summary": "Sit on a bench, squeeze a ball between your knees and swing your feet outward.",
+      "steps": [
+        "Sit tall on a bench, feet off the floor.",
+        "Hold a ball between your knees.",
+        "Squeeze it and swing both feet outward.",
+        "Bring the feet back in slowly."
+      ],
+      "cues": [
+        "Squeeze all the time",
+        "Feet out, knees still",
+        "Sit tall"
+      ],
+      "mistakes": [
+        {
+          "mistake": "The ball drops",
+          "fix": "Squeeze before you move and keep the squeeze."
+        },
+        {
+          "mistake": "Rocking the body",
+          "fix": "Hold the bench and move only the lower legs."
+        }
+      ],
+      "breathing": "Breathe out as you lift, in as you lower.",
+      "safetyNote": "Move only in a pain-free range; stop if your knee hurts.",
+      "regressionId": "ex_half-kneeling-hip-internal-rotation",
+      "progressionId": "ex_prone-internal-rotation-with-adductor-squeeze",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Ball between the knees",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Feet swing out",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Feet come back",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000066,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_seated-box-jump",
     "explainer": {
       "summary": "A box jump that starts sitting still, so your legs must create all the power without a dip.",
@@ -44405,6 +46145,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800104,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_seated-leg-over-lift",
+    "explainer": {
+      "summary": "Sit tall and lift a straight leg over a small object for strong hip flexors.",
+      "steps": [
+        "Sit tall with your legs straight.",
+        "Put a block or bottle beside one foot.",
+        "Lift the straight leg over the object.",
+        "Touch down and lift it back."
+      ],
+      "cues": [
+        "Leg straight",
+        "Sit tall",
+        "No swinging"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning back to get higher",
+          "fix": "Sit tall and lift only as high as you can without leaning."
+        },
+        {
+          "mistake": "Bending the knee",
+          "fix": "Use a lower object and keep the leg long."
+        }
+      ],
+      "breathing": "Breathe out as you lift, in as you lower.",
+      "safetyNote": "Stop if the front of your hip pinches; use a lower object.",
+      "regressionId": "ex_kneeling-l-sit-hip-flexor-lift",
+      "progressionId": "ex_active-straddle-leg-lift",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Leg on one side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lift over the block",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Touch the other side",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000050,
       "updatedBy": "admin"
     }
   },
@@ -45926,6 +47726,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_side-lying-hip-abduction",
+    "explainer": {
+      "summary": "Lie on your side and lift the top leg to strengthen the outer hip.",
+      "steps": [
+        "Lie on your side, bottom knee slightly bent.",
+        "Stack your hips and keep the top leg straight.",
+        "Lift the top leg, heel slightly behind you.",
+        "Lower slowly without resting."
+      ],
+      "cues": [
+        "Heel leads",
+        "Hips stacked",
+        "Slow down"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rolling backward",
+          "fix": "Tip the top hip slightly forward."
+        },
+        {
+          "mistake": "Toes pointing to the ceiling",
+          "fix": "Turn the toes level or slightly down."
+        }
+      ],
+      "breathing": "Breathe out as you lift, in as you lower.",
+      "safetyNote": "Lift lower if the side of your hip pinches.",
+      "regressionId": "ex_clamshell",
+      "progressionId": "ex_straight-leg-fire-hydrant",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hips stacked, leg long",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Top leg lifts",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Lower slowly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000057,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_side-lying-inner-thigh-circles",
     "explainer": {
       "summary": "Small circles with your bottom leg while lying on your side, working the inner thigh.",
@@ -47346,6 +49206,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800130,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_single-leg-hip-opener",
+    "explainer": {
+      "summary": "Sit with one leg long and turn the other knee in and out to free the hip.",
+      "steps": [
+        "Sit tall, one leg long, the other knee bent, foot flat.",
+        "Put your hands on the floor behind you.",
+        "Drop the bent knee in towards the floor.",
+        "Lift it, then open it out to the side."
+      ],
+      "cues": [
+        "Move from the hip",
+        "Sit tall",
+        "Slow and smooth"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rolling the whole pelvis over",
+          "fix": "Keep both sitting bones heavy and make the move smaller."
+        },
+        {
+          "mistake": "Rushing through the middle",
+          "fix": "Take two seconds each way."
+        }
+      ],
+      "breathing": "Breathe slowly; breathe out as you move into the stretch.",
+      "safetyNote": "Move only in a pain-free range; stop if your knee hurts.",
+      "regressionId": "ex_supported-90-90-hip-switch",
+      "progressionId": "ex_90-90-hip-switch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "One leg long, knee up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knee drops in",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Knee opens out",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000035,
       "updatedBy": "admin"
     }
   },
@@ -51694,6 +53614,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_standing-hip-hike",
+    "explainer": {
+      "summary": "Stand on a step with one leg and lower and lift the other hip for side-hip strength.",
+      "steps": [
+        "Stand sideways on a low step with one foot.",
+        "Let the other foot hang beside it.",
+        "Lower the free hip, both legs straight.",
+        "Lift that hip as high as you can."
+      ],
+      "cues": [
+        "Standing knee straight",
+        "Hip drops, hip lifts",
+        "Stay tall"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bending the standing knee",
+          "fix": "Keep the leg long and move only the pelvis."
+        },
+        {
+          "mistake": "Leaning to the side",
+          "fix": "Hold a wall lightly and keep your head still."
+        }
+      ],
+      "breathing": "Breathe out as you lift, in as you lower.",
+      "safetyNote": "Use a low, stable step near a wall.",
+      "regressionId": "ex_standing-side-leg-raise",
+      "progressionId": "ex_supported-hip-airplane",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "One foot on the step",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Free hip drops",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Free hip lifts",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000056,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_standing-it-band-stretch",
     "explainer": {
       "summary": "Crossing one leg behind and pushing that hip out, stretching the outer hip and thigh.",
@@ -53505,6 +55485,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_straight-leg-fire-hydrant",
+    "explainer": {
+      "summary": "On all fours, lift a straight leg out to the side for strong and mobile outer hips.",
+      "steps": [
+        "Kneel on all fours, hands under your shoulders.",
+        "Straighten one leg out to the side.",
+        "Lift the straight leg up to hip height.",
+        "Lower until the foot just touches the floor."
+      ],
+      "cues": [
+        "Leg long",
+        "Hips level",
+        "Push the floor away"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Leaning far to the other side",
+          "fix": "Keep your weight even on both hands."
+        },
+        {
+          "mistake": "Bending the leg to go higher",
+          "fix": "Lift less and keep the knee straight."
+        }
+      ],
+      "breathing": "Breathe out as you lift, in as you lower.",
+      "safetyNote": "Fold a mat under the knee you kneel on.",
+      "regressionId": "ex_fire-hydrant",
+      "progressionId": "ex_explosive-banded-side-lying-abduction",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Leg straight to the side",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Lift to hip height",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Touch down lightly",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000041,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_straight-leg-sit-up",
     "explainer": {
       "summary": "A full sit-up with legs straight on the floor, working your abs through a long range.",
@@ -54502,6 +56542,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_supported-hip-airplane",
+    "explainer": {
+      "summary": "Learn the hip airplane with your hands on a bench: open and close the hips on one leg.",
+      "steps": [
+        "Hold a bench and lean forward on one leg.",
+        "Lift the other leg behind you.",
+        "Turn your pelvis open to the side.",
+        "Close it again, slowly and level."
+      ],
+      "cues": [
+        "Turn the pelvis",
+        "Standing knee soft",
+        "Long back leg"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Only moving the lifted leg",
+          "fix": "Think of turning your belt buckle to the side."
+        },
+        {
+          "mistake": "Pushing hard on the bench",
+          "fix": "Use light fingertips for balance only."
+        }
+      ],
+      "breathing": "Breathe out as you open.",
+      "safetyNote": "Use a stable support that cannot slide.",
+      "regressionId": "ex_single-leg-balance-hold",
+      "progressionId": "ex_hip-airplane",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Hands on the bench",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Pelvis opens",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Close, stay level",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000055,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_t-bar-row",
     "explainer": {
       "summary": "Rowing one end of a barbell to your chest, building the back.",
@@ -54688,6 +56788,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800162,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_tabletop-figure-four-rock-back",
+    "explainer": {
+      "summary": "On all fours, cross one ankle over the other thigh and rock back to stretch the glute.",
+      "steps": [
+        "Kneel on all fours.",
+        "Cross one ankle in front of the other knee.",
+        "Push your hips slowly back.",
+        "Rock forward and repeat."
+      ],
+      "cues": [
+        "Back stays flat",
+        "Hips go straight back",
+        "Slow rock"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Shifting to one side",
+          "fix": "Keep your weight even on both hands."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Stop the rock before your back rounds."
+        }
+      ],
+      "breathing": "Breathe slowly; breathe out as you move into the stretch.",
+      "safetyNote": "Move only in a pain-free range; stop if your knee hurts.",
+      "regressionId": "ex_figure-4-glute-stretch",
+      "progressionId": "ex_pigeon-stretch",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Ankle crossed over",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Rock the hips back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Return forward",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000053,
       "updatedBy": "admin"
     }
   },
@@ -57594,6 +59754,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_walking-hamstring-sweep",
+    "explainer": {
+      "summary": "Step one heel forward and sweep your hands along the leg as you walk.",
+      "steps": [
+        "Step one heel forward, toes up, leg straight.",
+        "Bend the back knee and push your hips back.",
+        "Sweep both hands past the front foot.",
+        "Stand tall, step and change legs."
+      ],
+      "cues": [
+        "Hips back",
+        "Flat back",
+        "Toes up"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Rounding to reach the floor",
+          "fix": "Reach only as low as your back stays flat."
+        },
+        {
+          "mistake": "Bending the front knee",
+          "fix": "Shorten the step and keep the leg long."
+        }
+      ],
+      "breathing": "Breathe out as you sweep down.",
+      "safetyNote": "Move gently; no bouncing at the bottom.",
+      "regressionId": "ex_half-split-stretch",
+      "progressionId": "ex_dynamic-hamstring-kicks",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Heel forward, toes up",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Hips back, sweep",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Stand and change",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000060,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_walking-lunge",
     "explainer": {
       "summary": "A lunge that steps forward into the next rep, building legs and balance while you travel.",
@@ -58586,6 +60806,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_weighted-butterfly-hold",
+    "explainer": {
+      "summary": "Rest light weights on your thighs in the butterfly to ease the knees down.",
+      "steps": [
+        "Sit tall with the soles of your feet together.",
+        "Put one light dumbbell on each inner thigh.",
+        "Hold the weights and let the knees sink.",
+        "Press the knees up gently, then relax lower."
+      ],
+      "cues": [
+        "Sit tall",
+        "Let the knees sink",
+        "Light weights only"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Bouncing the knees",
+          "fix": "Hold still and let the weight work."
+        },
+        {
+          "mistake": "Rounding the back",
+          "fix": "Sit on a cushion so your pelvis tips forward."
+        }
+      ],
+      "breathing": "Long, slow breaths out.",
+      "safetyNote": "Start with 1–2 kg per side; take the weights off before you get up.",
+      "regressionId": "ex_butterfly-stretch",
+      "progressionId": "ex_butterfly-pry",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Weights on the thighs",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Knees sink down",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Press up, relax lower",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1797984000044,
       "updatedBy": "admin"
     }
   },
