@@ -26,7 +26,7 @@ import { BackupSection } from './BackupSection';
 import { TodayPageSettings } from './TodayPageSettings';
 import { WorkoutsPageSettings } from './WorkoutsPageSettings';
 import { ThemePicker } from './ThemePicker';
-import { themeById } from '../../theme/themes';
+import { pickedTheme } from '../../theme/themes';
 import { setLaunchPrefs, useLaunchPrefs, type LaunchPrefs } from '../../app/launch/prefs';
 import { replayIntro } from '../intro/introState';
 import { CalendarPrefs, PhoneSync } from '../calendar/CalendarSettings';
@@ -185,8 +185,8 @@ export function SettingsPage() {
       {settings && <TodayPageSettings settings={settings} />}
       {settings && <WorkoutsPageSettings settings={settings} />}
       {settings && (
-        <Collapsible id="appearance" title={t.appearance.title} summary={themeById(settings.themeId).name}>
-          <ThemePicker current={settings.themeId} />
+        <Collapsible id="appearance" title={t.appearance.title} summary={pickedTheme(settings)?.name ?? t.appearance.match}>
+          <ThemePicker settings={settings} />
           <LaunchSettings />
         </Collapsible>
       )}

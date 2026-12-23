@@ -25,6 +25,7 @@ import { useMirroring } from '../tv/mirroring';
 import { TodayPage } from '../features/today/TodayPage';
 import { LOOKS } from '../features/today/styles/looks';
 import { useTodayStyle } from '../features/today/styles/useTodayStyle';
+import { setTopColor } from '../theme/applyTheme';
 import { tokenVars } from '../theme/themes';
 import { MainNav, SectionBar } from './Navigation';
 import { screenTitle, sectionRoot, visiblePillars } from './nav';
@@ -91,11 +92,8 @@ function AppShell() {
   const section = inPlayer || styled ? undefined : sectionRoot(path, pillars);
   const ground = look?.top;
   useEffect(() => {
-    const bar = document.querySelector('meta[name="theme-color"]');
-    const before = bar?.getAttribute('content');
-    if (!bar || !before || !ground) return;
-    bar.setAttribute('content', ground);
-    return () => bar.setAttribute('content', before);
+    setTopColor(ground);
+    return () => setTopColor(undefined);
   }, [ground]);
   useEffect(() => notePath(path), [path]);
   useEffect(() => { document.title = `${screenTitle(path)} · LevelApp`; }, [path]);

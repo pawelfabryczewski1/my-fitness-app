@@ -1,6 +1,17 @@
 import { cssVarName, themeById, type ThemeTokens } from './themes';
 
 const KEY = 'theme-id';
+let top: string | undefined;
+
+const paintStatusBar = () => {
+  const color = top ?? document.documentElement.style.getPropertyValue(cssVarName('bg'));
+  if (color) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
+};
+/** The phone's status bar in a screen's own colour; nothing = the theme's background. */
+export function setTopColor(color: string | undefined): void {
+  top = color;
+  paintStatusBar();
+}
 
 /** Writes the theme's tokens as CSS variables on <html>; every screen reads them. */
 export function applyTheme(id: string | undefined): void {
@@ -13,7 +24,7 @@ export function applyTheme(id: string | undefined): void {
   }
   root.style.colorScheme = theme.kind;
   root.dataset.theme = theme.id;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.tokens.bg);
+  paintStatusBar();
   try {
     localStorage.setItem(KEY, theme.id);
     // Read by the inline boot script in index.html, so the splash and first frame use this theme.

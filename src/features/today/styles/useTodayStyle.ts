@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useSettings } from '../../../data/hooks';
-import { todayStyleOf } from '../../../domain/today/today';
+import { todayStyleOf } from '../../../domain/today/style';
 import type { TodayStyle } from '../../../domain/types';
 
 const KEY = 'today-style';

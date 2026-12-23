@@ -302,6 +302,10 @@ export const en = {
   },
   appearance: {
     title: 'Appearance',
+    match: 'Match the Today page',
+    matchText: (style: string, theme: string) => `The default. Today page: ${style}. Colours: ${theme}.`,
+    matchHelp: 'The app takes the colours that go with your Today page and changes with it. Pick a theme below to use that one instead. The Today page itself follows your theme only in the Standard style.',
+    groups: { today: 'Made for the Today page', dark: 'Dark', light: 'Light' },
     help: 'Tap a theme to apply it. Every theme passes WCAG AA contrast (4.5:1 or more); the number is the lowest ratio in that theme.',
     work: 'Work',
     rest: 'Rest',

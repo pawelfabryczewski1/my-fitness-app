@@ -52,7 +52,7 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
 
 ## Themes and journeys
 
-- Themes: `src/theme/themes.ts` holds every colour as tokens; `npx vitest run tests/themes.test.ts` checks WCAG AA for all of them.
+- Themes: `src/theme/themes.ts` holds every colour as tokens; `npx vitest run tests/themes.test.ts` checks WCAG AA for all of them. Until a theme is picked, the app takes the one that goes with the Today page style (`DEFAULT_THEMES` in the same file).
 - Journeys: `src/domain/journey/journey.ts` (progress maths, templates), screens in `src/features/journeys/`.
 - Manual test checklist: `docs/TEST-themes-journeys.md`.
 
@@ -72,7 +72,7 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
 - Manual test checklist: `docs/TEST-exercise-media.md`.
 
 ## Today page styles
-- Settings → Today page: Standard (follows the colour theme), Studio cover, Colour poster, Heartbeat or Card deck. Code: `src/features/today/styles/`; `view.ts` works out what is shown, the four pages only draw it. Rules in `src/domain/today/today.ts`.
+- Settings → Today page: Standard (follows the colours in Appearance), Studio cover, Colour poster, Heartbeat or Card deck. Code: `src/features/today/styles/`; `view.ts` works out what is shown, the four pages only draw it. Rules in `src/domain/today/today.ts`.
 - Manual test checklist: `docs/TEST-today-styles.md`.
 
 ## Training calendar
