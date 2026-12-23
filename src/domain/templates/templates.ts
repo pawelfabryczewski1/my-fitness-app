@@ -126,4 +126,5 @@ import { ROAD_TEMPLATES } from './roads';
 import { MOBILITY_TEMPLATES } from './mobility';
 import { GOAL_KICK_TEMPLATES } from './goalKickTemplates';
 import { SPEED_POWER_TEMPLATES } from './speedPower';
-export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES, ...GOAL_KICK_TEMPLATES, ...SPEED_POWER_TEMPLATES];
+import { HIP_MOBILITY_TEMPLATES } from './hipMobility';
+export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES, ...GOAL_KICK_TEMPLATES, ...SPEED_POWER_TEMPLATES, ...HIP_MOBILITY_TEMPLATES];
