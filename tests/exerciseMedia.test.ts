@@ -125,10 +125,17 @@ describe('shipped media', () => {
 });
 
 describe('media on this device', () => {
-  beforeEach(async () => { await db.delete(); await db.open(); await ensureSeeded(db); });
   const shipped = Object.keys(BUILTIN_EXERCISE_MEDIA)[0];
   // An exercise with no shipped files, so removing the upload leaves nothing behind.
-  const plain = EXERCISE_SEEDS.find((e) => !BUILTIN_EXERCISE_MEDIA[e.id])!.id;
+  // Every library exercise now ships media, so the test adds its own exercise.
+  const plain = EXERCISE_SEEDS.find((e) => !BUILTIN_EXERCISE_MEDIA[e.id])?.id ?? 'ex_test_without_media';
+  beforeEach(async () => {
+    await db.delete(); await db.open(); await ensureSeeded(db);
+    if (!(await db.exercises.get(plain))) {
+      const src = (await db.exercises.get(EXERCISE_SEEDS[0].id))!;
+      await db.exercises.put({ ...src, id: plain, name: 'Test exercise without media' });
+    }
+  });
 
   it('assigns, replaces and removes uploads without touching the exercise record', async () => {
     const before = await db.exercises.get(plain);
