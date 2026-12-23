@@ -6,8 +6,8 @@ import { changes, evaluate, isGuided, type GuidedJourney } from './engine/engine
 import { paceOf } from './engine/adapt';
 
 export const GOALS: JourneyGoal[] = ['strength', 'fatLoss', 'endurance', 'mobility', 'skill', 'custom'];
-export const COLORS: JourneyColor[] = ['accent', 'rest', 'ready', 'done', 'danger', 'muted'];
-export const ICONS = ['🎯', '🔥', '💪', '🏃', '🧘', '🦵', '⚡', '🏔️', '🏋️', '🤸', '🦋', '🌿', '🧤', '⚖️', '⚽', '❤️'];
+export const COLORS: JourneyColor[] = ['category', 'accent', 'rest', 'ready', 'done', 'danger', 'muted'];
+export const ICONS = ['🎯', '🔥', '💪', '🏃', '🧘', '🦵', '⚡', '🏔️', '🏋️', '🤸', '🦋', '🌿', '🧤', '⚖️', '⚽', '❤️', '🔀', '🧗', '🌳', '🛡️'];
 
 const DAY = 86_400_000;
 /** Local midnight of a YYYY-MM-DD date. */
@@ -26,7 +26,7 @@ export function createJourney(patch: Partial<Journey> = {}, now = Date.now()): J
     objective: '',
     goal: 'custom',
     startDate: dayKey(now),
-    color: 'accent',
+    color: 'category',
     icon: '🎯',
     status: 'active',
     workoutIds: [],
@@ -276,16 +276,16 @@ export interface JourneyTemplate {
 
 export const JOURNEY_TEMPLATES: JourneyTemplate[] = [
   { key: 'beginner-full-body-4w', name: 'Beginner full-body 4 weeks', objective: 'Build the habit: three short full-body sessions a week, all bodyweight.',
-    goal: 'endurance', weeks: 4, color: 'done', icon: '💪', workouts: [{ templateKey: 'full-01', perWeek: 2 }, { templateKey: 'full-02', perWeek: 1 }] },
+    goal: 'endurance', weeks: 4, color: 'category', icon: '💪', workouts: [{ templateKey: 'full-01', perWeek: 2 }, { templateKey: 'full-02', perWeek: 1 }] },
   { key: 'hiit-fat-burn-6w', name: 'HIIT fat-burn 6 weeks', objective: 'Burn fat with three interval sessions a week.',
-    goal: 'fatLoss', weeks: 6, color: 'accent', icon: '🔥', target: { metric: 'Body weight', value: -3, unit: 'kg' },
+    goal: 'fatLoss', weeks: 6, color: 'category', icon: '🔥', target: { metric: 'Body weight', value: -3, unit: 'kg' },
     workouts: [{ templateKey: 'cardio-01', perWeek: 1 }, { templateKey: 'cardio-02', perWeek: 1 }, { templateKey: 'hiit-40-20', perWeek: 1 }] },
   { key: 'core-strength-4w', name: 'Strong core 4 weeks', objective: 'A stronger, more stable core: two abs sessions and one mixed session a week.',
-    goal: 'strength', weeks: 4, color: 'rest', icon: '⚡', workouts: [{ templateKey: 'abs-01', perWeek: 1 }, { templateKey: 'abs-02', perWeek: 1 }, { templateKey: 'mix-01', perWeek: 1 }] },
+    goal: 'strength', weeks: 4, color: 'category', icon: '⚡', workouts: [{ templateKey: 'abs-01', perWeek: 1 }, { templateKey: 'abs-02', perWeek: 1 }, { templateKey: 'mix-01', perWeek: 1 }] },
   { key: 'lean-fit-8w', name: 'Lean & fit 8 weeks', objective: 'Four varied sessions a week mixing cardio, abs and full body.',
-    goal: 'fatLoss', weeks: 8, color: 'ready', icon: '🏃', target: { metric: 'Body weight', value: -5, unit: 'kg' },
+    goal: 'fatLoss', weeks: 8, color: 'category', icon: '🏃', target: { metric: 'Body weight', value: -5, unit: 'kg' },
     workouts: [{ templateKey: 'mix-01', perWeek: 1 }, { templateKey: 'mix-02', perWeek: 1 }, { templateKey: 'cardio-01', perWeek: 1 }, { templateKey: 'full-01', perWeek: 1 }] },
   { key: 'road-better-balance', name: 'Road to Better Balance', objective: 'Stand steadier on one leg: balance and single-leg control twice a week, plus one hip mobility session.',
-    goal: 'skill', weeks: 6, color: 'ready', icon: '⚖️', target: { metric: 'Single-leg stand, eyes closed', value: 30, unit: 's' },
+    goal: 'skill', weeks: 6, color: 'category', icon: '⚖️', target: { metric: 'Single-leg stand, eyes closed', value: 30, unit: 's' },
     workouts: [{ templateKey: 'control-01', perWeek: 1 }, { templateKey: 'gk-stability', perWeek: 1 }, { templateKey: 'hipmob-01', perWeek: 1 }] },
 ];

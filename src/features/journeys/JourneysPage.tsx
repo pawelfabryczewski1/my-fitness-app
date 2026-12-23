@@ -17,6 +17,7 @@ import { GuidedList } from './guided/GuidedList';
 import { JourneyCard, journeyView } from './JourneyCard';
 import { t } from '../../i18n/en';
 import { JourneyIcon } from './JourneyIcon';
+import { journeyTint } from './tint';
 
 const GROUPS = ['active', 'notStarted', 'paused', 'completed', 'archived'] as const;
 type Group = (typeof GROUPS)[number];
@@ -88,12 +89,12 @@ export function JourneysPage() {
             </span>
           </SheetButton>
           {offered.length > 0 && <h3 className="mt-4 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.guided.title}</h3>}
-          {offered.map((d) => <SheetButton key={d.id} onClick={() => navigate(`/journeys/guided/${d.id}`)}><JourneyIcon icon={d.icon} color={d.color} className="mr-3 size-7" /><span><span className="block font-semibold">{d.name}</span><span className="line-clamp-2 block text-sm text-muted">{d.description}</span></span></SheetButton>)}
+          {offered.map((d) => <SheetButton key={d.id} onClick={() => navigate(`/journeys/guided/${d.id}`)}><JourneyIcon icon={d.icon} tint={journeyTint(d)} className="mr-3 size-10" /><span><span className="block font-semibold">{d.name}</span><span className="line-clamp-2 block text-sm text-muted">{d.description}</span></span></SheetButton>)}
           <h3 className="mt-4 text-sm font-semibold uppercase tracking-wide text-muted">{t.journeys.templates}</h3>
           <p className="mb-2 text-sm text-muted">{t.journeys.templatesHint}</p>
           {[...JOURNEY_TEMPLATES, ...ROAD_JOURNEYS].map((tpl) => (
             <SheetButton key={tpl.key} onClick={async () => { const j = await journeysRepo.fromTemplate(tpl); setShowNew(false); toast(t.ui.done.journeyCreated(j.name)); navigate(`/journeys/${j.id}?plan=1`); }}>
-              <JourneyIcon icon={tpl.icon} color={tpl.color} className="mr-3 size-7" />
+              <JourneyIcon icon={tpl.icon} tint={journeyTint(tpl)} className="mr-3 size-10" />
               <span>
                 <span className="block font-semibold">{tpl.name}</span>
                 <span className="line-clamp-3 block text-sm text-muted">{tpl.objective}</span>

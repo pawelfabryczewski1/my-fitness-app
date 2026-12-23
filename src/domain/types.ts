@@ -377,8 +377,8 @@ export interface WorkoutsPageSettings {
 // ---------- journeys ----------
 export type JourneyGoal = 'strength' | 'fatLoss' | 'endurance' | 'mobility' | 'skill' | 'custom';
 export type JourneyStatus = 'active' | 'paused' | 'completed' | 'archived';
-/** Theme colour token, so journey colours follow the theme and keep their contrast. */
-export type JourneyColor = 'accent' | 'rest' | 'ready' | 'done' | 'danger' | 'muted';
+/** 'category' = the colour of the journey's category; the others were picked by hand. Drawn by features/journeys/tint.ts. */
+export type JourneyColor = 'category' | 'accent' | 'rest' | 'ready' | 'done' | 'danger' | 'muted';
 /** One session of a workout you decided not to do. */
 export interface JourneySkip { workoutId: ID; at: number }
 /** Your own milestone: reached after `workouts` completed workouts, or ticked by hand when that is missing. */

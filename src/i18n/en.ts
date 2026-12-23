@@ -276,7 +276,9 @@ export const en = {
     ends: (d: string) => `Ends ${d}`,
     color: 'Colour',
     icon: 'Icon',
-    icons: { target: 'Target', flame: 'Flame', arm: 'Strong arm', runner: 'Runner', meditation: 'Sitting cross-legged', leg: 'Leg', bolt: 'Lightning', mountain: 'Mountain', lifter: 'Weightlifter', cartwheel: 'Cartwheel', butterfly: 'Butterfly', leaf: 'Leaf', glove: 'Glove', scales: 'Scales', football: 'Football', heart: 'Heart', tree: 'Tree', shield: 'Shield', climber: 'Climber' },
+    icons: { target: 'Target', agility: 'Agility', flame: 'Flame', arm: 'Strong arm', runner: 'Runner', meditation: 'Meditation', leg: 'Leg', bolt: 'Lightning', mountain: 'Mountain', dumbbell: 'Dumbbell', split: 'Split', butterfly: 'Butterfly', leaf: 'Leaf', glove: 'Glove', balance: 'Balance', football: 'Football', heart: 'Heart', tree: 'Tree', shield: 'Shield', pullup: 'Pull-up bar' },
+    colors: { category: 'Category colour', accent: 'Orange', rest: 'Blue', ready: 'Amber', done: 'Green', danger: 'Red', muted: 'Grey' },
+    colorHint: 'With Category colour, the journey follows its category.',
     save: 'Save journey',
     cancel: 'Cancel',
     // picker

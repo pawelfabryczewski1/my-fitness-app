@@ -1,16 +1,16 @@
 import type { Journey } from '../../../domain/types';
 import { t } from '../../../i18n/en';
-import { colorVar } from '../parts';
-import { JourneyIcon } from '../JourneyIcon';
+import { JourneyGlyph } from '../JourneyIcon';
+import { journeyTint, type Tinted } from '../tint';
 
 /** The medal for a finished journey, in its colour and with its icon. */
-export function Medal({ j, className = 'size-28' }: { j: Pick<Journey, 'color' | 'icon'>; className?: string }) {
+export function Medal({ j, className = 'size-28' }: { j: Tinted & { icon: string }; className?: string }) {
   return (
     <svg viewBox="0 0 100 120" className={className} aria-hidden>
-      <path d="M32 70 22 114l16-8 9 12 6-44zM68 70l10 44-16-8-9 12-6-44z" fill={colorVar(j.color)} opacity="0.55" />
-      <circle cx="50" cy="46" r="42" fill={colorVar(j.color)} />
-      <circle cx="50" cy="46" r="33" fill="var(--color-surface)" />
-      <svg x="30" y="26" width="40" height="40"><JourneyIcon icon={j.icon} color={j.color} className="" /></svg>
+      <path d="M32 70 22 114l16-8 9 12 6-44zM68 70l10 44-16-8-9 12-6-44z" fill={journeyTint(j)} opacity="0.55" />
+      <circle cx="50" cy="46" r="42" fill={journeyTint(j)} />
+      <circle cx="50" cy="46" r="36.5" fill="none" stroke="#ffffff" strokeWidth="2.5" />
+      <svg x="27" y="23" width="46" height="46" viewBox="0 0 24 24"><JourneyGlyph icon={j.icon} tint={journeyTint(j)} /></svg>
     </svg>
   );
 }

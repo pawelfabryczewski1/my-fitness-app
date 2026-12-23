@@ -6,8 +6,9 @@ import type { Circuit, Difficulty, Journey } from '../../domain/types';
 import { t } from '../../i18n/en';
 import type { CalendarData } from '../calendar/calendarUI';
 import { LevelBadge } from '../workouts/WorkoutMeta';
-import { colorVar, ProgressBar, StateLabel } from './parts';
+import { ProgressBar, StateLabel } from './parts';
 import { JourneyIcon } from './JourneyIcon';
+import { journeyTint } from './tint';
 
 export interface JourneyView { j: Journey; p: JourneyProgress; state: JourneyState; level?: Difficulty; next?: Circuit; nextQuery: string }
 
@@ -41,7 +42,7 @@ export function JourneyProgressLine({ v }: { v: JourneyView }) {
         {p.pct !== undefined && <span className="text-xl font-black tabular-nums">{Math.round(p.pct * 100)}%</span>}
         {p.planned === undefined && p.pct === undefined && p.weekly > 0 && <span className="text-sm text-muted">{t.journeys.last7}: {t.journeys.ofPlan(p.thisWeek, p.weekly)}</span>}
       </span>
-      <span className="mt-1.5 block"><ProgressBar p={p} color={j.color} /></span>
+      <span className="mt-1.5 block"><ProgressBar p={p} tint={journeyTint(j)} /></span>
       <span className="mt-2 flex flex-wrap gap-x-4 gap-y-0.5 text-sm">
         <StateLabel s={state} />
         {j.status === 'active' && <span className="text-muted">{t.journeys.day(p.day, p.totalDays)}</span>}
@@ -58,10 +59,10 @@ export function JourneyCard({ v, action }: { v: JourneyView; action?: ReactNode 
   const facts = [t.journeys.goal[j.goal], state.kind === 'notStarted' && t.journeys.size(p.planned, p.totalDays && Math.ceil(p.totalDays / 7))].filter(Boolean);
   return (
     <article className="relative flex h-full overflow-hidden rounded-2xl border border-line bg-surface has-[h2_a:active]:bg-surface-2">
-      <span className="w-1.5 shrink-0" style={{ background: colorVar(j.color) }} />
+      <span className="w-1.5 shrink-0" style={{ background: journeyTint(j) }} />
       <div className="flex min-w-0 flex-1 flex-col gap-3 p-4">
         <div className="flex items-start gap-3">
-          <JourneyIcon icon={j.icon} color={j.color} className="size-9" />
+          <JourneyIcon icon={j.icon} tint={journeyTint(j)} className="size-12" />
           <div className="min-w-0 flex-1">
             <h2 className="text-xl font-bold leading-tight"><Link to={`/journeys/${j.id}`} className="line-clamp-2 break-words after:absolute after:inset-0">{j.name}</Link></h2>
             <p className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-muted"><span>{facts.join(' · ')}</span>{level && <LevelBadge level={level} />}</p>

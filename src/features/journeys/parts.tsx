@@ -1,11 +1,9 @@
 import { EmptyState } from '../../ui/EmptyState';
 import { useMemo, useState } from 'react';
-import type { Circuit, JourneyColor } from '../../domain/types';
+import type { Circuit } from '../../domain/types';
 import type { JourneyProgress, JourneyState } from '../../domain/journey/journey';
 import { Sheet } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
-
-export const colorVar = (c: JourneyColor) => `var(--color-${c})`;
 
 /** On track, behind, not started… in words, with colour as support only. */
 export function StateLabel({ s }: { s: JourneyState }) {
@@ -14,11 +12,11 @@ export function StateLabel({ s }: { s: JourneyState }) {
   return <span className={`font-semibold ${tone}`}>{mark && <span aria-hidden>{mark} </span>}{s.kind === 'behind' ? t.journeys.behind(s.by) : t.journeys.state[s.kind]}</span>;
 }
 
-export function ProgressBar({ p, color }: { p: JourneyProgress; color: JourneyColor }) {
+export function ProgressBar({ p, tint }: { p: JourneyProgress; tint: string }) {
   const pct = p.pct ?? (p.weekly ? Math.min(1, p.thisWeek / p.weekly) : 0);
   return (
     <div className="h-3 overflow-hidden rounded-full bg-line" role="progressbar" aria-label={t.journeys.progressTitle} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct * 100)}>
-      <div className="h-full rounded-full" style={{ width: `${pct * 100}%`, background: colorVar(color) }} />
+      <div className="h-full rounded-full" style={{ width: `${pct * 100}%`, background: tint }} />
     </div>
   );
 }

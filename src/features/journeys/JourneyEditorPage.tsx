@@ -5,15 +5,16 @@ import { db } from '../../data/db';
 import { useCircuits, useExerciseMap } from '../../data/hooks';
 import { journeysRepo } from '../../data/repositories';
 import { LEVELS } from '../../domain/circuit/profile';
-import { COLORS, GOALS, ICONS, addDays, createJourney, daysBetween, isOptional, journeyLevel, perWeekOf } from '../../domain/journey/journey';
+import { GOALS, addDays, createJourney, daysBetween, isOptional, journeyLevel, perWeekOf } from '../../domain/journey/journey';
 import { formatDuration, summarizeCircuit } from '../../domain/summary/summary';
 import type { Circuit, Exercise, Journey } from '../../domain/types';
 import { Chip } from '../../ui/Chip';
 import { Stepper } from '../../ui/Stepper';
 import { MilestonesEditor } from './Milestones';
-import { colorVar, WorkoutPicker } from './parts';
+import { WorkoutPicker } from './parts';
 import { t } from '../../i18n/en';
-import { JourneyIcon, journeyIconName } from './JourneyIcon';
+import { journeyTint } from './tint';
+import { ColorPicker, IconPicker } from './LookPickers';
 
 const field = 'h-12 w-full rounded-xl border border-line bg-bg px-3 text-[17px]';
 const area = 'w-full rounded-xl border border-line bg-bg p-3 text-[17px]';
@@ -86,12 +87,7 @@ export function JourneyEditorPage() {
             </div>
             <div>
               <span className={label}>{t.journeys.icon}</span>
-              <div className="flex flex-wrap gap-2">
-                {[...new Set([...ICONS, j.icon])].map((ic) => (
-                  <button key={ic} onClick={() => set({ icon: ic })} aria-pressed={j.icon === ic} aria-label={`${t.journeys.icon}: ${journeyIconName(ic)}`}
-                    className={`flex size-12 items-center justify-center rounded-xl ${j.icon === ic ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}><JourneyIcon icon={ic} className="size-7" /></button>
-                ))}
-              </div>
+              <IconPicker icon={j.icon} tint={journeyTint(j)} onPick={(icon) => set({ icon })} />
             </div>
             <div>
               <span className={label}>{t.journeys.category}</span>
@@ -163,12 +159,7 @@ export function JourneyEditorPage() {
                 </div>
                 <div>
                   <span className={label}>{t.journeys.color}</span>
-                  <div className="flex flex-wrap gap-3">
-                    {COLORS.map((c) => (
-                      <button key={c} onClick={() => set({ color: c })} aria-label={c} aria-pressed={j.color === c}
-                        className={`size-12 rounded-full border-4 ${j.color === c ? 'border-text' : 'border-transparent'}`} style={{ background: colorVar(c) }} />
-                    ))}
-                  </div>
+                  <ColorPicker color={j.color} goal={j.goal} onPick={(color) => set({ color })} />
                 </div>
               </div>
             )}
