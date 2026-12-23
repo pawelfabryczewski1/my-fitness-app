@@ -73,7 +73,7 @@ export function ExerciseVisual({ exercise, kind, paused = false, still = false, 
 /**
  * An exercise in a list (library, workout builder). The realistic picture when that style is chosen and the
  * exercise has one, otherwise the drawing as before. An upright picture gets a taller box from the list
- * (`has-[[data-tall]]`), so both positions stay recognisable.
+ * (`has-[[data-tall]]`) and a wide one a wider box (`has-[[data-wide]]`), so all positions stay recognisable.
  */
 export function ExerciseThumb({ exercise, className = '' }: Pick<Props, 'exercise' | 'className'>) {
   return usePictureStyle() === 'realistic' ? <RealisticThumb key={exercise.id} exercise={exercise} className={className} /> : <ExerciseAnimation exercise={exercise} size="thumb" className={className} />;
@@ -109,7 +109,7 @@ function useSourceUrl(src: MediaSourceRef): string | undefined | null {
 function Fitted({ ratio, realistic, className, children }: { ratio: number; realistic: boolean; className: string; children: ReactNode }) {
   const own = realistic ? { '--media-ratio': String(ratio) } as CSSProperties : undefined;
   return (
-    <div data-tall={realistic && ratio < 1 ? '' : undefined} className={`flex items-center justify-center ${className} ${realistic ? '!bg-transparent' : ''}`} style={{ containerType: 'size', ...own }}>
+    <div data-tall={realistic && ratio < 1 ? '' : undefined} data-wide={realistic && ratio > 1.2 ? '' : undefined} className={`flex items-center justify-center ${className} ${realistic ? '!bg-transparent' : ''}`} style={{ containerType: 'size', ...own }}>
       <div className="relative" style={{ width: `min(100cqw, calc(100cqh * ${ratio}))`, aspectRatio: String(ratio) }}>{children}</div>
     </div>
   );

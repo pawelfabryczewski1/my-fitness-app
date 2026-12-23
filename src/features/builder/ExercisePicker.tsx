@@ -61,7 +61,7 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
             <li key={ex.id} className={`flex items-center border-b border-line pr-2 ${idx >= 0 ? 'bg-surface' : ''}`}>
               <button onClick={() => toggle(ex.id)} aria-pressed={idx >= 0}
                 className="flex min-h-[76px] min-w-0 flex-1 items-center gap-3 py-2 pl-4 text-left">
-                <div className="size-14 shrink-0 rounded-xl bg-surface p-1 [--visual-radius:0.5rem] has-[[data-tall]]:h-[70px] has-[[data-tall]]:p-0"><ExerciseThumb exercise={ex} className="size-full" /></div>
+                <div className="size-14 shrink-0 rounded-xl bg-surface p-1 [--visual-radius:0.5rem] has-[[data-tall]]:h-[70px] has-[[data-tall]]:p-0 has-[[data-wide]]:w-21 has-[[data-wide]]:p-0"><ExerciseThumb exercise={ex} className="size-full" /></div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[17px] font-semibold">{ex.name}</div>
                   <div className="truncate text-sm text-muted">{ex.primaryMuscles.slice(0, 2).map(muscleLabel).join(', ')}</div>

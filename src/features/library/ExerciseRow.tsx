@@ -9,7 +9,7 @@ export function ExerciseRow({ ex, equipmentByKey }: { ex: Exercise; equipmentByK
   return (
     <li className="flex items-center border-b border-line pr-1">
       <Link to={`/library/${ex.id}`} className="flex min-h-[76px] min-w-0 flex-1 items-center gap-3 py-2 pl-4 active:bg-surface">
-        <div className="size-16 shrink-0 rounded-xl bg-surface p-1 [--visual-radius:0.5rem] has-[[data-tall]]:h-20 has-[[data-tall]]:p-0">
+        <div className="size-16 shrink-0 rounded-xl bg-surface p-1 [--visual-radius:0.5rem] has-[[data-tall]]:h-20 has-[[data-tall]]:p-0 has-[[data-wide]]:w-24 has-[[data-wide]]:p-0">
           <ExerciseThumb exercise={ex} className="size-full" />
         </div>
         <div className="min-w-0 flex-1">
@@ -34,7 +34,7 @@ export function SelectableExerciseRow({ ex, equipmentByKey, order, onToggle }: {
     <li>
       <button onClick={onToggle} aria-pressed={on}
         className={`flex min-h-[76px] w-full items-center gap-3 border-b border-line px-4 py-2 text-left ${on ? 'bg-surface' : ''}`}>
-        <div className="size-16 shrink-0 rounded-xl bg-surface p-1 [--visual-radius:0.5rem] has-[[data-tall]]:h-20 has-[[data-tall]]:p-0">
+        <div className="size-16 shrink-0 rounded-xl bg-surface p-1 [--visual-radius:0.5rem] has-[[data-tall]]:h-20 has-[[data-tall]]:p-0 has-[[data-wide]]:w-24 has-[[data-wide]]:p-0">
           <ExerciseThumb exercise={ex} className="size-full" />
         </div>
         <div className="min-w-0 flex-1">

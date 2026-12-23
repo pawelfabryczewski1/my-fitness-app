@@ -41,7 +41,7 @@ export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onT
       <li ref={setNodeRef} className={`rounded-2xl ${selected ? 'bg-accent/10 ring-2 ring-accent' : 'bg-surface-2'}`}>
         <button onClick={onToggleSelect} aria-pressed={!!selected} className="flex w-full items-center gap-2 p-2 text-left">
           <span className={`flex size-10 shrink-0 items-center justify-center rounded-full border-2 text-lg font-bold ${selected ? 'border-accent bg-accent text-on-accent' : 'border-line'}`}>{selected ? '✓' : ''}</span>
-          <div className="size-12 shrink-0 rounded-lg bg-bg p-0.5 [--visual-radius:0.5rem] has-[[data-tall]]:h-[60px] has-[[data-tall]]:p-0">{exercise && <ExerciseThumb exercise={exercise} className="size-full" />}</div>
+          <div className="size-12 shrink-0 rounded-lg bg-bg p-0.5 [--visual-radius:0.5rem] has-[[data-tall]]:h-[60px] has-[[data-tall]]:p-0 has-[[data-wide]]:w-16 has-[[data-wide]]:p-0">{exercise && <ExerciseThumb exercise={exercise} className="size-full" />}</div>
           <div className="min-w-0 flex-1">
             <div className="truncate text-[17px] font-semibold">{exercise?.name ?? 'Missing exercise'}</div>
             <div className="truncate text-sm text-muted">{dose}{item.splitSides ? ` ${t.builder.perSide}` : ''}{item.weightKg ? ` · ${item.weightKg} kg` : ''}</div>
@@ -55,7 +55,7 @@ export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onT
     <li ref={setNodeRef} style={style} className={`rounded-2xl bg-surface-2 ${isDragging ? 'shadow-2xl ring-2 ring-accent' : ''}`}>
       <div className="flex items-center gap-2 p-2 max-[389px]:gap-0">
         <button {...attributes} {...listeners} className="flex h-14 w-11 shrink-0 touch-none items-center justify-center text-2xl text-muted" aria-label={`${t.journeys.reorder}: ${exercise?.name ?? ''}`}>⠿</button>
-        <div className="size-12 shrink-0 rounded-lg bg-bg p-0.5 [--visual-radius:0.5rem] has-[[data-tall]]:h-[60px] has-[[data-tall]]:p-0 max-[389px]:hidden">{exercise && <ExerciseThumb exercise={exercise} className="size-full" />}</div>
+        <div className="size-12 shrink-0 rounded-lg bg-bg p-0.5 [--visual-radius:0.5rem] has-[[data-tall]]:h-[60px] has-[[data-tall]]:p-0 has-[[data-wide]]:w-16 has-[[data-wide]]:p-0 max-[389px]:hidden">{exercise && <ExerciseThumb exercise={exercise} className="size-full" />}</div>
         <button className="min-h-12 min-w-0 flex-1 text-left" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
           <div className="line-clamp-2 text-[17px] leading-tight font-semibold">{exercise?.name ?? 'Missing exercise'}</div>
           <div className="truncate text-sm text-muted">
