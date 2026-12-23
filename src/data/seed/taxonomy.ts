@@ -82,6 +82,7 @@ export const EQUIPMENT_SEEDS: EquipmentSeed[] = [
   { key: 'bench', label: 'Bench', icon: 'BN' },
   { key: 'box', label: 'Box', icon: 'BX' },
   { key: 'medball', label: 'Medicine ball', icon: 'MB' },
+  { key: 'ball', label: 'Ball', icon: 'BA' },
   { key: 'trx', label: 'TRX', icon: 'TX' },
   { key: 'stabilityBall', label: 'Stability ball', icon: 'SB' },
   { key: 'jumpRope', label: 'Jump rope', icon: 'JR' },

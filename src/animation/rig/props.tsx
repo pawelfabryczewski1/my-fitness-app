@@ -20,7 +20,7 @@ const ROLLER: Record<string, { from: number; k: number; top?: number }> = {
   backRoll: { from: 11, k: 0.5 }, tSpineRoller: { from: 38, k: 0 }, adductorRoll: { from: 39, k: 0.5, top: 62 },
 };
 /** Wall seen from the side (x), or 'back' when the figure faces the viewer in front of it. */
-const WALL: Record<string, number | 'back'> = { ankleCircle: 78, wallLatStretch: 86, wallLegLift: 36, wallAngels: 'back', wallSplit: 'back' };
+const WALL: Record<string, number | 'back'> = { ankleCircle: 78, wallLatStretch: 86, wallLegLift: 36, legsUpWall: 62, wallAngels: 'back', wallSplit: 'back' };
 /** Which side a high cable or band anchor stands on. */
 const HIGH_POST: Record<string, number> = { crunchStanding: 8 };
 
