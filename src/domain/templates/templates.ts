@@ -125,4 +125,5 @@ import { PRESET_TEMPLATES } from './presets';
 import { ROAD_TEMPLATES } from './roads';
 import { MOBILITY_TEMPLATES } from './mobility';
 import { GOAL_KICK_TEMPLATES } from './goalKickTemplates';
-export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES, ...GOAL_KICK_TEMPLATES];
+import { SPEED_POWER_TEMPLATES } from './speedPower';
+export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES, ...GOAL_KICK_TEMPLATES, ...SPEED_POWER_TEMPLATES];
