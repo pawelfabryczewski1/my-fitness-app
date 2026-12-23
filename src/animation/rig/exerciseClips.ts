@@ -5,7 +5,7 @@
 export type PropKind =
   | 'none' | 'dumbbells' | 'dumbbell1' | 'kettlebell' | 'kettlebell1' | 'barbell' | 'plate' | 'medball'
   | 'band' | 'cable' | 'trx' | 'bar' | 'bench' | 'box' | 'machine' | 'rower' | 'bike' | 'treadmill' | 'parallettes'
-  | 'roller' | 'wheel' | 'wall' | 'towel' | 'highCable' | 'highBand' | 'ankleBand';
+  | 'roller' | 'wheel' | 'wall' | 'towel' | 'highCable' | 'highBand' | 'ankleBand' | 'footBall';
 
 export interface ExerciseRig { clip: string; props?: PropKind[] }
 
@@ -281,7 +281,7 @@ export const EXERCISE_RIG: Record<string, ExerciseRig> = {
   'jumping-squat-to-burpee': r('burpee'),
   'banded-squat': r('squat', 'band'),
   'banded-deadlift': r('deadlift', 'band'),
-  'banded-hamstring-curl': r('legCurl', 'band'),
+  'banded-hamstring-curl': r('proneBandCurl', 'ankleBand'),
   'banded-push-up': r('pushup', 'band'),
   'banded-row': r('seatedRow', 'band'),
   'banded-lateral-raise': r('lateralRaise', 'band'),
@@ -480,7 +480,7 @@ export const EXERCISE_RIG: Record<string, ExerciseRig> = {
   'gym-ball-hip-thrust': r('hipThrust', 'medball'),
   'gym-ball-hug': r('childsPose', 'medball'),
   'gym-ball-knees-to-chest': r('trxTuck', 'medball'),
-  'gym-ball-leg-curl': r('legCurl', 'medball'),
+  'gym-ball-leg-curl': r('ballLegCurl', 'footBall'),
   'gym-ball-leg-raise': r('legRaise', 'medball'),
   'gym-ball-oblique-crunch': r('crunch', 'medball'),
   'gym-ball-overhead-squat': r('squat', 'medball'),
@@ -588,7 +588,7 @@ export const EXERCISE_RIG: Record<string, ExerciseRig> = {
   'kneeling-adductor-pnf-stretch': r('cossack'),
   'partner-pnf-straddle-stretch': r('forwardFold'),
   'side-plank-clamshell': r('sidePlank'),
-  'slider-hamstring-curl': r('legCurl'),
+  'slider-hamstring-curl': r('heelSlideCurl'),
   'staggered-stance-pnf-hamstring-stretch': r('hinge'),
   'sliding-pike-to-straddle-compression': r('forwardFold'),
   'active-standing-straddle-reach': r('forwardFold'),
@@ -903,7 +903,7 @@ export const EXERCISE_RIG: Record<string, ExerciseRig> = {
   'seated-cat-cow': r('catCow'),
   'seated-knee-lift': r('seatedKneeLift', 'bench'),
   'single-leg-balance-eyes-closed': r('idle'),
-  'single-leg-slider-curl': r('legCurl'),
+  'single-leg-slider-curl': r('singleHeelSlide'),
   'single-leg-wall-sit': r('wallSit'),
   'sissy-squat': r('squat'),
   'ski-erg-intervals': r('skiErg', 'highCable'),

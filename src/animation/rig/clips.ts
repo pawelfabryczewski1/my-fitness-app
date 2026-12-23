@@ -86,7 +86,7 @@ export const CLIPS: Record<string, Clip> = {
   clamshell: front([P({ t: 90, a: [90, 90, 80, 80], l: [-70, -110, 70, 110] }), P({ t: 90, a: [90, 90, 80, 80], l: [-70, -110, 115, 65] })], { accent: 'legs' }),
   lateralWalk: front([P({ t: 0, a: [10, 60, 10, 60], l: [20, 10, 8, 8] }), P({ t: 0, a: [10, 60, 10, 60], l: [10, 5, 22, 12] })], { accent: 'legs', period: 1.4 }),
   cableKickback: side([P({ t: 15, a: [40, 50, 35, 45], l: [3, 2, 0, 0] }), P({ t: 25, a: [40, 50, 35, 45], l: [3, 2, -45, -45] })], { accent: 'legs' }),
-  legCurl: side([lyingFront({ x: 46, pin: { joint: 'pelvis', at: [46, 70] } }), lyingFront({ x: 46, l: [-90, 170, -90, 170], pin: { joint: 'pelvis', at: [46, 70] } })], { accent: 'legs' }),
+  legCurl: side([lyingFront({ x: 46, pin: { joint: 'pelvis', at: [46, 70] } }), lyingFront({ x: 46, l: [-90, -190, -90, -190], pin: { joint: 'pelvis', at: [46, 70] } })], { accent: 'legs' }),
   nordic: side([P({ t: 0, a: [10, 60, 10, 60], l: [0, -90, 0, -90] }), P({ t: 70, h: -10, a: [80, 90, 75, 85], l: [70, -90, 70, -90] })], { accent: 'legs', period: 3 }),
   bridgeWalkout: side([lyingBack({ t: -110, a: [70, 70, 70, 70], l: [110, 10, 108, 8], pin: { joint: 'neck', at: [26, 86] } }), lyingBack({ t: -100, a: [80, 80, 80, 80], l: [100, 60, 98, 58], pin: { joint: 'neck', at: [26, 86] } })], { accent: 'legs' }),
 

@@ -145,6 +145,9 @@ export function renderProps(kinds: PropKind[], s: Skeleton, view: View, clip: st
         front.push(<line key={`${k}-line`} x1={postX} y1={9} x2={s.handN[0]} y2={s.handN[1]} {...(k === 'highBand' ? { stroke: 'var(--color-done)', strokeWidth: 1.4 } : { stroke: metal, strokeWidth: 1, strokeDasharray: '2 1.5' })} />);
         break;
       }
+      case 'footBall':
+        back.push(<circle key={k} cx={(s.footN[0] + s.footF[0]) / 2} cy={FLOOR - 5.5} r={6.5} fill="var(--color-rest)" stroke={metal} strokeWidth={1.2} />);
+        break;
       case 'ankleBand':
         front.push(<g key={k} strokeLinecap="round"><line x1={6} y1={FLOOR - 14} x2={6} y2={FLOOR} stroke={ink} strokeWidth={2.4} /><line x1={6} y1={FLOOR - 6} x2={s.footN[0]} y2={s.footN[1]} stroke="var(--color-done)" strokeWidth={1.4} /></g>);
         break;

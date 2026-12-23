@@ -142,6 +142,12 @@ export const MOVE_CLIPS: Record<string, Clip> = {
 
   proneCurlHold: side([P({ t: 92, h: -8, a: [70, 110, 66, 106], l: [-90, -90, -90, -90], toe: [-60, -60], ...pinned(47, 88) }), P({ t: 92, h: -8, a: [70, 110, 66, 106], l: [-90, -135, -90, -135], ...pinned(47, 88) }), P({ t: 92, h: -8, a: [70, 110, 66, 106], l: [-90, -139, -90, -139], ...pinned(47, 88) })], { weights: [1, 1, 2], accent: 'legs', period: 3.6 }),
 
+  /** On the back, hips up: heels slide out and pull back in. */
+  heelSlideCurl: side([[82, 80, -108], [68, 74, -124]].map(([foot, y, t]) => at([48, y], { t, h: -90 - t, a: [80, 82, 80, 82], l: [120, 60, 120, 60], toe: [0, 0] }, feet([foot, G - 1]))), { accent: 'legs', period: 2.8 }),
+  ballLegCurl: side([[83, 79, -110], [69, 76, -118]].map(([foot, y, t]) => at([50, y], { t, h: -90 - t, a: [80, 82, 80, 82], l: [120, 60, 120, 60], toe: [0, 0] }, feet([foot, 78]))), { accent: 'legs', period: 2.8 }),
+  singleHeelSlide: side([[82, 80, -108], [68, 74, -124]].map(([foot, y, t]) => at([48, y], { t, h: -90 - t, a: [80, 82, 80, 82], l: [120, 60, 118, 118], toe: [0, 0] }, { footN: [foot, G - 1] })), { accent: 'legs', period: 2.8 }),
+  proneBandCurl: side([P({ t: 92, h: -8, a: [70, 110, 66, 106], l: [-90, -90, -90, -90], toe: [-60, -60], ...pinned(47, 88) }), P({ t: 92, h: -8, a: [70, 110, 66, 106], l: [-90, -188, -90, -188], ...pinned(47, 88) })], { accent: 'legs', period: 2.2 }),
+
   // ---------- seen from above ----------
   floorAngels: top([P({ t: 0, fs: [1, 0.7, 0.4, 0.7, 0.4], a: [85, 175, 85, 175], l: [14, 0, 14, 0], ...pinned(50, 66) }), P({ t: 0, fs: [1, 0.7, 0.4, 0.7, 0.4], a: [155, 172, 155, 172], l: [14, 0, 14, 0], ...pinned(50, 66) })], { accent: 'arms', period: 3 }),
   scorpion: top([
