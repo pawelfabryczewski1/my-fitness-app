@@ -192,19 +192,20 @@ export function planJourney(p: PlanInput, now = Date.now()): ScheduledWorkout[] 
 }
 
 /**
- * "Shift the remaining plan forward": the missed workout and every open one after it move to the
- * next training days from today, keeping their order. Done and skipped days don't move.
+ * "Shift the remaining plan forward": the missed or just skipped workout and every open one after it
+ * move to the next training days, keeping their order. A missed one starts again from today, one that is
+ * skipped ahead of time from the day after. Done days and other skipped days don't move.
  */
 export function shiftJourneyForward(all: ScheduledWorkout[], from: ScheduledWorkout, plan: Pick<JourneyPlan, 'daysPerWeek' | 'weekdays'>, today: string, now = Date.now(), isRest?: (date: string) => boolean): ScheduledWorkout[] {
   const rest = live(all)
-    .filter((e) => e.journeyId === from.journeyId && e.status === 'planned' && (e.id === from.id || e.date > from.date || (e.date === from.date && (e.journeySlot ?? 0) > (from.journeySlot ?? 0))))
+    .filter((e) => e.journeyId === from.journeyId && (e.id === from.id || (e.status === 'planned' && (e.date > from.date || (e.date === from.date && (e.journeySlot ?? 0) > (from.journeySlot ?? 0))))))
     .sort((a, b) => (a.journeySlot ?? 0) - (b.journeySlot ?? 0) || sortEntries(a, b));
-  const taken = new Set(live(all).filter((e) => e.journeyId === from.journeyId && e.status !== 'planned').map((e) => e.date));
-  const dates = slotDates(plan, today < from.date ? from.date : today, isRest);
+  const taken = new Set(live(all).filter((e) => e.journeyId === from.journeyId && e.id !== from.id && e.status !== 'planned').map((e) => e.date));
+  const dates = slotDates(plan, from.date < today ? today : plusDays(from.date, 1), isRest);
   return rest.map((e) => {
     let d = dates.next().value as string;
     while (taken.has(d)) d = dates.next().value as string;
-    return placed({ ...e, date: d, updatedAt: now });
+    return placed({ ...e, date: d, status: 'planned' as const, updatedAt: now });
   });
 }
 

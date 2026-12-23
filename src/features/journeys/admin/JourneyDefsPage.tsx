@@ -14,6 +14,7 @@ import { ConfirmDialog, Sheet, SheetButton } from '../../../ui/Sheet';
 import { PageHeader } from '../../admin/ui';
 import { JourneyIcon } from '../JourneyIcon';
 import { journeyTint } from '../tint';
+import { Loading } from '../../../ui/Loading';
 
 const a = t.guided.admin;
 
@@ -27,7 +28,7 @@ export function JourneyDefsPage() {
   const own = useLiveQuery(async () => new Set((await db.journeyDefs.toArray()).map((d) => d.id)), []);
   const [menu, setMenu] = useState<JourneyDefinition>();
   const [confirm, setConfirm] = useState<JourneyDefinition>();
-  if (!defs || !circuits || !own) return <div className="p-6 text-muted">Loading…</div>;
+  if (!defs || !circuits || !own) return <Loading />;
   const run = async (fn: () => Promise<unknown>) => { setMenu(undefined); await fn(); };
   const setStatus = async (d: JourneyDefinition, s: JourneyDefinition['publication']) => { await definitionsRepo.setPublication(d.id, s); toast(t.ui.done.status(d.name, a.status[s])); };
   const publish = (d: JourneyDefinition) => run(async () => {

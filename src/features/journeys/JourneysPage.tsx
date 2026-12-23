@@ -18,6 +18,7 @@ import { JourneyCard, journeyView } from './JourneyCard';
 import { t } from '../../i18n/en';
 import { JourneyIcon } from './JourneyIcon';
 import { journeyTint } from './tint';
+import { Loading } from '../../ui/Loading';
 
 const GROUPS = ['active', 'notStarted', 'paused', 'completed', 'archived'] as const;
 type Group = (typeof GROUPS)[number];
@@ -39,7 +40,7 @@ export function JourneysPage() {
       return { v, group: (v.state.kind === 'notStarted' ? 'notStarted' : j.status) as Group };
     });
   }, [data]);
-  if (!data) return <div className="p-6 text-muted">Loading…</div>;
+  if (!data) return <Loading />;
   const counts = Object.fromEntries(GROUPS.map((g) => [g, rows.filter((r) => r.group === g).length])) as Record<Group, number>;
   // Open on Active, or on the first group with something in it (ready-made journeys wait under Not started).
   const group: Group = picked ?? GROUPS.find((g) => counts[g]) ?? 'active';

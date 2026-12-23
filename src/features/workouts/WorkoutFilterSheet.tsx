@@ -13,7 +13,7 @@ export interface FilterOption { key: string; label: string; journey?: Pick<Journ
 export type FilterOptions = Record<FilterGroup, FilterOption[]>;
 
 /** One group of options. Closed, it still says what is picked. */
-function Group({ title, picked, startOpen, children }: { title: string; picked: string[]; startOpen?: boolean; children: ReactNode }) {
+function Group({ title, picked, startOpen, children }: { title: string; picked: string[]; startOpen?: boolean; /** Worked out only while the group is open. */ children: () => ReactNode }) {
   const [open, setOpen] = useState(startOpen || picked.length > 0);
   return (
     <section className="border-b border-line">
@@ -24,7 +24,7 @@ function Group({ title, picked, startOpen, children }: { title: string; picked: 
           <span aria-hidden className={`w-4 shrink-0 text-center text-xl text-muted transition-transform ${open ? 'rotate-90' : ''}`}>›</span>
         </button>
       </h3>
-      {open && <div className="flex flex-wrap gap-2 pb-4">{children}</div>}
+      {open && <div className="flex flex-wrap gap-2 pb-4">{children()}</div>}
     </section>
   );
 }
@@ -37,15 +37,18 @@ export function WorkoutFilterSheet({ options, folders, facets, resultCount, onCl
 }) {
   const { filters: f, setFilters, toggle, clearFilters } = useWorkoutsStore();
   const group = (g: FilterGroup, title: string, startOpen?: boolean, extra?: ReactNode) => {
-    const pool = facets.filter((w) => matchesWorkout(w, f, fitsMinutes, g));
+    const chips = () => {
+      const counts = new Map<string, number>();
+      for (const w of facets) if (matchesWorkout(w, f, fitsMinutes, g)) for (const key of new Set(w[g] as string[])) counts.set(key, (counts.get(key) ?? 0) + 1);
+      return options[g].map((o) => {
+        const on = f[g].includes(o.key);
+        const n = counts.get(o.key) ?? 0;
+        return <Chip key={o.key} active={on} disabled={!on && n === 0} onClick={() => toggle(g, o.key)}>{o.journey && <JourneyIcon icon={o.journey.icon} tint={journeyTint(o.journey)} className="mr-1.5 size-5 align-[-0.3em]" />}{o.label} <span className={on ? '' : 'text-muted'}>{n}</span></Chip>;
+      });
+    };
     return (
       <Group key={g} title={title} startOpen={startOpen} picked={options[g].filter((o) => f[g].includes(o.key)).map((o) => o.label)}>
-        {options[g].map((o) => {
-          const on = f[g].includes(o.key);
-          const n = pool.filter((w) => (w[g] as string[]).includes(o.key)).length;
-          return <Chip key={o.key} active={on} disabled={!on && n === 0} onClick={() => toggle(g, o.key)}>{o.journey && <JourneyIcon icon={o.journey.icon} tint={journeyTint(o.journey)} className="mr-1.5 size-5 align-[-0.3em]" />}{o.label} <span className={on ? '' : 'text-muted'}>{n}</span></Chip>;
-        })}
-        {extra}
+        {() => <>{chips()}{extra}</>}
       </Group>
     );
   };
@@ -74,7 +77,7 @@ export function WorkoutFilterSheet({ options, folders, facets, resultCount, onCl
       {group('muscles', t.workouts.filters.muscles)}
       {group('types', t.library.type)}
       <Group title={t.workouts.filters.folder} picked={folderOptions.filter((o) => o.key === f.folderId).map((o) => o.label)}>
-        {folderOptions.map((o) => <Chip key={o.key} active={f.folderId === o.key} onClick={() => setFilters({ folderId: f.folderId === o.key ? 'all' : o.key })}>{o.label}</Chip>)}
+        {() => folderOptions.map((o) => <Chip key={o.key} active={f.folderId === o.key} onClick={() => setFilters({ folderId: f.folderId === o.key ? 'all' : o.key })}>{o.label}</Chip>)}
       </Group>
       {options.journeys.length > 1 && group('journeys', t.journeys.filter)}
       {group('done', t.workouts.filters.done)}

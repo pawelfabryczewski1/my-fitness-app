@@ -20,6 +20,7 @@ import { EntrySheet } from './EntrySheet';
 import { MissedBanner } from './MissedBanner';
 import { JourneyIcon } from '../journeys/JourneyIcon';
 import { journeyTint } from '../journeys/tint';
+import { Loading } from '../../ui/Loading';
 
 const VIEWS = ['month', 'week', 'day', 'agenda'] as const;
 type View = (typeof VIEWS)[number];
@@ -87,7 +88,7 @@ export function CalendarPage() {
     return m;
   }, [filtered]);
 
-  if (!data) return <div className="p-6 text-muted">Loading…</div>;
+  if (!data) return <Loading />;
   const today = data.today;
   const cur = cursor ?? today;
   const allTags = [...new Set([...data.circuits.values()].flatMap((c) => c.tags))].sort();

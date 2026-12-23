@@ -15,6 +15,10 @@ import { WorkoutPicker } from './parts';
 import { t } from '../../i18n/en';
 import { journeyTint } from './tint';
 import { ColorPicker, IconPicker } from './LookPickers';
+import { Loading } from '../../ui/Loading';
+import { EmptyState } from '../../ui/EmptyState';
+import { fmtDay } from '../calendar/calendarUI';
+import { scheduleRepo } from '../../data/scheduleRepo';
 
 const field = 'h-12 w-full rounded-xl border border-line bg-bg px-3 text-[17px]';
 const area = 'w-full rounded-xl border border-line bg-bg p-3 text-[17px]';
@@ -35,12 +39,13 @@ export function JourneyEditorPage() {
   const navigate = useNavigate();
   const circuits = useCircuits();
   const exMap = useExerciseMap();
-  const [j, setJ] = useState<Journey | null>(id ? null : createJourney({ name: '' }));
+  const [j, setJ] = useState<Journey | null | undefined>(() => (id ? undefined : createJourney({ name: '' })));
   const [picker, setPicker] = useState(false);
   const [more, setMore] = useState(false);
-  useEffect(() => { if (id) void db.journeys.get(id).then((x) => { if (x?.defId) navigate(`/journeys/${id}`, { replace: true }); else setJ(x ?? null); }); }, [id, navigate]);
+  useEffect(() => { if (id) void db.journeys.get(id).then((x) => { if (x?.defId) navigate(`/journeys/${id}`, { replace: true }); else setJ(x && !x.deletedAt ? x : null); }); }, [id, navigate]);
   const byId = useMemo(() => new Map((circuits ?? []).map((c) => [c.id, c])), [circuits]);
-  if (!j || !circuits || !exMap) return <div className="p-6 text-muted">Loading…</div>;
+  if (j === null) return <div className="pt-safe"><EmptyState page icon="target" title={t.ui.notFound} text={t.ui.notFoundText} actions={[{ label: t.journeys.back, to: '/journeys' }]} /></div>;
+  if (!j || !circuits || !exMap) return <Loading />;
 
   const set = (patch: Partial<Journey>) => setJ({ ...j, ...patch });
   const weeks = j.endDate ? Math.max(1, Math.round((daysBetween(j.startDate, j.endDate) + 1) / 7)) : 0;
@@ -59,6 +64,8 @@ export function JourneyEditorPage() {
   const save = async () => {
     await journeysRepo.save({ ...j, name: j.name.trim() || t.journeys.untitled, objective: j.objective.trim(), description: j.description?.trim() || undefined,
       target: j.target?.metric.trim() ? { ...j.target, metric: j.target.metric.trim() } : undefined });
+    // Workouts taken out here also leave what was planned for this journey.
+    if (id) await scheduleRepo.removeOpen((e) => e.journeyId === j.id && !j.workoutIds.includes(e.workoutId));
     toast(id ? t.ui.done.journeySaved(j.name.trim() || t.journeys.untitled) : t.ui.done.journeyCreated(j.name.trim() || t.journeys.untitled));
     navigate(`/journeys/${j.id}${!id && j.workoutIds.length ? '?plan=1' : ''}`, { replace: true });
   };
@@ -108,7 +115,7 @@ export function JourneyEditorPage() {
               <label className={label} htmlFor="js">{t.journeys.start}</label>
               <input id="js" type="date" className={field} value={j.startDate}
                 onChange={(e) => { if (!e.target.value) return; setJ({ ...j, startDate: e.target.value, endDate: weeks ? addDays(e.target.value, weeks * 7 - 1) : undefined }); }} />
-              {j.endDate && <p className="mt-1 text-sm text-muted">{t.journeys.ends(j.endDate)}</p>}
+              {j.endDate && <p className="mt-1 text-sm text-muted">{t.journeys.ends(fmtDay(j.endDate))}</p>}
             </div>
           </Part>
 

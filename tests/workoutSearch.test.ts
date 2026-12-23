@@ -30,6 +30,15 @@ describe('workout search', () => {
     const lookup = { ...ctx, exercise: (id: string) => (id === 'burpee' ? ex('burpee', 'Burpee', ['Push-up to Squat']) : EX.get(id)) };
     expect(searchWorkouts(both, 'squat', lookup)[0].via).toEqual(['Squat Jump']);
   });
+  it('finds mistyped words only when nothing matches as typed', () => {
+    expect(find('sqaut')).toEqual(find('squat'));
+    expect(find('gobelt squat')).toEqual(['Legs day']);
+    expect(find('romaniann')).toEqual(['Legs day']);
+    expect(find('squat')).not.toContain('Morn');
+    expect(find('zzzzzz')).toEqual([]);
+    expect(find('swim')).toEqual([]);
+    expect(find('rld')).toEqual([]); // too short to guess
+  });
   it('finds tags, folders and journeys', () => {
     expect(find('full body')).toEqual(['Morning']);
     expect(find('ready')).toEqual(['Morning']);

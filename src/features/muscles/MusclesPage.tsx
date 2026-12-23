@@ -15,6 +15,7 @@ import { heatFill } from './fills';
 import { BuildSheet } from './BuildSheet';
 import { MusclePanel, type Params } from './MusclePanel';
 import { useGroups } from './useGroups';
+import { Loading } from '../../ui/Loading';
 
 const tm = t.muscles;
 const VIEWS: BodyView[] = ['front', 'back'];
@@ -94,7 +95,7 @@ export function MusclesPage() {
     return () => io.disconnect();
   }, [ready, group?.key]);
 
-  if (!data || !base || !levels) return <div className="p-6 text-muted">…</div>;
+  if (!data || !base || !levels) return <Loading />;
 
   const byKey = new Map(groups.map((g) => [g.key, g]));
   const toPanel = () => {

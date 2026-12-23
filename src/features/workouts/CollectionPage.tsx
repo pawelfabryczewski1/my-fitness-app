@@ -18,6 +18,7 @@ import { CollectionHeader, nameOf } from './PictureCard';
 import { useWorkoutFacets } from './useWorkoutFacets';
 import { journeyTint } from '../journeys/tint';
 import { JourneyIcon } from '../journeys/JourneyIcon';
+import { Loading } from '../../ui/Loading';
 
 const td = t.discover;
 
@@ -37,7 +38,7 @@ export function CollectionPage() {
   const { summaries, facets } = useWorkoutFacets({ circuits, exMap, categories, folders, journeys, sessions: data?.sessions });
   const ready = !!(circuits && folders && categories && exMap && data && defs);
   useEffect(() => { if (ready) noteWorkoutsPage(data?.settings.workoutsPage?.style ?? 'classic'); }, [ready, data]);
-  if (!ready) return <div className="p-6 text-muted">Loading…</div>;
+  if (!ready) return <Loading />;
 
   const s = data.settings.workoutsPage;
   const c = allCollections(folders, s).find((x) => x.key === key);

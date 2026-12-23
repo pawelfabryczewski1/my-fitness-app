@@ -3,7 +3,10 @@ import { db } from './db';
 import { definitions, joinJourneys, loadJourney } from './guidedRepo';
 
 export const useExercises = () => useLiveQuery(() => db.exercises.toArray(), [], undefined);
-export const useExercise = (id: string | undefined) => useLiveQuery(() => (id ? db.exercises.get(id) : undefined), [id]);
+/** One row by id: undefined while loading, null when there is none. */
+const useOne = <T>(id: string | undefined, get: (id: string) => Promise<T | undefined>) => useLiveQuery(async () => (id ? (await get(id)) ?? null : null), [id]);
+
+export const useExercise = (id: string | undefined) => useOne(id, (x) => db.exercises.get(x));
 export const useEquipment = () =>
   useLiveQuery(async () => (await db.equipment.orderBy('id').toArray()).filter((e) => !e.deletedAt).sort((a, b) => a.sortOrder - b.sortOrder), [], undefined);
 export const useCategories = () =>
@@ -11,7 +14,7 @@ export const useCategories = () =>
 
 export const useCircuits = () =>
   useLiveQuery(async () => (await db.circuits.orderBy('updatedAt').reverse().toArray()).filter((c) => !c.deletedAt), [], undefined);
-export const useCircuit = (id: string | undefined) => useLiveQuery(() => (id ? db.circuits.get(id) : undefined), [id]);
+export const useCircuit = (id: string | undefined) => useOne(id, (x) => db.circuits.get(x));
 export const useFolders = () =>
   useLiveQuery(async () => (await db.folders.orderBy('sortOrder').toArray()).filter((f) => !f.deletedAt), [], undefined);
 
@@ -23,11 +26,11 @@ export const useSettings = () => useLiveQuery(() => db.settings.get('settings'),
 
 export const useSessions = () =>
   useLiveQuery(async () => (await db.sessions.orderBy('startedAt').reverse().toArray()).filter((s) => !s.deletedAt), [], undefined);
-export const useSession = (id: string | undefined) => useLiveQuery(() => (id ? db.sessions.get(id) : undefined), [id]);
+export const useSession = (id: string | undefined) => useOne(id, (x) => db.sessions.get(x));
 
 export const useJourneys = () =>
   useLiveQuery(async () => joinJourneys((await db.journeys.orderBy('updatedAt').reverse().toArray()).filter((j) => !j.deletedAt)), [], undefined);
-export const useJourney = (id: string | undefined) => useLiveQuery(() => (id ? loadJourney(id) : undefined), [id]);
+export const useJourney = (id: string | undefined) => useOne(id, loadJourney);
 /** Guided journeys: the shipped ones and those made on this phone. */
 export const useDefinitions = () => useLiveQuery(definitions, []);
 

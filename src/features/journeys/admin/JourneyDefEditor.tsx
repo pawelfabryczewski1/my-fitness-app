@@ -22,6 +22,7 @@ import { AREAS, ChallengeEditor } from './ChallengeEditor';
 import { Check, Group, input, Labelled, moved, Moves, NumberInput, replaced, Select, small } from './fields';
 import { journeyTint } from '../tint';
 import { ColorPicker, IconPicker } from '../LookPickers';
+import { Loading } from '../../../ui/Loading';
 
 const g = t.guided;
 const a = g.admin;
@@ -88,7 +89,7 @@ export function JourneyDefEditor() {
   }, [id, isNew]);
   const byId = useMemo(() => new Map((circuits ?? []).map((c) => [c.id, c])), [circuits]);
   if (missing) return <div className="p-6 text-muted">{g.notFound}</div>;
-  if (!d || !circuits) return <div className="p-6 text-muted">Loading…</div>;
+  if (!d || !circuits) return <Loading />;
 
   const refs = resolveRefs(refsOf(d.challenges), circuits);
   const set = (patch: Partial<JourneyDefinition>) => setD({ ...d, ...patch });

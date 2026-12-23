@@ -30,7 +30,7 @@ export function createBlock(kind: BlockKind, overrides: Partial<Block> = {}): Bl
   return { ...base, ...defined };
 }
 
-export function createCircuit(name = 'New circuit', now = Date.now()): Circuit {
+export function createCircuit(name = 'New workout', now = Date.now()): Circuit {
   return {
     id: newId(),
     name,

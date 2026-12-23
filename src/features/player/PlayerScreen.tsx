@@ -135,7 +135,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, vi
             <div className={`truncate px-1 text-muted sideways:sr-only ${SMALL}`}>{t.player.logTitle}: {exMap.get(lastWork!.exerciseId!)?.name}</div>
             <div className="flex justify-between gap-2 short:gap-0">
               <Stepper compact label={t.builder.reps} value={lastResult!.reps ?? 0} min={0} max={200} format={(v) => `${v}×`} onChange={(v) => actions.logLast({ reps: v })} />
-              <Stepper compact label={t.builder.kg} value={lastResult!.weightKg ?? 0} step={2.5} min={0} max={500} format={(v) => `${v}kg`} onChange={(v) => actions.logLast({ weightKg: v })} />
+              <Stepper compact label={t.builder.kg} value={lastResult!.weightKg ?? 0} step={2.5} min={0} max={500} format={(v) => `${v}\u00a0kg`} onChange={(v) => actions.logLast({ weightKg: v })} />
             </div>
           </div>
         )}

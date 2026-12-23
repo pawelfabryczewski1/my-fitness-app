@@ -31,6 +31,7 @@ import { t } from '../../i18n/en';
 import { WorkoutMix } from '../balance/WorkoutMix';
 import { JourneyIcon } from './JourneyIcon';
 import { journeyTint } from './tint';
+import { Loading } from '../../ui/Loading';
 
 /** "3 of 16 done", "Optional", "Skipped"… */
 function standingText(w: WorkoutStanding): { text: string; tone: string } {
@@ -79,10 +80,10 @@ function WorkoutOptions({ j, c, w, onClose }: { j: Journey; c: Circuit; w?: Work
         <input type="checkbox" className="size-6 shrink-0 accent-[var(--color-accent)]" checked={optional} onChange={() => journeysRepo.setOptional(j.id, c.id, !optional)} />
       </label>
       {canSkip && <SheetButton onClick={async () => { onClose(); await journeysRepo.skipOnce(j.id, c.id); toast(t.journeys.skippedToast(c.name)); }}>
-        <span className="py-2"><span className="block">{t.journeys.skipOnce}</span><span className="block text-sm text-muted">{t.journeys.skipHint}</span></span>
+        <span><span className="block">{t.journeys.skipOnce}</span><span className="block text-sm text-muted">{t.journeys.skipHint}</span></span>
       </SheetButton>}
       {!!w?.skipped && <SheetButton onClick={async () => { onClose(); await journeysRepo.undoSkip(j.id, c.id); toast(t.ui.done.skipUndone(c.name)); }}>{t.journeys.undoSkip}</SheetButton>}
-      <SheetButton danger onClick={async () => { onClose(); await journeysRepo.removeWorkout(j.id, c.id); toast(t.journeys.removed(c.name), { action: { label: t.ui.undo, run: () => journeysRepo.save(j) } }); }}>{t.journeys.remove}</SheetButton>
+      <SheetButton danger onClick={async () => { onClose(); const undo = await journeysRepo.removeWorkout(j.id, c.id); toast(t.journeys.removed(c.name), undo && { action: { label: t.ui.undo, run: undo } }); }}>{t.journeys.remove}</SheetButton>
     </Sheet>
   );
 }
@@ -121,7 +122,7 @@ export function JourneyDetailPage() {
     useSensor(TouchSensor, { activationConstraint: { delay: 120, tolerance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
-  if (!data || !circuits) return <div className="p-6 text-muted">Loading…</div>;
+  if (!data || !circuits) return <Loading />;
   if (!j || !v) return <EmptyState page icon="target" title={t.ui.notFound} text={t.ui.notFoundText} actions={[{ label: t.ui.empty.toJourneys, to: '/journeys' }]} />;
   if (isGuided(j)) return <GuidedPage j={j} data={data} />;
   if (j.defId) return <div className="p-6 text-muted">{t.guided.notFound} <Link className="text-accent" to="/journeys">{t.journeys.back}</Link></div>;
@@ -307,7 +308,7 @@ export function JourneyDetailPage() {
         </Sheet>
       )}
       {sheet === 'delete' && <ConfirmDialog title={`${t.journeys.delete}?`} body={t.journeys.deleteBody} confirmLabel={t.journeys.delete}
-        onCancel={() => setSheet(null)} onConfirm={async () => { await journeysRepo.remove(j.id); toast(t.ui.done.journeyDeleted(j.name)); navigate('/journeys', { replace: true }); }} />}
+        onCancel={() => setSheet(null)} onConfirm={async () => { await journeysRepo.remove(j.id); toast(t.ui.done.journeyDeleted(j.name), { action: { label: t.ui.undo, run: () => journeysRepo.restore(j.id) } }); navigate('/journeys', { replace: true }); }} />}
     </div>
   );
 }

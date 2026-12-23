@@ -19,6 +19,7 @@ import { useEquipmentMap, WorkoutFacts } from '../workouts/WorkoutMeta';
 import { ContinueCard } from '../player/ContinueCard';
 import { JourneyIcon } from '../journeys/JourneyIcon';
 import { journeyTint } from '../journeys/tint';
+import { Loading } from '../../ui/Loading';
 
 const MAX_JOURNEYS = 3;
 
@@ -125,7 +126,7 @@ function QuickStart({ data }: { data: CalendarData }) {
 /** Home: what to do now, how the week and journeys are going, and a fast way into a workout. */
 export function TodayPage() {
   const data = useCalendarData();
-  if (!data) return <div className="p-6 text-muted">Loading…</div>;
+  if (!data) return <Loading />;
   return (
     <div className="h-full overflow-y-auto px-4 pb-8">
       <p className="pb-3 text-muted">{fmtDay(data.today, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
