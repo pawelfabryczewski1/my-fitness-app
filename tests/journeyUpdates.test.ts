@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../src/data/db';
 import { ensureSeeded } from '../src/data/seed/seedDb';
 import { ensurePresetCircuits } from '../src/data/seed/presetCircuits';
-import { JOURNEY_UPDATES, ROAD_JOURNEYS } from '../src/domain/journey/roads';
+import { CATEGORY_COLORS_KEY, JOURNEY_UPDATES, ROAD_JOURNEYS } from '../src/domain/journey/roads';
 import { TEMPLATES } from '../src/domain/templates/templates';
 import { MOBILITY_TEMPLATES } from '../src/domain/templates/mobility';
 
@@ -30,7 +30,7 @@ describe('journeys for the set workouts (D73)', () => {
     await ensurePresetCircuits(db);
     expect(await keysOf('road-splits')).toEqual(['splits-01', 'splits-02', 'mob-straddle-adv', 'mob-hamstring-adv']);
     expect(await keysOf('road-total-body-strength')).toHaveLength(4);
-    expect((await db.settings.get('settings'))!.journeyUpdatesDone).toEqual(JOURNEY_UPDATES.map((u) => u.key));
+    expect((await db.settings.get('settings'))!.journeyUpdatesDone).toEqual([CATEGORY_COLORS_KEY, ...JOURNEY_UPDATES.map((u) => u.key)]);
   });
 
   it('an older install gets the new workouts added to its existing journeys, once', async () => {

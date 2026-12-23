@@ -4,10 +4,10 @@ import { displayStatus } from '../../domain/calendar/schedule';
 import { timeIn } from '../../domain/calendar/time';
 import type { Journey, ScheduledWorkout, ScheduleStatus, WorkoutSession } from '../../domain/types';
 import { isCompleted } from '../../domain/history/stats';
-import { colorVar } from '../journeys/parts';
 import { t } from '../../i18n/en';
 import type { CalendarData } from './calendarUI';
 import { JourneyIcon } from '../journeys/JourneyIcon';
+import { journeyTint } from '../journeys/tint';
 
 type ShownStatus = ScheduleStatus | 'unplanned' | 'partial';
 
@@ -40,8 +40,8 @@ export function Legend() {
 export function JourneyMark({ j }: { j?: Journey }) {
   if (!j) return null;
   return (
-    <span className="inline-flex max-w-40 items-center gap-1 rounded-md border px-1.5 text-[13px] font-semibold" style={{ borderColor: colorVar(j.color), color: colorVar(j.color) }}>
-      <JourneyIcon icon={j.icon} className="size-4" /><span className="truncate">{j.name}</span>
+    <span className="inline-flex max-w-40 items-center gap-1 rounded-md border px-1.5 text-[13px] font-semibold" style={{ borderColor: journeyTint(j) }}>
+      <JourneyIcon icon={j.icon} tint={journeyTint(j)} className="size-5" /><span className="truncate">{j.name}</span>
     </span>
   );
 }
@@ -58,7 +58,7 @@ export function EntryCard({ e, data, onOpen, drag }: { e: ScheduledWorkout; data
   const { setNodeRef, attributes, listeners, isDragging } = useDraggable({ id: `entry:${e.id}`, disabled: !drag || s === 'completed' });
   return (
     <div ref={setNodeRef} className={`flex items-stretch overflow-hidden rounded-2xl border border-line bg-surface ${isDragging ? 'opacity-30' : ''}`}>
-      <span className="w-1.5 shrink-0" style={{ background: j ? colorVar(j.color) : 'var(--color-line)' }} aria-hidden />
+      <span className="w-1.5 shrink-0" style={{ background: j ? journeyTint(j) : 'var(--color-line)' }} aria-hidden />
       {drag && s !== 'completed' && (
         <button {...attributes} {...listeners} className="flex w-10 shrink-0 touch-none items-center justify-center text-xl text-muted" aria-label={t.calendar.dragHint}>⠿</button>
       )}

@@ -12,7 +12,6 @@ import { Chip } from '../../ui/Chip';
 import { EmptyState } from '../../ui/EmptyState';
 import { ScrollRow } from '../../ui/ScrollRow';
 import { toast } from '../../state/toastStore';
-import { colorVar } from '../journeys/parts';
 import { t } from '../../i18n/en';
 import { fmtDay, useCalendarData, useScheduleUI, type CalendarData } from './calendarUI';
 import { DayStatusText, OverviewStrip, overviewOf, RestToggle } from './DayOverview';
@@ -20,6 +19,7 @@ import { DayDrop, EntryCard, Legend, STATUS_SIGN, UnplannedCard } from './parts'
 import { EntrySheet } from './EntrySheet';
 import { MissedBanner } from './MissedBanner';
 import { JourneyIcon } from '../journeys/JourneyIcon';
+import { journeyTint } from '../journeys/tint';
 
 const VIEWS = ['month', 'week', 'day', 'agenda'] as const;
 type View = (typeof VIEWS)[number];
@@ -151,7 +151,7 @@ export function CalendarPage() {
             </ScrollRow>
             {journeys.length > 0 && (
               <ScrollRow label={t.journeys.title}>
-                {journeys.map((j) => <Chip key={j.id} active={journeyFilter.has(j.id)} onClick={() => toggleJourney(j.id)}><JourneyIcon icon={j.icon} color={journeyFilter.has(j.id) ? undefined : j.color} className="mr-1.5 size-5 align-[-0.3em]" />{j.name}</Chip>)}
+                {journeys.map((j) => <Chip key={j.id} active={journeyFilter.has(j.id)} onClick={() => toggleJourney(j.id)}><JourneyIcon icon={j.icon} tint={journeyTint(j)} className="mr-1.5 size-5 align-[-0.3em]" />{j.name}</Chip>)}
                 <Chip active={journeyFilter.has('none')} onClick={() => toggleJourney('none')}>{t.journeys.noJourney}</Chip>
               </ScrollRow>
             )}
@@ -263,7 +263,7 @@ function MonthChip({ e, data, onTap }: { e: ScheduledWorkout; data: CalendarData
   return (
     <span ref={setNodeRef} {...attributes} {...listeners} onClick={onTap}
       className={`block w-full touch-none truncate rounded px-0.5 text-left text-[11px] leading-4 font-semibold ${s === 'completed' ? 'bg-done/10 text-done' : s === 'missed' ? 'bg-ready/10 text-ready' : s === 'skipped' ? 'text-muted line-through' : 'bg-surface-2'}`}
-      style={j ? { borderLeft: `3px solid ${colorVar(j.color)}` } : undefined}>
+      style={j ? { borderLeft: `3px solid ${journeyTint(j)}` } : undefined}>
       <span aria-hidden>{STATUS_SIGN[s]}</span><span className="sr-only">{t.calendar.status[s]}: </span> {data.circuits.get(e.workoutId)?.name ?? '—'}
     </span>
   );

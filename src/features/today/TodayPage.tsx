@@ -16,6 +16,7 @@ import { WorkoutCard } from '../workouts/WorkoutCard';
 import { useEquipmentMap, WorkoutFacts } from '../workouts/WorkoutMeta';
 import { ContinueCard } from '../player/ContinueCard';
 import { JourneyIcon } from '../journeys/JourneyIcon';
+import { journeyTint } from '../journeys/tint';
 
 const MAX_JOURNEYS = 3;
 
@@ -65,11 +66,11 @@ function Journeys({ data }: { data: CalendarData }) {
             <li key={j.id} className="rounded-2xl bg-surface p-4">
               <Link to={`/journeys/${j.id}`} className="block">
                 <span className="flex items-center gap-2">
-                  <JourneyIcon icon={j.icon} color={j.color} className="size-6" />
+                  <JourneyIcon icon={j.icon} tint={journeyTint(j)} className="size-6" />
                   <span className="min-w-0 flex-1 truncate text-[17px] font-bold">{j.name}</span>
                   <span className="shrink-0 text-sm text-muted">{started ? t.journeys.day(p.day, p.totalDays) : t.today.startsOn(fmtDay(j.startDate, { day: 'numeric', month: 'short' }))}</span>
                 </span>
-                <span className="mt-3 block"><ProgressBar p={p} color={j.color} /></span>
+                <span className="mt-3 block"><ProgressBar p={p} tint={journeyTint(j)} /></span>
                 <span className="mt-2 flex flex-wrap gap-x-3 text-sm"><StateLabel s={journeyState(j, p)} /><span className="text-muted">{t.journeys.progress(p.done, p.planned)}</span></span>
               </Link>
               {next && <div className="mt-2 border-t border-line pt-2"><StartRow c={next} exMap={data.exMap} label={t.today.next} to={`/circuits/${next.id}/play?journey=${j.id}&from=today`} /></div>}

@@ -6,7 +6,7 @@ import { GOAL_KICK_TEMPLATES } from '../../domain/templates/goalKickTemplates';
 import { SPEED_POWER_TEMPLATES } from '../../domain/templates/speedPower';
 import { HIP_MOBILITY_TEMPLATES } from '../../domain/templates/hipMobility';
 import { circuitFromTemplate } from '../../domain/templates/templates';
-import { JOURNEY_UPDATES, ROAD_JOURNEYS } from '../../domain/journey/roads';
+import { CATEGORY_COLORS_KEY, FORMER_COLORS, JOURNEY_UPDATES, ROAD_JOURNEYS } from '../../domain/journey/roads';
 import { addDays, createJourney } from '../../domain/journey/journey';
 import { dayKey } from '../../domain/history/stats';
 import { DEFAULT_SETTINGS } from './seedDb';
@@ -27,7 +27,16 @@ export async function ensurePresetCircuits(db: FitnessDB, now = Date.now()): Pro
     const todoJourneys = ROAD_JOURNEYS.filter((j) => !journeysDone.has(j.key));
     const updatesDone = new Set(settings.journeyUpdatesDone ?? []);
     const todoUpdates = JOURNEY_UPDATES.filter((u) => !updatesDone.has(u.key));
-    if (!todo.length && !todoJourneys.length && !todoUpdates.length) return;
+    const recolor = !updatesDone.has(CATEGORY_COLORS_KEY);
+    if (!todo.length && !todoJourneys.length && !todoUpdates.length && !recolor) return;
+
+    if (recolor) {
+      for (const j of await db.journeys.toArray()) {
+        if (!j.templateKey || j.color !== FORMER_COLORS[j.templateKey]) continue;
+        await db.journeys.update(j.id, { color: 'category', ...(j.templateKey === 'road-elite-agility' && j.icon === '🎯' && { icon: '🔀' }), updatedAt: now });
+      }
+      updatesDone.add(CATEGORY_COLORS_KEY);
+    }
 
     const folders = (await db.folders.toArray()).filter((f) => !f.deletedAt);
     const folderId = async (name: string) => {

@@ -18,7 +18,7 @@ const BROAD_JUMP: TestDef = { id: 'broad-jump', name: 'Standing broad jump', kin
 
 // ---------- 1. sequential ----------
 const STRONGER_LEGS: JourneyDefinition = {
-  ...base, id: 'def_stronger-legs', name: 'Road to Stronger Legs', category: 'strength', difficulty: B, icon: '🦵', color: 'accent', cover: { exerciseId: 'ex_goblet-squat' },
+  ...base, id: 'def_stronger-legs', name: 'Road to Stronger Legs', category: 'strength', difficulty: B, icon: '🦵', color: 'category', cover: { exerciseId: 'ex_goblet-squat' },
   description: 'Ten leg workouts that build on each other. Each one unlocks the next, from bodyweight basics to single-leg strength.',
   weeks: 4, perWeek: 3, outcomes: ['Stronger thighs and glutes', 'Steadier on one leg', 'Good form in the main leg exercises'], path: 'fixed', tests: [],
   challenges: [
@@ -33,7 +33,7 @@ const week = (n: number, name: string, description: string, from: number, names:
   steps: names.map((x, i) => step(`cw-${from + i}`, `core-${String(from + i).padStart(2, '0')}`, { name: x })),
 });
 const ADVANCED_CORE: JourneyDefinition = {
-  ...base, id: 'def_advanced-core', name: 'Road to Advanced Core Strength', category: 'strength', difficulty: I, icon: '🛡️', color: 'rest', cover: { exerciseId: 'ex_hollow-body-hold' },
+  ...base, id: 'def_advanced-core', name: 'Road to Advanced Core Strength', category: 'strength', difficulty: I, icon: '🛡️', color: 'category', cover: { exerciseId: 'ex_hollow-body-hold' },
   description: 'Four weeks from a first plank to hollow holds, leg raises and moving planks. Four workouts a week, on the days that suit you. Test your plank before the first and after the last workout to see what changed.',
   weeks: 4, perWeek: 4, outcomes: ['A longer plank with good form', 'More control of your hips and lower back', 'A base for harder core exercises'], path: 'fixed',
   tests: [{ id: 'plank-hold', name: 'Forearm plank', kind: 'time', unit: 's', exerciseId: 'ex_plank', area: 'core', how: 'Forearms and toes on the floor, body in one line. Start the time and stop when your hips drop or rise.' }],
@@ -50,7 +50,7 @@ const easier = (id: string, key: string) => step(id, key, { foundation: true });
 const target = (id: string, name: string, difficulty: Difficulty, description: string, steps: string[], ...conditions: Condition[]): MilestoneDef => ({ ...goal(id, name, ...conditions), description, difficulty, steps });
 
 const HUNDRED: JourneyDefinition = {
-  ...base, id: 'def_100-push-ups', name: 'Road to 100 Push-Ups', category: 'strength', icon: '💪', color: 'done', cover: { exerciseId: 'ex_push-up' },
+  ...base, id: 'def_100-push-ups', name: 'Road to 100 Push-Ups', category: 'strength', icon: '💪', color: 'category', cover: { exerciseId: 'ex_push-up' },
   description: 'Six targets on the way to 100 push-ups in one set. You move on when a test shows it, not by the number of workouts.',
   weeks: 16, perWeek: 3, outcomes: ['100 push-ups in one set', 'Stronger chest, shoulders and arms', 'A firm core'], path: 'fixed', tests: [{ ...PUSH_UPS }],
   challenges: [
@@ -73,7 +73,7 @@ const HUNDRED: JourneyDefinition = {
 };
 
 const PULL_UPS: JourneyDefinition = {
-  ...base, id: 'def_20-pull-ups', name: 'Road to 20 Pull-Ups', category: 'strength', icon: '🧗', color: 'accent', cover: { exerciseId: 'ex_pull-up' },
+  ...base, id: 'def_20-pull-ups', name: 'Road to 20 Pull-Ups', category: 'strength', icon: '🧗', color: 'category', cover: { exerciseId: 'ex_pull-up' },
   description: 'Seven targets from your first pull-up to twenty in a row. Your test sets the first target; each one you reach opens the next.',
   weeks: 20, perWeek: 3, outcomes: ['20 pull-ups in one set', 'A stronger back and grip', 'Steady shoulders'], path: 'fixed',
   tests: [{ id: 'pull-ups', name: 'Pull-ups in one set', kind: 'reps', unit: 'reps', exerciseId: 'ex_pull-up', area: 'strength', how: 'Hang with straight arms, pull until your chin is over the bar and lower under control. No swinging. Enter 0 if you can’t do one yet.' }],
@@ -98,7 +98,7 @@ const PULL_UPS: JourneyDefinition = {
 };
 
 const PERFECT_SPLIT: JourneyDefinition = {
-  ...base, id: 'def_perfect-split', name: 'Road to the Perfect Split', category: 'mobility', icon: '🤸', color: 'ready', cover: { exerciseId: 'ex_front-split-hold' },
+  ...base, id: 'def_perfect-split', name: 'Road to the Perfect Split', category: 'mobility', icon: '🤸', color: 'category', cover: { exerciseId: 'ex_front-split-hold' },
   description: 'From wherever your hips are today to the floor. Measure the gap now and then, and move on when it gets smaller.',
   weeks: 24, perWeek: 4, outcomes: ['A front split on both sides', 'Longer hamstrings and hip flexors', 'Control at the end of your range'], path: 'fixed',
   tests: [
@@ -138,7 +138,7 @@ const ATHLETIC_TESTS: TestDef[] = [
 const develop = (area: Area, level: Difficulty, id: string, name: string, description: string, items: [string, Difficulty][]): ChallengeDef =>
   ({ id, name, description, mode: 'adaptive', area, level, steps: levels(id, items), milestones: [], minWorkouts: 6 });
 const ATHLETIC: JourneyDefinition = {
-  ...base, id: 'def_athletic-performance', name: 'Road to Better Athletic Performance', category: 'custom', icon: '⚡', color: 'rest', cover: { exerciseId: 'ex_box-jump' },
+  ...base, id: 'def_athletic-performance', name: 'Road to Better Athletic Performance', category: 'custom', icon: '⚡', color: 'category', cover: { exerciseId: 'ex_box-jump' },
   description: 'Short tests show where you stand; two are enough to begin. You get a path that starts with what holds you back most, and you decide whether to follow it.',
   weeks: 10, perWeek: 3, outcomes: ['Your weakest area improved', 'All-round athletic base', 'Test results you can compare'], path: 'adaptive', adaptive: { maxAreas: 2 }, tests: ATHLETIC_TESTS,
   challenges: [
@@ -170,7 +170,7 @@ const ATHLETIC: JourneyDefinition = {
 
 // ---------- 4. one challenge, several ways ----------
 const LOWER_BODY: JourneyDefinition = {
-  ...base, id: 'def_lower-body', name: 'Road to Lower Body Performance', category: 'strength', icon: '🌳', color: 'done', cover: { exerciseId: 'ex_bulgarian-split-squat' },
+  ...base, id: 'def_lower-body', name: 'Road to Lower Body Performance', category: 'strength', icon: '🌳', color: 'category', cover: { exerciseId: 'ex_bulgarian-split-squat' },
   description: 'Four short tests show whether strength, power or mobility holds your legs back. The first two stages split into different ways: you get a recommendation, you choose, and you can switch at any time.',
   weeks: 8, perWeek: 3, outcomes: ['At least two better test results', 'Training that starts at your weak point', 'Legs that are strong, springy and mobile'], path: 'fixed',
   tests: [
@@ -200,7 +200,7 @@ const LOWER_BODY: JourneyDefinition = {
 
 // ---------- 5. all three modes ----------
 const EXPLOSIVE: JourneyDefinition = {
-  ...base, id: 'def_explosive-performance', name: 'Road to Explosive Performance', category: 'strength', difficulty: I, icon: '🔥', color: 'ready', cover: { exerciseId: 'ex_broad-jump' },
+  ...base, id: 'def_explosive-performance', name: 'Road to Explosive Performance', category: 'strength', difficulty: I, icon: '🔥', color: 'category', cover: { exerciseId: 'ex_broad-jump' },
   description: 'Four stages, each with its own way of moving on: a fixed order, targets to reach, workouts that follow your level, and a final jump test.',
   weeks: 10, perWeek: 3, outcomes: ['A longer standing jump', 'Stronger legs', 'Safe, soft landings'], path: 'fixed', adaptive: { reassessWeeks: 3 },
   tests: [

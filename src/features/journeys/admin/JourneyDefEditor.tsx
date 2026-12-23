@@ -7,7 +7,7 @@ import { definitions, definitionsRepo, refKnown, refName, refsOf, resolveRefs } 
 import { useCircuits, useExercises } from '../../../data/hooks';
 import { LEVELS } from '../../../domain/circuit/profile';
 import { newMediaAsset } from '../../../domain/exercise/custom';
-import { COLORS, GOALS, ICONS } from '../../../domain/journey/journey';
+import { GOALS } from '../../../domain/journey/journey';
 import { problems } from '../../../domain/journey/engine/validate';
 import { DEFAULT_ADAPTIVE, type Area, type JourneyDefinition, type MeasureKind, type TestDef } from '../../../domain/journey/engine/types';
 import { t } from '../../../i18n/en';
@@ -18,10 +18,10 @@ import { Stepper } from '../../../ui/Stepper';
 import { ExercisePicker } from '../../builder/ExercisePicker';
 import { processIllustration } from '../../media/processMediaFile';
 import { Cover } from '../guided/Cover';
-import { colorVar } from '../parts';
 import { AREAS, ChallengeEditor } from './ChallengeEditor';
 import { Check, Group, input, Labelled, moved, Moves, NumberInput, replaced, Select, small } from './fields';
-import { JourneyIcon, journeyIconName } from '../JourneyIcon';
+import { journeyTint } from '../tint';
+import { ColorPicker, IconPicker } from '../LookPickers';
 
 const g = t.guided;
 const a = g.admin;
@@ -30,7 +30,7 @@ const UNITS: Record<MeasureKind, string> = { reps: 'reps', time: 's', distance: 
 const card = 'space-y-4 rounded-3xl border border-line bg-surface p-4';
 
 const blank = (): JourneyDefinition => ({
-  id: `def_${ulid()}`, name: '', description: '', category: 'custom', icon: '🎯', color: 'accent', weeks: 6, perWeek: 3, outcomes: [], publication: 'draft', path: 'fixed', tests: [],
+  id: `def_${ulid()}`, name: '', description: '', category: 'custom', icon: '🎯', color: 'category', weeks: 6, perWeek: 3, outcomes: [], publication: 'draft', path: 'fixed', tests: [],
   challenges: [{ id: ulid(), name: '', description: '', mode: 'sequential', steps: [], milestones: [] }], createdAt: Date.now(), updatedAt: Date.now(),
 });
 
@@ -134,8 +134,8 @@ export function JourneyDefEditor() {
                 {d.cover && <button onClick={() => set({ cover: undefined })} className={small}>{a.noCover}</button>}
               </div>
             </Group>
-            <Group label={a.icon}><div className="flex flex-wrap gap-2">{[...new Set([...ICONS, d.icon])].map((x) => <button key={x} onClick={() => set({ icon: x })} aria-pressed={d.icon === x} aria-label={`${a.icon}: ${journeyIconName(x)}`} className={`flex size-12 items-center justify-center rounded-xl ${d.icon === x ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}><JourneyIcon icon={x} className="size-7" /></button>)}</div></Group>
-            <Group label={a.color}><div className="flex flex-wrap gap-3">{COLORS.map((c) => <button key={c} onClick={() => set({ color: c })} aria-label={c} aria-pressed={d.color === c} className={`size-12 rounded-full border-4 ${d.color === c ? 'border-text' : 'border-transparent'}`} style={{ background: colorVar(c) }} />)}</div></Group>
+            <Group label={a.icon}><IconPicker icon={d.icon} tint={journeyTint(d)} onPick={(icon) => set({ icon })} /></Group>
+            <Group label={a.color}><ColorPicker color={d.color} goal={d.category} onPick={(color) => set({ color })} /></Group>
             <Group label={a.category}><div className="flex flex-wrap gap-2">{GOALS.map((x) => <Chip key={x} active={d.category === x} onClick={() => set({ category: x })}>{t.journeys.goal[x]}</Chip>)}</div></Group>
             <Group label={a.difficulty}><div className="flex flex-wrap gap-2"><Chip active={!d.difficulty} onClick={() => set({ difficulty: undefined })}>{a.auto}</Chip>{LEVELS.map((l) => <Chip key={l} active={d.difficulty === l} onClick={() => set({ difficulty: l })}>{t.difficulty[l]}</Chip>)}</div></Group>
             <Stepper label={a.weeks} value={d.weeks} min={1} max={52} onChange={(weeks) => set({ weeks })} format={a.weeksN} />

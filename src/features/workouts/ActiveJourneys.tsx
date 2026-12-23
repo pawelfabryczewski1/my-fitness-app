@@ -7,6 +7,7 @@ import { fmtDay, type CalendarData } from '../calendar/calendarUI';
 import { journeyView } from '../journeys/JourneyCard';
 import { ProgressBar, StateLabel } from '../journeys/parts';
 import { JourneyIcon } from '../journeys/JourneyIcon';
+import { journeyTint } from '../journeys/tint';
 
 const MAX = 3;
 const th = t.workouts.home;
@@ -38,11 +39,11 @@ function JourneyCard({ j, data, liveIds }: { j: Journey; data: CalendarData; liv
     <div className="flex min-w-0 flex-1 flex-col rounded-2xl border border-line bg-surface p-3">
       <Link to={`/journeys/${j.id}`} className="block">
         <span className="flex items-center gap-2">
-          <JourneyIcon icon={j.icon} color={j.color} className="size-6" />
+          <JourneyIcon icon={j.icon} tint={journeyTint(j)} className="size-6" />
           <span className="min-w-0 flex-1 truncate text-[17px] font-bold">{j.name}</span>
           {p.pct !== undefined && <span className="shrink-0 font-bold tabular-nums">{Math.round(p.pct * 100)}%</span>}
         </span>
-        <span className="mt-2 block"><ProgressBar p={p} color={j.color} /></span>
+        <span className="mt-2 block"><ProgressBar p={p} tint={journeyTint(j)} /></span>
         <span className="mt-1.5 flex flex-wrap gap-x-3 text-sm"><span className="text-muted">{t.journeys.progress(p.done, p.planned)}</span><StateLabel s={state} /></span>
       </Link>
       <div className="mt-auto flex items-center gap-2 pt-2">
