@@ -22,6 +22,7 @@ import { PLYO_FEET, PLYO_FEET_ALIASES, PLYO_FEET_IDS } from './plyoFeet';
 import { MOBILITY_SETS, MOBILITY_SET_ALIASES, MOBILITY_SET_EQUIPMENT, MOBILITY_SET_EXISTING } from './mobilitySets';
 import { VARIATIONS } from './variations';
 import { GOAL_KICK_MOVES } from './goalKick';
+import { REEL_MOVES } from './reels';
 import type { ExerciseSeed } from './build';
 
 export type { ExerciseSeed } from './build';
@@ -29,7 +30,7 @@ export type { ExerciseSeed } from './build';
 const HIIT_TYPES = ['plyometric', 'cardio'];
 
 /** Plyometric and conditioning moves also count as HIIT (added in seed v2). */
-export const EXERCISE_SEEDS: ExerciseSeed[] = [...UPPER, ...LOWER, ...CORE_CARDIO, ...MOBILITY, ...PUSHUPS, ...CRUNCHES, ...LUNGES, ...SITUPS, ...PLANKS, ...HOLDS, ...SQUATS, ...JUMPS, ...CARDIO_MOVES, ...ABS, ...COMBOS, ...JOURNEY_MOVES, ...ISOMETRIC, ...EXPLOSIVE, ...BANDS, ...DUMBBELLS, ...KETTLEBELLS, ...SPLITS, ...STRETCHES, ...TRX_MOVES, ...MIXED, ...PLYO_FEET, ...MOBILITY_SETS, ...VARIATIONS, ...GOAL_KICK_MOVES]
+export const EXERCISE_SEEDS: ExerciseSeed[] = [...UPPER, ...LOWER, ...CORE_CARDIO, ...MOBILITY, ...PUSHUPS, ...CRUNCHES, ...LUNGES, ...SITUPS, ...PLANKS, ...HOLDS, ...SQUATS, ...JUMPS, ...CARDIO_MOVES, ...ABS, ...COMBOS, ...JOURNEY_MOVES, ...ISOMETRIC, ...EXPLOSIVE, ...BANDS, ...DUMBBELLS, ...KETTLEBELLS, ...SPLITS, ...STRETCHES, ...TRX_MOVES, ...MIXED, ...PLYO_FEET, ...MOBILITY_SETS, ...VARIATIONS, ...GOAL_KICK_MOVES, ...REEL_MOVES]
   .map((e) => {
     const extra = { 'ex_farmer-carry': ['kettlebell'], ...MIXED_EQUIPMENT, ...MOBILITY_SET_EQUIPMENT }[e.id]; // also works with this kit (seed v15+)
     return extra ? { ...e, equipmentKeys: [...new Set([...e.equipmentKeys, ...extra])] } : e;
@@ -45,4 +46,4 @@ export const EXERCISE_SEEDS: ExerciseSeed[] = [...UPPER, ...LOWER, ...CORE_CARDI
   });
 
 /** Bump when seed content changes; existing installs get updated seeds on next launch. */
-export const SEED_VERSION = 25;
+export const SEED_VERSION = 27;
