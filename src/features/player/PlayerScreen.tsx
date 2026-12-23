@@ -101,10 +101,10 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, vi
       {/* Picture, name, log and ring. Sideways: the picture on the left, the rest beside it. */}
       <div className="flex min-h-0 flex-1 flex-col sideways:grid sideways:grid-cols-[minmax(0,1fr)_minmax(344px,40%)] sideways:grid-rows-[auto_auto_minmax(0,1fr)]">
         {/* Full width at 16:9, the same in work and rest. The ring gives up its space first; the picture shrinks
-            only when the ring is at its smallest. Tapping it pauses (the Pause button is the accessible way). */}
+            only when the ring is at its smallest. An upright picture gets more height. Tapping it pauses (the Pause button is the accessible way). */}
         {picture !== 'none' && ex && (
           <div onClick={actions.togglePause}
-            className={`min-h-0 w-full shrink basis-[min(56.25vw,52dvh)] sideways:col-start-1 sideways:row-span-full sideways:h-full [--visual-radius:0px] ${shown?.style === 'amrap' ? 'sideways:hidden' : ''}`}>
+            className={`min-h-0 w-full shrink basis-[min(56.25vw,52dvh)] has-[[data-tall]]:basis-[min(125vw,42dvh)] sideways:col-start-1 sideways:row-span-full sideways:h-full [--visual-radius:0px] ${shown?.style === 'amrap' ? 'sideways:hidden' : ''}`}>
             {/* Keyed by exercise: moving on unmounts (stops) the old video and starts the new one from the top.
                 Changing the kind only swaps the picture; the timer and results live in the player state. */}
             <ExerciseVisual key={ex.id} exercise={ex} paused={paused} videoPaused={videoPaused} still={picture === 'still'} onShown={onShownKind}

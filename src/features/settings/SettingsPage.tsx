@@ -247,7 +247,7 @@ export function SettingsPage() {
       )}
 
       {settings && (
-        <Collapsible id="animations" title={t.settings.animations} summary={`${t.media.pref[settings.exerciseMedia ?? 'auto']} · ${t.settings.picture[settings.workoutPicture ?? 'animated']} · ${settings.animationSpeed}x`}>
+        <Collapsible id="animations" title={t.settings.animations} summary={`${t.media.style[settings.pictureStyle ?? 'illustrated']} · ${t.media.pref[settings.exerciseMedia ?? 'auto']} · ${t.settings.picture[settings.workoutPicture ?? 'animated']} · ${settings.animationSpeed}x`}>
         <div className="px-4">
           <MediaPreferenceSettings settings={settings} />
           <div className="border-b border-line py-3">

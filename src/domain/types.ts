@@ -1,7 +1,7 @@
 import type { Adjustment, JourneyPath, JourneyRun, TrackChoice } from './journey/engine/types';
 // Domain model for My Fitness App.
 import type { CoachProfile } from './coach/types';
-import type { MediaPreference, VisualKind } from './media/exerciseMedia';
+import type { MediaPreference, PictureStyle, VisualKind } from './media/exerciseMedia';
 import type { TvDisplay } from './tv/protocol';
 // Pure TypeScript: no React, no Dexie. See DECISIONS.md D4, D8.
 
@@ -92,6 +92,8 @@ export interface MediaAsset extends SyncMeta {
   width?: number;
   height?: number;
   durationMs?: number;
+  /** Fingerprint of the picked file (realistic exercise media), so the same file isn't imported twice. */
+  sourceHash?: string;
   license: AssetLicense;
 }
 
@@ -331,6 +333,8 @@ export interface Settings {
   workoutPicture?: 'animated' | 'still' | 'none';
   /** Which exercise visual to show: animation, demo video, illustration or auto (best available). Missing = 'auto'. */
   exerciseMedia?: MediaPreference;
+  /** Drawn or realistic pictures and videos. Missing = 'illustrated'. */
+  pictureStyle?: PictureStyle;
   /** Order "auto" tries. Missing = video, illustration, animation. */
   mediaPriority?: VisualKind[];
   animationSpeed: number;

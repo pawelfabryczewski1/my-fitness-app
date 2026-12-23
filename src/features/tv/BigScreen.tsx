@@ -46,7 +46,7 @@ export function BigScreen({ circuit, timeline, state, now, exMap, actions, video
           </ol>
         ) : ex && picture !== 'none' ? (
           <ExerciseVisual key={ex.id} exercise={ex} paused={paused} videoPaused={videoPaused} still={picture === 'still'} onShown={onShownKind}
-            speed={settings?.animationSpeed ?? 1} className="aspect-video max-h-[45dvh] w-full shrink-0 landscape:aspect-auto landscape:h-full landscape:max-h-none" />
+            speed={settings?.animationSpeed ?? 1} className="aspect-[var(--media-ratio,16/9)] max-h-[45dvh] w-full shrink-0 landscape:aspect-auto landscape:h-full landscape:max-h-none" />
         ) : <div />}
         <div className="flex min-h-0 flex-1 flex-col justify-center gap-[2vmin] overflow-hidden text-center landscape:text-left">
           <div className="shrink-0">

@@ -53,6 +53,16 @@ export default defineConfig({
           handler: 'CacheFirst',
           options: { cacheName: 'intro-media', rangeRequests: true, cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 6 } },
         }, {
+          // The realistic set has its own room, so it never pushes out illustrated files kept for offline use.
+          // First the small pictures of the lists (many, about 10 KB each), then the full files.
+          urlPattern: /\/exercise-media\/realistic\/.*-thumb\.[0-9a-f]+\.webp$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'realistic-thumbs', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 1200, maxAgeSeconds: 60 * 60 * 24 * 180 } },
+        }, {
+          urlPattern: /\/exercise-media\/realistic\/.*\.(?:mp4|webp)$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'realistic-media', rangeRequests: true, cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 180 } },
+        }, {
           // Exercise illustrations and demo videos: loaded when first shown (or prefetched for the next
           // exercise in a workout), then served from the cache, offline too. Range requests for iPhone video.
           urlPattern: /\/exercise-media\/.*\.(?:mp4|webm|webp|jpg|png)$/,

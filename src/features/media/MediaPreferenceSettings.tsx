@@ -1,9 +1,25 @@
 import { settingsRepo } from '../../data/repositories';
-import { normalizePriority, type MediaPreference } from '../../domain/media/exerciseMedia';
+import { normalizePriority, type MediaPreference, type PictureStyle } from '../../domain/media/exerciseMedia';
 import type { Settings } from '../../domain/types';
 import { t } from '../../i18n/en';
 
 const PREFS: MediaPreference[] = ['auto', 'video', 'illustration', 'animation'];
+
+const STYLES: PictureStyle[] = ['illustrated', 'realistic'];
+
+/** Two buttons, Illustrated and Realistic. Used in Settings, on the pre-start screen and in the media library. */
+export function StylePicker({ value, onChange, label, compact }: { value: PictureStyle; onChange: (s: PictureStyle) => void; label: string; compact?: boolean }) {
+  return (
+    <div className={`grid grid-cols-2 ${compact ? 'gap-1 rounded-xl bg-bg p-1' : 'gap-2'}`} role="radiogroup" aria-label={label}>
+      {STYLES.map((s) => (
+        <button key={s} role="radio" aria-checked={value === s} onClick={() => onChange(s)}
+          className={`${compact ? 'min-h-11 rounded-lg text-[15px] text-muted' : 'min-h-12 rounded-xl bg-surface-2 text-[15px]'} font-semibold ${value === s ? '!bg-accent !text-on-accent' : ''}`}>
+          {t.media.style[s]}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 /** Segmented choice used in Settings and on the pre-start screen. */
 export function MediaPreferencePicker({ settings, compact }: { settings: Settings; compact?: boolean }) {
@@ -30,6 +46,9 @@ export function MediaPreferenceSettings({ settings }: { settings: Settings }) {
   };
   return (
     <div className="border-b border-line py-3">
+      <div className="text-[17px]">{t.media.styleTitle}</div>
+      <div className="mt-2"><StylePicker value={settings.pictureStyle ?? 'illustrated'} onChange={(pictureStyle) => void settingsRepo.update({ pictureStyle })} label={t.media.styleTitle} /></div>
+      <p className="mt-2 mb-5 text-sm text-muted">{t.media.styleHelp}</p>
       <div className="text-[17px]">{t.media.prefTitle}</div>
       <div className="mt-2"><MediaPreferencePicker settings={settings} /></div>
       <p className="mt-2 text-sm text-muted">{t.media.prefHelp}</p>

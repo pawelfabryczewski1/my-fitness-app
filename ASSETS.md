@@ -38,3 +38,7 @@ How to add one:
 | `public/intro/intro-720.webm` (564 KB), `intro-720.mp4` (749 KB), `intro-poster.jpg` | [Mixkit 52088](https://mixkit.co/free-stock-video/a-shirtless-young-man-swings-the-battle-ropes-with-vigorous-52088/), 1080p, window 1–11 s, loop 9.5 s | Mixkit Stock Video Free License | Yes, 2026-12-14. The round plates on the wall rigs carry a gym logo ("X" / "PSC"); they are blurred with `scripts/blur-intro-logos.sh` before encoding. No other brands or readable text (shorts, shoes and floor markings are plain). | 2026-12-14 |
 
 The clip is never precached. It loads after the splash, only on a decent connection, and the service worker caches it the first time it plays.
+
+## Realistic exercise pictures
+
+Files in `public/exercise-media/realistic/` are supplied by Pawel. The originals are not in this repository.

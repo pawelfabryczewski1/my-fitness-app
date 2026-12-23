@@ -6,6 +6,11 @@ export type VisualKind = 'animation' | 'video' | 'illustration';
 /** What the user wants to see. "auto" = best available, following the priority list. */
 export type MediaPreference = VisualKind | 'auto';
 
+/** The two sets of pictures and videos: the drawn ones, and photo-like ones added next to them (D144). */
+export type PictureStyle = 'illustrated' | 'realistic';
+/** The kinds that come as files. The animation is drawn by the app and belongs to neither set. */
+export type FileKind = 'video' | 'illustration';
+
 export const VISUAL_KINDS: VisualKind[] = ['video', 'illustration', 'animation'];
 export const DEFAULT_PRIORITY: VisualKind[] = ['video', 'illustration', 'animation'];
 
@@ -17,6 +22,12 @@ export interface VisualRef {
   width?: number;
   height?: number;
   durationMs?: number;
+  /** Set on files of the realistic set; the illustrated set has no mark. */
+  style?: 'realistic';
+  /** Small version for lists. */
+  thumb?: MediaSourceRef;
+  /** The illustrated file of the same kind, for when this one can't be loaded or sent to a TV. */
+  fallback?: VisualRef;
 }
 
 /** The new media of one exercise. The animation is always available, so it is not listed. */
@@ -33,13 +44,28 @@ export interface BuiltinMediaEntry {
   video?: { file: string; w: number; h: number; ms: number };
 }
 
+/**
+ * Shipped realistic media (src/data/seed/realisticMedia.ts), files in public/exercise-media/realistic/.
+ * File names carry the fingerprint of the original, so a replaced picture has a new address and
+ * a phone never keeps showing the old one from its cache.
+ */
+export interface RealisticMediaEntry {
+  illustration?: { file: string; thumb: string; w: number; h: number };
+  video?: { file: string; w: number; h: number; ms: number };
+}
+
 /** Device record (DB table exerciseMedia), keyed by exercise id. Never copies the exercise. */
 export interface ExerciseMediaLink {
   id: string; // exercise id
   illustrationAssetId?: string;
   videoAssetId?: string;
   /** Shipped media hidden on this device by the admin ("Remove" on a built-in file). */
-  hiddenBuiltin?: ('video' | 'illustration')[];
+  hiddenBuiltin?: FileKind[];
+  /** The realistic set, kept apart so that neither set can overwrite the other. */
+  realisticIllustrationAssetId?: string;
+  realisticThumbAssetId?: string;
+  realisticVideoAssetId?: string;
+  hiddenRealistic?: FileKind[];
   preferred?: VisualKind;
   createdAt: number;
   updatedAt: number;
@@ -70,6 +96,57 @@ export function pickVisual(pref: MediaPreference | undefined, available: readonl
   if (pref && pref !== 'auto' && has(pref)) return pref;
   if ((!pref || pref === 'auto') && has(exercisePreferred)) return exercisePreferred;
   return normalizePriority(priority).find(has) ?? 'animation';
+}
+
+/**
+ * The visual to show for these files. In the realistic set, Automatic prefers a realistic file over an
+ * illustrated one of another kind; the animation keeps the place the priority list gives it.
+ */
+export function chooseVisual(v: ExerciseVisuals | undefined, pref: MediaPreference | undefined, priority?: readonly VisualKind[]): VisualKind {
+  const available = availableKinds(v);
+  const plain = pickVisual(pref, available, priority, v?.preferred);
+  if (plain === 'animation' || plain === pref || v?.[plain]?.style === 'realistic') return plain;
+  const order = normalizePriority(priority);
+  const beforeAnimation = order.slice(0, order.indexOf('animation'));
+  return beforeAnimation.find((k) => k !== 'animation' && v?.[k]?.style === 'realistic') ?? plain;
+}
+
+/** Identifies a file, to remember that it failed to load. */
+export const sourceKey = (src: MediaSourceRef) => (src.kind === 'builtin' ? src.url : src.assetId);
+
+/** Leaves out files that failed to load: the illustrated file of the same kind takes over, if there is one. */
+export function withoutFailed(v: ExerciseVisuals, failed: ReadonlySet<string>): ExerciseVisuals {
+  if (!failed.size) return v;
+  const usable = (r: VisualRef | undefined): VisualRef | undefined => (r && failed.has(sourceKey(r.src)) ? usable(r.fallback) : r);
+  return { ...v, video: usable(v.video), illustration: usable(v.illustration) };
+}
+
+/** What a TV can fetch by itself: files that ship with the app. An upload gives way to the shipped illustrated file. */
+export function shippedOnly(v: ExerciseVisuals): ExerciseVisuals {
+  const shipped = (r: VisualRef | undefined): VisualRef | undefined => (!r || r.src.kind === 'builtin' ? r : shipped(r.fallback));
+  return { ...v, video: shipped(v.video), illustration: shipped(v.illustration) };
+}
+
+/** Puts the realistic files, where there are any, in front of the illustrated ones. Decided per kind. */
+export function withRealistic(illustrated: ExerciseVisuals, builtin: RealisticMediaEntry | undefined, link: ExerciseMediaLink | undefined, baseUrl: string): ExerciseVisuals {
+  const hidden = new Set(link?.hiddenRealistic ?? []);
+  const out: ExerciseVisuals = { ...illustrated };
+  const url = (file: string): MediaSourceRef => ({ kind: 'builtin', url: baseUrl + file });
+  const asset = (assetId: string): MediaSourceRef => ({ kind: 'asset', assetId });
+  const put = (kind: FileKind, ref: VisualRef) => { out[kind] = { ...ref, style: 'realistic', ...(illustrated[kind] && { fallback: illustrated[kind] }) }; };
+  const v = builtin?.video;
+  if (link?.realisticVideoAssetId) put('video', { src: asset(link.realisticVideoAssetId) });
+  else if (v && !hidden.has('video')) put('video', { src: url(v.file), width: v.w, height: v.h, durationMs: v.ms });
+  const i = builtin?.illustration;
+  if (link?.realisticIllustrationAssetId) put('illustration', { src: asset(link.realisticIllustrationAssetId), ...(link.realisticThumbAssetId && { thumb: asset(link.realisticThumbAssetId) }) });
+  else if (i && !hidden.has('illustration')) put('illustration', { src: url(i.file), thumb: url(i.thumb), width: i.w, height: i.h });
+  return out;
+}
+
+/** Only the realistic files, without the illustrated ones standing in: for counting and managing them. */
+export function realisticOnly(v: ExerciseVisuals | undefined): ExerciseVisuals {
+  const own = (r: VisualRef | undefined) => (r?.style === 'realistic' ? r : undefined);
+  return { video: own(v?.video), illustration: own(v?.illustration), preferred: v?.preferred };
 }
 
 /** Merges shipped media with this device's uploads: an upload replaces the shipped file of the same kind. */
@@ -163,6 +240,27 @@ export function matchExercise(base: string, index: ExerciseIndex): MatchResult {
   return { status: 'unmatched' };
 }
 
+/**
+ * Realistic files are named with the exercise id: "90-90-hamstring-flush.png", with or without "ex_".
+ * Only upper and lower case may differ; a similar name is never taken for a match.
+ */
+export function matchExactId(fileName: string, exercises: readonly MatchableExercise[]): MatchResult {
+  const key = (s: string) => s.toLowerCase().replace(/^ex_/, '');
+  const stem = key((fileName.split(/[\\/]/).pop() ?? fileName).replace(/\.[^.]+$/, ''));
+  const found = stem ? exercises.filter((e) => !e.deletedAt && key(e.id) === stem) : [];
+  return found.length === 1 ? { status: 'matched', exerciseId: found[0].id, by: 'id' } : { status: 'unmatched' };
+}
+
+/** Short fingerprint of a file's content: the same file gives the same one on a phone and in the import script. */
+export async function fingerprint(bytes: BufferSource): Promise<string> {
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  return [...d.slice(0, 6)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** A new realistic file, one that would replace another, or the very same file again. */
+export type RealisticState = 'new' | 'replaces' | 'unchanged';
+export const shippedFingerprint = (file: string | undefined) => file?.match(/\.([0-9a-f]{12})\.\w+$/)?.[1];
+
 export interface ImportCandidate {
   fileName: string;
   size: number;
@@ -177,13 +275,13 @@ export interface PlannedImport {
 }
 
 /** Plans a bulk import: kind and exercise for each file, with duplicates flagged. Nothing is assigned here. */
-export function planImport(files: readonly ImportCandidate[], exercises: readonly MatchableExercise[]): PlannedImport[] {
+export function planImport(files: readonly ImportCandidate[], exercises: readonly MatchableExercise[], style: PictureStyle = 'illustrated'): PlannedImport[] {
   const index = buildExerciseIndex(exercises);
   const seenFiles = new Map<string, string>();
   const seenTargets = new Map<string, string>();
   return files.map((f) => {
     const parsed = parseMediaFileName(f.fileName);
-    const match = parsed.kind ? matchExercise(parsed.base, index) : ({ status: 'unmatched' } as const);
+    const match = parsed.kind ? (style === 'realistic' ? matchExactId(f.fileName, exercises) : matchExercise(parsed.base, index)) : ({ status: 'unmatched' } as const);
     const plan: PlannedImport = { fileName: f.fileName, kind: parsed.kind, match };
     const fileKey = `${f.fileName.toLowerCase()}|${f.size}`;
     if (seenFiles.has(fileKey)) plan.duplicateOf = seenFiles.get(fileKey);

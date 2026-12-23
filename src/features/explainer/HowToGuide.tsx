@@ -30,7 +30,7 @@ export function HowToGuide({ ex, e, picture, notes, onOpen }: Props) {
     <div className="space-y-5 text-lg leading-[1.3] sideways:max-[899px]:[&>section]:flow-root">
       {picture !== 'none' && (
         <ExerciseVisual exercise={ex} still={picture === 'still'} speed={settings?.animationSpeed ?? 1}
-          className="mx-auto aspect-video w-full max-w-[min(100%,46dvh)] sideways:max-[899px]:float-left sideways:max-[899px]:mr-5 sideways:max-[899px]:max-w-[45%]" />
+          className="mx-auto aspect-[var(--media-ratio,16/9)] w-full max-w-[min(100%,46dvh)] sideways:max-[899px]:float-left sideways:max-[899px]:mr-5 sideways:max-[899px]:max-w-[45%]" />
       )}
       {!parts.length && <p className="text-muted">{t.explainer.empty}</p>}
       {(e.startPosition || e.steps.length > 0) && (

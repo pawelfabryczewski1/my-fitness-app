@@ -1,7 +1,11 @@
 // Exercise media strings (merged into en.ts as t.media).
-import type { MediaPreference, VisualKind } from '../domain/media/exerciseMedia';
+import type { MediaPreference, PictureStyle, RealisticState, VisualKind } from '../domain/media/exerciseMedia';
 
 export const mediaEn = {
+  // picture style
+  styleTitle: 'Picture style',
+  styleHelp: 'Realistic shows photo-like pictures and videos where an exercise has them, and the illustrated ones everywhere else.',
+  style: { illustrated: 'Illustrated', realistic: 'Realistic' } satisfies Record<PictureStyle, string>,
   // preference
   prefTitle: 'Exercise visuals',
   prefHelp: 'What the library and your workouts show for each exercise. If an exercise has no file of that kind, the next one in the Automatic order is shown.',
@@ -17,6 +21,8 @@ export const mediaEn = {
   playVideo: 'Play video',
   videoAlt: (name: string) => `${name} demonstration video`,
   illustrationAlt: (name: string) => `${name} anatomical illustration`,
+  realisticAlt: (name: string) => `${name}, start position above end position`,
+  realisticNote: { video: 'Realistic video · loops', illustration: 'Realistic picture · start above, end below' },
   available: 'Media',
   has: (k: string) => `${k} available`,
   missing: (k: string) => `${k} missing`,
@@ -25,10 +31,15 @@ export const mediaEn = {
   libraryTitle: 'Exercise media library',
   libraryOpen: 'Open exercise media library',
   libraryHelp: 'Add anatomical illustrations (PNG/JPG) and demo videos (MP4) to exercises on this device. Name files Exercise_Name_Illustration.png and Exercise_Name_Demo.mp4 to match them automatically.',
+  libraryHelpRealistic: 'Realistic pictures and videos sit next to the illustrated ones and never replace them. Name each file with the exercise ID, such as 90-90-hamstring-flush.png or .mp4. Only an exact ID matches.',
+  fileNames: (slug: string) => `File names: ${slug}.png · ${slug}.mp4`,
+  countsRealistic: (ill: number, video: number, of: number) => `Realistic: ${ill} of ${of} with picture · ${video} of ${of} with video`,
   counts: (video: number, ill: number, none: number) => `${video} with video · ${ill} with illustration · ${none} with neither`,
-  filters: { all: 'All', missingAny: 'Missing a file', missingBoth: 'Missing both', hasVideo: 'Has video', hasIllustration: 'Has illustration' },
+  filters: { all: 'All', missingAny: 'Missing a file', missingBoth: 'Missing both', hasVideo: 'Has video', hasIllustration: 'Has illustration', missingIllustration: 'Missing picture', missingVideo: 'Missing video', hasPicture: 'Has picture' },
   search: 'Search exercises',
   bulkImport: 'Import files…',
+  bulkImportRealistic: 'Import realistic files…',
+  onDevice: 'Files imported here stay on this device only. To add them for everyone, send them in the project chat.',
   bulkHelp: 'Pick many files at once. Matches are shown for checking before anything is saved.',
   builtin: 'Built-in',
   uploaded: 'On this device',
@@ -47,6 +58,12 @@ export const mediaEn = {
   // bulk review
   reviewTitle: (n: number) => `Check ${n} file${n === 1 ? '' : 's'}`,
   reviewHelp: 'Matched by exercise id, then name, then alias. Pick the exercise for anything unmatched or ambiguous, or leave it out.',
+  reviewTitleRealistic: (n: number) => `Check ${n} realistic file${n === 1 ? '' : 's'}`,
+  reviewHelpRealistic: 'Matched by exact exercise ID. Pick the exercise for a file without a match, or leave it out. Tick a file that replaces a realistic one only if you want the new one.',
+  state: { new: 'New', replaces: 'Already has a realistic file. Tick to replace it', unchanged: 'Already imported, no change' } satisfies Record<RealisticState, string>,
+  checking: 'Checking…',
+  unchangedCount: 'Already imported (no change)',
+  leftOut: 'Left out by you',
   status: { matched: 'Matched', ambiguous: 'Several exercises fit', unmatched: 'No match', duplicate: 'Duplicate', unsupported: 'Not an image or MP4' },
   pickExercise: 'Pick the exercise…',
   replacesExisting: 'Replaces the current file',

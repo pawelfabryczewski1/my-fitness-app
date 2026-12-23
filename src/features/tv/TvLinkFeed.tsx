@@ -4,7 +4,7 @@ import { visualsFor } from '../../data/exerciseMedia';
 import { currentExplainer } from '../../data/explainers';
 import { db } from '../../data/db';
 import type { PlayerState } from '../../domain/clock/playerClock';
-import { availableKinds, pickVisual, type ExerciseVisuals } from '../../domain/media/exerciseMedia';
+import { chooseVisual, shippedOnly, type ExerciseVisuals } from '../../domain/media/exerciseMedia';
 import type { TvMedia } from '../../domain/tv/protocol';
 import { idleScene, readyScene, workoutScene, type TvLibrary, type TvWords } from '../../domain/tv/scene';
 import type { Circuit, Exercise, Settings, Timeline } from '../../domain/types';
@@ -16,11 +16,11 @@ const words: TvWords = { reps: t.player.reps, seconds: (n) => `${n} s`, set: t.t
 
 /** What can be sent: files that ship with the app. Your own uploads stay on the phone. */
 function mediaOf(ex: Exercise, v: ExerciseVisuals, s: Settings): TvMedia {
-  const url = (k: 'video' | 'illustration') => { const src = v[k]?.src; return src?.kind === 'builtin' ? new URL(src.url, location.href).href : undefined; };
+  const shipped = shippedOnly(v);
+  const url = (k: 'video' | 'illustration') => { const src = shipped[k]?.src; return src?.kind === 'builtin' ? new URL(src.url, location.href).href : undefined; };
   const video = url('video');
   const picture = url('illustration');
-  const kinds = availableKinds({ video: video ? v.video : undefined, illustration: picture ? v.illustration : undefined });
-  const kind = pickVisual(s.exerciseMedia, kinds, s.mediaPriority, v.preferred);
+  const kind = chooseVisual(shipped, s.exerciseMedia, s.mediaPriority);
   return { kind: kind === 'illustration' ? 'picture' : kind === 'animation' ? 'drawing' : 'video', video, picture, rig: rigFor(ex) };
 }
 
@@ -29,7 +29,7 @@ export function TvLinkFeed({ circuit, timeline, state, minutes, exMap, settings 
   const linked = useTvLink((s) => s.status !== 'off');
   const [lib, setLib] = useState<TvLibrary>();
   const ids = useMemo(() => [...new Set(circuit.blocks.flatMap((b) => b.exercises.map((x) => x.exerciseId)))].join(' '), [circuit]);
-  const { exerciseMedia, mediaPriority } = settings;
+  const { exerciseMedia, mediaPriority, pictureStyle } = settings;
 
   // All exercises at once, so a change on the phone reaches the TV without waiting for anything.
   useEffect(() => {
@@ -39,11 +39,11 @@ export function TvLinkFeed({ circuit, timeline, state, minutes, exMap, settings 
       const ex = exMap.get(id);
       if (!ex) return null;
       const [link, how] = await Promise.all([db.exerciseMedia.get(id), currentExplainer(ex)]);
-      const media = mediaOf(ex, visualsFor(id, link), { exerciseMedia, mediaPriority } as Settings);
+      const media = mediaOf(ex, visualsFor(id, link, pictureStyle), { exerciseMedia, mediaPriority } as Settings);
       return [id, { name: ex.name, muscles: ex.primaryMuscles.slice(0, 3).map(muscleLabel), steps: how.steps.slice(0, 3), media }] as const;
     })).then((all) => { if (!left) setLib(new Map(all.filter((x) => x !== null))); }).catch(() => { if (!left) setLib(new Map()); });
     return () => { left = true; };
-  }, [linked, ids, exMap, exerciseMedia, mediaPriority]);
+  }, [linked, ids, exMap, exerciseMedia, mediaPriority, pictureStyle]);
 
   const { tvDisplay, sound, countdownBeeps } = settings;
   useEffect(() => {
