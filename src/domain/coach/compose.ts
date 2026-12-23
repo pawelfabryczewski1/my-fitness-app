@@ -65,7 +65,7 @@ const NEEDS_MORE = /hurdle|stair|partner|cones?\b/i;
 const SPORT_NAME: Record<string, string> = { Goalkeeper: 'goalkeeping' };
 const SPORT_MOVES = /lateral|side lunge|single-leg|split|adductor|copenhagen|skater|bound/i;
 
-interface Context { i: BuildInput; theme: Theme; level: CoachLevel; allowed: Set<string>; rand: () => number; /** Equipment, movements and muscles already in the workout. */ kit: Set<string>; seen: Map<string, number> }
+interface Context { i: BuildInput; theme: Theme; level: CoachLevel; allowed: Set<string>; rand: () => number; /** Equipment, movements and muscles already in the workout. */ kit: Set<string>; seen: Map<string, number>; muscles?: WorkoutRequest['muscles'] }
 
 /** Orders the exercises for a role by how well they fit, spreading movements and muscles. */
 function choose(c: Context, is: (e: Exercise) => boolean, areas: Area[], max: number, used: Set<string>, main: boolean): Exercise[] {
@@ -79,8 +79,9 @@ function choose(c: Context, is: (e: Exercise) => boolean, areas: Area[], max: nu
     if (e.deletedAt || used.has(e.id) || !(is(e) || named) || !e.equipmentKeys.every((k) => c.allowed.has(k))) return [];
     if (LEVEL_RANK[e.difficulty] > LEVEL_RANK[c.level] || dislikes.some((d) => name.includes(d)) || (q.noJumps && isJump(e))) return [];
     if (NEEDS_MORE.test(name) && !q.words.some((w) => name.includes(w))) return [];
-    const fit = areas.length ? Math.max(...areas.map((a) => areaFit(e, a))) : 0;
-    if (areas.length && !fit) return [];
+    const picked = main ? c.muscles?.keys : undefined;
+    const fit = picked ? (picked.includes(e.primaryMuscles[0]) ? 2 : e.primaryMuscles.some((m) => picked.includes(m)) ? 1 : 0) : areas.length ? Math.max(...areas.map((a) => areaFit(e, a))) : 0;
+    if ((picked || areas.length) && !fit) return [];
     if (main && q.gear.length && !e.equipmentKeys.some((k) => q.gear.includes(k))) return [];
     const below = LEVEL_RANK[c.level] - LEVEL_RANK[e.difficulty];
     const loaded = e.equipmentKeys.some((k) => k !== 'bodyweight');
@@ -97,7 +98,7 @@ function choose(c: Context, is: (e: Exercise) => boolean, areas: Area[], max: nu
   const count = (k: string | undefined) => (k ? seen.get(k) ?? 0 : 0);
   while (out.length < max && list.length) {
     let best = 0;
-    const value = (x: (typeof list)[number]) => x.score - count(x.pattern) * 2.5 - count(x.muscle && `m:${x.muscle}`) * (areas.length === 1 && areas[0] !== 'upper' && areas[0] !== 'legs' ? 0.5 : 1.5) - x.gear.filter((k) => !kit.has(k)).length * (kit.size >= 2 ? 1.5 : 0.3);
+    const value = (x: (typeof list)[number]) => x.score - count(x.pattern) * 2.5 - count(x.muscle && `m:${x.muscle}`) * (c.muscles || (areas.length === 1 && areas[0] !== 'upper' && areas[0] !== 'legs') ? 0.5 : 1.5) - x.gear.filter((k) => !kit.has(k)).length * (kit.size >= 2 ? 1.5 : 0.3);
     for (let k = 1; k < list.length; k++) if (value(list[k]) > value(list[best])) best = k;
     const [x] = list.splice(best, 1);
     out.push(x.e);
@@ -150,7 +151,7 @@ const RANGE: Record<Theme, { exercises: [number, number]; sets: (level: CoachLev
 const USUAL_MINUTES: Partial<Record<Theme, number>> = { recovery: 20, mobility: 20, warmup: 10 };
 
 function title(q: WorkoutRequest, theme: Theme): string {
-  const area = q.areas.length === 1 ? (theme === 'conditioning' ? '' : AREA_ADJECTIVE[q.areas[0]] ?? AREA_LABEL[q.areas[0]]) : q.areas.length ? q.areas.map((a) => AREA_LABEL[a]).join(' + ') : theme === 'strength' ? 'Full-body' : '';
+  const area = q.muscles ? list(q.muscles.names) : q.areas.length === 1 ? (theme === 'conditioning' ? '' : AREA_ADJECTIVE[q.areas[0]] ?? AREA_LABEL[q.areas[0]]) : q.areas.length ? q.areas.map((a) => AREA_LABEL[a]).join(' + ') : theme === 'strength' ? 'Full-body' : '';
   const kind = theme === 'agility' && q.gear.includes('agilityLadder') ? 'Ladder fast feet' : THEME_LABEL[theme];
   const words = [q.sport, area, kind].filter(Boolean).join(' ').toLowerCase();
   return words.charAt(0).toUpperCase() + words.slice(1);
@@ -186,7 +187,7 @@ export function buildWorkout(i: BuildInput): Built {
 
   const allowed = new Set(q.noGear ? ['bodyweight'] : [...i.available, ...q.gear]);
   for (const k of q.without) allowed.delete(k);
-  const c: Context = { i, theme, level, allowed, rand: rng(i.seed), kit: new Set(), seen: new Map() };
+  const c: Context = { i, theme, level, allowed, rand: rng(i.seed), kit: new Set(), seen: new Map(), muscles: q.muscles };
   const usual = USUAL_MINUTES[theme];
   const minutes = q.minutes ?? Math.min(profile.sessionMinutes, usual ?? Infinity);
   const target = minutes * 60;
@@ -196,12 +197,15 @@ export function buildWorkout(i: BuildInput): Built {
   let areas = q.areas;
   // Words you used come first, then for strength one exercise per big movement, then the best of the rest.
   const named = q.words.length ? choose(c, (e) => q.words.some((w) => e.name.toLowerCase().includes(w)), areas, 3, used, true) : [];
-  const big = theme === 'strength' ? movements(areas).flatMap((p) => choose(c, (e) => IS_THEME.strength(e) && patternsOf(e).includes(p), areas, 1, used, true)) : [];
+  const big = theme === 'strength' && !q.muscles ? movements(areas).flatMap((p) => choose(c, (e) => IS_THEME.strength(e) && patternsOf(e).includes(p), areas, 1, used, true)) : [];
   let main = [...named, ...big].slice(0, max);
   main.push(...choose(c, IS_THEME[theme], areas, max - main.length, used, true));
-  if (main.length < min && areas.length) {
-    why.push({ caution: true, text: `Your library has too few matching exercises for ${list(areas.map((a) => AREA_LABEL[a].toLowerCase()))}, so other areas are included.` });
+  // A workout named after a muscle must train it.
+  if (c.muscles && !main.length) return none(`I can't build this: your library has no ${THEME_LABEL[theme].toLowerCase()} exercise for ${list(c.muscles.names.map((n) => n.toLowerCase()))} that fits your equipment and level. Try another kind of workout, or add a muscle.`);
+  if (main.length < min && (areas.length || c.muscles)) {
+    why.push({ caution: true, text: `Your library has too few matching exercises for ${list(c.muscles?.names.map((n) => n.toLowerCase()) ?? areas.map((a) => AREA_LABEL[a].toLowerCase()))}, so other areas are included.` });
     areas = [];
+    c.muscles = undefined;
     main = [...main, ...choose(c, IS_THEME[theme], areas, max - main.length, used, true)];
   }
   if (main.length < 2) return none(`I can't build this from your library: ${main.length ? 'only one exercise fits' : 'no exercise fits'} the equipment, level and words you gave. Try another level, or allow more equipment.`);
@@ -253,11 +257,14 @@ export function buildWorkout(i: BuildInput): Built {
     why.push({ caution: true, text: theme === 'plyometric' ? `${real} of the ${minutes} minutes: more jumps in one session would be tired jumps.` : chosen.length >= max ? `${real} of the ${minutes} minutes: more exercises would add tired sets, not progress.` : `${real} of the ${minutes} minutes: there are not enough matching exercises to fill more.` });
   } else if (real > minutes + 1) why.push({ caution: true, text: `Takes about ${real} minutes, more than the ${minutes} you have: this is the shortest useful version.` });
   else why.push({ text: `${real < minutes - 2 ? `Takes about ${real} of` : 'Fits'} the ${minutes} minutes ${q.minutes ? 'you asked for' : minutes === usual ? `usual for ${THEME_LABEL[theme].toLowerCase()}` : 'from your coach profile'}.` });
-  if (areas.length) {
+  if (q.muscles) {
+    const n = chosen.filter((e) => e.primaryMuscles.some((m) => q.muscles!.keys.includes(m))).length;
+    why.push({ text: `${q.muscles.names.join(', ')}: a main muscle in ${n} of ${chosen.length} main exercises.` });
+  } else if (areas.length) {
     const n = chosen.filter((e) => areas.some((a) => areaFit(e, a))).length;
     why.push({ text: `${n} of ${chosen.length} main exercises train ${list(areas.map((a) => AREA_LABEL[a].toLowerCase()))}.` });
   }
-  if (!q.theme && !q.areas.length && !q.sport && !q.pain) why.push({ text: `${THEME_LABEL[theme]} follows your main goal.` });
+  if (!q.theme && !q.muscles && !q.areas.length && !q.sport && !q.pain) why.push({ text: `${THEME_LABEL[theme]} follows your main goal.` });
   if (!q.pain) why.push({ text: q.level && level === q.level ? `Exercises up to ${level} level, as you asked.` : `Exercises up to ${level} level, ${profile.levelOverride || profile.monthsTraining !== undefined ? 'from your coach profile' : 'because your profile has no training experience yet'}.` });
   const needs = [...new Set(session.blocks.flatMap((b) => b.exercises.flatMap((x) => match(x)!.equipmentKeys)))].filter((k) => k !== 'bodyweight');
   why.push({ text: needs.length ? `Equipment needed: ${list(needs.map(label))}.` : 'No equipment needed.' });

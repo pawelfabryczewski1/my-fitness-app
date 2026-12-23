@@ -23,6 +23,7 @@ import { MOBILITY_SETS, MOBILITY_SET_ALIASES, MOBILITY_SET_EQUIPMENT, MOBILITY_S
 import { VARIATIONS } from './variations';
 import { GOAL_KICK_MOVES } from './goalKick';
 import { REEL_MOVES } from './reels';
+import { withDeepMuscles } from './deepMuscles';
 import type { ExerciseSeed } from './build';
 
 export type { ExerciseSeed } from './build';
@@ -43,7 +44,8 @@ export const EXERCISE_SEEDS: ExerciseSeed[] = [...UPPER, ...LOWER, ...CORE_CARDI
       .filter(([k, ids]) => ids.includes(e.id) && !e.categoryKeys.includes(k)).map(([k]) => k);
     const aliases = [...(EXTRA_ALIASES[e.id] ?? []), ...(EXTRA2_ALIASES[e.id] ?? []), ...(ABS_ALIASES[e.id] ?? []), ...(COMBO_ALIASES[e.id] ?? []), ...(ISOMETRIC_ALIASES[e.id] ?? []), ...(EXPLOSIVE_ALIASES[e.id] ?? []), ...(BAND_ALIASES[e.id] ?? []), ...(DUMBBELL_ALIASES[e.id] ?? []), ...(KETTLEBELL_ALIASES[e.id] ?? []), ...(SPLIT_ALIASES[e.id] ?? []), ...(STRETCH_ALIASES[e.id] ?? []), ...(TRX_ALIASES[e.id] ?? []), ...(MIXED_ALIASES[e.id] ?? []), ...(PLYO_FEET_ALIASES[e.id] ?? []), ...(MOBILITY_SET_ALIASES[e.id] ?? [])];
     return extra.length || aliases.length ? { ...e, categoryKeys: [...new Set([...e.categoryKeys, ...extra])], aliases: [...e.aliases, ...aliases] } : e;
-  });
+  })
+  .map(withDeepMuscles);
 
 /** Bump when seed content changes; existing installs get updated seeds on next launch. */
-export const SEED_VERSION = 28;
+export const SEED_VERSION = 29;

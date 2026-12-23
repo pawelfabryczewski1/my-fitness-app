@@ -10,7 +10,7 @@ export interface Pillar { key: PillarKey; label: string; icon: IconName; section
 
 const PILLARS: Pillar[] = [
   { key: 'today', label: t.nav.today, icon: 'today', sections: [{ to: '/today', label: t.nav.today }] },
-  { key: 'train', label: t.nav.train, icon: 'train', sections: [{ to: '/workouts', label: t.tabs.workouts }, { to: '/library', label: t.tabs.library }] },
+  { key: 'train', label: t.nav.train, icon: 'train', sections: [{ to: '/workouts', label: t.tabs.workouts }, { to: '/library', label: t.tabs.library }, { to: '/muscles', label: t.tabs.muscles }] },
   { key: 'progress', label: t.nav.progress, icon: 'progress', sections: [{ to: '/journeys', label: t.tabs.journeys }, { to: '/calendar', label: t.tabs.calendar }, { to: '/history', label: t.tabs.history }, { to: '/stats', label: t.tabs.stats }] },
   { key: 'coach', label: t.nav.coach, icon: 'coach', sections: [{ to: '/coach', label: t.nav.coach }] },
 ];

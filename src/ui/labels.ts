@@ -5,6 +5,7 @@ export const MUSCLE_LABELS: Record<Muscle, string> = {
   sideDelts: 'Side delts', rearDelts: 'Rear delts', biceps: 'Biceps', triceps: 'Triceps', forearms: 'Forearms',
   abs: 'Abs', obliques: 'Obliques', lowerBack: 'Lower back', glutes: 'Glutes', quads: 'Quads',
   hamstrings: 'Hamstrings', adductors: 'Adductors', abductors: 'Abductors', calves: 'Calves', hipFlexors: 'Hip flexors',
+  transverse: 'Transverse abdominis', tibialis: 'Tibialis anterior',
 };
 let custom = new Map<string, string>();
 /** Labels you renamed or added in Settings win over the built-in ones. */

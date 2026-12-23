@@ -49,6 +49,7 @@ const JourneyDefsPage = lazy(() => import('../features/journeys/admin/JourneyDef
 const JourneyDefEditor = lazy(() => import('../features/journeys/admin/JourneyDefEditor').then((m) => ({ default: m.JourneyDefEditor })));
 const CollectionPage = lazy(() => import('../features/workouts/CollectionPage').then((m) => ({ default: m.CollectionPage })));
 const StatsPage = lazy(() => import('../features/stats/StatsPage').then((m) => ({ default: m.StatsPage })));
+const MusclesPage = lazy(() => import('../features/muscles/MusclesPage').then((m) => ({ default: m.MusclesPage })));
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
 export function App() {
@@ -107,6 +108,7 @@ function AppShell() {
           <Route path="/admin/journeys" element={<JourneyDefsPage />} />
           <Route path="/admin/journeys/:id" element={<JourneyDefEditor />} />
           <Route path="/admin/media" element={<Suspense><MediaLibraryPage /></Suspense>} />
+          <Route path="/muscles" element={<MusclesPage />} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/history/:id" element={<HistoryDetailPage />} />
           <Route path="/stats" element={<StatsPage />} />

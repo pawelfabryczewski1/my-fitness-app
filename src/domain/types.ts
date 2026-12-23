@@ -60,6 +60,8 @@ export const MUSCLES = [
   'abductors',
   'calves',
   'hipFlexors',
+  'transverse',
+  'tibialis',
 ] as const;
 export type Muscle = (typeof MUSCLES)[number];
 /** A built-in muscle or one you added in Settings. */
@@ -104,6 +106,8 @@ export interface Exercise extends SyncMeta {
   categoryKeys: string[]; // bodyRegion + type keys
   primaryMuscles: MuscleKey[];
   secondaryMuscles: MuscleKey[];
+  /** You changed the muscles of a built-in exercise; library updates then leave them alone. */
+  musclesEdited?: boolean;
   equipmentKeys: string[]; // everything required
   difficulty: Difficulty;
   defaultMode: ExerciseMode;

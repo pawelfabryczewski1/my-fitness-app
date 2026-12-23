@@ -1,14 +1,12 @@
 import { useState } from 'react';
-import type { Difficulty, Equipment } from '../../domain/types';
+import type { Circuit, Difficulty, Equipment, Exercise } from '../../domain/types';
 import { formatDuration, type CircuitSummary } from '../../domain/summary/summary';
-import { BodyMap } from '../../ui/BodyMap';
-import { muscleLabel } from '../../ui/labels';
+import { WorkoutEmphasis } from '../muscles/WorkoutEmphasis';
 import { EquipmentRow, LevelBadge } from '../workouts/WorkoutMeta';
 import { t } from '../../i18n/en';
 
-export function SummaryBar({ summary, eqByKey, level }: { summary: CircuitSummary; eqByKey: Map<string, Equipment>; level?: Difficulty }) {
+export function SummaryBar({ circuit, exMap, summary, eqByKey, level }: { circuit: Circuit; exMap: Map<string, Exercise>; summary: CircuitSummary; eqByKey: Map<string, Equipment>; level?: Difficulty }) {
   const [open, setOpen] = useState(false);
-  const top = (Object.entries(summary.muscles) as [string, number][]).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const eq = summary.equipmentKeys.map((k) => eqByKey.get(k)?.label ?? k);
   return (
     <div className="border-b border-line bg-surface">
@@ -34,13 +32,7 @@ export function SummaryBar({ summary, eqByKey, level }: { summary: CircuitSummar
       )}
       {open && (
         <div className="px-4 pb-4">
-          <BodyMap intensity={summary.muscles} className="h-48" />
-          {top.length > 0 && (
-            <>
-              <h3 className="mt-2 text-xs uppercase tracking-wide text-muted">{t.builder.musclesHit}</h3>
-              <p className="text-[15px]">{top.map(([m]) => muscleLabel(m)).join(', ')}</p>
-            </>
-          )}
+          <WorkoutEmphasis c={circuit} exMap={exMap} />
           <h3 className="mt-2 text-xs uppercase tracking-wide text-muted">{t.builder.equipmentNeeded}</h3>
           <p className="text-[15px]">{eq.length ? eq.join(', ') : t.builder.bodyweightOnly}</p>
         </div>

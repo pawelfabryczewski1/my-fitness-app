@@ -1,3 +1,4 @@
+import { MapCard } from '../muscles/MapCard';
 import { useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { isRestDay } from '../../domain/calendar/day';
@@ -136,6 +137,7 @@ export function TodayPage() {
         </div>
         <div className="space-y-4">
           <Week data={data} />
+          <MapCard data={data} />
           <QuickStart data={data} />
         </div>
       </div>

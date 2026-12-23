@@ -8,11 +8,12 @@ import { tvLinkEn } from './tvLink.en';
 import { uiEn } from './ui.en';
 import { discoverEn } from './discover.en';
 import { statsEn } from './stats.en';
+import { musclesEn } from './muscles.en';
 import { guidedEn } from './guided.en';
 import { accessEn } from './access.en';
 export const en = {
   appName: 'LevelApp',
-  tabs: { workouts: 'Workouts', calendar: 'Calendar', journeys: 'Journeys', library: 'Exercises', history: 'History', stats: 'Stats', settings: 'Settings', coach: 'Coach' },
+  tabs: { workouts: 'Workouts', calendar: 'Calendar', journeys: 'Journeys', library: 'Exercises', muscles: 'Muscles', history: 'History', stats: 'Stats', settings: 'Settings', coach: 'Coach' },
   nav: { main: 'Main', today: 'Today', train: 'Train', progress: 'Progress', coach: 'Coach' },
   today: {
     continueTitle: 'Workout in progress',
@@ -45,6 +46,7 @@ export const en = {
   tvLink: tvLinkEn,
   landscape: landscapeEn,
   stats: statsEn,
+  muscles: musclesEn,
   discover: discoverEn,
   ui: uiEn,
   guided: guidedEn,
@@ -694,7 +696,6 @@ export const en = {
     summarySets: 'Sets',
     equipmentNeeded: 'Equipment',
     bodyweightOnly: 'Bodyweight only',
-    musclesHit: 'Muscles hit',
     perSide: 'per side',
     approx: '≈',
   },

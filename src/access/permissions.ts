@@ -48,6 +48,7 @@ export const TAB_PERMISSION: Record<string, Permission | null> = {
   '/journeys': 'journeys.view',
   '/coach': 'training.personal',
   '/library': 'exercises.view',
+  '/muscles': 'exercises.view',
   '/history': 'training.personal',
   '/stats': 'training.personal',
   '/settings': null,
@@ -69,7 +70,7 @@ export const ROUTE_PERMISSIONS: [RegExp, Permission | Permission[]][] = [
   [/^\/journeys\/(new|[^/]+\/edit)/, 'training.personal'],
   [/^\/journeys/, 'journeys.view'],
   [/^\/library\/(new|[^/]+\/edit|[^/]+\/explainer)/, 'training.personal'],
-  [/^\/library/, 'exercises.view'],
+  [/^\/(library|muscles)/, 'exercises.view'],
   [/^\/workouts/, 'workouts.view'],
   [/^\/(today|calendar|coach|history|stats)/, 'training.personal'],
 ];

@@ -12,10 +12,10 @@ describe('main navigation', () => {
   it('has four tabs that still reach every earlier screen', () => {
     const user = as('user');
     expect(user.map((p) => p.key)).toEqual(['today', 'train', 'progress', 'coach']);
-    expect(user.flatMap((p) => p.sections.map((s) => s.to)).sort()).toEqual(['/calendar', '/coach', '/history', '/journeys', '/library', '/stats', '/today', '/workouts']);
+    expect(user.flatMap((p) => p.sections.map((s) => s.to)).sort()).toEqual(['/calendar', '/coach', '/history', '/journeys', '/library', '/muscles', '/stats', '/today', '/workouts']);
   });
   it('leaves out screens a viewer may not open', () => {
-    expect(as('viewer').map((p) => [p.key, p.sections.map((s) => s.to)])).toEqual([['train', ['/workouts', '/library']], ['progress', ['/journeys']]]);
+    expect(as('viewer').map((p) => [p.key, p.sections.map((s) => s.to)])).toEqual([['train', ['/workouts', '/library', '/muscles']], ['progress', ['/journeys']]]);
   });
   it('highlights the right tab on detail screens', () => {
     expect(pillarOf('/circuits/x/play')).toBe('train');

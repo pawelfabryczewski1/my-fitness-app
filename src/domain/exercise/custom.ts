@@ -36,6 +36,7 @@ export function duplicateExercise(src: Exercise, now = Date.now()): Exercise {
     isFavorite: false,
     lastUsedAt: undefined,
     deletedAt: undefined,
+    musclesEdited: undefined,
     basedOnId: src.id,
     createdAt: now,
     updatedAt: now,

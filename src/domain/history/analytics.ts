@@ -98,7 +98,7 @@ export function categoryShares(log: LogRow[], exMap: Map<string, Exercise>): Sha
 export const MUSCLE_AREAS = ['core', 'legs', 'hips', 'back', 'chest', 'shoulders', 'arms'] as const;
 export type MuscleArea = (typeof MUSCLE_AREAS)[number];
 const AREA_OF: Record<string, MuscleArea> = {
-  abs: 'core', obliques: 'core', quads: 'legs', hamstrings: 'legs', calves: 'legs',
+  abs: 'core', obliques: 'core', transverse: 'core', tibialis: 'legs', quads: 'legs', hamstrings: 'legs', calves: 'legs',
   glutes: 'hips', adductors: 'hips', abductors: 'hips', hipFlexors: 'hips',
   upperBack: 'back', lats: 'back', traps: 'back', lowerBack: 'back', chest: 'chest',
   frontDelts: 'shoulders', sideDelts: 'shoulders', rearDelts: 'shoulders', biceps: 'arms', triceps: 'arms', forearms: 'arms',

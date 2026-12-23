@@ -12,6 +12,8 @@ const FRONT: Partial<Record<Muscle, E[]>> = {
   hipFlexors: [[52, 114, 5, 5], [68, 114, 5, 5]],
   quads: [[50, 142, 8, 20], [70, 142, 8, 20]],
   adductors: [[57, 132, 2.5, 11], [63, 132, 2.5, 11]],
+  tibialis: [[48, 180, 3, 13], [72, 180, 3, 13]],
+  transverse: [[60, 107, 11, 3.5]],
 };
 const BACK: Partial<Record<Muscle, E[]>> = {
   traps: [[60, 47, 12, 6]],

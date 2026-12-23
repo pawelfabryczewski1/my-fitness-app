@@ -15,11 +15,11 @@ import { useLibraryStore } from '../../state/libraryStore';
 import { Tag } from '../../ui/Chip';
 import { EmptyState } from '../../ui/EmptyState';
 import { toast } from '../../state/toastStore';
-import { muscleLabel } from '../../ui/labels';
 import { t } from '../../i18n/en';
 import { AirPlayButton } from '../tv/AirPlayButton';
 import { TvFeed } from '../tv/TvFeed';
 import { InfoButton } from '../explainer/InfoButton';
+import { ExerciseMuscles } from '../muscles/ExerciseMuscles';
 import { MyProgress } from '../history/MyProgress';
 import { openExplainer } from '../explainer/explainerStore';
 import { useExplainer } from '../../data/explainers';
@@ -131,11 +131,6 @@ export function ExerciseDetailPage() {
           {eqLabels.map((l) => <Tag key={l}>{l}</Tag>)}
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          {ex.primaryMuscles.map((m) => <Tag key={m} strong>{muscleLabel(m)}</Tag>)}
-          {ex.secondaryMuscles.map((m) => <Tag key={m}>{muscleLabel(m)}</Tag>)}
-        </div>
-
         <button onClick={() => setAddOpen(true)} className="mt-5 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">
           + {t.detail.addToCircuit}
         </button>
@@ -155,6 +150,7 @@ export function ExerciseDetailPage() {
           {t.explainer.howTo}
           <span className="ml-auto text-muted" aria-hidden>›</span>
         </button>
+        <ExerciseMuscles ex={ex} />
         <MyProgress exerciseId={ex.id} name={ex.name} />
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.cues}</h2>
         <ul className="space-y-2 text-[17px]">
