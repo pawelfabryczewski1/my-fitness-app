@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { REALISTIC_EXERCISE_MEDIA } from '../src/data/seed/realisticMedia';
 import { allCollections } from '../src/domain/discovery/collections';
-import { cropRatio, cropSide, findPositions, MIN_SIDE, moveCrop, PHOTO_COVERS, shapeCrop, sizeCrop } from '../src/domain/discovery/photoCovers';
+import { cropRatio, cropSide, findPositions, JOURNEY_PHOTOS, MIN_SIDE, moveCrop, PHOTO_COVERS, shapeCrop, sizeCrop } from '../src/domain/discovery/photoCovers';
+import { SHIPPED_JOURNEYS } from '../src/domain/journey/engine/definitions';
 import { shippedFingerprint } from '../src/domain/media/exerciseMedia';
 
 const inside = (c: { x: number; y: number; w: number; h: number }) => c.x >= 0 && c.y >= 0 && c.w > 0 && c.h > 0 && c.x + c.w <= 1.0001 && c.y + c.h <= 1.0001;
@@ -18,6 +19,18 @@ describe('standard realistic covers', () => {
       expect(shippedFingerprint(REALISTIC_EXERCISE_MEDIA[p.exerciseId]?.illustration?.file), key).toBe(p.hash);
     }
     expect([...cards].filter((k) => !PHOTO_COVERS[k])).toEqual([]);
+  });
+});
+
+describe('photos for the guided journeys', () => {
+  it('every ready-made journey has its own, and each fits the picture that ships now', () => {
+    const covers = SHIPPED_JOURNEYS.map((d) => d.cover?.exerciseId ?? '');
+    expect([...covers].sort()).toEqual(Object.keys(JOURNEY_PHOTOS).sort());
+    expect(new Set(Object.values(JOURNEY_PHOTOS).map((p) => p.exerciseId)).size).toBe(covers.length);
+    for (const [key, p] of Object.entries(JOURNEY_PHOTOS)) {
+      expect(inside(p.crop), key).toBe(true);
+      expect(shippedFingerprint(REALISTIC_EXERCISE_MEDIA[p.exerciseId]?.illustration?.file), key).toBe(p.hash);
+    }
   });
 });
 

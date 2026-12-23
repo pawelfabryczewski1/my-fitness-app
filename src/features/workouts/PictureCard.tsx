@@ -5,7 +5,7 @@ import { db } from '../../data/db';
 import { BUILTIN_MEDIA_BASE, useExerciseVisuals, usePictureStyle } from '../../data/exerciseMedia';
 import { BUILTIN_EXERCISE_MEDIA } from '../../data/seed/exerciseMedia';
 import type { Collection } from '../../domain/discovery/collections';
-import { PHOTO_COVERS, cropRatio, type Crop } from '../../domain/discovery/photoCovers';
+import { PHOTO_COVERS, cropRatio, type Crop, type PhotoCover } from '../../domain/discovery/photoCovers';
 import { shippedFingerprint, sourceKey, type VisualRef } from '../../domain/media/exerciseMedia';
 import type { WorkoutsPageSettings } from '../../domain/types';
 import { t } from '../../i18n/en';
@@ -23,9 +23,9 @@ export const illustrationOf = (exerciseId: string | undefined) => { const f = ex
  * The backdrop of the realistic pictures, continued over the whole card. It is a shade darker than all of them, and
  * the picture is laid on it with "darken": its own backdrop, a little different in each picture, disappears.
  */
-const STUDIO = '#d0cfd5';
+export const STUDIO = '#d0cfd5';
 /** Dark behind the words, light where the person is. White text keeps a contrast of at least 4.5 on it. */
-const SHADE = 'linear-gradient(to top, rgb(11 13 16/.92), rgb(11 13 16/.64) calc(100% - 1.75rem), transparent)';
+export const SHADE = 'linear-gradient(to top, rgb(11 13 16/.92), rgb(11 13 16/.64) calc(100% - 1.75rem), transparent)';
 
 export interface Person { picture: VisualRef; crop: Crop }
 
@@ -36,16 +36,20 @@ export interface Person { picture: VisualRef; crop: Crop }
 function usePerson(c: Collection, s: WorkoutsPageSettings | undefined, failed: string | undefined): Person | null | undefined {
   const own = s?.covers?.[c.key];
   const realistic = usePictureStyle() === 'realistic';
-  const standard = !own && realistic ? PHOTO_COVERS[c.key] : undefined;
-  const exerciseId = own?.crop ? own.exerciseId : standard?.exerciseId;
-  const crop = own?.crop ?? standard?.crop;
+  const chosen = own?.crop && own.exerciseId ? { exerciseId: own.exerciseId, crop: own.crop } : undefined;
+  return usePhoto(chosen ?? (!own && realistic ? PHOTO_COVERS[c.key] : undefined), failed);
+}
+
+/** The picture for a photo cover. `null` while it is being looked up, undefined when there is none that fits. */
+export function usePhoto(cover: (Pick<PhotoCover, 'exerciseId' | 'crop'> & { hash?: string }) | undefined, failed: string | undefined): Person | null | undefined {
+  const { exerciseId, crop, hash } = cover ?? {};
   const visuals = useExerciseVisuals(exerciseId, 'realistic');
   if (!exerciseId || !crop) return undefined;
   if (!visuals) return null;
   const picture = visuals.illustration;
   if (picture?.style !== 'realistic' || sourceKey(picture.src) === failed) return undefined;
   // A standard crop only fits the picture it was made for.
-  if (standard && (picture.src.kind !== 'builtin' || shippedFingerprint(picture.src.url) !== standard.hash)) return undefined;
+  if (hash && (picture.src.kind !== 'builtin' || shippedFingerprint(picture.src.url) !== hash)) return undefined;
   return { picture, crop };
 }
 
@@ -111,7 +115,7 @@ export function CollectionPicture({ c, s, fallback }: { c: Collection; s?: Worko
   );
 }
 
-const SHADOW = '[text-shadow:0_1px_3px_rgb(0_0_0/.6)]';
+export const SHADOW = '[text-shadow:0_1px_3px_rgb(0_0_0/.6)]';
 
 /** A card with a realistic picture: the person above the words, or beside them on the large card. */
 export function PersonCard({ person, name, detail, big, onError }: { person: Person | null; name: string; detail: ReactNode; big?: boolean; onError?: () => void }) {

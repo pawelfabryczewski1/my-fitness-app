@@ -29,6 +29,21 @@ export const PHOTO_COVERS: Record<string, PhotoCover> = {
   balance: { exerciseId: 'ex_ankle-circles', hash: '9dbdaee0ad39', crop: { x: 0.33, y: 0, w: 0.34, h: 1 } },
 };
 
+/**
+ * Photos for the guided journeys, by the exercise a journey names as its cover. Looking them up by that exercise also
+ * covers copies and journeys started earlier, and leaves a cover you chose yourself alone. See DECISIONS.md D153.
+ */
+export const JOURNEY_PHOTOS: Record<string, PhotoCover> = {
+  'ex_goblet-squat': { exerciseId: 'ex_bodyweight-squat', hash: '6b912e0a5e9d', crop: { x: 0.691, y: 0.276, w: 0.257, h: 0.703 } },
+  'ex_hollow-body-hold': { exerciseId: 'ex_ab-rollout', hash: '896d6829729b', crop: { x: 0.029, y: 0.573, w: 0.923, h: 0.35 } },
+  'ex_push-up': { exerciseId: 'ex_archer-push-up', hash: '267dd600a114', crop: { x: 0.05, y: 0.654, w: 0.901, h: 0.277 } },
+  'ex_pull-up': { exerciseId: 'ex_band-assisted-pull-up', hash: '75a833fd9e02', crop: { x: 0.524, y: 0, w: 0.423, h: 0.992 } },
+  'ex_front-split-hold': { exerciseId: 'ex_active-split-pulses', hash: 'ba051f464df6', crop: { x: 0, y: 0.036, w: 0.975, h: 0.434 } },
+  'ex_box-jump': { exerciseId: 'ex_alternating-single-leg-hops', hash: '79357990a8c9', crop: { x: 0.386, y: 0, w: 0.225, h: 0.88 } },
+  'ex_bulgarian-split-squat': { exerciseId: 'ex_alternating-lunge', hash: '0bc30a2b31f4', crop: { x: 0.674, y: 0.136, w: 0.301, h: 0.831 } },
+  'ex_broad-jump': { exerciseId: 'ex_alternating-bounds', hash: '5ea35b4ddd04', crop: { x: 0.52, y: 0.007, w: 0.406, h: 0.923 } },
+};
+
 /** How far you can zoom in: the longer side of the frame is at least this part of the picture. */
 export const MIN_SIDE = 0.15;
 /** Frame shapes, width divided by height: a standing person to somebody lying down. */

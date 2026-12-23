@@ -11,6 +11,7 @@
 - [ ] Change a journey that comes with the app, then **Back to the original**.
 - [ ] Back up, restore on another phone: journeys, results and progress are there.
 - [ ] Light and dark theme, phone upright and sideways.
+- [ ] Every ready-made guided journey shows one realistic person above its name, in the list and when opened, with **Picture style** on Realistic and on Illustrated. Upload your own cover in **Manage guided journeys**: your picture shows instead.
 
 ## Sequential journeys
 

@@ -15,7 +15,7 @@ import { fmtDay, useCalendarData, type CalendarData } from '../../calendar/calen
 import { PlanJourneySheet } from '../../calendar/PlanJourneySheet';
 import { LevelBadge, useEquipmentMap } from '../../workouts/WorkoutMeta';
 import { JourneyHistory } from '../JourneyHistory';
-import { Cover } from './Cover';
+import { CoverTitle } from './Cover';
 import { dayFit, isCaution } from '../../../domain/coach/suggest';
 import { ReasonRow, reasonText } from '../../coach/reasons';
 import { Branches } from './Branches';
@@ -31,8 +31,6 @@ import { OffPath, StageMap, stepName } from './StageMap';
 import { KnownResultBox, TestSheet, useKnownResult } from './TestSheet';
 import { TestsSection } from './TestsSection';
 import { whyText } from './words';
-import { JourneyIcon } from '../JourneyIcon';
-import { journeyTint } from '../tint';
 import { Loading } from '../../../ui/Loading';
 import { EmptyState } from '../../../ui/EmptyState';
 
@@ -155,10 +153,9 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
       <div className="flex-1 overflow-y-auto px-4 pb-8">
         {j.completedAt && !preview && <div className="mt-4"><JourneyDone j={j} sessions={data.sessions} exMap={data.exMap} celebrate={sinceNow(j.completedAt)} /></div>}
         <section className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface">
-          <Cover def={def} className="h-40 sm:h-56 short:hidden" />
-          <div className="p-4">
-            <h1 className="text-2xl font-bold leading-tight break-words"><JourneyIcon icon={def.icon} tint={journeyTint(def)} className="mr-2 size-7 align-[-0.3em]" />{def.name}</h1>
-            <p className="mt-1 flex flex-wrap items-center gap-x-3 text-[15px] text-muted">{def.category !== 'custom' && <span>{t.journeys.goal[def.category]}</span>}{def.difficulty && <LevelBadge level={def.difficulty} />}<span>{g.weekPlan(def.weeks, preview ? def.perWeek : state.pace)}</span></p>
+          <CoverTitle page def={def} meta={g.weekPlan(def.weeks, preview ? def.perWeek : state.pace)} />
+          <div className="px-4 pt-2 pb-4">
+            {(def.category !== 'custom' || def.difficulty) && <p className="flex flex-wrap items-center gap-x-3 text-[15px] text-muted">{def.category !== 'custom' && <span>{t.journeys.goal[def.category]}</span>}{def.difficulty && <LevelBadge level={def.difficulty} />}</p>}
             {(preview || !history.length) && <p className="mt-2">{def.description}</p>}
             {!preview && state.challenges.length > 0 && (
               <div className="mt-4">
