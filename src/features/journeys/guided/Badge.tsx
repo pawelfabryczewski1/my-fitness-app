@@ -1,6 +1,7 @@
 import type { Journey } from '../../../domain/types';
 import { t } from '../../../i18n/en';
 import { colorVar } from '../parts';
+import { JourneyIcon } from '../JourneyIcon';
 
 /** The medal for a finished journey, in its colour and with its icon. */
 export function Medal({ j, className = 'size-28' }: { j: Pick<Journey, 'color' | 'icon'>; className?: string }) {
@@ -9,7 +10,7 @@ export function Medal({ j, className = 'size-28' }: { j: Pick<Journey, 'color' |
       <path d="M32 70 22 114l16-8 9 12 6-44zM68 70l10 44-16-8-9 12-6-44z" fill={colorVar(j.color)} opacity="0.55" />
       <circle cx="50" cy="46" r="42" fill={colorVar(j.color)} />
       <circle cx="50" cy="46" r="33" fill="var(--color-surface)" />
-      <text x="50" y="58" textAnchor="middle" fontSize="34">{j.icon}</text>
+      <svg x="30" y="26" width="40" height="40"><JourneyIcon icon={j.icon} color={j.color} className="" /></svg>
     </svg>
   );
 }

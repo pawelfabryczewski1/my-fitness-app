@@ -17,6 +17,7 @@ import { ChipRow, card, Heading, primary, ProfileHint, secondary, TimeRow, type 
 import { newPlan, useCoachStore, type CoachView } from './coachStore';
 import { PlanView } from './PlanView';
 import { ReasonRow } from './reasons';
+import { JourneyIcon } from '../journeys/JourneyIcon';
 
 const tc = t.coach;
 
@@ -89,7 +90,7 @@ function JourneyCoach() {
         return (
           <li key={j.id}>
             <Link to={`/journeys/${j.id}`} className="flex min-h-16 items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 active:bg-surface-2">
-              <span aria-hidden className="text-2xl">{j.icon}</span>
+              <JourneyIcon icon={j.icon} color={j.color} className="size-7" />
               <span className="min-w-0 flex-1"><span className="block text-[17px] font-bold leading-tight">{j.name}</span>
                 {s.proposals.length > 0 && <span className="block text-sm font-semibold text-accent">{t.guided.adapt.title}: {s.proposals.length}</span>}
                 {why && <span className="block text-sm text-muted">{s.workout && s.next?.kind === 'workout' ? `${data!.circuits.get(s.workout.workoutId)?.name}: ` : ''}{whyText(why)}</span>}

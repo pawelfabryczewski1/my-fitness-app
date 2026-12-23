@@ -12,6 +12,7 @@ import { t } from '../../../i18n/en';
 import { useToast } from '../../../state/toastStore';
 import { ConfirmDialog, Sheet, SheetButton } from '../../../ui/Sheet';
 import { PageHeader } from '../../admin/ui';
+import { JourneyIcon } from '../JourneyIcon';
 
 const a = t.guided.admin;
 
@@ -43,7 +44,7 @@ export function JourneyDefsPage() {
           {defs.map((d) => (
             <li key={d.id}>
               <button onClick={() => setMenu(d)} aria-haspopup="dialog" className="flex min-h-16 w-full items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-2 text-left">
-                <span className="text-2xl" aria-hidden>{d.icon}</span>
+                <JourneyIcon icon={d.icon} color={d.color} className="size-7" />
                 <span className="min-w-0 flex-1"><span className="block font-bold leading-tight break-words">{d.name}</span><span className="block text-sm text-muted">{[a.status[d.publication], isShipped(d.id) && (own.has(d.id) ? a.changed : a.shipped)].filter(Boolean).join(' · ')}</span></span>
                 <span aria-hidden className="text-muted">⋯</span>
               </button>

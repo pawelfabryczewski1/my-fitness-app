@@ -139,7 +139,7 @@ function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeo
             <span className={label}>{t.calendar.journey}</span>
             <select value={journeyId} onChange={(e) => pickJourney(e.target.value)} className={field}>
               <option value="">{t.calendar.noJourney}</option>
-              {journeys.map((j) => <option key={j.id} value={j.id}>{j.icon} {j.name}</option>)}
+              {journeys.map((j) => <option key={j.id} value={j.id}>{j.name}</option>)}
             </select>
             {journeyId && <span className="mt-1 block text-sm text-muted">{t.calendar.journeyHelp}</span>}
           </label>

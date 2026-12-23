@@ -4,6 +4,7 @@ import type { WorkoutSession } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { fmtDay } from '../calendar/calendarUI';
 import { colorVar } from '../journeys/parts';
+import { JourneyIcon } from '../journeys/JourneyIcon';
 
 const day = (d: string) => fmtDay(d, { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -19,7 +20,7 @@ export function JourneyCompletion({ lines }: { lines: JourneyLine[] }) {
           return (
             <li key={journey.id}>
               <Link to={`/journeys/${journey.id}`} className="block rounded-2xl bg-surface p-4">
-                <span className="flex justify-between gap-3 font-semibold"><span className="min-w-0 truncate"><span aria-hidden>{journey.icon} </span>{journey.name}</span>{pct !== undefined && <span className="shrink-0 tabular-nums">{pct}%</span>}</span>
+                <span className="flex justify-between gap-3 font-semibold"><span className="min-w-0 truncate"><JourneyIcon icon={journey.icon} color={journey.color} className="mr-1.5 size-5 align-[-0.25em]" />{journey.name}</span>{pct !== undefined && <span className="shrink-0 tabular-nums">{pct}%</span>}</span>
                 {pct !== undefined && (
                   <span aria-hidden className="mt-2 block h-2.5 overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full" style={{ width: `${pct}%`, background: colorVar(journey.color) }} /></span>
                 )}

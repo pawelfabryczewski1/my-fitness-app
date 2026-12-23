@@ -19,6 +19,7 @@ import { DayStatusText, OverviewStrip, overviewOf, RestToggle } from './DayOverv
 import { DayDrop, EntryCard, Legend, STATUS_SIGN, UnplannedCard } from './parts';
 import { EntrySheet } from './EntrySheet';
 import { MissedBanner } from './MissedBanner';
+import { JourneyIcon } from '../journeys/JourneyIcon';
 
 const VIEWS = ['month', 'week', 'day', 'agenda'] as const;
 type View = (typeof VIEWS)[number];
@@ -150,7 +151,7 @@ export function CalendarPage() {
             </ScrollRow>
             {journeys.length > 0 && (
               <ScrollRow label={t.journeys.title}>
-                {journeys.map((j) => <Chip key={j.id} active={journeyFilter.has(j.id)} onClick={() => toggleJourney(j.id)}>{j.icon} {j.name}</Chip>)}
+                {journeys.map((j) => <Chip key={j.id} active={journeyFilter.has(j.id)} onClick={() => toggleJourney(j.id)}><JourneyIcon icon={j.icon} color={journeyFilter.has(j.id) ? undefined : j.color} className="mr-1.5 size-5 align-[-0.3em]" />{j.name}</Chip>)}
                 <Chip active={journeyFilter.has('none')} onClick={() => toggleJourney('none')}>{t.journeys.noJourney}</Chip>
               </ScrollRow>
             )}

@@ -31,6 +31,7 @@ import { OffPath, StageMap, stepName } from './StageMap';
 import { KnownResultBox, TestSheet, useKnownResult } from './TestSheet';
 import { TestsSection } from './TestsSection';
 import { whyText } from './words';
+import { JourneyIcon } from '../JourneyIcon';
 
 const g = t.guided;
 const m_ = g.milestones;
@@ -153,7 +154,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
         <section className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface">
           <Cover def={def} className="h-40 sm:h-56 short:hidden" />
           <div className="p-4">
-            <h1 className="text-2xl font-bold leading-tight break-words"><span aria-hidden>{def.icon} </span>{def.name}</h1>
+            <h1 className="text-2xl font-bold leading-tight break-words"><JourneyIcon icon={def.icon} color={def.color} className="mr-2 size-7 align-[-0.3em]" />{def.name}</h1>
             <p className="mt-1 flex flex-wrap items-center gap-x-3 text-[15px] text-muted">{def.category !== 'custom' && <span>{t.journeys.goal[def.category]}</span>}{def.difficulty && <LevelBadge level={def.difficulty} />}<span>{g.weekPlan(def.weeks, preview ? def.perWeek : state.pace)}</span></p>
             {(preview || !history.length) && <p className="mt-2">{def.description}</p>}
             {!preview && state.challenges.length > 0 && (

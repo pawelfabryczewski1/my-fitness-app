@@ -10,6 +10,7 @@ import { StateLabel } from '../journeys/parts';
 import { ChipRow, card, Heading, ProfileHint, secondary, type ViewProps } from './coachParts';
 import { useCoachStore } from './coachStore';
 import { MatchingWorkouts } from './FindView';
+import { JourneyIcon } from '../journeys/JourneyIcon';
 
 const tc = t.coach;
 const GOALS = Object.keys(tc.profile.goals) as CoachGoal[];
@@ -47,7 +48,7 @@ export function GoalView({ profile, onProfile, openProfile }: ViewProps) {
           {journeys.slice(0, MAX_JOURNEYS).map((j) => (
             <li key={j.id}>
               <Link to={`/journeys/${j.id}`} className="flex min-h-16 items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-2">
-                <span className="text-2xl" aria-hidden>{j.icon}</span>
+                <JourneyIcon icon={j.icon} color={j.color} className="size-7" />
                 <span className="min-w-0 flex-1"><span className="block truncate text-[17px] font-bold">{j.name}</span><span className="text-sm"><StateLabel s={journeyState(j, journeyProgress(j, data.sessions, Date.now(), liveIds))} /></span></span>
                 <span aria-hidden className="text-xl text-muted">›</span>
               </Link>
