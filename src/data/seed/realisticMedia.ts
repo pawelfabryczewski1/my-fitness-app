@@ -4,5 +4,14 @@
 import type { RealisticMediaEntry } from '../../domain/media/exerciseMedia';
 
 export const REALISTIC_EXERCISE_MEDIA: Record<string, RealisticMediaEntry> = {
+  "ex_180-jump": {"illustration":{"file":"realistic/180-jump/180-jump.c8b4204fe0f8.webp","thumb":"realistic/180-jump/180-jump-thumb.c8b4204fe0f8.webp","w":1536,"h":1024}},
+  "ex_360-jump": {"illustration":{"file":"realistic/360-jump/360-jump.944f4ae3acdd.webp","thumb":"realistic/360-jump/360-jump-thumb.944f4ae3acdd.webp","w":1600,"h":900}},
+  "ex_5-second-max-speed-footwork": {"illustration":{"file":"realistic/5-second-max-speed-footwork/5-second-max-speed-footwork.f871d3b77777.webp","thumb":"realistic/5-second-max-speed-footwork/5-second-max-speed-footwork-thumb.f871d3b77777.webp","w":1536,"h":1024}},
   "ex_90-90-hamstring-flush": {"illustration":{"file":"realistic/90-90-hamstring-flush/90-90-hamstring-flush.67aaf94f80c8.webp","thumb":"realistic/90-90-hamstring-flush/90-90-hamstring-flush-thumb.67aaf94f80c8.webp","w":1122,"h":1402}},
+  "ex_90-90-hip-lift": {"illustration":{"file":"realistic/90-90-hip-lift/90-90-hip-lift.f620c18ab454.webp","thumb":"realistic/90-90-hip-lift/90-90-hip-lift-thumb.f620c18ab454.webp","w":1536,"h":1024}},
+  "ex_90-90-hip-opener": {"illustration":{"file":"realistic/90-90-hip-opener/90-90-hip-opener.965bb643072b.webp","thumb":"realistic/90-90-hip-opener/90-90-hip-opener-thumb.965bb643072b.webp","w":1536,"h":1024}},
+  "ex_90-90-hip-switch": {"illustration":{"file":"realistic/90-90-hip-switch/90-90-hip-switch.29a5def81b52.webp","thumb":"realistic/90-90-hip-switch/90-90-hip-switch-thumb.29a5def81b52.webp","w":1600,"h":800}},
+  "ex_90-90-overhead-reach": {"illustration":{"file":"realistic/90-90-overhead-reach/90-90-overhead-reach.3797e3bb9963.webp","thumb":"realistic/90-90-overhead-reach/90-90-overhead-reach-thumb.3797e3bb9963.webp","w":1536,"h":1024}},
+  "ex_90-90-pnf-rotation": {"illustration":{"file":"realistic/90-90-pnf-rotation/90-90-pnf-rotation.53e083d8b052.webp","thumb":"realistic/90-90-pnf-rotation/90-90-pnf-rotation-thumb.53e083d8b052.webp","w":1536,"h":1024}},
+  "ex_ab-rollout": {"illustration":{"file":"realistic/ab-rollout/ab-rollout.896d6829729b.webp","thumb":"realistic/ab-rollout/ab-rollout-thumb.896d6829729b.webp","w":1122,"h":1402}},
 };
