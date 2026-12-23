@@ -23,6 +23,13 @@ export interface Pose {
   /** Which point is pinned where. Default: lowest point of the body on the floor, pelvis at x. */
   pin?: PinSpec;
   lift?: number; // raise the whole body above the floor (jumps, standing on a box)
+  toe?: [number, number]; // ankle bend near, far: 0 = foot at a right angle to the shin, negative = toes pointed (side view)
+  hand?: [number, number]; // absolute angle of the open hand near, far; hands are only drawn when this is set
+  shrug?: number; // shoulders lifted towards the ears
+  sw?: number; // shoulder width, 1 = square to the viewer, smaller = upper body turned (front view)
+  /** Foreshortening for bones that point towards the viewer: torso, thigh near, shin near, thigh far, shin far. */
+  fs?: [number, number, number, number, number];
+  hold?: number; // which hand holds a single weight: 0 = near, 1 = far; default between both
 }
 
 export type JointName = 'pelvis' | 'neck' | 'head' | 'handN' | 'handF' | 'footN' | 'footF' | 'kneeN' | 'kneeF' | 'elbowN' | 'elbowF';
@@ -32,28 +39,33 @@ export interface Skeleton {
   pelvis: Pt; neck: Pt; head: Pt;
   shoulderN: Pt; shoulderF: Pt; elbowN: Pt; elbowF: Pt; handN: Pt; handF: Pt;
   hipN: Pt; hipF: Pt; kneeN: Pt; kneeF: Pt; footN: Pt; footF: Pt; toeN: Pt; toeF: Pt;
+  palmN?: Pt; palmF?: Pt; grip?: Pt;
 }
 
 export const FLOOR = 92;
 export const BAR_Y = 9;
-export const L = { torso: 24, neck: 3, head: 5.5, ua: 13, fa: 12, th: 17, sh: 17, toe: 4.5 } as const;
+export const L = { torso: 24, neck: 3, head: 5.5, ua: 13, fa: 12, th: 17, sh: 17, toe: 4.5, hand: 5 } as const;
 
 const rad = (d: number) => (d * Math.PI) / 180;
 const dir = (deg: number, mirror = false): Pt => [Math.sin(rad(deg)) * (mirror ? -1 : 1), Math.cos(rad(deg))];
 const add = (p: Pt, d: Pt, k: number): Pt => [p[0] + d[0] * k, p[1] + d[1] * k];
 
+const NO_FS: NonNullable<Pose['fs']> = [1, 1, 1, 1, 1];
+
 /** Forward kinematics with the pelvis at (x, 0), before pinning. */
 function fk(p: Pose, view: View): Skeleton {
   const pelvis: Pt = [p.x, 0];
   const up: Pt = [Math.sin(rad(p.t)), -Math.cos(rad(p.t))];
-  const neck = add(pelvis, up, L.torso);
+  const [fT, fThN, fShN, fThF, fShF] = p.fs ?? NO_FS;
+  const neck = add(pelvis, up, L.torso * fT);
   const headDir: Pt = [Math.sin(rad(p.t + p.h)), -Math.cos(rad(p.t + p.h))];
   const head = add(neck, headDir, L.neck + L.head);
   const front = view === 'front';
   const perp: Pt = [Math.cos(rad(p.t)), Math.sin(rad(p.t))];
-  const shoulderBase = add(neck, up, -2);
-  const shoulderN = front ? add(shoulderBase, perp, 6) : shoulderBase;
-  const shoulderF = front ? add(shoulderBase, perp, -6) : shoulderBase;
+  const shoulderBase = add(neck, up, -2 + (p.shrug ?? 0));
+  const sw = 6 * (p.sw ?? 1);
+  const shoulderN = front ? add(shoulderBase, perp, sw) : shoulderBase;
+  const shoulderF = front ? add(shoulderBase, perp, -sw) : shoulderBase;
   const hipN = front ? add(pelvis, perp, 3.5) : pelvis;
   const hipF = front ? add(pelvis, perp, -3.5) : pelvis;
   const [uaN, faN, uaF, faF] = p.a;
@@ -62,18 +74,24 @@ function fk(p: Pose, view: View): Skeleton {
   const handN = add(elbowN, dir(faN), L.fa);
   const elbowF = add(shoulderF, dir(uaF, front), L.ua);
   const handF = add(elbowF, dir(faF, front), L.fa);
-  const kneeN = add(hipN, dir(thN), L.th);
-  const footN = add(kneeN, dir(shN), L.sh);
-  const kneeF = add(hipF, dir(thF, front), L.th);
-  const footF = add(kneeF, dir(shF, front), L.sh);
-  const toeN = front ? footN : add(footN, dir(shN + 90), L.toe);
-  const toeF = front ? footF : add(footF, dir(shF + 90), L.toe);
-  return { pelvis, neck, head, shoulderN, shoulderF, elbowN, elbowF, handN, handF, hipN, hipF, kneeN, kneeF, footN, footF, toeN, toeF };
+  const kneeN = add(hipN, dir(thN), L.th * fThN);
+  const footN = add(kneeN, dir(shN), L.sh * fShN);
+  const kneeF = add(hipF, dir(thF, front), L.th * fThF);
+  const footF = add(kneeF, dir(shF, front), L.sh * fShF);
+  const toeN = front ? footN : add(footN, dir(shN + 90 + (p.toe?.[0] ?? 0)), L.toe);
+  const toeF = front ? footF : add(footF, dir(shF + 90 + (p.toe?.[1] ?? 0)), L.toe);
+  const s: Skeleton = { pelvis, neck, head, shoulderN, shoulderF, elbowN, elbowF, handN, handF, hipN, hipF, kneeN, kneeF, footN, footF, toeN, toeF };
+  if (p.hand) {
+    s.palmN = add(handN, dir(p.hand[0]), L.hand);
+    s.palmF = add(handF, dir(p.hand[1], front), L.hand);
+  }
+  if (p.hold !== undefined) s.grip = [handN[0] + (handF[0] - handN[0]) * p.hold, handN[1] + (handF[1] - handN[1]) * p.hold];
+  return s;
 }
 
 function translate(s: Skeleton, dx: number, dy: number): Skeleton {
   const out = {} as Skeleton;
-  for (const k of Object.keys(s) as (keyof Skeleton)[]) out[k] = [s[k][0] + dx, s[k][1] + dy];
+  for (const k of Object.keys(s) as (keyof Skeleton)[]) { const q = s[k]; if (q) out[k] = [q[0] + dx, q[1] + dy]; }
   return out;
 }
 
@@ -91,6 +109,50 @@ export function solve(p: Pose, view: View): Skeleton {
   return translate(s, 0, FLOOR - lowestOf(s) - (p.lift ?? 0));
 }
 
+/** Where a hand or foot should land, or a function of the solved body (e.g. hands to the head). */
+export type Target = Pt | ((s: Skeleton) => Pt);
+
+/**
+ * Bends arms and legs so hands and feet land exactly on their targets (two-bone IK).
+ * The pose's own angles are the starting guess: they decide which way elbows and knees bend.
+ * Planted feet lie flat unless the pose sets `toe`. Needs a pinned pose.
+ */
+export function plant(p: Pose, to: Partial<Record<'handN' | 'handF' | 'footN' | 'footF', Target>>, view: View = 'side'): Pose {
+  // Not solve(): its floor guard would move the body while the limbs are still a guess.
+  const raw = fk(p, view);
+  const [px, py] = p.pin?.at ?? [p.x, 0];
+  const root = raw[p.pin?.joint ?? 'pelvis'];
+  const s = translate(raw, px - root[0], py - root[1]);
+  const a = [...p.a] as Pose['a'];
+  const l = [...p.l] as Pose['l'];
+  const toe: [number, number] = [p.toe?.[0] ?? 0, p.toe?.[1] ?? 0];
+  const near = (deg: number, guess: number) => deg + 360 * Math.round((guess - deg) / 360);
+  for (const j of ['handN', 'handF', 'footN', 'footF'] as const) {
+    const t = to[j];
+    if (!t) continue;
+    const at = typeof t === 'function' ? t(s) : t;
+    const arm = j.startsWith('hand');
+    const i = j.endsWith('N') ? 0 : 2;
+    const m = view === 'front' && i === 2 ? -1 : 1;
+    const from = arm ? (i ? s.shoulderF : s.shoulderN) : i ? s.hipF : s.hipN;
+    const fs = p.fs ?? NO_FS;
+    const [b1, b2] = arm ? [L.ua, L.fa] : [L.th * fs[1 + i], L.sh * fs[2 + i]];
+    const limb = arm ? a : l;
+    const v: Pt = [(at[0] - from[0]) * m, at[1] - from[1]];
+    const d = Math.min(b1 + b2 - 0.01, Math.max(Math.abs(b1 - b2) + 0.01, Math.hypot(v[0], v[1])));
+    const aim = Math.atan2(v[0], v[1]) / (Math.PI / 180);
+    const bend = Math.acos((b1 * b1 + d * d - b2 * b2) / (2 * b1 * d)) / (Math.PI / 180);
+    const [u1, u2] = [near(aim + bend, limb[i]), near(aim - bend, limb[i])];
+    const upper = Math.abs(u1 - limb[i]) <= Math.abs(u2 - limb[i]) ? u1 : u2;
+    const mid = dir(upper);
+    const end: Pt = [Math.sin(rad(aim)) * d - mid[0] * b1, Math.cos(rad(aim)) * d - mid[1] * b1];
+    limb[i] = upper;
+    limb[i + 1] = near(Math.atan2(end[0], end[1]) / (Math.PI / 180), limb[i + 1]);
+    if (!arm && !p.toe) toe[i / 2] = -limb[i + 1];
+  }
+  return { ...p, a, l, toe };
+}
+
 // ---------- clips ----------
 export interface Clip {
   view: View;
@@ -103,10 +165,13 @@ export interface Clip {
   period?: number;
   /** Which limbs get the accent colour. */
   accent?: 'arms' | 'legs' | 'body';
+  /** Seen from above: the figure lies on a mat, so there is no floor line. */
+  mat?: boolean;
   /** Floor y override for clips on a raised surface drawn by props (unused when pinned). */
 }
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+const lerpAll = <T extends number[]>(a: T, b: T, k: number) => a.map((v, i) => lerp(v, b[i], k)) as T;
 const ease = (k: number) => (1 - Math.cos(k * Math.PI)) / 2;
 
 function lerpPose(a: Pose, b: Pose, k: number): Pose {
@@ -120,6 +185,12 @@ function lerpPose(a: Pose, b: Pose, k: number): Pose {
     l: a.l.map((v, i) => lerp(v, b.l[i], e)) as Pose['l'],
     lift: lerp(a.lift ?? 0, b.lift ?? 0, e),
     pin,
+    ...((a.toe || b.toe) && { toe: lerpAll<[number, number]>(a.toe ?? [0, 0], b.toe ?? [0, 0], e) }),
+    ...(a.hand && b.hand && { hand: lerpAll(a.hand, b.hand, e) }),
+    ...((a.fs || b.fs) && { fs: lerpAll(a.fs ?? NO_FS, b.fs ?? NO_FS, e) }),
+    ...((a.hold !== undefined || b.hold !== undefined) && { hold: lerp(a.hold ?? 0.5, b.hold ?? 0.5, e) }),
+    shrug: lerp(a.shrug ?? 0, b.shrug ?? 0, e),
+    sw: lerp(a.sw ?? 1, b.sw ?? 1, e),
   };
 }
 

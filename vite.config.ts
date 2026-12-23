@@ -72,6 +72,20 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        // Content that keeps growing gets files of its own: the service worker refuses files over 2 MiB,
+        // so one big app file would stop the build (and offline use). They are still precached.
+        codeSplitting: {
+          groups: [
+            { name: 'animations', test: /src\/animation\/rig\/\w+\.ts$/ },
+            { name: 'exercises', test: /src\/data\/seed\/exercises\// },
+          ],
+        },
+      },
+    },
+  },
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],

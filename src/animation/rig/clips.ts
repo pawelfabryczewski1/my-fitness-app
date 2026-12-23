@@ -1,3 +1,4 @@
+import { MOVE_CLIPS } from './moveClips';
 import { BAR_Y, FLOOR, type Clip, type Pose } from './rig';
 
 /** Every clip below is original work for this app (licence: original). */
@@ -85,7 +86,7 @@ export const CLIPS: Record<string, Clip> = {
   clamshell: front([P({ t: 90, a: [90, 90, 80, 80], l: [-70, -110, 70, 110] }), P({ t: 90, a: [90, 90, 80, 80], l: [-70, -110, 115, 65] })], { accent: 'legs' }),
   lateralWalk: front([P({ t: 0, a: [10, 60, 10, 60], l: [20, 10, 8, 8] }), P({ t: 0, a: [10, 60, 10, 60], l: [10, 5, 22, 12] })], { accent: 'legs', period: 1.4 }),
   cableKickback: side([P({ t: 15, a: [40, 50, 35, 45], l: [3, 2, 0, 0] }), P({ t: 25, a: [40, 50, 35, 45], l: [3, 2, -45, -45] })], { accent: 'legs' }),
-  legCurl: side([lyingFront({ x: 46, pin: { joint: 'pelvis', at: [46, 70] } }), lyingFront({ x: 46, l: [-90, 170, -90, 170], pin: { joint: 'pelvis', at: [46, 70] } })], { accent: 'legs' }),
+  legCurl: side([lyingFront({ x: 46, pin: { joint: 'pelvis', at: [46, 70] } }), lyingFront({ x: 46, l: [-90, -190, -90, -190], pin: { joint: 'pelvis', at: [46, 70] } })], { accent: 'legs' }),
   nordic: side([P({ t: 0, a: [10, 60, 10, 60], l: [0, -90, 0, -90] }), P({ t: 70, h: -10, a: [80, 90, 75, 85], l: [70, -90, 70, -90] })], { accent: 'legs', period: 3 }),
   bridgeWalkout: side([lyingBack({ t: -110, a: [70, 70, 70, 70], l: [110, 10, 108, 8], pin: { joint: 'neck', at: [26, 86] } }), lyingBack({ t: -100, a: [80, 80, 80, 80], l: [100, 60, 98, 58], pin: { joint: 'neck', at: [26, 86] } })], { accent: 'legs' }),
 
@@ -281,4 +282,6 @@ export const CLIPS: Record<string, Clip> = {
   kneelBlock: front([P({ a: [30, 110, 30, 110], l: [6, 178, 6, 178] }), P({ x: 46, a: [60, 55, 60, 55], l: [74, 74, 52, 178] }), P({ a: [30, 110, 30, 110], l: [6, 178, 6, 178] }), P({ x: 54, a: [60, 55, 60, 55], l: [52, 178, 74, 74] })], { accent: 'legs', loop: 'cycle', period: 3 }),
   kBlock: front([P({ a: [40, 80, 40, 80], l: [42, -10, 42, -10] }), P({ x: 48, a: [55, 50, 55, 50], l: [10, 98, 86, -4] }), P({ a: [40, 80, 40, 80], l: [42, -10, 42, -10] }), P({ x: 52, a: [55, 50, 55, 50], l: [86, -4, 10, 98] })], { accent: 'legs', loop: 'cycle', period: 2.6 }),
   hurdleSitSwitch: front([P({ t: -22, a: [40, 60, 70, 75], l: [98, -80, 88, 88], pin: { joint: 'pelvis', at: [50, FLOOR - 3] } }), P({ t: 0, a: [30, 10, 30, 10], l: [140, 10, 140, 10], pin: { joint: 'pelvis', at: [50, FLOOR - 3] } }), P({ t: 22, a: [70, 75, 40, 60], l: [88, 88, 98, -80], pin: { joint: 'pelvis', at: [50, FLOOR - 3] } })], { accent: 'legs', period: 3.4 }),
+
+  ...MOVE_CLIPS,
 };
