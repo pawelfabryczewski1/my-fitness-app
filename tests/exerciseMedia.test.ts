@@ -1,6 +1,8 @@
 import 'fake-indexeddb/auto';
 import { existsSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { MEDIA_ADDRESS } from '../src/data/mediaAddress';
+import { crossOriginFor } from '../src/data/mediaBase';
 import { db } from '../src/data/db';
 import { ensureSeeded } from '../src/data/seed/seedDb';
 import { EXERCISE_SEEDS } from '../src/data/seed/exercises';
@@ -117,7 +119,7 @@ describe('shipped media', () => {
     for (const [id, m] of entries) {
       expect(ids.has(id), id).toBe(true);
       for (const f of [m.video?.file, m.illustration?.file].filter(Boolean) as string[]) {
-        expect(existsSync(new URL(`../public/exercise-media/${f}`, import.meta.url)), f).toBe(true);
+        if (!MEDIA_ADDRESS) expect(existsSync(new URL(`../public/exercise-media/${f}`, import.meta.url)), f).toBe(true);
       }
       if (m.video) {
         expect(m.video.ms, `${id} looks cut off`).toBeGreaterThanOrEqual(3_000);
@@ -177,5 +179,18 @@ describe('media on this device', () => {
     delete file.exerciseMedia;
     await restoreBackup(file);
     expect(await db.exerciseMedia.count()).toBe(0);
+  });
+});
+
+describe('media store', () => {
+  it('asks for a file in the store in a way that lets the phone keep it, and leaves other files alone', () => {
+    const store = 'https://media.example/';
+    expect(crossOriginFor('https://media.example/a/a-demo.mp4', store)).toBe('anonymous');
+    expect(crossOriginFor('blob:https://app.example/1', store)).toBeUndefined();
+    expect(crossOriginFor('/app/exercise-media/a.webp', store)).toBeUndefined();
+    expect(crossOriginFor('/app/exercise-media/a.webp', '')).toBeUndefined();
+  });
+  it('has a complete address, or none', () => {
+    expect(MEDIA_ADDRESS).toMatch(/^(https:\/\/.+\/)?$/);
   });
 });

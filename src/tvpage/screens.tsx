@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { RigFigure } from '../animation/rig/RigFigure';
+import { BUILTIN_MEDIA_BASE } from '../data/mediaBase';
 import { leftMs, planNow, spentMs, type TvExercise, type TvScene } from '../domain/tv/protocol';
 import { tvScreenEn as w } from '../i18n/tvScreen.en';
 import { overNetwork } from '../tv/link/transport';
@@ -8,9 +9,12 @@ const clock = (ms: number) => {
   const s = Math.ceil(ms / 1000);
   return s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : String(s);
 };
-/** Only files of this site: a message can't make the TV load anything else. */
+/** Only files of this site and of its media store: a message can't make the TV load anything else. */
 const own = (url: string | undefined) => {
-  try { return url && new URL(url, location.href).origin === location.origin ? url : undefined; } catch { return undefined; }
+  try {
+    const at = url && new URL(url, location.href);
+    return at && [location.origin, new URL(BUILTIN_MEDIA_BASE, location.href).origin].includes(at.origin) ? url : undefined;
+  } catch { return undefined; }
 };
 
 // ---------- before a workout ----------

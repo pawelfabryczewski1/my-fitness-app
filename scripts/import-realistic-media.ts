@@ -11,7 +11,8 @@
  * public/exercise-media/realistic/ and recorded in src/data/seed/realisticMedia.ts. A file that would
  * replace a realistic one is only listed until --replace says so; files that were imported before are
  * skipped, so the same folder can be used for every batch. --check stops after the list.
- * Illustrated files are never touched. Needs ffmpeg and ffprobe on the PATH.
+ * Illustrated files are never touched. With a media store (src/data/mediaAddress.ts, D157) the files go there
+ * instead of into public/; replaced and removed ones stay in the store, for phones with an older version. Needs ffmpeg and ffprobe on the PATH.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -20,10 +21,13 @@ import { join, relative } from 'node:path';
 import { EXERCISE_SEEDS } from '../src/data/seed/exercises';
 import { REALISTIC_EXERCISE_MEDIA } from '../src/data/seed/realisticMedia';
 import { fingerprint, planImport, shippedFingerprint, type FileKind, type RealisticMediaEntry } from '../src/domain/media/exerciseMedia';
+import { addSilence, listStore, mediaDir as base, saveIndex, storeAddress, storeReady, uploadFiles } from './media-store';
 import { writeXlsx } from '../src/domain/table/xlsx';
 
 /** GitHub Pages: a published site may be no larger than 1 GB. */
 const SITE_LIMIT_MB = 1000;
+/** Cloudflare R2: free up to 10 GB over all buckets, and the originals are in there too. */
+const STORE_LIMIT_MB = 5000;
 
 const args = process.argv.slice(2);
 const option = (name: string) => args.find((a) => a === `--${name}` || a.startsWith(`--${name}=`));
@@ -35,7 +39,6 @@ if (unknown.length || (!folder && !values('remove').length && !values('list').le
 }
 
 const root = new URL('..', import.meta.url).pathname;
-const base = join(root, 'public/exercise-media');
 const manifestPath = join(root, 'src/data/seed/realisticMedia.ts');
 const manifest: Record<string, RealisticMediaEntry> = structuredClone(REALISTIC_EXERCISE_MEDIA);
 const slugOf = (id: string) => id.replace(/^ex_/, '');
@@ -62,7 +65,7 @@ const ffmpeg = (a: string[]) => execFileSync('ffmpeg', ['-nostdin', '-v', 'error
 /** Longest edge at most n pixels, own shape, never enlarged. */
 const fit = (n: number, even = false) => `scale='min(${n},iw)':'min(${n},ih)':force_original_aspect_ratio=decrease${even ? ':force_divisible_by=2' : ''}:flags=lanczos`;
 
-function convert(src: string, id: string, kind: FileKind, hash: string) {
+async function convert(src: string, id: string, kind: FileKind, hash: string) {
   const slug = slugOf(id);
   const dir = `realistic/${slug}`;
   const tmp = mkdtempSync(join(tmpdir(), 'realistic-'));
@@ -83,11 +86,13 @@ function convert(src: string, id: string, kind: FileKind, hash: string) {
       // The bit rate has a ceiling, so 5 s stay under about 0.6 MB and all exercises fit on the site (D144).
       ffmpeg(['-i', src, '-map', '0:v:0', '-an', '-vf', fit(1080, true), '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '26', '-maxrate', '900k', '-bufsize', '900k', '-preset', 'slow', '-movflags', '+faststart', video]);
       const p = probe(video);
+      if (storeAddress) addSilence(video);
       entry = { video: { file: `${dir}/${slug}.${hash}.mp4`, w: p.w, h: p.h, ms: p.ms } };
       out.push([video, entry.video!.file]);
     }
     mkdirSync(join(base, dir), { recursive: true });
     for (const [from, to] of out) { writeFileSync(join(base, `${to}.tmp`), readFileSync(from)); renameSync(join(base, `${to}.tmp`), join(base, to)); }
+    if (storeAddress) await uploadFiles(base, out.map(([, to]) => to));
     // Only once the new file is in place.
     removeKind(id, kind);
     manifest[id] = { ...manifest[id], ...entry };
@@ -104,24 +109,25 @@ function walk(dir: string): string[] {
   });
 }
 const mb = (bytes: number) => Math.round(bytes / 1e5) / 10;
-const sizeOf = (files: string[]) => files.reduce((n, f) => n + statSync(f).size, 0);
 
-function sizes() {
+async function sizes() {
+  const stored = storeAddress ? await listStore() : undefined;
+  const sizeOf = (files: string[]) => files.reduce((n, f) => n + (stored ? stored[f] ?? 0 : statSync(join(base, f)).size), 0);
   const all = Object.values(manifest);
-  const at = (f: string) => join(base, f);
-  const pics = all.flatMap((m) => (m.illustration ? [at(m.illustration.file), at(m.illustration.thumb)] : []));
-  const vids = all.flatMap((m) => (m.video ? [at(m.video.file)] : []));
+  const pics = all.flatMap((m) => (m.illustration ? [m.illustration.file, m.illustration.thumb] : []));
+  const vids = all.flatMap((m) => (m.video ? [m.video.file] : []));
   const nPics = pics.length / 2;
   const total = EXERCISE_SEEDS.length;
-  const site = sizeOf(walk(join(root, 'public')));
+  const site = stored ? sizeOf(Object.keys(stored)) : walk(join(root, 'public')).reduce((n, f) => n + statSync(f).size, 0);
   const now = sizeOf(pics) + sizeOf(vids);
   // Until there are real videos to measure, count each at the ceiling for 5 s.
   const perVideo = vids.length ? sizeOf(vids) / vids.length : 600_000;
   const perPicture = nPics ? sizeOf(pics) / nPics : 80_000;
   const all_ = site - now + total * (perPicture + perVideo);
   console.log(`\nRealistic: ${nPics} of ${total} exercises with a picture (${mb(sizeOf(pics))} MB), ${vids.length} with a video (${mb(sizeOf(vids))} MB).`);
-  console.log(`App files now ${mb(site)} MB. Estimate with every picture and video: ${mb(all_)} MB of ${SITE_LIMIT_MB} MB allowed.`);
-  if (site > SITE_LIMIT_MB * 0.8e6 || all_ > SITE_LIMIT_MB * 1e6) console.log('! Close to or over the hosting limit: lower the video quality or host the videos elsewhere before adding more.');
+  const limit = stored ? STORE_LIMIT_MB : SITE_LIMIT_MB;
+  console.log(`${stored ? 'Files in the media store' : 'App files'} now ${mb(site)} MB. Estimate with every picture and video: ${mb(all_)} MB of ${limit} MB ${stored ? 'free' : 'allowed'}.`);
+  if (site > limit * 0.8e6 || all_ > limit * 1e6) console.log('! Close to or over the limit: lower the video quality before adding more.');
 }
 
 async function importFolder(dir: string) {
@@ -139,7 +145,7 @@ async function importFolder(dir: string) {
     const id = plan.match.exerciseId;
     const hash = await fingerprint(readFileSync(paths[i]));
     const old = manifest[id]?.[plan.kind]?.file;
-    if (old && shippedFingerprint(old) === hash && existsSync(join(base, old))) { groups.unchanged.push(name); continue; }
+    if (old && shippedFingerprint(old) === hash && (storeAddress || existsSync(join(base, old)))) { groups.unchanged.push(name); continue; }
     const ok = !old || replaceAll || replaceIds.has(slugOf(id));
     groups[old ? 'replaces' : 'new'].push(`${name}${old ? (ok ? '  (will be replaced)' : `  (kept as it is; add --replace=${slugOf(id)} to replace it)`) : ''}`);
     if (ok) jobs.push({ src: paths[i], name, id, kind: plan.kind, hash });
@@ -150,20 +156,22 @@ async function importFolder(dir: string) {
   };
   for (const k of Object.keys(groups) as (keyof typeof groups)[]) if (groups[k].length) console.log(`${titles[k]}: ${groups[k].length}\n${groups[k].map((x) => `  ${x}`).join('\n')}`);
   if (option('check')) { console.log('\nChecked only, nothing imported.'); return; }
+  await storeReady();
   let done = 0;
   const failed: string[] = [];
   for (const j of jobs) {
     try {
-      const e = convert(j.src, j.id, j.kind, j.hash);
+      const e = await convert(j.src, j.id, j.kind, j.hash);
       done++;
       if (e.video && e.video.ms > 10_000) console.log(`! ${j.name}: ${Math.round(e.video.ms / 1000)} s long (about 5 s is recommended)`);
       // Kept up to date after each file, so a run that is stopped can simply be started again.
       save();
-    } catch { failed.push(`${j.name}: could not be read or converted`); }
+    } catch (e) { failed.push(`${j.name}: could not be read, converted or uploaded (${(e as Error).message.split('\n')[0]})`); }
   }
   console.log(`\nImported ${done}, failed ${failed.length}${failed.length ? `\n${failed.map((f) => `  ${f}`).join('\n')}` : ''}`);
   if (failed.length) process.exitCode = 1;
-  sizes();
+  if (storeAddress) await saveIndex();
+  await sizes();
 }
 
 for (const f of values('remove')) {
@@ -172,7 +180,7 @@ for (const f of values('remove')) {
   if (!id || !kind || !manifest[id][kind]) { console.log(`? ${f}: no realistic file to remove`); process.exitCode = 1; continue; }
   removeKind(id, kind);
   save();
-  if (!readdirSync(join(base, 'realistic', slugOf(id))).length) rmSync(join(base, 'realistic', slugOf(id)), { recursive: true });
+  if (!storeAddress && !readdirSync(join(base, 'realistic', slugOf(id))).length) rmSync(join(base, 'realistic', slugOf(id)), { recursive: true });
   console.log(`Removed ${f}`);
 }
 if (folder) await importFolder(folder);

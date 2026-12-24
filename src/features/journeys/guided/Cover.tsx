@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../../data/db';
 import { BUILTIN_EXERCISE_MEDIA } from '../../../data/seed/exerciseMedia';
+import { BUILTIN_MEDIA_BASE, crossOriginFor } from '../../../data/mediaBase';
 import { JOURNEY_PHOTOS } from '../../../domain/discovery/photoCovers';
 import type { JourneyDefinition } from '../../../domain/journey/engine/types';
 import { sourceKey } from '../../../domain/media/exerciseMedia';
@@ -69,7 +70,7 @@ function Picture({ def, className = '' }: { def: Covered; className?: string }) 
     return () => URL.revokeObjectURL(url);
   }, [asset]);
   const file = exerciseId && BUILTIN_EXERCISE_MEDIA[exerciseId]?.illustration?.file;
-  const src = assetId ? upload : file ? `${import.meta.env.BASE_URL}exercise-media/${file}` : undefined;
+  const src = assetId ? upload : file ? BUILTIN_MEDIA_BASE + file : undefined;
   if (!src || failed === src) return null;
-  return <img src={src} alt="" loading="lazy" onError={() => setFailed(src)} className={`w-full bg-white object-contain ${className}`} />;
+  return <img crossOrigin={crossOriginFor(src)} src={src} alt="" loading="lazy" onError={() => setFailed(src)} className={`w-full bg-white object-contain ${className}`} />;
 }

@@ -31,3 +31,12 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(target);
   })());
 });
+
+/* Exercise media moved to the media store (DECISIONS.md, D157): once its caches are in use, the ones from before only take up room. */
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    if (!names.some((n) => n.startsWith('store-'))) return;
+    await Promise.all(['exercise-media', 'realistic-media', 'realistic-thumbs'].map((n) => caches.delete(n)));
+  })());
+});

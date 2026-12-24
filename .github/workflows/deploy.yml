@@ -43,6 +43,8 @@ jobs:
       - run: npm test
         env:
           LEVELAPP_TEST_PG: postgres://postgres:postgres@localhost:5432/postgres
+      # Exercise pictures and videos in the media store (D157): never publish a version that lists a missing file.
+      - run: npm run media:check
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/

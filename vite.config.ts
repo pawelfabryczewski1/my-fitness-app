@@ -4,10 +4,20 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
+import { MEDIA_ADDRESS } from './src/data/mediaAddress.ts';
 import { SPLASH_CSS, SPLASH_MARKUP, bootScript } from './src/app/launch/splashHtml.ts';
 
 // BASE_PATH lets the same build run at / (Cloudflare, local) or /my-fitness-app/ (GitHub Pages).
 const base = process.env.BASE_PATH ?? '/';
+
+// Exercise media: the rules for offline use go by the full address when the files are in the media store (D157).
+// A rule written as an expression only sees another address when it matches from its very start.
+const store = process.env.VITE_MEDIA_ADDRESS ?? MEDIA_ADDRESS;
+const media = (path: string) => new RegExp(store ? `^${store.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${path}` : `\\/exercise-media\\/${path}`);
+// From the store only answers the app can read: any other kind can't play a video offline and takes far more room.
+// Its caches have their own names; public/push-sw.js removes the ones from before the move.
+const readable = { statuses: store ? [200] : [0, 200] };
+const cache = (name: string) => (store ? `store-${name}` : name);
 
 export default defineConfig({
   base,
@@ -60,19 +70,19 @@ export default defineConfig({
         }, {
           // The realistic set has its own room, so it never pushes out illustrated files kept for offline use.
           // First the small pictures of the lists (many, about 10 KB each), then the full files.
-          urlPattern: /\/exercise-media\/realistic\/.*-thumb\.[0-9a-f]+\.webp$/,
+          urlPattern: media('realistic\\/.*-thumb\\.[0-9a-f]+\\.webp(?:#.*)?$'),
           handler: 'CacheFirst',
-          options: { cacheName: 'realistic-thumbs', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 1200, maxAgeSeconds: 60 * 60 * 24 * 180 } },
+          options: { cacheName: cache('realistic-thumbs'), cacheableResponse: readable, expiration: { maxEntries: 1200, maxAgeSeconds: 60 * 60 * 24 * 180 } },
         }, {
-          urlPattern: /\/exercise-media\/realistic\/.*\.(?:mp4|webp)$/,
+          urlPattern: media('realistic\\/.*\\.(?:mp4|webp)(?:#.*)?$'),
           handler: 'CacheFirst',
-          options: { cacheName: 'realistic-media', rangeRequests: true, cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 180 } },
+          options: { cacheName: cache('realistic-media'), rangeRequests: true, cacheableResponse: readable, expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 180 } },
         }, {
           // Exercise illustrations and demo videos: loaded when first shown (or prefetched for the next
           // exercise in a workout), then served from the cache, offline too. Range requests for iPhone video.
-          urlPattern: /\/exercise-media\/.*\.(?:mp4|webm|webp|jpg|png)$/,
+          urlPattern: media('.*\\.(?:mp4|webm|webp|jpg|png)(?:#.*)?$'),
           handler: 'CacheFirst',
-          options: { cacheName: 'exercise-media', rangeRequests: true, cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 180 } },
+          options: { cacheName: cache('exercise-media'), rangeRequests: true, cacheableResponse: readable, expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 180 } },
         }, {
           // YouTube thumbnails for explainer videos: cached once seen, so they also show offline.
           urlPattern: /^https:\/\/i\.ytimg\.com\/vi\//,

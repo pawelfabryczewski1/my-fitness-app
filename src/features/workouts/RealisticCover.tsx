@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { useAllVisuals } from '../../data/exerciseMedia';
 import { useExerciseMap } from '../../data/hooks';
+import { crossOriginFor } from '../../data/mediaBase';
 import { cropRatio, cropSide, findPositions, MIN_SIDE, moveCrop, shapeCrop, SHAPES, sizeCrop, type Crop } from '../../domain/discovery/photoCovers';
 import { realisticOnly, type VisualRef } from '../../domain/media/exerciseMedia';
 import { EMPTY_FILTERS, searchExercises } from '../../domain/search/search';
@@ -57,7 +58,7 @@ export function RealisticCoverSheet({ name, detail, current, onChoose, onClose }
 
 function Thumb({ picture }: { picture: VisualRef }) {
   const url = useSourceUrl(picture.thumb ?? picture.src);
-  return <span className="block aspect-video w-full bg-[#dbdae0]">{url && <img src={url} alt="" loading="lazy" decoding="async" className="size-full object-contain" />}</span>;
+  return <span className="block aspect-video w-full bg-[#dbdae0]">{url && <img crossOrigin={crossOriginFor(url)} src={url} alt="" loading="lazy" decoding="async" className="size-full object-contain" />}</span>;
 }
 
 /** The person to start with: the last position, which is usually the one that shows the exercise. */
@@ -112,7 +113,7 @@ function PositionSheet({ exercise, picture, start, name, detail, onSave, onClose
         className="relative flex h-44 cursor-grab sm:h-64 touch-none items-center justify-center overflow-hidden rounded-2xl bg-[#dbdae0] select-none active:cursor-grabbing" style={{ containerType: 'size' }}>
         {url && (
           <div className="relative shrink-0" style={{ width: `min(88cqw, calc(88cqh * ${shape}))`, aspectRatio: String(shape) }}>
-            <img ref={image} src={url} alt="" draggable={false}
+            <img ref={image} crossOrigin={crossOriginFor(url)} src={url} alt="" draggable={false}
               onLoad={(e) => { const i = e.currentTarget; setRatio(i.naturalWidth / i.naturalHeight); setCrop((c) => c ?? firstCrop(i)); }}
               className="absolute max-w-none" style={crop ? { width: `${100 / crop.w}%`, height: `${100 / crop.h}%`, left: `${(-100 * crop.x) / crop.w}%`, top: `${(-100 * crop.y) / crop.h}%` } : { opacity: 0 }} />
             <span aria-hidden className="absolute inset-0 rounded-lg outline-2 outline-white [box-shadow:0_0_0_100vmax_rgb(0_0_0/.6)]" />

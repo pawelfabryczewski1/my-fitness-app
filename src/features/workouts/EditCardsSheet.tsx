@@ -9,6 +9,7 @@ import { useToast } from '../../state/toastStore';
 import { Sheet } from '../../ui/Sheet';
 import { newMediaAsset } from '../../domain/exercise/custom';
 import { processIllustration } from '../media/processMediaFile';
+import { crossOriginFor } from '../../data/mediaBase';
 import { CollectionPicture, illustrationOf, nameOf } from './PictureCard';
 import { RealisticCoverSheet } from './RealisticCover';
 import { coverChoices, coverFallback } from './covers';
@@ -102,7 +103,7 @@ function PictureSheet({ item: { c, workouts }, s, set, onClose }: { item: Item; 
         {coverChoices(workouts).slice(0, 12).map((id) => (
           <li key={id}>
             <button onClick={() => choose({ exerciseId: id })} aria-pressed={!own?.crop && own?.exerciseId === id} className={`w-full overflow-hidden rounded-xl border-2 text-left ${!own?.crop && own?.exerciseId === id ? 'border-accent' : 'border-line'}`}>
-              <img src={illustrationOf(id)} alt="" loading="lazy" className="aspect-video w-full bg-white object-contain" />
+              <img crossOrigin={crossOriginFor(illustrationOf(id))} src={illustrationOf(id)} alt="" loading="lazy" className="aspect-video w-full bg-white object-contain" />
               <span className="line-clamp-1 px-2 py-1.5 text-sm font-medium">{exMap?.get(id)?.name}</span>
             </button>
           </li>
