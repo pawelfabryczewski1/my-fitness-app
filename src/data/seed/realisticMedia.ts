@@ -253,6 +253,9 @@ export const REALISTIC_EXERCISE_MEDIA: Record<string, RealisticMediaEntry> = {
   "ex_dumbbell-goblet-squat": {"illustration":{"file":"realistic/dumbbell-goblet-squat/dumbbell-goblet-squat.05cd7f9f52b0.webp","thumb":"realistic/dumbbell-goblet-squat/dumbbell-goblet-squat-thumb.05cd7f9f52b0.webp","w":1536,"h":1024}},
   "ex_dumbbell-jefferson-curl": {"illustration":{"file":"realistic/dumbbell-jefferson-curl/dumbbell-jefferson-curl.a2798e165260.webp","thumb":"realistic/dumbbell-jefferson-curl/dumbbell-jefferson-curl-thumb.a2798e165260.webp","w":1536,"h":1024}},
   "ex_dumbbell-kickback": {"illustration":{"file":"realistic/dumbbell-kickback/dumbbell-kickback.20db8dfdbbf2.webp","thumb":"realistic/dumbbell-kickback/dumbbell-kickback-thumb.20db8dfdbbf2.webp","w":1536,"h":1024}},
+  "ex_dumbbell-lunge": {"illustration":{"file":"realistic/dumbbell-lunge/dumbbell-lunge.136936e596e9.webp","thumb":"realistic/dumbbell-lunge/dumbbell-lunge-thumb.136936e596e9.webp","w":1536,"h":1024}},
+  "ex_dumbbell-man-maker": {"illustration":{"file":"realistic/dumbbell-man-maker/dumbbell-man-maker.287dac92225f.webp","thumb":"realistic/dumbbell-man-maker/dumbbell-man-maker-thumb.287dac92225f.webp","w":1536,"h":1024}},
+  "ex_dumbbell-overhead-squat": {"illustration":{"file":"realistic/dumbbell-overhead-squat/dumbbell-overhead-squat.9d926d871acc.webp","thumb":"realistic/dumbbell-overhead-squat/dumbbell-overhead-squat-thumb.9d926d871acc.webp","w":1536,"h":1024}},
   "ex_dumbbell-shoulder-press": {"illustration":{"file":"realistic/dumbbell-shoulder-press/dumbbell-shoulder-press.eea179a0b54e.webp","thumb":"realistic/dumbbell-shoulder-press/dumbbell-shoulder-press-thumb.eea179a0b54e.webp","w":1536,"h":1024}},
   "ex_single-arm-dumbbell-row": {"illustration":{"file":"realistic/single-arm-dumbbell-row/single-arm-dumbbell-row.ffebd75b57c2.webp","thumb":"realistic/single-arm-dumbbell-row/single-arm-dumbbell-row-thumb.ffebd75b57c2.webp","w":1448,"h":1086}},
 };
