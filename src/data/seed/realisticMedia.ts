@@ -157,6 +157,8 @@ export const REALISTIC_EXERCISE_MEDIA: Record<string, RealisticMediaEntry> = {
   "ex_burpee": {"illustration":{"file":"realistic/burpee/burpee.c770d9b9d0d0.webp","thumb":"realistic/burpee/burpee-thumb.c770d9b9d0d0.webp","w":1536,"h":1024}},
   "ex_butt-kicks": {"illustration":{"file":"realistic/butt-kicks/butt-kicks.e1e177d5292d.webp","thumb":"realistic/butt-kicks/butt-kicks-thumb.e1e177d5292d.webp","w":1536,"h":1024}},
   "ex_butterfly-pry": {"illustration":{"file":"realistic/butterfly-pry/butterfly-pry.a69047415259.webp","thumb":"realistic/butterfly-pry/butterfly-pry-thumb.a69047415259.webp","w":1536,"h":1024}},
+  "ex_butterfly-sit-up": {"illustration":{"file":"realistic/butterfly-sit-up/butterfly-sit-up.e7662190fae9.webp","thumb":"realistic/butterfly-sit-up/butterfly-sit-up-thumb.e7662190fae9.webp","w":1536,"h":1024}},
+  "ex_butterfly-stretch": {"illustration":{"file":"realistic/butterfly-stretch/butterfly-stretch.bfd32a24ecdb.webp","thumb":"realistic/butterfly-stretch/butterfly-stretch-thumb.bfd32a24ecdb.webp","w":1536,"h":1024}},
   "ex_dumbbell-shoulder-press": {"illustration":{"file":"realistic/dumbbell-shoulder-press/dumbbell-shoulder-press.eea179a0b54e.webp","thumb":"realistic/dumbbell-shoulder-press/dumbbell-shoulder-press-thumb.eea179a0b54e.webp","w":1536,"h":1024}},
   "ex_single-arm-dumbbell-row": {"illustration":{"file":"realistic/single-arm-dumbbell-row/single-arm-dumbbell-row.ffebd75b57c2.webp","thumb":"realistic/single-arm-dumbbell-row/single-arm-dumbbell-row-thumb.ffebd75b57c2.webp","w":1448,"h":1086}},
 };
