@@ -240,7 +240,8 @@ export const sessionsRepo = {
     const journeyId = (await db.sessions.get(s.id))?.journeyId;
     if (journeyId) await guidedRepo.advance(journeyId);
   },
-  async update(id: string, patch: Partial<Pick<WorkoutSession, 'rpe' | 'notes'>>) {
+  /** Your own words about a workout, or a correction of what was done. */
+  async update(id: string, patch: Partial<Pick<WorkoutSession, 'rpe' | 'notes' | 'sets' | 'counts'>>) {
     await db.sessions.update(id, { ...patch, updatedAt: Date.now() });
   },
   async remove(id: string) {

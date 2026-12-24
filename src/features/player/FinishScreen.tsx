@@ -15,6 +15,8 @@ interface Props {
   exerciseName: (id: string) => string;
   /** The journey it was started from. */
   journey?: { name: string; before: number; progress: string; milestones: string[]; /** This workout was the last one: the end of the journey. */ finale?: ReactNode };
+  /** What it adds to challenges and quests. */
+  quests?: ReactNode;
   saved: boolean;
   onSave: (rpe: number | undefined, notes: string) => Promise<void>;
   onDiscard: () => void;
@@ -26,7 +28,7 @@ interface Props {
 
 const clockText = (ms: number) => (formatClock(ms).includes(':') ? formatClock(ms) : `0:${formatClock(ms).padStart(2, '0')}`);
 
-export function FinishScreen({ complete, activeMs, exercises, sets, rounds, records, exerciseName, journey, saved, onSave, onDiscard, onRepeat, onHome, origin }: Props) {
+export function FinishScreen({ complete, activeMs, exercises, sets, rounds, records, exerciseName, journey, quests, saved, onSave, onDiscard, onRepeat, onHome, origin }: Props) {
   const [rpe, setRpe] = useState<number | undefined>();
   const [notes, setNotes] = useState('');
   const [busy, setBusy] = useState(false);
@@ -75,6 +77,7 @@ export function FinishScreen({ complete, activeMs, exercises, sets, rounds, reco
               <p className="text-[15px] text-muted">{complete ? t.finish.journeyChange(journey.before, journey.progress) : t.finish.journeyHalf}</p>
             </section>
           )}
+          {quests}
           {records.length > 0 && (
             <section className="mt-4 rounded-2xl bg-surface p-4">
               <h2 className="font-bold text-done"><span aria-hidden>🏆 </span>{t.finish.records(records.length)}</h2>

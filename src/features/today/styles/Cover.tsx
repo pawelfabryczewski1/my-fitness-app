@@ -53,6 +53,14 @@ export function Cover({ v, onDrop }: StyleProps) {
           <Person pose={v.journeyPose} className="absolute right-3 bottom-3 h-[68%] w-[92%] object-contain object-right-bottom" />
           {journey && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[5px] bg-white"><span className="block h-full bg-[#f0501a]" style={{ width: `${journey.pct * 100}%` }} /></span>}
         </Link>
+        {v.quest && (
+          <Link to={v.quest.to} className="block">
+            <span className="block text-[15px] text-muted">{v.quest.kind}</span>
+            <span className={`block ${h2}`}>{v.quest.name}</span>
+            <span aria-hidden className="mt-3 block h-[5px] bg-line"><span className="block h-full bg-[#f0501a]" style={{ width: `${v.quest.pct * 100}%` }} /></span>
+            <span className="mt-2 block text-muted">{v.quest.line}</span>
+          </Link>
+        )}
         <section className="space-y-4">
           <h2 className={h2}>{ts.short}</h2>
           {v.quick.length === 0 && <p className="text-muted">{ts.noShort}</p>}

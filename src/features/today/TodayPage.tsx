@@ -14,6 +14,7 @@ import { TodayCard } from '../calendar/TodayCard';
 import { SuggestionCard } from '../coach/SuggestionCard';
 import { Stat } from '../history/HistoryPage';
 import { ProgressBar, StateLabel } from '../journeys/parts';
+import { TodayQuest } from '../challenges/TodayQuest';
 import { WorkoutCard } from '../workouts/WorkoutCard';
 import { useEquipmentMap, WorkoutFacts } from '../workouts/WorkoutMeta';
 import { ContinueCard } from '../player/ContinueCard';
@@ -135,6 +136,7 @@ export function TodayPage() {
           <ContinueCard data={data} />
           <TodayCard data={data} from="today" />
           <SuggestionCard data={data} />
+          <TodayQuest data={data} />
           <Journeys data={data} />
         </div>
         <div className="space-y-4">

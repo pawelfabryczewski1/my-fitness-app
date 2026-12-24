@@ -4,6 +4,7 @@ import { ExerciseDetailPage } from '../features/library/ExerciseDetailPage';
 import { WorkoutsPage } from '../features/workouts/WorkoutsPage';
 import { HistoryPage } from '../features/history/HistoryPage';
 import { JourneysPage } from '../features/journeys/JourneysPage';
+import { ChallengesPage } from '../features/challenges/ChallengesPage';
 import { lazy, Suspense, useEffect, type CSSProperties } from 'react';
 import { launchHandle } from './launch/prefs';
 import { t } from '../i18n/en';
@@ -42,6 +43,8 @@ const PlayerPage = lazy(playerPage);
 const historyDetailPage = () => import('../features/history/HistoryDetailPage').then((m) => ({ default: m.HistoryDetailPage }));
 const HistoryDetailPage = lazy(historyDetailPage);
 const GuidedPreviewPage = lazy(() => import('../features/journeys/guided/GuidedPage').then((m) => ({ default: m.GuidedPreviewPage })));
+const ChallengePage = lazy(() => import('../features/challenges/ChallengePage').then((m) => ({ default: m.ChallengePage })));
+const ChallengeEditorPage = lazy(() => import('../features/challenges/ChallengeEditorPage').then((m) => ({ default: m.ChallengeEditorPage })));
 const JourneyEditorPage = lazy(() => import('../features/journeys/JourneyEditorPage').then((m) => ({ default: m.JourneyEditorPage })));
 const ExplainerEditorPage = lazy(() => import('../features/explainer/ExplainerEditorPage').then((m) => ({ default: m.ExplainerEditorPage })));
 const coachPage = () => import('../features/coach/CoachPage').then((m) => ({ default: m.CoachPage }));
@@ -129,6 +132,10 @@ function AppShell() {
           <Route path="/journeys/guided/:defId" element={<GuidedPreviewPage />} />
           <Route path="/journeys/:id" element={<JourneyDetailPage />} />
           <Route path="/journeys/:id/edit" element={<JourneyEditorPage />} />
+          <Route path="/challenges" element={<ChallengesPage />} />
+          <Route path="/challenges/new" element={<ChallengeEditorPage />} />
+          <Route path="/challenges/:id" element={<ChallengePage />} />
+          <Route path="/challenges/:id/edit" element={<ChallengeEditorPage />} />
           <Route path="/library" element={<LibraryPage />} />
           <Route path="/library/new" element={<ExerciseEditorPage />} />
           <Route path="/library/:id" element={<ExerciseDetailPage />} />

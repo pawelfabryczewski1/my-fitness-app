@@ -3,6 +3,7 @@ import type { Category, Circuit, Equipment, Exercise, ExplainerEdit, ExplainerSu
 import { fromLegacy } from '../domain/explainer/explainer';
 import type { ExerciseMediaLink } from '../domain/media/exerciseMedia';
 import type { Assessment, JourneyDefinition } from '../domain/journey/engine/types';
+import type { Activity, Quest, QuestDef } from '../domain/quests/types';
 
 export class FitnessDB extends Dexie {
   exercises!: EntityTable<Exercise, 'id'>;
@@ -20,6 +21,9 @@ export class FitnessDB extends Dexie {
   exerciseMedia!: EntityTable<ExerciseMediaLink, 'id'>;
   journeyDefs!: EntityTable<JourneyDefinition, 'id'>;
   assessments!: EntityTable<Assessment, 'id'>;
+  questDefs!: EntityTable<QuestDef, 'id'>;
+  quests!: EntityTable<Quest, 'id'>;
+  activities!: EntityTable<Activity, 'id'>;
 
   constructor(name = 'my-fitness-app') {
     super(name);
@@ -64,6 +68,13 @@ export class FitnessDB extends Dexie {
     this.version(6).stores({
       journeyDefs: 'id, updatedAt',
       assessments: 'id, journeyId, testId, at',
+    });
+    // v7 (challenges and quests): your own definitions, the ones you take part in, and activity added by hand.
+    // Three new tables; workouts, history and journeys are untouched.
+    this.version(7).stores({
+      questDefs: 'id, updatedAt',
+      quests: 'id, defId, updatedAt',
+      activities: 'id, date',
     });
   }
 }

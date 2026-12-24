@@ -1,0 +1,21 @@
+# Manual test checklist: challenges and quests
+
+- [ ] Progress → Challenges: the row of sections scrolls sideways and shows the one you are on.
+- [ ] Available → 1,000 push-ups → **Join**: each choice for earlier workouts shows how much it adds; the last day is right.
+- [ ] Do a workout with push-ups on its own, and one from a journey: both add to the challenge, the journey also moves, and nothing counts twice.
+- [ ] Do a workout with push-ups on a timer: the summary asks for the reps. The number keyboard opens and the field stays in view. **Skip** adds nothing.
+- [ ] **Correct the numbers** on the summary, and later in History: the challenge follows.
+- [ ] Do an AMRAP and tap your rounds: rounds × planned reps are added.
+- [ ] Reach a level: the medal shows after saving; it is also under Completed → Badges.
+- [ ] Delete that workout from History: the progress goes back.
+- [ ] Add, change and delete an activity by hand; **Undo** brings it back.
+- [ ] Pause, do a workout, resume: it does not count, and the last day moved.
+- [ ] Leave and delete: History is unchanged; **Undo** works.
+- [ ] New challenge and new quest: choose exercises, targets and dates. An impossible target says why.
+- [ ] Change the target of a running one: it shows your progress now and after saving.
+- [ ] Let a short challenge end: it shows what you did, with **Extend** and **Restart**.
+- [ ] Today shows one card, in all five Today styles; without a running one there is no card.
+- [ ] A workout that would count says so on its page and on the start screen.
+- [ ] Back up, restore on another phone: challenges, quests and activity by hand are there.
+- [ ] Without a connection everything above still works.
+- [ ] iPhone with VoiceOver: bars, levels and the reps question are read out in a sensible order.

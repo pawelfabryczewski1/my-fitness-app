@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './db';
+import { READY_MADE } from '../domain/quests/readyMade';
 import { definitions, joinJourneys, loadJourney } from './guidedRepo';
 
 export const useExercises = () => useLiveQuery(() => db.exercises.toArray(), [], undefined);
@@ -36,3 +37,10 @@ export const useDefinitions = () => useLiveQuery(definitions, []);
 
 /** Every scheduled workout that isn't removed. */
 export const useSchedule = () => useLiveQuery(() => db.schedule.filter((e) => !e.deletedAt).toArray(), []);
+
+/** Every challenge and quest there is, ready-made and your own (removed ones too, since you may still take part in one), the ones you take part in, and activity added by hand. */
+export const useQuestData = () =>
+  useLiveQuery(async () => {
+    const [own, quests, activities] = await Promise.all([db.questDefs.toArray(), db.quests.filter((q) => !q.deletedAt).toArray(), db.activities.filter((a) => !a.deletedAt).toArray()]);
+    return { defs: new Map([...READY_MADE, ...own].map((d) => [d.id, d])), quests, activities };
+  }, []);

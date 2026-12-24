@@ -1,7 +1,9 @@
+import { useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LogoMark } from '../brand/Logo';
 import { t } from '../i18n/en';
 import { Icon, type IconName } from '../ui/Icon';
+import { ScrollRow } from '../ui/ScrollRow';
 import { ShareButton } from '../features/tv/Mirroring';
 import { pillarOf, type Pillar } from './nav';
 
@@ -33,23 +35,29 @@ export function MainNav({ pillars }: { pillars: Pillar[] }) {
 /** Top of every main screen: the pillar's sections, and Settings on a phone. */
 export function SectionBar({ pillar }: { pillar: Pillar }) {
   const many = pillar.sections.length > 1;
-  /** Four or more need the whole width of a phone; five also need smaller letters. */
-  const tight = pillar.sections.length > 3;
-  const five = pillar.sections.length > 4;
+  /** Four need the whole width of a phone; more than that scroll sideways, starting at the one you are on. */
+  const tight = pillar.sections.length === 4;
+  const scrolls = pillar.sections.length > 4;
+  const path = useLocation().pathname;
+  const bar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = bar.current?.querySelector<HTMLElement>('.overflow-x-auto');
+    const here = row?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (row && here) row.scrollLeft = here.offsetLeft - (row.clientWidth - here.offsetWidth) / 2;
+  }, [path, pillar]);
+  const links = pillar.sections.map((s) => (
+    <NavLink key={s.to} to={s.to}
+      className={({ isActive }) => `flex min-h-12 min-w-11 shrink-0 items-center justify-center border-b-[3px] font-bold ${scrolls ? 'px-1 text-base min-[480px]:text-lg' : tight ? 'text-[14px] min-[360px]:text-base min-[480px]:text-lg' : 'text-base min-[360px]:text-lg'} ${isActive ? 'border-accent text-text' : 'border-transparent text-muted'}`}>
+      {s.label}
+    </NavLink>
+  ));
   return (
-    <div className="pt-safe flex shrink-0 items-center pr-2 pl-4 md:pr-4">
-      {many ? (
-        <nav aria-label={pillar.label} className={`flex min-w-0 flex-1 ${five ? 'justify-between min-[560px]:justify-start min-[560px]:gap-6' : tight ? 'justify-between min-[430px]:justify-start min-[430px]:gap-5' : 'gap-3 min-[360px]:gap-5'}`}>
-          {pillar.sections.map((s) => (
-            <NavLink key={s.to} to={s.to}
-              className={({ isActive }) => `flex min-h-12 min-w-11 items-center justify-center border-b-[3px] font-bold ${five ? 'min-w-0! text-[12.5px] min-[360px]:text-[14px] min-[400px]:text-[15px] min-[480px]:text-lg' : tight ? 'text-[14px] min-[360px]:text-base min-[480px]:text-lg' : 'text-base min-[360px]:text-lg'} ${isActive ? 'border-accent text-text' : 'border-transparent text-muted'}`}>
-              {s.label}
-            </NavLink>
-          ))}
-        </nav>
+    <div ref={bar} className="pt-safe flex shrink-0 items-center pr-2 pl-4 md:pr-4">
+      {scrolls ? <ScrollRow role="navigation" label={pillar.label} className="-ml-4 min-w-0 flex-1" inner="py-0! pr-4 pl-3">{links}</ScrollRow> : many ? (
+        <nav aria-label={pillar.label} className={`flex min-w-0 flex-1 ${tight ? 'justify-between min-[430px]:justify-start min-[430px]:gap-5' : 'gap-3 min-[360px]:gap-5'}`}>{links}</nav>
       ) : <h1 className="flex min-h-12 flex-1 items-center text-2xl font-bold">{pillar.sections[0].label}</h1>}
-      {/* Four sections need a small phone's whole width; Settings has it too. */}
-      <ShareButton className={many ? (five ? 'max-[479px]:hidden' : tight ? 'max-[389px]:hidden' : '') : ''} />
+      {/* A full row needs a small phone's whole width; Settings has it too. */}
+      <ShareButton className={many ? (scrolls ? 'max-[479px]:hidden' : tight ? 'max-[389px]:hidden' : '') : ''} />
       <Link to="/settings" aria-label={t.tabs.settings} className="flex size-12 shrink-0 items-center justify-center rounded-xl text-muted md:hidden"><Icon name="settings" /></Link>
     </div>
   );

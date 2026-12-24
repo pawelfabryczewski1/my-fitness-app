@@ -36,9 +36,10 @@ Hosting: GitHub Pages at https://pawelfabryczewski1.github.io/my-fitness-app/, d
 on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-path.
 
 ## Navigation
-- Four tabs: **Today** (home), **Train** (Workouts, Exercises, Muscles), **Progress** (Journeys, Calendar, History, Stats, Balance), **Coach**. Settings is the gear at the top, or in the side menu on wide screens. Structure and permissions: `src/app/nav.ts`; bars: `src/app/Navigation.tsx`.
+- Four tabs: **Today** (home), **Train** (Workouts, Exercises, Muscles), **Progress** (Journeys, Challenges, Calendar, History, Stats, Balance), **Coach**. Settings is the gear at the top, or in the side menu on wide screens. Structure and permissions: `src/app/nav.ts`; bars: `src/app/Navigation.tsx`.
 - Muscle map (Train → Muscles): groups and weights in `src/domain/muscles`, screens in `src/features/muscles` (D147). Manual test checklist: `docs/TEST-muscles.md`.
 - Training balance (Progress → Balance): areas, score, suggestions and weekly plan in `src/domain/balance`, screens in `src/features/balance` (D151). Manual test checklist: `docs/TEST-balance.md`.
+- Challenges and quests (Progress → Challenges): counting rules, exercise families and the ready-made set in `src/domain/quests`, screens in `src/features/challenges` (D156). Manual test checklist: `docs/TEST-challenges.md`.
 - Manual test checklist: `docs/TEST-navigation-today.md`.
 
 ## Project layout

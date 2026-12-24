@@ -4,6 +4,7 @@ import type { Circuit, Equipment, Exercise, Settings } from '../../domain/types'
 import { formatDuration, type CircuitSummary } from '../../domain/summary/summary';
 import { settingsRepo } from '../../data/repositories';
 import { EquipmentIcon } from '../../ui/EquipmentIcon';
+import { CountsTowards } from '../challenges/CountsTowards';
 import { WorkoutFacts } from '../workouts/WorkoutMeta';
 import { CueToggles, TransitionPicker } from './CueToggles';
 import { t } from '../../i18n/en';
@@ -44,6 +45,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
         {journeyName && <div className="mb-1 text-[15px] font-semibold text-accent">{t.journeys.startedFrom(journeyName)}</div>}
         <h1 className="text-3xl font-black leading-tight">{circuit.name}</h1>
         <WorkoutFacts c={circuit} s={summary} exMap={exMap} className="mt-2" />
+        <CountsTowards c={circuit} className="mt-3" />
         {circuit.description && (
           <details className="mt-3 rounded-2xl bg-surface p-3 text-[15px]">
             <summary className="flex min-h-11 items-center cursor-pointer font-semibold">{t.builder.aboutWorkout}</summary>

@@ -12,10 +12,11 @@ import { statsEn } from './stats.en';
 import { musclesEn } from './muscles.en';
 import { balanceEn } from './balance.en';
 import { guidedEn } from './guided.en';
+import { questsEn } from './quests.en';
 import { accessEn } from './access.en';
 export const en = {
   appName: 'LevelApp',
-  tabs: { workouts: 'Workouts', calendar: 'Calendar', journeys: 'Journeys', library: 'Exercises', muscles: 'Muscles', history: 'History', stats: 'Stats', balance: 'Balance', settings: 'Settings', coach: 'Coach' },
+  tabs: { workouts: 'Workouts', calendar: 'Calendar', journeys: 'Journeys', challenges: 'Challenges', library: 'Exercises', muscles: 'Muscles', history: 'History', stats: 'Stats', balance: 'Balance', settings: 'Settings', coach: 'Coach' },
   nav: { main: 'Main', today: 'Today', train: 'Train', progress: 'Progress', coach: 'Coach' },
   today: {
     continueTitle: 'Workout in progress',
@@ -54,6 +55,7 @@ export const en = {
   todayStyles: todayStylesEn,
   ui: uiEn,
   guided: guidedEn,
+  quests: questsEn,
   access: accessEn,
   library: {
     title: 'Exercises',

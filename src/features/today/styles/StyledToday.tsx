@@ -4,6 +4,8 @@ import type { TodayStyle } from '../../../domain/types';
 import { Loading } from '../../../ui/Loading';
 import type { CalendarData } from '../../calendar/calendarUI';
 import { useCalendarData } from '../../calendar/calendarUI';
+import { todayQuest } from '../../challenges/TodayQuest';
+import { useQuests } from '../../challenges/useQuests';
 import { useUnsaved } from '../../player/useUnsaved';
 import { Cover } from './Cover';
 import { Deck } from './Deck';
@@ -31,8 +33,9 @@ export function StyledToday({ style }: { style: Styled }) {
 
 function Page({ style, data, available }: { style: Styled; data: CalendarData; available: Set<string> }) {
   const { unsaved, drop } = useUnsaved(data);
+  const quests = useQuests(data);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- `unsaved` is a new object each time; its parts say when it changed
-  const v = useMemo(() => todayView(data, unsaved, available), [data, available, unsaved?.to, unsaved?.finished]);
+  const v = useMemo(() => todayView(data, unsaved, available, todayQuest(quests)), [data, available, quests, unsaved?.to, unsaved?.finished]);
   const Style = PAGES[style];
   return <Style v={v} onDrop={drop} />;
 }
