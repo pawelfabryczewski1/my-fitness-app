@@ -217,6 +217,10 @@ export const REALISTIC_EXERCISE_MEDIA: Record<string, RealisticMediaEntry> = {
   "ex_dead-bug": {"illustration":{"file":"realistic/dead-bug/dead-bug.d9c983550c28.webp","thumb":"realistic/dead-bug/dead-bug-thumb.d9c983550c28.webp","w":1536,"h":1024}},
   "ex_dead-bug-hold": {"illustration":{"file":"realistic/dead-bug-hold/dead-bug-hold.8ac80330249c.webp","thumb":"realistic/dead-bug-hold/dead-bug-hold-thumb.8ac80330249c.webp","w":1536,"h":1024}},
   "ex_dead-hang": {"illustration":{"file":"realistic/dead-hang/dead-hang.b3f0b7541283.webp","thumb":"realistic/dead-hang/dead-hang-thumb.b3f0b7541283.webp","w":1536,"h":1024}},
+  "ex_decline-diamond-push-up": {"illustration":{"file":"realistic/decline-diamond-push-up/decline-diamond-push-up.558f1ec1e35e.webp","thumb":"realistic/decline-diamond-push-up/decline-diamond-push-up-thumb.558f1ec1e35e.webp","w":1536,"h":1024}},
+  "ex_decline-push-up": {"illustration":{"file":"realistic/decline-push-up/decline-push-up.37180dccca75.webp","thumb":"realistic/decline-push-up/decline-push-up-thumb.37180dccca75.webp","w":1536,"h":1024}},
+  "ex_decline-sit-up": {"illustration":{"file":"realistic/decline-sit-up/decline-sit-up.4bdb669029e9.webp","thumb":"realistic/decline-sit-up/decline-sit-up-thumb.4bdb669029e9.webp","w":1536,"h":1024}},
+  "ex_deep-squat-hold": {"illustration":{"file":"realistic/deep-squat-hold/deep-squat-hold.b875d96644f4.webp","thumb":"realistic/deep-squat-hold/deep-squat-hold-thumb.b875d96644f4.webp","w":1536,"h":1024}},
   "ex_dumbbell-shoulder-press": {"illustration":{"file":"realistic/dumbbell-shoulder-press/dumbbell-shoulder-press.eea179a0b54e.webp","thumb":"realistic/dumbbell-shoulder-press/dumbbell-shoulder-press-thumb.eea179a0b54e.webp","w":1536,"h":1024}},
   "ex_single-arm-dumbbell-row": {"illustration":{"file":"realistic/single-arm-dumbbell-row/single-arm-dumbbell-row.ffebd75b57c2.webp","thumb":"realistic/single-arm-dumbbell-row/single-arm-dumbbell-row-thumb.ffebd75b57c2.webp","w":1448,"h":1086}},
 };
