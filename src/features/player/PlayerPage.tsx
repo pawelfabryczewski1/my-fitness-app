@@ -23,6 +23,8 @@ import { MediaChoice } from '../media/MediaChoice';
 import type { VisualKind } from '../../domain/media/exerciseMedia';
 import { shownPhase } from '../../domain/clock/shownPhase';
 import { FinishScreen } from './FinishScreen';
+import { SessionQuests } from '../challenges/SessionQuests';
+import type { Correction } from '../challenges/CorrectSheet';
 import { LandscapeScreen } from './LandscapeScreen';
 import { enterLandscape, leaveLandscape, useLandscapeMode } from './landscape';
 import { PlayerScreen } from './PlayerScreen';
@@ -84,6 +86,8 @@ export function PlayerPage() {
   const [videoPausedFor, setVideoPausedFor] = useState<string>();
   const [confirm, setConfirm] = useState<'end' | 'restart' | 'replace' | null>(null);
   const [saved, setSaved] = useState(false);
+  /** Numbers corrected or filled in on the summary, before saving. */
+  const [fix, setFix] = useState<Correction>();
   const lastSeen = useRef(0);
   const lastBeep = useRef('');
   // Explainer: after an auto-pause, Resume runs a 3-2-1 countdown (resumeIn) or is offered (offerResume).
@@ -222,6 +226,7 @@ export function PlayerPage() {
   /** Back to the start screen of the same workout. The calendar entry was used up by the first one. */
   const again = () => {
     clearSaved();
+    setFix(undefined);
     setSaved(false);
     setFrozen(undefined);
     setStartedWith(undefined);
@@ -261,20 +266,22 @@ export function PlayerPage() {
   }
 
   if (clock.isFinished(state)) {
-    const sets = sessionSets(timeline, state);
+    const sets = fix?.sets ?? sessionSets(timeline, state);
     const done = sets.filter((x) => x.status === 'completed');
-    const amrapRounds = Object.values(state.results).reduce((a, r) => a + (r.amrapRounds ?? 0), 0);
+    const amrapRounds = sets.reduce((a, x) => a + (x.rounds ?? 0), 0);
     const finished = (n: number, rpe?: number, notes?: string): WorkoutSession => ({
       id: sessionId!, circuitId: active.id, journeyId: journey && !journey.deletedAt ? journey.id : undefined, circuitSnapshot: active, startedAt: state.startedAt, endedAt: state.finishedAt ?? n,
-      activeDurationMs: clock.activeMs(state, n), endedEarly: done.length < sets.length, sets, rpe, notes, createdAt: n, updatedAt: n,
+      activeDurationMs: clock.activeMs(state, n), endedEarly: done.length < sets.length, sets, ...(fix?.counts && { counts: fix.counts }), rpe, notes, createdAt: n, updatedAt: n,
     });
-    const session = finished(now);
+    // Once saved, what is in History is what counts, also when it was opened again later.
+    const session = stored ?? finished(now);
     return (
       <>
       {feed}
       <FinishScreen complete={isCompleted(session)} activeMs={session.activeDurationMs} exercises={exerciseTally(active, sets)} sets={{ done: done.length, total: sets.length }}
         rounds={amrapRounds || (done.at(-1)?.round ?? 0)} records={newRecords(sessions ?? [], session)} exerciseName={(x) => exMap.get(x)?.name ?? ''}
         journey={journeyView(session)} saved={saved || !!stored}
+        quests={done.length > 0 && <SessionQuests s={session} saved={saved || !!stored} onCorrect={setFix} />}
         onRepeat={again}
         onHome={() => { clearSaved(); navigate('/'); }}
         origin={scheduleId ? { label: t.finish.openCalendar, open: () => { clearSaved(); navigate('/calendar'); } }

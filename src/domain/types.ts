@@ -297,6 +297,8 @@ export interface SetLog {
   actualDurationMs?: number;
   reps?: number;
   weightKg?: number;
+  /** AMRAP: whole rounds of its exercises. Missing = never entered. */
+  rounds?: number;
 }
 
 export interface WorkoutSession extends SyncMeta {
@@ -309,6 +311,8 @@ export interface WorkoutSession extends SyncMeta {
   activeDurationMs: number;
   endedEarly: boolean;
   sets: SetLog[];
+  /** Repetitions you typed for an exercise done on a timer, all its sets together. For challenges and quests only: records stay about time. */
+  counts?: Record<ID, number>;
   rpe?: number;
   notes?: string;
 }

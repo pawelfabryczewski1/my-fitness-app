@@ -56,6 +56,14 @@ export function Poster({ v, onDrop }: StyleProps) {
         <Person pose={v.journeyPose} className={FIGURES[v.journeyPose].standing ? 'absolute top-3 right-4 h-[115%] w-[40%] object-contain object-top-right' : 'absolute right-3 bottom-2 h-[56%] w-[52%] object-contain object-right-bottom'} />
         <span className="absolute bottom-6 left-5 max-w-[56%]"><span className="block font-display text-2xl leading-none font-bold tracking-[-0.035em]">{journey?.name ?? ts.noJourney}</span><span className="mt-1.5 block text-[15px]">{journey?.line ?? ts.noJourneyText}</span></span>
       </Link>
+      {v.quest && (
+        <Link to={v.quest.to} className="block px-5 pt-7 pb-8" style={{ background: PAINT.sun[0], color: PAINT.sun[1] }}>
+          <span className="block font-semibold">{v.quest.kind}</span>
+          <span className={`mt-1 block break-words ${big}`}>{v.quest.name}</span>
+          <span aria-hidden className="mt-5 block h-4 bg-black/20"><span className="block h-full bg-[#0e0f11]" style={{ width: `${v.quest.pct * 100}%` }} /></span>
+          <span className="mt-2 block font-semibold">{v.quest.line}</span>
+        </Link>
+      )}
       <section className="px-5 pt-7 pb-8" style={{ background: ember, color: ink }}>
         <h2 className={`${big} mb-5`}>{ts.short}</h2>
         {v.quick.length === 0 ? <p className="font-semibold">{ts.noShort}</p> : <ul>{v.quick.map((q) => <Row key={q.id} to={q.to} name={q.name} text={t.calendar.min(q.min)} label={`${ts.start}: ${q.name}, ${t.calendar.min(q.min)}`} />)}</ul>}

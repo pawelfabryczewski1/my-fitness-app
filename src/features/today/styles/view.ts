@@ -12,6 +12,7 @@ import { overviewOf } from '../../calendar/DayOverview';
 import { timeLabel } from '../../calendar/parts';
 import { fmtDay, type CalendarData } from '../../calendar/calendarUI';
 import { reasonText } from '../../coach/reasons';
+import type { QuestInfo } from '../../challenges/TodayQuest';
 import { journeyView } from '../../journeys/JourneyCard';
 import type { Unsaved } from '../../player/useUnsaved';
 
@@ -45,6 +46,8 @@ export interface TodayView {
   around: Day[];
   done: number; left: number; minutes: number; streak: number;
   journey?: JourneyInfo;
+  /** The running challenge or quest closest to its target or its end. */
+  quest?: QuestInfo;
   /** Beside the journey, or beside the invitation to pick one. */
   journeyPose: Pose;
   quick: { id: string; name: string; to: string; min: number; pose: Pose }[];
@@ -96,7 +99,7 @@ function journeyInfo(j: Journey, others: number, data: CalendarData): JourneyInf
 }
 
 /** Everything the Today page styles show, in words, from the same data and rules as the Standard page. */
-export function todayView(data: CalendarData, unsaved: Unsaved | undefined, available: Set<string>, now = Date.now()): TodayView {
+export function todayView(data: CalendarData, unsaved: Unsaved | undefined, available: Set<string>, quest?: QuestInfo, now = Date.now()): TodayView {
   const { today } = data;
   const input: SuggestInput = {
     today, timeZone: data.cal.timeZone, now, circuits: data.circuits, journeys: data.journeys, schedule: data.schedule,
@@ -143,7 +146,7 @@ export function todayView(data: CalendarData, unsaved: Unsaved | undefined, avai
     more: day.items.filter((x) => !x.done).length - (!unsaved && focus.kind === 'workout' && focus.planned ? 1 : 0),
     done: con.week.workouts, minutes: con.week.minutes, streak: con.streak,
     left: week.filter((d) => d.date >= today).reduce((n, d) => n + d.items.filter((x) => !x.done).length, 0),
-    journey, journeyPose: pose(mine ? GOAL_POSES[mine.goal] : 'jump'),
+    quest, journey, journeyPose: pose(mine ? GOAL_POSES[mine.goal] : 'jump'),
     quick: shortWorkouts(input, available, Number(timeIn(now, data.cal.timeZone).slice(0, 2)), heroId)
       .map(({ c, sec }) => ({ id: c.id, name: c.name, to: `/circuits/${c.id}/play?from=today`, min: Math.max(1, Math.round(sec / 60)), pose: pose(poseOf(c, data.exMap)) })),
     balance: periodView(balanceOf(data), '30d').score,

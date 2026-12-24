@@ -16,6 +16,7 @@ import { EmptyState } from '../../ui/EmptyState';
 import { toast } from '../../state/toastStore';
 import { BlockCard } from './BlockCard';
 import { ExercisePicker } from './ExercisePicker';
+import { CountsTowards } from '../challenges/CountsTowards';
 import { SummaryBar } from './SummaryBar';
 import { t } from '../../i18n/en';
 import { useScheduleUI } from '../calendar/calendarUI';
@@ -136,6 +137,7 @@ export function BuilderPage() {
             <p className="mt-2 whitespace-pre-line">{circuit.description}</p>
           </details>
         )}
+        <CountsTowards c={circuit} className="rounded-3xl bg-surface px-4 py-3" />
         <div className="space-y-2 rounded-3xl bg-surface p-3">
           <Stepper label={t.builder.getReady} value={circuit.getReadySec} step={5} min={0} max={60} format={secs} onChange={(v) => update((c) => ({ ...c, getReadySec: v }))} />
           <label className="flex min-h-14 items-center justify-between gap-3">

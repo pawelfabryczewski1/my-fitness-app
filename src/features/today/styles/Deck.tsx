@@ -9,7 +9,7 @@ import { actionIcon, actionLabel, HeroNotes, HeroTitle, moreLinks, Person, Top, 
 import type { Pose } from '../../../domain/today/today';
 
 const ts = t.todayStyles;
-const TABS = ['train', 'journey', 'week', 'quick', 'more'] as const;
+const ALL_TABS = ['train', 'journey', 'quest', 'week', 'quick', 'more'] as const;
 type Paint = readonly [string, string];
 
 function Card({ paint, label, children }: { paint: Paint; label: string; children: ReactNode }) {
@@ -32,7 +32,8 @@ const Action = ({ to, icon, children, invert, label }: { to: string; icon: IconN
 
 /** One thing at a time: bright cards you swipe through, with their names on top. */
 export function Deck({ v, onDrop }: StyleProps) {
-  const { hero, journey } = v;
+  const { hero, journey, quest } = v;
+  const TABS = ALL_TABS.filter((k) => k !== 'quest' || quest);
   const track = useRef<HTMLUListElement>(null);
   const [at, setAt] = useState(0);
   const cards = () => [...(track.current?.children ?? [])] as HTMLElement[];
@@ -53,8 +54,8 @@ export function Deck({ v, onDrop }: StyleProps) {
   return (
     <div className="flex h-full flex-col overflow-y-auto bg-bg [container-type:inline-size]">
       <Top><span className="font-display text-[26px] font-bold tracking-[-0.04em]">{v.weekday}</span></Top>
-      <div role="group" aria-label={ts.cards} className="flex shrink-0 px-2.5">
-        {TABS.map((k, n) => <button key={k} onClick={() => go(n)} aria-pressed={at === n} className={`min-h-11 px-[clamp(4px,2cqw,10px)] font-semibold ${at === n ? 'text-text' : 'text-muted'}`}>{ts.tabs[k]}</button>)}
+      <div role="group" aria-label={ts.cards} className="flex shrink-0 overflow-x-auto px-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {TABS.map((k, n) => <button key={k} onClick={() => go(n)} aria-pressed={at === n} className={`min-h-11 shrink-0 px-[clamp(4px,2cqw,10px)] max-[359px]:px-[3px] max-[359px]:text-[15px] font-semibold ${at === n ? 'text-text' : 'text-muted'}`}>{ts.tabs[k]}</button>)}
       </div>
       <ul ref={track} onScroll={seen} tabIndex={-1} className="flex min-h-[420px] max-h-[860px] flex-1 snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden px-6 pt-14 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <Card paint={PAINT.blue} label={ts.tabs.train}>
@@ -70,6 +71,18 @@ export function Deck({ v, onDrop }: StyleProps) {
           <p className="mt-2 px-1 leading-snug">{journey?.line ?? ts.noJourneyText}{journey?.next && <><br />{ts.journeyNext(journey.next.name)}</>}</p>
           <Action to={journey?.to ?? '/journeys'} icon="target" invert>{journey ? ts.journeyOpen : t.today.chooseJourney}</Action>
         </Card>
+        {quest && (
+          <Card paint={PAINT.paper} label={ts.tabs.quest}>
+            <div className="flex flex-1 flex-col justify-center px-1">
+              <span aria-hidden className="font-display text-[88px] leading-none font-bold tracking-[-0.06em]">{Math.floor(quest.pct * 100)}%</span>
+              <span aria-hidden className="mt-4 block h-2.5 overflow-hidden rounded-full bg-black/15"><span className="block h-full rounded-full bg-[#f0501a]" style={{ width: `${quest.pct * 100}%` }} /></span>
+            </div>
+            <p className="px-1 font-semibold">{quest.kind}</p>
+            <Title text={quest.name} />
+            <p className="mt-2 px-1 leading-snug">{quest.line}</p>
+            <Action to={quest.to} icon="target" invert>{t.quests.open}</Action>
+          </Card>
+        )}
         <Card paint={PAINT.night} label={ts.tabs.week}>
           <div className="flex min-h-0 flex-1 flex-col">
             <Title text={ts.weekLeft(v.done, v.left)} />

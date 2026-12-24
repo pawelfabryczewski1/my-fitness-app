@@ -1,7 +1,7 @@
 import { EmptyState } from '../../ui/EmptyState';
 import { toast } from '../../state/toastStore';
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useCircuit, useExerciseMap, useJourney, useSession, useSettings } from '../../data/hooks';
 import { sessionsRepo } from '../../data/repositories';
 import { byExercise, completed, volume } from '../../domain/history/stats';
@@ -16,6 +16,8 @@ import { sessionTally } from '../../domain/history/outcome';
 import { ConfirmDialog } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
 import { Loading } from '../../ui/Loading';
+import { CorrectSheet } from '../challenges/CorrectSheet';
+import { CountedFor } from '../challenges/CountedFor';
 
 
 export function HistoryDetailPage() {
@@ -28,6 +30,10 @@ export function HistoryDetailPage() {
   const { timeZone } = calendarDefaults(useSettings()?.calendar);
   const [notes, setNotes] = useState('');
   const [confirm, setConfirm] = useState(false);
+  // A challenge can ask for the missing numbers of a workout.
+  const [params, setParams] = useSearchParams();
+  const correcting = params.get('correct') === '1';
+  const setCorrecting = (on: boolean) => setParams(on ? { correct: '1' } : {}, { replace: true });
   useEffect(() => { if (s) setNotes(s.notes ?? ''); }, [s?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (s === undefined && id) return <Loading />;
@@ -88,6 +94,8 @@ export function HistoryDetailPage() {
             </li>
           ))}
         </ul>
+        {completed(s.sets).length > 0 && <button onClick={() => setCorrecting(true)} className="mt-2 min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{t.quests.correct}</button>}
+        <CountedFor s={s} />
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.notes}</h2>
         <textarea data-private aria-label={t.history.notes} rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={async () => { if (notes.trim() === (s.notes ?? '')) return; await sessionsRepo.update(s.id, { notes: notes.trim() || undefined }); toast(t.ui.done.notes); }}
@@ -98,6 +106,7 @@ export function HistoryDetailPage() {
           : <p className="mt-6 text-sm text-muted">{t.history.circuitGone}</p>}
         <button onClick={() => setConfirm(true)} className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold text-danger">{t.history.delete}</button>
       </div>
+      {correcting && exMap && <CorrectSheet s={s} exMap={exMap} onClose={() => setCorrecting(false)} onSave={async (c) => { await sessionsRepo.update(s.id, c); toast(t.quests.toast.corrected); }} />}
       {confirm && <ConfirmDialog title={t.history.deleteTitle} body={t.history.deleteBody} confirmLabel={t.history.delete}
         onCancel={() => setConfirm(false)} onConfirm={async () => { await sessionsRepo.remove(s.id); toast(t.ui.done.historyDeleted); navigate('/history', { replace: true }); }} />}
     </div>

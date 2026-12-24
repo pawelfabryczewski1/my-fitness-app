@@ -8,7 +8,7 @@ export function sessionSets(timeline: Timeline, state: PlayerState): SetLog[] {
   return timeline.phases.filter((p) => p.kind === 'work').map((p): SetLog => {
     const r = state.results[p.index];
     const base = { circuitExerciseId: p.circuitExerciseId!, exerciseId: p.exerciseId!, blockIndex: p.blockIndex, round: p.round, side: p.side };
-    return r ? { ...base, status: r.status, actualDurationMs: r.actualMs, reps: r.reps, weightKg: r.weightKg } : { ...base, status: 'skipped' };
+    return r ? { ...base, status: r.status, actualDurationMs: r.actualMs, reps: r.reps, weightKg: r.weightKg, ...(r.amrapRounds && { rounds: r.amrapRounds }) } : { ...base, status: 'skipped' };
   });
 }
 

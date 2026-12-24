@@ -83,6 +83,6 @@ export const todayStylesEn = {
   muscles: 'Muscle map',
   coach: 'Ask the coach',
   allWorkouts: 'All workouts',
-  tabs: { train: 'Train', journey: 'Journey', week: 'Week', quick: 'Quick', more: 'More' },
+  tabs: { train: 'Train', journey: 'Journey', quest: 'Quest', week: 'Week', quick: 'Quick', more: 'More' },
   cards: 'Cards',
 };

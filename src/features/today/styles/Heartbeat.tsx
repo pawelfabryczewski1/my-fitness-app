@@ -64,6 +64,14 @@ export function Heartbeat({ v, onDrop }: StyleProps) {
           <span className="mt-1 block font-semibold">{journey?.line ?? ts.noJourneyText}</span>
           {journey?.next && <span className="block text-muted">{ts.journeyNext(journey.next.name)}</span>}
         </Link>
+        {v.quest && (
+          <Link to={v.quest.to} className="block">
+            <span className="block text-muted">{v.quest.kind}</span>
+            <span className={`block ${h2}`}>{v.quest.name}</span>
+            <span aria-hidden className="mt-4 block h-1.5 rounded-full bg-line"><span className="block h-full rounded-full bg-[#f0501a]" style={{ width: `${v.quest.pct * 100}%` }} /></span>
+            <span className="mt-2 block font-semibold">{v.quest.line}</span>
+          </Link>
+        )}
         <Link to="/history" className="flex border-y border-line py-5">
           <span className="flex-1"><span className="block font-display text-[46px] leading-none font-bold tracking-[-0.05em]">{v.minutes}</span><span className="text-[15px] text-muted">{ts.activeMinutes}</span></span>
           <span className="flex-1 border-l border-line pl-5"><span className="block font-display text-[46px] leading-none font-bold tracking-[-0.05em]">{v.streak}</span><span className="text-[15px] text-muted">{ts.weeksInRow(v.streak)}</span></span>

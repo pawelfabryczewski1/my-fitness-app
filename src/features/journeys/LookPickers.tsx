@@ -18,17 +18,17 @@ export function IconPicker({ icon, tint, onPick }: { icon: string; tint: string;
 }
 
 /** The category's colour (the default), or one of your own. */
-export function ColorPicker({ color, goal, onPick }: { color: JourneyColor; goal: JourneyGoal; onPick: (color: JourneyColor) => void }) {
+export function ColorPicker({ color, goal, onPick, plain }: { /** Only the colours, for something without a category. */ plain?: boolean; color: JourneyColor; goal: JourneyGoal; onPick: (color: JourneyColor) => void }) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-3">
-        <Chip active={color === 'category'} onClick={() => onPick('category')}>{t.journeys.colors.category}</Chip>
+        {!plain && <Chip active={color === 'category'} onClick={() => onPick('category')}>{t.journeys.colors.category}</Chip>}
         {COLORS.filter((c) => c !== 'category').map((c) => (
           <button key={c} type="button" onClick={() => onPick(c)} aria-label={t.journeys.colors[c]} aria-pressed={color === c}
             className={`size-12 rounded-full border-4 ${color === c ? 'border-text' : 'border-transparent'}`} style={{ background: journeyTint({ color: c, goal }) }} />
         ))}
       </div>
-      <p className="mt-2 text-sm text-muted">{t.journeys.colorHint}</p>
+      {!plain && <p className="mt-2 text-sm text-muted">{t.journeys.colorHint}</p>}
     </>
   );
 }

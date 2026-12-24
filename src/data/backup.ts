@@ -4,6 +4,7 @@ import { blobToDataUrl, dataUrlToBlob } from '../domain/exercise/libraryFile';
 import type { ExerciseMediaLink } from '../domain/media/exerciseMedia';
 import type { Assessment, JourneyDefinition } from '../domain/journey/engine/types';
 import type { Circuit, Equipment, Exercise, ExplainerEdit, ExplainerSuggestion, Folder, Journey, MediaAsset, ScheduledWorkout, Settings, WorkoutSession } from '../domain/types';
+import type { Activity, Quest, QuestDef } from '../domain/quests/types';
 
 /** Everything on the phone in one file. Versioned so later builds can read old backups. */
 export interface BackupFile {
@@ -30,6 +31,10 @@ export interface BackupFile {
   /** Added with guided journeys; older backups have none. */
   journeyDefs?: JourneyDefinition[];
   assessments?: Assessment[];
+  /** Added with challenges and quests; older backups have none. */
+  questDefs?: QuestDef[];
+  quests?: Quest[];
+  activities?: Activity[];
 }
 
 export function isBackupFile(x: unknown): x is BackupFile {
@@ -58,6 +63,9 @@ export async function createBackup(): Promise<BackupFile> {
     exerciseMedia: await db.exerciseMedia.toArray(),
     journeyDefs: await db.journeyDefs.toArray(),
     assessments: await db.assessments.toArray(),
+    questDefs: await db.questDefs.toArray(),
+    quests: await db.quests.toArray(),
+    activities: await db.activities.toArray(),
     media: await Promise.all(media.map(async ({ blob, ...rest }) => ({ ...rest, dataUrl: await blobToDataUrl(blob) }))),
   };
 }
@@ -66,10 +74,13 @@ export async function createBackup(): Promise<BackupFile> {
 export async function restoreBackup(data: unknown): Promise<{ circuits: number; sessions: number }> {
   if (!isBackupFile(data)) throw new Error('not a backup file');
   const media: MediaAsset[] = data.media.map(({ dataUrl, ...rest }) => ({ ...rest, blob: dataUrlToBlob(dataUrl) }));
-  await db.transaction('rw', [db.exercises, db.equipment, db.circuits, db.folders, db.sessions, db.settings, db.media, db.journeys, db.explainerEdits, db.explainerSuggestions, db.schedule, db.exerciseMedia, db.journeyDefs, db.assessments], async () => {
-    await Promise.all([db.exercises.clear(), db.equipment.clear(), db.circuits.clear(), db.folders.clear(), db.sessions.clear(), db.settings.clear(), db.media.clear(), db.journeys.clear(), db.explainerEdits.clear(), db.explainerSuggestions.clear(), db.schedule.clear(), db.exerciseMedia.clear(), db.journeyDefs.clear(), db.assessments.clear()]);
+  await db.transaction('rw', [db.exercises, db.equipment, db.circuits, db.folders, db.sessions, db.settings, db.media, db.journeys, db.explainerEdits, db.explainerSuggestions, db.schedule, db.exerciseMedia, db.journeyDefs, db.assessments, db.questDefs, db.quests, db.activities], async () => {
+    await Promise.all([db.exercises.clear(), db.equipment.clear(), db.circuits.clear(), db.folders.clear(), db.sessions.clear(), db.settings.clear(), db.media.clear(), db.journeys.clear(), db.explainerEdits.clear(), db.explainerSuggestions.clear(), db.schedule.clear(), db.exerciseMedia.clear(), db.journeyDefs.clear(), db.assessments.clear(), db.questDefs.clear(), db.quests.clear(), db.activities.clear()]);
     await db.journeyDefs.bulkPut(data.journeyDefs ?? []);
     await db.assessments.bulkPut(data.assessments ?? []);
+    await db.questDefs.bulkPut(data.questDefs ?? []);
+    await db.quests.bulkPut(data.quests ?? []);
+    await db.activities.bulkPut(data.activities ?? []);
     await db.exerciseMedia.bulkPut(data.exerciseMedia ?? []);
     await db.schedule.bulkPut(data.schedule ?? []);
     await db.explainerEdits.bulkPut(data.explainerEdits ?? []);
