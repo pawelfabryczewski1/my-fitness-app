@@ -1,13 +1,11 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ulid } from 'ulid';
 import { db } from './db';
+import { BUILTIN_MEDIA_BASE } from './mediaBase';
 import { BUILTIN_EXERCISE_MEDIA } from './seed/exerciseMedia';
 import { REALISTIC_EXERCISE_MEDIA } from './seed/realisticMedia';
 import { mergeVisuals, shippedFingerprint, withRealistic, type ExerciseMediaLink, type ExerciseVisuals, type FileKind, type PictureStyle, type RealisticState, type VisualKind } from '../domain/media/exerciseMedia';
 import type { MediaAsset } from '../domain/types';
-
-/** Shipped files are served from public/exercise-media/ under the app's base path. */
-export const BUILTIN_MEDIA_BASE = `${import.meta.env?.BASE_URL ?? '/'}exercise-media/`;
 
 export function visualsFor(exerciseId: string, link: ExerciseMediaLink | undefined, style: PictureStyle = 'illustrated'): ExerciseVisuals {
   const illustrated = mergeVisuals(BUILTIN_EXERCISE_MEDIA[exerciseId], link, BUILTIN_MEDIA_BASE);

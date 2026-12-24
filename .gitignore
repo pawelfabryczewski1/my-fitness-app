@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+# Files on their way to the media store (scripts/media-store.ts)
+.media
 *.local
 
 # Editor directories and files

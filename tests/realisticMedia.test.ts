@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { existsSync, readdirSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { MEDIA_ADDRESS } from '../src/data/mediaAddress';
 import { db } from '../src/data/db';
 import { createBackup, restoreBackup } from '../src/data/backup';
 import { exerciseMediaRepo, realisticState, visualsFor } from '../src/data/exerciseMedia';
@@ -89,12 +90,15 @@ describe('shipped realistic media', () => {
       for (const f of [m.illustration?.file, m.illustration?.thumb, m.video?.file]) {
         if (!f) continue;
         listed.push(f);
-        expect(existsSync(new URL(f, folder)), f).toBe(true);
+        if (!MEDIA_ADDRESS) expect(existsSync(new URL(f, folder)), f).toBe(true);
         expect(shippedFingerprint(f), f).toBeDefined();
       }
     }
-    const there = readdirSync(new URL('realistic/', folder), { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).length;
-    expect(there).toBe(listed.length);
+    // Files in the media store are checked when the app is published (npm run media:check).
+    if (!MEDIA_ADDRESS) {
+      const there = readdirSync(new URL('realistic/', folder), { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).length;
+      expect(there).toBe(listed.length);
+    }
     expect(REALISTIC_EXERCISE_MEDIA[FLUSH].illustration).toBeDefined();
   });
 });

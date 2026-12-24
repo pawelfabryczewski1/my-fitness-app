@@ -2,7 +2,8 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../data/db';
-import { BUILTIN_MEDIA_BASE, useExerciseVisuals, usePictureStyle } from '../../data/exerciseMedia';
+import { useExerciseVisuals, usePictureStyle } from '../../data/exerciseMedia';
+import { BUILTIN_MEDIA_BASE, crossOriginFor } from '../../data/mediaBase';
 import { BUILTIN_EXERCISE_MEDIA } from '../../data/seed/exerciseMedia';
 import type { Collection } from '../../domain/discovery/collections';
 import { PHOTO_COVERS, cropRatio, type Crop, type PhotoCover } from '../../domain/discovery/photoCovers';
@@ -68,7 +69,7 @@ export function CroppedPerson({ person: { picture, crop }, onError }: { person: 
   return (
     <span className="absolute inset-0 flex items-end justify-center mix-blend-darken" style={{ containerType: 'size' }}>
       <span className="relative block shrink-0 overflow-hidden" style={frame}>
-        <img src={url} alt="" loading="lazy" decoding="async" onError={onError}
+        <img crossOrigin={crossOriginFor(url)} src={url} alt="" loading="lazy" decoding="async" onError={onError}
           onLoad={(e) => { const i = e.currentTarget; if (i.naturalWidth && i.naturalHeight) setRatio(i.naturalWidth / i.naturalHeight); }}
           className="absolute max-w-none" style={{ width: `${100 / crop.w}%`, height: `${100 / crop.h}%`, left: `${(-100 * crop.x) / crop.w}%`, top: `${(-100 * crop.y) / crop.h}%` }} />
       </span>
@@ -95,7 +96,7 @@ function DrawnCover({ c, s, fallback }: { c: Collection; s?: WorkoutsPageSetting
       {photo && <img src={photo} alt="" className="absolute inset-0 size-full object-cover" />}
       {drawing && failed !== drawing && (
         <span className="absolute right-0 -top-[10%] h-full aspect-[8/9] max-w-full overflow-hidden mix-blend-multiply [mask-image:linear-gradient(to_right,transparent,black_18%,black_88%,transparent)]">
-          <img src={drawing} alt="" loading="lazy" decoding="async" onError={() => setFailed(drawing)} className="absolute top-0 h-full w-[200%] max-w-none brightness-110" style={{ left: right ? '-100%' : 0 }} />
+          <img crossOrigin={crossOriginFor(drawing)} src={drawing} alt="" loading="lazy" decoding="async" onError={() => setFailed(drawing)} className="absolute top-0 h-full w-[200%] max-w-none brightness-110" style={{ left: right ? '-100%' : 0 }} />
         </span>
       )}
       <span className="absolute inset-0 bg-linear-to-t from-black/85 via-black/40 via-40% to-transparent to-75%" />

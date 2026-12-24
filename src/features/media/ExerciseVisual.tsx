@@ -4,6 +4,7 @@ import { ExerciseAnimation } from '../../animation/ExerciseAnimation';
 import { db } from '../../data/db';
 import { useExerciseVisuals, usePictureStyle } from '../../data/exerciseMedia';
 import { useSettings } from '../../data/hooks';
+import { crossOriginFor } from '../../data/mediaBase';
 import { chooseVisual, sourceKey, withoutFailed, type ExerciseVisuals, type MediaSourceRef, type PictureStyle, type VisualKind, type VisualRef } from '../../domain/media/exerciseMedia';
 import { t } from '../../i18n/en';
 import { useTv } from '../../tv/airplay';
@@ -124,14 +125,14 @@ function Illustration({ ref_, small, label, className, onError }: { ref_: Visual
     const ratio = ratioOf ?? (ref_.width && ref_.height ? ref_.width / ref_.height : 4 / 5);
     return (
       <Fitted ratio={ratio} realistic className={className}>
-        <img src={url} alt={small ? '' : t.media.realisticAlt(label)} decoding="async" onError={onError}
+        <img crossOrigin={crossOriginFor(url)} src={url} alt={small ? '' : t.media.realisticAlt(label)} decoding="async" onError={onError}
           onLoad={(e) => { const i = e.currentTarget; if (i.naturalWidth && i.naturalHeight) setRatio(i.naturalWidth / i.naturalHeight); }}
           className="size-full rounded-[var(--visual-radius,0.75rem)] object-contain" />
       </Fitted>
     );
   }
   // object-contain: the whole picture (both positions) stays visible, never cropped or stretched.
-  return <img src={url} alt={t.media.illustrationAlt(label)} width={ref_.width} height={ref_.height} decoding="async" onError={onError}
+  return <img crossOrigin={crossOriginFor(url)} src={url} alt={t.media.illustrationAlt(label)} width={ref_.width} height={ref_.height} decoding="async" onError={onError}
     className={`${className} rounded-[var(--visual-radius,0.75rem)] object-contain`} />;
 }
 
@@ -180,7 +181,7 @@ function LoopVideo({ ref_, label, paused, still, replay, className, onError }: {
   const ratio = ratioOf ?? (ref_.width && ref_.height ? ref_.width / ref_.height : 16 / 9);
   return (
     <Fitted ratio={ratio} realistic={ref_.style === 'realistic'} className={className}>
-      <video ref={el} src={`${url}#t=0.001`} muted loop playsInline autoPlay={!stopped} preload="auto" disablePictureInPicture disableRemotePlayback
+      <video ref={el} crossOrigin={crossOriginFor(url)} src={`${url}#t=0.001`} muted loop playsInline autoPlay={!stopped} preload="auto" disablePictureInPicture disableRemotePlayback
         aria-label={t.media.videoAlt(label)} onError={onError}
         onLoadedMetadata={(e) => { const v = e.currentTarget; if (v.videoWidth && v.videoHeight) setRatio(v.videoWidth / v.videoHeight); }}
         className="size-full rounded-[var(--visual-radius,0.75rem)] bg-white object-contain" />
@@ -196,7 +197,7 @@ export function prefetchVisual(ref: VisualRef | undefined) {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
   const url = ref.src.url;
   prefetched.add(url);
-  if (/\.(webp|png|jpe?g)$/i.test(url)) { const img = new Image(); img.decoding = 'async'; img.src = url; return; }
+  if (/\.(webp|png|jpe?g)$/i.test(url)) { const img = new Image(); img.decoding = 'async'; img.crossOrigin = crossOriginFor(url) ?? null; img.src = url; return; }
   void fetch(url).then((r) => r.blob()).catch(() => prefetched.delete(url));
 }
 
