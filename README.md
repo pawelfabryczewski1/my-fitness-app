@@ -40,6 +40,7 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
 - Muscle map (Train → Muscles): groups and weights in `src/domain/muscles`, screens in `src/features/muscles` (D147). Manual test checklist: `docs/TEST-muscles.md`.
 - Training balance (Progress → Balance): areas, score, suggestions and weekly plan in `src/domain/balance`, screens in `src/features/balance` (D151). Manual test checklist: `docs/TEST-balance.md`.
 - Challenges and quests (Progress → Challenges): counting rules, exercise families and the ready-made set in `src/domain/quests`, screens in `src/features/challenges` (D156). Manual test checklist: `docs/TEST-challenges.md`.
+- Walking and running by speed, and Free Run: pace, distance and records in `src/domain/running`, screens in `src/features/running` (D158). Manual test checklist: `docs/TEST-running.md`.
 - Manual test checklist: `docs/TEST-navigation-today.md`.
 
 ## Project layout

@@ -27,6 +27,7 @@ export const TYPES: CategorySeed[] = [
   { group: 'type', key: 'strength', label: 'Strength' },
   { group: 'type', key: 'hypertrophy', label: 'Hypertrophy' },
   { group: 'type', key: 'cardio', label: 'Cardio / Conditioning' },
+  { group: 'type', key: 'running', label: 'Walking & running' },
   { group: 'type', key: 'hiit', label: 'HIIT' },
   { group: 'type', key: 'pushups', label: 'Push-ups' },
   { group: 'type', key: 'crunches', label: 'Crunches' },

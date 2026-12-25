@@ -75,7 +75,7 @@ export const ROUTE_PERMISSIONS: [RegExp, Permission | Permission[]][] = [
   [/^\/library\/(new|[^/]+\/edit|[^/]+\/explainer)/, 'training.personal'],
   [/^\/(library|muscles)/, 'exercises.view'],
   [/^\/workouts/, 'workouts.view'],
-  [/^\/(today|calendar|coach|history|stats|balance)/, 'training.personal'],
+  [/^\/(today|run|calendar|coach|history|stats|balance)/, 'training.personal'],
 ];
 
 export function routeAllowed(path: string, can: (p: Permission) => boolean): boolean {

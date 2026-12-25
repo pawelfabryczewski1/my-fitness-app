@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { JourneyLine, TrainingRecords } from '../../domain/history/analytics';
+import { averages, formatKm, formatPace } from '../../domain/running/pace';
+import type { RunRecords } from '../../domain/running/runs';
 import type { WorkoutSession } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { fmtDay } from '../calendar/calendarUI';
@@ -34,14 +36,16 @@ export function JourneyCompletion({ lines }: { lines: JourneyLine[] }) {
   );
 }
 
-export function PersonalRecords({ records: r, lines, nameOf, dayOf, time }: {
-  records: TrainingRecords; lines: JourneyLine[]; nameOf: (s: WorkoutSession) => string; dayOf: (ms: number) => string; time: (ms: number) => string;
+export function PersonalRecords({ records: r, runs, lines, nameOf, dayOf, time }: {
+  records: TrainingRecords; runs?: RunRecords; lines: JourneyLine[]; nameOf: (s: WorkoutSession) => string; dayOf: (ms: number) => string; time: (ms: number) => string;
 }) {
   const finished = lines.filter((l) => l.finishedAt).sort((a, b) => b.finishedAt! - a.finishedAt!);
   const by = (s: WorkoutSession) => `${nameOf(s)}, ${day(dayOf(s.startedAt))}`;
   const rows: { label: string; value: string; note: string; to?: string }[] = [
     ...(r.longest ? [{ label: t.stats.longest, value: time(r.longest.ms), note: by(r.longest.session), to: `/history/${r.longest.session.id}` }] : []),
     ...(r.mostExercises ? [{ label: t.stats.mostExercises, value: t.stats.exercises(r.mostExercises.count), note: by(r.mostExercises.session), to: `/history/${r.mostExercises.session.id}` }] : []),
+    ...(runs ? [{ label: t.running.longest, value: formatKm(runs.longest.distanceM), note: `${day(dayOf(runs.longest.at))}, ${averages(runs.longest)}`, to: `/history/${runs.longest.sessionId}` }] : []),
+    ...(runs?.bestPace ? [{ label: t.running.bestPace, value: formatPace(runs.bestPace.paceSec), note: `${day(dayOf(runs.bestPace.at))}, ${formatKm(runs.bestPace.distanceM)}`, to: `/history/${runs.bestPace.sessionId}` }] : []),
     ...(r.bestWeek ? [{ label: t.stats.bestWeek, value: t.stats.workouts(r.bestWeek.workouts), note: t.stats.weekOf(day(r.bestWeek.start)) }] : []),
     ...(r.streak ? [{ label: t.stats.bestStreak, value: t.stats.weeks(r.streak.weeks), note: r.streak.current ? t.stats.now7 : t.stats.until(day(r.streak.end)) }] : []),
     ...(finished.length ? [{ label: t.stats.journeysFinished, value: String(finished.length), note: t.stats.lastFinished(finished[0].journey.name, day(dayOf(finished[0].finishedAt!))), to: `/journeys/${finished[0].journey.id}` }] : []),

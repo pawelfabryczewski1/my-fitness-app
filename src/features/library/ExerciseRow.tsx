@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import type { Equipment, Exercise } from '../../domain/types';
 import { ExerciseThumb } from '../media/ExerciseVisual';
 import { muscleLabel } from '../../ui/labels';
+import { speedLine } from '../running/parts';
 import { InfoButton } from '../explainer/InfoButton';
 
 export function ExerciseRow({ ex, equipmentByKey }: { ex: Exercise; equipmentByKey: Map<string, Equipment> }) {
@@ -14,6 +15,7 @@ export function ExerciseRow({ ex, equipmentByKey }: { ex: Exercise; equipmentByK
         </div>
         <div className="min-w-0 flex-1">
           <div className="truncate text-[17px] font-semibold">{ex.name}</div>
+          {ex.speedKmh && <div className="truncate text-sm font-semibold tabular-nums">{speedLine(ex)}</div>}
           <div className="truncate text-sm text-muted">
             {ex.primaryMuscles.slice(0, 2).map(muscleLabel).join(', ')}
             {eq ? ` · ${eq}` : ''}
@@ -39,6 +41,7 @@ export function SelectableExerciseRow({ ex, equipmentByKey, order, onToggle }: {
         </div>
         <div className="min-w-0 flex-1">
           <div className="truncate text-[17px] font-semibold">{ex.name}</div>
+          {ex.speedKmh && <div className="truncate text-sm font-semibold tabular-nums">{speedLine(ex)}</div>}
           <div className="truncate text-sm text-muted">
             {ex.primaryMuscles.slice(0, 2).map(muscleLabel).join(', ')}
             {eq ? ` · ${eq}` : ''}

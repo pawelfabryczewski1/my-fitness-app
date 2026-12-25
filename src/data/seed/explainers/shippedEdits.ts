@@ -18681,6 +18681,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_easy-walk",
+    "explainer": {
+      "summary": "A relaxed walk to recover, warm up or cool down, with one foot always on the ground.",
+      "steps": [
+        "Walk outdoors, or set the treadmill to 5 km/h.",
+        "Land on the heel and roll over the whole foot.",
+        "Push off gently with the back foot.",
+        "Let your arms swing loosely from the shoulders."
+      ],
+      "cues": [
+        "Stand tall, eyes ahead",
+        "One foot always down",
+        "Loose shoulders"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Looking down at the phone",
+          "fix": "Look about 10 metres ahead and keep your neck long."
+        },
+        {
+          "mistake": "Overlong steps",
+          "fix": "Take slightly shorter steps, so the foot lands just in front of you."
+        }
+      ],
+      "breathing": "Breathe through your nose if you can; talking should be easy.",
+      "safetyNote": "On a treadmill, start slowly and use the safety clip.",
+      "regressionId": "ex_marching-in-place",
+      "progressionId": "ex_light-jog",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Heel lands first",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Roll over the foot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Push off gently",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1798156800000,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_elevated-adductor-lift",
     "explainer": {
       "summary": "Lifting your bottom leg up to a bench from a side-lying position, strengthening the inner thigh.",
@@ -19815,6 +19875,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_fast-run",
+    "explainer": {
+      "summary": "A very hard run for intervals of a few minutes, with long strides and high knees.",
+      "steps": [
+        "Warm up for ten minutes and add short build-ups.",
+        "Speed up smoothly over about 50 metres.",
+        "Lift the knees and drive the arms.",
+        "Walk or jog until your breathing settles."
+      ],
+      "cues": [
+        "Drive the knees forward",
+        "Strong arms",
+        "Relaxed face"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Going flat out from the first step",
+          "fix": "Take about ten seconds to reach the speed."
+        },
+        {
+          "mistake": "Tense shoulders and fists",
+          "fix": "Drop your shoulders and keep your hands loose."
+        }
+      ],
+      "breathing": "Breathe through nose and mouth, fast and deep.",
+      "safetyNote": "Only when well warmed up. Stop at any chest pain, dizziness or sharp muscle pain.",
+      "regressionId": "ex_tempo-run",
+      "progressionId": "ex_speed-run",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Quick ground contact",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Full push off",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "High front knee",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1798156800004,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_feet-supported-hang",
     "explainer": {
       "summary": "Hanging from a bar with your feet on the floor or a box, an easy start to the dead hang.",
@@ -20681,6 +20801,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800153,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_free-run",
+    "explainer": {
+      "summary": "Run any distance at your own pace, then see your average speed and pace.",
+      "steps": [
+        "Tap Start Free Run and set off easily.",
+        "Run at whatever pace feels right today.",
+        "Pause the stopwatch at traffic lights or breaks.",
+        "Tap Finish and enter the distance you ran."
+      ],
+      "cues": [
+        "Your own pace",
+        "Run tall",
+        "Light, quick steps"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Starting too fast",
+          "fix": "Begin slower than feels natural and settle in for a few minutes."
+        },
+        {
+          "mistake": "Forgetting to pause at breaks",
+          "fix": "Tap Pause when you stop, or correct the time at the end."
+        }
+      ],
+      "breathing": "Breathe in a rhythm that feels easy to keep.",
+      "safetyNote": "Stay aware of traffic, and wear something bright in the dark.",
+      "regressionId": "ex_light-jog",
+      "progressionId": "ex_tempo-run",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Set off easily",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Find your rhythm",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Finish relaxed",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1798156800006,
       "updatedBy": "admin"
     }
   },
@@ -36461,6 +36641,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_light-jog",
+    "explainer": {
+      "summary": "A slow, springy jog at a pace where you can still talk in full sentences.",
+      "steps": [
+        "Walk for two minutes, then start to jog.",
+        "Take short, light steps under your body.",
+        "Keep the elbows bent and the hands relaxed.",
+        "Slow down when you can no longer talk."
+      ],
+      "cues": [
+        "Short, light steps",
+        "Quiet feet",
+        "Relaxed hands"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Starting too fast",
+          "fix": "Begin slower than feels natural and settle in for a few minutes."
+        },
+        {
+          "mistake": "Bouncing up and down",
+          "fix": "Take quicker, shorter steps and move forwards, not upwards."
+        }
+      ],
+      "breathing": "Breathe deeply into the belly; full sentences should be possible.",
+      "safetyNote": "New to running or back after a break? Build up over weeks, and stop if something hurts.",
+      "regressionId": "ex_easy-walk",
+      "progressionId": "ex_steady-run",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Land under your body",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Short push off",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Both feet just off",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1798156800001,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_lizard-extension-to-twist",
     "explainer": {
       "summary": "From a lizard pose, straightening the front leg and then twisting open, stretching hips and upper back.",
@@ -50948,6 +51188,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_speed-run",
+    "explainer": {
+      "summary": "A near sprint for about a minute, with full strides and full recovery afterwards.",
+      "steps": [
+        "Warm up for ten minutes and add three build-ups.",
+        "Speed up smoothly until you reach the pace.",
+        "Push the ground back with a long, strong leg.",
+        "Slow down over 20 metres, then walk to recover."
+      ],
+      "cues": [
+        "Front knee high",
+        "Push the ground back",
+        "Arms hip to chin"
+      ],
+      "mistakes": [
+        {
+          "mistake": "No warm-up before running fast",
+          "fix": "Always do ten easy minutes and three build-ups first."
+        },
+        {
+          "mistake": "Stopping suddenly",
+          "fix": "Use at least 10 metres to slow down."
+        }
+      ],
+      "breathing": "Breathe freely and never hold your breath.",
+      "safetyNote": "Only when well warmed up. On a treadmill, step off only once the belt is slow.",
+      "regressionId": "ex_fast-run",
+      "progressionId": "ex_sprint-intervals",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Land on the forefoot",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Leg pushes far back",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Front thigh level",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1798156800005,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_sphinx-pose",
     "explainer": {
       "summary": "Resting on your forearms with chest lifted, a gentle back extension and belly stretch.",
@@ -55282,6 +55582,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
     }
   },
   {
+    "id": "ex_steady-run",
+    "explainer": {
+      "summary": "An even run at a pace you can hold for a long time, speaking in short sentences.",
+      "steps": [
+        "Jog easily for five minutes first.",
+        "Settle into one even pace.",
+        "Land under your hips, not far in front.",
+        "Swing the arms forwards and back, not across."
+      ],
+      "cues": [
+        "Even pace",
+        "Run tall",
+        "Land under your hips"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Speeding up and slowing down",
+          "fix": "Check your pace every few minutes and keep it even."
+        },
+        {
+          "mistake": "Landing far in front of the body",
+          "fix": "Take quicker, shorter steps so the foot lands under your hips."
+        }
+      ],
+      "breathing": "Breathe in a steady rhythm, for example three steps in and two out.",
+      "safetyNote": "New to running or back after a break? Build up over weeks, and stop if something hurts.",
+      "regressionId": "ex_light-jog",
+      "progressionId": "ex_tempo-run",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Land under your hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Push the ground away",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Fly, knee swings through",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1798156800002,
+      "updatedBy": "admin"
+    }
+  },
+  {
     "id": "ex_step-back-squat-thrust",
     "explainer": {
       "summary": "Placing your hands down and stepping back to a plank and in again, an easy squat thrust.",
@@ -57322,6 +57682,66 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [],
       "updatedAt": 1797292800095,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "id": "ex_tempo-run",
+    "explainer": {
+      "summary": "A hard but controlled run at a pace where only a few words are possible.",
+      "steps": [
+        "Warm up with ten minutes of easy running.",
+        "Build up to the pace over a minute.",
+        "Lean slightly forward from the ankles.",
+        "Hold the pace, then jog easily to recover."
+      ],
+      "cues": [
+        "Hard but controlled",
+        "Lean from the ankles",
+        "Drive the elbows back"
+      ],
+      "mistakes": [
+        {
+          "mistake": "Turning it into a race",
+          "fix": "Slow down until you could hold the pace for 20 minutes."
+        },
+        {
+          "mistake": "Bending forward at the waist",
+          "fix": "Lean from the ankles and keep your hips forward."
+        }
+      ],
+      "breathing": "Breathe deeply and evenly; two steps in, two steps out.",
+      "safetyNote": "Warm up well, and leave a day or two between hard runs.",
+      "regressionId": "ex_steady-run",
+      "progressionId": "ex_fast-run",
+      "diagramFrames": [
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "start"
+          },
+          "caption": "Foot under the hips",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "peak"
+          },
+          "caption": "Strong push off",
+          "arrows": true
+        },
+        {
+          "source": {
+            "kind": "rig",
+            "pose": "end"
+          },
+          "caption": "Longer flight",
+          "arrows": true
+        }
+      ],
+      "videos": [],
+      "updatedAt": 1798156800003,
       "updatedBy": "admin"
     }
   },

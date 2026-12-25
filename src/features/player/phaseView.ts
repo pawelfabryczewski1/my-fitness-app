@@ -4,6 +4,7 @@ import { exerciseNumber } from '../../domain/history/outcome';
 import { timelineSec } from '../../domain/timeline/buildTimeline';
 import type { Circuit, Exercise, Phase, Timeline } from '../../domain/types';
 import { t } from '../../i18n/en';
+import { speedLine } from '../running/parts';
 
 const COLORS: Record<Phase['kind'], string> = {
   getReady: 'var(--color-ready)',
@@ -48,6 +49,12 @@ export function phaseView(circuit: Circuit, timeline: Timeline, state: PlayerSta
     if (timeline.phases[i].kind === 'work' && id && id !== ex?.id) { upcomingId = id; break; }
   }
 
+  const dose = shown && shown.style !== 'amrap'
+    ? [shown.targetReps ? t.player.reps(shown.targetReps) : '', shown.weightKg ? `${shown.weightKg}\u00a0kg` : ''].filter(Boolean).join(' · ') || undefined
+    : undefined;
+  /** Speed, pace and expected distance of a run at a fixed speed. */
+  const pace = shown && shown.style !== 'amrap' ? speedLine(ex, shown.durationMs && shown.durationMs / 1000) : undefined;
+
   return {
     p, isRest, shown, ex, block, upcomingId, lastWork, lastResult,
     paused: isPaused(state),
@@ -69,8 +76,9 @@ export function phaseView(circuit: Circuit, timeline: Timeline, state: PlayerSta
       block?.name,
     ].filter(Boolean).join(' · '),
     /** Target reps and weight of the exercise on screen, shown inside the ring. */
-    target: shown && shown.style !== 'amrap'
-      ? [shown.targetReps ? t.player.reps(shown.targetReps) : '', shown.weightKg ? `${shown.weightKg}\u00a0kg` : ''].filter(Boolean).join(' · ') || undefined
-      : undefined,
+    dose,
+    pace,
+    /** Everything to aim for in one line, for the screens without a line of its own for the pace. */
+    target: [dose, pace].filter(Boolean).join(' · ') || undefined,
   };
 }

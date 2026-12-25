@@ -789,6 +789,18 @@ const EXACT: Record<string, string> = {
   'waiting until the ball drops': 'Jump earlier and reach up with straight arms.',
   'landing on the elbow': 'Reach long so the thigh, hip and side land first.',
   'rolling onto the stomach': 'Keep your chest facing forward the whole time.',
+  'looking down at the phone': 'Look about 10 metres ahead and keep your neck long.',
+  'overlong steps': 'Take slightly shorter steps, so the foot lands just in front of you.',
+  'starting too fast': 'Begin slower than feels natural and settle in for a few minutes.',
+  'bouncing up and down': 'Take quicker, shorter steps and move forwards, not upwards.',
+  'speeding up and slowing down': 'Check your pace every few minutes and keep it even.',
+  'landing far in front of the body': 'Take quicker, shorter steps so the foot lands under your hips.',
+  'turning it into a race': 'Slow down until you could hold the pace for 20 minutes.',
+  'bending forward at the waist': 'Lean from the ankles and keep your hips forward.',
+  'going flat out from the first step': 'Take about ten seconds to reach the speed.',
+  'tense shoulders and fists': 'Drop your shoulders and keep your hands loose.',
+  'no warm-up before running fast': 'Always do ten easy minutes and three build-ups first.',
+  'forgetting to pause at breaks': 'Tap Pause when you stop, or correct the time at the end.',
 };
 
 /** Patterns for phrasings not listed exactly. */

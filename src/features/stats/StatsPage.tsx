@@ -9,6 +9,7 @@ import {
   PERIODS, periodRange, toLog, totalsOf, trainingRecords, type DateRange, type Insight, type MuscleArea, type PeriodKey, type Share,
 } from '../../domain/history/analytics';
 import { consistency } from '../../domain/history/consistency';
+import { runRecords } from '../../domain/running/runs';
 import { exerciseHistories } from '../../domain/history/records';
 import { liveWorkoutIds } from '../../domain/journey/journey';
 import { formatDuration } from '../../domain/summary/summary';
@@ -127,7 +128,7 @@ export function StatsPage() {
       ]} first={log[0].date} time={time} />
 
       <h2 className={H2}>{t.stats.records}</h2>
-      <PersonalRecords records={records} lines={journeyLines([...data.journeys.values()], data.sessions, [], liveWorkoutIds(data.circuits.values()), Date.now())}
+      <PersonalRecords records={records} runs={runRecords(data.sessions)} lines={journeyLines([...data.journeys.values()], data.sessions, [], liveWorkoutIds(data.circuits.values()), Date.now())}
         nameOf={nameOfWorkout(data)} dayOf={(ms) => dateIn(ms, data.cal.timeZone)} time={time} />
       <ExerciseRecords data={data} best={all.best} />
     </div>

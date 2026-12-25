@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ExerciseVisual, useChosenKind } from '../media/ExerciseVisual';
 import { KIND_ICON } from '../media/kindIcon';
 import { useExerciseVisuals } from '../../data/exerciseMedia';
 import { availableKinds, type VisualKind } from '../../domain/media/exerciseMedia';
-import { useCircuits, useEquipment, useExercise } from '../../data/hooks';
+import { useCircuits, useEquipment, useExercise, useSessions } from '../../data/hooks';
 import { circuitsRepo, exercisesRepo } from '../../data/repositories';
 import { addOverrides, createBlock, createCircuitExercise } from '../../domain/circuit/factory';
 import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
@@ -21,6 +21,10 @@ import { TvFeed } from '../tv/TvFeed';
 import { InfoButton } from '../explainer/InfoButton';
 import { ExerciseAreas } from '../balance/ExerciseAreas';
 import { ExerciseMuscles } from '../muscles/ExerciseMuscles';
+import { FREE_RUN_ID, formatLength, isRun } from '../../domain/running/pace';
+import { useCan } from '../../access/session';
+import { MyRuns } from '../running/RunRecords';
+import { SpeedFacts, speedLine } from '../running/parts';
 import { MyProgress } from '../history/MyProgress';
 import { openExplainer } from '../explainer/explainerStore';
 import { useExplainer } from '../../data/explainers';
@@ -37,6 +41,8 @@ export function ExerciseDetailPage() {
   const [paused, setPaused] = useState(false);
   const [speed, setSpeed] = useState(1);
   const circuits = useCircuits();
+  const sessions = useSessions();
+  const canTrain = useCan('training.personal');
   const [addOpen, setAddOpen] = useState(false);
   const [addedTo, setAddedTo] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -62,7 +68,7 @@ export function ExerciseDetailPage() {
   if (!ex || ex.deletedAt) return <EmptyState page icon="exercises" title={t.detail.notFound} text={t.ui.notFoundText} actions={[{ label: t.ui.empty.allExercises, to: '/library' }]} />;
 
   const eqLabels = ex.equipmentKeys.map((k) => equipment?.find((e) => e.key === k)?.label ?? k);
-  const dose = ex.defaultMode === 'time' ? t.detail.seconds(ex.defaultDurationSec ?? 30) : t.detail.reps(ex.defaultReps ?? 10);
+  const dose = ex.defaultMode === 'time' ? ex.logsDistance ? t.running.ownPace : (isRun(ex) ? formatLength(ex.defaultDurationSec ?? 600) : t.detail.seconds(ex.defaultDurationSec ?? 30)) : t.detail.reps(ex.defaultReps ?? 10);
 
   return (
     <div className="h-full overflow-y-auto pb-8">
@@ -126,6 +132,7 @@ export function ExerciseDetailPage() {
           <h1 className="flex-1 text-3xl font-bold leading-tight">{ex.name}</h1>
           <InfoButton exerciseId={ex.id} name={ex.name} />
         </div>
+        {ex.speedKmh && <p className="mt-1 text-lg font-semibold tabular-nums">{speedLine(ex)}</p>}
         <div className="mt-2 flex flex-wrap gap-2 text-sm">
           {ex.isCustom && <Tag strong>{t.detail.custom}</Tag>}
           <Tag strong>{t.difficulty[ex.difficulty]}</Tag>
@@ -133,7 +140,8 @@ export function ExerciseDetailPage() {
           {eqLabels.map((l) => <Tag key={l}>{l}</Tag>)}
         </div>
 
-        <button onClick={() => setAddOpen(true)} className="mt-5 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">
+        {ex.id === FREE_RUN_ID && canTrain && <Link to="/run" className="mt-5 flex min-h-16 w-full items-center justify-center rounded-2xl bg-done text-xl font-black text-on-done">▶ {t.running.start}</Link>}
+        <button onClick={() => setAddOpen(true)} className={`min-h-14 w-full rounded-2xl text-lg font-bold ${ex.id === FREE_RUN_ID && canTrain ? 'mt-3 bg-surface-2' : 'mt-5 bg-accent text-on-accent'}`}>
           + {t.detail.addToCircuit}
         </button>
         {addedTo && <p className="mt-2 text-center text-done" role="status">{t.detail.addedTo(addedTo)}</p>}
@@ -146,6 +154,7 @@ export function ExerciseDetailPage() {
           {ex.isCustom && <button onClick={() => setConfirmDelete(true)} className="min-h-12 rounded-xl bg-surface-2 font-semibold text-danger">{t.detail.delete}</button>}
         </div>
 
+        <SpeedFacts ex={ex} />
         {explainer?.summary && <p className="mt-6 text-[17px] leading-snug">{explainer.summary}</p>}
         <button onClick={() => openExplainer(ex.id)} className="mt-4 flex min-h-14 w-full items-center gap-3 rounded-2xl bg-surface px-4 text-left text-[17px] font-semibold">
           <span aria-hidden className="flex size-8 items-center justify-center rounded-full border-2 border-accent font-serif italic text-accent">i</span>
@@ -154,7 +163,7 @@ export function ExerciseDetailPage() {
         </button>
         <ExerciseMuscles ex={ex} />
         <ExerciseAreas ex={ex} />
-        <MyProgress exerciseId={ex.id} name={ex.name} />
+        {ex.id === FREE_RUN_ID ? canTrain && <MyRuns sessions={sessions ?? []} /> : <MyProgress exerciseId={ex.id} name={ex.name} />}
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.detail.cues}</h2>
         <ul className="space-y-2 text-[17px]">
           {(explainer?.cues ?? ex.formCues).map((s, i) => <li key={i} className="before:mr-2 before:text-done before:content-['✓']">{s}</li>)}

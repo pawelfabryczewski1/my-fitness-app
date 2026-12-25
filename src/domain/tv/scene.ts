@@ -2,11 +2,12 @@ import { activeMs, isFinished, isHeld, isPaused, phaseLengthMs, planParts, type 
 import { shownPhase } from '../clock/shownPhase';
 import { exerciseNumber, sessionSets } from '../history/outcome';
 import { isCompleted } from '../history/stats';
+import { speedAndPace } from '../running/pace';
 import type { Circuit, Phase, Settings, Timeline, WorkoutSession } from '../types';
 import { TV_DEFAULTS, type TvExercise, type TvScene } from './protocol';
 
 /** What the TV may know about an exercise: public library content, without uploads, notes or results. */
-export type TvLibrary = Map<string, Pick<TvExercise, 'name' | 'muscles' | 'steps' | 'media'>>;
+export type TvLibrary = Map<string, Pick<TvExercise, 'name' | 'muscles' | 'steps' | 'media'> & { /** Walking and running at a fixed speed. */ speedKmh?: number }>;
 
 export interface TvWords { reps: (n: number) => string; seconds: (n: number) => string; set: (n: number, of: number) => string }
 
@@ -40,10 +41,10 @@ export function readyScene(circuit: Circuit, timeline: Timeline, minutes: number
   return { mode: 'ready', title: circuit.name, minutes, exercise: { n: 1, of: circuit.blocks.reduce((n, b) => n + b.exercises.length, 0) }, ex: first && exerciseOf(first, lib, words), ...screen(settings) };
 }
 
-function targetOf(p: Phase, words: TvWords): string | undefined {
+function targetOf(p: Phase, words: TvWords, speedKmh?: number): string | undefined {
   if (p.style === 'amrap') return undefined;
   const dose = p.targetReps ? words.reps(p.targetReps) : p.durationMs !== null ? words.seconds(Math.round(p.durationMs / 1000)) : '';
-  return [dose, p.weightKg ? `${p.weightKg}\u00a0kg` : ''].filter(Boolean).join(' · ') || undefined;
+  return [dose, speedKmh ? speedAndPace(speedKmh) : '', p.weightKg ? `${p.weightKg}\u00a0kg` : ''].filter(Boolean).join(' · ') || undefined;
 }
 
 function exerciseOf(p: Phase, lib: TvLibrary, words: TvWords): TvExercise | undefined {
@@ -51,7 +52,7 @@ function exerciseOf(p: Phase, lib: TvLibrary, words: TvWords): TvExercise | unde
   if (!info || !p.exerciseId) return undefined;
   return {
     id: p.exerciseId, name: info.name, muscles: info.muscles, steps: info.steps, media: info.media,
-    target: targetOf(p, words), side: p.side && p.side !== 'both' ? p.side : undefined,
+    target: targetOf(p, words, info.speedKmh), side: p.side && p.side !== 'both' ? p.side : undefined,
     set: p.roundsInBlock > 1 ? { n: p.round, of: p.roundsInBlock, ...(p.style === 'emom' ? { minute: true } : {}) } : undefined,
   };
 }
@@ -75,7 +76,7 @@ export function workoutScene(circuit: Circuit, timeline: Timeline, state: Player
     if (q.kind !== 'work' || same(q, last)) continue;
     last = q;
     const info = q.exerciseId ? lib.get(q.exerciseId) : undefined;
-    if (info) upcoming.push({ name: info.name, detail: [q.roundsInBlock > 1 && q.style !== 'emom' ? words.set(q.round, q.roundsInBlock) : '', targetOf(q, words)].filter(Boolean).join(' · '), picture: info.media.picture });
+    if (info) upcoming.push({ name: info.name, detail: [q.roundsInBlock > 1 && q.style !== 'emom' ? words.set(q.round, q.roundsInBlock) : '', targetOf(q, words, info.speedKmh)].filter(Boolean).join(' · '), picture: info.media.picture });
   }
   const amrap = shown.style === 'amrap';
   return {

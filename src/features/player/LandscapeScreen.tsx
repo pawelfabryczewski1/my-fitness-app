@@ -83,7 +83,7 @@ export function LandscapeScreen({ circuit, timeline, state, now, exMap, actions,
   const upcoming = v.upcomingId ? exMap.get(v.upcomingId) : undefined;
   const big = reps ? String(state.repsNow ?? p.targetReps ?? 0) : formatClock(v.rem ?? 0);
   const setText = p.style === 'emom' ? t.player.minute(p.round, p.roundsInBlock) : shown && shown.roundsInBlock > 1 ? t.tvLink.set(shown.round, shown.roundsInBlock) : undefined;
-  const goal = v.target ?? (shown?.durationMs && !amrap ? `${Math.round(shown.durationMs / 1000)} s` : undefined);
+  const goal = v.pace ?? v.target ?? (shown?.durationMs && !amrap ? `${Math.round(shown.durationMs / 1000)} s` : undefined);
   const pct = Math.round(v.done * 100);
   const kindShown = (k: VisualKind) => { setKind(k); onShownKind(k); };
   const exit = () => {

@@ -42,6 +42,7 @@ const playerPage = () => import('../features/player/PlayerPage').then((m) => ({ 
 const PlayerPage = lazy(playerPage);
 const historyDetailPage = () => import('../features/history/HistoryDetailPage').then((m) => ({ default: m.HistoryDetailPage }));
 const HistoryDetailPage = lazy(historyDetailPage);
+const FreeRunPage = lazy(() => import('../features/running/FreeRunPage').then((m) => ({ default: m.FreeRunPage })));
 const GuidedPreviewPage = lazy(() => import('../features/journeys/guided/GuidedPage').then((m) => ({ default: m.GuidedPreviewPage })));
 const ChallengePage = lazy(() => import('../features/challenges/ChallengePage').then((m) => ({ default: m.ChallengePage })));
 const ChallengeEditorPage = lazy(() => import('../features/challenges/ChallengeEditorPage').then((m) => ({ default: m.ChallengeEditorPage })));
@@ -78,7 +79,7 @@ export function App() {
 
 function AppShell() {
   const path = useLocation().pathname;
-  const inPlayer = path.endsWith('/play') || path.startsWith('/dev');
+  const inPlayer = path.endsWith('/play') || path.replace(/\/+$/, '') === '/run' || path.startsWith('/dev');
   const introOpen = useIntroOpen();
   const perms = usePermissions();
   const offline = useAccess((s) => s.offline);
@@ -126,6 +127,7 @@ function AppShell() {
           <Route path="/workouts/c/:key" element={<CollectionPage />} />
           <Route path="/circuits/:id" element={can('training.personal') ? <BuilderPage /> : <WorkoutReadOnly />} />
           <Route path="/circuits/:id/play" element={<PlayerPage />} />
+          <Route path="/run" element={<FreeRunPage />} />
           <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/journeys" element={<JourneysPage />} />
           <Route path="/journeys/new" element={<JourneyEditorPage />} />

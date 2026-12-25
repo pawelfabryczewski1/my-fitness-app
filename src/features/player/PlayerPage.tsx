@@ -22,6 +22,7 @@ import { milestoneName } from '../journeys/Milestones';
 import { MediaChoice } from '../media/MediaChoice';
 import type { VisualKind } from '../../domain/media/exerciseMedia';
 import { shownPhase } from '../../domain/clock/shownPhase';
+import { AskDistances } from '../running/AskDistances';
 import { FinishScreen } from './FinishScreen';
 import { SessionQuests } from '../challenges/SessionQuests';
 import type { Correction } from '../challenges/CorrectSheet';
@@ -282,6 +283,7 @@ export function PlayerPage() {
         rounds={amrapRounds || (done.at(-1)?.round ?? 0)} records={newRecords(sessions ?? [], session)} exerciseName={(x) => exMap.get(x)?.name ?? ''}
         journey={journeyView(session)} saved={saved || !!stored}
         quests={done.length > 0 && <SessionQuests s={session} saved={saved || !!stored} onCorrect={setFix} />}
+        runs={<AskDistances sets={sets} exMap={exMap} onChange={(next) => setFix({ sets: next, counts: fix?.counts })} />}
         onRepeat={again}
         onHome={() => { clearSaved(); navigate('/'); }}
         origin={scheduleId ? { label: t.finish.openCalendar, open: () => { clearSaved(); navigate('/calendar'); } }
