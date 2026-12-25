@@ -32,6 +32,7 @@ export function pillarOf(path: string): PillarKey | undefined {
 export function screenTitle(path: string): string {
   const root = `/${path.split('/')[1] ?? ''}`;
   if (root === '/circuits') return t.tabs.workouts;
+  if (root === '/run') return t.running.title;
   if (root === '/settings' || root === '/account' || root === '/admin') return t.tabs.settings;
   return PILLARS.flatMap((p) => p.sections).find((s) => s.to === root)?.label ?? t.nav.today;
 }

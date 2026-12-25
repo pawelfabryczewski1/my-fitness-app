@@ -12,7 +12,7 @@ import { t } from '../../i18n/en';
 import { phoneLink, useTvLink } from '../../tv/link/phone';
 import { muscleLabel } from '../../ui/labels';
 
-const words: TvWords = { reps: t.player.reps, seconds: (n) => `${n} s`, set: t.tvLink.set };
+const words: TvWords = { reps: t.player.reps, seconds: (n) => (n >= 180 && n % 60 === 0 ? `${n / 60} min` : `${n} s`), set: t.tvLink.set };
 
 /** What can be sent: files that ship with the app. Your own uploads stay on the phone. */
 function mediaOf(ex: Exercise, v: ExerciseVisuals, s: Settings): TvMedia {
@@ -40,7 +40,7 @@ export function TvLinkFeed({ circuit, timeline, state, minutes, exMap, settings 
       if (!ex) return null;
       const [link, how] = await Promise.all([db.exerciseMedia.get(id), currentExplainer(ex)]);
       const media = mediaOf(ex, visualsFor(id, link, pictureStyle), { exerciseMedia, mediaPriority } as Settings);
-      return [id, { name: ex.name, muscles: ex.primaryMuscles.slice(0, 3).map(muscleLabel), steps: how.steps.slice(0, 3), media }] as const;
+      return [id, { name: ex.name, muscles: ex.primaryMuscles.slice(0, 3).map(muscleLabel), steps: how.steps.slice(0, 3), media, ...(ex.speedKmh && { speedKmh: ex.speedKmh }) }] as const;
     })).then((all) => { if (!left) setLib(new Map(all.filter((x) => x !== null))); }).catch(() => { if (!left) setLib(new Map()); });
     return () => { left = true; };
   }, [linked, ids, exMap, exerciseMedia, mediaPriority, pictureStyle]);

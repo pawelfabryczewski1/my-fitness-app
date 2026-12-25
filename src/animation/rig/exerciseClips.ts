@@ -1019,6 +1019,15 @@ export const EXERCISE_RIG: Record<string, ExerciseRig> = {
   'low-ball-scoop': r('lowScoop', 'medball'),
   'high-ball-catch': r('highCatch', 'medball'),
   'kneeling-side-dive': r('kneelDive', 'medball'),
+
+  // walking and running by speed (seed v31)
+  'easy-walk': r('easyWalk'),
+  'light-jog': r('lightJog'),
+  'steady-run': r('steadyRun'),
+  'tempo-run': r('tempoRun'),
+  'fast-run': r('fastRun'),
+  'speed-run': r('speedRun'),
+  'free-run': r('freeRun'),
 };
 
 /** Fallback for custom exercises: guess a clip from the categories. */

@@ -2,6 +2,7 @@
 import type { Circuit, Exercise } from '../types';
 import { summarizeCircuit } from '../summary/summary';
 import { sessionToCircuit } from './plan';
+import { isRun } from '../running/pace';
 import { patternsOf } from './rules';
 import type { CoachLevel, PlanBlock, PlanExercise, PlanSession } from './types';
 
@@ -60,7 +61,7 @@ export function alternatives(of: Exercise, library: Exercise[], available: Set<s
   const patterns = patternsOf(of);
   const kinds = KIND_TAGS.filter((k) => of.categoryKeys.includes(k));
   return library
-    .filter((e) => !e.deletedAt && e.id !== of.id && !exclude.has(e.id) && RANK[e.difficulty] <= Math.max(RANK[level], RANK[of.difficulty]) && e.equipmentKeys.every((k) => available.has(k)))
+    .filter((e) => !e.deletedAt && e.id !== of.id && !exclude.has(e.id) && (isRun(of) || !isRun(e)) && RANK[e.difficulty] <= Math.max(RANK[level], RANK[of.difficulty]) && e.equipmentKeys.every((k) => available.has(k)))
     .map((e) => {
       const muscles = e.primaryMuscles.filter((m) => of.primaryMuscles.includes(m)).length;
       const kind = kinds.filter((k) => e.categoryKeys.includes(k)).length;

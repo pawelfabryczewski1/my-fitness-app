@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { workOf } from '../../domain/quests/count';
+import { isRun } from '../../domain/running/pace';
 import type { Exercise, ID, SetLog, WorkoutSession } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { Sheet } from '../../ui/Sheet';
@@ -18,7 +19,7 @@ export function CorrectSheet({ s, exMap, onSave, onClose }: { s: WorkoutSession;
   const rows = sets.map((x, i) => ({ x, i })).filter(({ x }) => x.status === 'completed');
   const known = new Map<ID, typeof rows>();
   for (const r of rows) if (!amrap(r.x) && r.x.reps !== undefined) known.set(r.x.exerciseId, [...(known.get(r.x.exerciseId) ?? []), r]);
-  const unknown = [...workOf({ ...s, sets })].filter(([, w]) => w.unknown > 0).map(([id]) => id);
+  const unknown = [...workOf({ ...s, sets })].filter(([id, w]) => w.unknown > 0 && !isRun(exMap.get(id))).map(([id]) => id);
   const name = (id: ID) => exMap.get(id)?.name ?? '—';
   const save = async () => {
     const typed = Object.fromEntries(Object.entries(counts).filter((e): e is [ID, number] => e[1] !== undefined));

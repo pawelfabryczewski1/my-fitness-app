@@ -7,6 +7,8 @@ import { ExerciseThumb } from '../media/ExerciseVisual';
 import type { CircuitExercise, Exercise } from '../../domain/types';
 import { Stepper, secs } from '../../ui/Stepper';
 import { t } from '../../i18n/en';
+import { isRun } from '../../domain/running/pace';
+import { speedLine } from '../running/parts';
 import { InfoButton } from '../explainer/InfoButton';
 
 interface Props {
@@ -34,6 +36,9 @@ export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onT
       reps: mode === 'reps' ? (item.reps ?? exercise?.defaultReps ?? 10) : undefined,
     });
 
+  const run = isRun(exercise);
+  const sec = item.durationSec ?? 40;
+  const speed = speedLine(exercise, item.mode === 'time' ? item.durationSec : undefined);
   const dose = item.mode === 'time' ? secs(item.durationSec ?? 0) : `${item.reps ?? 0} reps`;
 
   if (onToggleSelect) {
@@ -44,6 +49,7 @@ export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onT
           <div className="size-12 shrink-0 rounded-lg bg-bg p-0.5 [--visual-radius:0.5rem] has-[[data-tall]]:h-[60px] has-[[data-tall]]:p-0 has-[[data-wide]]:w-16 has-[[data-wide]]:p-0">{exercise && <ExerciseThumb exercise={exercise} className="size-full" />}</div>
           <div className="min-w-0 flex-1">
             <div className="truncate text-[17px] font-semibold">{exercise?.name ?? 'Missing exercise'}</div>
+            {speed && <div className="truncate text-sm tabular-nums">{speed}</div>}
             <div className="truncate text-sm text-muted">{dose}{item.splitSides ? ` ${t.builder.perSide}` : ''}{item.weightKg ? ` · ${item.weightKg} kg` : ''}</div>
           </div>
         </button>
@@ -58,6 +64,7 @@ export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onT
         <div className="size-12 shrink-0 rounded-lg bg-bg p-0.5 [--visual-radius:0.5rem] has-[[data-tall]]:h-[60px] has-[[data-tall]]:p-0 has-[[data-wide]]:w-16 has-[[data-wide]]:p-0 max-[389px]:hidden">{exercise && <ExerciseThumb exercise={exercise} className="size-full" />}</div>
         <button className="min-h-12 min-w-0 flex-1 text-left" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
           <div className="line-clamp-2 text-[17px] leading-tight font-semibold">{exercise?.name ?? 'Missing exercise'}</div>
+          {speed && <div className="text-sm leading-tight tabular-nums">{speed}</div>}
           <div className="truncate text-sm text-muted">
             {dose}
             {item.splitSides ? ` ${t.builder.perSide}` : ''}
@@ -79,7 +86,7 @@ export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onT
             ))}
           </div>
           {item.mode === 'time' ? (
-            <Stepper label={t.builder.time} value={item.durationSec ?? 40} step={5} min={5} max={600} format={secs} onChange={(v) => onChange({ ...item, durationSec: v })} />
+            <Stepper label={t.builder.time} value={sec} step={run && sec >= 300 ? 60 : run && sec >= 60 ? 15 : 5} min={5} max={run ? 7200 : 600} format={secs} onChange={(v) => onChange({ ...item, durationSec: v })} />
           ) : (
             <Stepper label={t.builder.reps} value={item.reps ?? 10} min={1} max={200} onChange={(v) => onChange({ ...item, reps: v })} />
           )}

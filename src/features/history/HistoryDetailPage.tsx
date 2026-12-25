@@ -17,6 +17,10 @@ import { ConfirmDialog } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
 import { Loading } from '../../ui/Loading';
 import { CorrectSheet } from '../challenges/CorrectSheet';
+import { distanceIn, formatKm, formatTime, isRun } from '../../domain/running/pace';
+import { isFreeRun, measured, runsIn } from '../../domain/running/runs';
+import { EditRunSheet } from '../running/EditRunSheet';
+import { Averages, runLine } from '../running/parts';
 import { CountedFor } from '../challenges/CountedFor';
 
 
@@ -29,6 +33,8 @@ export function HistoryDetailPage() {
   const journey = useJourney(s?.journeyId);
   const { timeZone } = calendarDefaults(useSettings()?.calendar);
   const [notes, setNotes] = useState('');
+  /** The run being edited, by its place in the sets. */
+  const [editing, setEditing] = useState<number>();
   const [confirm, setConfirm] = useState(false);
   // A challenge can ask for the missing numbers of a workout.
   const [params, setParams] = useSearchParams();
@@ -41,6 +47,9 @@ export function HistoryDetailPage() {
   const vol = Math.round(volume(s.sets));
   const again = repeatUrl(s, circuit ?? undefined, journey ?? undefined);
   const tally = sessionTally(s);
+  const runs = exMap ? measured(s.sets, exMap) : [];
+  const own = isFreeRun(s);
+  const [result] = own ? runsIn(s) : [];
 
   return (
     <div className="h-full overflow-y-auto pb-10">
@@ -58,6 +67,8 @@ export function HistoryDetailPage() {
         </div>
 
         <p className="mt-3 text-[17px]"><span className="font-semibold text-done">{t.history.exercisesDone(tally.done)}</span>{tally.skipped > 0 && <span className="text-muted"> · {t.history.skipped(tally.skipped)}</span>}</p>
+        {result && <div className="mt-4 max-w-md"><p className="mb-2 text-xl font-bold tabular-nums">{formatKm(result.distanceM)}</p><Averages kmh={result.kmh} paceSec={result.paceSec} /></div>}
+        {own && runs.map(({ x, i }) => <button key={i} onClick={() => setEditing(i)} className="mt-3 min-h-12 w-full max-w-md rounded-xl bg-surface-2 font-semibold">✎ {x.distanceM ? t.running.edit : t.running.addDistance}</button>)}
         {journey && !journey.deletedAt && <Link to={`/journeys/${journey.id}`} aria-label={`${t.history.journey}: ${journey.name}`} className="mt-2 inline-flex min-h-11 items-center"><JourneyMark j={journey} /></Link>}
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.rpe}</h2>
@@ -77,24 +88,30 @@ export function HistoryDetailPage() {
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.exercises}</h2>
         <ul className="space-y-2">
-          {byExercise(s).map((line) => (
+          {byExercise(s).map((line) => {
+            const ex = exMap?.get(line.exerciseId);
+            return (
             <li key={line.exerciseId} className="rounded-2xl bg-surface p-3">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[17px] font-semibold">{exMap?.get(line.exerciseId)?.name ?? '—'}</span>
+                <span className="text-[17px] font-semibold">{ex?.name ?? '—'}</span>
                 {line.skipped > 0 && <span className="text-sm text-muted">{t.history.skipped(line.skipped)}</span>}
               </div>
               <div className="mt-1 flex flex-wrap gap-1.5">
                 {line.sets.filter((x) => x.status === 'completed').map((x, i) => (
                   <span key={i} className="rounded-md bg-surface-2 px-2 py-0.5 text-sm tabular-nums">
                     {x.side && x.side !== 'both' ? `${x.side === 'left' ? 'L' : 'R'} ` : ''}
-                    {x.weightKg ? `${x.weightKg} kg × ` : ''}{x.reps ? `${x.reps}` : x.actualDurationMs ? `${Math.round(x.actualDurationMs / 1000)} s` : '✓'}
+                    {x.weightKg ? `${x.weightKg} kg × ` : ''}{x.reps ? `${x.reps}` : x.actualDurationMs ? x.distanceM ? runLine(x.distanceM, x.actualDurationMs) : isRun(ex) ? `${formatTime(x.actualDurationMs / 1000)}${ex?.speedKmh ? ` · ${t.running.about(formatKm(distanceIn(ex.speedKmh, x.actualDurationMs / 1000)))}` : ''}` : `${Math.round(x.actualDurationMs / 1000)} s` : '✓'}
                   </span>
                 ))}
               </div>
+              {!own && runs.filter(({ x }) => x.exerciseId === line.exerciseId).map(({ x, i }, n, all) => (
+                <button key={i} onClick={() => setEditing(i)} className="mt-2 min-h-11 w-full rounded-xl bg-surface-2 text-[15px] font-semibold">✎ {x.distanceM ? t.running.edit : t.running.addDistance}{all.length > 1 ? ` (${n + 1})` : ''}</button>
+              ))}
             </li>
-          ))}
+            );
+          })}
         </ul>
-        {completed(s.sets).length > 0 && <button onClick={() => setCorrecting(true)} className="mt-2 min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{t.quests.correct}</button>}
+        {!own && completed(s.sets).length > 0 && <button onClick={() => setCorrecting(true)} className="mt-2 min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{t.quests.correct}</button>}
         <CountedFor s={s} />
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.notes}</h2>
@@ -107,6 +124,7 @@ export function HistoryDetailPage() {
         <button onClick={() => setConfirm(true)} className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold text-danger">{t.history.delete}</button>
       </div>
       {correcting && exMap && <CorrectSheet s={s} exMap={exMap} onClose={() => setCorrecting(false)} onSave={async (c) => { await sessionsRepo.update(s.id, c); toast(t.quests.toast.corrected); }} />}
+      {editing !== undefined && s.sets[editing] && <EditRunSheet s={s} index={editing} onClose={() => setEditing(undefined)} onSave={async (patch) => { await sessionsRepo.update(s.id, patch); toast(t.running.edited); }} />}
       {confirm && <ConfirmDialog title={t.history.deleteTitle} body={t.history.deleteBody} confirmLabel={t.history.delete}
         onCancel={() => setConfirm(false)} onConfirm={async () => { await sessionsRepo.remove(s.id); toast(t.ui.done.historyDeleted); navigate('/history', { replace: true }); }} />}
     </div>

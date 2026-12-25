@@ -115,6 +115,10 @@ export interface Exercise extends SyncMeta {
   defaultMode: ExerciseMode;
   defaultDurationSec?: number;
   defaultReps?: number;
+  /** Walking and running at one speed, in km/h; the pace is worked out from it. */
+  speedKmh?: number;
+  /** You enter the distance afterwards, so its average speed and pace are known (Free Run). */
+  logsDistance?: boolean;
   isUnilateral: boolean;
   instructions: string[]; // 3 to 5 steps
   formCues: string[];
@@ -299,6 +303,8 @@ export interface SetLog {
   weightKg?: number;
   /** AMRAP: whole rounds of its exercises. Missing = never entered. */
   rounds?: number;
+  /** Metres, entered by you. Average speed and pace come from this and the time, and are never stored. */
+  distanceM?: number;
 }
 
 export interface WorkoutSession extends SyncMeta {

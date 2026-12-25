@@ -1,6 +1,7 @@
 // Builds one workout from a request (typed in words or picked with chips), using only the exercise
 // library. Every choice that shaped it is returned in `why`, so it can be shown and questioned.
 import type { Exercise } from '../types';
+import { isRun } from '../running/pace';
 import { MUSCLE_GROUPS } from '../search/workoutFilters';
 import { sessionSeconds, type Match } from './edit';
 import { exerciseMatcher } from './plan';
@@ -78,7 +79,7 @@ function choose(c: Context, is: (e: Exercise) => boolean, areas: Area[], max: nu
     const named = main && q.words.some((w) => name.includes(w)) && !isStretchy(e);
     if (e.deletedAt || used.has(e.id) || !(is(e) || named) || !e.equipmentKeys.every((k) => c.allowed.has(k))) return [];
     if (LEVEL_RANK[e.difficulty] > LEVEL_RANK[c.level] || dislikes.some((d) => name.includes(d)) || (q.noJumps && isJump(e))) return [];
-    if (NEEDS_MORE.test(name) && !q.words.some((w) => name.includes(w))) return [];
+    if ((NEEDS_MORE.test(name) || isRun(e)) && !q.words.some((w) => name.includes(w))) return [];
     const picked = main ? c.muscles?.keys : undefined;
     const fit = picked ? (picked.includes(e.primaryMuscles[0]) ? 2 : e.primaryMuscles.some((m) => picked.includes(m)) ? 1 : 0) : areas.length ? Math.max(...areas.map((a) => areaFit(e, a))) : 0;
     if ((picked || areas.length) && !fit) return [];

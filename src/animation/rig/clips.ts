@@ -1,3 +1,4 @@
+import { GAIT_CLIPS } from './gaitClips';
 import { MOVE_CLIPS } from './moveClips';
 import { BAR_Y, FLOOR, type Clip, type Pose } from './rig';
 
@@ -284,4 +285,5 @@ export const CLIPS: Record<string, Clip> = {
   hurdleSitSwitch: front([P({ t: -22, a: [40, 60, 70, 75], l: [98, -80, 88, 88], pin: { joint: 'pelvis', at: [50, FLOOR - 3] } }), P({ t: 0, a: [30, 10, 30, 10], l: [140, 10, 140, 10], pin: { joint: 'pelvis', at: [50, FLOOR - 3] } }), P({ t: 22, a: [70, 75, 40, 60], l: [88, 88, 98, -80], pin: { joint: 'pelvis', at: [50, FLOOR - 3] } })], { accent: 'legs', period: 3.4 }),
 
   ...MOVE_CLIPS,
+  ...GAIT_CLIPS,
 };

@@ -1,6 +1,7 @@
 // Rule-based coach: no AI, no network. Turns the coach prompt's rules into code:
 // levels (section 4–5), session structure and defaults (6.2), high-low and match-day logic (6.4),
 // readiness changes (7) and the safety rules (3). Output is the same plan format the AI coach uses.
+import { isRun } from '../running/pace';
 import type { Exercise } from '../types';
 import { plusDays, weekdayOf } from '../calendar/time';
 import { WEEKDAYS } from './context';
@@ -71,6 +72,7 @@ export function makePool(library: Exercise[], available: Set<string>, profile: C
   for (const e of library) {
     if (e.deletedAt || !e.equipmentKeys.every((k) => available.has(k))) continue;
     if (LEVEL_RANK[e.difficulty] > LEVEL_RANK[level]) continue;
+    if (isRun(e)) continue; // needs a road or a treadmill, and more than the half minute a circuit gives
     const name = e.name.toLowerCase();
     if (dislikes.some((d) => name.includes(d))) continue;
     for (const p of patternsOf(e)) byPattern.set(p, [...(byPattern.get(p) ?? []), e]);

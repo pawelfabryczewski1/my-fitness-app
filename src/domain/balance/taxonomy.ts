@@ -47,7 +47,7 @@ const UPPER = ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'forearms'];
 
 const BALANCE = /\bbalance\b|hip airplane|tree pose|half.moon|crow pose|crane pose|freestanding handstand|standing split hold|knee raise hold|stick landing|leg stick|drop landing|snap.down/;
 const FOOTWORK = /shuttle|shuffle|carioca|sprint(?!er)|\bdrill\b|build.up run|direction change|footwork|\bdash\b|side dive|(low|high) ball|reaction/;
-const STEADY = /steady|\bjog|march|treadmill|running in place|\bwalk\b/;
+const STEADY = /steady|\bjog|march|treadmill|running in place|\bwalk\b|\b(tempo|free) run\b/;
 const STRETCH = /stretch|\bfold\b|\bpnf\b|\bpose\b|pancake|straddle|toe touch|hamstring glide|half split|legs up the wall/;
 const JOINT_WORK = /circle|\bcars\b|rotation|opener|cat.cow|angels|thread the needle|windmill|t.spine|squeeze|scorpion|swings?\b|overhead reach|hip lift|knee reach|extension to twist|neck tilt|breathing|puppy/;
 const ONE_LEG = /single.leg|one.leg|pistol|split squat|step.up|curtsy|skater/;
@@ -156,7 +156,7 @@ function flexibilityAreas(out: Set<TrainingArea>, name: string, has: Has) {
 
 function cardioAreas(out: Set<TrainingArea>, name: string, has: Has, machine: boolean) {
   if (STEADY.test(name)) { out.add('continuous'); out.add('aerobic'); return; }
-  if (/interval|sprint(?!er)|shuttle/.test(name)) { out.add('intervals'); out.add('anaerobic'); return; }
+  if (/interval|sprint(?!er)|shuttle|speed run/.test(name)) { out.add('intervals'); out.add('anaerobic'); return; }
   if (has('explosiveHiit') || (has('plyometric') && has('hiit'))) { out.add('highIntensity'); out.add('anaerobic'); return; }
   if (has('warmup') || machine || !has('hiit')) { out.add('aerobic'); if (machine) out.add('continuous'); return; }
   out.add('highIntensity');

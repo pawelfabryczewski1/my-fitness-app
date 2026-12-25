@@ -5,6 +5,8 @@ import { useExerciseMap } from '../../data/hooks';
 import { exerciseHistories, formatBest, formatGain, type ExerciseHistory, type RecordKind } from '../../domain/history/records';
 import type { WorkoutSession } from '../../domain/types';
 import { t } from '../../i18n/en';
+import { allRuns } from '../../domain/running/runs';
+import { RunRecords } from '../running/RunRecords';
 import { Loading } from '../../ui/Loading';
 
 const KINDS: RecordKind[] = ['weight', 'reps', 'time'];
@@ -18,12 +20,15 @@ export function RecordsView({ sessions }: { sessions: WorkoutSession[] }) {
   const all = useMemo(() => [...exerciseHistories(sessions).values()].sort((a, b) => b.record.at - a.record.at), [sessions]);
   if (!exercises) return <Loading className="p-4" />;
   // Exercises you deleted keep their sets in history, but have no page to open.
-  const shown = all.flatMap((h) => { const ex = exercises.get(h.exerciseId); return ex && !ex.deletedAt ? [{ h, name: ex.name }] : []; });
-  if (!shown.length) return <EmptyState icon="progress" title={t.ui.empty.records} text={t.ui.empty.recordsText} actions={[{ label: t.ui.empty.findWorkout, to: '/workouts' }]} />;
+  // Free Run is about distance and pace, which have their own section.
+  const runs = allRuns(sessions).length > 0;
+  const shown = all.flatMap((h) => { const ex = exercises.get(h.exerciseId); return ex && !ex.deletedAt && !(ex.logsDistance && runs) ? [{ h, name: ex.name }] : []; });
+  if (!shown.length && !runs) return <EmptyState icon="progress" title={t.ui.empty.records} text={t.ui.empty.recordsText} actions={[{ label: t.ui.empty.findWorkout, to: '/workouts' }]} />;
 
   return (
     <div className="px-4 pt-4">
-      <p className="text-[15px] text-muted">{t.records.intro}</p>
+      <RunRecords sessions={sessions} className="mb-5" />
+      {shown.length > 0 && <p className="text-[15px] text-muted">{t.records.intro}</p>}
       {KINDS.map((kind) => {
         const rows = shown.filter((r) => r.h.kind === kind);
         if (!rows.length) return null;

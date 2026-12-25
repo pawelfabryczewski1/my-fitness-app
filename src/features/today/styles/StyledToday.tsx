@@ -6,6 +6,7 @@ import type { CalendarData } from '../../calendar/calendarUI';
 import { useCalendarData } from '../../calendar/calendarUI';
 import { todayQuest } from '../../challenges/TodayQuest';
 import { useQuests } from '../../challenges/useQuests';
+import { RunBar } from '../../running/RunCard';
 import { useUnsaved } from '../../player/useUnsaved';
 import { Cover } from './Cover';
 import { Deck } from './Deck';
@@ -37,5 +38,5 @@ function Page({ style, data, available }: { style: Styled; data: CalendarData; a
   // eslint-disable-next-line react-hooks/exhaustive-deps -- `unsaved` is a new object each time; its parts say when it changed
   const v = useMemo(() => todayView(data, unsaved, available, todayQuest(quests)), [data, available, quests, unsaved?.to, unsaved?.finished]);
   const Style = PAGES[style];
-  return <Style v={v} onDrop={drop} />;
+  return <div className="flex h-full flex-col"><div className="min-h-0 flex-1"><Style v={v} onDrop={drop} /></div><RunBar /></div>;
 }

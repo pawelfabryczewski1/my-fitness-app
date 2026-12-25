@@ -8,6 +8,8 @@ import { CountsTowards } from '../challenges/CountsTowards';
 import { WorkoutFacts } from '../workouts/WorkoutMeta';
 import { CueToggles, TransitionPicker } from './CueToggles';
 import { t } from '../../i18n/en';
+import { formatLength, isRun } from '../../domain/running/pace';
+import { speedLine } from '../running/parts';
 import { AirPlayButton } from '../tv/AirPlayButton';
 import { AutoNextSwitch, Switch } from '../tv/TvScreenSheet';
 import { TvFeed } from '../tv/TvFeed';
@@ -23,6 +25,13 @@ interface Props {
   journeyName?: string;
   /** Name of the home screen Back returns to. */
   backLabel?: string;
+}
+
+/** "10 min (10 km/h · 6:00 min/km · 1.67 km)" */
+function runDose(ex: Exercise | undefined, sec = 0): string | undefined {
+  if (!isRun(ex)) return undefined;
+  const speed = speedLine(ex, sec);
+  return `${formatLength(sec)}${speed ? ` (${speed})` : ''}`;
 }
 
 export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, onBack, journeyName, backLabel }: Props) {
@@ -85,7 +94,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
                 </span>
               </div>
               <div className="text-[15px] text-muted">
-                {b.exercises.map((x) => `${exMap.get(x.exerciseId)?.name ?? '?'} ${x.mode === 'time' ? `${x.durationSec}s` : `×${x.reps}`}${x.weightKg ? ` @ ${x.weightKg}\u00a0kg` : ''}`).join(' · ')}
+                {b.exercises.map((x) => `${exMap.get(x.exerciseId)?.name ?? '?'} ${x.mode === 'time' ? runDose(exMap.get(x.exerciseId), x.durationSec) ?? `${x.durationSec}s` : `×${x.reps}`}${x.weightKg ? ` @ ${x.weightKg}\u00a0kg` : ''}`).join(' · ')}
               </div>
             </li>
           ))}

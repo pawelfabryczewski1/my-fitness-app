@@ -13,6 +13,7 @@ import { musclesEn } from './muscles.en';
 import { balanceEn } from './balance.en';
 import { guidedEn } from './guided.en';
 import { questsEn } from './quests.en';
+import { runningEn } from './running.en';
 import { accessEn } from './access.en';
 export const en = {
   appName: 'LevelApp',
@@ -56,6 +57,7 @@ export const en = {
   ui: uiEn,
   guided: guidedEn,
   quests: questsEn,
+  running: runningEn,
   access: accessEn,
   library: {
     title: 'Exercises',

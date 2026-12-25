@@ -66,7 +66,7 @@ export interface PlayerProps {
 export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, videoPaused, onShownKind }: PlayerProps) {
   const settings = useSettings();
   const picture = settings?.workoutPicture ?? 'animated';
-  const { p, paused, held, color, isRest, shown, ex, block, cx, rem, len, reps, progressText, target, upcomingId, lastWork, lastResult, showLog, timeText, done } = phaseView(circuit, timeline, state, now, exMap);
+  const { p, paused, held, color, isRest, shown, ex, block, cx, rem, len, reps, progressText, dose, pace, upcomingId, lastWork, lastResult, showLog, timeText, done } = phaseView(circuit, timeline, state, now, exMap);
 
   return (
     <div className="pt-safe pb-safe px-safe flex h-full flex-col select-none" style={{ background: isRest && p.kind !== 'getReady' ? 'color-mix(in srgb, var(--color-rest) 14%, var(--color-bg))' : undefined }}>
@@ -128,6 +128,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, vi
             <InfoButton exerciseId={ex.id} name={ex.name} onOpen={() => actions.openInfo(ex.id, cx?.notes)} />
           </div>
         )}
+        {pace && <p className={`shrink-0 px-3 text-center font-bold tabular-nums sideways:col-start-2 ${SMALL}`}>{pace}</p>}
 
         {/* quick log during rest */}
         {showLog && (
@@ -156,7 +157,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, vi
               <Adjust label={t.player.minus10} text="−10" onClick={() => actions.adjust(-10_000)} />
               <div className="flex h-full max-h-[min(36dvh,calc(100vw-180px))] min-w-0 items-center sideways:max-h-none">
                 <RingClock fraction={len ? (rem ?? 0) / len : 0} color={color} label={formatClock(rem ?? 0)}
-                  caption={p.style === 'amrap' ? `${t.player.amrapRounds}: ${state.results[p.index]?.amrapRounds ?? 0}` : target} />
+                  caption={p.style === 'amrap' ? `${t.player.amrapRounds}: ${state.results[p.index]?.amrapRounds ?? 0}` : dose} />
               </div>
               <Adjust label={t.player.plus10} text="+10" onClick={() => actions.adjust(10_000)} />
             </>
