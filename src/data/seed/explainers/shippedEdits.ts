@@ -1329,7 +1329,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "anGwtUL3FrY",
+          "url": "https://www.youtube.com/watch?v=anGwtUL3FrY",
+          "title": "Speed Ladder / Ali Shuffle Exercise",
+          "channel": "PLAE",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -12512,7 +12520,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "BNCoPtTfHEI",
+          "url": "https://www.youtube.com/watch?v=BNCoPtTfHEI",
+          "title": "CARIOCA - SPEED & AGILITY LADDER DRILLS - FOOTWORK, QUICKNESS & SPEED TRAINING DRILL",
+          "channel": "King Sports",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -26480,7 +26496,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "fLqrMzzU75o",
+          "url": "https://www.youtube.com/watch?v=fLqrMzzU75o",
+          "title": "How To Do HIGH KNEE SPRINTS IN PLACE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
@@ -27770,7 +27794,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "9PDkdZD2eWA",
+          "url": "https://www.youtube.com/watch?v=9PDkdZD2eWA",
+          "title": "How To Do The AGILITY LADDER FORWARD ICKEY SHUFFLE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -27963,7 +27995,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "hBfrfxvdr1w",
+          "url": "https://www.youtube.com/watch?v=hBfrfxvdr1w",
+          "title": "Low Box Straddle Jumps",
+          "channel": "SuperTrening",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000005,
       "updatedBy": "admin"
     }
@@ -30001,7 +30041,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "wwXtPim9YBo",
+          "url": "https://www.youtube.com/watch?v=wwXtPim9YBo",
+          "title": "Alternating lateral box hop",
+          "channel": "Uncommon Athlete",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
@@ -31477,7 +31525,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "TvppoqEGlD8",
+          "url": "https://www.youtube.com/watch?v=TvppoqEGlD8",
+          "title": "How to do Toe Taps On Step | Joanna Soh",
+          "channel": "Joanna Soh",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800190,
       "updatedBy": "admin"
     }
@@ -35594,7 +35650,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "i6hpwBoNXWc",
+          "url": "https://www.youtube.com/watch?v=i6hpwBoNXWc",
+          "title": "Reverse Linear 2 In 2 Out",
+          "channel": "SKLZ",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -35658,7 +35722,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ZPJ8Eek1KQ0",
+          "url": "https://www.youtube.com/watch?v=ZPJ8Eek1KQ0",
+          "title": "How To Do An AGILITY LADDER FEET CRISS CROSS WITH TUCK JUMP | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000021,
       "updatedBy": "admin"
     }
@@ -35721,7 +35793,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "DAQnxuCkpfs",
+          "url": "https://www.youtube.com/watch?v=DAQnxuCkpfs",
+          "title": "Speed Ladder - Crossover Step",
+          "channel": "Kentucky Strength & Conditioning",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -35785,7 +35865,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "vPj-1DoLs3U",
+          "url": "https://www.youtube.com/watch?v=vPj-1DoLs3U",
+          "title": "Agility Ladder: Two Feet Bunny Hops - (GetFitivity.com)",
+          "channel": "Guy Pistone",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -35975,7 +36063,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "01dd_6uReOU",
+          "url": "https://www.youtube.com/watch?v=01dd_6uReOU",
+          "title": "Agility Ladder - Hip Twist",
+          "channel": "Optimal Fitness and Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000022,
       "updatedBy": "admin"
     }
@@ -36039,7 +36135,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "46R02otppxA",
+          "url": "https://www.youtube.com/watch?v=46R02otppxA",
+          "title": "Hopscotch - AGILITY LADDER",
+          "channel": "Adam Clark Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -36103,7 +36207,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Bzmqt8VulY8",
+          "url": "https://www.youtube.com/watch?v=Bzmqt8VulY8",
+          "title": "Ladder Drill Jumping Jacks",
+          "channel": "pinnaclefit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
@@ -36229,7 +36341,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "xIz77ynRIZc",
+          "url": "https://www.youtube.com/watch?v=xIz77ynRIZc",
+          "title": "How To Do An AGILITY LADDER 2 IN 2 OUT Drill | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
@@ -36292,7 +36412,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "0382DkMR6tQ",
+          "url": "https://www.youtube.com/watch?v=0382DkMR6tQ",
+          "title": "How To Do An AGILITY LADDER LATERAL 2 IN 2 OUT DRILL | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
@@ -36356,7 +36484,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "BArjw9raW5k",
+          "url": "https://www.youtube.com/watch?v=BArjw9raW5k",
+          "title": "Agility Ladder Single Leg Lateral Hop",
+          "channel": "MORI Studio",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
@@ -36482,7 +36618,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "DE2t_jwwwP4",
+          "url": "https://www.youtube.com/watch?v=DE2t_jwwwP4",
+          "title": "Agility Ladder 2-Foot Lateral Run",
+          "channel": "MORI Studio",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
@@ -36670,7 +36814,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "6CzjvLYI_ig",
+          "url": "https://www.youtube.com/watch?v=6CzjvLYI_ig",
+          "title": "How To Do The AGILITY LADDER FORWARD SINGLE LEG HOP | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
@@ -36733,7 +36885,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "4a1YW0ldkq0",
+          "url": "https://www.youtube.com/watch?v=4a1YW0ldkq0",
+          "title": "How To Do The AGILITY LADDER ONE STEP DRILL | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
@@ -36797,7 +36957,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ViYO4EmlGaQ",
+          "url": "https://www.youtube.com/watch?v=ViYO4EmlGaQ",
+          "title": "Ladder Drill: Slalom Jump",
+          "channel": "Knight Performance Factory",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
@@ -36860,7 +37028,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "xx7w23chqVw",
+          "url": "https://www.youtube.com/watch?v=xx7w23chqVw",
+          "title": "How To Do The AGILITY LADDER TWO STEP DRILL | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
@@ -37460,7 +37636,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "wwO7DZHuAlM",
+          "url": "https://www.youtube.com/watch?v=wwO7DZHuAlM",
+          "title": "Box Step Off to Lateral Bound",
+          "channel": "Guild Training Systems",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000024,
       "updatedBy": "admin"
     }
@@ -38166,7 +38350,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "-3kmbF30YYE",
+          "url": "https://www.youtube.com/watch?v=-3kmbF30YYE",
+          "title": "How To Do An AGILITY LADDER LATERAL SHUFFLE DRILL | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
@@ -46236,7 +46428,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "X4-1Uk977sw",
+          "url": "https://www.youtube.com/watch?v=X4-1Uk977sw",
+          "title": "Carioca or Grapevine",
+          "channel": "Dr. Christy Lee",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
@@ -46299,7 +46499,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "uNhPDlJOQBw",
+          "url": "https://www.youtube.com/watch?v=uNhPDlJOQBw",
+          "title": "15 Agility Drills You Can Do In 10 Square Feet",
+          "channel": "Men's Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
@@ -46496,7 +46704,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "HBK7Zo9qYXE",
+          "url": "https://www.youtube.com/watch?v=HBK7Zo9qYXE",
+          "title": "Quick feet front-to-back drill",
+          "channel": "Evolution Trainers",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
@@ -46559,7 +46775,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "wKv5xJdJ5Hw",
+          "url": "https://www.youtube.com/watch?v=wKv5xJdJ5Hw",
+          "title": "How To Do FAST FEET SCISSOR HOPS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
@@ -46623,7 +46847,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "J4IG4ItEAlY",
+          "url": "https://www.youtube.com/watch?v=J4IG4ItEAlY",
+          "title": "Box Jump Rebound",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
@@ -52826,7 +53058,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JpblDR5bXo4",
+          "url": "https://www.youtube.com/watch?v=JpblDR5bXo4",
+          "title": "Single Leg Line Hops",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000019,
       "updatedBy": "admin"
     }
@@ -54426,7 +54666,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "hAEKq0eVb7o",
+          "url": "https://www.youtube.com/watch?v=hAEKq0eVb7o",
+          "title": "Activ8 | Split Squat Oscillating Jumps",
+          "channel": "Activ8",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000006,
       "updatedBy": "admin"
     }
