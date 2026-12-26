@@ -7972,7 +7972,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "lutLIlFCkuw",
+          "url": "https://www.youtube.com/watch?v=lutLIlFCkuw",
+          "title": "Barbell Cossack Squat",
+          "channel": "Lift Lab Co.",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800111,
       "updatedBy": "admin"
     }
@@ -8752,7 +8760,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "9cVPXS8yGQw",
+          "url": "https://www.youtube.com/watch?v=9cVPXS8yGQw",
+          "title": "Bear Plank",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
@@ -13525,7 +13541,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Ne-m-p2KGVg",
+          "url": "https://www.youtube.com/watch?v=Ne-m-p2KGVg",
+          "title": "Cossack squat pulses",
+          "channel": "Be Better",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
@@ -14998,7 +15022,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "H_wDI7dyDms",
+          "url": "https://www.youtube.com/watch?v=H_wDI7dyDms",
+          "title": "Deadbug (isometric hold)",
+          "channel": "FitLife Fitness, Aquatics and Physical Therapy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
@@ -16147,7 +16179,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "XtU2VQVuLYs",
+          "url": "https://www.youtube.com/watch?v=XtU2VQVuLYs",
+          "title": "Diamond Push Up",
+          "channel": "Marcus Filly",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
@@ -24816,7 +24856,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "57Cl_ANP1LY",
+          "url": "https://www.youtube.com/watch?v=57Cl_ANP1LY",
+          "title": "How to do Hand Release Push ups by Wodstar",
+          "channel": "Wodstar",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
@@ -24939,7 +24987,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "YAvSMC_BFkM",
+          "url": "https://www.youtube.com/watch?v=YAvSMC_BFkM",
+          "title": "Face to Wall Handstand Hold - Demonstration",
+          "channel": "CrossFit Sua Sponte",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
@@ -25002,7 +25058,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "sqDdHFC1KYk",
+          "url": "https://www.youtube.com/watch?v=sqDdHFC1KYk",
+          "title": "Hanging Oblique Raises",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800129,
       "updatedBy": "admin"
     }
@@ -25202,7 +25266,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "kFe9LzWT5gg",
+          "url": "https://www.youtube.com/watch?v=kFe9LzWT5gg",
+          "title": "Adductor Squeeze Hanging Knee Raise",
+          "channel": "Joshua Davidson S&C",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800129,
       "updatedBy": "admin"
     }
@@ -32966,7 +33038,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "jWxvty2KROs",
+          "url": "https://www.youtube.com/watch?v=jWxvty2KROs",
+          "title": "How to Do：KNEE PUSH-UPS",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
@@ -33356,7 +33436,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "rdvzNiaDrZQ",
+          "url": "https://www.youtube.com/watch?v=rdvzNiaDrZQ",
+          "title": "Kneeling Adductor Slide",
+          "channel": "EVO Performance Therapy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800128,
       "updatedBy": "admin"
     }
@@ -34644,7 +34732,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "BGiozcgSt_Q",
+          "url": "https://www.youtube.com/watch?v=BGiozcgSt_Q",
+          "title": "L-Sit Progression on Floor",
+          "channel": "InvictusFitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
@@ -42773,7 +42869,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "TyiujJcZHVY",
+          "url": "https://www.youtube.com/watch?v=TyiujJcZHVY",
+          "title": "Exercise Library: Plank Arm Raises",
+          "channel": "DAREBEE",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
@@ -45890,7 +45994,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "lkc2e4a-Cbs",
+          "url": "https://www.youtube.com/watch?v=lkc2e4a-Cbs",
+          "title": "Wall Straddle Pulses",
+          "channel": "The Tallant Method",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800129,
       "updatedBy": "admin"
     }
@@ -45953,7 +46065,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "vFvXQ6xuBv0",
+          "url": "https://www.youtube.com/watch?v=vFvXQ6xuBv0",
+          "title": "Supine Straddle Circles",
+          "channel": "Jack White",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
@@ -46420,7 +46540,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "_oFQ3G5iwtc",
+          "url": "https://www.youtube.com/watch?v=_oFQ3G5iwtc",
+          "title": "Reverse Plank - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
@@ -46547,7 +46675,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "zmybubRi1TU",
+          "url": "https://www.youtube.com/watch?v=zmybubRi1TU",
+          "title": "RKC Plank: How to Do It Right!",
+          "channel": "Testosterone Nation",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
@@ -49422,7 +49558,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "2sugVdSv20Q",
+          "url": "https://www.youtube.com/watch?v=2sugVdSv20Q",
+          "title": "Adductor Side Plank (Inner Thigh)",
+          "channel": "Michael Jordan PT",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
@@ -49822,7 +49966,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "9wtDiryMjBQ",
+          "url": "https://www.youtube.com/watch?v=9wtDiryMjBQ",
+          "title": "Inner Thigh Circles",
+          "channel": "Freedom Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
@@ -49885,7 +50037,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "COsj5gLv0KQ",
+          "url": "https://www.youtube.com/watch?v=COsj5gLv0KQ",
+          "title": "How to do Inner Thigh Lift | Joanna Soh",
+          "channel": "Joanna Soh",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
@@ -51239,7 +51399,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "IgyvReCgFL4",
+          "url": "https://www.youtube.com/watch?v=IgyvReCgFL4",
+          "title": "Ball Squeeze Single Leg Glute Bridge",
+          "channel": "Heath Matthews",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
@@ -51892,7 +52060,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "__V4UEzKSBg",
+          "url": "https://www.youtube.com/watch?v=__V4UEzKSBg",
+          "title": "Single Leg Squat to a Box",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800114,
       "updatedBy": "admin"
     }
@@ -54618,7 +54794,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "UH6q3AEb67o",
+          "url": "https://www.youtube.com/watch?v=UH6q3AEb67o",
+          "title": "Squat with ball between knees",
+          "channel": "Venture Rehabilitation Sciences Group",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
@@ -55250,7 +55434,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "G1P40sil7dU",
+          "url": "https://www.youtube.com/watch?v=G1P40sil7dU",
+          "title": "How To Do A DUMBBELL SIDE LUNGE WITH LATERAL RAISE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
@@ -57068,7 +57260,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "XnPTlqC3HNQ",
+          "url": "https://www.youtube.com/watch?v=XnPTlqC3HNQ",
+          "title": "Star Side Plank",
+          "channel": "Elite Performance Institute",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
@@ -58478,7 +58678,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "alekPnYw-us",
+          "url": "https://www.youtube.com/watch?v=alekPnYw-us",
+          "title": "Hollow to Superman",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
@@ -59556,7 +59764,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "aDG5m7BRhSQ",
+          "url": "https://www.youtube.com/watch?v=aDG5m7BRhSQ",
+          "title": "Tempo Bodyweight Squat – Build Control, Strength & Perfect Depth",
+          "channel": "Train With Cuz",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
@@ -61864,7 +62080,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "-QEE1Q4iW-w",
+          "url": "https://www.youtube.com/watch?v=-QEE1Q4iW-w",
+          "title": "Turkish Get-Up",
+          "channel": "Testosterone Nation",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -63345,7 +63569,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "VpuoE246W1Y",
+          "url": "https://www.youtube.com/watch?v=VpuoE246W1Y",
+          "title": "How To Do Wall Walks | Exercise Guide",
+          "channel": "Bodybuilding.com",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
@@ -64224,7 +64456,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "rqgnfBf4n88",
+          "url": "https://www.youtube.com/watch?v=rqgnfBf4n88",
+          "title": "Slow Eccentric Sumo Squats",
+          "channel": "Rachel Trotta: Certified Personal Trainer",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
