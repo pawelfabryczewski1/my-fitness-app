@@ -783,7 +783,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "UrRUCOHJ0Zg",
+          "url": "https://www.youtube.com/watch?v=UrRUCOHJ0Zg",
+          "title": "90:90 Hip Mobility + FRC Isometric Contractions (PAILS and RAILS)",
+          "channel": "Mike Dewar | J2FIT Strength & Conditioning",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
@@ -2809,7 +2817,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Zli1UXH9ZeE",
+          "url": "https://www.youtube.com/watch?v=Zli1UXH9ZeE",
+          "title": "Band Overhead Press",
+          "channel": "FitnessBlender",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
@@ -3253,7 +3269,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Y3H17rshgZE",
+          "url": "https://www.youtube.com/watch?v=Y3H17rshgZE",
+          "title": "How To Do A RESISTANCE BAND BENT OVER ROW | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
@@ -5047,7 +5071,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "2K6U6ScTdUI",
+          "url": "https://www.youtube.com/watch?v=2K6U6ScTdUI",
+          "title": "How To Do Resistance Band Lat Pull Down",
+          "channel": "Calixpert",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
@@ -5174,7 +5206,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "gfEyrmxbCbw",
+          "url": "https://www.youtube.com/watch?v=gfEyrmxbCbw",
+          "title": "How To: Resistance Band Lateral Raise",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
@@ -5372,7 +5412,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "lVbKtIZhEpc",
+          "url": "https://www.youtube.com/watch?v=lVbKtIZhEpc",
+          "title": "Banded Knee Drives",
+          "channel": "Horizon High Performance Sport",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
@@ -5435,7 +5483,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "d-VW5unKGL4",
+          "url": "https://www.youtube.com/watch?v=d-VW5unKGL4",
+          "title": "How To Do Resistance Band Leg Press | Exercise Demo",
+          "channel": "OriGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
@@ -5943,7 +5999,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "RfwWzZi6-0c",
+          "url": "https://www.youtube.com/watch?v=RfwWzZi6-0c",
+          "title": "Banded Reverse Crunch",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
@@ -6071,7 +6135,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "H067jqjlFPg",
+          "url": "https://www.youtube.com/watch?v=H067jqjlFPg",
+          "title": "Resistance Band Reverse Lunge",
+          "channel": "Pursuit Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
@@ -6601,7 +6673,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "kM7RUPaJqLE",
+          "url": "https://www.youtube.com/watch?v=kM7RUPaJqLE",
+          "title": "Resistance Band Ski | Ski Erg| Exercises to do at home | Travel Workouts",
+          "channel": "Rob Morgan",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
@@ -6855,7 +6935,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "5nL_knb1X1o",
+          "url": "https://www.youtube.com/watch?v=5nL_knb1X1o",
+          "title": "Resistance Band Thruster (squat and press)",
+          "channel": "Alex Flint - BodyTorque Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
@@ -7191,7 +7279,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "g8YWFMSJFIc",
+          "url": "https://www.youtube.com/watch?v=g8YWFMSJFIc",
+          "title": "How To Do Standing Cable Oblique Crunch | Exercise Demo",
+          "channel": "OriGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
@@ -7443,7 +7539,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "HxcKimWdXCE",
+          "url": "https://www.youtube.com/watch?v=HxcKimWdXCE",
+          "title": "Banded Superman Press-out",
+          "channel": "Shape Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800138,
       "updatedBy": "admin"
     }
@@ -17329,7 +17433,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "myc1taX-uBs",
+          "url": "https://www.youtube.com/watch?v=myc1taX-uBs",
+          "title": "The Dumbbell Hang Power Clean",
+          "channel": "CrossFit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
@@ -17837,7 +17949,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Xjo_fY9Hl9w",
+          "url": "https://www.youtube.com/watch?v=Xjo_fY9Hl9w",
+          "title": "How To Do A DUMBBELL GOBLET SQUAT | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
@@ -18357,7 +18477,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "4tCaD42ghlc",
+          "url": "https://www.youtube.com/watch?v=4tCaD42ghlc",
+          "title": "The Dumbbell Push Press",
+          "channel": "CrossFit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
@@ -18485,7 +18613,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "6gvmcqr226U",
+          "url": "https://www.youtube.com/watch?v=6gvmcqr226U",
+          "title": "How To Do A Dumbbell Bent Over Row",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
@@ -21904,7 +22040,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "wklI-e2WpFQ",
+          "url": "https://www.youtube.com/watch?v=wklI-e2WpFQ",
+          "title": "Frog Pump",
+          "channel": "Onnit Academy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800116,
       "updatedBy": "admin"
     }
@@ -27787,7 +27931,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "oZVCBM9f8Eo",
+          "url": "https://www.youtube.com/watch?v=oZVCBM9f8Eo",
+          "title": "How To Do A Dumbbell Incline Press",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
@@ -33935,7 +34087,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "NdiNk2_y9mM",
+          "url": "https://www.youtube.com/watch?v=NdiNk2_y9mM",
+          "title": "Half Kneeling Hip Flexor w: OH Reach & Twist",
+          "channel": "USA Beach Volleyball National Team",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800123,
       "updatedBy": "admin"
     }
@@ -33999,7 +34159,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "_T8FugoW2kA",
+          "url": "https://www.youtube.com/watch?v=_T8FugoW2kA",
+          "title": "Quadruped Hip Internal Rotation Final",
+          "channel": "U.S. Army Holistic Health and Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
@@ -39674,7 +39842,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "YBV6d5TluFA",
+          "url": "https://www.youtube.com/watch?v=YBV6d5TluFA",
+          "title": "How To Lying Glute Stretch | Nuffield Health",
+          "channel": "Nuffield Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
@@ -43937,7 +44113,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "4qaVMWW4MAk",
+          "url": "https://www.youtube.com/watch?v=4qaVMWW4MAk",
+          "title": "Prone 1-leg clamshell - Elevate",
+          "channel": "Elevate Strength & Nutrition",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
@@ -44207,7 +44391,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Rj8LgLRDP1E",
+          "url": "https://www.youtube.com/watch?v=Rj8LgLRDP1E",
+          "title": "How To: Face Down Feet Opens (Active Hip Internal Rotation / Hip Mobility)",
+          "channel": "Dani Winks Flexibility",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
@@ -49183,7 +49375,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "FGfMbi9oktY",
+          "url": "https://www.youtube.com/watch?v=FGfMbi9oktY",
+          "title": "single leg straddle stretch with side bend",
+          "channel": "Kris Roller",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800128,
       "updatedBy": "admin"
     }
@@ -56151,7 +56351,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "uikhOx-AvxI",
+          "url": "https://www.youtube.com/watch?v=uikhOx-AvxI",
+          "title": "How To Do A STANDING FIGURE 4 STRETCH | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
@@ -56428,7 +56636,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "wZi2ivvY3eo",
+          "url": "https://www.youtube.com/watch?v=wZi2ivvY3eo",
+          "title": "Glute Stretch: Post-Race Standing Stretches",
+          "channel": "Runner's World",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
@@ -63831,7 +64047,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "AtPDuUwyXjw",
+          "url": "https://www.youtube.com/watch?v=AtPDuUwyXjw",
+          "title": "Hamstring Wall Slide | Hip & Knee | Snow Beast Performance",
+          "channel": "Snow Beast Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
@@ -64392,7 +64616,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "cruqsnAyU6A",
+          "url": "https://www.youtube.com/watch?v=cruqsnAyU6A",
+          "title": "How To Do A Glute Bridge With A Dumbbell",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800117,
       "updatedBy": "admin"
     }
