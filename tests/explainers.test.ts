@@ -209,10 +209,14 @@ describe('explainer storage', () => {
     const queued = (await db.explainerSuggestions.get(s.id))!;
     expect(queued.received).toBe(true);
     const ex = (await db.exercises.get('ex_push-up'))!;
-    await suggestionsRepo.approveVideo(queued, await currentExplainer(ex), ex);
+    // Shipped videos can change, so start from an explainer without any.
+    await suggestionsRepo.approveVideo(queued, { ...(await currentExplainer(ex)), videos: [] }, ex);
     expect((await db.explainerSuggestions.get(s.id))!.status).toBe('approved');
     const after = await currentExplainer(ex);
     expect(after.videos.map((v) => [v.title, v.isRecommended])).toEqual([['Push-up form', true]]);
+    // Next to an existing video, that one stays the recommended one.
+    await suggestionsRepo.approveVideo(queued, { ...after, videos: [vid({ title: 'Shipped', isRecommended: true })] }, ex);
+    expect((await currentExplainer(ex)).videos.map((v) => [v.title, v.isRecommended])).toEqual([['Shipped', true], ['Push-up form', false]]);
     await expect(suggestionsRepo.approveVideo(queued, { ...after, videos: [vid(), vid(), vid()] }, ex)).rejects.toThrow('full');
     await expect(importSuggestions({ nope: true })).rejects.toThrow();
   });
