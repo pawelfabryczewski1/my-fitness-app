@@ -1329,7 +1329,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "anGwtUL3FrY",
+          "url": "https://www.youtube.com/watch?v=anGwtUL3FrY",
+          "title": "Speed Ladder / Ali Shuffle Exercise",
+          "channel": "PLAE",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -1393,7 +1401,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "fPcGgGDz6_8",
+          "url": "https://www.youtube.com/watch?v=fPcGgGDz6_8",
+          "title": "Bounding (Running Drill)",
+          "channel": "The Barefoot Sprinter",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800157,
       "updatedBy": "admin"
     }
@@ -2107,7 +2123,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "90PYXT3kH7Q",
+          "url": "https://www.youtube.com/watch?v=90PYXT3kH7Q",
+          "title": "Seated Arnold Dumbbell Press - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
@@ -2171,7 +2195,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "_B8CJEYd5mI",
+          "url": "https://www.youtube.com/watch?v=_B8CJEYd5mI",
+          "title": "How To: Lying Leg Raise On Bench",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
@@ -3854,7 +3886,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "O4r7C5CxMw8",
+          "url": "https://www.youtube.com/watch?v=O4r7C5CxMw8",
+          "title": "How To Do Resistance Band Donkey Kicks | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
@@ -8589,7 +8629,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "zU-f6DMCdAI",
+          "url": "https://www.youtube.com/watch?v=zU-f6DMCdAI",
+          "title": "Leg exercise - How To Do A Romanian Deadlift",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -10861,7 +10909,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "o422UGQXVgs",
+          "url": "https://www.youtube.com/watch?v=o422UGQXVgs",
+          "title": "Bulgarian Split Squat Jumps",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000013,
       "updatedBy": "admin"
     }
@@ -12003,7 +12059,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "gcGNypjIQDo",
+          "url": "https://www.youtube.com/watch?v=gcGNypjIQDo",
+          "title": "Cable Woodchop (High to Low) | Best Exercise for Core | Rotational Movement Patterns",
+          "channel": "Rob Morgan",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -12456,7 +12520,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "BNCoPtTfHEI",
+          "url": "https://www.youtube.com/watch?v=BNCoPtTfHEI",
+          "title": "CARIOCA - SPEED & AGILITY LADDER DRILLS - FOOTWORK, QUICKNESS & SPEED TRAINING DRILL",
+          "channel": "King Sports",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -12590,7 +12662,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "YBGtKQgExZo",
+          "url": "https://www.youtube.com/watch?v=YBGtKQgExZo",
+          "title": "How to do chair yoga pose | The Right Way",
+          "channel": "Well+Good",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800111,
       "updatedBy": "admin"
     }
@@ -16219,7 +16299,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "AzPJZHOmGEg",
+          "url": "https://www.youtube.com/watch?v=AzPJZHOmGEg",
+          "title": "Max Effort Plyometrics: Depth Jumps",
+          "channel": "Wil Fleming",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800191,
       "updatedBy": "admin"
     }
@@ -16734,7 +16822,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "oTFl2vISe44",
+          "url": "https://www.youtube.com/watch?v=oTFl2vISe44",
+          "title": "How To Do A POP SQUAT | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000018,
       "updatedBy": "admin"
     }
@@ -16929,7 +17025,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Xt5WMcSv9Js",
+          "url": "https://www.youtube.com/watch?v=Xt5WMcSv9Js",
+          "title": "Downward Dog Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
@@ -17136,7 +17240,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Er1wW-YMvNo",
+          "url": "https://www.youtube.com/watch?v=Er1wW-YMvNo",
+          "title": "Box Drop Landing - Double Leg",
+          "channel": "Methodical Movement Systems",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
@@ -17200,7 +17312,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "YeLvKVVu3mY",
+          "url": "https://www.youtube.com/watch?v=YeLvKVVu3mY",
+          "title": "Split Squat Snap Down",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000017,
       "updatedBy": "admin"
     }
@@ -20644,7 +20764,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "CPbp3o6jD7s",
+          "url": "https://www.youtube.com/watch?v=CPbp3o6jD7s",
+          "title": "How to Do an Extended Side Angle | Yoga",
+          "channel": "Howcast",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
@@ -21557,7 +21685,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "CljkdQSVz_I",
+          "url": "https://www.youtube.com/watch?v=CljkdQSVz_I",
+          "title": "T Spine Extension on Foam Roller",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
@@ -22629,7 +22765,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "i5hJzH1AhRw",
+          "url": "https://www.youtube.com/watch?v=i5hJzH1AhRw",
+          "title": "Miniband Bicycle Crunch",
+          "channel": "Men's Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
@@ -22693,7 +22837,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JXX00uq1YFE",
+          "url": "https://www.youtube.com/watch?v=JXX00uq1YFE",
+          "title": "Banded Curtsy Lunges - TrainHer Fitness",
+          "channel": "Trainher Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
@@ -22968,7 +23120,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ZLXq9P-Ah1Q",
+          "url": "https://www.youtube.com/watch?v=ZLXq9P-Ah1Q",
+          "title": "Scissor Kick with Mini Band",
+          "channel": "Noam Tamir",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
@@ -25049,7 +25209,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "haRAb8sxnbo",
+          "url": "https://www.youtube.com/watch?v=haRAb8sxnbo",
+          "title": "Half Moon Pose - Yoga Journal Poses",
+          "channel": "Yoga Journal",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
@@ -26198,7 +26366,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "kAmpIgLjHew",
+          "url": "https://www.youtube.com/watch?v=kAmpIgLjHew",
+          "title": "1-2-3 Heisman",
+          "channel": "Rainmaker Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000020,
       "updatedBy": "admin"
     }
@@ -26320,7 +26496,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "fLqrMzzU75o",
+          "url": "https://www.youtube.com/watch?v=fLqrMzzU75o",
+          "title": "How To Do HIGH KNEE SPRINTS IN PLACE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
@@ -27338,7 +27522,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "U6kBStwZCU0",
+          "url": "https://www.youtube.com/watch?v=U6kBStwZCU0",
+          "title": "Single Leg Hop Hop Stick",
+          "channel": "Vice Athletics",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000023,
       "updatedBy": "admin"
     }
@@ -27471,7 +27663,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "s0qCe5MVeYM",
+          "url": "https://www.youtube.com/watch?v=s0qCe5MVeYM",
+          "title": "Continuous Low Hurdle Jump",
+          "channel": "Bullett Performance Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
@@ -27594,7 +27794,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "9PDkdZD2eWA",
+          "url": "https://www.youtube.com/watch?v=9PDkdZD2eWA",
+          "title": "How To Do The AGILITY LADDER FORWARD ICKEY SHUFFLE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -27787,7 +27995,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "hBfrfxvdr1w",
+          "url": "https://www.youtube.com/watch?v=hBfrfxvdr1w",
+          "title": "Low Box Straddle Jumps",
+          "channel": "SuperTrening",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000005,
       "updatedBy": "admin"
     }
@@ -29563,7 +29779,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "713wqE48dkE",
+          "url": "https://www.youtube.com/watch?v=713wqE48dkE",
+          "title": "Split Stance to Knee Drive",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
@@ -29817,7 +30041,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "wwXtPim9YBo",
+          "url": "https://www.youtube.com/watch?v=wwXtPim9YBo",
+          "title": "Alternating lateral box hop",
+          "channel": "Uncommon Athlete",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
@@ -30840,7 +31072,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ceQQeQTCdb0",
+          "url": "https://www.youtube.com/watch?v=ceQQeQTCdb0",
+          "title": "SKATER HOP + TUCK JUMP",
+          "channel": "IMPACT PERFORMANCE",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
@@ -31285,7 +31525,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "TvppoqEGlD8",
+          "url": "https://www.youtube.com/watch?v=TvppoqEGlD8",
+          "title": "How to do Toe Taps On Step | Joanna Soh",
+          "channel": "Joanna Soh",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800190,
       "updatedBy": "admin"
     }
@@ -31413,7 +31661,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "vjM-TVScoao",
+          "url": "https://www.youtube.com/watch?v=vjM-TVScoao",
+          "title": "How To Do A TWO HAND SINGLE KETTLEBELL BENT OVER ROW | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
@@ -31604,7 +31860,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "VZxio6dPxWo",
+          "url": "https://www.youtube.com/watch?v=VZxio6dPxWo",
+          "title": "Single Arm Kettlebell Clean",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
@@ -31668,7 +31932,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "rguy45pqCEU",
+          "url": "https://www.youtube.com/watch?v=rguy45pqCEU",
+          "title": "Clean & Jerk AKA One Arm Long Cycle - kettlebell sport",
+          "channel": "Exercise Strength Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -32121,7 +32393,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "L2TqUxLWMgc",
+          "url": "https://www.youtube.com/watch?v=L2TqUxLWMgc",
+          "title": "Kettlebell Goblet Split Squat Lunge",
+          "channel": "Onnit Academy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -32309,7 +32589,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "E0rZyP0-xAM",
+          "url": "https://www.youtube.com/watch?v=E0rZyP0-xAM",
+          "title": "Kettlebell Sumo Deadlift High Pull - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -32372,7 +32660,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "SQ4fdVPMIng",
+          "url": "https://www.youtube.com/watch?v=SQ4fdVPMIng",
+          "title": "Single Kettlebell Push Jerk",
+          "channel": "Wodstar",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -32507,7 +32803,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "UTV5o4Oi2KM",
+          "url": "https://www.youtube.com/watch?v=UTV5o4Oi2KM",
+          "title": "Single Arm Kettlebell Overhead Carry",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -33725,7 +34029,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "keMNg5R0dY4",
+          "url": "https://www.youtube.com/watch?v=keMNg5R0dY4",
+          "title": "[PLYO] Kneeling Jump to 180 Jump",
+          "channel": "DEUCE Athletics",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000004,
       "updatedBy": "admin"
     }
@@ -34480,7 +34792,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Zixw6aXhSpo",
+          "url": "https://www.youtube.com/watch?v=Zixw6aXhSpo",
+          "title": "Kneeling Jump To Tuck Jump",
+          "channel": "FFORM By Feli",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000003,
       "updatedBy": "admin"
     }
@@ -35330,7 +35650,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "i6hpwBoNXWc",
+          "url": "https://www.youtube.com/watch?v=i6hpwBoNXWc",
+          "title": "Reverse Linear 2 In 2 Out",
+          "channel": "SKLZ",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -35394,7 +35722,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ZPJ8Eek1KQ0",
+          "url": "https://www.youtube.com/watch?v=ZPJ8Eek1KQ0",
+          "title": "How To Do An AGILITY LADDER FEET CRISS CROSS WITH TUCK JUMP | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000021,
       "updatedBy": "admin"
     }
@@ -35457,7 +35793,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "DAQnxuCkpfs",
+          "url": "https://www.youtube.com/watch?v=DAQnxuCkpfs",
+          "title": "Speed Ladder - Crossover Step",
+          "channel": "Kentucky Strength & Conditioning",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -35521,7 +35865,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "vPj-1DoLs3U",
+          "url": "https://www.youtube.com/watch?v=vPj-1DoLs3U",
+          "title": "Agility Ladder: Two Feet Bunny Hops - (GetFitivity.com)",
+          "channel": "Guy Pistone",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -35711,7 +36063,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "01dd_6uReOU",
+          "url": "https://www.youtube.com/watch?v=01dd_6uReOU",
+          "title": "Agility Ladder - Hip Twist",
+          "channel": "Optimal Fitness and Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000022,
       "updatedBy": "admin"
     }
@@ -35775,7 +36135,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "46R02otppxA",
+          "url": "https://www.youtube.com/watch?v=46R02otppxA",
+          "title": "Hopscotch - AGILITY LADDER",
+          "channel": "Adam Clark Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -35839,7 +36207,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Bzmqt8VulY8",
+          "url": "https://www.youtube.com/watch?v=Bzmqt8VulY8",
+          "title": "Ladder Drill Jumping Jacks",
+          "channel": "pinnaclefit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
@@ -35965,7 +36341,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "xIz77ynRIZc",
+          "url": "https://www.youtube.com/watch?v=xIz77ynRIZc",
+          "title": "How To Do An AGILITY LADDER 2 IN 2 OUT Drill | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
@@ -36028,7 +36412,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "0382DkMR6tQ",
+          "url": "https://www.youtube.com/watch?v=0382DkMR6tQ",
+          "title": "How To Do An AGILITY LADDER LATERAL 2 IN 2 OUT DRILL | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
@@ -36092,7 +36484,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "BArjw9raW5k",
+          "url": "https://www.youtube.com/watch?v=BArjw9raW5k",
+          "title": "Agility Ladder Single Leg Lateral Hop",
+          "channel": "MORI Studio",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
@@ -36218,7 +36618,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "DE2t_jwwwP4",
+          "url": "https://www.youtube.com/watch?v=DE2t_jwwwP4",
+          "title": "Agility Ladder 2-Foot Lateral Run",
+          "channel": "MORI Studio",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800188,
       "updatedBy": "admin"
     }
@@ -36406,7 +36814,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "6CzjvLYI_ig",
+          "url": "https://www.youtube.com/watch?v=6CzjvLYI_ig",
+          "title": "How To Do The AGILITY LADDER FORWARD SINGLE LEG HOP | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
@@ -36469,7 +36885,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "4a1YW0ldkq0",
+          "url": "https://www.youtube.com/watch?v=4a1YW0ldkq0",
+          "title": "How To Do The AGILITY LADDER ONE STEP DRILL | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
@@ -36533,7 +36957,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ViYO4EmlGaQ",
+          "url": "https://www.youtube.com/watch?v=ViYO4EmlGaQ",
+          "title": "Ladder Drill: Slalom Jump",
+          "channel": "Knight Performance Factory",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
@@ -36596,7 +37028,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "xx7w23chqVw",
+          "url": "https://www.youtube.com/watch?v=xx7w23chqVw",
+          "title": "How To Do The AGILITY LADDER TWO STEP DRILL | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
@@ -36915,7 +37355,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "gj43b9JWBMY",
+          "url": "https://www.youtube.com/watch?v=gj43b9JWBMY",
+          "title": "Lateral Bound to Single Leg Hop",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
@@ -37058,7 +37506,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "bNHwR90FO0I",
+          "url": "https://www.youtube.com/watch?v=bNHwR90FO0I",
+          "title": "Lateral Box Jump",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
@@ -37180,7 +37636,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "wwO7DZHuAlM",
+          "url": "https://www.youtube.com/watch?v=wwO7DZHuAlM",
+          "title": "Box Step Off to Lateral Bound",
+          "channel": "Guild Training Systems",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000024,
       "updatedBy": "admin"
     }
@@ -37243,7 +37707,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "HH3qOmYcJzA",
+          "url": "https://www.youtube.com/watch?v=HH3qOmYcJzA",
+          "title": "Lateral Shuffle",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
@@ -37307,7 +37779,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "fTtgGn6hDXs",
+          "url": "https://www.youtube.com/watch?v=fTtgGn6hDXs",
+          "title": "Continuous Mini Bounce Lateral Hurdle Jump Exercise",
+          "channel": "PLAE",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000025,
       "updatedBy": "admin"
     }
@@ -37593,7 +38073,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JNMtkCkIYew",
+          "url": "https://www.youtube.com/watch?v=JNMtkCkIYew",
+          "title": "Lateral Pogo Hops",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
@@ -37862,7 +38350,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "-3kmbF30YYE",
+          "url": "https://www.youtube.com/watch?v=-3kmbF30YYE",
+          "title": "How To Do An AGILITY LADDER LATERAL SHUFFLE DRILL | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
@@ -41518,7 +42014,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "cPTrm13hSSo",
+          "url": "https://www.youtube.com/watch?v=cPTrm13hSSo",
+          "title": "How To Do Overhead Tricep Stretch",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
@@ -41647,7 +42151,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "HXrLaqNIkTs",
+          "url": "https://www.youtube.com/watch?v=HXrLaqNIkTs",
+          "title": "How To Do A Pallof Press",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -44520,7 +45032,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "8QYntKtaQMs",
+          "url": "https://www.youtube.com/watch?v=8QYntKtaQMs",
+          "title": "Prone Hip CARs",
+          "channel": "Joe Gambino DPT",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
@@ -44932,7 +45452,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "CeXgDCK2g2Q",
+          "url": "https://www.youtube.com/watch?v=CeXgDCK2g2Q",
+          "title": "Floor Prone Reverse Fly",
+          "channel": "MORI Studio",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
@@ -45900,7 +46428,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "X4-1Uk977sw",
+          "url": "https://www.youtube.com/watch?v=X4-1Uk977sw",
+          "title": "Carioca or Grapevine",
+          "channel": "Dr. Christy Lee",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
@@ -45963,7 +46499,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "uNhPDlJOQBw",
+          "url": "https://www.youtube.com/watch?v=uNhPDlJOQBw",
+          "title": "15 Agility Drills You Can Do In 10 Square Feet",
+          "channel": "Men's Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
@@ -46026,7 +46570,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "1kMYuyJJZA8",
+          "url": "https://www.youtube.com/watch?v=1kMYuyJJZA8",
+          "title": "Activ8 | Line Rapid Response to Sprint",
+          "channel": "Activ8",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
@@ -46152,7 +46704,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "HBK7Zo9qYXE",
+          "url": "https://www.youtube.com/watch?v=HBK7Zo9qYXE",
+          "title": "Quick feet front-to-back drill",
+          "channel": "Evolution Trainers",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
@@ -46215,7 +46775,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "wKv5xJdJ5Hw",
+          "url": "https://www.youtube.com/watch?v=wKv5xJdJ5Hw",
+          "title": "How To Do FAST FEET SCISSOR HOPS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
@@ -46279,7 +46847,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "J4IG4ItEAlY",
+          "url": "https://www.youtube.com/watch?v=J4IG4ItEAlY",
+          "title": "Box Jump Rebound",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
@@ -47427,7 +48003,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "soIKfjBshOo",
+          "url": "https://www.youtube.com/watch?v=soIKfjBshOo",
+          "title": "90 Degree Rotational Broad Jump",
+          "channel": "IMPACT Health & Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000026,
       "updatedBy": "admin"
     }
@@ -48431,7 +49015,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "mK32QJ3HidM",
+          "url": "https://www.youtube.com/watch?v=mK32QJ3HidM",
+          "title": "Seated Start Box Jump Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000010,
       "updatedBy": "admin"
     }
@@ -51260,7 +51852,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ZHg88_EYQ74",
+          "url": "https://www.youtube.com/watch?v=ZHg88_EYQ74",
+          "title": "Lateral Line Hops – Speed, Agility & Footwork",
+          "channel": "Train With Cuz",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
@@ -51388,7 +51988,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "X77O04oL1ek",
+          "url": "https://www.youtube.com/watch?v=X77O04oL1ek",
+          "title": "How To Do A SINGLE ARM KETTLEBELL MILITARY PRESS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -51667,7 +52275,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "LMOrbWBhyMs",
+          "url": "https://www.youtube.com/watch?v=LMOrbWBhyMs",
+          "title": "Single Leg Bounding (Running Drill)",
+          "channel": "The Barefoot Sprinter",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -51730,7 +52346,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "C5uWN9FIU9E",
+          "url": "https://www.youtube.com/watch?v=C5uWN9FIU9E",
+          "title": "Single Leg Box Jump Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
@@ -51793,7 +52417,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "yIyTP_yAwNI",
+          "url": "https://www.youtube.com/watch?v=yIyTP_yAwNI",
+          "title": "Activ8 | Single Leg Broad Jump to Stick",
+          "channel": "Activ8",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
@@ -51936,7 +52568,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ueKDQirLWBk",
+          "url": "https://www.youtube.com/watch?v=ueKDQirLWBk",
+          "title": "How to: Single Leg Depth Drop",
+          "channel": "Core Blend Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000014,
       "updatedBy": "admin"
     }
@@ -52346,7 +52986,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "mDveyrB34g8",
+          "url": "https://www.youtube.com/watch?v=mDveyrB34g8",
+          "title": "Single Leg Lateral Hop",
+          "channel": "FITASTIC",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
@@ -52410,7 +53058,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JpblDR5bXo4",
+          "url": "https://www.youtube.com/watch?v=JpblDR5bXo4",
+          "title": "Single Leg Line Hops",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000019,
       "updatedBy": "admin"
     }
@@ -52537,7 +53193,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "zUa6zfEZk7A",
+          "url": "https://www.youtube.com/watch?v=zUa6zfEZk7A",
+          "title": "Floor Tap Single Leg Deadlift to Hop",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000027,
       "updatedBy": "admin"
     }
@@ -53613,7 +54277,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "0fadxQR0g0c",
+          "url": "https://www.youtube.com/watch?v=0fadxQR0g0c",
+          "title": "Snap Down Plyo",
+          "channel": "TRVS Performance LLC",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000016,
       "updatedBy": "admin"
     }
@@ -53994,7 +54666,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "hAEKq0eVb7o",
+          "url": "https://www.youtube.com/watch?v=hAEKq0eVb7o",
+          "title": "Activ8 | Split Squat Oscillating Jumps",
+          "channel": "Activ8",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000006,
       "updatedBy": "admin"
     }
@@ -55082,7 +55762,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "gbDknwVB9lE",
+          "url": "https://www.youtube.com/watch?v=gbDknwVB9lE",
+          "title": "Squat jump with hip twist",
+          "channel": "SRF Trainer",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000007,
       "updatedBy": "admin"
     }
@@ -58738,7 +59426,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "sIX3WTpzM7Q",
+          "url": "https://www.youtube.com/watch?v=sIX3WTpzM7Q",
+          "title": "Step Up with Explosive Knee Drive",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000011,
       "updatedBy": "admin"
     }
@@ -58938,7 +59634,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ePzMOQzaIUc",
+          "url": "https://www.youtube.com/watch?v=ePzMOQzaIUc",
+          "title": "How To Do STRAIGHT LEG BOUNDS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000012,
       "updatedBy": "admin"
     }
@@ -61105,7 +61809,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "wdln9qWYloU",
+          "url": "https://www.youtube.com/watch?v=wdln9qWYloU",
+          "title": "How to Do a Tree Pose (Vrksasana) | Yoga",
+          "channel": "Howcast",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
@@ -61167,7 +61879,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "dllfZZp0k_8",
+          "url": "https://www.youtube.com/watch?v=dllfZZp0k_8",
+          "title": "How to Do the Extended Triangle Pose",
+          "channel": "Howcast",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
