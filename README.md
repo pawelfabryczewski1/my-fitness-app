@@ -59,7 +59,7 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
 - Manual test checklist: `docs/TEST-themes-journeys.md`.
 
 ## Exercise explainers
-- Tap **i** on any exercise (Library, Builder, Player) for how to do it: picture, steps, breathing, then mistakes, tips and More details. Component: `src/features/explainer/`.
+- Tap **i** on any exercise (Library, Builder, Player) for how to do it: picture, steps, breathing, YouTube video, then mistakes, tips and More details. Component: `src/features/explainer/`.
 - Built-in text lives in `src/data/seed/explainers/` (summaries, mistake fixes, breathing/tempo/safety by family, easier/harder links).
   Regenerate links with `npm run explainers:links`.
 - Admin mode (Settings → Admin) edits built-in explainers on the phone. To ship those edits to everyone:

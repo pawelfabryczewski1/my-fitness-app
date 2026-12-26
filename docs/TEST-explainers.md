@@ -6,8 +6,8 @@ First reopen the app and tap the update banner, so you are on the new version.
 - [ ] Every row in the Library has an **i** on the right. Tapping it opens the explainer; tapping the row still opens the exercise page.
 - [ ] The panel opens straight away (well under a quarter of a second) as a bottom sheet on the phone.
 - [ ] It opens with the video or picture, then **How to do it** with every step, then breathing, without scrolling.
-- [ ] Below: common mistakes each with a fix, **Remember** (form tips), a safety note where there is one, and **More details**, folded.
-- [ ] **More details** has tempo, last time, equipment, a short summary, the movement in three steps, recommended sets (where set), muscles, Easier / Harder and videos.
+- [ ] Below: the YouTube **Video** where there is one, common mistakes each with a fix, **Remember** (form tips), a safety note where there is one, and **More details**, folded.
+- [ ] **More details** has tempo, last time, equipment, a short summary, the movement in three steps, recommended sets (where set), muscles, and Easier / Harder.
 - [ ] Tap **Easier** or **Harder**: the panel switches to that exercise and starts at the top.
 - [ ] Tap one of the three drawings: it opens large. Swipe left / right (or use ‹ ›) to move between them. ✕ closes it.
 - [ ] Close the panel by swiping down on the top part, by tapping ✕, or by tapping the dimmed background.
@@ -28,8 +28,8 @@ First reopen the app and tap the update banner, so you are on the new version.
 - [ ] Settings → Workout cues → **Info panel during work: Keep running**. Now opening the panel during Work does not pause, and closing it does not count down.
 - [ ] Set it back to **Pause**.
 
-## Video (needs an exercise with a video; add one in admin mode first, see below)
-- [ ] More details → Videos shows a thumbnail with a play button, the title, channel and "Recommended". Nothing plays until you tap play.
+## Video (try Cat-Cow, Cossack Squat or any other exercise from `docs/video-picks/`)
+- [ ] **Video**, just under the steps and breathing, shows a thumbnail with a play button, the title, channel and "Recommended". Nothing plays until you tap play.
 - [ ] Tap play: the video plays inside the app (youtube-nocookie.com), from the start time to the end time you set. Captions show where YouTube has them.
 - [ ] "Open in YouTube" opens the video in YouTube at the start time.
 - [ ] With 2 alternatives added, they are listed under the main video; tapping one plays it instead.

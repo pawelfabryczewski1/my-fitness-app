@@ -1640,7 +1640,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "om1IAdzpKsg",
+          "url": "https://www.youtube.com/watch?v=om1IAdzpKsg",
+          "title": "Ankle Circles (Exercise Demo)",
+          "channel": "The Barefoot Sprinter",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
@@ -9605,7 +9613,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "l83R5PblSMA",
+          "url": "https://www.youtube.com/watch?v=l83R5PblSMA",
+          "title": "Leg exercise - How to bodyweight squat",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800111,
       "updatedBy": "admin"
     }
@@ -10890,7 +10906,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "4xweyzS7Rno",
+          "url": "https://www.youtube.com/watch?v=4xweyzS7Rno",
+          "title": "Seated Butterfly Stretch – Your Exercise Solution (YES)",
+          "channel": "Arthritis Foundation",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800127,
       "updatedBy": "admin"
     }
@@ -11720,7 +11744,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "GTOBvb45lgg",
+          "url": "https://www.youtube.com/watch?v=GTOBvb45lgg",
+          "title": "Standing Calf Stretch Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
@@ -12031,7 +12063,16 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "1Y0YjXS9sKI",
+          "url": "https://www.youtube.com/watch?v=1Y0YjXS9sKI",
+          "title": "How to Do a Cat Cow Stretch: A Guide from Physical Therapists",
+          "channel": "Hinge Health",
+          "endSec": 33,
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
@@ -12409,7 +12450,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "_ZX_zTOBgp8",
+          "url": "https://www.youtube.com/watch?v=_ZX_zTOBgp8",
+          "title": "How to do a Child's Pose Stretch | Proper Form & Technique | NASM",
+          "channel": "National Academy of Sports Medicine (NASM)",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
@@ -13243,7 +13292,16 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "tpczTeSkHz0",
+          "url": "https://www.youtube.com/watch?v=tpczTeSkHz0",
+          "title": "How to Cossack Squat Mobility Exercise: Tutorial & Progressions",
+          "channel": "FitnessFAQs",
+          "endSec": 81,
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -13307,7 +13365,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "eoPmgjyj9-Q",
+          "url": "https://www.youtube.com/watch?v=eoPmgjyj9-Q",
+          "title": "Couch Stretch",
+          "channel": "Men's Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
@@ -21237,7 +21303,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "HQjmoFQRSXw",
+          "url": "https://www.youtube.com/watch?v=HQjmoFQRSXw",
+          "title": "Rocking Frog Stretch",
+          "channel": "The Queen of Lean",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800127,
       "updatedBy": "admin"
     }
@@ -21933,7 +22007,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "L9KZfxT654Y",
+          "url": "https://www.youtube.com/watch?v=L9KZfxT654Y",
+          "title": "Glute Bridge Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800115,
       "updatedBy": "admin"
     }
@@ -24827,7 +24909,16 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "DsuQQMzFU-4",
+          "url": "https://www.youtube.com/watch?v=DsuQQMzFU-4",
+          "title": "How to Do the Happy Baby Pose: A Guide from Physical Therapists",
+          "channel": "Hinge Health",
+          "endSec": 65,
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
@@ -25642,7 +25733,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "D_kQzMB_HkY",
+          "url": "https://www.youtube.com/watch?v=D_kQzMB_HkY",
+          "title": "How to do standing hip circles (Home training exercise)",
+          "channel": "Sporting Health Club",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
@@ -25706,7 +25805,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "gqoPYLUgP48",
+          "url": "https://www.youtube.com/watch?v=gqoPYLUgP48",
+          "title": "Bulletproof Step-by-step Guide to the Half Kneeling Hip Flexor Stretch\" [stretching advice]",
+          "channel": "[P]rehab",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800123,
       "updatedBy": "admin"
     }
@@ -36575,7 +36682,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "difYoBtZi2s",
+          "url": "https://www.youtube.com/watch?v=difYoBtZi2s",
+          "title": "How To Do Leg Swings",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -38589,7 +38704,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "u1gmWFvEluM",
+          "url": "https://www.youtube.com/watch?v=u1gmWFvEluM",
+          "title": "Marching in Place Demonstrated by a Physical Therapist",
+          "channel": "Margaret Martin, Physical Therapist",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
@@ -39931,7 +40054,16 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "CHRUb43S6RM",
+          "url": "https://www.youtube.com/watch?v=CHRUb43S6RM",
+          "title": "How to Pancake Stretch (Beginner to Advanced)",
+          "channel": "Strength Side",
+          "endSec": 390,
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800127,
       "updatedBy": "admin"
     }
@@ -50683,7 +50815,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "5gtLC5BgN7Q",
+          "url": "https://www.youtube.com/watch?v=5gtLC5BgN7Q",
+          "title": "How to Do：SKATER JUMP",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
@@ -54141,7 +54281,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Y78BjkuhH5o",
+          "url": "https://www.youtube.com/watch?v=Y78BjkuhH5o",
+          "title": "Yoga: How To Do Standing Forward Bend",
+          "channel": "Yoga 15 with Abi",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
@@ -54767,7 +54915,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "kia2OzZiwqw",
+          "url": "https://www.youtube.com/watch?v=kia2OzZiwqw",
+          "title": "Standing Quad Stretch Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
@@ -62716,7 +62872,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "-CiWQ2IvY34",
+          "url": "https://www.youtube.com/watch?v=-CiWQ2IvY34",
+          "title": "The World's Greatest Stretch (Mobility Exercise) by Squat University",
+          "channel": "Squat University",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }

@@ -11,6 +11,7 @@
     "test": "vitest run",
     "explainers:links": "tsx scripts/gen-explainer-links.ts",
     "explainers:ship": "tsx scripts/ship-explainer-edits.ts",
+    "explainers:videos": "NODE_USE_ENV_PROXY=1 tsx scripts/add-explainer-videos.ts",
     "media:import": "NODE_USE_ENV_PROXY=1 tsx scripts/import-exercise-media.ts",
     "media:upload": "NODE_USE_ENV_PROXY=1 tsx scripts/media-store.ts upload",
     "media:check": "NODE_USE_ENV_PROXY=1 tsx scripts/media-store.ts check",

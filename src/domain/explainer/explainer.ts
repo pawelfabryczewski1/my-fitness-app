@@ -155,6 +155,29 @@ export function formatTimestamp(sec: number | undefined): string {
   return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
 }
 
+export interface VideoPick { name: string; youtubeId: string; startSec?: number; endSec?: number }
+
+/**
+ * Reads a list of reviewed videos, one per line: "Cat-Cow: <YouTube link> | 0:00 to 0:33".
+ * "start" and "end" mean the whole video; lines ending in "find another" are skipped.
+ */
+export function parseVideoPicks(text: string): { picks: VideoPick[]; problems: string[] } {
+  const picks: VideoPick[] = [];
+  const problems: string[] = [];
+  for (const line of text.split('\n').map((l) => l.trim())) {
+    if (!line || !line.includes(': ') || /: find another$/i.test(line)) continue;
+    const m = line.match(/^(.+?):\s+(\S+)\s*\|\s*(\S+)\s+to\s+(\S+)$/);
+    const link = m && parseYouTube(m[2]);
+    if (!m || !link) { problems.push(`Can't read: ${line}`); continue; }
+    const startSec = m[3].toLowerCase() === 'start' ? 0 : parseTimestamp(m[3]);
+    const endSec = m[4].toLowerCase() === 'end' ? undefined : parseTimestamp(m[4]);
+    if (startSec === undefined || (endSec === undefined && m[4].toLowerCase() !== 'end')) { problems.push(`Can't read the times: ${line}`); continue; }
+    if (picks.some((p) => p.name.toLowerCase() === m[1].toLowerCase())) { problems.push(`Twice in the list: ${m[1]}`); continue; }
+    picks.push({ name: m[1], youtubeId: link.youtubeId, ...(startSec ? { startSec } : {}), ...(endSec !== undefined ? { endSec } : {}) });
+  }
+  return { picks, problems };
+}
+
 /** Privacy-enhanced embed; only loaded after the user taps play. */
 export function embedUrl(v: Pick<ExplainerVideo, 'youtubeId' | 'startSec' | 'endSec'>): string {
   const p = new URLSearchParams({ autoplay: '1', playsinline: '1', rel: '0', modestbranding: '1', cc_load_policy: '1' });
