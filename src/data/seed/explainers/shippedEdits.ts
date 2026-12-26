@@ -1544,7 +1544,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "0EIDVDbzVNo",
+          "url": "https://www.youtube.com/watch?v=0EIDVDbzVNo",
+          "title": "Alternating Single Leg V Up",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
@@ -8851,7 +8859,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "sJmZIUqfXH8",
+          "url": "https://www.youtube.com/watch?v=sJmZIUqfXH8",
+          "title": "Bear Crawl Position to Downward Dog",
+          "channel": "Motive Sports Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000061,
       "updatedBy": "admin"
     }
@@ -10510,7 +10526,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "IQrbQMPbTtU",
+          "url": "https://www.youtube.com/watch?v=IQrbQMPbTtU",
+          "title": "Build Up Strides (Running Drill)",
+          "channel": "The Barefoot Sprinter",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000002,
       "updatedBy": "admin"
     }
@@ -14452,7 +14476,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Is5Ku9LgwWQ",
+          "url": "https://www.youtube.com/watch?v=Is5Ku9LgwWQ",
+          "title": "Gluteus Medius Stretch - Quadruped Leg Cross",
+          "channel": "Auclair Family Chiropractic",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000059,
       "updatedBy": "admin"
     }
@@ -14587,7 +14619,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "0t4t3IpiEao",
+          "url": "https://www.youtube.com/watch?v=0t4t3IpiEao",
+          "title": "How To Do Crunches | The Right Way | Well+Good",
+          "channel": "Well+Good",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800104,
       "updatedBy": "admin"
     }
@@ -14713,7 +14753,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "utacEvvUMC4",
+          "url": "https://www.youtube.com/watch?v=utacEvvUMC4",
+          "title": "Exercise Tips: Crunch Twist",
+          "channel": "Sears",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800104,
       "updatedBy": "admin"
     }
@@ -15359,7 +15407,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "enThal66tUs",
+          "url": "https://www.youtube.com/watch?v=enThal66tUs",
+          "title": "The Deep Squat Rotation (Mobility Exercise) By Squat University",
+          "channel": "Squat University",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000047,
       "updatedBy": "admin"
     }
@@ -15479,7 +15535,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "1oQSsXhbhjk",
+          "url": "https://www.youtube.com/watch?v=1oQSsXhbhjk",
+          "title": "Squat to Hamstring Stretch",
+          "channel": "Champion Physical Therapy and Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000045,
       "updatedBy": "admin"
     }
@@ -16946,7 +17010,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "gC0AAypetqI",
+          "url": "https://www.youtube.com/watch?v=gC0AAypetqI",
+          "title": "3 Essential block techniques 🔥 #football #goalkeeper #goalkeepertraining #learning #tutorial",
+          "channel": "Dec McCarthy Goalkeeping",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000071,
       "updatedBy": "admin"
     }
@@ -20918,7 +20990,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "K5wuM_gNWyw",
+          "url": "https://www.youtube.com/watch?v=K5wuM_gNWyw",
+          "title": "How to Do: FLUTTER KICKS",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
@@ -21044,7 +21124,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "nHF4R1zkjWc",
+          "url": "https://www.youtube.com/watch?v=nHF4R1zkjWc",
+          "title": "Forearm Plank Rock (Low Plank Rock)",
+          "channel": "GreenmoorRunning",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800102,
       "updatedBy": "admin"
     }
@@ -23837,7 +23925,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Sx18pSJBAbE",
+          "url": "https://www.youtube.com/watch?v=Sx18pSJBAbE",
+          "title": "Adductor Stretch, \"Half Frog\"",
+          "channel": "Seeberg Fysio",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -24331,7 +24427,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "dvqTembkFYw",
+          "url": "https://www.youtube.com/watch?v=dvqTembkFYw",
+          "title": "Kneeling Lateral Lunge",
+          "channel": "Steve Hlavac",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000043,
       "updatedBy": "admin"
     }
@@ -33342,7 +33446,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "SxiaXB52IRk",
+          "url": "https://www.youtube.com/watch?v=SxiaXB52IRk",
+          "title": "Mastering 1v1 Situations: Essential Futsal Goalkeeper Drill for Unstoppable Saves!",
+          "channel": "André Caro Futsal",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000070,
       "updatedBy": "admin"
     }
@@ -37069,7 +37181,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "mRzSLDqP1s8",
+          "url": "https://www.youtube.com/watch?v=mRzSLDqP1s8",
+          "title": "How to Do a Side to Side Squat | Plyometric Exercises",
+          "channel": "Howcast",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800111,
       "updatedBy": "admin"
     }
@@ -37515,7 +37635,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "uUQw9DwkD5Q",
+          "url": "https://www.youtube.com/watch?v=uUQw9DwkD5Q",
+          "title": "World’s Greatest Stretch! The 4-Step Lunge to Release tight Hip Flexors, Hamstrings, Thoracic Spine",
+          "channel": "VIGEO",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
@@ -38475,7 +38603,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "jnZFrfA2m_I",
+          "url": "https://www.youtube.com/watch?v=jnZFrfA2m_I",
+          "title": "Jumping Jack With Reverse Lunge",
+          "channel": "Fitness by Jordan Watson",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800108,
       "updatedBy": "admin"
     }
@@ -43138,7 +43274,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "bAhzgJ5Ayu0",
+          "url": "https://www.youtube.com/watch?v=bAhzgJ5Ayu0",
+          "title": "How To Do Prisoner Squats",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800111,
       "updatedBy": "admin"
     }
@@ -44686,7 +44830,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "LLEGKHEE_6c",
+          "url": "https://www.youtube.com/watch?v=LLEGKHEE_6c",
+          "title": "Quadruped Hip Cars",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -51744,7 +51896,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "swOyWKk7Oko",
+          "url": "https://www.youtube.com/watch?v=swOyWKk7Oko",
+          "title": "How to Do：SIT-UPS",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800104,
       "updatedBy": "admin"
     }
@@ -52505,7 +52665,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ECrqk2QP09w",
+          "url": "https://www.youtube.com/watch?v=ECrqk2QP09w",
+          "title": "Spider-Man Plank",
+          "channel": "Core Blend Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800102,
       "updatedBy": "admin"
     }
@@ -53609,7 +53777,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "NnBeydOw-eE",
+          "url": "https://www.youtube.com/watch?v=NnBeydOw-eE",
+          "title": "squat with alternating knee to elbow crunch",
+          "channel": "KY FITNESS",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
@@ -53799,7 +53975,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "VZF5GWd7t9E",
+          "url": "https://www.youtube.com/watch?v=VZF5GWd7t9E",
+          "title": "Exercise Library: Squat + Jumping Jack",
+          "channel": "DAREBEE",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
@@ -54002,7 +54186,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "BrVyPd4iRsc",
+          "url": "https://www.youtube.com/watch?v=BrVyPd4iRsc",
+          "title": "How to do Squat With Punches | Joanna Soh",
+          "channel": "Joanna Soh",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
@@ -54128,7 +54320,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "_e8NfUyPvEs",
+          "url": "https://www.youtube.com/watch?v=_e8NfUyPvEs",
+          "title": "bodyweight squat with rotation",
+          "channel": "livebetter365",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
@@ -56705,7 +56905,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "HBB5tf2vndA",
+          "url": "https://www.youtube.com/watch?v=HBB5tf2vndA",
+          "title": "How to Do：STARFISH CRUNCH",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800104,
       "updatedBy": "admin"
     }
@@ -57057,7 +57265,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JHdVMkRBuRA",
+          "url": "https://www.youtube.com/watch?v=JHdVMkRBuRA",
+          "title": "Exercise Library: Step Jacks",
+          "channel": "DAREBEE",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -58487,7 +58703,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Lx07WIkllbA",
+          "url": "https://www.youtube.com/watch?v=Lx07WIkllbA",
+          "title": "90/90 Hip Transitions (Hands Supported)",
+          "channel": "E3 Rehab Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -58856,7 +59080,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "MompjYE7E8o",
+          "url": "https://www.youtube.com/watch?v=MompjYE7E8o",
+          "title": "Sitbacks in Quadruped Piriformis Stretch",
+          "channel": "Congruency Therapy & Wellness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000053,
       "updatedBy": "admin"
     }
@@ -61531,7 +61763,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "jF3wvzUUw7s",
+          "url": "https://www.youtube.com/watch?v=jF3wvzUUw7s",
+          "title": "Plank High to Low (Up Down Plank) | Core Stability Exercise for Strong Abs",
+          "channel": "Peak Form Health Center",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800108,
       "updatedBy": "admin"
     }
