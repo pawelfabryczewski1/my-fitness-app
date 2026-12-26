@@ -12782,7 +12782,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "TJ4fI47CVWo",
+          "url": "https://www.youtube.com/watch?v=TJ4fI47CVWo",
+          "title": "How To Do Standing Chest Stretch",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
@@ -12845,7 +12853,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "0-DXJiceG-0",
+          "url": "https://www.youtube.com/watch?v=0-DXJiceG-0",
+          "title": "Chest Supported Incline Dumbbell Row - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
@@ -13511,7 +13527,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Xc47YLxFftQ",
+          "url": "https://www.youtube.com/watch?v=Xc47YLxFftQ",
+          "title": "Seated Concentration Curl - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
@@ -14003,7 +14027,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "5VSNmqtW7uw",
+          "url": "https://www.youtube.com/watch?v=5VSNmqtW7uw",
+          "title": "How to Do Cow Face Pose",
+          "channel": "Vive Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
@@ -17370,7 +17402,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "AduT4Eq-iP0",
+          "url": "https://www.youtube.com/watch?v=AduT4Eq-iP0",
+          "title": "How To Do A Dumbbell Bench Press",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
@@ -17505,7 +17545,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "UQNhTMfc5MM",
+          "url": "https://www.youtube.com/watch?v=UQNhTMfc5MM",
+          "title": "Dumbbell Clean and Jerk",
+          "channel": "Headstrong Fit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
@@ -17566,7 +17614,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "oQJoK0a3h44",
+          "url": "https://www.youtube.com/watch?v=oQJoK0a3h44",
+          "title": "The Cuban Press",
+          "channel": "Men's Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
@@ -17630,7 +17686,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "MtXdEcW3Eog",
+          "url": "https://www.youtube.com/watch?v=MtXdEcW3Eog",
+          "title": "How To Double Arm Curl (Dumbbell Bicep Curl)",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
@@ -17821,7 +17885,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "T0Y3OBF1bNI",
+          "url": "https://www.youtube.com/watch?v=T0Y3OBF1bNI",
+          "title": "How To Do A Dumbbell Floor Press",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
@@ -17885,7 +17957,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Nhvz9EzdJ4U",
+          "url": "https://www.youtube.com/watch?v=Nhvz9EzdJ4U",
+          "title": "How To Do A Dumbbell Chest Fly",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
@@ -18094,7 +18174,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "m_UlDFNX4mk",
+          "url": "https://www.youtube.com/watch?v=m_UlDFNX4mk",
+          "title": "Dumbbell Tricep Kickback",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
@@ -18286,7 +18374,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "azumEfnk-GI",
+          "url": "https://www.youtube.com/watch?v=azumEfnk-GI",
+          "title": "The Dumbbell Overhead Squat",
+          "channel": "CrossFit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
@@ -18351,7 +18447,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JS5HxlkWZzU",
+          "url": "https://www.youtube.com/watch?v=JS5HxlkWZzU",
+          "title": "Goblet Pistol Squat",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800113,
       "updatedBy": "admin"
     }
@@ -18414,7 +18518,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "FK4rHfWKEac",
+          "url": "https://www.youtube.com/watch?v=FK4rHfWKEac",
+          "title": "The Dumbbell Pullover",
+          "channel": "Men's Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
@@ -18747,7 +18859,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "XOAIGRH90RY",
+          "url": "https://www.youtube.com/watch?v=XOAIGRH90RY",
+          "title": "How To Do The STANDING DUMBBELL SCAPTION RAISE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
@@ -18874,7 +18994,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "SX1FE0URdv8",
+          "url": "https://www.youtube.com/watch?v=SX1FE0URdv8",
+          "title": "Dumbbell Shrug - Traps Exercise",
+          "channel": "MyTraining App",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
@@ -19002,7 +19130,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "jO2Jl9eZpXk",
+          "url": "https://www.youtube.com/watch?v=jO2Jl9eZpXk",
+          "title": "Dumbbell Skull Crusher - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
@@ -19320,7 +19456,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ZXbOOIOPOi8",
+          "url": "https://www.youtube.com/watch?v=ZXbOOIOPOi8",
+          "title": "Dumbbell Zottman Curl - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
@@ -20165,7 +20309,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "0P3AUNF0544",
+          "url": "https://www.youtube.com/watch?v=0P3AUNF0544",
+          "title": "Elevated Jefferson Curl with Dumbbell",
+          "channel": "Chalk Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800116,
       "updatedBy": "admin"
     }
@@ -21264,7 +21416,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "nik6PXch8v8",
+          "url": "https://www.youtube.com/watch?v=nik6PXch8v8",
+          "title": "Supine Angel",
+          "channel": "SPECTRUM Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
@@ -22327,7 +22487,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "zkP0MsTcIVU",
+          "url": "https://www.youtube.com/watch?v=zkP0MsTcIVU",
+          "title": "How To Do A Dumbbell Front Raise",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800140,
       "updatedBy": "admin"
     }
@@ -22999,7 +23167,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "rYrbrFS2bqE",
+          "url": "https://www.youtube.com/watch?v=rYrbrFS2bqE",
+          "title": "Goblet Reverse Lunge",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800113,
       "updatedBy": "admin"
     }
@@ -32260,7 +32436,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "WG1a97zsGdw",
+          "url": "https://www.youtube.com/watch?v=WG1a97zsGdw",
+          "title": "Kettlebell Lateral/Side Lunge - Technique Video",
+          "channel": "Mike Dewar | J2FIT Strength & Conditioning",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -37473,7 +37657,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "z-kOn7flIZg",
+          "url": "https://www.youtube.com/watch?v=z-kOn7flIZg",
+          "title": "How To Do Lateral Raises",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
@@ -46277,7 +46469,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "KlQf6K-1Bfc",
+          "url": "https://www.youtube.com/watch?v=KlQf6K-1Bfc",
+          "title": "REVERSE FLY",
+          "channel": "Atomic Athlete",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
@@ -56089,7 +56289,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "HvvqTpTongY",
+          "url": "https://www.youtube.com/watch?v=HvvqTpTongY",
+          "title": "How To: Standing Dumbbell Calf Raise On Step",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800112,
       "updatedBy": "admin"
     }
@@ -58458,7 +58666,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "DxUNi119Qzs",
+          "url": "https://www.youtube.com/watch?v=DxUNi119Qzs",
+          "title": "How To Do A Dumbbell Step Up",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800114,
       "updatedBy": "admin"
     }
@@ -62958,7 +63174,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Rd5AsxOGqss",
+          "url": "https://www.youtube.com/watch?v=Rd5AsxOGqss",
+          "title": "How To Do Dumbbell Upright Rows",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
@@ -63344,7 +63568,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "8fZxWTiIJWo",
+          "url": "https://www.youtube.com/watch?v=8fZxWTiIJWo",
+          "title": "Dumbbell Walking Lunge - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800114,
       "updatedBy": "admin"
     }
@@ -64500,7 +64732,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "1YSxi0qv3wg",
+          "url": "https://www.youtube.com/watch?v=1YSxi0qv3wg",
+          "title": "How To Do A WEIGHTED PLATE CRUNCH | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
