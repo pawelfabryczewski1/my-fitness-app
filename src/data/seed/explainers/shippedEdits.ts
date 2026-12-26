@@ -59450,7 +59450,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "bRKN8z4fgX0",
+          "url": "https://www.youtube.com/watch?v=bRKN8z4fgX0",
+          "title": "Bent knee fall out",
+          "channel": "Hess Fitness & Athletic Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
