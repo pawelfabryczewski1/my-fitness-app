@@ -1980,7 +1980,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ndmSvkEdNQQ",
+          "url": "https://www.youtube.com/watch?v=ndmSvkEdNQQ",
+          "title": "Arm Circles - Shoulder Warm Up",
+          "channel": "Dr. Christy Lee",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
@@ -2425,7 +2433,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "cqd2USvPuCA",
+          "url": "https://www.youtube.com/watch?v=cqd2USvPuCA",
+          "title": "Foam Roller: Thoracic Spine",
+          "channel": "Runner's World",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
@@ -3954,7 +3970,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "AnU6NQHazOo",
+          "url": "https://www.youtube.com/watch?v=AnU6NQHazOo",
+          "title": "Banded Fire Hydrant",
+          "channel": "Glute Lab",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
@@ -4081,7 +4105,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Zr2RLjIjCN0",
+          "url": "https://www.youtube.com/watch?v=Zr2RLjIjCN0",
+          "title": "Bodyweight Knee-Banded Glute Bridge",
+          "channel": "Glute Lab",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
@@ -6879,7 +6911,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "aIIoQTVz83M",
+          "url": "https://www.youtube.com/watch?v=aIIoQTVz83M",
+          "title": "Mini band standing hip abduction",
+          "channel": "Iceland Fitness ifitness.is",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
@@ -10189,7 +10229,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Kn621fAVEEI",
+          "url": "https://www.youtube.com/watch?v=Kn621fAVEEI",
+          "title": "Fit by HIIT Warm Up Exercise-Boxer shuffle",
+          "channel": "Fit by HIIT",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
@@ -10315,7 +10363,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "KsYwYl13IDc",
+          "url": "https://www.youtube.com/watch?v=KsYwYl13IDc",
+          "title": "Glute Bridge March",
+          "channel": "Foundation Chiropractic + Physiotherapy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800115,
       "updatedBy": "admin"
     }
@@ -10526,7 +10582,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Fmjj7wFJWRE",
+          "url": "https://www.youtube.com/watch?v=Fmjj7wFJWRE",
+          "title": "Bulgarian Split Squat with Dumbbells",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -13143,7 +13207,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "z21McHHOpAg",
+          "url": "https://www.youtube.com/watch?v=z21McHHOpAg",
+          "title": "How to Do: COBRA STRETCH",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800132,
       "updatedBy": "admin"
     }
@@ -16418,7 +16490,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "3x0CjmxEb08",
+          "url": "https://www.youtube.com/watch?v=3x0CjmxEb08",
+          "title": "Downward Dog to Cobra (active warm-up)",
+          "channel": "Fire Rescue Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
@@ -20452,7 +20532,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ZS_4_ZW3JxU",
+          "url": "https://www.youtube.com/watch?v=ZS_4_ZW3JxU",
+          "title": "Figure Four Windshield Wipers",
+          "channel": "Legacy Fitness Personal Training & Athletics",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
@@ -22053,7 +22141,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "RYQ4sXMFrYM",
+          "url": "https://www.youtube.com/watch?v=RYQ4sXMFrYM",
+          "title": "Mini Band Standing March to Build Hip Flexor Strength!",
+          "channel": "Tom Morrison",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
@@ -22116,7 +22212,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ujt4-e1Nn14",
+          "url": "https://www.youtube.com/watch?v=ujt4-e1Nn14",
+          "title": "Mini-band Feet Supine Hip Flexor March",
+          "channel": "Depth Training and Physiotherapy Waterloo",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
@@ -22178,7 +22282,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "snbNxUIUQPc",
+          "url": "https://www.youtube.com/watch?v=snbNxUIUQPc",
+          "title": "Monster Walk Exercise Demonstration",
+          "channel": "MedStar Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
@@ -33162,7 +33274,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "2F9aLzcvdjI",
+          "url": "https://www.youtube.com/watch?v=2F9aLzcvdjI",
+          "title": "Mini-band Fire Hydrant Pulses",
+          "channel": "reDEFINED Fitness & Personal Training LLC",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
@@ -33600,7 +33720,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "MhUpHAXjTDw",
+          "url": "https://www.youtube.com/watch?v=MhUpHAXjTDw",
+          "title": "Seated Straight Leg Hip Flexion",
+          "channel": "Integrated Strength",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
@@ -34160,7 +34288,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "QWwiOHexU8I",
+          "url": "https://www.youtube.com/watch?v=QWwiOHexU8I",
+          "title": "Quadruped Thoracic Rotation Movement Demo",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
@@ -43193,7 +43329,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "yW76377M8ts",
+          "url": "https://www.youtube.com/watch?v=yW76377M8ts",
+          "title": "Prone Alternating Superman",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800102,
       "updatedBy": "admin"
     }
@@ -45363,7 +45507,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "iUNc_M2VvIU",
+          "url": "https://www.youtube.com/watch?v=iUNc_M2VvIU",
+          "title": "Supine Hamstring Stretch",
+          "channel": "Bronwyn Spira",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
@@ -45760,7 +45912,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Q2k3kYbtOcI",
+          "url": "https://www.youtube.com/watch?v=Q2k3kYbtOcI",
+          "title": "Dumbbell Reverse Lunge",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -46859,7 +47019,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "uNDfgnWN2G0",
+          "url": "https://www.youtube.com/watch?v=uNDfgnWN2G0",
+          "title": "The Scorpion Stretch",
+          "channel": "Live Being Fit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800123,
       "updatedBy": "admin"
     }
@@ -47368,7 +47536,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "vscW6Ai4MZs",
+          "url": "https://www.youtube.com/watch?v=vscW6Ai4MZs",
+          "title": "Seated Figure 4 Stretch",
+          "channel": "E3 Rehab Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
@@ -49658,7 +49834,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "7BaVvUuxj6Q",
+          "url": "https://www.youtube.com/watch?v=7BaVvUuxj6Q",
+          "title": "How To Do FOREARM SIDE PLANK DIPS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
@@ -50178,7 +50362,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "UoMSMdMKfBY",
+          "url": "https://www.youtube.com/watch?v=UoMSMdMKfBY",
+          "title": "Star Excursion Balance Exercise",
+          "channel": "Rehab My Patient",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -54885,7 +55077,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ZP7dk6zVn4s",
+          "url": "https://www.youtube.com/watch?v=ZP7dk6zVn4s",
+          "title": "How to Do a Dynamic Standing Figure 4 Stretch",
+          "channel": "Get Strong with Emily",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
@@ -57112,7 +57312,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "bVPGQJdtkmk",
+          "url": "https://www.youtube.com/watch?v=bVPGQJdtkmk",
+          "title": "How To: Wide Stance Good Mornings",
+          "channel": "Dani Winks Flexibility",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800117,
       "updatedBy": "admin"
     }
@@ -58014,7 +58222,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "PfEVKPyFiFQ",
+          "url": "https://www.youtube.com/watch?v=PfEVKPyFiFQ",
+          "title": "Pilates Leg Circles with Alisa Wyatt",
+          "channel": "PILATESOLOGY",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
@@ -58204,7 +58420,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "SPm2dEaqTzI",
+          "url": "https://www.youtube.com/watch?v=SPm2dEaqTzI",
+          "title": "Supine spinal twist",
+          "channel": "Harry's Body Shop: Strength & Conditioning",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
@@ -61237,7 +61461,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "yTWLLtNrtr8",
+          "url": "https://www.youtube.com/watch?v=yTWLLtNrtr8",
+          "title": "Two Step Lateral Shuffle",
+          "channel": "Headstrong Fit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
@@ -62189,7 +62421,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Ca6cJdBeB0s",
+          "url": "https://www.youtube.com/watch?v=Ca6cJdBeB0s",
+          "title": "Exercise Tips: Wall Lat Stretch",
+          "channel": "Sears",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
