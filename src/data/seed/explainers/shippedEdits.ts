@@ -260,7 +260,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "4Eiy3TzHuB0",
+          "url": "https://www.youtube.com/watch?v=4Eiy3TzHuB0",
+          "title": "90/90 External Rotation Lift Off",
+          "channel": "100 Year Athlete",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000036,
       "updatedBy": "admin"
     }
@@ -390,7 +398,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Vq4pgbiF2aE",
+          "url": "https://www.youtube.com/watch?v=Vq4pgbiF2aE",
+          "title": "90/90 Hip CARs",
+          "channel": "Craig Earl",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000038,
       "updatedBy": "admin"
     }
@@ -454,7 +470,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "E5EsNUhcqdc",
+          "url": "https://www.youtube.com/watch?v=E5EsNUhcqdc",
+          "title": "90-90 Shinbox with Hip Extension",
+          "channel": "Zac Ansaldo",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
@@ -518,7 +542,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "t4Zz6-aG8Iw",
+          "url": "https://www.youtube.com/watch?v=t4Zz6-aG8Iw",
+          "title": "90 90 Hip Stretch (Best Hip Mobility Exercise!)",
+          "channel": "Jack Hanrahan Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
@@ -656,7 +688,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "64BU5wem1uA",
+          "url": "https://www.youtube.com/watch?v=64BU5wem1uA",
+          "title": "90/90 Internal Rotation Lift Off",
+          "channel": "100 Year Athlete",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000037,
       "updatedBy": "admin"
     }
@@ -1674,7 +1714,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "OwRSE3nBkxI",
+          "url": "https://www.youtube.com/watch?v=OwRSE3nBkxI",
+          "title": "Standing Ankle CARs (Controlled Articular Rotations)",
+          "channel": "ReclamationStrength&WellnessCT",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -4475,7 +4523,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "yqpuArtN8PQ",
+          "url": "https://www.youtube.com/watch?v=yqpuArtN8PQ",
+          "title": "Banded High Knees",
+          "channel": "Jason Lulloff",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
@@ -4602,7 +4658,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "SlNwxs_1078",
+          "url": "https://www.youtube.com/watch?v=SlNwxs_1078",
+          "title": "Standing Fire Hydrant",
+          "channel": "Elite Performance Institute",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000034,
       "updatedBy": "admin"
     }
@@ -4730,7 +4794,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JGwUcgFJWAE",
+          "url": "https://www.youtube.com/watch?v=JGwUcgFJWAE",
+          "title": "Mini Band Quick Feet In & Out",
+          "channel": "HAMASA Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000029,
       "updatedBy": "admin"
     }
@@ -5389,7 +5461,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "C6UxK5WKbQs",
+          "url": "https://www.youtube.com/watch?v=C6UxK5WKbQs",
+          "title": "How to Do a Crossover Jack | Fitness",
+          "channel": "FITNESS Magazine",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000030,
       "updatedBy": "admin"
     }
@@ -5720,7 +5800,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "gb_-2PlumGY",
+          "url": "https://www.youtube.com/watch?v=gb_-2PlumGY",
+          "title": "How To Do Mini band Clock Taps",
+          "channel": "Swift Movement Academy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000031,
       "updatedBy": "admin"
     }
@@ -6784,7 +6872,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "8VN4stG1Dxc",
+          "url": "https://www.youtube.com/watch?v=8VN4stG1Dxc",
+          "title": "Split Squat Jumps with a mini-band",
+          "channel": "Run Republic",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000032,
       "updatedBy": "admin"
     }
@@ -7047,7 +7143,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "8SliIYiu-Qk",
+          "url": "https://www.youtube.com/watch?v=8SliIYiu-Qk",
+          "title": "Mini band squat to lateral leg raise",
+          "channel": "reDEFINED Fitness & Personal Training LLC",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000033,
       "updatedBy": "admin"
     }
@@ -15707,7 +15811,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "54C5-VZFxIE",
+          "url": "https://www.youtube.com/watch?v=54C5-VZFxIE",
+          "title": "How to do a Squatting Internal Rotation stretch",
+          "channel": "Medibank",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000046,
       "updatedBy": "admin"
     }
@@ -15835,7 +15947,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "XbPEdq2R3Kg",
+          "url": "https://www.youtube.com/watch?v=XbPEdq2R3Kg",
+          "title": "Hip Rock Squat Opener - Mobility",
+          "channel": "Sand and Steel Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000048,
       "updatedBy": "admin"
     }
@@ -22201,7 +22321,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "lgl0qfiximw",
+          "url": "https://www.youtube.com/watch?v=lgl0qfiximw",
+          "title": "Frog Pose Foot Lift",
+          "channel": "Moving Meditations",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000040,
       "updatedBy": "admin"
     }
@@ -24960,7 +25088,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "TbR9FMs8bIY",
+          "url": "https://www.youtube.com/watch?v=TbR9FMs8bIY",
+          "title": "Hip Internal Rotation Stretch Half Kneeling",
+          "channel": "The Performance Hub",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000039,
       "updatedBy": "admin"
     }
@@ -26639,7 +26775,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "NJmM9sFOhW8",
+          "url": "https://www.youtube.com/watch?v=NJmM9sFOhW8",
+          "title": "High Knee to RDL Stability Drill",
+          "channel": "PLT4M",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000002,
       "updatedBy": "admin"
     }
@@ -33716,7 +33860,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "1DuFvtla38I",
+          "url": "https://www.youtube.com/watch?v=1DuFvtla38I",
+          "title": "How To Do A Push Up With Alternating Knee Drive | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000001,
       "updatedBy": "admin"
     }
@@ -33965,7 +34117,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "5vBCWkZ7hDg",
+          "url": "https://www.youtube.com/watch?v=5vBCWkZ7hDg",
+          "title": "Toe Rock to Squat",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000049,
       "updatedBy": "admin"
     }
@@ -35249,7 +35409,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ViiZofXIXUo",
+          "url": "https://www.youtube.com/watch?v=ViiZofXIXUo",
+          "title": "Half Kneeling Adductor Hip Hinge Stretch",
+          "channel": "Par 5 Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000042,
       "updatedBy": "admin"
     }
@@ -36751,7 +36919,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "sykIZ-yhbLY",
+          "url": "https://www.youtube.com/watch?v=sykIZ-yhbLY",
+          "title": "Speed Ladder/Reaction drill",
+          "channel": "CTC Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
@@ -43757,7 +43933,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "iwBGWc5Ejxc",
+          "url": "https://www.youtube.com/watch?v=iwBGWc5Ejxc",
+          "title": "Plank Ski Hops",
+          "channel": "Hockey Training Exercise Demonstrations",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000028,
       "updatedBy": "admin"
     }
@@ -46172,7 +46356,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "GJOKvA4Dt4s",
+          "url": "https://www.youtube.com/watch?v=GJOKvA4Dt4s",
+          "title": "How To Do A BURPEE PUSH UP | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000008,
       "updatedBy": "admin"
     }
@@ -52851,7 +53043,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "VI2HPy3zfhY",
+          "url": "https://www.youtube.com/watch?v=VI2HPy3zfhY",
+          "title": "Seated Hip Internal and External Rotation - Exercise Demonstration",
+          "channel": "The Barefoot Sprinter",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000035,
       "updatedBy": "admin"
     }
@@ -55013,7 +55213,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "jdYw85tvskA",
+          "url": "https://www.youtube.com/watch?v=jdYw85tvskA",
+          "title": "Sprawls",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
@@ -56330,7 +56538,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "NJE9bDEUor8",
+          "url": "https://www.youtube.com/watch?v=NJE9bDEUor8",
+          "title": "How To Do A SQUAT FLOOR TOUCH | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000000,
       "updatedBy": "admin"
     }
@@ -59702,7 +59918,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "OTbaDN08Yac",
+          "url": "https://www.youtube.com/watch?v=OTbaDN08Yac",
+          "title": "How to Do：STRAIGHT LEG FIRE HYDRANT",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000041,
       "updatedBy": "admin"
     }
@@ -63487,7 +63711,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JvgLzvht-j8",
+          "url": "https://www.youtube.com/watch?v=JvgLzvht-j8",
+          "title": "How To: Burpee Tuck Jump",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000009,
       "updatedBy": "admin"
     }
@@ -65328,7 +65560,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "iPOE8svH22c",
+          "url": "https://www.youtube.com/watch?v=iPOE8svH22c",
+          "title": "Weighted Butterfly Stretch",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000044,
       "updatedBy": "admin"
     }
