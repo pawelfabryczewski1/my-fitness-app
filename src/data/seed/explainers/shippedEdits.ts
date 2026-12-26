@@ -1393,7 +1393,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "fPcGgGDz6_8",
+          "url": "https://www.youtube.com/watch?v=fPcGgGDz6_8",
+          "title": "Bounding (Running Drill)",
+          "channel": "The Barefoot Sprinter",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800157,
       "updatedBy": "admin"
     }
@@ -10893,7 +10901,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "o422UGQXVgs",
+          "url": "https://www.youtube.com/watch?v=o422UGQXVgs",
+          "title": "Bulgarian Split Squat Jumps",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000013,
       "updatedBy": "admin"
     }
@@ -16267,7 +16283,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "AzPJZHOmGEg",
+          "url": "https://www.youtube.com/watch?v=AzPJZHOmGEg",
+          "title": "Max Effort Plyometrics: Depth Jumps",
+          "channel": "Wil Fleming",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800191,
       "updatedBy": "admin"
     }
@@ -16782,7 +16806,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "oTFl2vISe44",
+          "url": "https://www.youtube.com/watch?v=oTFl2vISe44",
+          "title": "How To Do A POP SQUAT | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000018,
       "updatedBy": "admin"
     }
@@ -17192,7 +17224,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Er1wW-YMvNo",
+          "url": "https://www.youtube.com/watch?v=Er1wW-YMvNo",
+          "title": "Box Drop Landing - Double Leg",
+          "channel": "Methodical Movement Systems",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
@@ -26310,7 +26350,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "kAmpIgLjHew",
+          "url": "https://www.youtube.com/watch?v=kAmpIgLjHew",
+          "title": "1-2-3 Heisman",
+          "channel": "Rainmaker Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000020,
       "updatedBy": "admin"
     }
@@ -27450,7 +27498,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "U6kBStwZCU0",
+          "url": "https://www.youtube.com/watch?v=U6kBStwZCU0",
+          "title": "Single Leg Hop Hop Stick",
+          "channel": "Vice Athletics",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000023,
       "updatedBy": "admin"
     }
@@ -27583,7 +27639,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "s0qCe5MVeYM",
+          "url": "https://www.youtube.com/watch?v=s0qCe5MVeYM",
+          "title": "Continuous Low Hurdle Jump",
+          "channel": "Bullett Performance Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
@@ -29675,7 +29739,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "713wqE48dkE",
+          "url": "https://www.youtube.com/watch?v=713wqE48dkE",
+          "title": "Split Stance to Knee Drive",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
@@ -30952,7 +31024,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ceQQeQTCdb0",
+          "url": "https://www.youtube.com/watch?v=ceQQeQTCdb0",
+          "title": "SKATER HOP + TUCK JUMP",
+          "channel": "IMPACT PERFORMANCE",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
@@ -33893,7 +33973,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "keMNg5R0dY4",
+          "url": "https://www.youtube.com/watch?v=keMNg5R0dY4",
+          "title": "[PLYO] Kneeling Jump to 180 Jump",
+          "channel": "DEUCE Athletics",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000004,
       "updatedBy": "admin"
     }
@@ -34648,7 +34736,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Zixw6aXhSpo",
+          "url": "https://www.youtube.com/watch?v=Zixw6aXhSpo",
+          "title": "Kneeling Jump To Tuck Jump",
+          "channel": "FFORM By Feli",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000003,
       "updatedBy": "admin"
     }
@@ -37083,7 +37179,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "gj43b9JWBMY",
+          "url": "https://www.youtube.com/watch?v=gj43b9JWBMY",
+          "title": "Lateral Bound to Single Leg Hop",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
@@ -37226,7 +37330,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "bNHwR90FO0I",
+          "url": "https://www.youtube.com/watch?v=bNHwR90FO0I",
+          "title": "Lateral Box Jump",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
@@ -37411,7 +37523,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "HH3qOmYcJzA",
+          "url": "https://www.youtube.com/watch?v=HH3qOmYcJzA",
+          "title": "Lateral Shuffle",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
@@ -37475,7 +37595,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "fTtgGn6hDXs",
+          "url": "https://www.youtube.com/watch?v=fTtgGn6hDXs",
+          "title": "Continuous Mini Bounce Lateral Hurdle Jump Exercise",
+          "channel": "PLAE",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000025,
       "updatedBy": "admin"
     }
@@ -37761,7 +37889,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JNMtkCkIYew",
+          "url": "https://www.youtube.com/watch?v=JNMtkCkIYew",
+          "title": "Lateral Pogo Hops",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
@@ -46226,7 +46362,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "1kMYuyJJZA8",
+          "url": "https://www.youtube.com/watch?v=1kMYuyJJZA8",
+          "title": "Activ8 | Line Rapid Response to Sprint",
+          "channel": "Activ8",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
@@ -47627,7 +47771,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "soIKfjBshOo",
+          "url": "https://www.youtube.com/watch?v=soIKfjBshOo",
+          "title": "90 Degree Rotational Broad Jump",
+          "channel": "IMPACT Health & Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000026,
       "updatedBy": "admin"
     }
@@ -48631,7 +48783,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "mK32QJ3HidM",
+          "url": "https://www.youtube.com/watch?v=mK32QJ3HidM",
+          "title": "Seated Start Box Jump Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000010,
       "updatedBy": "admin"
     }
@@ -51460,7 +51620,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ZHg88_EYQ74",
+          "url": "https://www.youtube.com/watch?v=ZHg88_EYQ74",
+          "title": "Lateral Line Hops – Speed, Agility & Footwork",
+          "channel": "Train With Cuz",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
@@ -51946,7 +52114,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "C5uWN9FIU9E",
+          "url": "https://www.youtube.com/watch?v=C5uWN9FIU9E",
+          "title": "Single Leg Box Jump Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
@@ -52009,7 +52185,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "yIyTP_yAwNI",
+          "url": "https://www.youtube.com/watch?v=yIyTP_yAwNI",
+          "title": "Activ8 | Single Leg Broad Jump to Stick",
+          "channel": "Activ8",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
@@ -52152,7 +52336,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ueKDQirLWBk",
+          "url": "https://www.youtube.com/watch?v=ueKDQirLWBk",
+          "title": "How to: Single Leg Depth Drop",
+          "channel": "Core Blend Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000014,
       "updatedBy": "admin"
     }
@@ -52562,7 +52754,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "mDveyrB34g8",
+          "url": "https://www.youtube.com/watch?v=mDveyrB34g8",
+          "title": "Single Leg Lateral Hop",
+          "channel": "FITASTIC",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
@@ -52753,7 +52953,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "zUa6zfEZk7A",
+          "url": "https://www.youtube.com/watch?v=zUa6zfEZk7A",
+          "title": "Floor Tap Single Leg Deadlift to Hop",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000027,
       "updatedBy": "admin"
     }
@@ -55306,7 +55514,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "gbDknwVB9lE",
+          "url": "https://www.youtube.com/watch?v=gbDknwVB9lE",
+          "title": "Squat jump with hip twist",
+          "channel": "SRF Trainer",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000007,
       "updatedBy": "admin"
     }
@@ -58962,7 +59178,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "sIX3WTpzM7Q",
+          "url": "https://www.youtube.com/watch?v=sIX3WTpzM7Q",
+          "title": "Step Up with Explosive Knee Drive",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000011,
       "updatedBy": "admin"
     }
@@ -59162,7 +59386,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ePzMOQzaIUc",
+          "url": "https://www.youtube.com/watch?v=ePzMOQzaIUc",
+          "title": "How To Do STRAIGHT LEG BOUNDS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000012,
       "updatedBy": "admin"
     }
