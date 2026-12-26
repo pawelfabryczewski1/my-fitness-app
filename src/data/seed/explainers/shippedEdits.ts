@@ -66,7 +66,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "eSAOkhyvA-w",
+          "url": "https://www.youtube.com/watch?v=eSAOkhyvA-w",
+          "title": "180 degree squat jumps",
+          "channel": "fitnesskeeper",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
@@ -831,7 +839,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "6LrMOI0VN3I",
+          "url": "https://www.youtube.com/watch?v=6LrMOI0VN3I",
+          "title": "Kneeling Ab Wheel Rollout",
+          "channel": "Fit Drills AG",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
@@ -12976,7 +12992,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "EYwWCgM198U",
+          "url": "https://www.youtube.com/watch?v=EYwWCgM198U",
+          "title": "How to Do Clapping Push Ups | Mike Vazquez",
+          "channel": "Bodybuilding.com",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
@@ -13902,7 +13926,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ECuFDY8Cp1k",
+          "url": "https://www.youtube.com/watch?v=ECuFDY8Cp1k",
+          "title": "Criss Cross Jacks",
+          "channel": "IMPACT-X Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
@@ -16689,7 +16721,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "elnS5BgnPEg",
+          "url": "https://www.youtube.com/watch?v=elnS5BgnPEg",
+          "title": "Dragon Flag",
+          "channel": "KILO Strength Society Education",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
@@ -21633,7 +21673,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "C54LoE13DUo",
+          "url": "https://www.youtube.com/watch?v=C54LoE13DUo",
+          "title": "Frog Jumps",
+          "channel": "LivestrongWoman",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
@@ -22039,7 +22087,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JnJJcU1DX1k",
+          "url": "https://www.youtube.com/watch?v=JnJJcU1DX1k",
+          "title": "Beginner Front Split Stretching Yoga Routine with Pillows and Blocks",
+          "channel": "Eterina Yoga",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
@@ -25074,7 +25130,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "7FwGZ8qY5OU",
+          "url": "https://www.youtube.com/watch?v=7FwGZ8qY5OU",
+          "title": "Hanging Straight Leg Raise",
+          "channel": "Renaissance Periodization",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
@@ -26168,7 +26232,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "2hIL15iGuNA",
+          "url": "https://www.youtube.com/watch?v=2hIL15iGuNA",
+          "title": "Hip Airplane",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
@@ -26231,7 +26303,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "K3OhDm57ZZU",
+          "url": "https://www.youtube.com/watch?v=K3OhDm57ZZU",
+          "title": "Standing Hip CARs",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
@@ -27547,7 +27627,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Gvm5Q29UHbk",
+          "url": "https://www.youtube.com/watch?v=Gvm5Q29UHbk",
+          "title": "How to do an Incline Push-Up",
+          "channel": "National Academy of Sports Medicine (NASM)",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
@@ -28077,7 +28165,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "CGrFlt0J86U",
+          "url": "https://www.youtube.com/watch?v=CGrFlt0J86U",
+          "title": "Jump squat jump lunge combo",
+          "channel": "Joy Kushner",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
@@ -28718,7 +28814,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "aWvtq10oQq4",
+          "url": "https://www.youtube.com/watch?v=aWvtq10oQq4",
+          "title": "Jack & Cross Punch",
+          "channel": "Your True Fitness - Sharon Dosanjh",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
@@ -29924,7 +30028,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "-r896to1Qms",
+          "url": "https://www.youtube.com/watch?v=-r896to1Qms",
+          "title": "Hopping Side Kick",
+          "channel": "Ki-3 Karate",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
@@ -38154,7 +38266,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "rkpvx4DuJJI",
+          "url": "https://www.youtube.com/watch?v=rkpvx4DuJJI",
+          "title": "How to do Lunge With Kickback | Joanna Soh",
+          "channel": "Joanna Soh",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
@@ -38217,7 +38337,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "bdzrzvqcyBc",
+          "url": "https://www.youtube.com/watch?v=bdzrzvqcyBc",
+          "title": "Exercise Library: Lunge Punches",
+          "channel": "DAREBEE",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
@@ -38799,7 +38927,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JxLb2FUIb8k",
+          "url": "https://www.youtube.com/watch?v=JxLb2FUIb8k",
+          "title": "Reverse Lunge + Crunch",
+          "channel": "Faustina Peve",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
@@ -39583,7 +39719,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "V5Stj1U_Cfw",
+          "url": "https://www.youtube.com/watch?v=V5Stj1U_Cfw",
+          "title": "Standing Med Ball Chest Pass",
+          "channel": "Bullett Performance Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
@@ -39916,7 +40060,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "DMrxbUgoZTg",
+          "url": "https://www.youtube.com/watch?v=DMrxbUgoZTg",
+          "title": "How To Do Medicine Ball Slams",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
@@ -43010,7 +43162,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "hDP-oskzYUs",
+          "url": "https://www.youtube.com/watch?v=hDP-oskzYUs",
+          "title": "PLYO PUSH UP",
+          "channel": "Atomic Athlete",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
@@ -46830,7 +46990,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "0V-8kqnPPeM",
+          "url": "https://www.youtube.com/watch?v=0V-8kqnPPeM",
+          "title": "Med Ball Russian Twist",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800103,
       "updatedBy": "admin"
     }
@@ -49054,7 +49222,17 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "fZoJVVuqY3U",
+          "url": "https://www.youtube.com/watch?v=fZoJVVuqY3U",
+          "title": "How To Do The 5-10-5 Shuttle Run Drill | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "startSec": 8,
+          "endSec": 39,
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
@@ -52925,7 +53103,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "zoq3_Evm0Uk",
+          "url": "https://www.youtube.com/watch?v=zoq3_Evm0Uk",
+          "title": "Isometric Split Squat [How To]",
+          "channel": "Le Sweat",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800114,
       "updatedBy": "admin"
     }
@@ -53258,7 +53444,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "v7rjHmZRs28",
+          "url": "https://www.youtube.com/watch?v=v7rjHmZRs28",
+          "title": "Sprinting in Place",
+          "channel": "BodySmartTV",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
@@ -53580,7 +53774,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "TNpA9b2dEg4",
+          "url": "https://www.youtube.com/watch?v=TNpA9b2dEg4",
+          "title": "Squat Glute Kick Back",
+          "channel": "FITASTIC",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
@@ -53714,7 +53916,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "_ck9Dz6mL9w",
+          "url": "https://www.youtube.com/watch?v=_ck9Dz6mL9w",
+          "title": "Squat to Cross Punches",
+          "channel": "Sweat Sessions With Jacqui Mmono",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
@@ -53848,7 +54058,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "cXdaCq5-zmk",
+          "url": "https://www.youtube.com/watch?v=cXdaCq5-zmk",
+          "title": "Heel click jumping squat",
+          "channel": "Training culture",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800110,
       "updatedBy": "admin"
     }
@@ -54258,7 +54476,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "lh5W0vzT4oE",
+          "url": "https://www.youtube.com/watch?v=lh5W0vzT4oE",
+          "title": "Squat Tuck Jump",
+          "channel": "Switch CrossFit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800109,
       "updatedBy": "admin"
     }
@@ -61373,7 +61599,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "-bnJGikRGsM",
+          "url": "https://www.youtube.com/watch?v=-bnJGikRGsM",
+          "title": "How to do a Tuck Jump | Proper Form & Technique | NASM",
+          "channel": "National Academy of Sports Medicine (NASM)",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800119,
       "updatedBy": "admin"
     }
@@ -62534,7 +62768,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "EqjGKsiIMCE",
+          "url": "https://www.youtube.com/watch?v=EqjGKsiIMCE",
+          "title": "The Wall-Ball Shot",
+          "channel": "CrossFit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800119,
       "updatedBy": "admin"
     }
