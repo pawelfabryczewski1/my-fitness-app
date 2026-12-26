@@ -41837,7 +41837,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "pGIlJSqTLPw",
+          "url": "https://www.youtube.com/watch?v=pGIlJSqTLPw",
+          "title": "Partner Split Stretch 🤗",
+          "channel": "STRETCHIT - Stretching & Mobility",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
@@ -59156,7 +59164,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "bzfY0Zr3sUE",
+          "url": "https://www.youtube.com/watch?v=bzfY0Zr3sUE",
+          "title": "How to Do：LYING BUTTERFLY STRETCH",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800129,
       "updatedBy": "admin"
     }
