@@ -20,7 +20,7 @@ interface Props {
 }
 
 /**
- * Opens with how to do the exercise: the picture, the starting position, every step and the breathing.
+ * Opens with how to do the exercise: the picture, the starting position, every step, the breathing and the YouTube video.
  * Then mistakes, form tips and safety; everything else is folded under More details.
  */
 export function HowToGuide({ ex, e, picture, notes, onOpen }: Props) {
@@ -45,6 +45,12 @@ export function HowToGuide({ ex, e, picture, notes, onOpen }: Props) {
         </section>
       )}
       {e.breathing && <p data-part="breathing" className="-mt-3"><b>{t.explainer.breathing}:</b> {e.breathing}</p>}
+      {parts.includes('video') && (
+        <section>
+          <Heading>{t.explainer.video}</Heading>
+          <div className="sideways:max-[899px]:max-w-[90dvh]"><VideoSection e={e} /></div>
+        </section>
+      )}
       {e.mistakes.length > 0 && (
         <section>
           <Heading>{t.explainer.mistakes}</Heading>
@@ -105,7 +111,6 @@ function MoreDetails({ ex, e, notes, drawings, onOpen }: Pick<Props, 'ex' | 'e' 
           )}
           <Muscles ex={ex} />
           <LevelLinks e={e} onOpen={onOpen} />
-          <VideoSection e={e} />
         </div>
       )}
     </div>
