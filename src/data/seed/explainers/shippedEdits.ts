@@ -2107,7 +2107,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "90PYXT3kH7Q",
+          "url": "https://www.youtube.com/watch?v=90PYXT3kH7Q",
+          "title": "Seated Arnold Dumbbell Press - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800139,
       "updatedBy": "admin"
     }
@@ -2171,7 +2179,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "_B8CJEYd5mI",
+          "url": "https://www.youtube.com/watch?v=_B8CJEYd5mI",
+          "title": "How To: Lying Leg Raise On Bench",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800106,
       "updatedBy": "admin"
     }
@@ -3854,7 +3870,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "O4r7C5CxMw8",
+          "url": "https://www.youtube.com/watch?v=O4r7C5CxMw8",
+          "title": "How To Do Resistance Band Donkey Kicks | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
@@ -8589,7 +8613,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "zU-f6DMCdAI",
+          "url": "https://www.youtube.com/watch?v=zU-f6DMCdAI",
+          "title": "Leg exercise - How To Do A Romanian Deadlift",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -12003,7 +12035,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "gcGNypjIQDo",
+          "url": "https://www.youtube.com/watch?v=gcGNypjIQDo",
+          "title": "Cable Woodchop (High to Low) | Best Exercise for Core | Rotational Movement Patterns",
+          "channel": "Rob Morgan",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -12590,7 +12630,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "YBGtKQgExZo",
+          "url": "https://www.youtube.com/watch?v=YBGtKQgExZo",
+          "title": "How to do chair yoga pose | The Right Way",
+          "channel": "Well+Good",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800111,
       "updatedBy": "admin"
     }
@@ -16929,7 +16977,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Xt5WMcSv9Js",
+          "url": "https://www.youtube.com/watch?v=Xt5WMcSv9Js",
+          "title": "Downward Dog Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
@@ -17200,7 +17256,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "YeLvKVVu3mY",
+          "url": "https://www.youtube.com/watch?v=YeLvKVVu3mY",
+          "title": "Split Squat Snap Down",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000017,
       "updatedBy": "admin"
     }
@@ -20644,7 +20708,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "CPbp3o6jD7s",
+          "url": "https://www.youtube.com/watch?v=CPbp3o6jD7s",
+          "title": "How to Do an Extended Side Angle | Yoga",
+          "channel": "Howcast",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
@@ -21557,7 +21629,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "CljkdQSVz_I",
+          "url": "https://www.youtube.com/watch?v=CljkdQSVz_I",
+          "title": "T Spine Extension on Foam Roller",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
@@ -22629,7 +22709,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "i5hJzH1AhRw",
+          "url": "https://www.youtube.com/watch?v=i5hJzH1AhRw",
+          "title": "Miniband Bicycle Crunch",
+          "channel": "Men's Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
@@ -22693,7 +22781,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JXX00uq1YFE",
+          "url": "https://www.youtube.com/watch?v=JXX00uq1YFE",
+          "title": "Banded Curtsy Lunges - TrainHer Fitness",
+          "channel": "Trainher Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
@@ -22968,7 +23064,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ZLXq9P-Ah1Q",
+          "url": "https://www.youtube.com/watch?v=ZLXq9P-Ah1Q",
+          "title": "Scissor Kick with Mini Band",
+          "channel": "Noam Tamir",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800137,
       "updatedBy": "admin"
     }
@@ -25049,7 +25153,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "haRAb8sxnbo",
+          "url": "https://www.youtube.com/watch?v=haRAb8sxnbo",
+          "title": "Half Moon Pose - Yoga Journal Poses",
+          "channel": "Yoga Journal",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
@@ -31413,7 +31525,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "vjM-TVScoao",
+          "url": "https://www.youtube.com/watch?v=vjM-TVScoao",
+          "title": "How To Do A TWO HAND SINGLE KETTLEBELL BENT OVER ROW | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
@@ -31604,7 +31724,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "VZxio6dPxWo",
+          "url": "https://www.youtube.com/watch?v=VZxio6dPxWo",
+          "title": "Single Arm Kettlebell Clean",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
@@ -31668,7 +31796,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "rguy45pqCEU",
+          "url": "https://www.youtube.com/watch?v=rguy45pqCEU",
+          "title": "Clean & Jerk AKA One Arm Long Cycle - kettlebell sport",
+          "channel": "Exercise Strength Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -32121,7 +32257,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "L2TqUxLWMgc",
+          "url": "https://www.youtube.com/watch?v=L2TqUxLWMgc",
+          "title": "Kettlebell Goblet Split Squat Lunge",
+          "channel": "Onnit Academy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -32309,7 +32453,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "E0rZyP0-xAM",
+          "url": "https://www.youtube.com/watch?v=E0rZyP0-xAM",
+          "title": "Kettlebell Sumo Deadlift High Pull - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -32372,7 +32524,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "SQ4fdVPMIng",
+          "url": "https://www.youtube.com/watch?v=SQ4fdVPMIng",
+          "title": "Single Kettlebell Push Jerk",
+          "channel": "Wodstar",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -32507,7 +32667,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "UTV5o4Oi2KM",
+          "url": "https://www.youtube.com/watch?v=UTV5o4Oi2KM",
+          "title": "Single Arm Kettlebell Overhead Carry",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -41518,7 +41686,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "cPTrm13hSSo",
+          "url": "https://www.youtube.com/watch?v=cPTrm13hSSo",
+          "title": "How To Do Overhead Tricep Stretch",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800133,
       "updatedBy": "admin"
     }
@@ -41647,7 +41823,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "HXrLaqNIkTs",
+          "url": "https://www.youtube.com/watch?v=HXrLaqNIkTs",
+          "title": "How To Do A Pallof Press",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -44520,7 +44704,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "8QYntKtaQMs",
+          "url": "https://www.youtube.com/watch?v=8QYntKtaQMs",
+          "title": "Prone Hip CARs",
+          "channel": "Joe Gambino DPT",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
@@ -44932,7 +45124,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "CeXgDCK2g2Q",
+          "url": "https://www.youtube.com/watch?v=CeXgDCK2g2Q",
+          "title": "Floor Prone Reverse Fly",
+          "channel": "MORI Studio",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800141,
       "updatedBy": "admin"
     }
@@ -51388,7 +51588,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "X77O04oL1ek",
+          "url": "https://www.youtube.com/watch?v=X77O04oL1ek",
+          "title": "How To Do A SINGLE ARM KETTLEBELL MILITARY PRESS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -51667,7 +51875,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "LMOrbWBhyMs",
+          "url": "https://www.youtube.com/watch?v=LMOrbWBhyMs",
+          "title": "Single Leg Bounding (Running Drill)",
+          "channel": "The Barefoot Sprinter",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -53613,7 +53829,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "0fadxQR0g0c",
+          "url": "https://www.youtube.com/watch?v=0fadxQR0g0c",
+          "title": "Snap Down Plyo",
+          "channel": "TRVS Performance LLC",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000016,
       "updatedBy": "admin"
     }
@@ -61105,7 +61329,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "wdln9qWYloU",
+          "url": "https://www.youtube.com/watch?v=wdln9qWYloU",
+          "title": "How to Do a Tree Pose (Vrksasana) | Yoga",
+          "channel": "Howcast",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
@@ -61167,7 +61399,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "dllfZZp0k_8",
+          "url": "https://www.youtube.com/watch?v=dllfZZp0k_8",
+          "title": "How to Do the Extended Triangle Pose",
+          "channel": "Howcast",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800134,
       "updatedBy": "admin"
     }
