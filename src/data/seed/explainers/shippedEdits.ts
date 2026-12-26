@@ -322,7 +322,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "H4OC6E38fDw",
+          "url": "https://www.youtube.com/watch?v=H4OC6E38fDw",
+          "title": "How To Do an Active Hamstring 90-90 Stretch",
+          "channel": "Swift Movement Academy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
@@ -1107,7 +1115,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "cMDLcZqlRPo",
+          "url": "https://www.youtube.com/watch?v=cMDLcZqlRPo",
+          "title": "Paradiso CrossFit - Seated Leg Lift in Straddle",
+          "channel": "Paradiso CrossFit - Venice and Culver City CrossFit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800128,
       "updatedBy": "admin"
     }
@@ -6444,7 +6460,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "4UIXHZ9odoE",
+          "url": "https://www.youtube.com/watch?v=4UIXHZ9odoE",
+          "title": "Single Leg Banded Hip Thrust",
+          "channel": "Marcus Filly",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
@@ -6506,7 +6530,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "fR_yq6V4yxc",
+          "url": "https://www.youtube.com/watch?v=fR_yq6V4yxc",
+          "title": "Band Standing Hip Abduction",
+          "channel": "Glute Lab",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
@@ -20061,7 +20093,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "K13N4fJCo80",
+          "url": "https://www.youtube.com/watch?v=K13N4fJCo80",
+          "title": "How to do a Side Lying Hip Abduction with Band or Bodyweight",
+          "channel": "Get Strong with Emily",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800136,
       "updatedBy": "admin"
     }
@@ -24241,7 +24281,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "jp3xhGKg_JY",
+          "url": "https://www.youtube.com/watch?v=jp3xhGKg_JY",
+          "title": "Half Kneeling Hamstring Stretch",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
@@ -31419,7 +31467,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "p8s9180mKNA",
+          "url": "https://www.youtube.com/watch?v=p8s9180mKNA",
+          "title": "Alternating Goblet Cossack Squat",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800142,
       "updatedBy": "admin"
     }
@@ -34208,7 +34264,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "iJc29jVEX4M",
+          "url": "https://www.youtube.com/watch?v=iJc29jVEX4M",
+          "title": "PNF Hip Flexor Stretch",
+          "channel": "Clear Cut Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800123,
       "updatedBy": "admin"
     }
@@ -38222,7 +38286,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "dhDjKmTX8tU",
+          "url": "https://www.youtube.com/watch?v=dhDjKmTX8tU",
+          "title": "Cossack Squat",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800113,
       "updatedBy": "admin"
     }
@@ -39999,7 +40071,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "UN3z-X0M7ec",
+          "url": "https://www.youtube.com/watch?v=UN3z-X0M7ec",
+          "title": "How To Do Medicine Ball Hip Thrust | Exercise Demo",
+          "channel": "OriGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800118,
       "updatedBy": "admin"
     }
@@ -41336,7 +41416,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ueEwCeUsLFE",
+          "url": "https://www.youtube.com/watch?v=ueEwCeUsLFE",
+          "title": "Partner Hip Flexor Stretch",
+          "channel": "Kentucky Strength & Conditioning",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
@@ -41464,7 +41552,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "reeOVfo9y-g",
+          "url": "https://www.youtube.com/watch?v=reeOVfo9y-g",
+          "title": "How To Do a Groin PNF Stretch",
+          "channel": "Swift Movement Academy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
@@ -41527,7 +41623,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "mFHNyP1sM38",
+          "url": "https://www.youtube.com/watch?v=mFHNyP1sM38",
+          "title": "PNF Frog Stretch",
+          "channel": "Brandon Loschiavo",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
@@ -41661,7 +41765,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "GjEqBewjfWU",
+          "url": "https://www.youtube.com/watch?v=GjEqBewjfWU",
+          "title": "Bent Knee Fall Out - BKFO - with Knees elevated progression",
+          "channel": "Dr. Christy Lee",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
@@ -43745,7 +43857,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "GNc83MEJI34",
+          "url": "https://www.youtube.com/watch?v=GNc83MEJI34",
+          "title": "Prone Windshield Wiper Stretch",
+          "channel": "Testosterone Nation",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
@@ -44142,7 +44262,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "BZuuPnJCk_0",
+          "url": "https://www.youtube.com/watch?v=BZuuPnJCk_0",
+          "title": "Prone Assisted Hip Internal Rotation",
+          "channel": "E3 Rehab Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
@@ -47770,7 +47898,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "92Q2oObPto4",
+          "url": "https://www.youtube.com/watch?v=92Q2oObPto4",
+          "title": "Seated Pancake Iso",
+          "channel": "East Austin Jiujitsu Parlor",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800130,
       "updatedBy": "admin"
     }
@@ -48547,7 +48683,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "0e56B0v4g7Y",
+          "url": "https://www.youtube.com/watch?v=0e56B0v4g7Y",
+          "title": "Long sitting hamstring and back stretch",
+          "channel": "Rehab My Patient",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
@@ -48887,7 +49031,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "NTyWXDw_0Ts",
+          "url": "https://www.youtube.com/watch?v=NTyWXDw_0Ts",
+          "title": "Straddle Leg Lifts - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800128,
       "updatedBy": "admin"
     }
@@ -52039,7 +52191,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JB3nLlBjzMo",
+          "url": "https://www.youtube.com/watch?v=JB3nLlBjzMo",
+          "title": "1 Leg RDL + Lateral Bound with Stick",
+          "channel": "Champion Physical Therapy and Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800117,
       "updatedBy": "admin"
     }
@@ -56694,7 +56854,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "iHtag3drOyg",
+          "url": "https://www.youtube.com/watch?v=iHtag3drOyg",
+          "title": "Isometric Middle Splits - Adductors & Hamstrings",
+          "channel": "The Real Coach Pow",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
@@ -57222,7 +57390,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Xvr5N_Xf6QM",
+          "url": "https://www.youtube.com/watch?v=Xvr5N_Xf6QM",
+          "title": "Standing Toe Touch Stretch",
+          "channel": "FitnessBlender",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
@@ -59175,7 +59351,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "0iE0jPEhxng",
+          "url": "https://www.youtube.com/watch?v=0iE0jPEhxng",
+          "title": "Supine Single Leg Lower",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
@@ -59239,7 +59423,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "-I_h1ju7Jqw",
+          "url": "https://www.youtube.com/watch?v=-I_h1ju7Jqw",
+          "title": "Wall Straddle Stretch",
+          "channel": "PowerMonkeyFitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800131,
       "updatedBy": "admin"
     }
@@ -63296,7 +63488,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "VWk9QD10Xjg",
+          "url": "https://www.youtube.com/watch?v=VWk9QD10Xjg",
+          "title": "Doorway Hamstring Stretch",
+          "channel": "MyChart - Scottish Rite for Children",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800126,
       "updatedBy": "admin"
     }
@@ -64486,7 +64686,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "GaxOodE1Irk",
+          "url": "https://www.youtube.com/watch?v=GaxOodE1Irk",
+          "title": "Glute Bridge with Knees Banded - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800117,
       "updatedBy": "admin"
     }
@@ -64551,7 +64759,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "NCMWC8Aby2Y",
+          "url": "https://www.youtube.com/watch?v=NCMWC8Aby2Y",
+          "title": "STRADDLE STANCE JEFFERSON CURL",
+          "channel": "IBEX Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800117,
       "updatedBy": "admin"
     }
@@ -64831,7 +65047,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "tyZNU8V5bJY",
+          "url": "https://www.youtube.com/watch?v=tyZNU8V5bJY",
+          "title": "Slider Lateral Lunge",
+          "channel": "Champion Physical Therapy and Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800114,
       "updatedBy": "admin"
     }
