@@ -572,7 +572,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "m51AZSXMvEA",
+          "url": "https://www.youtube.com/watch?v=m51AZSXMvEA",
+          "title": "90 90 Hip Switch",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -8561,7 +8569,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "U3Y58Kyw7Xw",
+          "url": "https://www.youtube.com/watch?v=U3Y58Kyw7Xw",
+          "title": "Bear Crawl Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
@@ -9234,7 +9250,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "VaL7XWK3MVE",
+          "url": "https://www.youtube.com/watch?v=VaL7XWK3MVE",
+          "title": "How to Do a Bicycle Crunch Exercise | 30 Seconds | MedBridge",
+          "channel": "Medbridge",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800104,
       "updatedBy": "admin"
     }
@@ -10652,7 +10676,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "auBLPXO8Fww",
+          "url": "https://www.youtube.com/watch?v=auBLPXO8Fww",
+          "title": "The Burpee",
+          "channel": "CrossFit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
@@ -12649,7 +12681,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "MYosRQfFs6A",
+          "url": "https://www.youtube.com/watch?v=MYosRQfFs6A",
+          "title": "Banded Clamshell | Band | Strength and Conditioning Exercises",
+          "channel": "Rehab My Patient",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800135,
       "updatedBy": "admin"
     }
@@ -13876,7 +13916,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "tIEkB8S42j8",
+          "url": "https://www.youtube.com/watch?v=tIEkB8S42j8",
+          "title": "How to Do：CROSSBODY MOUNTAIN CLIMBER",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
@@ -14575,7 +14623,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "g5XKMzr5gUs",
+          "url": "https://www.youtube.com/watch?v=g5XKMzr5gUs",
+          "title": "Deadbug Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -14950,7 +15006,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "D3zYzIlbjXM",
+          "url": "https://www.youtube.com/watch?v=D3zYzIlbjXM",
+          "title": "Mobility - Deep Squat Hold",
+          "channel": "AV High Performance Academy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800111,
       "updatedBy": "admin"
     }
@@ -19935,7 +19999,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "eT5M1goPDhY",
+          "url": "https://www.youtube.com/watch?v=eT5M1goPDhY",
+          "title": "How To Do FAST FEET | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800119,
       "updatedBy": "admin"
     }
@@ -20117,7 +20189,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "SSbRKbeoFCs",
+          "url": "https://www.youtube.com/watch?v=SSbRKbeoFCs",
+          "title": "Supine Figure 4 Stretch",
+          "channel": "E3 Rehab Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800124,
       "updatedBy": "admin"
     }
@@ -25230,7 +25310,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "DfjpR6dzLVg",
+          "url": "https://www.youtube.com/watch?v=DfjpR6dzLVg",
+          "title": "Exercise Library: High Knees",
+          "channel": "DAREBEE",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
@@ -25876,7 +25964,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "YSdMpn_EJOw",
+          "url": "https://www.youtube.com/watch?v=YSdMpn_EJOw",
+          "title": "How To Do an Open and Close the Gate Hip Opener",
+          "channel": "Swift Movement Academy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800121,
       "updatedBy": "admin"
     }
@@ -25939,7 +26035,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "0yPin8hSc8o",
+          "url": "https://www.youtube.com/watch?v=0yPin8hSc8o",
+          "title": "Hollow Body Hold | Proper Form Tutorial for Core Stability",
+          "channel": "FIT.nl",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
@@ -26002,7 +26106,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "p7j02V1fIzU",
+          "url": "https://www.youtube.com/watch?v=p7j02V1fIzU",
+          "title": "The Hollow Rock",
+          "channel": "CrossFit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
@@ -26624,7 +26736,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "pv_8CdDPAAk",
+          "url": "https://www.youtube.com/watch?v=pv_8CdDPAAk",
+          "title": "Inchworm",
+          "channel": "Breaking Muscle",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
@@ -27389,7 +27509,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "BRfxI2Es2lE",
+          "url": "https://www.youtube.com/watch?v=BRfxI2Es2lE",
+          "title": "How To Jump Squat",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -27959,7 +28087,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "uLVt6u15L98",
+          "url": "https://www.youtube.com/watch?v=uLVt6u15L98",
+          "title": "How to do a Jumping Jack | Proper Form & Technique | NASM",
+          "channel": "National Academy of Sports Medicine (NASM)",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800108,
       "updatedBy": "admin"
     }
@@ -35984,7 +36120,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "6aw8CAH_65Y",
+          "url": "https://www.youtube.com/watch?v=6aw8CAH_65Y",
+          "title": "Side Leg Swings Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -36239,7 +36383,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "iBmvPEWt5og",
+          "url": "https://www.youtube.com/watch?v=iBmvPEWt5og",
+          "title": "Agility Exercise for ACL: Lateral Shuffle",
+          "channel": "MedStar Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800119,
       "updatedBy": "admin"
     }
@@ -36938,7 +37090,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "jXk5dquBT6w",
+          "url": "https://www.youtube.com/watch?v=jXk5dquBT6w",
+          "title": "Lizard Pose for hips",
+          "channel": "Atlantic Physical Therapy Center",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800122,
       "updatedBy": "admin"
     }
@@ -39226,7 +39386,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "kLh-uczlPLg",
+          "url": "https://www.youtube.com/watch?v=kLh-uczlPLg",
+          "title": "How To Do Mountain Climbers",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800107,
       "updatedBy": "admin"
     }
@@ -40999,7 +41167,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "eEdrVDK8M3U",
+          "url": "https://www.youtube.com/watch?v=eEdrVDK8M3U",
+          "title": "Pigeon Stretch Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800123,
       "updatedBy": "admin"
     }
@@ -41318,7 +41494,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "s6coxb732BA",
+          "url": "https://www.youtube.com/watch?v=s6coxb732BA",
+          "title": "How To Do A Forearm Plank | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800102,
       "updatedBy": "admin"
     }
@@ -42201,7 +42385,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "j0nl5dWuqN4",
+          "url": "https://www.youtube.com/watch?v=j0nl5dWuqN4",
+          "title": "Pogo Jumps Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800120,
       "updatedBy": "admin"
     }
@@ -43722,7 +43914,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Env8gAr_QnE",
+          "url": "https://www.youtube.com/watch?v=Env8gAr_QnE",
+          "title": "How To Do Press Ups",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
@@ -46750,7 +46950,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "SLIaql7h6RQ",
+          "url": "https://www.youtube.com/watch?v=SLIaql7h6RQ",
+          "title": "Forward Fold Yoga Pose - Seated and Standing",
+          "channel": "Vive Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800125,
       "updatedBy": "admin"
     }
@@ -50444,7 +50652,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "lI8-igvsnVQ",
+          "url": "https://www.youtube.com/watch?v=lI8-igvsnVQ",
+          "title": "Dumbbell Single Leg RDL",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797724800000,
       "updatedBy": "admin"
     }
@@ -56790,7 +57006,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "hmc934fftKM",
+          "url": "https://www.youtube.com/watch?v=hmc934fftKM",
+          "title": "How To Do Superman Hold",
+          "channel": "Calixpert",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800102,
       "updatedBy": "admin"
     }
@@ -60616,7 +60840,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "7UVgs18Y1P4",
+          "url": "https://www.youtube.com/watch?v=7UVgs18Y1P4",
+          "title": "The V-Up",
+          "channel": "CrossFit",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800105,
       "updatedBy": "admin"
     }
@@ -62484,7 +62716,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "UFa702F5WnY",
+          "url": "https://www.youtube.com/watch?v=UFa702F5WnY",
+          "title": "How To Do Wide Grip Push up",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800101,
       "updatedBy": "admin"
     }
