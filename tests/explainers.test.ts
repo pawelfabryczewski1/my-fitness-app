@@ -13,7 +13,7 @@ import { fixFor } from '../src/data/seed/explainers/fixes';
 import { LINKS } from '../src/data/seed/explainers/links';
 import { familyDefaults } from '../src/data/seed/explainers/families';
 import {
-  availableTabs, diagramFrames, embedUrl, formatTimestamp, fromLegacy, normaliseVideos, orderedVideos, parseTimestamp, parseYouTube,
+  availableTabs, diagramFrames, embedUrl, formatTimestamp, fromLegacy, normaliseVideos, orderedVideos, parseTimestamp, parseVideoPicks, parseYouTube,
   resolveExplainer, syncFromLegacy, validateExplainer,
 } from '../src/domain/explainer/explainer';
 import { blankExercise } from '../src/domain/exercise/custom';
@@ -23,6 +23,21 @@ import { diagramPose, solve } from '../src/animation/rig/rig';
 import type { Exercise, ExplainerVideo } from '../src/domain/types';
 
 const vid = (o: Partial<ExplainerVideo> = {}): ExplainerVideo => ({ youtubeId: 'dQw4w9WgXcQ', url: 'https://youtu.be/dQw4w9WgXcQ', title: 'T', channel: 'C', isRecommended: false, ...o });
+
+describe('reviewed video picks', () => {
+  it('reads names, links and times, and skips the rest', () => {
+    const { picks, problems } = parseVideoPicks("My picks\nChild's Pose: https://youtu.be/dQw4w9WgXcQ | start to end\nCat-Cow: https://youtu.be/dQw4w9WgXcQ | 0:05 to 1:21\nPancake: https://youtu.be/dQw4w9WgXcQ | 0 to 6:30\nPlank: find another\n");
+    expect(problems).toEqual([]);
+    expect(picks).toEqual([
+      { name: "Child's Pose", youtubeId: 'dQw4w9WgXcQ' },
+      { name: 'Cat-Cow', youtubeId: 'dQw4w9WgXcQ', startSec: 5, endSec: 81 },
+      { name: 'Pancake', youtubeId: 'dQw4w9WgXcQ', endSec: 390 },
+    ]);
+  });
+  it('reports lines it cannot read', () => {
+    expect(parseVideoPicks('Plank: https://vimeo.com/1 | start to end\nSquat: https://youtu.be/dQw4w9WgXcQ | soon to end').problems).toHaveLength(2);
+  });
+});
 
 describe('YouTube links', () => {
   it.each([

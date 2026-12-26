@@ -28,7 +28,7 @@ First reopen the app and tap the update banner, so you are on the new version.
 - [ ] Settings → Workout cues → **Info panel during work: Keep running**. Now opening the panel during Work does not pause, and closing it does not count down.
 - [ ] Set it back to **Pause**.
 
-## Video (needs an exercise with a video; add one in admin mode first, see below)
+## Video (try Cat-Cow, Cossack Squat or any other exercise from `docs/video-picks/`)
 - [ ] More details → Videos shows a thumbnail with a play button, the title, channel and "Recommended". Nothing plays until you tap play.
 - [ ] Tap play: the video plays inside the app (youtube-nocookie.com), from the start time to the end time you set. Captions show where YouTube has them.
 - [ ] "Open in YouTube" opens the video in YouTube at the start time.
