@@ -767,7 +767,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "lvpGW7_o0yU",
+          "url": "https://www.youtube.com/watch?v=lvpGW7_o0yU",
+          "title": "90/90 hip mobility w/overhead reach",
+          "channel": "Well Equipt Physical Therapy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
@@ -67606,10 +67614,10 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
       ],
       "videos": [
         {
-          "youtubeId": "mIg4lVL1vk4",
-          "url": "https://www.youtube.com/watch?v=mIg4lVL1vk4",
-          "title": "Butterfly Groin Stretch Wall Supported",
-          "channel": "Depth Training and Physiotherapy Waterloo",
+          "youtubeId": "NL3VK33_hYQ",
+          "url": "https://www.youtube.com/watch?v=NL3VK33_hYQ",
+          "title": "How To: Butterfly Stretch",
+          "channel": "Live Lean TV Daily Exercises",
           "isRecommended": true
         }
       ],
