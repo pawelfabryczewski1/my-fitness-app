@@ -67604,7 +67604,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "mIg4lVL1vk4",
+          "url": "https://www.youtube.com/watch?v=mIg4lVL1vk4",
+          "title": "Butterfly Groin Stretch Wall Supported",
+          "channel": "Depth Training and Physiotherapy Waterloo",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
