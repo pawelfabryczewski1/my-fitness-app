@@ -30135,7 +30135,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "GaK--O3Y_5w",
+          "url": "https://www.youtube.com/watch?v=GaK--O3Y_5w",
+          "title": "HOW TO: Punch Jacks",
+          "channel": "ITSKYFITNESS FORM CHECK",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
