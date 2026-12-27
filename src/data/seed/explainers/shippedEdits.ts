@@ -8018,7 +8018,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "LksQcNQFGeQ",
+          "url": "https://www.youtube.com/watch?v=LksQcNQFGeQ",
+          "title": "Resistance Band Woodchop (High to Low) | Exercises to do at home | Travel Workouts",
+          "channel": "Rob Morgan",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
