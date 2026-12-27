@@ -5,7 +5,7 @@
 //   GET  → { available, perDevice }   (is a key set?)
 //   POST → { text, remaining } or { error, code }
 // Secrets: GEMINI_API_KEY (required), GEMINI_MODEL, COACH_DAILY_LIMIT, COACH_GLOBAL_DAILY_LIMIT, COACH_ACCESS_CODE.
-import { admin, bearer, cors, json } from '../_shared/http.ts';
+import { admin, bearer, cors, json, logDbError } from '../_shared/http.ts';
 import { hashSecret } from '../_shared/webpush.ts';
 import { checkCoachRequest, fillCoachPrompt } from '../_shared/coachPrompt.ts';
 
@@ -53,7 +53,10 @@ Deno.serve(async (req) => {
   // Daily caps: per phone and for the whole project (keeps you inside Gemini's free quota).
   const hash = await hashSecret(secret);
   const { data: left, error: capErr } = await admin().rpc('coach_take', { p_hash: hash, p_limit: perDevice, p_global: num('COACH_GLOBAL_DAILY_LIMIT', 200) });
-  if (capErr) return json(req, { error: 'usage check failed', code: 'server' }, 500);
+  if (capErr) {
+    logDbError('coach_take', capErr);
+    return json(req, { error: 'The coach could not check today\'s message count. This is a server problem, not your limit. Try again later, or use "Copy to chat".', code: 'server' }, 500);
+  }
   if (left === -1) return json(req, { error: `That's today's ${perDevice} coach messages on this phone. More tomorrow, or use "Copy to chat".`, code: 'device_limit' }, 429);
   if (left === -2) return json(req, { error: 'The coach has used today\'s free messages. Try again tomorrow, or use "Copy to chat".', code: 'global_limit' }, 429);
 

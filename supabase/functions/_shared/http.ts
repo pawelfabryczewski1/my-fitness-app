@@ -21,6 +21,10 @@ export function cors(req: Request): Record<string, string> {
 export const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors(req), 'Content-Type': 'application/json' } });
 
+/** Writes a database error to the function's log (Supabase → Edge Functions → Logs). The app only gets a general message. */
+export const logDbError = (what: string, e: { code?: string; message?: string } | null) =>
+  console.error(`${what}: ${e?.code || 'no code'} ${e?.message ?? 'no message'}`);
+
 /** The feed secret from "Authorization: Bearer <secret>". At least 32 characters (the app sends 43). */
 export function bearer(req: Request): string | null {
   const m = /^Bearer\s+([A-Za-z0-9_-]{32,128})$/.exec(req.headers.get('Authorization') ?? '');

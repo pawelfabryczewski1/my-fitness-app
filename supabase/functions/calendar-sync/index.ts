@@ -4,7 +4,7 @@
 //   PUT     → store { ics, jobs, push?, privacy }
 //   POST    → { test: true } sends a test notification
 //   DELETE  → forget this feed (link stops working)
-import { admin, bearer, cors, json, vapidFromEnv } from '../_shared/http.ts';
+import { admin, bearer, cors, json, logDbError, vapidFromEnv } from '../_shared/http.ts';
 import { hashSecret, sendPush, type PushSubscriptionJSON } from '../_shared/webpush.ts';
 
 const MAX_ICS = 1_000_000;
@@ -34,13 +34,21 @@ Deno.serve(async (req) => {
   const db = admin();
 
   if (req.method === 'DELETE') {
-    await db.from('calendar_feeds').delete().eq('secret_hash', hash);
+    const { error } = await db.from('calendar_feeds').delete().eq('secret_hash', hash);
+    if (error) {
+      logDbError('calendar-sync delete', error);
+      return json(req, { error: 'delete failed' }, 500);
+    }
     return json(req, { ok: true });
   }
 
   if (req.method === 'POST') {
     const vapid = vapidFromEnv();
-    const { data: feed } = await db.from('calendar_feeds').select('id, push').eq('secret_hash', hash).maybeSingle();
+    const { data: feed, error } = await db.from('calendar_feeds').select('id, push').eq('secret_hash', hash).maybeSingle();
+    if (error) {
+      logDbError('calendar-sync read', error);
+      return json(req, { error: 'read failed' }, 500);
+    }
     if (!vapid || !feed?.push) return json(req, { error: 'push not set up' }, 409);
     const r = await sendPush(feed.push, { title: 'LevelApp', body: 'Push reminders work on this phone.', url: '/calendar', tag: 'levelapp-test' }, vapid, 300);
     if (r.gone) await db.from('calendar_feeds').update({ push: null }).eq('id', feed.id);
@@ -57,17 +65,27 @@ Deno.serve(async (req) => {
   const row: Record<string, unknown> = { secret_hash: hash, ics: body.ics, privacy: body.privacy === 'minimal' ? 'minimal' : 'full', updated_at: new Date().toISOString() };
   if (body.push !== undefined) row.push = body.push;
   const { data: feed, error } = await db.from('calendar_feeds').upsert(row, { onConflict: 'secret_hash' }).select('id').single();
-  if (error || !feed) return json(req, { error: 'store failed' }, 500);
+  if (error || !feed) {
+    logDbError('calendar-sync store', error);
+    return json(req, { error: 'store failed' }, 500);
+  }
 
   // Replace every reminder that hasn't gone out yet.
-  await db.from('push_jobs').delete().eq('feed_id', feed.id).is('sent_at', null);
+  const { error: clearErr } = await db.from('push_jobs').delete().eq('feed_id', feed.id).is('sent_at', null);
+  if (clearErr) {
+    logDbError('calendar-sync clear reminders', clearErr);
+    return json(req, { error: 'store jobs failed' }, 500);
+  }
   const now = Date.now();
   const jobs = body.jobs.filter((j) => j.fireAt > now).map((j) => ({
     feed_id: feed.id, fire_at: new Date(j.fireAt).toISOString(), title: j.title, body: j.body, url: j.url, start_url: j.startUrl ?? null, tag: j.tag ?? null,
   }));
   for (let i = 0; i < jobs.length; i += 500) {
     const { error: e } = await db.from('push_jobs').insert(jobs.slice(i, i + 500));
-    if (e) return json(req, { error: 'store jobs failed' }, 500);
+    if (e) {
+      logDbError('calendar-sync store reminders', e);
+      return json(req, { error: 'store jobs failed' }, 500);
+    }
   }
   return json(req, { ok: true, jobs: jobs.length });
 });
