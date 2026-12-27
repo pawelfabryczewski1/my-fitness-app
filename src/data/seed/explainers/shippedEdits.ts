@@ -1924,7 +1924,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "wJKLatFY-aU",
+          "url": "https://www.youtube.com/watch?v=wJKLatFY-aU",
+          "title": "How To Do An Archer Push up",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800162,
       "updatedBy": "admin"
     }
@@ -6391,7 +6399,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "j7ABJGauUEk",
+          "url": "https://www.youtube.com/watch?v=j7ABJGauUEk",
+          "title": "Banded Row - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800166,
       "updatedBy": "admin"
     }
@@ -8002,7 +8018,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "LksQcNQFGeQ",
+          "url": "https://www.youtube.com/watch?v=LksQcNQFGeQ",
+          "title": "Resistance Band Woodchop (High to Low) | Exercises to do at home | Travel Workouts",
+          "channel": "Rob Morgan",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
@@ -8196,7 +8220,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "rqTOAM8WoeM",
+          "url": "https://www.youtube.com/watch?v=rqTOAM8WoeM",
+          "title": "Barbell Bent Over Row Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800177,
       "updatedBy": "admin"
     }
@@ -8589,7 +8621,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "pF17m_CXfL0",
+          "url": "https://www.youtube.com/watch?v=pF17m_CXfL0",
+          "title": "Hip Thrust Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800178,
       "updatedBy": "admin"
     }
@@ -8915,7 +8955,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "eal2-n5uN5k",
+          "url": "https://www.youtube.com/watch?v=eal2-n5uN5k",
+          "title": "How To Do SKIPS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -9317,7 +9365,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "qO8eKb9NgFc",
+          "url": "https://www.youtube.com/watch?v=qO8eKb9NgFc",
+          "title": "How to do Supine Diaphragmatic Breathing",
+          "channel": "TurnFit - Vancouver Personal Trainers",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000000,
       "updatedBy": "admin"
     }
@@ -12298,7 +12354,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "zN0dxVkqh0Q",
+          "url": "https://www.youtube.com/watch?v=zN0dxVkqh0Q",
+          "title": "Bodyweight Isometric Calf Raise",
+          "channel": "fitnessvipexercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
@@ -19235,7 +19299,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "e_f5oodNEcI",
+          "url": "https://www.youtube.com/watch?v=e_f5oodNEcI",
+          "title": "How To Do A STANDING DUMBBELL SHOULDER PRESS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
@@ -22052,7 +22124,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "g8-Ge9S0aUw",
+          "url": "https://www.youtube.com/watch?v=g8-Ge9S0aUw",
+          "title": "How To Do A Forward Lunge",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
@@ -22114,7 +22194,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "VWkKHBF5ZZw",
+          "url": "https://www.youtube.com/watch?v=VWkKHBF5ZZw",
+          "title": "How To Do An ALTERNATING FORWARD LUNGE WITH ROTATION | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
@@ -24929,7 +25017,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "m6DZRXGzY7U",
+          "url": "https://www.youtube.com/watch?v=m6DZRXGzY7U",
+          "title": "Single Leg Happy Baby",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -26018,7 +26114,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "l7OroezzX9k",
+          "url": "https://www.youtube.com/watch?v=l7OroezzX9k",
+          "title": "Hanging Knee Raise Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800190,
       "updatedBy": "admin"
     }
@@ -26697,7 +26801,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "NO03Edo-JnQ",
+          "url": "https://www.youtube.com/watch?v=NO03Edo-JnQ",
+          "title": "m-station Football Training | Jumping Reach - Catching high ball from side (Goalkeeper Drill)",
+          "channel": "m-station drills by Munin Sports",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000004,
       "updatedBy": "admin"
     }
@@ -28811,7 +28923,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "8a8UpEABFmk",
+          "url": "https://www.youtube.com/watch?v=8a8UpEABFmk",
+          "title": "How to do a Jackknife | The Right Way | Well+Good",
+          "channel": "Well+Good",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
@@ -28874,7 +28994,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "xmkYBO85leM",
+          "url": "https://www.youtube.com/watch?v=xmkYBO85leM",
+          "title": "How To JOG IN PLACE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
@@ -29410,7 +29538,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "4l8VKjQXQ78",
+          "url": "https://www.youtube.com/watch?v=4l8VKjQXQ78",
+          "title": "180 Degree Burpees",
+          "channel": "Strongher Programming",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
@@ -35485,7 +35621,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "RQs288r3tbY",
+          "url": "https://www.youtube.com/watch?v=RQs288r3tbY",
+          "title": "Dive and grasp from kneeling position, using leg push-off [Goalkeeper Warm-Up Programme]",
+          "channel": "FIFA",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000005,
       "updatedBy": "admin"
     }
@@ -35616,7 +35760,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "4CmVrMBtKuE",
+          "url": "https://www.youtube.com/watch?v=4CmVrMBtKuE",
+          "title": "How to Do: GATE POSE",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800145,
       "updatedBy": "admin"
     }
@@ -39063,7 +39215,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "do_1LisFah0",
+          "url": "https://www.youtube.com/watch?v=do_1LisFah0",
+          "title": "Legs Up The Wall Pose",
+          "channel": "Runner's World",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000001,
       "updatedBy": "admin"
     }
@@ -39391,7 +39551,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "e_6ZlTdsaEQ",
+          "url": "https://www.youtube.com/watch?v=e_6ZlTdsaEQ",
+          "title": "Scoop Technique | Goalkeeper Traning | Danishgoalkeeping",
+          "channel": "DanishGK",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000003,
       "updatedBy": "admin"
     }
@@ -39589,7 +39757,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "iZ1eZBY4fwM",
+          "url": "https://www.youtube.com/watch?v=iZ1eZBY4fwM",
+          "title": "How To Do Kneeling Lunge (Hip Flexor Stretch)",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
@@ -40250,7 +40426,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "faGH-tlwd_w",
+          "url": "https://www.youtube.com/watch?v=faGH-tlwd_w",
+          "title": "How to do Lunge With Overhead Reach | Joanna Soh",
+          "channel": "Joanna Soh",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
@@ -41809,7 +41993,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Rgt68L9IBaE",
+          "url": "https://www.youtube.com/watch?v=Rgt68L9IBaE",
+          "title": "NECK TILTS",
+          "channel": "Stretch Therapy HTX",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800165,
       "updatedBy": "admin"
     }
@@ -42215,7 +42407,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "7h3lG2WnLXg",
+          "url": "https://www.youtube.com/watch?v=7h3lG2WnLXg",
+          "title": "Single Dumbbell Overhead Tricep Extension - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
@@ -42279,7 +42479,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "RAL7xJz2snE",
+          "url": "https://www.youtube.com/watch?v=RAL7xJz2snE",
+          "title": "How To Do A DUMBBELL OVERHEAD WALKING LUNGE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
@@ -43365,7 +43573,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "cosDas3E5ok",
+          "url": "https://www.youtube.com/watch?v=cosDas3E5ok",
+          "title": "Pendlay Row - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800177,
       "updatedBy": "admin"
     }
@@ -44898,7 +45114,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "iJGycGF-iQE",
+          "url": "https://www.youtube.com/watch?v=iJGycGF-iQE",
+          "title": "How To Do POWER SKIPS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
@@ -46137,7 +46361,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "PHdHnZcbsB8",
+          "url": "https://www.youtube.com/watch?v=PHdHnZcbsB8",
+          "title": "How To Do Pull Ups",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800190,
       "updatedBy": "admin"
     }
@@ -47483,7 +47715,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "AWWF4nimzhk",
+          "url": "https://www.youtube.com/watch?v=AWWF4nimzhk",
+          "title": "How to Do: LYING BUTTERFLY STRETCH",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
@@ -48038,7 +48278,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "kr0y8Ohighs",
+          "url": "https://www.youtube.com/watch?v=kr0y8Ohighs",
+          "title": "How To Do A REVERSE LUNGE WITH KNEE DRIVE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800160,
       "updatedBy": "admin"
     }
@@ -50201,7 +50449,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "r5JuFoNzOU8",
+          "url": "https://www.youtube.com/watch?v=r5JuFoNzOU8",
+          "title": "Seated Spinal Twist Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800146,
       "updatedBy": "admin"
     }
@@ -50819,7 +51075,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "b1snr_g3MZY",
+          "url": "https://www.youtube.com/watch?v=b1snr_g3MZY",
+          "title": "How to Do a Standing Scapular Retraction | Medbridge",
+          "channel": "Medbridge",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800162,
       "updatedBy": "admin"
     }
@@ -51829,7 +52093,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "MgrupCMwD5Q",
+          "url": "https://www.youtube.com/watch?v=MgrupCMwD5Q",
+          "title": "Side lying Quad Stretch",
+          "channel": "HealthFit Physical Therapy & Chiropractic Pasadena",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800160,
       "updatedBy": "admin"
     }
@@ -52116,7 +52388,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "PAD7sMmIgts",
+          "url": "https://www.youtube.com/watch?v=PAD7sMmIgts",
+          "title": "Side Plank Leg Raise Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800146,
       "updatedBy": "admin"
     }
@@ -54812,7 +55092,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "7a_WhOoegHE",
+          "url": "https://www.youtube.com/watch?v=7a_WhOoegHE",
+          "title": "How to Do: SPHINX POSE",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -55010,7 +55298,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "REflwhg0jNs",
+          "url": "https://www.youtube.com/watch?v=REflwhg0jNs",
+          "title": "Bodyweight Split Squat (Exercise Library)",
+          "channel": "Horton Barbell",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
@@ -57473,7 +57769,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "iFO5kSnp-zE",
+          "url": "https://www.youtube.com/watch?v=iFO5kSnp-zE",
+          "title": "How To Do A SHOULDER STRETCH WITH HANDS CLASPED BEHIND BACK | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800164,
       "updatedBy": "admin"
     }
@@ -58023,7 +58327,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "lXZwdTtZyFA",
+          "url": "https://www.youtube.com/watch?v=lXZwdTtZyFA",
+          "title": "How To: Standing Hip Flexor Stretch",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -58154,7 +58466,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "cf3hapBV-Nc",
+          "url": "https://www.youtube.com/watch?v=cf3hapBV-Nc",
+          "title": "Standing ITB Stretch Video Demonstration: Chris Johnson | MedBridge",
+          "channel": "Medbridge",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
@@ -58217,7 +58537,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "lGsMmiLMj3o",
+          "url": "https://www.youtube.com/watch?v=lGsMmiLMj3o",
+          "title": "Standing Knee Drive",
+          "channel": "Ronnie Denmon",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800147,
       "updatedBy": "admin"
     }
@@ -58280,7 +58608,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "YUpeReHQl_w",
+          "url": "https://www.youtube.com/watch?v=YUpeReHQl_w",
+          "title": "How To: Alternating Standing Knee Raise",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800147,
       "updatedBy": "admin"
     }
@@ -58752,7 +59088,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "6b1hu6iSqok",
+          "url": "https://www.youtube.com/watch?v=6b1hu6iSqok",
+          "title": "How to do Standing Side Leg Raise | Joanna Soh",
+          "channel": "Joanna Soh",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -58878,7 +59222,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "jdFuJRJuFbk",
+          "url": "https://www.youtube.com/watch?v=jdFuJRJuFbk",
+          "title": "How to Do: Standing Thoracic rotation",
+          "channel": "Global Fitness Club",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800162,
       "updatedBy": "admin"
     }
@@ -61423,7 +61775,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "miN74vJbE_w",
+          "url": "https://www.youtube.com/watch?v=miN74vJbE_w",
+          "title": "How to do a Push-Up with Rotation",
+          "channel": "National Academy of Sports Medicine (NASM)",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800164,
       "updatedBy": "admin"
     }
@@ -61938,7 +62298,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "3-sDeeg_gEo",
+          "url": "https://www.youtube.com/watch?v=3-sDeeg_gEo",
+          "title": "Lateral Shuffle with Deceleration",
+          "channel": "Elite Performance “Elite” Co.",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
@@ -64620,7 +64988,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "j260zYfRz8Q",
+          "url": "https://www.youtube.com/watch?v=j260zYfRz8Q",
+          "title": "Vertical Jump",
+          "channel": "Testosterone Nation",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
@@ -65018,7 +65394,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "7L7bS5jGuVI",
+          "url": "https://www.youtube.com/watch?v=7L7bS5jGuVI",
+          "title": "Ragdoll",
+          "channel": "Yoga 15 with Abi",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800157,
       "updatedBy": "admin"
     }
@@ -67022,7 +67406,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "9jwj-_pKMrk",
+          "url": "https://www.youtube.com/watch?v=9jwj-_pKMrk",
+          "title": "Wrist Circles | Joint Mobility | Dynamic Warm Up Drills",
+          "channel": "Rob Morgan",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -67213,7 +67605,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "a5rXt7U-phg",
+          "url": "https://www.youtube.com/watch?v=a5rXt7U-phg",
+          "title": "How To Do A STANDING SINGLE ARM WRIST EXTENSION STRETCH | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800164,
       "updatedBy": "admin"
     }
