@@ -1030,7 +1030,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "kp28tkKTecY",
+          "url": "https://www.youtube.com/watch?v=kp28tkKTecY",
+          "title": "Front split pulses",
+          "channel": "Lewis Yost",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
@@ -1979,7 +1987,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "3STTSi_jdHk",
+          "url": "https://www.youtube.com/watch?v=3STTSi_jdHk",
+          "title": "How To Arm Circles | Nuffield Health",
+          "channel": "Nuffield Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800164,
       "updatedBy": "admin"
     }
@@ -2037,7 +2053,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "AsMMF3YWIIM",
+          "url": "https://www.youtube.com/watch?v=AsMMF3YWIIM",
+          "title": "How To Do STANDING CROSS BODY ARM SWINGS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -3417,7 +3441,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "73sk_NHuif8",
+          "url": "https://www.youtube.com/watch?v=73sk_NHuif8",
+          "title": "Banded Glute Bridge March",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000067,
       "updatedBy": "admin"
     }
@@ -4002,7 +4034,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "yYe52O7uJlg",
+          "url": "https://www.youtube.com/watch?v=yYe52O7uJlg",
+          "title": "Mini Band Drop Squat",
+          "channel": "Mike Deibler",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000069,
       "updatedBy": "admin"
     }
@@ -4397,7 +4437,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Igypu8Hy5sk",
+          "url": "https://www.youtube.com/watch?v=Igypu8Hy5sk",
+          "title": "Half Kneeling Banded Abduction",
+          "channel": "Loretta Hogg",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000068,
       "updatedBy": "admin"
     }
@@ -5255,7 +5303,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Qrky2d4VMTA",
+          "url": "https://www.youtube.com/watch?v=Qrky2d4VMTA",
+          "title": "Resistance Band Lateral Lunge",
+          "channel": "Running with Bacon - Health Coach Mack",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
@@ -9386,7 +9442,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "w7LgagAdcaM",
+          "url": "https://www.youtube.com/watch?v=w7LgagAdcaM",
+          "title": "Hip Internal Rotation Stretch On Box",
+          "channel": "Original Training Co.",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000062,
       "updatedBy": "admin"
     }
@@ -20098,7 +20162,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "V1b2-FAh-Zs",
+          "url": "https://www.youtube.com/watch?v=V1b2-FAh-Zs",
+          "title": "HOW TO: Elevated Hamstring Stretch | Made to Move",
+          "channel": "Made to Move",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800194,
       "updatedBy": "admin"
     }
@@ -20222,7 +20294,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "yANRcz0JTPM",
+          "url": "https://www.youtube.com/watch?v=yANRcz0JTPM",
+          "title": "Elevated Pigeon",
+          "channel": "Christian Quidang",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000065,
       "updatedBy": "admin"
     }
@@ -20484,7 +20564,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "baup3LTq0Vw",
+          "url": "https://www.youtube.com/watch?v=baup3LTq0Vw",
+          "title": "How To: Foot Elevated Lateral Lunge",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000064,
       "updatedBy": "admin"
     }
@@ -21408,7 +21496,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "_8aw0Kyumbs",
+          "url": "https://www.youtube.com/watch?v=_8aw0Kyumbs",
+          "title": "Figure Four Bridge - How to Demo",
+          "channel": "Group HIIT",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000054,
       "updatedBy": "admin"
     }
@@ -21468,7 +21564,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "GEirHmZJC_o",
+          "url": "https://www.youtube.com/watch?v=GEirHmZJC_o",
+          "title": "Figure Four Single Leg Squat",
+          "channel": "Alex Bunt",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000063,
       "updatedBy": "admin"
     }
@@ -24957,7 +25061,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "kbwPp7-5tXY",
+          "url": "https://www.youtube.com/watch?v=kbwPp7-5tXY",
+          "title": "Half Kneeling Hip CARs",
+          "channel": "Bullett Performance Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000052,
       "updatedBy": "admin"
     }
@@ -25156,7 +25268,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "qHNy_UHTea8",
+          "url": "https://www.youtube.com/watch?v=qHNy_UHTea8",
+          "title": "Half Kneeling Hip Flexor Raise",
+          "channel": "Elite Performance Institute",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000051,
       "updatedBy": "admin"
     }
@@ -25683,7 +25803,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "jd1aq0JaVVs",
+          "url": "https://www.youtube.com/watch?v=jd1aq0JaVVs",
+          "title": "Hands-on-thighs Hip Hinge | JAF",
+          "channel": "Josh Avison",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -27875,7 +28003,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "FtS9I2b-Er4",
+          "url": "https://www.youtube.com/watch?v=FtS9I2b-Er4",
+          "title": "Hurdle Sit - Switches",
+          "channel": "Athlete Development",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000072,
       "updatedBy": "admin"
     }
@@ -40505,7 +40641,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "tT7W-F28TXo",
+          "url": "https://www.youtube.com/watch?v=tT7W-F28TXo",
+          "title": "How to Do：LYING KNEE HUG",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800155,
       "updatedBy": "admin"
     }
@@ -41999,7 +42143,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "EHZJns1bXPM",
+          "url": "https://www.youtube.com/watch?v=EHZJns1bXPM",
+          "title": "Side Lying Thoracic Rotation",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800162,
       "updatedBy": "admin"
     }
@@ -43143,7 +43295,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ZLTwwPkp31A",
+          "url": "https://www.youtube.com/watch?v=ZLTwwPkp31A",
+          "title": "Pelvic Tilt",
+          "channel": "LivestrongWoman",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -43328,7 +43488,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "qIe4xUIY5Mc",
+          "url": "https://www.youtube.com/watch?v=qIe4xUIY5Mc",
+          "title": "Pigeon Push-ups",
+          "channel": "Aspire Sports Lab",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000058,
       "updatedBy": "admin"
     }
@@ -46218,7 +46386,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "i1-bFRjloeI",
+          "url": "https://www.youtube.com/watch?v=i1-bFRjloeI",
+          "title": "Yoga: How To Do Puppy Pose",
+          "channel": "Yoga 15 with Abi",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -49142,7 +49318,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Fi7l5M3LdOY",
+          "url": "https://www.youtube.com/watch?v=Fi7l5M3LdOY",
+          "title": "Hip Internal Rotation, Seated, Bilateral, Yoga Block",
+          "channel": "The Sustainable Training Method",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000066,
       "updatedBy": "admin"
     }
@@ -49732,7 +49916,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "VgzBLhqvJTE",
+          "url": "https://www.youtube.com/watch?v=VgzBLhqvJTE",
+          "title": "Seated Leg Lifts over Kettlebell",
+          "channel": "Chalk Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000050,
       "updatedBy": "admin"
     }
@@ -51423,7 +51615,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "DA4FVJH2PnU",
+          "url": "https://www.youtube.com/watch?v=DA4FVJH2PnU",
+          "title": "Side Lying Leg Raises",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000057,
       "updatedBy": "admin"
     }
@@ -51980,7 +52180,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "cTwdv_Nmy6Q",
+          "url": "https://www.youtube.com/watch?v=cTwdv_Nmy6Q",
+          "title": "Middle Splits, Wall Adductor Stretch",
+          "channel": "The Sustainable Training Method",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
@@ -57875,7 +58083,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "RSB5vPfimjc",
+          "url": "https://www.youtube.com/watch?v=RSB5vPfimjc",
+          "title": "How To: Standing Hip Hike",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000056,
       "updatedBy": "admin"
     }
@@ -61072,7 +61288,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "DZ-OdbcfvaE",
+          "url": "https://www.youtube.com/watch?v=DZ-OdbcfvaE",
+          "title": "Hand Supported Hip Airplanes",
+          "channel": "Bullett Performance Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000055,
       "updatedBy": "admin"
     }
@@ -64456,7 +64680,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "yBqY6tuGpiQ",
+          "url": "https://www.youtube.com/watch?v=yBqY6tuGpiQ",
+          "title": "Walking Hamstring Sweep",
+          "channel": "Simone Sports Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000060,
       "updatedBy": "admin"
     }
@@ -64650,7 +64882,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Qlan0IApO7o",
+          "url": "https://www.youtube.com/watch?v=Qlan0IApO7o",
+          "title": "How to: The Wall Angel",
+          "channel": "SATS Nordic",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
