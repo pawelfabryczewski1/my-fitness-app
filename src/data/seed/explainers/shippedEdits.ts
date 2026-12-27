@@ -1868,7 +1868,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "QoAOnLru_II",
+          "url": "https://www.youtube.com/watch?v=QoAOnLru_II",
+          "title": "Ankle Weight Lying Leg Raise",
+          "channel": "Varga Athletics",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -3966,7 +3974,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "bmB-QsTNTMQ",
+          "url": "https://www.youtube.com/watch?v=bmB-QsTNTMQ",
+          "title": "Banded Deadbug",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
@@ -4529,7 +4545,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "PWuRsRfnaFc",
+          "url": "https://www.youtube.com/watch?v=PWuRsRfnaFc",
+          "title": "Banded Good Morning - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
@@ -4661,7 +4685,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "yJMdgnhtKgI",
+          "url": "https://www.youtube.com/watch?v=yJMdgnhtKgI",
+          "title": "Banded Hamstring Curl",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
@@ -5143,7 +5175,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Yk17L72ikjY",
+          "url": "https://www.youtube.com/watch?v=Yk17L72ikjY",
+          "title": "Banded Ankle Jumping Jacks",
+          "channel": "CHAARG",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
@@ -5207,7 +5247,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "pdP0uJXvc44",
+          "url": "https://www.youtube.com/watch?v=pdP0uJXvc44",
+          "title": "Standing Banded Kickback",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
@@ -5271,7 +5319,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "g3EVVCKsfmw",
+          "url": "https://www.youtube.com/watch?v=g3EVVCKsfmw",
+          "title": "How To Do A KNEELING RESISTANCE BAND CRUNCH | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
@@ -6231,7 +6287,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "sULo_-5fOhg",
+          "url": "https://www.youtube.com/watch?v=sULo_-5fOhg",
+          "title": "Band Resisted Plank Row",
+          "channel": "Dynamic Sport Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
@@ -6431,7 +6495,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "PtKAtOXVbYU",
+          "url": "https://www.youtube.com/watch?v=PtKAtOXVbYU",
+          "title": "Banded Reverse Fly",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800170,
       "updatedBy": "admin"
     }
@@ -6639,7 +6711,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Nnffjg6-UUU",
+          "url": "https://www.youtube.com/watch?v=Nnffjg6-UUU",
+          "title": "Seated Band/Cable Resisted Russian Twist",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
@@ -7743,7 +7823,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "2ozhthsQTnw",
+          "url": "https://www.youtube.com/watch?v=2ozhthsQTnw",
+          "title": "Band Core Rotation",
+          "channel": "Men's Health",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
@@ -8154,7 +8242,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Lsce1BQKbsA",
+          "url": "https://www.youtube.com/watch?v=Lsce1BQKbsA",
+          "title": "Wall Sit with Mini Band Around Knees Exercise",
+          "channel": "PLAE",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800170,
       "updatedBy": "admin"
     }
@@ -10294,7 +10390,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "A3HGdX53U0s",
+          "url": "https://www.youtube.com/watch?v=A3HGdX53U0s",
+          "title": "How To Do A BIRD DOG CRUNCH | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800143,
       "updatedBy": "admin"
     }
@@ -18638,7 +18742,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "plb5jEO4Unw",
+          "url": "https://www.youtube.com/watch?v=plb5jEO4Unw",
+          "title": "COMPOUND EXERCISES - How to do a Dumbbell Deadlift",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
@@ -20114,7 +20226,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "xA_DpewzL7c",
+          "url": "https://www.youtube.com/watch?v=xA_DpewzL7c",
+          "title": "Dumbbell Snatch",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
@@ -20730,7 +20850,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "N0bb88ePntY",
+          "url": "https://www.youtube.com/watch?v=N0bb88ePntY",
+          "title": "Front Splits, Assisted, Front Foot Elevated",
+          "channel": "The Sustainable Training Method",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
@@ -24615,7 +24743,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "8Ta_A9vAEGs",
+          "url": "https://www.youtube.com/watch?v=8Ta_A9vAEGs",
+          "title": "Stability Ball Glute Bridge",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
@@ -24870,7 +25006,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "NwE9ppTTlXo",
+          "url": "https://www.youtube.com/watch?v=NwE9ppTTlXo",
+          "title": "Swiss Ball Leg Curl",
+          "channel": "Testosterone Nation",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
@@ -24934,7 +25078,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "N9OsU9wuEcs",
+          "url": "https://www.youtube.com/watch?v=N9OsU9wuEcs",
+          "title": "How To Do A SWISS BALL LYING LEG RAISE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
@@ -25205,7 +25357,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "fHiMQY1hJf8",
+          "url": "https://www.youtube.com/watch?v=fHiMQY1hJf8",
+          "title": "Stability Ball Push Ups with Both Hands on One Ball",
+          "channel": "Hockey Training Exercise Demonstrations",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
@@ -25269,7 +25429,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Qk6KC8lhfxM",
+          "url": "https://www.youtube.com/watch?v=Qk6KC8lhfxM",
+          "title": "How To: Kneeling Swiss Ball Ab Rollout",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
@@ -25465,7 +25633,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "qmD5rQHCFUA",
+          "url": "https://www.youtube.com/watch?v=qmD5rQHCFUA",
+          "title": "How To Do A SWISS BALL PASS V-UP | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
@@ -29816,7 +29992,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "wcBSn1nq2BA",
+          "url": "https://www.youtube.com/watch?v=wcBSn1nq2BA",
+          "title": "How To Do An ALTERNATE FOOT STEP JUMP ROPE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800191,
       "updatedBy": "admin"
     }
@@ -31137,7 +31321,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Dx2fYecr7Zs",
+          "url": "https://www.youtube.com/watch?v=Dx2fYecr7Zs",
+          "title": "How To Do A LATERAL HIGH KNEES SHUFFLE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
@@ -32082,7 +32274,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "hrT--Y0sqRQ",
+          "url": "https://www.youtube.com/watch?v=hrT--Y0sqRQ",
+          "title": "Plank to Side Plank Thread The Needle",
+          "channel": "24Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
@@ -32496,7 +32696,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "pIAG_oNlDcE",
+          "url": "https://www.youtube.com/watch?v=pIAG_oNlDcE",
+          "title": "Burpee Squat Jumps",
+          "channel": "SoSweat",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
@@ -32973,7 +33181,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "YzTfq9VaQKs",
+          "url": "https://www.youtube.com/watch?v=YzTfq9VaQKs",
+          "title": "Kettlebell Horn Curls",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800174,
       "updatedBy": "admin"
     }
@@ -33037,7 +33253,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "R2LOc0ZTcLI",
+          "url": "https://www.youtube.com/watch?v=R2LOc0ZTcLI",
+          "title": "Kettlebell Bench Press",
+          "channel": "Facet Seven Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800174,
       "updatedBy": "admin"
     }
@@ -33244,7 +33468,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "qx5AUuLvRMY",
+          "url": "https://www.youtube.com/watch?v=qx5AUuLvRMY",
+          "title": "How To Do A Single Arm Kettlebell Clean And Press | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800175,
       "updatedBy": "admin"
     }
@@ -33513,7 +33745,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "HwRdHHhcZys",
+          "url": "https://www.youtube.com/watch?v=HwRdHHhcZys",
+          "title": "Kettlebell Floor Press - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800174,
       "updatedBy": "admin"
     }
@@ -34209,7 +34449,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "SUqsBTSldyk",
+          "url": "https://www.youtube.com/watch?v=SUqsBTSldyk",
+          "title": "Kettlebell Renegade Row",
+          "channel": "Onnit Academy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800174,
       "updatedBy": "admin"
     }
@@ -34343,7 +34591,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "rLy3w99jtdQ",
+          "url": "https://www.youtube.com/watch?v=rLy3w99jtdQ",
+          "title": "KB Side Bend",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800175,
       "updatedBy": "admin"
     }
@@ -34407,7 +34663,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "-w3gokw_s7w",
+          "url": "https://www.youtube.com/watch?v=-w3gokw_s7w",
+          "title": "Kettlebell Single Leg Single Arm Romanian Deadlift - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800176,
       "updatedBy": "admin"
     }
@@ -34541,7 +34805,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "T3IIOz6kEkQ",
+          "url": "https://www.youtube.com/watch?v=T3IIOz6kEkQ",
+          "title": "Goblet Squat To Press",
+          "channel": "Morris Brossette",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800175,
       "updatedBy": "admin"
     }
@@ -36320,7 +36592,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "f_n7T2FjQhI",
+          "url": "https://www.youtube.com/watch?v=f_n7T2FjQhI",
+          "title": "Kneeling Lean Back Quad Stretch",
+          "channel": "Jordan Bo Nieuwsma",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
@@ -36442,7 +36722,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "DdPx5-AtXvI",
+          "url": "https://www.youtube.com/watch?v=DdPx5-AtXvI",
+          "title": "Prayer stretch on bench",
+          "channel": "Onward Milwaukee",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800194,
       "updatedBy": "admin"
     }
@@ -40661,7 +40949,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "fz59j4a3QMQ",
+          "url": "https://www.youtube.com/watch?v=fz59j4a3QMQ",
+          "title": "How to Do：QUICK FEET",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
@@ -42686,7 +42982,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "7TMlPXLZMOI",
+          "url": "https://www.youtube.com/watch?v=7TMlPXLZMOI",
+          "title": "Med Ball Underhand Forward Throw",
+          "channel": "Foran Strength",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
@@ -43952,7 +44256,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "C6uO5kd3Riw",
+          "url": "https://www.youtube.com/watch?v=C6uO5kd3Riw",
+          "title": "Partner Mirror Drill",
+          "channel": "Complete Athlete Spokane",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
@@ -60535,7 +60847,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "0OtrIGirgFY",
+          "url": "https://www.youtube.com/watch?v=0OtrIGirgFY",
+          "title": "Standing Splits - The Yoga Collective -",
+          "channel": "The Yoga Collective",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
@@ -60741,7 +61061,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "eMpr2GRn-9I",
+          "url": "https://www.youtube.com/watch?v=eMpr2GRn-9I",
+          "title": "How To Do a Standing Triple Jump",
+          "channel": "Wodstar",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
@@ -64355,7 +64683,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "HmyWstLop08",
+          "url": "https://www.youtube.com/watch?v=HmyWstLop08",
+          "title": "How to Perform The TRX Body Saw",
+          "channel": "CORE Strong Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
@@ -64619,7 +64955,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "SOfV4n2bsOg",
+          "url": "https://www.youtube.com/watch?v=SOfV4n2bsOg",
+          "title": "TRX Glute Bridge",
+          "channel": "Adrian Wellman | PriorityMe",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
@@ -65027,7 +65371,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "yOOmNadc3I0",
+          "url": "https://www.youtube.com/watch?v=yOOmNadc3I0",
+          "title": "TRX Pistol Squat Exercise",
+          "channel": "Elite Performance Institute",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800184,
       "updatedBy": "admin"
     }
@@ -65090,7 +65442,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "vNIUwum4vI8",
+          "url": "https://www.youtube.com/watch?v=vNIUwum4vI8",
+          "title": "TRX Plank - Exercise Demo",
+          "channel": "Pike Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
@@ -65153,7 +65513,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "YqhHuFNJ-Pw",
+          "url": "https://www.youtube.com/watch?v=YqhHuFNJ-Pw",
+          "title": "TRX 1-Arm Rotational Row",
+          "channel": "Integrated Strength",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800182,
       "updatedBy": "admin"
     }
@@ -65561,7 +65929,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "UbEm33DjANI",
+          "url": "https://www.youtube.com/watch?v=UbEm33DjANI",
+          "title": "TRX T-Spine Rotation",
+          "channel": "Ambitious Athletics",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800182,
       "updatedBy": "admin"
     }
@@ -69141,7 +69517,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "7hlt3qJEecU",
+          "url": "https://www.youtube.com/watch?v=7hlt3qJEecU",
+          "title": "Wrist Extensor Stretch",
+          "channel": "Elite Performance Institute",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800164,
       "updatedBy": "admin"
     }
