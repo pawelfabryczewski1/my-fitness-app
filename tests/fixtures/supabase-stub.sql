@@ -1,11 +1,10 @@
 -- Minimal stand-in for the parts of Supabase the access migration uses, so it can be tested on a
 -- plain PostgreSQL: the auth schema (users, sessions, MFA factors, uid(), jwt()) and the API roles.
-do $$ begin
-  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; end if;
-  if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
-  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin bypassrls; end if;
-  if not exists (select 1 from pg_roles where rolname = 'supabase_auth_admin') then create role supabase_auth_admin nologin; end if;
-end $$;
+-- Roles belong to the whole server and test files run side by side, so another file may create one first.
+do $$ begin create role anon nologin; exception when duplicate_object or unique_violation then null; end $$;
+do $$ begin create role authenticated nologin; exception when duplicate_object or unique_violation then null; end $$;
+do $$ begin create role service_role nologin bypassrls; exception when duplicate_object or unique_violation then null; end $$;
+do $$ begin create role supabase_auth_admin nologin; exception when duplicate_object or unique_violation then null; end $$;
 create extension if not exists pgcrypto;
 create schema if not exists auth;
 create table if not exists auth.users (

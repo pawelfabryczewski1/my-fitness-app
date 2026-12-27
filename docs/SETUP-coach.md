@@ -34,3 +34,4 @@ free-tier chats to improve its products.
 - *"isn't set up on this copy of the app yet"*: calendar sync isn't deployed (no `SUPABASE_PROJECT_REF`), or `GEMINI_API_KEY` is missing; rerun the workflow.
 - *"Gemini's free quota is used up"*: wait (quota resets daily at Pacific midnight) or set `GEMINI_MODEL` to another free model.
 - *"Gemini said: … not found"*: the model name changed; set `GEMINI_MODEL` from the AI Studio list.
+- *"could not check today's message count"* (before: "usage check failed"): the server can't use its database. The reason is in Supabase → Edge Functions → coach → Logs (a line starting with `coach_take:`). `permission denied` means `20261227000000_service_role_grants.sql` hasn't run: rerun the workflow.
