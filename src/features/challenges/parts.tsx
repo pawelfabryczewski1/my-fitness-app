@@ -7,6 +7,7 @@ import { t } from '../../i18n/en';
 import { JourneyIcon } from '../journeys/JourneyIcon';
 import { journeyTint } from '../journeys/tint';
 import { amount, offer, rate, reachedLevels, rest, short, subtitle } from './format';
+import { tour } from '../../ui/tour';
 
 const tq = t.quests;
 export const field = 'h-12 w-full min-w-0 rounded-xl border border-line bg-bg px-3 text-[17px]';
@@ -46,7 +47,7 @@ export function Numbers({ j, h, big }: { j: Joined; h: History; big?: boolean })
 export function QuestCard({ j, h }: { j: Joined; h: History }) {
   const { def, p, q } = j;
   return (
-    <Link to={`/challenges/${q.id}`} className="block rounded-2xl border border-line bg-surface p-4">
+    <Link {...tour(`quests.${def.kind}-mine`)} to={`/challenges/${q.id}`} className="block rounded-2xl border border-line bg-surface p-4">
       <span className="flex items-center gap-3">
         <JourneyIcon icon={def.icon} tint={journeyTint(def)} className="size-11" />
         <span className="min-w-0 flex-1">
@@ -61,7 +62,7 @@ export function QuestCard({ j, h }: { j: Joined; h: History }) {
 
 export function OfferCard({ def }: { def: QuestDef }) {
   return (
-    <Link to={`/challenges/${def.id}`} className="flex h-full items-center gap-3 rounded-2xl border border-line bg-surface p-4">
+    <Link {...tour(`quests.${def.kind}-offer`)} to={`/challenges/${def.id}`} className="flex h-full items-center gap-3 rounded-2xl border border-line bg-surface p-4">
       <JourneyIcon icon={def.icon} tint={journeyTint(def)} className="size-11" />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold text-muted">{offer(def)}</span>
@@ -77,7 +78,7 @@ export function Levels({ def, p }: { def: QuestDef; p: QuestProgress }) {
   const tint = journeyTint(def);
   const done = reachedLevels(p);
   return (
-    <ol className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(3.4rem,1fr))] gap-2" aria-label={tq.levels}>
+    <ol {...tour('quest.levels')} className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(3.4rem,1fr))] gap-2" aria-label={tq.levels}>
       {p.levels.map((l, i) => (
         <li key={i} className="flex min-w-0 flex-col items-center text-center">
           <span aria-hidden className={`flex size-10 items-center justify-center rounded-full font-black ${l.reached ? 'text-white' : i === done ? 'border-3' : 'bg-surface-2 text-muted'}`} style={l.reached ? { background: tint } : i === done ? { borderColor: tint } : undefined}>{l.reached ? '✓' : i + 1}</span>

@@ -3,6 +3,7 @@ import type { JourneyDefinition } from '../../../domain/journey/engine/types';
 import { t } from '../../../i18n/en';
 import { LevelBadge } from '../../workouts/WorkoutMeta';
 import { CoverTitle } from './Cover';
+import { tour } from '../../../ui/tour';
 
 const g = t.guided;
 
@@ -16,7 +17,7 @@ export function GuidedList({ defs, canEdit }: { defs: JourneyDefinition[]; canEd
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {defs.map((d) => (
           <li key={d.id} className="min-w-0">
-            <Link to={`/journeys/guided/${d.id}`} className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface active:bg-surface-2">
+            <Link {...tour('journeys.offer')} to={`/journeys/guided/${d.id}`} className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface active:bg-surface-2">
               <CoverTitle def={d} meta={g.weekPlan(d.weeks, d.perWeek)} />
               <span className="flex flex-1 flex-col px-4 pt-2 pb-4">
                 <span className="flex flex-wrap gap-x-3 text-sm text-muted">{d.difficulty && <LevelBadge level={d.difficulty} />}<span>{d.path === 'adaptive' ? g.admin.paths.adaptive : [...new Set(d.challenges.map((c) => g.modes[c.mode]))].join(', ')}</span></span>

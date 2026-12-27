@@ -15,6 +15,7 @@ import { guidedEn } from './guided.en';
 import { questsEn } from './quests.en';
 import { runningEn } from './running.en';
 import { accessEn } from './access.en';
+import { guidesEn } from './guides.en';
 export const en = {
   appName: 'LevelApp',
   tabs: { workouts: 'Workouts', calendar: 'Calendar', journeys: 'Journeys', challenges: 'Challenges', library: 'Exercises', muscles: 'Muscles', history: 'History', stats: 'Stats', balance: 'Balance', settings: 'Settings', coach: 'Coach' },
@@ -59,6 +60,7 @@ export const en = {
   quests: questsEn,
   running: runningEn,
   access: accessEn,
+  guides: guidesEn,
   library: {
     title: 'Exercises',
     searchPlaceholder: 'Search, e.g. rdl, kb swing, #pushups',

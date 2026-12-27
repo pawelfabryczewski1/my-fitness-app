@@ -16,6 +16,9 @@ import { BuildSheet } from './BuildSheet';
 import { MusclePanel, type Params } from './MusclePanel';
 import { useGroups } from './useGroups';
 import { Loading } from '../../ui/Loading';
+import { tour } from '../../ui/tour';
+import { guidesOn } from '../guides/content';
+import { AreaHelp } from '../guides/GuidesHost';
 
 const tm = t.muscles;
 const VIEWS: BodyView[] = ['front', 'back'];
@@ -126,10 +129,15 @@ export function MusclesPage() {
         <h1 className="sr-only">{tm.title}</h1>
         <div className="lg:grid lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:items-start">
           <section aria-label={tm.title} className="mx-4 mt-2 rounded-3xl bg-surface p-3 lg:sticky lg:top-2 lg:mr-0">
-            <Segments label={tm.view} options={VIEWS} value={view} names={tm.views} onPick={(v) => p.set({ view: v })} />
-            <BodyFigure key={view} view={view} label={tm.figure[view]} className="mt-2 h-[min(27rem,58vh)] lg:h-[min(30rem,52vh)]" onPick={fromMap}
-              selected={group && { muscle: group.key, side }} fillOf={(m) => ({ fill: heatFill(levels.get(m) ?? 0, mode === 'secondary') })}
-              labelOf={(m, s) => tm.shape(byKey.get(m)?.name ?? m, s && byKey.get(m)?.sided ? tm.sides[s] : undefined, canTrain ? legend[levels.get(m) ?? 0] : undefined)} />
+            <div className="flex items-center gap-1">
+              <Segments label={tm.view} options={VIEWS} value={view} names={tm.views} onPick={(v) => p.set({ view: v })} className="flex-1" />
+              {guidesOn() && <AreaHelp className="-mr-2 min-[480px]:hidden" />}
+            </div>
+            <div {...tour('muscles.figure')}>
+              <BodyFigure key={view} view={view} label={tm.figure[view]} className="mt-2 h-[min(27rem,58vh)] lg:h-[min(30rem,52vh)]" onPick={fromMap}
+                selected={group && { muscle: group.key, side }} fillOf={(m) => ({ fill: heatFill(levels.get(m) ?? 0, mode === 'secondary') })}
+                labelOf={(m, s) => tm.shape(byKey.get(m)?.name ?? m, s && byKey.get(m)?.sided ? tm.sides[s] : undefined, canTrain ? legend[levels.get(m) ?? 0] : undefined)} />
+            </div>
             <div aria-live="polite" className="mt-1 min-h-11">
               {group ? (
                 <div className="flex min-h-11 flex-wrap items-center justify-between gap-2">
@@ -153,7 +161,7 @@ export function MusclesPage() {
           <div className="min-w-0">
             {canTrain && (
               <div className="pt-3">
-                <ScrollRow label={tm.period} className="">{KEYS.map((k) => <Chip key={k} active={period === k} onClick={() => p.set({ period: k, log: undefined })}>{tm.periods[k]}</Chip>)}</ScrollRow>
+                <div {...tour('muscles.periods')}><ScrollRow label={tm.period} className="">{KEYS.map((k) => <Chip key={k} active={period === k} onClick={() => p.set({ period: k, log: undefined })}>{tm.periods[k]}</Chip>)}</ScrollRow></div>
                 <label className="mx-4 flex min-h-11 items-center gap-3">
                   <input type="checkbox" checked={mobility} onChange={(e) => p.set({ mobility: e.target.checked ? '1' : undefined })} className="size-6 shrink-0 accent-[var(--color-accent)]" />
                   <span className="text-[15px]"><span className="font-semibold">{tm.mobility}</span>{!group && <span className="block text-sm text-muted">{tm.mobilityHelp}</span>}</span>
@@ -178,7 +186,7 @@ export function MusclesPage() {
               </section>
             )}
             <section className="px-4 pt-6">
-              <h2 className="pb-2 text-lg font-bold">{tm.all}</h2>
+              <h2 {...tour('muscles.list')} className="pb-2 text-lg font-bold">{tm.all}</h2>
               <SearchField value={query} onChange={setQuery} placeholder={tm.search} />
               <ScrollRow label={tm.all} className="-mx-4 mt-2">
                 <Chip active={!region} onClick={() => setRegion(undefined)}>{tm.filterAll}</Chip>

@@ -21,6 +21,7 @@ import { amount, day, dayLong, offer, short, subtitle } from './format';
 import { JoinSheet } from './JoinSheet';
 import { Levels, main, Numbers, PaceNote, SectionTitle, side } from './parts';
 import { useQuests } from './useQuests';
+import { tour } from '../../ui/tour';
 
 const tq = t.quests;
 const FIRST = 8;
@@ -117,7 +118,7 @@ export function ChallengePage() {
         {def.description && <p>{def.description}</p>}
 
         {p?.status === 'done' && (
-          <section className="rounded-3xl border-2 border-done bg-surface p-4 text-center">
+          <section {...tour('quest.done')} className="rounded-3xl border-2 border-done bg-surface p-4 text-center">
             <Medal j={def} className="mx-auto size-28" />
             <h2 className="mt-2 text-2xl leading-tight font-black">{tq.doneTitle[def.kind]}</h2>
             <p className="text-muted">{tq.doneOn(dayLong(p.levels.at(-1)!.on!, h.today))}</p>
@@ -125,7 +126,7 @@ export function ChallengePage() {
           </section>
         )}
         {j && p?.status === 'expired' && (
-          <section className="rounded-3xl border-2 border-ready bg-surface p-4">
+          <section {...tour('quest.expired')} className="rounded-3xl border-2 border-ready bg-surface p-4">
             <h2 className="text-xl font-bold">{p.value ? tq.expiredTitle(amount(m, p.value)) : tq.status.expired}</h2>
             <p className="mt-1 text-muted">{p.value ? tq.expiredText(dayLong(j.q.endDate!, h.today), Math.floor(p.pct * 100)) : tq.expiredNone(dayLong(j.q.endDate!, h.today))}</p>
             <div className="mt-3 grid grid-cols-2 gap-2"><button onClick={() => setOpen('extend')} className="min-h-12 rounded-2xl bg-accent px-3 font-bold text-on-accent">{tq.extend}</button><button onClick={() => setOpen('restart')} className={side}>{tq.restart}</button></div>
@@ -134,19 +135,19 @@ export function ChallengePage() {
         {p?.status === 'paused' && <button onClick={() => void resume()} className={main}>{tq.resume}</button>}
 
         {j && p ? (
-          <section aria-label={tq.progress} className="rounded-3xl border border-line bg-surface p-4">
+          <section {...tour('quest.progress')} aria-label={tq.progress} className="rounded-3xl border border-line bg-surface p-4">
             <Numbers j={j} h={h} big />
             {def.levels.length > 1 && <Levels def={def} p={p} />}
           </section>
         ) : (
-          <section aria-label={def.levels.length > 1 ? tq.levels : tq.target} className="rounded-3xl border border-line bg-surface p-4">
+          <section {...tour('quest.target')} aria-label={def.levels.length > 1 ? tq.levels : tq.target} className="rounded-3xl border border-line bg-surface p-4">
             {def.levels.length > 1
               ? <ol className="space-y-1">{def.levels.map((n, i) => <li key={i} className="flex items-baseline justify-between gap-3"><span className="text-muted">{tq.level(i + 1)}</span><span className="text-lg font-bold">{amount(m, n)}</span></li>)}</ol>
               : <p className="text-3xl font-black">{amount(m, def.levels[0])}</p>}
           </section>
         )}
         {running && <PaceNote p={p} m={m} h={h} />}
-        {!j && <button onClick={() => setOpen('join')} className={main}>{tq.join}</button>}
+        {!j && <button {...tour('quest.join')} onClick={() => setOpen('join')} className={main}>{tq.join}</button>}
 
         {p && p.missing.length > 0 && p.status !== 'done' && (
           <section className="rounded-2xl bg-surface p-4">
@@ -155,9 +156,9 @@ export function ChallengePage() {
           </section>
         )}
 
-        <WhatCounts def={def} h={h} />
+        <div {...tour('quest.rules')} className="space-y-4"><WhatCounts def={def} h={h} /></div>
         {p && (
-          <section>
+          <section {...tour('quest.counted')}>
             <SectionTitle>{tq.contributing}</SectionTitle>
             <Contributions list={p.list} m={m} h={h} onEdit={setEditing} />
             {running && <button onClick={() => setOpen('add')} className={`mt-3 w-full ${side}`}>{tq.addHand}</button>}

@@ -58,6 +58,10 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
 - Journeys: `src/domain/journey/journey.ts` (progress maths, templates), screens in `src/features/journeys/`.
 - Manual test checklist: `docs/TEST-themes-journeys.md`.
 
+## Guided tours and What's New
+- Settings → Guides & What's New: tours of every main area, quiet suggestions (off by default) and release notes. **When a visible flow changes, check its guide**; when something is worth telling, add a note.
+- How to add a guide or a note, the coverage table and how to switch a faulty one off: [docs/GUIDES.md](docs/GUIDES.md). Manual test checklist: `docs/TEST-guides.md`.
+
 ## Exercise explainers
 - Tap **i** on any exercise (Library, Builder, Player) for how to do it: picture, steps, breathing, YouTube video, then mistakes, tips and More details. Component: `src/features/explainer/`.
 - Built-in text lives in `src/data/seed/explainers/` (summaries, mistake fixes, breathing/tempo/safety by family, easier/harder links).

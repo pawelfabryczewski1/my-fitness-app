@@ -22,6 +22,7 @@ import { BarChart, ShareBars } from './BarChart';
 import { Comparisons } from './Comparisons';
 import { JourneyCompletion, PersonalRecords } from './Achievements';
 import { Loading } from '../../ui/Loading';
+import { tour } from '../../ui/tour';
 
 const KEYS = Object.keys(PERIODS) as PeriodKey[];
 const MAX_CATEGORIES = 6;
@@ -76,7 +77,7 @@ export function StatsPage() {
     return (
       <div className="px-4 pt-6">
         <h1 className="sr-only">{t.stats.title}</h1>
-        <EmptyState icon="progress" title={t.ui.empty.history} text={t.stats.emptyText} actions={[{ label: t.stats.toWorkouts, to: '/workouts' }]} />
+        <div {...tour('stats.empty')}><EmptyState icon="progress" title={t.ui.empty.history} text={t.stats.emptyText} actions={[{ label: t.stats.toWorkouts, to: '/workouts' }]} /></div>
       </div>
     );
   }
@@ -86,7 +87,7 @@ export function StatsPage() {
       <h1 className="sr-only">{t.stats.title}</h1>
 
       <h2 className="px-4 pt-3 pb-2 text-lg font-bold">{t.stats.overview}</h2>
-      <dl className="grid grid-cols-2 gap-2 px-4 min-[480px]:grid-cols-3 lg:grid-cols-4">
+      <dl {...tour('stats.overview')} className="grid grid-cols-2 gap-2 px-4 min-[480px]:grid-cols-3 lg:grid-cols-4">
         <Tile label={t.stats.total} value={String(totals.workouts)} />
         <Tile label={t.stats.hours} value={time(totals.ms)} />
         <Tile label={t.stats.average} value={totals.averageMs === undefined ? '—' : time(totals.averageMs)} />
@@ -97,7 +98,7 @@ export function StatsPage() {
       </dl>
       <p className="px-4 pt-2 text-sm text-muted">{t.stats.rule}</p>
 
-      <div className="sticky top-0 z-10 mt-4 border-b border-line bg-bg py-2">
+      <div {...tour('stats.periods')} className="sticky top-0 z-10 mt-4 border-b border-line bg-bg py-2">
         <ScrollRow label={t.stats.period} className="">
           {KEYS.map((k) => <Chip key={k} active={period === k} onClick={() => setParams({ period: k }, { replace: true })}>{t.stats.periods[k]}</Chip>)}
           <Chip active={period === 'custom'} onClick={() => setCustom({})}>{t.stats.custom}</Chip>
@@ -169,7 +170,7 @@ function PeriodView({ data, log, range }: { data: CalendarData; log: ReturnType<
 
   return (
     <>
-      <div className="px-4 pt-4">
+      <div {...tour('stats.result')} className="px-4 pt-4">
         <h2 className="text-lg font-bold">{heading}</h2>
         <p className="text-[15px] text-muted">{v.rows.length ? t.stats.summary(v.totals.workouts, time(v.totals.ms)) : t.stats.noneInPeriod}</p>
       </div>

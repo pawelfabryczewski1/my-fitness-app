@@ -10,6 +10,7 @@ import { isFreeRun, runTotal } from '../../domain/running/runs';
 import { t } from '../../i18n/en';
 import { fmtDay, type CalendarData } from '../calendar/calendarUI';
 import { JourneyMark, StatusPill } from '../calendar/parts';
+import { tour, tourBox } from '../../ui/tour';
 
 /** Starts the same workout again, for the same journey while that still has it. */
 export function repeatUrl(s: WorkoutSession, circuit: Circuit | undefined, journey: Journey | undefined): string | undefined {
@@ -29,8 +30,8 @@ export function HistoryRow({ s, data }: { s: WorkoutSession; data: CalendarData 
   const run = runTotal(s);
   const tz = data.cal.timeZone;
   return (
-    <li className="flex items-center gap-2 rounded-2xl bg-surface p-3">
-      <Link to={`/history/${s.id}`} className="min-w-0 flex-1">
+    <li {...tourBox} className="flex items-center gap-2 rounded-2xl bg-surface p-3">
+      <Link {...tour('history.item')} to={`/history/${s.id}`} className="min-w-0 flex-1">
         <span className="block truncate text-[17px] font-semibold">{name}</span>
         <span className="block text-sm text-muted">{fmtDay(dateIn(s.startedAt, tz))}, {timeIn(s.startedAt, tz)} · {formatDuration(s.activeDurationMs / 1000)}{s.rpe ? ` · ${t.history.effort(s.rpe)}` : ''}</span>
         {run && <span className="block text-sm font-semibold tabular-nums">{formatKm(run.distanceM)} · {averages(run)}</span>}

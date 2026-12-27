@@ -19,6 +19,7 @@ import { PlanView } from './PlanView';
 import { ReasonRow } from './reasons';
 import { JourneyIcon } from '../journeys/JourneyIcon';
 import { journeyTint } from '../journeys/tint';
+import { tour } from '../../ui/tour';
 
 const tc = t.coach;
 
@@ -50,7 +51,7 @@ export function CoachHome({ profile, openProfile }: ViewProps) {
   return (
     <div className="space-y-5 px-4 py-4">
       <ProfileHint profile={profile} openProfile={openProfile} />
-      <section className="rounded-2xl border border-line bg-surface p-4">
+      <section {...tour('coach.describe')} className="rounded-2xl border border-line bg-surface p-4">
         <DescribeForm label={tc.describe} onSubmit={create} />
         <p className="mt-3 text-sm font-semibold text-muted">{tc.examplesTitle}</p>
         <ul>
@@ -58,7 +59,7 @@ export function CoachHome({ profile, openProfile }: ViewProps) {
         </ul>
       </section>
       <JourneyCoach />
-      <section>
+      <section {...tour('coach.tiles')}>
         <Heading>{tc.helpWith}</Heading>
         <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {TILES.map(({ view, icon }) => (

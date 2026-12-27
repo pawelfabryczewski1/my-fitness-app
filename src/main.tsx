@@ -56,4 +56,5 @@ async function start() {
     </StrictMode>,
   );
 }
+if (import.meta.env.DEV) void import('./dev/guides');
 start();

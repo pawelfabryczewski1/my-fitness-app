@@ -19,6 +19,7 @@ import { t } from '../../i18n/en';
 import { JourneyIcon } from './JourneyIcon';
 import { journeyTint } from './tint';
 import { Loading } from '../../ui/Loading';
+import { tour } from '../../ui/tour';
 
 const GROUPS = ['active', 'notStarted', 'paused', 'completed', 'archived'] as const;
 type Group = (typeof GROUPS)[number];
@@ -55,7 +56,7 @@ export function JourneysPage() {
       <header className="pt-safe border-b border-line px-4 pb-3">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">{t.journeys.title}</h1>
-          <button onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {t.journeys.new}</button>
+          <button {...tour('journeys.new')} onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {t.journeys.new}</button>
         </div>
         <ScrollRow className="-mx-4 mt-2" label={t.journeys.title}>
           {GROUPS.map((g) => (

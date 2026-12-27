@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 
-export function Chip({ active, disabled, onClick, children }: { active?: boolean; disabled?: boolean; onClick?: () => void; children: ReactNode }) {
+export function Chip({ active, disabled, onClick, children, 'data-tour': key }: { 'data-tour'?: string; active?: boolean; disabled?: boolean; onClick?: () => void; children: ReactNode }) {
   return (
     <button
       type="button"
+      data-tour={key}
       onClick={onClick}
       disabled={disabled}
       aria-pressed={active}

@@ -14,6 +14,9 @@ import { AddToWorkoutSheet } from '../workouts/AddToWorkoutSheet';
 import { appendExercises } from '../../domain/circuit/factory';
 import { FilterSheet } from './FilterSheet';
 import { Loading } from '../../ui/Loading';
+import { tour } from '../../ui/tour';
+import { guidesOn } from '../guides/content';
+import { AreaHelp } from '../guides/GuidesHost';
 
 export function LibraryPage() {
   const exercises = useExercises();
@@ -69,13 +72,13 @@ export function LibraryPage() {
             )}
           </div>
         </div>
-        <SearchField value={query} onChange={setQuery} placeholder={t.library.searchPlaceholder} className="sideways:flex-1" />
+        <div {...tour('library.search')} className="sideways:flex-1"><SearchField value={query} onChange={setQuery} placeholder={t.library.searchPlaceholder} /></div>
         <ScrollRow className="-mx-4 mt-2 sideways:order-3 sideways:mt-0 sideways:w-[calc(100%+2rem)]" label={t.library.filters}>
-          <Chip active={count > 0} onClick={() => setShowFilters(true)}>
+          <Chip {...tour('library.filters')} active={count > 0} onClick={() => setShowFilters(true)}>
             {t.library.filters}{count > 0 ? ` (${count})` : ''}
           </Chip>
           <Chip active={filters.favoritesOnly} onClick={() => setFilters({ ...filters, favoritesOnly: !filters.favoritesOnly })}>★ {t.library.favorites}</Chip>
-          <Chip active={filters.onlyAvailable} onClick={() => setFilters({ ...filters, onlyAvailable: !filters.onlyAvailable })}>{t.library.onlyAvailable}</Chip>
+          <Chip {...tour('library.mine')} active={filters.onlyAvailable} onClick={() => setFilters({ ...filters, onlyAvailable: !filters.onlyAvailable })}>{t.library.onlyAvailable}</Chip>
           {activeChips.map((c) => (
             <button key={c.k} onClick={c.off} aria-label={t.workouts.removeFilter(c.label)} className="flex min-h-11 max-w-56 shrink-0 items-center gap-2 rounded-full border border-accent px-3 text-[15px] font-medium">
               <span className="truncate">{c.label}</span><span aria-hidden className="text-muted">✕</span>
@@ -92,9 +95,12 @@ export function LibraryPage() {
             <ul className="lg:grid lg:grid-cols-2 lg:gap-x-6">{recent.map((ex) => <ExerciseRow key={`r-${ex.id}`} ex={ex} equipmentByKey={equipmentByKey} />)}</ul>
           </section>
         )}
-        <h2 className="px-4 pt-4 pb-1 text-sm font-semibold uppercase tracking-wide text-muted"><span role="status">{t.library.results(results.length)}</span></h2>
+        <div className="flex items-end pr-1">
+          <h2 className="min-w-0 flex-1 px-4 pt-4 pb-1 text-sm font-semibold uppercase tracking-wide text-muted"><span role="status">{t.library.results(results.length)}</span></h2>
+          {guidesOn() && <AreaHelp className="-mb-2.5 min-[480px]:hidden" />}
+        </div>
         {results.length === 0 ? (
-          <NoExercises query={query} favorites={filters.favoritesOnly} onClear={() => { setQuery(''); setFilters(EMPTY_FILTERS); }} create={selectMode ? undefined : { label: t.ui.empty.addExercise, to: '/library/new' }} />
+          <div {...tour('library.none')}><NoExercises query={query} favorites={filters.favoritesOnly} onClear={() => { setQuery(''); setFilters(EMPTY_FILTERS); }} create={selectMode ? undefined : { label: t.ui.empty.addExercise, to: '/library/new' }} /></div>
         ) : (
           <ul className="lg:grid lg:grid-cols-2 lg:gap-x-6">{list.shown.map((ex) => (selectMode
             ? <SelectableExerciseRow key={ex.id} ex={ex} equipmentByKey={equipmentByKey} order={selected.indexOf(ex.id)} onToggle={() => toggleSelected(ex.id)} />

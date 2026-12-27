@@ -10,6 +10,9 @@ const set = (v: boolean) => { open = v; listeners.forEach((l) => l()); };
 export const useIntroOpen = () =>
   useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => open);
 
+/** For code outside a component's render. */
+export const introIsOpen = () => open;
+
 export const closeIntro = () => set(false);
 
 /** Settings → Replay intro: plays the splash again, then the intro. */

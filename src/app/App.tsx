@@ -32,6 +32,9 @@ import { MainNav, SectionBar } from './Navigation';
 import { screenTitle, sectionRoot, visiblePillars } from './nav';
 import { ErrorBoundary } from './ErrorBoundary';
 import { Loading } from '../ui/Loading';
+import { guidesOn } from '../features/guides/content';
+import { GuidesHost, Invitation } from '../features/guides/GuidesHost';
+import { SilentBoundary } from '../features/guides/SilentBoundary';
 
 const ExerciseEditorPage = lazy(() => import('../features/library/ExerciseEditorPage').then((m) => ({ default: m.ExerciseEditorPage })));
 const settingsPage = () => import('../features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage }));
@@ -67,6 +70,8 @@ const CollectionPage = lazy(() => import('../features/workouts/CollectionPage').
 const StatsPage = lazy(() => import('../features/stats/StatsPage').then((m) => ({ default: m.StatsPage })));
 const BalancePage = lazy(() => import('../features/balance/BalancePage').then((m) => ({ default: m.BalancePage })));
 const MusclesPage = lazy(() => import('../features/muscles/MusclesPage').then((m) => ({ default: m.MusclesPage })));
+const GuidesPage = lazy(() => import('../features/guides/GuidesPage').then((m) => ({ default: m.GuidesPage })));
+const UpdatesPage = lazy(() => import('../features/guides/UpdatesPage').then((m) => ({ default: m.UpdatesPage })));
 const StyledToday = lazy(() => import('../features/today/styles/StyledToday').then((m) => ({ default: m.StyledToday })));
 /** The screens most people open next, fetched once the first one is up, so they open without a wait. */
 const NEXT = [playerPage, builderPage, journeyDetailPage, coachPage, settingsPage, historyDetailPage];
@@ -153,6 +158,8 @@ function AppShell() {
           <Route path="/stats" element={<StatsPage />} />
           <Route path="/balance" element={<BalancePage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          {guidesOn() && <Route path="/settings/guides" element={<GuidesPage />} />}
+          {guidesOn() && <Route path="/settings/guides/updates" element={<UpdatesPage />} />}
           <Route path="/coach" element={<CoachPage />} />
           {RigGallery && <Route path="/dev/rig" element={<Suspense><RigGallery /></Suspense>} />}
           <Route path="/account" element={<PrivateScreen><AccountPage /></PrivateScreen>} />
@@ -167,6 +174,7 @@ function AppShell() {
         </Routes>
         </Suspense></ErrorBoundary>}
         </div>
+        {!inPlayer && allowed && guidesOn() && <SilentBoundary><Invitation /></SilentBoundary>}
         {!inPlayer && <UpdateBanner />}
       </main>
       {!inPlayer && <MainNav pillars={pillars} />}
@@ -175,6 +183,7 @@ function AppShell() {
       <ScheduleHost />
       <ToastHost />
       <TvNotices />
+      {guidesOn() && <SilentBoundary><GuidesHost /></SilentBoundary>}
       {/* The app renders underneath, so it is ready the moment the intro closes. */}
       {introOpen && <IntroPage />}
     </div>

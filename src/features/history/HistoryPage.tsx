@@ -13,6 +13,7 @@ import { fmtDay, useCalendarData } from '../calendar/calendarUI';
 import { HistoryRow } from './HistoryRow';
 import { RecordsView } from './RecordsView';
 import { Loading } from '../../ui/Loading';
+import { tour } from '../../ui/tour';
 
 const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
 const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -68,7 +69,7 @@ export function HistoryPage() {
         </div>
       </header>
 
-      {records ? <RecordsView sessions={sessions} /> : sessions.length === 0 ? <EmptyState icon="clock" title={t.ui.empty.history} text={t.ui.empty.historyText} actions={[{ label: t.ui.empty.findWorkout, to: '/workouts' }]} /> : <>
+      {records ? <RecordsView sessions={sessions} /> : sessions.length === 0 ? <div {...tour('history.empty')}><EmptyState icon="clock" title={t.ui.empty.history} text={t.ui.empty.historyText} actions={[{ label: t.ui.empty.findWorkout, to: '/workouts' }]} /></div> : <>
       <div className="grid grid-cols-6 gap-2 px-4 *:col-span-2 md:grid-cols-5 md:*:col-span-1! [&>:nth-child(n+4)]:col-span-3">
         <Stat label={t.history.thisWeek} value={t.history.workouts(week.workouts)} sub={t.history.minutes(week.minutes)} />
         <Stat label={t.history.thisMonth} value={t.history.workouts(month.workouts)} sub={t.history.minutes(month.minutes)} />

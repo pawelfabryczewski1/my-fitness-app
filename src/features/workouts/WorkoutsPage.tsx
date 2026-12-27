@@ -33,6 +33,9 @@ import { FolderSheet, WorkoutFilterSheet, type FilterOptions } from './WorkoutFi
 import { useCan } from '../../access/session';
 import { Loading } from '../../ui/Loading';
 import { useProgressiveList } from '../../ui/useProgressiveList';
+import { tour } from '../../ui/tour';
+import { guidesOn } from '../guides/content';
+import { AreaHelp } from '../guides/GuidesHost';
 
 function DropTarget({ id, active, onClick, children }: { id: string; active?: boolean; onClick?: () => void; children: ReactNode }) {
   const { setNodeRef, isOver } = useDroppable({ id });
@@ -175,8 +178,10 @@ export function WorkoutsPage() {
     <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={(e) => { useToast.getState().hide(); setDragging(String(e.active.id)); }} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
     <div ref={list.scrollRef} className="relative h-full overflow-y-auto">
       <header className="flex items-center gap-3 px-4 py-2">
-        <h1 className="min-w-0 flex-1 text-2xl font-bold">{t.workouts.title}</h1>
-        <button onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-4 text-[17px] font-bold text-on-accent">+ {t.workouts.newTitle}</button>
+        <h1 className="min-w-0 text-2xl font-bold">{t.workouts.title}</h1>
+        {guidesOn() && <AreaHelp className="-ml-3 min-[480px]:hidden" />}
+        <span className="flex-1" />
+        <button {...tour('workouts.new')} onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-4 text-[17px] font-bold text-on-accent">+ {t.workouts.newTitle}</button>
       </header>
 
       {/* Search results matter more than the overview, so it steps aside while you search. */}
@@ -215,7 +220,7 @@ export function WorkoutsPage() {
             </div>
             <ScrollRow className="-mx-4 mt-1" label={t.workouts.show}>
               {cards && <Chip active={browsing} onClick={() => { clearAll(); setShowList(false); }}>{t.discover.browse}</Chip>}
-              <Chip active={unfiltered && !browsing} onClick={() => { clearAll(); setShowList(true); }}>{t.workouts.all}</Chip>
+              <Chip {...(browsing && tour('workouts.show-all'))} active={unfiltered && !browsing} onClick={() => { clearAll(); setShowList(true); }}>{t.workouts.all}</Chip>
               <Chip active={favoritesOnly} onClick={() => setFilters({ favoritesOnly: !favoritesOnly })}>★ {t.workouts.favorites}</Chip>
               <Chip active={folderId !== 'all'} onClick={() => setShowFolders(true)}>{folderId === 'all' ? t.workouts.folders : activeFolder?.name ?? t.builder.noFolder} ▾</Chip>
             </ScrollRow>
@@ -256,10 +261,10 @@ export function WorkoutsPage() {
         {circuits.length === 0 ? (
           <EmptyState icon="train" title={te.workouts} text={te.workoutsText} actions={[canTrain && { label: te.newWorkout, onClick: () => setShowNew(true) }]} />
         ) : visible.length === 0 ? (
-          !query.trim() && favoritesOnly && !circuits.some((c) => c.isFavorite) ? <EmptyState icon="train" title={te.favorites} text={te.favoritesText} actions={[{ label: te.showAll, onClick: clearAll }]} />
+          <div {...tour('workouts.none')}>{!query.trim() && favoritesOnly && !circuits.some((c) => c.isFavorite) ? <EmptyState icon="train" title={te.favorites} text={te.favoritesText} actions={[{ label: te.showAll, onClick: clearAll }]} />
             : !query.trim() && activeFolder && inActive === 0 ? <EmptyState icon="train" title={te.folder(activeFolder.name)} text={te.folderText} actions={[{ label: te.showAll, onClick: clearAll }, canTrain && { label: te.newWorkout, onClick: () => setShowNew(true) }]} />
               : <EmptyState icon="search" title={query.trim() ? t.workouts.noMatch(query.trim()) : t.workouts.noneHere} text={t.workouts.noMatchHint}
-                  actions={[{ label: te.showAll, onClick: clearAll }, !!query.trim() && activeCount > 0 && { label: te.clearFilters, onClick: () => setFilters(NO_FILTERS) }]} />
+                  actions={[{ label: te.showAll, onClick: clearAll }, !!query.trim() && activeCount > 0 && { label: te.clearFilters, onClick: () => setFilters(NO_FILTERS) }]} />}</div>
         ) : (
           <ul className={view === 'grid' ? 'grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4' : `grid grid-cols-1 lg:grid-cols-2 ${view === 'compact' ? 'gap-1.5 lg:gap-x-3' : 'gap-2 lg:gap-3'}`}>
             {list.shown.map(({ c, via }) => <DraggableCard key={c.id} c={c} summary={summaries.get(c.id)} via={via} exMap={exMap} eqByKey={eqByKey} journeys={journeys} view={view} />)}
