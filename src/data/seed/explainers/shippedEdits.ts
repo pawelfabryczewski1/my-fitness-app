@@ -14991,7 +14991,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "7w8kR2cXnls",
+          "url": "https://www.youtube.com/watch?v=7w8kR2cXnls",
+          "title": "Crane Pose Tutorial with Kino MacGregor",
+          "channel": "Omstars",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -61927,7 +61935,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "S8824dTLh7Q",
+          "url": "https://www.youtube.com/watch?v=S8824dTLh7Q",
+          "title": "Step Back Squat Thrust",
+          "channel": "SHAPE UP",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -66628,7 +66644,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "N1tNn8JrDH4",
+          "url": "https://www.youtube.com/watch?v=N1tNn8JrDH4",
+          "title": "How to do Tuck planche? #calisthenics #fitness #workout #bodyweighttraining #homeworkout",
+          "channel": "Alisher Workout",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
