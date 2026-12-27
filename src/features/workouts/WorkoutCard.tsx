@@ -14,6 +14,7 @@ import { EquipmentRow, WorkoutFacts } from './WorkoutMeta';
 import { WorkoutMenu } from './WorkoutMenu';
 import { JourneyIcon } from '../journeys/JourneyIcon';
 import { journeyTint } from '../journeys/tint';
+import { tour, tourBox } from '../../ui/tour';
 
 export interface WorkoutCardProps {
   c: Circuit;
@@ -56,7 +57,7 @@ export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', s
   const above = 'relative z-10 flex size-11 shrink-0 items-center justify-center rounded-xl text-2xl';
 
   const play = `/circuits/${c.id}/play${startQuery ? `?${startQuery}` : ''}`;
-  const link = (clamp: string) => <Link to={`/circuits/${c.id}`} state={openedFrom} {...longPress} className={`${clamp} select-none [-webkit-touch-callout:none] after:absolute after:inset-0 after:rounded-2xl`}>{name}</Link>;
+  const link = (clamp: string) => <Link {...tour('workouts.item')} to={`/circuits/${c.id}`} state={openedFrom} {...longPress} className={`${clamp} select-none [-webkit-touch-callout:none] after:absolute after:inset-0 after:rounded-2xl`}>{name}</Link>;
   const title = (
     <h3 className={`min-w-0 flex-1 font-bold leading-tight ${grid ? 'min-h-[2.5em] px-2 text-[17px]' : 'py-1 text-xl'}`}>
       {link('line-clamp-2 break-words')}
@@ -89,7 +90,7 @@ export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', s
 
   if (view === 'compact') {
     return (
-      <article className="relative flex min-w-0 items-center gap-1 rounded-xl border border-line bg-surface py-1 pr-1 pl-3 has-[h3_a:active]:bg-surface-2 sm:pl-1">
+      <article {...tourBox} className="relative flex min-w-0 items-center gap-1 rounded-xl border border-line bg-surface py-1 pr-1 pl-3 has-[h3_a:active]:bg-surface-2 sm:pl-1">
         {grip && <span className="hidden sm:flex">{grip}</span>}
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold leading-tight">{link('line-clamp-1 break-all')}</h3>
@@ -105,7 +106,7 @@ export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', s
   }
 
   return (
-    <article className="relative flex h-full min-w-0 flex-col rounded-2xl border border-line bg-surface has-[h3_a:active]:bg-surface-2">
+    <article {...tourBox} className="relative flex h-full min-w-0 flex-col rounded-2xl border border-line bg-surface has-[h3_a:active]:bg-surface-2">
       {grid ? (
         <div className="flex flex-1 flex-col p-1">
           <div className="flex items-center">{grip}<span className="flex-1" />{star}{more}</div>

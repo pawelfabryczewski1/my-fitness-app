@@ -9,6 +9,7 @@ import { LevelBadge } from '../workouts/WorkoutMeta';
 import { ProgressBar, StateLabel } from './parts';
 import { JourneyIcon } from './JourneyIcon';
 import { journeyTint } from './tint';
+import { tour, tourBox } from '../../ui/tour';
 
 export interface JourneyView { j: Journey; p: JourneyProgress; state: JourneyState; level?: Difficulty; next?: Circuit; nextQuery: string }
 
@@ -58,13 +59,13 @@ export function JourneyCard({ v, action }: { v: JourneyView; action?: ReactNode 
   const canTrain = useCan('training.personal');
   const facts = [t.journeys.goal[j.goal], state.kind === 'notStarted' && t.journeys.size(p.planned, p.totalDays && Math.ceil(p.totalDays / 7))].filter(Boolean);
   return (
-    <article className="relative flex h-full overflow-hidden rounded-2xl border border-line bg-surface has-[h2_a:active]:bg-surface-2">
+    <article {...tourBox} className="relative flex h-full overflow-hidden rounded-2xl border border-line bg-surface has-[h2_a:active]:bg-surface-2">
       <span className="w-1.5 shrink-0" style={{ background: journeyTint(j) }} />
       <div className="flex min-w-0 flex-1 flex-col gap-3 p-4">
         <div className="flex items-start gap-3">
           <JourneyIcon icon={j.icon} tint={journeyTint(j)} className="size-12" />
           <div className="min-w-0 flex-1">
-            <h2 className="text-xl font-bold leading-tight"><Link to={`/journeys/${j.id}`} className="line-clamp-2 break-words after:absolute after:inset-0">{j.name}</Link></h2>
+            <h2 className="text-xl font-bold leading-tight"><Link {...tour('journeys.item')} to={`/journeys/${j.id}`} className="line-clamp-2 break-words after:absolute after:inset-0">{j.name}</Link></h2>
             <p className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-muted"><span>{facts.join(' · ')}</span>{level && <LevelBadge level={level} />}</p>
           </div>
         </div>

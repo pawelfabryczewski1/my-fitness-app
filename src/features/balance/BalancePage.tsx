@@ -23,6 +23,7 @@ import { Radar } from './Radar';
 import { dayInput, periodView, saveBalance, useBalance, type BalanceData, type PeriodView } from './useBalance';
 import { WeekPlanner } from './WeekPlanner';
 import { Loading } from '../../ui/Loading';
+import { tour } from '../../ui/tour';
 
 const tb = t.balance;
 const KEYS = Object.keys(PERIODS) as PeriodKey[];
@@ -62,7 +63,7 @@ function Overview({ b, period, set, tab }: { b: BalanceData; period: PeriodKey; 
       <>
         <h1 className="sr-only">{tb.title}</h1>
         <EmptyState icon="target" title={tb.emptyTitle} text={tb.emptyText} actions={[{ label: tb.setGoals, to: '/balance?view=goals' }, { label: tb.planWeek, to: '/balance?view=plan' }]} />
-        <div className={`${box} mx-auto max-w-xl`}><Radar target={toPercent(b.goals.targets)} /></div>
+        <div {...tour('balance.empty')} className={`${box} mx-auto max-w-xl`}><Radar target={toPercent(b.goals.targets)} /></div>
         <div className="mx-auto max-w-xl"><Next b={b} v={v} words={words} /></div>
       </>
     );
@@ -88,7 +89,7 @@ function Score({ b, v }: { b: BalanceData; v: PeriodView }) {
   const target = toPercent(b.goals.targets);
   const now = v.stat.workouts ? toPercent(shareOf(v.stat)) : undefined;
   return (
-    <section className={box}>
+    <section {...tour('balance.score')} className={box}>
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h2 className="text-sm font-bold uppercase tracking-wide text-muted">{tb.score}</h2>
@@ -155,7 +156,7 @@ function Next({ b, v, words }: { b: BalanceData; v: PeriodView; words: string })
   })), [b, v, dismissed, redFlag]);
   const aside = Object.keys(dismissed).filter((id) => isDismissed(dismissed, id, b.data.today) && b.data.circuits.has(id)).length;
   return (
-    <section>
+    <section {...tour('balance.next')}>
       <h2 className={H2}>{tb.next}</h2>
       {redFlag ? <p className="mt-2 rounded-xl border border-danger/50 bg-danger/10 p-3 text-[15px]">{RED_FLAG_TEXT}</p> : (
         <>

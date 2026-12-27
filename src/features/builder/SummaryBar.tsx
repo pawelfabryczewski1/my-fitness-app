@@ -5,12 +5,13 @@ import { WorkoutMix } from '../balance/WorkoutMix';
 import { WorkoutEmphasis } from '../muscles/WorkoutEmphasis';
 import { EquipmentRow, LevelBadge } from '../workouts/WorkoutMeta';
 import { t } from '../../i18n/en';
+import { tour } from '../../ui/tour';
 
 export function SummaryBar({ circuit, exMap, summary, eqByKey, level }: { circuit: Circuit; exMap: Map<string, Exercise>; summary: CircuitSummary; eqByKey: Map<string, Equipment>; level?: Difficulty }) {
   const [open, setOpen] = useState(false);
   const eq = summary.equipmentKeys.map((k) => eqByKey.get(k)?.label ?? k);
   return (
-    <div className="border-b border-line bg-surface">
+    <div {...tour('workout.summary')} className="border-b border-line bg-surface">
       <button className="grid w-full grid-cols-3 px-4 py-2 text-left" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
         <span>
           <span className="block text-xs uppercase tracking-wide text-muted">{t.builder.summaryTime}</span>

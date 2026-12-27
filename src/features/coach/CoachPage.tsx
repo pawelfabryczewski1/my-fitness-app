@@ -19,6 +19,7 @@ import { WeekView } from './WeekView';
 import { t } from '../../i18n/en';
 import { Loading } from '../../ui/Loading';
 import { useFlushOnLeave } from '../../ui/useFlushOnLeave';
+import { tour } from '../../ui/tour';
 
 const tc = t.coach;
 type Tab = 'plan' | 'chat' | 'profile';
@@ -52,7 +53,7 @@ export function CoachPage() {
     <div className="flex h-full flex-col">
       <header className="pt-safe border-b border-line px-4 pb-3">
         <div className="flex gap-2">
-          {(['plan', 'chat', 'profile'] as Tab[]).map((x) => <Chip key={x} active={tab === x} onClick={() => go(x)}>{tc.sections[x]}</Chip>)}
+          {(['plan', 'chat', 'profile'] as Tab[]).map((x) => <Chip key={x} {...(x === 'profile' ? tour('coach.profile') : x === 'plan' && tour('coach.tab-plan'))} active={tab === x} onClick={() => go(x)}>{tc.sections[x]}</Chip>)}
         </div>
       </header>
       <div key={`${tab}-${view}`} className="flex-1 overflow-y-auto">

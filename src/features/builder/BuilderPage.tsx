@@ -22,6 +22,7 @@ import { t } from '../../i18n/en';
 import { useScheduleUI } from '../calendar/calendarUI';
 import { Loading } from '../../ui/Loading';
 import { useFlushOnLeave } from '../../ui/useFlushOnLeave';
+import { tour } from '../../ui/tour';
 
 export function BuilderPage() {
   const lastPerf = useLastPerformanceMap();
@@ -211,10 +212,10 @@ export function BuilderPage() {
         </section>
 
         {circuit.isDraft ? (
-          <button onClick={save} className="min-h-16 w-full rounded-3xl bg-accent text-2xl font-black text-on-accent">✓ {t.builder.save}</button>
+          <button {...tour('workout.save')} onClick={save} className="min-h-16 w-full rounded-3xl bg-accent text-2xl font-black text-on-accent">✓ {t.builder.save}</button>
         ) : (
           <>
-            <button onClick={() => { flush(); navigate(`/circuits/${circuit.id}/play`); }} disabled={!summary?.exerciseCount}
+            <button {...tour('workout.start')} onClick={() => { flush(); navigate(`/circuits/${circuit.id}/play`); }} disabled={!summary?.exerciseCount}
               className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-on-done disabled:opacity-40">▶ {t.player.start}</button>
             <p className="text-center text-sm text-muted">{t.builder.autosaved}</p>
           </>

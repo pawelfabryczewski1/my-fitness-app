@@ -22,6 +22,7 @@ import { isFreeRun, measured, runsIn } from '../../domain/running/runs';
 import { EditRunSheet } from '../running/EditRunSheet';
 import { Averages, runLine } from '../running/parts';
 import { CountedFor } from '../challenges/CountedFor';
+import { tour } from '../../ui/tour';
 
 
 export function HistoryDetailPage() {
@@ -59,7 +60,7 @@ export function HistoryDetailPage() {
       <div className="px-4">
         <h1 className="text-3xl font-bold leading-tight">{s.circuitSnapshot?.name}</h1>
         <p className="mt-1 text-muted">{fmtDay(dateIn(s.startedAt, timeZone), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, {timeIn(s.startedAt, timeZone)}</p>
-        <div className="mt-3 flex flex-wrap gap-2 text-sm">
+        <div {...tour('history.facts')} className="mt-3 flex flex-wrap gap-2 text-sm">
           <span className="rounded-md bg-surface-2 px-2 py-1 font-semibold">{formatDuration(s.activeDurationMs / 1000)}</span>
           <span className="rounded-md bg-surface-2 px-2 py-1 font-semibold">{t.history.sets(completed(s.sets).length)}</span>
           {vol > 0 && <span className="rounded-md bg-surface-2 px-2 py-1 font-semibold">{t.history.volume(vol)}</span>}
@@ -87,7 +88,7 @@ export function HistoryDetailPage() {
         )}
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.exercises}</h2>
-        <ul className="space-y-2">
+        <ul {...tour('history.sets')} className="space-y-2">
           {byExercise(s).map((line) => {
             const ex = exMap?.get(line.exerciseId);
             return (

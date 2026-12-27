@@ -30,6 +30,9 @@ import { pickedTheme } from '../../theme/themes';
 import { setLaunchPrefs, useLaunchPrefs, type LaunchPrefs } from '../../app/launch/prefs';
 import { replayIntro } from '../intro/introState';
 import { CalendarPrefs, PhoneSync } from '../calendar/CalendarSettings';
+import { Link } from 'react-router-dom';
+import { guidesOn } from '../guides/content';
+import { UpdateDot } from '../guides/GuidesHost';
 import { calendarDefaults } from '../../domain/calendar/schedule';
 
 function LaunchSettings() {
@@ -169,6 +172,12 @@ export function SettingsPage() {
       </Collapsible>
 
       <h2 className="px-4 pt-6 pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{t.settings.app}</h2>
+      {guidesOn() && (
+        <Link to="/settings/guides" className="flex min-h-16 items-center gap-3 border-b border-line px-4 py-2">
+          <span className="min-w-0 flex-1"><span className="block text-lg font-semibold">{t.guides.title}</span><span className="block text-sm text-muted">{t.guides.rowSummary}</span></span>
+          <UpdateDot /><span aria-hidden className="text-xl text-muted">›</span>
+        </Link>
+      )}
 
       {isAppleDevice() && (
         <Collapsible id="airplay" title={t.tv.shareTitle} summary={t.tv.settingsSummary}>

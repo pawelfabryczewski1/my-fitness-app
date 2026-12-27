@@ -16,6 +16,7 @@ import { JourneyMark, StatusPill, timeLabel } from './parts';
 import { workoutLevel } from '../../domain/circuit/profile';
 import { EquipmentRow, LevelBadge, useEquipmentMap } from '../workouts/WorkoutMeta';
 import { EntrySheet } from './EntrySheet';
+import { tour } from '../../ui/tour';
 
 /** Where the player returns to: the screen the card is on. */
 type Origin = 'today' | 'workouts';
@@ -42,7 +43,7 @@ export function TodayCard({ data, from, foldId }: { data: CalendarData; from: Or
   const isRest = o.status === 'rest';
 
   return (
-    <FoldSection title={t.calendar.todayTitle} accent foldId={foldId} className="rounded-3xl border border-line bg-surface px-4 pt-2 pb-3"
+    <FoldSection {...tour('today.card')} title={t.calendar.todayTitle} accent foldId={foldId} className="rounded-3xl border border-line bg-surface px-4 pt-2 pb-3"
       summary={next ? `${nextName} · ${timeLabel(next)}` : t.calendar.dayStatus[o.status]}
       action={<Link to="/calendar" className="flex min-h-11 items-center px-2 text-sm font-semibold text-muted">{t.calendar.title} ›</Link>}>
       {!nothing && <div className="mb-3 space-y-2"><DayStatusText o={o} /><OverviewStrip o={o} /></div>}

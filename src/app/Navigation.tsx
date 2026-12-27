@@ -5,15 +5,17 @@ import { t } from '../i18n/en';
 import { Icon, type IconName } from '../ui/Icon';
 import { ScrollRow } from '../ui/ScrollRow';
 import { ShareButton } from '../features/tv/Mirroring';
+import { guidesOn } from '../features/guides/content';
+import { AreaHelp, UpdateDot } from '../features/guides/GuidesHost';
 import { pillarOf, type Pillar } from './nav';
 
 const SETTINGS_PATHS = /^\/(settings|account|admin)(\/|$)/;
 
-function NavItem({ to, icon, label, active, className = '' }: { to: string; icon: IconName; label: string; active: boolean; className?: string }) {
+function NavItem({ to, icon, label, active, dot, className = '' }: { to: string; icon: IconName; label: string; active: boolean; dot?: boolean; className?: string }) {
   return (
     <Link to={to} aria-current={active ? 'page' : undefined}
       className={`flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[13px] font-semibold md:w-full md:flex-none md:rounded-2xl lg:min-h-12 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:text-base ${active ? 'text-accent md:bg-surface-2' : 'text-muted'} ${className}`}>
-      <Icon name={icon} />
+      <span className="relative"><Icon name={icon} />{dot && <UpdateDot className="absolute -top-1 -right-1" />}</span>
       {label}
     </Link>
   );
@@ -27,7 +29,7 @@ export function MainNav({ pillars }: { pillars: Pillar[] }) {
     <nav aria-label={t.nav.main} className="pb-safe flex border-t border-line bg-surface md:pt-safe md:order-first md:w-[calc(6rem+env(safe-area-inset-left))] md:flex-col md:gap-1 md:border-t-0 md:border-r md:pr-2 md:pl-[calc(0.5rem+env(safe-area-inset-left))] lg:w-56 lg:px-3">
       <div className="hidden justify-center py-3 md:flex sideways:hidden lg:justify-start lg:px-3"><LogoMark size={36} /></div>
       {pillars.map((p) => <NavItem key={p.key} to={p.sections[0].to} icon={p.icon} label={p.label} active={current === p.key} />)}
-      <NavItem to="/settings" icon="settings" label={t.tabs.settings} active={SETTINGS_PATHS.test(path)} className="hidden md:mt-auto md:flex" />
+      <NavItem to="/settings" icon="settings" label={t.tabs.settings} active={SETTINGS_PATHS.test(path)} dot={guidesOn()} className="hidden md:mt-auto md:flex" />
     </nav>
   );
 }
@@ -56,9 +58,11 @@ export function SectionBar({ pillar }: { pillar: Pillar }) {
       {scrolls ? <ScrollRow role="navigation" label={pillar.label} className="-ml-4 min-w-0 flex-1" inner="py-0! pr-4 pl-3">{links}</ScrollRow> : many ? (
         <nav aria-label={pillar.label} className={`flex min-w-0 flex-1 ${tight ? 'justify-between min-[430px]:justify-start min-[430px]:gap-5' : 'gap-3 min-[360px]:gap-5'}`}>{links}</nav>
       ) : <h1 className="flex min-h-12 flex-1 items-center text-2xl font-bold">{pillar.sections[0].label}</h1>}
+      {/* The sections of Train leave no room on a phone: those screens have it themselves. */}
+      {guidesOn() && <AreaHelp className={many && !scrolls ? 'max-[479px]:hidden' : ''} />}
       {/* A full row needs a small phone's whole width; Settings has it too. */}
       <ShareButton className={many ? (scrolls ? 'max-[479px]:hidden' : tight ? 'max-[389px]:hidden' : '') : ''} />
-      <Link to="/settings" aria-label={t.tabs.settings} className="flex size-12 shrink-0 items-center justify-center rounded-xl text-muted md:hidden"><Icon name="settings" /></Link>
+      <Link to="/settings" className="relative flex size-12 shrink-0 items-center justify-center rounded-xl text-muted md:hidden"><Icon name="settings" /><span className="sr-only">{t.tabs.settings}</span>{guidesOn() && <UpdateDot className="absolute top-2 right-2" />}</Link>
     </div>
   );
 }

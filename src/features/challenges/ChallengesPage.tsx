@@ -11,6 +11,7 @@ import { Medal } from '../journeys/guided/Badge';
 import { amount, dayLong, reachedLevels } from './format';
 import { OfferCard, QuestCard, SectionTitle } from './parts';
 import { useQuests } from './useQuests';
+import { tour } from '../../ui/tour';
 
 const tq = t.quests;
 const TABS = ['active', 'available', 'completed'] as const;
@@ -59,10 +60,10 @@ export function ChallengesPage() {
       <header className="border-b border-line px-4 pb-3">
         <div className="flex items-center justify-between gap-2">
           <h1 className="min-w-0 text-2xl font-bold">{tq.title}</h1>
-          <Link to="/challenges/new" className="flex min-h-12 shrink-0 items-center rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {tq.new}</Link>
+          <Link {...tour('quests.new')} to="/challenges/new" className="flex min-h-12 shrink-0 items-center rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {tq.new}</Link>
         </div>
         <ScrollRow className="-mx-4 mt-2" label={tq.title}>
-          {TABS.map((x) => <Chip key={x} active={tab === x} onClick={() => setTab(x)}>{tq.tabs[x]}{counts[x] ? ` · ${counts[x]}` : ''}</Chip>)}
+          {TABS.map((x) => <Chip key={x} {...tour(`quests.tab-${x}`)} active={tab === x} onClick={() => setTab(x)}>{tq.tabs[x]}{counts[x] ? ` · ${counts[x]}` : ''}</Chip>)}
         </ScrollRow>
       </header>
       <div className="flex-1 overflow-y-auto px-4 py-4">

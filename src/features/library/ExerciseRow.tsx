@@ -4,12 +4,13 @@ import { ExerciseThumb } from '../media/ExerciseVisual';
 import { muscleLabel } from '../../ui/labels';
 import { speedLine } from '../running/parts';
 import { InfoButton } from '../explainer/InfoButton';
+import { tour } from '../../ui/tour';
 
 export function ExerciseRow({ ex, equipmentByKey }: { ex: Exercise; equipmentByKey: Map<string, Equipment> }) {
   const eq = ex.equipmentKeys.map((k) => equipmentByKey.get(k)?.label ?? k).join(' · ');
   return (
     <li className="flex items-center border-b border-line pr-1">
-      <Link to={`/library/${ex.id}`} className="flex min-h-[76px] min-w-0 flex-1 items-center gap-3 py-2 pl-4 active:bg-surface">
+      <Link {...tour('library.item')} to={`/library/${ex.id}`} className="flex min-h-[76px] min-w-0 flex-1 items-center gap-3 py-2 pl-4 active:bg-surface">
         <div className="size-16 shrink-0 rounded-xl bg-surface p-1 [--visual-radius:0.5rem] has-[[data-tall]]:h-20 has-[[data-tall]]:p-0 has-[[data-wide]]:w-24 has-[[data-wide]]:p-0">
           <ExerciseThumb exercise={ex} className="size-full" />
         </div>

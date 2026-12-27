@@ -33,6 +33,7 @@ import { TestsSection } from './TestsSection';
 import { whyText } from './words';
 import { Loading } from '../../../ui/Loading';
 import { EmptyState } from '../../../ui/EmptyState';
+import { tour } from '../../../ui/tour';
 
 const g = t.guided;
 const m_ = g.milestones;
@@ -130,9 +131,9 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
 
   const action = !canTrain ? null : preview ? (
     preview.mine ? <Link to={`/journeys/${preview.mine}`} className={`${cta} bg-accent text-on-accent`}>{g.open}</Link>
-      : <button disabled={busy} onClick={() => void enroll()} className={`${cta} bg-accent text-on-accent disabled:opacity-40`}>{g.start}</button>
+      : <button {...tour('journey.start')} disabled={busy} onClick={() => void enroll()} className={`${cta} bg-accent text-on-accent disabled:opacity-40`}>{g.start}</button>
   ) : j.status === 'paused' ? <button onClick={() => void journeysRepo.setStatus(j.id, 'active')} className={`${cta} bg-accent text-on-accent`}>{g.resume}</button>
-    : next?.kind === 'workout' ? <Link to={playUrl(next.workoutId)} className={`${cta} bg-done text-on-done`}><span>▶ {g.continue}</span><span className="line-clamp-1 text-sm font-semibold">{nextName(next)}</span></Link>
+    : next?.kind === 'workout' ? <Link {...tour('journey.next')} to={playUrl(next.workoutId)} className={`${cta} bg-done text-on-done`}><span>▶ {g.continue}</span><span className="line-clamp-1 text-sm font-semibold">{nextName(next)}</span></Link>
       : next?.kind === 'test' ? (
         <>
           <button onClick={() => setTest({ ids: next.testIds, why: next.why })} className={`${cta} bg-accent text-on-accent`}><span>{g.takeTest}</span><span className="line-clamp-1 text-sm font-semibold">{next.testIds.length === 1 ? def.tests.find((x) => x.id === next.testIds[0])?.name : g.tests(next.testIds.length)}</span></button>
@@ -152,7 +153,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
       </header>
       <div className="flex-1 overflow-y-auto px-4 pb-8">
         {j.completedAt && !preview && <div className="mt-4"><JourneyDone j={j} sessions={data.sessions} exMap={data.exMap} celebrate={sinceNow(j.completedAt)} /></div>}
-        <section className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface">
+        <section {...tour('journey.overview')} className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface">
           <CoverTitle page def={def} meta={g.weekPlan(def.weeks, preview ? def.perWeek : state.pace)} />
           <div className="px-4 pt-2 pb-4">
             {(def.category !== 'custom' || def.difficulty) && <p className="flex flex-wrap items-center gap-x-3 text-[15px] text-muted">{def.category !== 'custom' && <span>{t.journeys.goal[def.category]}</span>}{def.difficulty && <LevelBadge level={def.difficulty} />}</p>}

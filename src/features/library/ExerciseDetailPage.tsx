@@ -29,6 +29,7 @@ import { MyProgress } from '../history/MyProgress';
 import { openExplainer } from '../explainer/explainerStore';
 import { useExplainer } from '../../data/explainers';
 import { Loading } from '../../ui/Loading';
+import { tour } from '../../ui/tour';
 
 const SPEEDS = [0.5, 1, 1.5];
 
@@ -156,7 +157,7 @@ export function ExerciseDetailPage() {
 
         <SpeedFacts ex={ex} />
         {explainer?.summary && <p className="mt-6 text-[17px] leading-snug">{explainer.summary}</p>}
-        <button onClick={() => openExplainer(ex.id)} className="mt-4 flex min-h-14 w-full items-center gap-3 rounded-2xl bg-surface px-4 text-left text-[17px] font-semibold">
+        <button {...tour('exercise.how-to')} onClick={() => openExplainer(ex.id)} className="mt-4 flex min-h-14 w-full items-center gap-3 rounded-2xl bg-surface px-4 text-left text-[17px] font-semibold">
           <span aria-hidden className="flex size-8 items-center justify-center rounded-full border-2 border-accent font-serif italic text-accent">i</span>
           {t.explainer.howTo}
           <span className="ml-auto text-muted" aria-hidden>›</span>

@@ -32,6 +32,7 @@ import { WorkoutMix } from '../balance/WorkoutMix';
 import { JourneyIcon } from './JourneyIcon';
 import { journeyTint } from './tint';
 import { Loading } from '../../ui/Loading';
+import { tour } from '../../ui/tour';
 
 /** "3 of 16 done", "Optional", "Skipped"… */
 function standingText(w: WorkoutStanding): { text: string; tone: string } {
@@ -166,7 +167,7 @@ export function JourneyDetailPage() {
         {canTrain && <button onClick={() => setSheet('menu')} className="flex size-12 items-center justify-center rounded-xl text-2xl" aria-label={t.journeys.actions}>⋯</button>}
       </header>
       <div className="flex-1 overflow-y-auto px-4 pb-8">
-        <section className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface">
+        <section {...tour('journey.overview')} className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface">
           <div className="h-1.5" style={{ background: journeyTint(j) }} />
           <div className="p-4">
             <div className="flex items-start gap-3">
@@ -178,10 +179,10 @@ export function JourneyDetailPage() {
             </div>
             {!notStarted && <div className="mt-4"><JourneyProgressLine v={v} /></div>}
             {canTrain && j.status === 'paused' && history.length === 0 && (
-              <button onClick={async () => { await journeysRepo.setStatus(j.id, 'active'); setPlanning(true); }} className="mt-4 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.journeys.startJourney}</button>
+              <button {...tour('journey.start')} onClick={async () => { await journeysRepo.setStatus(j.id, 'active'); setPlanning(true); }} className="mt-4 min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.journeys.startJourney}</button>
             )}
             {canTrain && next && (
-              <Link to={`/circuits/${next.id}/play?${v.nextQuery}`} className="mt-4 flex min-h-14 flex-col items-center justify-center rounded-2xl bg-done px-3 py-1.5 text-center text-on-done">
+              <Link {...tour('journey.next')} to={`/circuits/${next.id}/play?${v.nextQuery}`} className="mt-4 flex min-h-14 flex-col items-center justify-center rounded-2xl bg-done px-3 py-1.5 text-center text-on-done">
                 <span className="text-lg font-bold leading-tight">▶ {t.journeys.startNext}</span><span className="line-clamp-1 text-sm font-semibold">{next.name}</span>
               </Link>
             )}

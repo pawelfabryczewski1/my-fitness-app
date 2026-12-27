@@ -21,6 +21,7 @@ import { ContinueCard } from '../player/ContinueCard';
 import { JourneyIcon } from '../journeys/JourneyIcon';
 import { journeyTint } from '../journeys/tint';
 import { Loading } from '../../ui/Loading';
+import { tour } from '../../ui/tour';
 
 const MAX_JOURNEYS = 3;
 
@@ -51,7 +52,7 @@ function Journeys({ data }: { data: CalendarData }) {
   const active = [...data.journeys.values()].filter((j) => j.status === 'active');
   const liveIds = liveWorkoutIds(data.circuits.values());
   return (
-    <section>
+    <section {...tour('today.journeys')}>
       <SectionTitle to="/journeys" link={t.today.allJourneys}>{t.today.journeys}</SectionTitle>
       {active.length === 0 && (
         <div className="rounded-2xl bg-surface p-4">
@@ -90,7 +91,7 @@ function Journeys({ data }: { data: CalendarData }) {
 function Week({ data }: { data: CalendarData }) {
   const { week, streak } = useMemo(() => consistency(data.sessions, { today: data.today, timeZone: data.cal.timeZone, isRest: (d) => isRestDay(d, data.cal) }), [data]);
   return (
-    <section>
+    <section {...tour('today.week')}>
       <SectionTitle to="/history" link={t.history.title}>{t.today.week}</SectionTitle>
       <div className="grid grid-cols-3 gap-2">
         <Stat label={t.tabs.workouts} value={String(week.workouts)} />

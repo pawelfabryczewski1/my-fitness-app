@@ -21,6 +21,7 @@ import { MissedBanner } from './MissedBanner';
 import { JourneyIcon } from '../journeys/JourneyIcon';
 import { journeyTint } from '../journeys/tint';
 import { Loading } from '../../ui/Loading';
+import { tour } from '../../ui/tour';
 
 const VIEWS = ['month', 'week', 'day', 'agenda'] as const;
 type View = (typeof VIEWS)[number];
@@ -127,9 +128,9 @@ export function CalendarPage() {
       <header className="pt-safe border-b border-line px-4 pb-2 sideways:grid sideways:grid-cols-[minmax(0,1fr)_auto] sideways:gap-x-3">
         <div className="flex items-center justify-between gap-2 sideways:order-2">
           <h1 className="text-2xl font-bold sideways:sr-only">{t.calendar.title}</h1>
-          <button onClick={() => openSchedule({ date: (view === 'month' ? selectedDay : null) ?? (cur >= today ? cur : today) })} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {t.calendar.add}</button>
+          <button {...tour('calendar.add')} onClick={() => openSchedule({ date: (view === 'month' ? selectedDay : null) ?? (cur >= today ? cur : today) })} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {t.calendar.add}</button>
         </div>
-        <div className="mt-2 grid grid-cols-4 gap-1 rounded-2xl bg-surface-2 p-1 sideways:mt-0 sideways:p-0.5" role="tablist" aria-label={t.calendar.title}>
+        <div {...tour('calendar.views')} className="mt-2 grid grid-cols-4 gap-1 rounded-2xl bg-surface-2 p-1 sideways:mt-0 sideways:p-0.5" role="tablist" aria-label={t.calendar.title}>
           {VIEWS.map((v) => (
             <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)}
               className={`min-h-11 rounded-xl font-semibold ${view === v ? 'bg-accent text-on-accent' : 'text-text'}`}>{t.calendar.views[v]}</button>
@@ -171,7 +172,7 @@ export function CalendarPage() {
         )}
       </header>
 
-      <div className="flex-1 overflow-y-auto px-4 pt-3 pb-8">
+      <div {...tour('calendar.days')} className="flex-1 overflow-y-auto px-4 pt-3 pb-8">
         {(view !== 'day' || cur === today) && <MissedBanner data={data} onOpen={setOpenId} />}
         {view === 'week' && <WeekView data={data} start={mondayOf(cur)} byDay={byDay} unplanned={unplannedByDay} onOpen={setOpenId} onSession={(id) => navigate(`/history/${id}`)} onAdd={(d) => openSchedule({ date: d })} onDay={openDay} />}
         {view === 'day' && <DayView data={data} day={cur} byDay={byDay} unplanned={unplannedByDay} onOpen={setOpenId} onSession={(id) => navigate(`/history/${id}`)} onAdd={(d) => openSchedule({ date: d })} />}

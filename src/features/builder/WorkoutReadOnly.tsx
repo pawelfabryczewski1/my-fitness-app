@@ -9,6 +9,7 @@ import { WorkoutEmphasis } from '../muscles/WorkoutEmphasis';
 import { PageHeader } from '../admin/ui';
 import { Loading } from '../../ui/Loading';
 import { EmptyState } from '../../ui/EmptyState';
+import { tour } from '../../ui/tour';
 
 export function WorkoutReadOnly() {
   const { id } = useParams();
@@ -22,15 +23,15 @@ export function WorkoutReadOnly() {
     <div className="h-full overflow-y-auto pb-10">
       <PageHeader title={circuit.name} subtitle={circuit.description} />
       {exMap && summary && (
-        <div className="space-y-1 px-4 pt-2">
+        <div {...tour('workout.summary')} className="space-y-1 px-4 pt-2">
           <WorkoutFacts c={circuit} s={summary} exMap={exMap} />
           <EquipmentRow keys={summary.equipmentKeys} eqByKey={eqByKey} />
           <WorkoutEmphasis c={circuit} exMap={exMap} />
           <WorkoutMix c={circuit} exMap={exMap} className="mt-3" />
         </div>
       )}
-      {circuit.blocks.map((b) => (
-        <section key={b.id} className="px-4 pt-4">
+      {circuit.blocks.map((b, i) => (
+        <section key={b.id} {...(i === 0 && tour('workout.exercises'))} className="px-4 pt-4">
           <h2 className="font-semibold">{b.name} · {b.rounds}×</h2>
           <ul>
             {b.exercises.map((x) => (
@@ -44,7 +45,7 @@ export function WorkoutReadOnly() {
           </ul>
         </section>
       ))}
-      <p className="px-4 pt-4 text-sm text-muted">{t.access.viewOnly}</p>
+      <p {...tour('workout.view-only')} className="px-4 pt-4 text-sm text-muted">{t.access.viewOnly}</p>
     </div>
   );
 }
