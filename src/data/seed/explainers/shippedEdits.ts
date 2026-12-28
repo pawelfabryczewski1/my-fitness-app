@@ -12312,7 +12312,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "dNzq5TzCTEk",
+          "url": "https://www.youtube.com/watch?v=dNzq5TzCTEk",
+          "title": "Straight Bar Cable Curl",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800179,
       "updatedBy": "admin"
     }
@@ -12660,7 +12668,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "A30YKvpWGu4",
+          "url": "https://www.youtube.com/watch?v=A30YKvpWGu4",
+          "title": "Cable Pull Through",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800180,
       "updatedBy": "admin"
     }
@@ -13921,7 +13937,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "bxwxaXRhFWw",
+          "url": "https://www.youtube.com/watch?v=bxwxaXRhFWw",
+          "title": "How To Do Chin Up Top Hold",
+          "channel": "Calixpert",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800190,
       "updatedBy": "admin"
     }
@@ -15134,7 +15158,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "BuT__mWg3Xs",
+          "url": "https://www.youtube.com/watch?v=BuT__mWg3Xs",
+          "title": "Cross Behind Lunge",
+          "channel": "ken whittier",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
@@ -15198,7 +15230,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "eDpkD4MQ19I",
+          "url": "https://www.youtube.com/watch?v=eDpkD4MQ19I",
+          "title": "How To Do A LYING KNEE TO ELBOW OBLIQUE CRUNCH | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800143,
       "updatedBy": "admin"
     }
@@ -15262,7 +15302,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "uFL-TCpGRqo",
+          "url": "https://www.youtube.com/watch?v=uFL-TCpGRqo",
+          "title": "Lying Leg Raises with Oblique Twist",
+          "channel": "Coach Oscar Cross",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800143,
       "updatedBy": "admin"
     }
@@ -15395,7 +15443,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "R-bze0MTUSE",
+          "url": "https://www.youtube.com/watch?v=R-bze0MTUSE",
+          "title": "Push Up with Lateral Hand walk",
+          "channel": "Bullett Performance Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800162,
       "updatedBy": "admin"
     }
@@ -15458,7 +15514,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "GIureJZfHUQ",
+          "url": "https://www.youtube.com/watch?v=GIureJZfHUQ",
+          "title": "Arm Pull Shoulder Stretch",
+          "channel": "FitnessBlender",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800164,
       "updatedBy": "admin"
     }
@@ -17362,7 +17426,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "FAukDr_UMtM",
+          "url": "https://www.youtube.com/watch?v=FAukDr_UMtM",
+          "title": "45 Degrees Diagonal Lunge",
+          "channel": "Ivar van der Wagt",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
@@ -18918,7 +18990,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ghacPZ9fuFU",
+          "url": "https://www.youtube.com/watch?v=ghacPZ9fuFU",
+          "title": "How To Do The Devils Press",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
@@ -20818,7 +20898,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "VL0AOiZt_lg",
+          "url": "https://www.youtube.com/watch?v=VL0AOiZt_lg",
+          "title": "Are you walking correctly!? Watch this…",
+          "channel": "The Barefoot Sprinter",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1798156800000,
       "updatedBy": "admin"
     }
@@ -21098,7 +21186,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "mQevLYYRN8A",
+          "url": "https://www.youtube.com/watch?v=mQevLYYRN8A",
+          "title": "Table Top Crunch",
+          "channel": "Afterburn Athletic Club",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800143,
       "updatedBy": "admin"
     }
@@ -22563,7 +22659,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Z-HggtIkW5Y",
+          "url": "https://www.youtube.com/watch?v=Z-HggtIkW5Y",
+          "title": "Fingertip Push Up | How to do it | FAR Training",
+          "channel": "FAR Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800163,
       "updatedBy": "admin"
     }
@@ -23317,7 +23421,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "dbQ7HLrqdpY",
+          "url": "https://www.youtube.com/watch?v=dbQ7HLrqdpY",
+          "title": "How To Do A FROG CRUNCH | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
@@ -28212,7 +28324,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "HE0ijmUc6Og",
+          "url": "https://www.youtube.com/watch?v=HE0ijmUc6Og",
+          "title": "How to Do：HINDU PUSH-UPS",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800163,
       "updatedBy": "admin"
     }
@@ -28276,7 +28396,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "DXvIzLtN-qY",
+          "url": "https://www.youtube.com/watch?v=DXvIzLtN-qY",
+          "title": "Hindu Squats",
+          "channel": "Hockey Training Exercise Demonstrations",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800158,
       "updatedBy": "admin"
     }
@@ -28836,7 +28964,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "zdHelE7DHwI",
+          "url": "https://www.youtube.com/watch?v=zdHelE7DHwI",
+          "title": "Hollow body crunch",
+          "channel": "The Fitness Life - Strength & Lifestyle Coaching",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
@@ -35134,7 +35270,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "xFU5zTZgiyE",
+          "url": "https://www.youtube.com/watch?v=xFU5zTZgiyE",
+          "title": "Kettlebell Sumo Deadlift - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800175,
       "updatedBy": "admin"
     }
@@ -36521,7 +36665,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "BsZnGeTL1Sc",
+          "url": "https://www.youtube.com/watch?v=BsZnGeTL1Sc",
+          "title": "Kneeling Jump to Squat Position",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797984000015,
       "updatedBy": "admin"
     }
@@ -39062,7 +39214,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "TY_zsi0kOyI",
+          "url": "https://www.youtube.com/watch?v=TY_zsi0kOyI",
+          "title": "How To Do A Single Arm Landmine Press",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800178,
       "updatedBy": "admin"
     }
@@ -40480,7 +40640,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "4ZDm5EbiFI8",
+          "url": "https://www.youtube.com/watch?v=4ZDm5EbiFI8",
+          "title": "How To Do A Leg Extension",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800181,
       "updatedBy": "admin"
     }
@@ -41326,7 +41494,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "2qxwm7_8P4w",
+          "url": "https://www.youtube.com/watch?v=2qxwm7_8P4w",
+          "title": "Rev lunge arm circles warm up",
+          "channel": "Anne Craig",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
@@ -41601,7 +41777,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "9GF9pBNiGeg",
+          "url": "https://www.youtube.com/watch?v=9GF9pBNiGeg",
+          "title": "Reverse Lunge Knee to Elbow",
+          "channel": "Coach Pete Swaile",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800159,
       "updatedBy": "admin"
     }
@@ -42660,7 +42844,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "CIykDiF4sfg",
+          "url": "https://www.youtube.com/watch?v=CIykDiF4sfg",
+          "title": "How To Do A Seated Chest Press",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800179,
       "updatedBy": "admin"
     }
@@ -42724,7 +42916,17 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "TeFo51Q_Nsc",
+          "url": "https://www.youtube.com/watch?v=TeFo51Q_Nsc",
+          "title": "How To Use The Seated Row Machine",
+          "channel": "PureGym",
+          "startSec": 6,
+          "endSec": 51,
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800179,
       "updatedBy": "admin"
     }
@@ -42788,7 +42990,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "GcY6TZxfS0k",
+          "url": "https://www.youtube.com/watch?v=GcY6TZxfS0k",
+          "title": "How To Use The Shoulder Press Machine",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800181,
       "updatedBy": "admin"
     }
@@ -43501,7 +43711,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "sMVyjUCp-XI",
+          "url": "https://www.youtube.com/watch?v=sMVyjUCp-XI",
+          "title": "How To Do A SQUAT WITH NARROW STANCE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800160,
       "updatedBy": "admin"
     }
@@ -45063,7 +45281,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "eGjt4lk6g34",
+          "url": "https://www.youtube.com/watch?v=eGjt4lk6g34",
+          "title": "How To Use The Chest Fly Machine",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800180,
       "updatedBy": "admin"
     }
@@ -45262,7 +45488,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "-y_SaSFxL3E",
+          "url": "https://www.youtube.com/watch?v=-y_SaSFxL3E",
+          "title": "How To Do A PENDULUM LUNGE | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800160,
       "updatedBy": "admin"
     }
@@ -46604,7 +46838,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "jFTV3DQf3HE",
+          "url": "https://www.youtube.com/watch?v=jFTV3DQf3HE",
+          "title": "How To Do Plate Pinches",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800177,
       "updatedBy": "admin"
     }
@@ -48170,7 +48412,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "fktoroDBjyM",
+          "url": "https://www.youtube.com/watch?v=fktoroDBjyM",
+          "title": "Crunch Pulses",
+          "channel": "Fit 'n' Cookies",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800145,
       "updatedBy": "admin"
     }
@@ -48233,7 +48483,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "YCX2HGd0nLQ",
+          "url": "https://www.youtube.com/watch?v=YCX2HGd0nLQ",
+          "title": "How to do Lunge Pulse | Joanna Soh",
+          "channel": "Joanna Soh",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800160,
       "updatedBy": "admin"
     }
@@ -50754,7 +51012,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "f8PzF8bhYoo",
+          "url": "https://www.youtube.com/watch?v=f8PzF8bhYoo",
+          "title": "How to do Jog On The Spot | Joanna Soh",
+          "channel": "Joanna Soh",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
@@ -51601,7 +51867,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "_LxQH4o7COk",
+          "url": "https://www.youtube.com/watch?v=_LxQH4o7COk",
+          "title": "Machine Seated Calf Raise",
+          "channel": "MyTraining App",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800179,
       "updatedBy": "admin"
     }
@@ -53130,7 +53404,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "StCOnB6qHaY",
+          "url": "https://www.youtube.com/watch?v=StCOnB6qHaY",
+          "title": "How to do Shoulder Tap Push-Up | Joanna Soh",
+          "channel": "Joanna Soh",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800163,
       "updatedBy": "admin"
     }
@@ -54486,7 +54768,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ZRSGpBUVcNw",
+          "url": "https://www.youtube.com/watch?v=ZRSGpBUVcNw",
+          "title": "How To Do Single Arm Dumbbell Rows",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800171,
       "updatedBy": "admin"
     }
@@ -56839,7 +57129,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "P5pA-bq5AjU",
+          "url": "https://www.youtube.com/watch?v=P5pA-bq5AjU",
+          "title": "Eccentric Sit-up",
+          "channel": "Dr. Christy Lee",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800146,
       "updatedBy": "admin"
     }
@@ -56971,7 +57269,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "IeZS646X44M",
+          "url": "https://www.youtube.com/watch?v=IeZS646X44M",
+          "title": "How to Run Strides (short accelerations)",
+          "channel": "StrengthRunning",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1798156800005,
       "updatedBy": "admin"
     }
@@ -57868,7 +58174,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "GefItFTVv-Y",
+          "url": "https://www.youtube.com/watch?v=GefItFTVv-Y",
+          "title": "How To Do A SPRINTER SIT UP | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800146,
       "updatedBy": "admin"
     }
@@ -59067,7 +59381,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "e7XwyjyOjCY",
+          "url": "https://www.youtube.com/watch?v=e7XwyjyOjCY",
+          "title": "How to do Squat With Front Kick | Joanna Soh",
+          "channel": "Joanna Soh",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800161,
       "updatedBy": "admin"
     }
@@ -59202,7 +59524,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "O4d3kd1ZLyc",
+          "url": "https://www.youtube.com/watch?v=O4d3kd1ZLyc",
+          "title": "How To Do Swiss Ball Crunches",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
@@ -59266,7 +59596,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "jQ9BcglfyVo",
+          "url": "https://www.youtube.com/watch?v=jQ9BcglfyVo",
+          "title": "Hamstring Walkout",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
@@ -62632,7 +62970,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "9W8lgigUPgw",
+          "url": "https://www.youtube.com/watch?v=9W8lgigUPgw",
+          "title": "Straight Leg Sit-ups (Exercise Library)",
+          "channel": "Horton Barbell",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800147,
       "updatedBy": "admin"
     }
@@ -63818,7 +64164,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "hYo72r8Ivso",
+          "url": "https://www.youtube.com/watch?v=hYo72r8Ivso",
+          "title": "How To Do T Bar Rows (Landmine Rows)",
+          "channel": "PureGym",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800177,
       "updatedBy": "admin"
     }
@@ -64716,7 +65070,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "DoyRU5001d4",
+          "url": "https://www.youtube.com/watch?v=DoyRU5001d4",
+          "title": "How To Do TREADMILL SPRINTS | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800180,
       "updatedBy": "admin"
     }
@@ -66378,7 +66740,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "rihH-UI1zDM",
+          "url": "https://www.youtube.com/watch?v=rihH-UI1zDM",
+          "title": "How To Do A TRX TRICEP EXTENSION | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800184,
       "updatedBy": "admin"
     }
@@ -68754,7 +69124,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "P9_CmbujflM",
+          "url": "https://www.youtube.com/watch?v=P9_CmbujflM",
+          "title": "Frog Pump with Dumbbell - OPEX Exercise Library",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -68957,7 +69335,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "2m58VKBEQuo",
+          "url": "https://www.youtube.com/watch?v=2m58VKBEQuo",
+          "title": "Weighted Pull-Up",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
@@ -69016,7 +69402,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "KcTEGifMTDY",
+          "url": "https://www.youtube.com/watch?v=KcTEGifMTDY",
+          "title": "Dumbbell Single Leg Standing Calf Raise",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800095,
       "updatedBy": "admin"
     }
