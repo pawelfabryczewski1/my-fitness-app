@@ -208,7 +208,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "tnR_6qtYSho",
+          "url": "https://www.youtube.com/watch?v=tnR_6qtYSho",
+          "title": "How To Do 'Quick Feet' Exercise",
+          "channel": "Higher Purpose Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
@@ -1625,7 +1633,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "5c4WiSgEHnY",
+          "url": "https://www.youtube.com/watch?v=5c4WiSgEHnY",
+          "title": "Single-leg Alternating Hop",
+          "channel": "SURGE Strength",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
@@ -2745,7 +2761,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "57wMmWQxKD8",
+          "url": "https://www.youtube.com/watch?v=57wMmWQxKD8",
+          "title": "Backwards Pogo Jumps",
+          "channel": "Champion Physical Therapy and Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
@@ -11150,7 +11174,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "8sUbiUKVpWM",
+          "url": "https://www.youtube.com/watch?v=8sUbiUKVpWM",
+          "title": "Box Jump Over",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800191,
       "updatedBy": "admin"
     }
@@ -23394,7 +23426,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "MR_Sn1z3Oc0",
+          "url": "https://www.youtube.com/watch?v=MR_Sn1z3Oc0",
+          "title": "Forward Pogo Jumps",
+          "channel": "Champion Physical Therapy and Performance",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
@@ -23454,7 +23494,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "1tg5VLWa8xQ",
+          "url": "https://www.youtube.com/watch?v=1tg5VLWa8xQ",
+          "title": "Four ways to improve your running form with Coach Andre! #runningform #runna",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1798156800006,
       "updatedBy": "admin"
     }
@@ -25095,7 +25143,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "m6Zlew7V1OA",
+          "url": "https://www.youtube.com/watch?v=m6Zlew7V1OA",
+          "title": "Swiss Ball Bridge Isometric with Patrick MoJo PT",
+          "channel": "Patrick MoJo PT",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
@@ -25231,7 +25287,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "krC8FZipUaM",
+          "url": "https://www.youtube.com/watch?v=krC8FZipUaM",
+          "title": "Stability Ball Bodyweight Hip Thrust",
+          "channel": "Davius Billingslea",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
@@ -25293,7 +25357,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Kd2RYr3fMTQ",
+          "url": "https://www.youtube.com/watch?v=Kd2RYr3fMTQ",
+          "title": "Child's Pose with Ball",
+          "channel": "E3 Rehab Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
@@ -25357,7 +25429,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Q8MnsYG5sbk",
+          "url": "https://www.youtube.com/watch?v=Q8MnsYG5sbk",
+          "title": "Stability Ball Knee Tuck",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
@@ -25638,7 +25718,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "SjXFDN8bDS8",
+          "url": "https://www.youtube.com/watch?v=SjXFDN8bDS8",
+          "title": "Swiss Ball Overhead Squats",
+          "channel": "Coach John",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800186,
       "updatedBy": "admin"
     }
@@ -25916,7 +26004,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "zpW66HH4Tic",
+          "url": "https://www.youtube.com/watch?v=zpW66HH4Tic",
+          "title": "Swiss Ball Russian Twists: Pure Sports Medicine",
+          "channel": "Pure Sports Medicine",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
@@ -38234,7 +38330,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "JRnk2wtzJyQ",
+          "url": "https://www.youtube.com/watch?v=JRnk2wtzJyQ",
+          "title": "2 In 2 Out Ladder",
+          "channel": "SKLZ",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800187,
       "updatedBy": "admin"
     }
@@ -49281,7 +49385,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "_yJ0IxWdBeE",
+          "url": "https://www.youtube.com/watch?v=_yJ0IxWdBeE",
+          "title": "Back Pedal",
+          "channel": "ken whittier",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
@@ -49557,7 +49669,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "hrTT1_XakbE",
+          "url": "https://www.youtube.com/watch?v=hrTT1_XakbE",
+          "title": "How To Do The ROTATING FAST FEET EXERCISE DRILL | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800151,
       "updatedBy": "admin"
     }
@@ -58170,7 +58290,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "e4vtb5yXiYo",
+          "url": "https://www.youtube.com/watch?v=e4vtb5yXiYo",
+          "title": "Staggered Stance Pogo Hops",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800153,
       "updatedBy": "admin"
     }
@@ -58447,7 +58575,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "em63lCvm9CM",
+          "url": "https://www.youtube.com/watch?v=em63lCvm9CM",
+          "title": "How to do One-Ins (Ladder Drill)",
+          "channel": "National Academy of Sports Medicine (NASM)",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800189,
       "updatedBy": "admin"
     }
@@ -62815,7 +62951,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "bMHL5xqKn3E",
+          "url": "https://www.youtube.com/watch?v=bMHL5xqKn3E",
+          "title": "How to do a Depth Jump",
+          "channel": "National Academy of Sports Medicine (NASM)",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800192,
       "updatedBy": "admin"
     }
