@@ -982,7 +982,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "OrvJeFkmDs0",
+          "url": "https://www.youtube.com/watch?v=OrvJeFkmDs0",
+          "title": "How To: Half Split Slides (Active Hamstring Flexibility)",
+          "channel": "Dani Winks Flexibility",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800156,
       "updatedBy": "admin"
     }
@@ -1330,7 +1338,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "h1xQabdHdes",
+          "url": "https://www.youtube.com/watch?v=h1xQabdHdes",
+          "title": "Foam Roller: Adductors",
+          "channel": "Runner's World",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800193,
       "updatedBy": "admin"
     }
@@ -3437,7 +3453,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "SQeExNQpj-I",
+          "url": "https://www.youtube.com/watch?v=SQeExNQpj-I",
+          "title": "Miniband Bear Hold",
+          "channel": "Alex Bunt",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
@@ -3640,7 +3664,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "8tKtXO1zkRE",
+          "url": "https://www.youtube.com/watch?v=8tKtXO1zkRE",
+          "title": "MINI BAND BURPEES with Katie Austin",
+          "channel": "DynaPro Direct",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
@@ -3704,7 +3736,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "_nUI6cnlQb0",
+          "url": "https://www.youtube.com/watch?v=_nUI6cnlQb0",
+          "title": "Banded Calf Raise",
+          "channel": "Identity Evolution Co.",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800166,
       "updatedBy": "admin"
     }
@@ -4834,7 +4874,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Ti4WAOEC5do",
+          "url": "https://www.youtube.com/watch?v=Ti4WAOEC5do",
+          "title": "Banded High Pull",
+          "channel": "Fit Body Elite Training",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800170,
       "updatedBy": "admin"
     }
@@ -5399,7 +5447,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "4hIadR0MzqE",
+          "url": "https://www.youtube.com/watch?v=4hIadR0MzqE",
+          "title": "Half Kneeling Band Row",
+          "channel": "Pursuit Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800166,
       "updatedBy": "admin"
     }
@@ -5962,7 +6018,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "-QtxS08Jn4Y",
+          "url": "https://www.youtube.com/watch?v=-QtxS08Jn4Y",
+          "title": "Lunge with resistance band twist",
+          "channel": "SRF Trainer",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
@@ -6024,7 +6088,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Qf_h9iUsdqE",
+          "url": "https://www.youtube.com/watch?v=Qf_h9iUsdqE",
+          "title": "Mini Band Mountain Climber",
+          "channel": "Knight Performance Factory",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
@@ -6232,7 +6304,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ycMq2yGJuig",
+          "url": "https://www.youtube.com/watch?v=ycMq2yGJuig",
+          "title": "Banded V-Up",
+          "channel": "Frequency Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
@@ -6367,7 +6447,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Hzhyjhq9tQo",
+          "url": "https://www.youtube.com/watch?v=Hzhyjhq9tQo",
+          "title": "How To Do Resistance Band Push Ups | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
@@ -6860,7 +6948,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "FC7sZfep3Bs",
+          "url": "https://www.youtube.com/watch?v=FC7sZfep3Bs",
+          "title": "Side Plank with Row",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
@@ -7280,7 +7376,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "cdIq_H4eJ0Q",
+          "url": "https://www.youtube.com/watch?v=cdIq_H4eJ0Q",
+          "title": "How To: Resistance Band Split Squat",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
@@ -7344,7 +7448,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "XjW00-M98Bs",
+          "url": "https://www.youtube.com/watch?v=XjW00-M98Bs",
+          "title": "Squat with Mini Band Around Knees",
+          "channel": "Theory of Motion Exercise Library",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800169,
       "updatedBy": "admin"
     }
@@ -7695,7 +7807,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "6_LTYmLRimU",
+          "url": "https://www.youtube.com/watch?v=6_LTYmLRimU",
+          "title": "Standing Band Crunch",
+          "channel": "Testosterone Nation",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800168,
       "updatedBy": "admin"
     }
@@ -7903,7 +8023,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "KZ1l9zGl1-Q",
+          "url": "https://www.youtube.com/watch?v=KZ1l9zGl1-Q",
+          "title": "Banded Step Up",
+          "channel": "Performance Course",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800170,
       "updatedBy": "admin"
     }
@@ -12961,7 +13089,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "nZZe9ai7Vvw",
+          "url": "https://www.youtube.com/watch?v=nZZe9ai7Vvw",
+          "title": "Foam Roller: Calves",
+          "channel": "Runner's World",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800193,
       "updatedBy": "admin"
     }
@@ -13590,7 +13726,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "sVMWoS0OhsI",
+          "url": "https://www.youtube.com/watch?v=sVMWoS0OhsI",
+          "title": "Banded Chest Fly",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800167,
       "updatedBy": "admin"
     }
@@ -19422,7 +19566,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "9gglI77Kzq8",
+          "url": "https://www.youtube.com/watch?v=9gglI77Kzq8",
+          "title": "Dumbbell Lunge",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
@@ -19988,7 +20140,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "FShbaqrGGu4",
+          "url": "https://www.youtube.com/watch?v=FShbaqrGGu4",
+          "title": "How to Do：DUMBBELL RUSSIAN TWIST",
+          "channel": "Leap Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800171,
       "updatedBy": "admin"
     }
@@ -20553,7 +20713,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Rf-2l8Z40dg",
+          "url": "https://www.youtube.com/watch?v=Rf-2l8Z40dg",
+          "title": "How To Do A DUMBBELL WOODCHOPPER | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800171,
       "updatedBy": "admin"
     }
@@ -24856,7 +25024,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "OjYf6PLJaOo",
+          "url": "https://www.youtube.com/watch?v=OjYf6PLJaOo",
+          "title": "Swissball Back Extension Tutorial - Proper Form and Technique",
+          "channel": "Runna",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800185,
       "updatedBy": "admin"
     }
@@ -26848,7 +27024,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "6NxiLQ5FpeI",
+          "url": "https://www.youtube.com/watch?v=6NxiLQ5FpeI",
+          "title": "Foam Roller: Hamstrings",
+          "channel": "Runner's World",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800194,
       "updatedBy": "admin"
     }
@@ -30812,7 +30996,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ZyXPCCYoTFk",
+          "url": "https://www.youtube.com/watch?v=ZyXPCCYoTFk",
+          "title": "Dumbbell Hang Power Clean and Push Press",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
@@ -30875,7 +31067,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "8AvqI6jxbas",
+          "url": "https://www.youtube.com/watch?v=8AvqI6jxbas",
+          "title": "How To Do An ALTERNATING CRAB TOE TOUCH | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800148,
       "updatedBy": "admin"
     }
@@ -31011,7 +31211,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Qbc_UrPKbGQ",
+          "url": "https://www.youtube.com/watch?v=Qbc_UrPKbGQ",
+          "title": "Dual DB Sumo Deadlift High Pull",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
@@ -31572,7 +31780,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ZxFVFxMn6GY",
+          "url": "https://www.youtube.com/watch?v=ZxFVFxMn6GY",
+          "title": "Lateral Burpee Over Dumbbell",
+          "channel": "OPEX Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
@@ -31778,7 +31994,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "Hw_DKJjwU3Y",
+          "url": "https://www.youtube.com/watch?v=Hw_DKJjwU3Y",
+          "title": "Jumping Lunge with Kickback",
+          "channel": "Katie Mcinnes",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
@@ -31980,7 +32204,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "_5kDxC0flg0",
+          "url": "https://www.youtube.com/watch?v=_5kDxC0flg0",
+          "title": "How to do a Lunge Jump | Proper Form & Technique | NASM",
+          "channel": "National Academy of Sports Medicine (NASM)",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
@@ -32186,7 +32418,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "kbJ5ukQ1J0s",
+          "url": "https://www.youtube.com/watch?v=kbJ5ukQ1J0s",
+          "title": "Lunge Jumps With Rotation",
+          "channel": "Wodstar",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800149,
       "updatedBy": "admin"
     }
@@ -32391,7 +32631,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "qSTkYkupwvc",
+          "url": "https://www.youtube.com/watch?v=qSTkYkupwvc",
+          "title": "How To: Plank Jack Shoulder Taps",
+          "channel": "upbeatevolution",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
@@ -32667,7 +32915,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "9haqWshyfXI",
+          "url": "https://www.youtube.com/watch?v=9haqWshyfXI",
+          "title": "Side Plank Scissor Jumps",
+          "channel": "Pilates & Fitness TV",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800144,
       "updatedBy": "admin"
     }
@@ -33162,7 +33418,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ckvBetw3xMQ",
+          "url": "https://www.youtube.com/watch?v=ckvBetw3xMQ",
+          "title": "Jump Squat to Push up",
+          "channel": "Nell Nation Fitness",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
@@ -33367,7 +33631,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "3bSbksBXIwI",
+          "url": "https://www.youtube.com/watch?v=3bSbksBXIwI",
+          "title": "How To Do A Squat Jump And Reach | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800150,
       "updatedBy": "admin"
     }
@@ -34003,7 +34275,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "sFxzh3DGgY4",
+          "url": "https://www.youtube.com/watch?v=sFxzh3DGgY4",
+          "title": "Kettlebell Figure 8",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800174,
       "updatedBy": "admin"
     }
@@ -34352,7 +34632,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ckPSlEUeOkM",
+          "url": "https://www.youtube.com/watch?v=ckPSlEUeOkM",
+          "title": "Standing Kettlebell Halo 2018",
+          "channel": "The Active Life",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800176,
       "updatedBy": "admin"
     }
@@ -35414,7 +35702,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "B7oBfoYRINE",
+          "url": "https://www.youtube.com/watch?v=B7oBfoYRINE",
+          "title": "Kettlebell Kings Presents: Kettlebell Triceps Extension",
+          "channel": "Kettlebell Kings",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800176,
       "updatedBy": "admin"
     }
@@ -39357,7 +39653,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "ht2_L4wGH4w",
+          "url": "https://www.youtube.com/watch?v=ht2_L4wGH4w",
+          "title": "Lat Foam Roll",
+          "channel": "Climb Strong",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800193,
       "updatedBy": "admin"
     }
@@ -48839,7 +49143,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "cv57kA6rktc",
+          "url": "https://www.youtube.com/watch?v=cv57kA6rktc",
+          "title": "Foam Roller: Quads",
+          "channel": "Runner's World",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800194,
       "updatedBy": "admin"
     }
@@ -50809,7 +51121,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "36ltl9Fqyj0",
+          "url": "https://www.youtube.com/watch?v=36ltl9Fqyj0",
+          "title": "Dual Dumbbell Bent Over Row Isometric",
+          "channel": "Functional Bodybuilding",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800171,
       "updatedBy": "admin"
     }
@@ -53341,7 +53661,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "40IyanjbyKw",
+          "url": "https://www.youtube.com/watch?v=40IyanjbyKw",
+          "title": "Dumbbell lateral raise iso-hold",
+          "channel": "FITT AF",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800173,
       "updatedBy": "admin"
     }
@@ -65495,7 +65823,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "rTwzW6EX-BY",
+          "url": "https://www.youtube.com/watch?v=rTwzW6EX-BY",
+          "title": "TRX Monday Move | TRX Modified Burpee",
+          "channel": "TRXtraining",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
@@ -65559,7 +65895,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "A0ptzi0tfM4",
+          "url": "https://www.youtube.com/watch?v=A0ptzi0tfM4",
+          "title": "TRX Chest Fly",
+          "channel": "Fantastical Mr Fox",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800182,
       "updatedBy": "admin"
     }
@@ -65913,7 +66257,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "1bmjTIyi7sI",
+          "url": "https://www.youtube.com/watch?v=1bmjTIyi7sI",
+          "title": "TRX Suspended Lunge",
+          "channel": "ExperienceLifeMag",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800184,
       "updatedBy": "admin"
     }
@@ -65976,7 +66328,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "InIKovtYzCQ",
+          "url": "https://www.youtube.com/watch?v=InIKovtYzCQ",
+          "title": "TRX Mountain Climbers",
+          "channel": "Jenny LaBaw",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
@@ -66470,7 +66830,16 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "MNMYhYijT-c",
+          "url": "https://www.youtube.com/watch?v=MNMYhYijT-c",
+          "title": "How To Do A TRX FOREARM SIDE PLANK | Exercise Demonstration Video and Guide",
+          "channel": "Live Lean TV Daily Exercises",
+          "startSec": 15,
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800183,
       "updatedBy": "admin"
     }
@@ -66606,7 +66975,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "LLjB9FLTQEA",
+          "url": "https://www.youtube.com/watch?v=LLjB9FLTQEA",
+          "title": "TRX Squat Jump",
+          "channel": "Ambitious Athletics",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800184,
       "updatedBy": "admin"
     }
@@ -66811,7 +67188,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "YUIH_TntR0c",
+          "url": "https://www.youtube.com/watch?v=YUIH_TntR0c",
+          "title": "TRX \"Y\" Deltoid Fly",
+          "channel": "ExperienceLifeMag",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800184,
       "updatedBy": "admin"
     }
