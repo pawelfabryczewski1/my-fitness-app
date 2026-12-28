@@ -53385,7 +53385,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "qr9eTs7_eyk",
+          "url": "https://www.youtube.com/watch?v=qr9eTs7_eyk",
+          "title": "Shadow Boxing Demo",
+          "channel": "Results Health Club",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800152,
       "updatedBy": "admin"
     }
