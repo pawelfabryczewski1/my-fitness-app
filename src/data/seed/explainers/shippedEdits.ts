@@ -35942,7 +35942,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "8fpM_oLM_RE",
+          "url": "https://www.youtube.com/watch?v=8fpM_oLM_RE",
+          "title": "Quadruped Bent Knee Hip Extension",
+          "channel": "Northeastern",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800154,
       "updatedBy": "admin"
     }
@@ -70802,7 +70810,15 @@ export const SHIPPED_EDITS: ExplainerEdit[] = [
           "arrows": true
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "youtubeId": "w_pDY87lYlo",
+          "url": "https://www.youtube.com/watch?v=w_pDY87lYlo",
+          "title": "Wrist Extension Isometric Dumbbell",
+          "channel": "Crucial Rehab Physiotherapy",
+          "isRecommended": true
+        }
+      ],
       "updatedAt": 1797292800172,
       "updatedBy": "admin"
     }
