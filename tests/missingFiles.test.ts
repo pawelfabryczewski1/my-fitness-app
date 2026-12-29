@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { rescueScript } from '../src/app/launch/rescue';
+import { isMissingFile, rescueScript } from '../src/app/launch/rescue';
 
 describe('missing files on levelapp.uk (D167)', async () => {
   // Plain JavaScript for Cloudflare, not part of the app.
@@ -16,5 +16,11 @@ describe('missing files on levelapp.uk (D167)', async () => {
   it('puts a rescue in the page that can be read as a script', () => {
     expect(() => new Function(rescueScript())).not.toThrow();
     expect(rescueScript()).not.toContain('</script');
+  });
+
+  it('knows a missing file from a mistake in the page, in every browser (D168)', () => {
+    for (const m of ['Failed to fetch dynamically imported module: https://levelapp.uk/assets/a.js', 'Importing a module script failed.',
+      "'text/html' is not a valid JavaScript MIME type.", 'error loading dynamically imported module: https://levelapp.uk/assets/a.js']) expect(isMissingFile(new TypeError(m))).toBe(true);
+    expect(isMissingFile(new TypeError("undefined is not an object (evaluating 'a.map')"))).toBe(false);
   });
 });

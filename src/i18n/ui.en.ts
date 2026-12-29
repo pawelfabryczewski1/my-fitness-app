@@ -13,6 +13,7 @@ export const uiEn = {
   loading: 'Loading…',
   broken: 'Something went wrong on this page',
   brokenText: 'Your workouts, history and settings are safe on this phone. Reload to try again, or open another page.',
+  brokenDetail: (page: string, what: string) => `Details: ${page} · ${what}`,
   reload: 'Reload',
   notFound: 'This page no longer has anything to show',
   notFoundText: 'It was deleted, or the link is old.',
