@@ -10,6 +10,8 @@ export const syncEn = {
     error: 'Saving did not work just now. Your changes are safe here, and the app tries again every minute.',
     full: 'Your account is full. New photos stay in this browser. Deleting photos you no longer need makes room.',
   },
+  here: (x: { done: number; planned: number; journeys: number; challenges: number }) =>
+    `In this browser now: ${n(x.done, 'finished workout', 'finished workouts')}, ${n(x.planned, 'planned workout', 'planned workouts')}, ${n(x.journeys, 'active journey', 'active journeys')} and ${n(x.challenges, 'challenge', 'challenges')}.`,
   waiting: (x: number) => `${n(x, 'change', 'changes')} still to save.`,
   kept: (x: number) => `${n(x, 'item stays', 'items stay')} in this browser only, because it is too large (over 4 MB) or your account is full.`,
   deviceOnly: 'Kept per browser: the phone calendar link, push reminders, which voice speaks, and a workout in progress.',
