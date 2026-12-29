@@ -1,0 +1,40 @@
+# Temporary: tests the two Cloudflare secrets without publishing or changing anything. Removed after one run.
+name: Check the Cloudflare keys
+on:
+  push:
+    branches: [claude/project-thread-tt4o6a]
+    paths: ['.github/workflows/check-cloudflare-keys.yml']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - run: |
+          note() { echo "::notice title=$1::$2"; }
+          [ -n "$T" ] && note token "present" || note token "MISSING"
+          [ -n "$A" ] && note account "present" || note account "MISSING"
+          [ -n "$T" ] && [ -n "$A" ] || exit 0
+          [[ "$T" =~ [[:space:]] ]] && note token "contains a space or line break"
+          [[ "$A" =~ ^[0-9a-f]{32}$ ]] && note account "has the right form" || note account "WRONG FORM"
+          api=https://api.cloudflare.com/client/v4
+          ask() { # title, path, more curl arguments
+            local title=$1 path=$2; shift 2
+            local code; code=$(curl -sS -o /tmp/r.json -w '%{http_code}' -H "Authorization: Bearer $T" "$@" "$api$path")
+            note "$title" "HTTP $code success=$(jq -r '.success' /tmp/r.json) errors=$(jq -c '[.errors[]? | {code, message}]' /tmp/r.json)"
+          }
+          ask "token as account token" "/accounts/$A/tokens/verify"
+          ask "token as user token" "/user/tokens/verify"
+          ask "read Workers" "/accounts/$A/workers/scripts"
+          note "Workers there" "$(jq -c '[.result[]?.id]' /tmp/r.json)"
+          ask "read picture rules" "/accounts/$A/r2/buckets/levelapp-media/cors"
+          note "picture rules" "$(jq -c '.result.rules' /tmp/r.json)"
+          ask "read picture domains" "/accounts/$A/r2/buckets/levelapp-media/domains/custom"
+          note "picture domains" "$(jq -c '[.result.domains[]? | {domain, enabled, status}]' /tmp/r.json)"
+          zone=$(jq -r '.result.domains[]? | select(.domain == "media.levelapp.uk") | .zoneId' /tmp/r.json)
+          [ -n "$zone" ] && echo "::add-mask::$zone" && ask "read levelapp.uk routes" "/zones/$zone/workers/routes"
+          # Opens an upload that is never finished: shows that publishing is allowed, publishes nothing.
+          ask "may publish" "/accounts/$A/workers/scripts/levelapp/assets-upload-session" -X POST -H 'Content-Type: application/json' --data '{"manifest":{}}'
