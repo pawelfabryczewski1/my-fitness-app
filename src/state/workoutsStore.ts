@@ -40,7 +40,7 @@ function readPrefs(): Prefs {
 
 /**
  * The Workouts page. Search and filters last while the app is open, so opening a workout and coming back
- * doesn't lose them; view, sorting and your usual time are remembered on this phone.
+ * doesn't lose them; view, sorting and your usual time are remembered, and saved in your account.
  */
 export const useWorkoutsStore = create<WorkoutsState>()((set, get) => ({
   query: '',
@@ -64,3 +64,6 @@ export const useWorkoutsStore = create<WorkoutsState>()((set, get) => ({
   clearFilters: () => set({ filters: NO_FILTERS }),
   clear: () => set({ query: '', bestFirst: true, filters: NO_FILTERS }),
 }));
+
+// Another tab, or another browser through the account, changed how you like this page.
+if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === PREFS_KEY) useWorkoutsStore.setState(readPrefs()); });

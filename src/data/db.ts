@@ -4,6 +4,21 @@ import { fromLegacy } from '../domain/explainer/explainer';
 import type { ExerciseMediaLink } from '../domain/media/exerciseMedia';
 import type { Assessment, JourneyDefinition } from '../domain/journey/engine/types';
 import type { Activity, Quest, QuestDef } from '../domain/quests/types';
+import { dbName } from './sync/account';
+
+/** What this browser and the account last agreed on for one record (data/sync/engine.ts). */
+export interface SyncRow {
+  /** store|id */
+  key: string;
+  store: string;
+  id: string;
+  /** The record as text; null = deleted. */
+  base: string | null;
+  /** The server's number for it. */
+  rev: number;
+  /** 1 = in the account, but not here yet. */
+  waiting?: 1;
+}
 
 export class FitnessDB extends Dexie {
   exercises!: EntityTable<Exercise, 'id'>;
@@ -24,6 +39,7 @@ export class FitnessDB extends Dexie {
   questDefs!: EntityTable<QuestDef, 'id'>;
   quests!: EntityTable<Quest, 'id'>;
   activities!: EntityTable<Activity, 'id'>;
+  syncState!: EntityTable<SyncRow, 'key'>;
 
   constructor(name = 'my-fitness-app') {
     super(name);
@@ -76,7 +92,11 @@ export class FitnessDB extends Dexie {
       quests: 'id, defId, updatedAt',
       activities: 'id, date',
     });
+    // v8 (your data in your account): what was last agreed with the server. One new table, nothing else changes.
+    this.version(8).stores({
+      syncState: 'key, store, waiting',
+    });
   }
 }
 
-export const db = new FitnessDB();
+export const db = new FitnessDB(dbName());

@@ -4,6 +4,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { accessCall, appUrl, getClient, rpc } from '../../access/client';
 import { clearFlow, continueAsGuest, loadPublicConfig, refreshMe, signIn, signOut, useAccess, useAccessGate } from '../../access/session';
+import { useSync } from '../../data/sync/sync';
 import { isEmail, passwordProblems } from '../../access/permissions';
 import { LogoLockup } from '../../brand/Logo';
 import { t } from '../../i18n/en';
@@ -14,11 +15,14 @@ const ta = t.access;
 
 export function AuthGate({ children }: { children: ReactNode }) {
   const gate = useAccessGate();
-  if (gate === 'local' || gate === 'ready' || gate === 'guest') return <>{children}</>;
+  const first = useSync((s) => s.first);
+  const fetching = gate === 'ready' && first;
+  if (!fetching && (gate === 'local' || gate === 'ready' || gate === 'guest')) return <>{children}</>;
   return (
     <div className="pt-safe pb-safe h-full overflow-y-auto">
       <div className="mx-auto flex min-h-full w-full max-w-md flex-col justify-center px-5 py-8">
         <div className="mb-6 flex justify-center"><LogoLockup height={36} /></div>
+        {fetching && <p className="text-center text-muted" role="status">{t.sync.first}</p>}
         {gate === 'loading' && <p className="text-center text-muted" role="status">{ta.loading}</p>}
         {gate === 'signedOut' && <SignedOut />}
         {gate === 'setPassword' && <SetPassword />}

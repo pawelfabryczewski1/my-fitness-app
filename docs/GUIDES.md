@@ -24,7 +24,7 @@ Any guide can be started by hand at any time, in Settings or with the **?** ("Sh
 | Naming a control | `{...tour('workout.start')}` from `src/ui/tour.ts` |
 | Tests | `tests/guides.test.ts`, `scripts/check-guides.mjs`, `docs/TEST-guides.md` |
 
-Kept in local storage per account (`levelapp-guides:prefs|activity|updates:<account>`), in three parts that don't touch each other. Guests and the version without accounts have their own. It is not part of the backup and does not move between devices. The app collects no usage statistics, so guides don't either.
+Kept in local storage per account (`levelapp-guides:prefs|activity|updates:<account>`), in three parts that don't touch each other. Guests and the version without accounts have their own. It is not part of the backup, but with an account it is saved there with your other data (D164). The app collects no usage statistics, so guides don't either.
 
 ## Coverage
 

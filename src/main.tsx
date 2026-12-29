@@ -19,6 +19,7 @@ import { preloadExplainers } from './data/explainers';
 import { circuitsRepo } from './data/repositories';
 import { startAutoSync } from './data/calendarSync';
 import { startAccess } from './access/session';
+import { startAccountSync } from './data/sync/sync';
 
 applyCachedTheme();
 startUpdateChecks();
@@ -48,6 +49,8 @@ async function start() {
   startAutoSync();
   // Accounts and permissions (or the local single-user mode when this build has no accounts).
   void startAccess();
+  // Everything of yours in your account (only when signed in).
+  startAccountSync();
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>

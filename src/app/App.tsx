@@ -20,6 +20,7 @@ import { usePermissions, useAccess } from '../access/session';
 import { homePath, routeAllowed } from '../access/permissions';
 import { NotAllowed } from '../features/admin/ui';
 import { ToastHost } from '../ui/ToastHost';
+import { SettingsQuestion } from '../features/settings/SyncSection';
 import { TvNotices } from '../features/tv/TvNotices';
 import { MirroringHelper, PrivateScreen } from '../features/tv/Mirroring';
 import { useMirroring } from '../tv/mirroring';
@@ -181,6 +182,7 @@ function AppShell() {
       </div>
       <ExplainerHost />
       <ScheduleHost />
+      <SettingsQuestion />
       <ToastHost />
       <TvNotices />
       {guidesOn() && <SilentBoundary><GuidesHost /></SilentBoundary>}

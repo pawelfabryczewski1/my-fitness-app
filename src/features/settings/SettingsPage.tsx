@@ -20,6 +20,7 @@ import { Icon } from '../../ui/Icon';
 import { t } from '../../i18n/en';
 import { LibraryTransfer } from './LibraryTransfer';
 import { AccountSection } from './AccountSection';
+import { SyncSection } from './SyncSection';
 import { useAccess, useCan } from '../../access/session';
 import { CircuitTransfer } from './CircuitTransfer';
 import { BackupSection } from './BackupSection';
@@ -135,6 +136,7 @@ export function SettingsPage() {
         <h1 className="text-2xl font-bold">{t.settings.title}</h1>
       </header>
       <AccountSection />
+      <SyncSection />
 
       <h2 className="px-4 pt-2 pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{t.settings.lists}</h2>
       <Collapsible id="equipment" title={t.settings.equipment} summary={t.settings.itemsCount((equipment ?? []).filter((e) => e.available).length, (equipment ?? []).length)}>

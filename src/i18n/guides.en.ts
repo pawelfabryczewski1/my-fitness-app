@@ -199,6 +199,9 @@ const copy = {
   'settings.choose.finish': 'Choose a guide',
 
   // Release notes
+  'updates.account-sync.title': 'Your training in every browser',
+  'updates.account-sync.body': 'When you are signed in, your workouts, history, journeys, calendar, photos and settings are saved in your account. Sign in anywhere and they are there.',
+  'updates.account-sync.details': 'The app still works offline and saves when you are back online. Settings shows when everything was last saved. The phone calendar link and push reminders are turned on per browser.',
   'updates.guided-tours.title': 'Explore LevelApp at your own pace',
   'updates.guided-tours.body': 'Choose a short tour for Workouts, Challenges, Quests or any other part of the app. You can pause at any step and pick up where you left off.',
   'updates.guided-tours.details': 'Tours are off until you turn them on. In Settings, open Guides & What’s New, switch on Suggest guided tours and choose your areas. You can also start any guide there yourself.',
