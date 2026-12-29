@@ -1,5 +1,5 @@
 import { settingsRepo } from '../../data/repositories';
-import { normalizePriority, type MediaPreference, type PictureStyle } from '../../domain/media/exerciseMedia';
+import { DEFAULT_PICTURE_STYLE, normalizePriority, type MediaPreference, type PictureStyle } from '../../domain/media/exerciseMedia';
 import type { Settings } from '../../domain/types';
 import { t } from '../../i18n/en';
 
@@ -47,7 +47,7 @@ export function MediaPreferenceSettings({ settings }: { settings: Settings }) {
   return (
     <div className="border-b border-line py-3">
       <div className="text-[17px]">{t.media.styleTitle}</div>
-      <div className="mt-2"><StylePicker value={settings.pictureStyle ?? 'illustrated'} onChange={(pictureStyle) => void settingsRepo.update({ pictureStyle })} label={t.media.styleTitle} /></div>
+      <div className="mt-2"><StylePicker value={settings.pictureStyle ?? DEFAULT_PICTURE_STYLE} onChange={(pictureStyle) => void settingsRepo.update({ pictureStyle })} label={t.media.styleTitle} /></div>
       <p className="mt-2 mb-5 text-sm text-muted">{t.media.styleHelp}</p>
       <div className="text-[17px]">{t.media.prefTitle}</div>
       <div className="mt-2"><MediaPreferencePicker settings={settings} /></div>

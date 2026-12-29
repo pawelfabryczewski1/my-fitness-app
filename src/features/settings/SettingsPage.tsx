@@ -10,6 +10,7 @@ import { equipmentRepo, settingsRepo } from '../../data/repositories';
 import { canVibrate } from '../../cues/vibration';
 import { audioStatus, setCueAudioMode, unlockAudio, sounds } from '../../cues/audio';
 import { speak, unlockSpeech, voiceStatus } from '../../cues/speech';
+import { DEFAULT_PICTURE_STYLE } from '../../domain/media/exerciseMedia';
 import type { Equipment } from '../../domain/types';
 import { TransitionPicker } from '../player/CueToggles';
 import { isAppleDevice } from '../../tv/airplay';
@@ -260,7 +261,7 @@ export function SettingsPage() {
       )}
 
       {settings && (
-        <Collapsible id="animations" title={t.settings.animations} summary={`${t.media.style[settings.pictureStyle ?? 'illustrated']} · ${t.media.pref[settings.exerciseMedia ?? 'auto']} · ${t.settings.picture[settings.workoutPicture ?? 'animated']} · ${settings.animationSpeed}x`}>
+        <Collapsible id="animations" title={t.settings.animations} summary={`${t.media.style[settings.pictureStyle ?? DEFAULT_PICTURE_STYLE]} · ${t.media.pref[settings.exerciseMedia ?? 'auto']} · ${t.settings.picture[settings.workoutPicture ?? 'animated']} · ${settings.animationSpeed}x`}>
         <div className="px-4">
           <MediaPreferenceSettings settings={settings} />
           <div className="border-b border-line py-3">

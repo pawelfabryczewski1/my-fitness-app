@@ -4,7 +4,7 @@ import { db } from './db';
 import { BUILTIN_MEDIA_BASE } from './mediaBase';
 import { BUILTIN_EXERCISE_MEDIA } from './seed/exerciseMedia';
 import { REALISTIC_EXERCISE_MEDIA } from './seed/realisticMedia';
-import { mergeVisuals, shippedFingerprint, withRealistic, type ExerciseMediaLink, type ExerciseVisuals, type FileKind, type PictureStyle, type RealisticState, type VisualKind } from '../domain/media/exerciseMedia';
+import { DEFAULT_PICTURE_STYLE, mergeVisuals, shippedFingerprint, withRealistic, type ExerciseMediaLink, type ExerciseVisuals, type FileKind, type PictureStyle, type RealisticState, type VisualKind } from '../domain/media/exerciseMedia';
 import type { MediaAsset } from '../domain/types';
 
 export function visualsFor(exerciseId: string, link: ExerciseMediaLink | undefined, style: PictureStyle = 'illustrated'): ExerciseVisuals {
@@ -12,9 +12,10 @@ export function visualsFor(exerciseId: string, link: ExerciseMediaLink | undefin
   return style === 'realistic' ? withRealistic(illustrated, REALISTIC_EXERCISE_MEDIA[exerciseId], link, BUILTIN_MEDIA_BASE) : illustrated;
 }
 
-const chosenStyle = async () => (await db.settings.get('settings'))?.pictureStyle ?? 'illustrated';
+/** The style picked in the settings, or the default one. */
+export const chosenStyle = async () => (await db.settings.get('settings'))?.pictureStyle ?? DEFAULT_PICTURE_STYLE;
 
-let lastStyle: PictureStyle = 'illustrated';
+let lastStyle: PictureStyle = DEFAULT_PICTURE_STYLE;
 /** The picture style chosen in the settings. Starts from the last known one, so lists don't flicker while scrolling. */
 export const usePictureStyle = (): PictureStyle => useLiveQuery(async () => (lastStyle = await chosenStyle()), [], lastStyle);
 

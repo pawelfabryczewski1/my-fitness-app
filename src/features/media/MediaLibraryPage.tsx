@@ -7,7 +7,7 @@ import { exerciseMediaRepo, shippedFile, useAllVisuals, useExerciseVisuals } fro
 import { useExercises, useSettings } from '../../data/hooks';
 import { db } from '../../data/db';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { realisticOnly, slugify, type ExerciseVisuals, type FileKind, type PictureStyle, type VisualKind } from '../../domain/media/exerciseMedia';
+import { DEFAULT_PICTURE_STYLE, realisticOnly, slugify, type ExerciseVisuals, type FileKind, type PictureStyle, type VisualKind } from '../../domain/media/exerciseMedia';
 import type { Exercise } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { ConfirmDialog, Sheet } from '../../ui/Sheet';
@@ -46,7 +46,7 @@ export function MediaLibraryPage() {
   const exercises = useExercises();
   const [picked, setPicked] = useState<PictureStyle>();
   /** The set you are looking at and importing into. Starts with the one the app shows. */
-  const style = picked ?? settings?.pictureStyle ?? 'illustrated';
+  const style = picked ?? settings?.pictureStyle ?? DEFAULT_PICTURE_STYLE;
   const realistic = style === 'realistic';
   const all = useAllVisuals(style);
   const visuals = useMemo(() => (realistic && all ? new Map([...all].map(([id, v]) => [id, realisticOnly(v)])) : all), [all, realistic]);
