@@ -1,9 +1,11 @@
-// levelapp.uk on Cloudflare (D163): the finished build as static files, no server code.
+// levelapp.uk on Cloudflare (D163): the finished build as static files. The only code answers for missing files.
 // Published by .github/workflows/deploy.yml. Setup: docs/SETUP-levelapp-uk.md.
 {
   "name": "levelapp",
   "compatibility_date": "2026-12-01",
+  "main": "missing.js",
   "assets": {
+    "binding": "ASSETS",
     "directory": "../dist",
     // Addresses like /workouts belong to the app itself; /tv/ stays a page of its own.
     "not_found_handling": "single-page-application"
