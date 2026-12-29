@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { FitnessDB } from '../src/data/db';
@@ -281,8 +282,14 @@ describe('afterwards', () => {
 describe('records', () => {
   it('compares by content, not by the order of keys', () => {
     expect(canon({ b: 1, a: { d: undefined, c: [2] } })).toBe(canon({ a: { c: [2] }, b: 1 }));
-    expect(clean({ a: 'x\u0000y', b: ['\ud800z', '💪'] })).toEqual({ a: 'xy', b: ['z', '💪'] });
+    expect(clean({ a: 'x\u0000y', b: ['\ud800z', '💪', '💪\udcaa', '\ud83d💪'] })).toEqual({ a: 'xy', b: ['z', '💪', '💪', '💪'] });
     expect(merge({ a: 1, b: 1, updatedAt: 1 }, { a: 2, updatedAt: 2 }, { a: 3, b: 1, c: 1, updatedAt: 3 })).toEqual({ a: 3, c: 1, updatedAt: 3 });
+  });
+
+  it('has nothing in the source that stops older iPhones from reading the app (lookbehind needs iOS 16.4)', () => {
+    const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f));
+    expect(files.length).toBeGreaterThan(100);
+    expect(files.filter((f) => /\(\?<[!=]/.test(readFileSync(`src/${f}`, 'utf8')))).toEqual([]);
   });
 
   it('gives a second person on the same browser a database of their own', () => {

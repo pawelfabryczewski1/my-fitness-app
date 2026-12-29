@@ -21,7 +21,8 @@ export function canon(x: unknown): string {
 
 /** Characters PostgreSQL can't store in JSON. */
 export function clean<T>(x: T): T {
-  if (typeof x === 'string') return x.replace(/\u0000|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '') as T;
+  // Whole pairs stay, halves go. No lookbehind: iPhones before iOS 16.4 can't read the file at all with one in it.
+  if (typeof x === 'string') return x.replace(/\u0000|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g, (c) => (c.length === 2 ? c : '')) as T;
   if (Array.isArray(x)) return x.map(clean) as T;
   if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).map(([k, v]) => [clean(k), clean(v)])) as T;
   return x;
