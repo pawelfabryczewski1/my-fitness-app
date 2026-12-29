@@ -1,0 +1,49 @@
+# Temporary: tests the two Cloudflare secrets without publishing or changing anything. Removed after one run.
+name: Check the Cloudflare keys
+on:
+  push:
+    branches: [claude/project-thread-tt4o6a]
+    paths: ['.github/workflows/check-cloudflare-keys.yml']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - run: |
+          kind() {
+            local v=$1 k=""
+            [[ "$v" =~ ^[0-9a-f]{32}$ ]] && k="$k id-form(32)"
+            [[ "$v" =~ ^[0-9a-f]{37}$ ]] && k="$k global-key-form"
+            [[ "$v" =~ ^[A-Za-z0-9_-]{40}$ ]] && k="$k token-form(40)"
+            [[ "$v" =~ ^cf[a-z]*_ ]] && k="$k new-token-form"
+            [[ "$v" =~ ^[0-9a-f]{64}$ ]] && k="$k r2-secret-form"
+            [[ "$v" =~ [[:space:]] ]] && k="$k has-space-or-line-break"
+            [[ "$v" == *@* ]] && k="$k has-@"
+            [[ "$v" == *cloudflare.com* ]] && k="$k is-an-address"
+            local n=${#v} size; if ((n < 20)); then size=short; elif ((n <= 60)); then size=medium; else size=long; fi
+            echo "$size;${k:- no-known-form}"
+          }
+          echo "::notice title=form::token: $(kind "$T") / account: $(kind "$A")"
+      - run: |
+          api=https://api.cloudflare.com/client/v4; out=""
+          ask() {
+            local title=$1 path=$2; shift 2
+            local code; code=$(curl -sS -o /tmp/r.json -w '%{http_code}' -H "Authorization: Bearer $T" "$@" "$api$path")
+            out="$out | $title: HTTP $code success=$(jq -r '.success' /tmp/r.json) errors=$(jq -c '[.errors[]? | {code, message}]' /tmp/r.json)"
+          }
+          ask "account token" "/accounts/$A/tokens/verify"
+          ask "user token" "/user/tokens/verify"
+          ask "Workers" "/accounts/$A/workers/scripts"; out="$out $(jq -c '[.result[]?.id]' /tmp/r.json)"
+          echo "::notice title=token::$out"; out=""
+          ask "picture rules" "/accounts/$A/r2/buckets/levelapp-media/cors"; out="$out $(jq -c '.result.rules' /tmp/r.json)"
+          ask "picture domains" "/accounts/$A/r2/buckets/levelapp-media/domains/custom"; out="$out $(jq -c '[.result.domains[]? | {domain, enabled, status}]' /tmp/r.json)"
+          zone=$(jq -r '.result.domains[]? | select(.domain == "media.levelapp.uk") | .zoneId' /tmp/r.json)
+          if [ -n "$zone" ]; then echo "::add-mask::$zone"; ask "routes" "/zones/$zone/workers/routes"; fi
+          echo "::notice title=pictures::$out"; out=""
+          # Opens an upload that is never finished: shows that publishing is allowed, publishes nothing.
+          ask "may publish" "/accounts/$A/workers/scripts/levelapp/assets-upload-session" -X POST -H 'Content-Type: application/json' --data '{"manifest":{}}'
+          echo "::notice title=publish::$out"
