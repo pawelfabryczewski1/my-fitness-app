@@ -34,6 +34,7 @@ npm run preview    # serve the production build
 
 Hosting: GitHub Pages at https://pawelfabryczewski1.github.io/my-fitness-app/, deployed by `.github/workflows/deploy.yml`
 on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-path.
+The same workflow publishes https://levelapp.uk on Cloudflare once its two secrets are set: [docs/SETUP-levelapp-uk.md](docs/SETUP-levelapp-uk.md).
 
 ## Navigation
 - Four tabs: **Today** (home), **Train** (Workouts, Exercises, Muscles), **Progress** (Journeys, Challenges, Calendar, History, Stats, Balance), **Coach**. Settings is the gear at the top, or in the side menu on wide screens. Structure and permissions: `src/app/nav.ts`; bars: `src/app/Navigation.tsx`.

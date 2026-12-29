@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "id": "levelapp",
+      "allowed": {
+        "origins": ["https://pawelfabryczewski1.github.io", "https://levelapp.uk"],
+        "methods": ["GET", "HEAD"],
+        "headers": ["range"]
+      },
+      "exposeHeaders": ["Content-Length", "Content-Range", "ETag"],
+      "maxAgeSeconds": 86400
+    }
+  ]
+}
