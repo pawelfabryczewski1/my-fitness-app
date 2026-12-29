@@ -5,6 +5,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
 import { MEDIA_ADDRESS } from './src/data/mediaAddress.ts';
+import { rescueScript } from './src/app/launch/rescue.ts';
 import { SPLASH_CSS, SPLASH_MARKUP, bootScript } from './src/app/launch/splashHtml.ts';
 
 // BASE_PATH lets the same build run at / (Cloudflare, local) or /my-fitness-app/ (GitHub Pages).
@@ -27,6 +28,8 @@ export default defineConfig({
       // Splash + theme colours inline in index.html, so they paint with the very first frame.
       name: 'launch-splash',
       transformIndexHtml: (_html, ctx) => (ctx.path.startsWith('/tv/') ? [] : [
+        // First of all: it has to hear when the app's files can't be loaded.
+        { tag: 'script', children: rescueScript(), injectTo: 'head-prepend' },
         { tag: 'style', children: SPLASH_CSS, injectTo: 'head' },
         { tag: 'script', children: bootScript(), injectTo: 'head' },
         { tag: 'div', attrs: { 'data-splash-host': '' }, children: SPLASH_MARKUP, injectTo: 'body-prepend' },
