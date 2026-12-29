@@ -7,9 +7,26 @@ exactly as before: no sign-in, everything on the phone, Admin mode in Settings.
 ## What you need
 - The Supabase project from [SETUP-calendar-sync.md](SETUP-calendar-sync.md) (secret `SUPABASE_ACCESS_TOKEN`, variable `SUPABASE_PROJECT_REF`).
 - An email sender. Supabase's built-in email only reaches your project's team members and sends a few
-  messages an hour, so invitations to anyone else need your own SMTP. A free option: [Resend](https://resend.com)
-  (3,000 emails a month): verify a domain, create an API key, then use host `smtp.resend.com`, port `587`,
-  user `resend`, password = the API key.
+  messages an hour, so invitations to anyone else need your own SMTP: see "Email through Brevo" below.
+
+## Email through Brevo
+1. [Brevo → Domains](https://app.brevo.com/senders/domain/list): add `levelapp.uk` and authenticate it (Brevo code,
+   DKIM and DMARC records in Cloudflare; set CNAME records to "DNS only").
+2. [Brevo → Senders](https://app.brevo.com/senders): add `noreply@levelapp.uk`, name `LevelApp`.
+3. [Brevo → SMTP & API](https://app.brevo.com/settings/keys/smtp): generate a **Standard** SMTP key (not an API key).
+4. Set the GitHub secrets, then run the Supabase workflow by hand (changing a secret does not start it):
+
+| Secret | Value |
+|---|---|
+| `SMTP_HOST` | `smtp-relay.brevo.com` |
+| `SMTP_PORT` | `587` |
+| `SMTP_USER` | the **Login** shown on Brevo's SMTP page (often `...@smtp-brevo.com`, not always your email) |
+| `SMTP_PASS` | the SMTP key |
+| `SMTP_SENDER` | `noreply@levelapp.uk` |
+
+Good to know: the Free plan sends 300 emails a day with a "Sent with Brevo" label, and Brevo switches off a key
+that has sent nothing for 90 days (it warns by email a week before). Keep blocking of unknown IP addresses off for
+SMTP keys, because Supabase sends the emails. If an email doesn't arrive, look in Brevo → Transactional → Logs.
 
 ## Turn it on (GitHub → Settings → Secrets and variables → Actions)
 | Kind | Name | Value |
