@@ -112,7 +112,9 @@ jobs:
       - name: Configure accounts
         if: ${{ vars.ACCOUNTS_ENABLED == 'true' }}
         env:
-          SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          # Where email links open (D165). Links asked for from the old address may still go back there.
+          SITE: https://levelapp.uk/
+          OLD_SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           SUPER_ADMIN_EMAIL: ${{ vars.SUPER_ADMIN_EMAIL }}
           PASSWORD_MIN_LENGTH: ${{ vars.PASSWORD_MIN_LENGTH || '10' }}
           PASSWORD_RULE: ${{ vars.PASSWORD_RULE || 'lower_upper_digits' }}
@@ -124,9 +126,9 @@ jobs:
         run: |
           set -euo pipefail
           CHARS=$(npx tsx -e "import { AUTH_PASSWORD_CHARS } from './supabase/functions/_shared/access.ts'; process.stdout.write(AUTH_PASSWORD_CHARS[process.env.PASSWORD_RULE as keyof typeof AUTH_PASSWORD_CHARS] ?? '')")
-          jq -n --arg site "$SITE" --argjson min "$PASSWORD_MIN_LENGTH" --arg chars "$CHARS" '{
+          jq -n --arg site "$SITE" --arg old "$OLD_SITE" --argjson min "$PASSWORD_MIN_LENGTH" --arg chars "$CHARS" '{
             site_url: $site,
-            uri_allow_list: ($site + "**,https://levelapp.uk/**,http://localhost:5173/**,http://localhost:4173/**"),
+            uri_allow_list: ($site + "**," + $old + "**,http://localhost:5173/**,http://localhost:4173/**"),
             password_min_length: $min,
             password_required_characters: $chars,
             mailer_autoconfirm: false,
