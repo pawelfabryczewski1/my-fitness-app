@@ -49,7 +49,7 @@ export const discoverEn = {
   folders: 'Your folders as cards',
   reset: 'Back to the original cards',
   pictureTitle: (name: string) => `Picture: ${name}`,
-  pictureHint: 'Pick an exercise, or use a photo of your own. Photos stay on this phone.',
+  pictureHint: 'Pick an exercise, or use a photo of your own. Only you can see your photos.',
   photo: 'Use a photo',
   original: 'Back to the standard cover',
   realistic: 'Choose a realistic exercise picture',

@@ -41,6 +41,9 @@ export function setLaunchPrefs(patch: Partial<LaunchPrefs>): void {
   listeners.forEach((l) => l());
 }
 
+// Changed in another tab, or in another browser through the account.
+if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === KEY) { cache = read(); listeners.forEach((l) => l()); } });
+
 export function useLaunchPrefs(): LaunchPrefs {
   return useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, getLaunchPrefs);
 }

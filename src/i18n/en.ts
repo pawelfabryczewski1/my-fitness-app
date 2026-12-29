@@ -15,6 +15,7 @@ import { guidedEn } from './guided.en';
 import { questsEn } from './quests.en';
 import { runningEn } from './running.en';
 import { accessEn } from './access.en';
+import { syncEn } from './sync.en';
 import { guidesEn } from './guides.en';
 export const en = {
   appName: 'LevelApp',
@@ -60,6 +61,7 @@ export const en = {
   quests: questsEn,
   running: runningEn,
   access: accessEn,
+  sync: syncEn,
   guides: guidesEn,
   library: {
     title: 'Exercises',
@@ -130,7 +132,7 @@ export const en = {
     listsHint: 'Missing a body region, type, muscle or equipment? Add it in',
     noAnimation: 'Automatic (from body region)',
     media: 'Your photo, GIF or video',
-    mediaHelp: 'Stored only on this phone. Shown instead of the animation.',
+    mediaHelp: 'Only you can see it. Files over 4 MB stay on this phone. Shown instead of the animation.',
     chooseFile: 'Choose file',
     replaceFile: 'Replace',
     removeFile: 'Remove',
@@ -858,8 +860,8 @@ export const en = {
     saved: 'Backup saved.',
     never: 'No backup saved from this phone yet.',
     lastAt: (d: string) => `Last backup: ${d}`,
-    confirmTitle: 'Replace everything on this phone?',
-    confirmBody: 'Your current workouts, history and exercises are replaced by the ones in the backup.',
+    confirmTitle: 'Replace all your data?',
+    confirmBody: 'Your current workouts, history and exercises are replaced by the ones in the backup, also in your account if you are signed in.',
     restored: (c: number, s: number) => `Restored ${c} workouts and ${s} history entries.`,
     failed: 'That file is not a LevelApp backup.',
   },

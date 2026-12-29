@@ -53,7 +53,7 @@ export const guidedEn = {
   evidence: {
     add: 'Add photo or video',
     change: 'Change',
-    hint: 'Optional. It stays on this phone and in its backups.',
+    hint: 'Optional. Only you can see it. Files over 4 MB stay on this phone and in its backups.',
     failed: 'This file could not be used. Videos can have up to 40 MB.',
     show: 'View',
     title: 'Photo or video',

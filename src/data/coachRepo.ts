@@ -212,7 +212,7 @@ export async function askGemini(history: ChatMessage[], mode: OutputMode): Promi
   return { text: data.text, remaining: data.remaining };
 }
 
-// Chat history lives on this phone only (localStorage), newest last, at most 60 messages.
+// Chat history (localStorage, saved in your account when you are signed in), newest last, at most 60 messages.
 const CHAT_KEY = 'coach-chat';
 export function loadChat(): ChatMessage[] {
   try { return JSON.parse(localStorage.getItem(CHAT_KEY) ?? '[]'); } catch { return []; }

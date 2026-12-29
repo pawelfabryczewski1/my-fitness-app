@@ -9,6 +9,7 @@ import type { Session } from '@supabase/supabase-js';
 import { accessCall, accountsEnabled, getClient, initialLink, rpc, type LinkFlow } from './client';
 import { localPermissions, type AccountStatus, type Permission, type Role } from './permissions';
 import { db } from '../data/db';
+import { openAccountData } from '../data/sync/account';
 
 export interface Profile {
   id: string; email: string; first_name: string; last_name: string; display_name: string; avatar: string | null;
@@ -76,7 +77,15 @@ export function useCan(p: Permission | Permission[]): boolean {
 }
 export const usePermissions = () => useAccess((s) => s.perms);
 
+/** Opens the data of the account that is using the app. True = the app starts again, with another person's database. */
+function switched(me: Me): boolean {
+  if (!openAccountData(me.profile.id)) return false;
+  location.reload();
+  return true;
+}
+
 function apply(me: Me | null, gate: Gate) {
+  if (me && gate === 'ready' && switched(me)) return;
   useAccess.setState({ me, gate, perms: new Set(gate === 'ready' ? me?.permissions ?? [] : []), offline: false });
   if (me && gate === 'ready') localStorage.setItem(CACHE, JSON.stringify(me));
 }
@@ -91,6 +100,7 @@ export async function refreshMe(): Promise<void> {
   if (error) {
     const cached = readJson<Me>(CACHE);
     if (cached && cached.profile.id === data.session.user.id && /fetch|network|Failed/i.test(error.message)) {
+      if (switched(cached)) return;
       useAccess.setState({ me: cached, gate: 'ready', perms: new Set(cached.permissions), offline: true });
       return;
     }
@@ -159,7 +169,7 @@ export function touchActivity(force = false) {
   void rpc<boolean | { ok: false }>('touch_activity', { p_user_agent: navigator.userAgent.slice(0, 300) }).then((ok) => { if (ok !== true) void refreshMe(); });
 }
 
-/** A short summary of the user's own training, so authorised staff can see it (history stays on the phone). */
+/** A short summary of the user's own training, so authorised staff can see it (administrators can't open the records themselves). */
 let lastSummary = 0;
 export async function uploadTrainingSummary(force = false) {
   const s = useAccess.getState();
@@ -191,7 +201,7 @@ export async function startAccess(): Promise<void> {
     return;
   }
   const cached = readJson<Me>(CACHE);
-  if (cached && !initialLink.flow) useAccess.setState({ me: cached, gate: 'ready', perms: new Set(cached.permissions) });
+  if (cached && !initialLink.flow && !switched(cached)) useAccess.setState({ me: cached, gate: 'ready', perms: new Set(cached.permissions) });
   const c = await getClient();
   c.auth.onAuthStateChange((event, session: Session | null) => {
     if (event === 'PASSWORD_RECOVERY') useAccess.setState({ flow: 'recovery' });
