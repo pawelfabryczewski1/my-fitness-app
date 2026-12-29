@@ -4,7 +4,7 @@ import { visualsFor } from '../../data/exerciseMedia';
 import { currentExplainer } from '../../data/explainers';
 import { db } from '../../data/db';
 import type { PlayerState } from '../../domain/clock/playerClock';
-import { chooseVisual, shippedOnly, type ExerciseVisuals } from '../../domain/media/exerciseMedia';
+import { chooseVisual, DEFAULT_PICTURE_STYLE, shippedOnly, type ExerciseVisuals } from '../../domain/media/exerciseMedia';
 import type { TvMedia } from '../../domain/tv/protocol';
 import { idleScene, readyScene, workoutScene, type TvLibrary, type TvWords } from '../../domain/tv/scene';
 import type { Circuit, Exercise, Settings, Timeline } from '../../domain/types';
@@ -29,7 +29,7 @@ export function TvLinkFeed({ circuit, timeline, state, minutes, exMap, settings 
   const linked = useTvLink((s) => s.status !== 'off');
   const [lib, setLib] = useState<TvLibrary>();
   const ids = useMemo(() => [...new Set(circuit.blocks.flatMap((b) => b.exercises.map((x) => x.exerciseId)))].join(' '), [circuit]);
-  const { exerciseMedia, mediaPriority, pictureStyle } = settings;
+  const { exerciseMedia, mediaPriority, pictureStyle = DEFAULT_PICTURE_STYLE } = settings;
 
   // All exercises at once, so a change on the phone reaches the TV without waiting for anything.
   useEffect(() => {

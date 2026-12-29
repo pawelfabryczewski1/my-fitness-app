@@ -349,7 +349,7 @@ export interface Settings {
   workoutPicture?: 'animated' | 'still' | 'none';
   /** Which exercise visual to show: animation, demo video, illustration or auto (best available). Missing = 'auto'. */
   exerciseMedia?: MediaPreference;
-  /** Drawn or realistic pictures and videos. Missing = 'illustrated'. */
+  /** Drawn or realistic pictures and videos. Missing = never picked: DEFAULT_PICTURE_STYLE. */
   pictureStyle?: PictureStyle;
   /** Order "auto" tries. Missing = video, illustration, animation. */
   mediaPriority?: VisualKind[];

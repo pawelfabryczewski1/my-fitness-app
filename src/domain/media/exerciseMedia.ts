@@ -8,6 +8,8 @@ export type MediaPreference = VisualKind | 'auto';
 
 /** The two sets of pictures and videos: the drawn ones, and photo-like ones added next to them (D144). */
 export type PictureStyle = 'illustrated' | 'realistic';
+/** Shown until someone picks a style in the settings (D166). */
+export const DEFAULT_PICTURE_STYLE: PictureStyle = 'realistic';
 /** The kinds that come as files. The animation is drawn by the app and belongs to neither set. */
 export type FileKind = 'video' | 'illustration';
 

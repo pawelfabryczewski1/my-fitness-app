@@ -4,14 +4,14 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { MEDIA_ADDRESS } from '../src/data/mediaAddress';
 import { db } from '../src/data/db';
 import { createBackup, restoreBackup } from '../src/data/backup';
-import { exerciseMediaRepo, realisticState, visualsFor } from '../src/data/exerciseMedia';
+import { chosenStyle, exerciseMediaRepo, realisticState, visualsFor } from '../src/data/exerciseMedia';
 import { settingsRepo } from '../src/data/repositories';
 import { EXERCISE_SEEDS } from '../src/data/seed/exercises';
 import { BUILTIN_EXERCISE_MEDIA } from '../src/data/seed/exerciseMedia';
 import { REALISTIC_EXERCISE_MEDIA } from '../src/data/seed/realisticMedia';
 import { ensureSeeded } from '../src/data/seed/seedDb';
 import {
-  chooseVisual, fingerprint, matchExactId, mergeVisuals, planImport, realisticOnly, shippedFingerprint, shippedOnly, withoutFailed, withRealistic, type ExerciseMediaLink,
+  chooseVisual, DEFAULT_PICTURE_STYLE, fingerprint, matchExactId, mergeVisuals, planImport, realisticOnly, shippedFingerprint, shippedOnly, withoutFailed, withRealistic, type ExerciseMediaLink,
 } from '../src/domain/media/exerciseMedia';
 import { streamUrl } from '../src/tv/airplay';
 
@@ -143,6 +143,14 @@ describe('realistic media on this device', () => {
     expect(await realisticState(plain, 'video', 'h')).toBe('unchanged');
     expect(await realisticState(plain, 'video', 'h2')).toBe('replaces');
     expect(await fingerprint(new TextEncoder().encode('abc'))).toBe('ba7816bf8f01');
+  });
+
+  it('is the style until one is picked, and a picked one is kept', async () => {
+    expect(DEFAULT_PICTURE_STYLE).toBe('realistic');
+    expect((await db.settings.get('settings'))?.pictureStyle).toBeUndefined();
+    expect(await chosenStyle()).toBe('realistic');
+    await settingsRepo.update({ pictureStyle: 'illustrated' });
+    expect(await chosenStyle()).toBe('illustrated');
   });
 
   it('is kept in backups, together with the picture style', async () => {
