@@ -77,10 +77,17 @@ const UpdatesPage = lazy(() => import('../features/guides/UpdatesPage').then((m)
 const StyledToday = lazy(() => import('../features/today/styles/StyledToday').then((m) => ({ default: m.StyledToday })));
 /** Only a PC ever asks for this file. */
 const PcHost = lazy(() => import('../features/pc/PcHost').then((m) => ({ default: m.PcHost })));
+const PcLibrary = lazy(() => import('../features/pc/PcLibrary').then((m) => ({ default: m.PcLibrary })));
 /** The screens most people open next, fetched once the first one is up, so they open without a wait. */
 const NEXT = [playerPage, builderPage, journeyDetailPage, coachPage, settingsPage, historyDetailPage];
 
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
+
+/** Screens that use the room of a PC for a second panel or more columns. The others are for reading and filling in. */
+const ROOMY = /^\/(today|workouts|library|circuits|calendar|journeys|challenges|history|stats|balance|muscles)(\/|$)(?!new|.*\/edit$|.*\/explainer$)|^\/settings\/?$/;
+
+/** On a PC an exercise opens beside the list, so the tabs above the list stay. */
+const BESIDE = /^\/library\/(?!new\/?$)[^/]+\/?$/;
 
 export function App() {
   return <AuthGate><AppShell /></AuthGate>;
@@ -103,7 +110,7 @@ function AppShell() {
   const todayStyle = useTodayStyle();
   const styled = path.replace(/\/+$/, '') === '/today' && allowed && todayStyle !== 'standard' ? todayStyle : undefined;
   const look = styled && LOOKS[styled];
-  const section = inPlayer || styled ? undefined : sectionRoot(path, pillars);
+  const section = inPlayer || styled ? undefined : sectionRoot(pc && BESIDE.test(path) ? '/library' : path, pillars);
   const ground = look?.top;
   useEffect(() => {
     setTopColor(ground);
@@ -118,7 +125,7 @@ function AppShell() {
     return () => window.clearTimeout(timer);
   }, []);
   // Lists and forms stay readable on wide screens; the player and the admin tables use the full width.
-  const width = inPlayer || path.startsWith('/admin') ? '' : styled ? 'w-full' : 'mx-auto w-full max-w-5xl';
+  const width = inPlayer || path.startsWith('/admin') ? '' : styled ? 'w-full' : `mx-auto w-full max-w-5xl ${ROOMY.test(path) ? 'pc:max-w-[1760px]' : ''}`;
   return (
     <div className={`flex h-full flex-col ${look ? 'bg-bg text-text' : ''}`} style={look && { ...tokenVars(look.tokens), colorScheme: look.kind } as CSSProperties}>
       <button type="button" onClick={() => document.getElementById('content')?.focus()}
@@ -148,9 +155,9 @@ function AppShell() {
           <Route path="/challenges/new" element={<ChallengeEditorPage />} />
           <Route path="/challenges/:id" element={<ChallengePage />} />
           <Route path="/challenges/:id/edit" element={<ChallengeEditorPage />} />
-          <Route path="/library" element={<LibraryPage />} />
+          <Route path="/library" element={pc ? <PcLibrary /> : <LibraryPage />} />
           <Route path="/library/new" element={<ExerciseEditorPage />} />
-          <Route path="/library/:id" element={<ExerciseDetailPage />} />
+          <Route path="/library/:id" element={pc ? <PcLibrary /> : <ExerciseDetailPage />} />
           <Route path="/library/:id/edit" element={<ExerciseEditorPage />} />
           <Route path="/library/:id/explainer" element={<ExplainerEditorPage mode="mine" />} />
           <Route path="/admin/explainers/:id" element={<ExplainerEditorPage mode="admin" />} />

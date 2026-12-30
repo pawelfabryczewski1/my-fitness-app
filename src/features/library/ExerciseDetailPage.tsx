@@ -33,7 +33,8 @@ import { tour } from '../../ui/tour';
 
 const SPEEDS = [0.5, 1, 1.5];
 
-export function ExerciseDetailPage() {
+/** `panel`: beside the list on a PC, which needs no way back. */
+export function ExerciseDetailPage({ panel }: { panel?: boolean } = {}) {
   const { id } = useParams();
   const navigate = useNavigate();
   const ex = useExercise(id);
@@ -74,7 +75,7 @@ export function ExerciseDetailPage() {
   return (
     <div className="h-full overflow-y-auto pb-8">
       <header className="pt-safe sticky top-0 z-10 flex items-center justify-between bg-bg/95 px-2 pb-2 backdrop-blur">
-        <button onClick={back} className="min-h-12 min-w-12 px-3 text-lg text-accent">‹ {t.detail.back}</button>
+        {panel ? <span /> : <button onClick={back} className="min-h-12 min-w-12 px-3 text-lg text-accent">‹ {t.detail.back}</button>}
         <button
           onClick={async () => { await exercisesRepo.toggleFavorite(ex.id); toast(ex.isFavorite ? t.ui.done.unfavorite(ex.name) : t.ui.done.favorite(ex.name)); }}
           className={`min-h-12 rounded-full px-4 text-base font-semibold ${ex.isFavorite ? 'text-accent' : 'text-muted'}`}
@@ -98,7 +99,7 @@ export function ExerciseDetailPage() {
         <button className="block w-full" onClick={() => setPaused((p) => !p)} aria-label={paused ? t.detail.play : t.detail.pause}>
           {/* Video and illustration keep their own aspect ratio (16:9 unless the file is a realistic one); the animation stays square. */}
           <ExerciseVisual exercise={ex} kind={shownKind} paused={paused} speed={speed}
-            className={shownKind === 'animation' ? 'mx-auto aspect-square w-full max-w-80' : 'mx-auto aspect-[var(--media-ratio,16/9)] max-h-[60vh] w-full bg-white rounded-xl'} />
+            className={shownKind === 'animation' ? 'mx-auto aspect-square w-full max-w-80' : 'mx-auto aspect-[var(--media-ratio,16/9)] max-h-[60vh] pc:max-h-[42vh] w-full bg-white rounded-xl'} />
         </button>
         {shownKind !== 'illustration' && (
           <div className="mt-3 flex items-center justify-between gap-2">

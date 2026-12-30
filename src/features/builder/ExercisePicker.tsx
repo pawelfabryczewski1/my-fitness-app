@@ -8,7 +8,7 @@ import { useProgressiveList } from '../../ui/useProgressiveList';
 import { Chip } from '../../ui/Chip';
 import { ScrollRow } from '../../ui/ScrollRow';
 import { SearchField } from '../../ui/SearchField';
-import { useDialog } from '../../ui/useDialog';
+import { ScreenDialog } from '../../ui/ScreenDialog';
 import { NoExercises } from '../library/NoExercises';
 import { muscleLabel } from '../../ui/labels';
 import { t } from '../../i18n/en';
@@ -18,7 +18,6 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
   const exercises = useExercises();
   const equipment = useEquipment();
   const categories = useCategories();
-  const dialog = useDialog(onCancel);
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState<LibraryFilters>(EMPTY_FILTERS);
   const [selected, setSelected] = useState<string[]>([]);
@@ -31,7 +30,7 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
   const toggle = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
   return (
-    <div ref={dialog} tabIndex={-1} className="fixed inset-0 z-50 flex flex-col bg-bg" role="dialog" aria-modal="true" aria-label={t.picker.title}>
+    <ScreenDialog label={t.picker.title} onClose={onCancel}>
       <header className="pt-safe border-b border-line px-4 pb-3">
         <div className="mb-3 flex items-center justify-between">
           <button onClick={onCancel} className="min-h-12 pr-3 text-lg text-accent">{t.picker.cancel}</button>
@@ -89,6 +88,6 @@ export function ExercisePicker({ onCancel, onAdd }: { onCancel: () => void; onAd
           {t.picker.add(selected.length)}
         </button>
       </div>
-    </div>
+    </ScreenDialog>
   );
 }

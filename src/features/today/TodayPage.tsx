@@ -1,6 +1,7 @@
 import { BalanceCard } from '../balance/BalanceCard';
 import { MapCard } from '../muscles/MapCard';
-import { useMemo, type ReactNode } from 'react';
+import { lazy, Suspense, useMemo, type ReactNode } from 'react';
+import { usePc } from '../../app/pc';
 import { Link } from 'react-router-dom';
 import { isRestDay } from '../../domain/calendar/day';
 import { consistency } from '../../domain/history/consistency';
@@ -23,6 +24,7 @@ import { journeyTint } from '../journeys/tint';
 import { Loading } from '../../ui/Loading';
 import { tour } from '../../ui/tour';
 
+const PcToday = lazy(() => import('../pc/PcToday').then((m) => ({ default: m.PcToday })));
 const MAX_JOURNEYS = 3;
 
 function SectionTitle({ children, to, link }: { children: ReactNode; to?: string; link?: string }) {
@@ -48,7 +50,7 @@ function StartRow({ c, exMap, to, label }: { c: Circuit; exMap: Map<string, Exer
   );
 }
 
-function Journeys({ data }: { data: CalendarData }) {
+export function Journeys({ data }: { data: CalendarData }) {
   const active = [...data.journeys.values()].filter((j) => j.status === 'active');
   const liveIds = liveWorkoutIds(data.circuits.values());
   return (
@@ -88,7 +90,7 @@ function Journeys({ data }: { data: CalendarData }) {
   );
 }
 
-function Week({ data }: { data: CalendarData }) {
+export function Week({ data }: { data: CalendarData }) {
   const { week, streak } = useMemo(() => consistency(data.sessions, { today: data.today, timeZone: data.cal.timeZone, isRest: (d) => isRestDay(d, data.cal) }), [data]);
   return (
     <section {...tour('today.week')}>
@@ -102,7 +104,7 @@ function Week({ data }: { data: CalendarData }) {
   );
 }
 
-function QuickStart({ data }: { data: CalendarData }) {
+export function QuickStart({ data }: { data: CalendarData }) {
   const eqByKey = useEquipmentMap();
   const list = useMemo(() => quickStart([...data.circuits.values()], data.sessions), [data]);
   return (
@@ -128,11 +130,12 @@ function QuickStart({ data }: { data: CalendarData }) {
 /** Home: what to do now, how the week and journeys are going, and a fast way into a workout. */
 export function TodayPage() {
   const data = useCalendarData();
+  const pc = usePc();
   if (!data) return <Loading />;
   return (
-    <div className="h-full overflow-y-auto px-4 pb-8">
+    <div className="h-full overflow-y-auto px-4 pb-8 pc:px-8">
       <p className="pb-3 text-muted">{fmtDay(data.today, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start lg:gap-6">
+      {pc ? <Suspense fallback={<Loading />}><PcToday data={data} /></Suspense> : <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start lg:gap-6">
         <div className="space-y-4">
           <ContinueCard data={data} />
           <TodayCard data={data} from="today" />
@@ -146,7 +149,7 @@ export function TodayPage() {
           <MapCard data={data} />
           <QuickStart data={data} />
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

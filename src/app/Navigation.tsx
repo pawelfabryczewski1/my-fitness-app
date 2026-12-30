@@ -54,7 +54,7 @@ export function SectionBar({ pillar }: { pillar: Pillar }) {
     </NavLink>
   ));
   return (
-    <div ref={bar} className="pt-safe flex shrink-0 items-center pr-2 pl-4 md:pr-4">
+    <div ref={bar} className="pt-safe flex shrink-0 items-center pr-2 pl-4 md:pr-4 pc:pr-7 pc:pl-8">
       {scrolls ? <ScrollRow role="navigation" label={pillar.label} className="-ml-4 min-w-0 flex-1" inner="py-0! pr-4 pl-3">{links}</ScrollRow> : many ? (
         <nav aria-label={pillar.label} className={`flex min-w-0 flex-1 ${tight ? 'justify-between min-[430px]:justify-start min-[430px]:gap-5' : 'gap-3 min-[360px]:gap-5'}`}>{links}</nav>
       ) : <h1 className="flex min-h-12 flex-1 items-center text-2xl font-bold">{pillar.sections[0].label}</h1>}

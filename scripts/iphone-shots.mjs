@@ -38,9 +38,13 @@ async function open(w, h, storageState) {
   p.on('pageerror', (e) => p.errors.push(e.message));
   return { ctx, p };
 }
-/** The edges of round shapes come out a hair different now and then, also between two runs of one version (31 dots at most when measured). */
+/**
+ * The edges of round shapes and faded pictures come out a hair different now and then, also between two runs of one
+ * version (31 dots at most, or up to 5 of 255 levels of one colour). Colours themselves are compared exactly, in the list.
+ */
 const NOISE = 40;
-const differing = (p, a, b) => p.evaluate(async (two) => {
+const HAIR = 5;
+const differing = (p, a, b) => p.evaluate(async ([hair, ...two]) => {
   const [x, y] = await Promise.all(two.map(async (src) => {
     const im = await createImageBitmap(new Blob([Uint8Array.from(atob(src), (c) => c.charCodeAt(0))]));
     const c = new OffscreenCanvas(im.width, im.height).getContext('2d');
@@ -49,9 +53,9 @@ const differing = (p, a, b) => p.evaluate(async (two) => {
   }));
   if (x.width !== y.width || x.height !== y.height) return Infinity;
   let n = 0;
-  for (let i = 0; i < x.data.length; i += 4) if (x.data[i] !== y.data[i] || x.data[i + 1] !== y.data[i + 1] || x.data[i + 2] !== y.data[i + 2]) n++;
+  for (let i = 0; i < x.data.length; i += 4) if ([0, 1, 2].some((c) => Math.abs(x.data[i + c] - y.data[i + c]) > hair)) n++;
   return n;
-}, [a.toString('base64'), b.toString('base64')]);
+}, [HAIR, a.toString('base64'), b.toString('base64')]);
 /** Real time for the browser's own work, app time in fixed steps, until the page stops changing. */
 async function settle(p, steps = 20) {
   let last = '';

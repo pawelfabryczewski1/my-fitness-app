@@ -1,3 +1,4 @@
+import { dropIndex } from '../src/features/pc/pcUi';
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PC_QUERY } from '../src/app/pc';
@@ -14,5 +15,13 @@ describe('PC condition', () => {
   it('is not written down a second time anywhere', () => {
     const again = files('src').filter((f) => /\.(tsx?|css)$/.test(f) && !/^src\/(app\/pc\.ts|index\.css)$/.test(f) && readFileSync(f, 'utf8').includes('min-width: 1024px) and (min-height'));
     expect(again).toEqual([]);
+  });
+});
+
+describe('dropping an exercise into a workout', () => {
+  const middles = [100, 200, 300];
+  it('lands before the first row whose middle is below the pointer, or at the end', () => {
+    expect([50, 150, 250, 350].map((y) => dropIndex(middles, y))).toEqual([0, 1, 2, 3]);
+    expect(dropIndex([], 10)).toBe(0);
   });
 });
