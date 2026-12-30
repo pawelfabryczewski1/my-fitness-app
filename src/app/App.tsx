@@ -36,6 +36,7 @@ import { Loading } from '../ui/Loading';
 import { guidesOn } from '../features/guides/content';
 import { GuidesHost, Invitation } from '../features/guides/GuidesHost';
 import { SilentBoundary } from '../features/guides/SilentBoundary';
+import { usePc } from './pc';
 
 const ExerciseEditorPage = lazy(() => import('../features/library/ExerciseEditorPage').then((m) => ({ default: m.ExerciseEditorPage })));
 const settingsPage = () => import('../features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage }));
@@ -74,6 +75,8 @@ const MusclesPage = lazy(() => import('../features/muscles/MusclesPage').then((m
 const GuidesPage = lazy(() => import('../features/guides/GuidesPage').then((m) => ({ default: m.GuidesPage })));
 const UpdatesPage = lazy(() => import('../features/guides/UpdatesPage').then((m) => ({ default: m.UpdatesPage })));
 const StyledToday = lazy(() => import('../features/today/styles/StyledToday').then((m) => ({ default: m.StyledToday })));
+/** Only a PC ever asks for this file. */
+const PcHost = lazy(() => import('../features/pc/PcHost').then((m) => ({ default: m.PcHost })));
 /** The screens most people open next, fetched once the first one is up, so they open without a wait. */
 const NEXT = [playerPage, builderPage, journeyDetailPage, coachPage, settingsPage, historyDetailPage];
 
@@ -87,6 +90,7 @@ function AppShell() {
   const path = useLocation().pathname;
   const inPlayer = path.endsWith('/play') || path.replace(/\/+$/, '') === '/run' || path.startsWith('/dev');
   const introOpen = useIntroOpen();
+  const pc = usePc();
   const perms = usePermissions();
   const offline = useAccess((s) => s.offline);
   const mirroring = useMirroring((s) => s.on);
@@ -185,6 +189,7 @@ function AppShell() {
       <SettingsQuestion />
       <ToastHost />
       <TvNotices />
+      {pc && !introOpen && <SilentBoundary><Suspense><PcHost inWorkout={inPlayer} canSearch={can('exercises.view')} /></Suspense></SilentBoundary>}
       {guidesOn() && <SilentBoundary><GuidesHost /></SilentBoundary>}
       {/* The app renders underneath, so it is ready the moment the intro closes. */}
       {introOpen && <IntroPage />}

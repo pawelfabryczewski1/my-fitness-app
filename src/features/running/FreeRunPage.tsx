@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { usePc } from '../../app/pc';
+import { useShortcuts } from '../../ui/shortcuts';
 import { useNavigate } from 'react-router-dom';
 import { useExercise, useSessions } from '../../data/hooks';
 import { sessionsRepo } from '../../data/repositories';
@@ -39,6 +41,9 @@ export function FreeRunPage() {
     return () => { window.clearInterval(id); document.removeEventListener('visibilitychange', tick); };
   }, [ticking]);
 
+  const pc = usePc();
+  useShortcuts({ Space: () => set(!run ? begin(Date.now()) : ticking ? pause(run, Date.now()) : resume(run, Date.now())) }, pc && !saved && !run?.finishedAt);
+
   if (ex === undefined || !sessions) return <Loading />;
   const back = () => (history.length > 1 ? navigate(-1) : navigate(`/library/${FREE_RUN_ID}`));
   const discard = discarding && <ConfirmDialog title={tr.discardTitle} body={tr.discardBody} confirmLabel={tr.discard} onCancel={() => setDiscarding(false)} onConfirm={() => { set(undefined); setDiscarding(false); }} />;
@@ -64,8 +69,8 @@ export function FreeRunPage() {
       <header className="pt-safe flex shrink-0 items-center px-2">
         <button onClick={back} className="min-h-12 min-w-12 px-3 text-lg text-accent">‹ {tr.back}</button>
       </header>
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 sideways:grid sideways:grid-cols-2 sideways:items-center sideways:gap-6">
-        {ex && <ExerciseVisual exercise={ex} paused={!!run && !ticking} className="mx-auto aspect-[var(--media-ratio,16/9)] max-h-[34dvh] w-full max-w-xl shrink-0 rounded-2xl bg-white sideways:max-h-[60dvh]" />}
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pc:mx-auto pc:grid pc:w-full pc:max-w-[1500px] pc:grid-cols-2 pc:items-center pc:gap-10 sideways:grid sideways:grid-cols-2 sideways:items-center sideways:gap-6">
+        {ex && <ExerciseVisual exercise={ex} paused={!!run && !ticking} className="mx-auto aspect-[var(--media-ratio,16/9)] max-h-[34dvh] w-full max-w-xl shrink-0 rounded-2xl bg-white pc:max-h-[60dvh] pc:max-w-none sideways:max-h-[60dvh]" />}
         <div className="flex flex-1 flex-col items-center justify-center py-4 text-center">
           <h1 className="text-2xl font-black">{tr.title}</h1>
           {run && <p className={`mt-1 text-lg font-black tracking-wide ${ticking ? 'text-done' : 'text-ready'}`} role="status">{ticking ? tr.running : tr.paused}</p>}

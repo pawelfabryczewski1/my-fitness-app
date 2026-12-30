@@ -4,6 +4,7 @@ import { coachEn } from './coach.en';
 import { mediaEn } from './media.en';
 import { tvEn } from './tv.en';
 import { landscapeEn } from './landscape.en';
+import { pcEn } from './pc.en';
 import { tvLinkEn } from './tvLink.en';
 import { uiEn } from './ui.en';
 import { discoverEn } from './discover.en';
@@ -51,6 +52,7 @@ export const en = {
   tv: tvEn,
   tvLink: tvLinkEn,
   landscape: landscapeEn,
+  pc: pcEn,
   stats: statsEn,
   muscles: musclesEn,
   balance: balanceEn,

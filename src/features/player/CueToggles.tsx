@@ -2,6 +2,7 @@ import { canVibrate } from '../../cues/vibration';
 import { settingsRepo } from '../../data/repositories';
 import type { Settings } from '../../domain/types';
 import { t } from '../../i18n/en';
+import { usePc } from '../../app/pc';
 
 function Toggle({ label, on, onChange, note }: { label: string; on: boolean; onChange: (v: boolean) => void; note?: string }) {
   return (
@@ -15,12 +16,14 @@ function Toggle({ label, on, onChange, note }: { label: string; on: boolean; onC
 
 /** Sound, voice and vibration, before and during a workout. */
 export function CueToggles({ settings }: { settings: Settings }) {
+  // A computer has nothing that vibrates.
+  const pc = usePc();
   return (
     <div className="flex gap-2">
       <Toggle label={t.player.soundOn} on={settings.sound} onChange={(v) => settingsRepo.update({ sound: v })} />
       <Toggle label={t.player.voiceOn} on={settings.voice} onChange={(v) => settingsRepo.update({ voice: v })} />
-      <Toggle label={t.player.vibrationOn} on={settings.vibration && canVibrate()} onChange={(v) => settingsRepo.update({ vibration: v })}
-        note={canVibrate() ? undefined : t.player.vibrationIphone} />
+      {!pc && <Toggle label={t.player.vibrationOn} on={settings.vibration && canVibrate()} onChange={(v) => settingsRepo.update({ vibration: v })}
+        note={canVibrate() ? undefined : t.player.vibrationIphone} />}
     </div>
   );
 }

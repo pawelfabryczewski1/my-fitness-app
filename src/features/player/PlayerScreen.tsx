@@ -24,6 +24,8 @@ export interface PlayerActions {
   done: () => void;
   end: () => void;
   menu: () => void;
+  /** Opens the TV screen's window. */
+  tv: () => void;
   logLast: (patch: { reps?: number; weightKg?: number }) => void;
   amrapRound: (delta: number) => void;
   /** Repetitions of the running set. */

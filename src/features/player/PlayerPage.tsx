@@ -1,5 +1,5 @@
 import { useDialog } from '../../ui/useDialog';
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { unlockAudio } from '../../cues/audio';
 import { unlockSpeech } from '../../cues/speech';
@@ -28,7 +28,7 @@ import { SessionQuests } from '../challenges/SessionQuests';
 import type { Correction } from '../challenges/CorrectSheet';
 import { LandscapeScreen } from './LandscapeScreen';
 import { enterLandscape, leaveLandscape, useLandscapeMode } from './landscape';
-import { PlayerScreen } from './PlayerScreen';
+import { PlayerScreen, type PlayerActions } from './PlayerScreen';
 import { PreStart } from './PreStart';
 import { BigScreen } from '../tv/BigScreen';
 import { TvFeed } from '../tv/TvFeed';
@@ -45,6 +45,11 @@ import { t } from '../../i18n/en';
 import { useExplainerUI } from '../explainer/explainerStore';
 import { Loading } from '../../ui/Loading';
 import { EmptyState } from '../../ui/EmptyState';
+import { usePc } from '../../app/pc';
+
+const pcPlayer = () => import('./PcPlayer');
+const PcPlayer = lazy(() => pcPlayer().then((m) => ({ default: m.PcPlayer })));
+const PcKeys = lazy(() => pcPlayer().then((m) => ({ default: m.PcKeys })));
 
 export function PlayerPage() {
   const { id } = useParams();
@@ -102,7 +107,10 @@ export function PlayerPage() {
   const bigScreen = useTv((s) => s.bigScreen);
   const tvLink = useTvLink();
   const remote = tvLink.status === 'on' && !tvLink.plain;
-  const landscape = useLandscapeMode(playing && !remote, settings?.autoLandscape !== false);
+  const pc = usePc();
+  // Ready before Start is pressed.
+  useEffect(() => { if (pc) pcPlayer().catch(() => undefined); }, [pc]);
+  const landscape = useLandscapeMode(playing && !remote && !pc, settings?.autoLandscape !== false);
   /** The phone goes quiet only while the TV really plays the beeps. */
   const cues = useMemo(() => (settings && settings.tvDisplay?.audio === 'tv' && tvLink.status === 'on' && tvLink.tvSound ? { ...settings, sound: false } : settings), [settings, tvLink.status, tvLink.tvSound]);
   useEffect(() => { if (!playing) useTv.setState({ bigScreen: false }); return () => useTv.setState({ bigScreen: false }); }, [playing]);
@@ -302,52 +310,57 @@ export function PlayerPage() {
   }
 
   const shownId = shownPhase(timeline, state.phaseIndex).exerciseId;
-  const Screen = bigScreen ? BigScreen : remote ? TvController : landscape ? LandscapeScreen : PlayerScreen;
+  const actions: PlayerActions = {
+    togglePause: () => {
+      unlockAudio();
+      apply((s, n) => (clock.isHeld(timeline, s) ? clock.next(timeline, s, n) : clock.isPaused(s) ? clock.resume(s, n) : clock.pause(s, n)));
+    },
+    next: () => apply((s, n) => clock.next(timeline, s, n)),
+    skip: () => apply((s, n) => clock.skip(timeline, s, n)),
+    repeat: () => apply((s, n) => clock.repeat(timeline, s, n)),
+    previous: () => apply((s, n) => clock.previous(timeline, s, n)),
+    // More rest after a rest that was over: it runs on.
+    adjust: (ms) => apply((s, n) => (clock.isHeld(timeline, s) && ms > 0 ? clock.adjust(timeline, clock.resume(s, n), n, ms) : clock.adjust(timeline, s, n, ms))),
+    setReps: (reps) => apply((s) => clock.setReps(timeline, s, reps)),
+    done: () => apply((s, n) => clock.done(timeline, s, n)),
+    end: () => setConfirm('end'),
+    menu: () => setMenu(true),
+    tv: () => setTvSheet(true),
+    logLast: (patch) => apply((s) => {
+      for (let i = s.phaseIndex - 1; i >= 0; i--) if (timeline.phases[i].kind === 'work') return clock.logResult(s, i, patch);
+      return s;
+    }),
+    openInfo: (exerciseId, notes) => {
+      const phase = timeline.phases[state.phaseIndex];
+      const autoPause = phase.kind === 'work' && !clock.isPaused(state) && settings.infoPausesTimer !== false;
+      if (autoPause) apply((s, n) => clock.pause(s, n));
+      useExplainerUI.getState().open(exerciseId, {
+        variant: 'player',
+        autoPaused: autoPause,
+        notes,
+        onClose: (resume) => {
+          if (!autoPause) return;
+          if (resume) setResumeIn(3);
+          else setOfferResume(true);
+        },
+      });
+    },
+    amrapRound: (d) => apply((s) => {
+      const prev = s.results[s.phaseIndex] ?? { status: 'completed' as const, actualMs: 0 };
+      return { ...s, results: { ...s.results, [s.phaseIndex]: { ...prev, amrapRounds: Math.max(0, (prev.amrapRounds ?? 0) + d) } } };
+    }),
+  };
+  const Screen = bigScreen ? BigScreen : pc ? PcPlayer : remote ? TvController : landscape ? LandscapeScreen : PlayerScreen;
 
   return (
     <>
       {feed}
       <TvFeed exerciseId={shownId} playing={!clock.isPaused(state) && videoPausedFor !== shownId} />
-      <Screen circuit={active} timeline={timeline} state={state} now={now} exMap={exMap} videoPaused={videoPausedFor === shownId} onShownKind={setShownKind} onVideoPaused={(v) => setVideoPausedFor(v ? shownId : undefined)}
-        actions={{
-          togglePause: () => {
-            unlockAudio();
-            apply((s, n) => (clock.isHeld(timeline, s) ? clock.next(timeline, s, n) : clock.isPaused(s) ? clock.resume(s, n) : clock.pause(s, n)));
-          },
-          next: () => apply((s, n) => clock.next(timeline, s, n)),
-          skip: () => apply((s, n) => clock.skip(timeline, s, n)),
-          repeat: () => apply((s, n) => clock.repeat(timeline, s, n)),
-          previous: () => apply((s, n) => clock.previous(timeline, s, n)),
-          // More rest after a rest that was over: it runs on.
-          adjust: (ms) => apply((s, n) => (clock.isHeld(timeline, s) && ms > 0 ? clock.adjust(timeline, clock.resume(s, n), n, ms) : clock.adjust(timeline, s, n, ms))),
-          setReps: (reps) => apply((s) => clock.setReps(timeline, s, reps)),
-          done: () => apply((s, n) => clock.done(timeline, s, n)),
-          end: () => setConfirm('end'),
-          menu: () => setMenu(true),
-          logLast: (patch) => apply((s) => {
-            for (let i = s.phaseIndex - 1; i >= 0; i--) if (timeline.phases[i].kind === 'work') return clock.logResult(s, i, patch);
-            return s;
-          }),
-          openInfo: (exerciseId, notes) => {
-            const phase = timeline.phases[state.phaseIndex];
-            const autoPause = phase.kind === 'work' && !clock.isPaused(state) && settings.infoPausesTimer !== false;
-            if (autoPause) apply((s, n) => clock.pause(s, n));
-            useExplainerUI.getState().open(exerciseId, {
-              variant: 'player',
-              autoPaused: autoPause,
-              notes,
-              onClose: (resume) => {
-                if (!autoPause) return;
-                if (resume) setResumeIn(3);
-                else setOfferResume(true);
-              },
-            });
-          },
-          amrapRound: (d) => apply((s) => {
-            const prev = s.results[s.phaseIndex] ?? { status: 'completed' as const, actualMs: 0 };
-            return { ...s, results: { ...s.results, [s.phaseIndex]: { ...prev, amrapRounds: Math.max(0, (prev.amrapRounds ?? 0) + d) } } };
-          }),
-        }} />
+      <Suspense fallback={<Loading />}>
+        <Screen circuit={active} timeline={timeline} state={state} now={now} exMap={exMap} videoPaused={videoPausedFor === shownId} onShownKind={setShownKind} onVideoPaused={(v) => setVideoPausedFor(v ? shownId : undefined)}
+          actions={actions} />
+        {pc && <PcKeys timeline={timeline} state={state} actions={actions} />}
+      </Suspense>
       {(resumeIn !== null || offerResume) && (
         <ResumeOverlay onClose={() => { setResumeIn(null); setOfferResume(false); }}>
           {resumeIn !== null ? (
@@ -368,9 +381,9 @@ export function PlayerPage() {
             <MediaChoice exerciseId={shownId} shown={shownKind} still={settings.workoutPicture === 'still'}
               videoPaused={videoPausedFor === shownId} onVideoPaused={(v) => setVideoPausedFor(v ? shownId : undefined)} />
           )}
-          {!bigScreen && !remote && <SheetButton onClick={() => { setMenu(false); if (landscape) leaveLandscape(); else void enterLandscape(); }}>{landscape ? t.landscape.exit : t.landscape.open}</SheetButton>}
+          {!bigScreen && !remote && !pc && <SheetButton onClick={() => { setMenu(false); if (landscape) leaveLandscape(); else void enterLandscape(); }}>{landscape ? t.landscape.exit : t.landscape.open}</SheetButton>}
           {landscape && <SheetButton onClick={() => { setMenu(false); apply((s, n) => clock.repeat(timeline, s, n)); }}>{t.landscape.repeatExercise}</SheetButton>}
-          <div className="mb-2 rounded-2xl bg-surface-2 px-4 py-2"><Switch label={t.landscape.auto} help={t.landscape.autoHelp} on={settings.autoLandscape !== false} onChange={(v) => void settingsRepo.update({ autoLandscape: v })} /></div>
+          {!pc && <div className="mb-2 rounded-2xl bg-surface-2 px-4 py-2"><Switch label={t.landscape.auto} help={t.landscape.autoHelp} on={settings.autoLandscape !== false} onChange={(v) => void settingsRepo.update({ autoLandscape: v })} /></div>}
           <SheetButton onClick={() => { setMenu(false); setTvSheet(true); }}>{t.tvLink.title}</SheetButton>
           <SheetButton onClick={() => { setMenu(false); useTv.setState({ bigScreen: !bigScreen }); }}>{bigScreen ? t.tv.bigOff : t.tv.bigOn}</SheetButton>
           <SheetButton onClick={() => { setMenu(false); setConfirm('restart'); }}>↻ {t.player.restart}</SheetButton>

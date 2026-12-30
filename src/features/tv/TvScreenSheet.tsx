@@ -8,6 +8,7 @@ import { useToast } from '../../state/toastStore';
 import { phoneLink, tvPageUrl, useTvLink } from '../../tv/link/phone';
 import { overNetwork } from '../../tv/link/transport';
 import { Sheet } from '../../ui/Sheet';
+import { usePc } from '../../app/pc';
 
 function Choice<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: readonly (readonly [T, string])[]; onChange: (v: T) => void }) {
   return (
@@ -114,12 +115,14 @@ export function TvScreenSheet({ onClose }: { onClose: () => void }) {
   const { status, plain } = useTvLink();
   const settings = useSettings();
   const linked = status === 'on' || status === 'lost';
+  // On a PC the workout screen keeps its picture: there is room for both.
+  const pc = usePc();
   return (
     <Sheet title={t.tvLink.title} onClose={onClose}>
       {!linked ? <><p className="-mt-1 mb-4 text-muted">{t.tvLink.intro}</p><Connect /></> : (
         <>
           <p role="status" className={`-mt-1 mb-4 font-semibold ${status === 'on' ? 'text-done' : 'text-ready'}`}>{status === 'on' ? t.tvLink.connected : t.tvLink.lost}</p>
-          <Switch label={t.tvLink.remote} help={t.tvLink.remoteHelp} on={!plain} onChange={(v) => useTvLink.setState({ plain: !v })} />
+          {!pc && <Switch label={t.tvLink.remote} help={t.tvLink.remoteHelp} on={!plain} onChange={(v) => useTvLink.setState({ plain: !v })} />}
           <h3 className="mt-3 mb-2 text-sm font-semibold tracking-wide text-muted uppercase">{t.tvLink.onTv}</h3>
           {settings && <TvDisplaySettings settings={settings} />}
           <button onClick={() => { phoneLink.disconnect(); onClose(); }} className="mt-4 min-h-12 w-full rounded-xl border border-line font-semibold text-danger">{t.tvLink.disconnect}</button>

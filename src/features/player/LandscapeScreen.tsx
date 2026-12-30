@@ -40,7 +40,7 @@ const Tool = ({ label, onClick, children }: { label: string; onClick: () => void
 );
 
 /** The demonstration's own controls. They never touch the workout. */
-function DemoTools({ id, shown, paused, onPaused, onReplay }: { id: string; shown: VisualKind; paused: boolean; onPaused: (v: boolean) => void; onReplay: () => void }) {
+export function DemoTools({ id, shown, paused, onPaused, onReplay }: { id: string; shown: VisualKind; paused: boolean; onPaused: (v: boolean) => void; onReplay: () => void }) {
   const kinds = availableKinds(useExerciseVisuals(id));
   const other = kinds[(kinds.indexOf(shown) + 1) % kinds.length];
   const moves = shown !== 'illustration';
