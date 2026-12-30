@@ -67,7 +67,7 @@ export function LibraryPage({ selectedId }: { selectedId?: string | null } = {})
   );
   return (
     <div className={panel ? 'grid h-full min-[1500px]:grid-cols-[250px_minmax(0,1fr)]' : 'contents'}>
-    {panel && <aside aria-label={t.library.filters} className="hidden min-h-0 overflow-x-hidden overflow-y-auto border-r border-line py-4 pr-4 pl-8 min-[1500px]:block"><FilterSections categories={categories} equipment={equipment} /></aside>}
+    {panel && <aside {...tour('library.filters')} aria-label={t.library.filters} className="hidden min-h-0 overflow-x-hidden overflow-y-auto border-r border-line py-4 pr-4 pl-8 min-[1500px]:block"><FilterSections categories={categories} equipment={equipment} /></aside>}
     <div className="flex h-full min-h-0 flex-col">
       <header className="pt-safe sticky top-0 z-10 border-b border-line bg-bg/95 px-4 pb-3 backdrop-blur sideways:flex sideways:flex-wrap sideways:items-center sideways:gap-x-3 sideways:gap-y-2 sideways:pb-2">
         <div className="mb-3 flex items-center justify-between sideways:order-2 sideways:mb-0 sideways:gap-3">

@@ -45,6 +45,8 @@ Kept in local storage per account (`levelapp-guides:prefs|activity|updates:<acco
 | Coach | `coach.ask` | how to ask | `/coach` | describe, topics, Profile | – | creating a plan |
 | Settings | `settings.choose-guides` | where to choose guides | `/settings/guides` | areas, list | only from What's New | the switches |
 
+On a PC (D169) the same guides run: the controls keep their names, and on wide windows `library.filters` is the open list of filters at the side.
+
 Left out on purpose: **Free Run** and the **workout player** (a clock may be running; the player is explained in words instead), **editors** (every change is saved at once), **Account and Administration** (personal data, few people).
 
 ## How a tour behaves
