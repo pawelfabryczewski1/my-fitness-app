@@ -7,7 +7,11 @@
     <meta name="theme-color" content="#0b0d10" />
     <title>LevelApp TV</title>
     <!-- Smart TV browsers can be years old. -->
-    <script>if (typeof globalThis === 'undefined') window.globalThis = window; if (!window.queueMicrotask) window.queueMicrotask = function (f) { Promise.resolve().then(f); };</script>
+    <script>if (typeof globalThis === 'undefined') window.globalThis = window; if (!window.queueMicrotask) window.queueMicrotask = function (f) { Promise.resolve().then(f); };
+      // Chromium 69 (Samsung 2020) has neither. The connection needs the first for every message it sends.
+      if (!Object.fromEntries) Object.fromEntries = function (list) { var o = {}; Array.from(list).forEach(function (e) { o[e[0]] = e[1]; }); return o; };
+      if (!Promise.allSettled) Promise.allSettled = function (list) { return Promise.all(Array.from(list).map(function (p) { return Promise.resolve(p).then(function (value) { return { status: 'fulfilled', value: value }; }, function (reason) { return { status: 'rejected', reason: reason }; }); })); };
+    </script>
   </head>
   <body>
     <div id="root"></div>
