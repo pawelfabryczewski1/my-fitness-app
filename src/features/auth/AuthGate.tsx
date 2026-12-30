@@ -1,7 +1,7 @@
 // Shown instead of the app until the user is signed in (when this build has accounts).
 // Sign in, register, forgot password, set password (invitation / reset links), two-step
 // verification, waiting for approval, suspended. Without accounts it renders the app directly.
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { accessCall, appUrl, getClient, rpc } from '../../access/client';
 import { clearFlow, continueAsGuest, loadPublicConfig, refreshMe, signIn, signOut, useAccess, useAccessGate } from '../../access/session';
 import { useSync } from '../../data/sync/sync';
@@ -10,12 +10,16 @@ import { LogoLockup } from '../../brand/Logo';
 import { t } from '../../i18n/en';
 import { Button, Field, Notice, TextInput } from '../admin/ui';
 import { Sheet } from '../../ui/Sheet';
+import { useTvInvite } from '../../tv/invite';
+
+const SafariHint = lazy(() => import('../tv/TvInvite').then((m) => ({ default: m.SafariHint })));
 
 const ta = t.access;
 
 export function AuthGate({ children }: { children: ReactNode }) {
   const gate = useAccessGate();
   const first = useSync((s) => s.first);
+  const invited = useTvInvite((s) => s.code);
   const fetching = gate === 'ready' && first;
   if (!fetching && (gate === 'local' || gate === 'ready' || gate === 'guest')) return <>{children}</>;
   return (
@@ -24,6 +28,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
         <div className="mb-6 flex justify-center"><LogoLockup height={36} /></div>
         {fetching && <p className="text-center text-muted" role="status">{t.sync.first}</p>}
         {gate === 'loading' && <p className="text-center text-muted" role="status">{ta.loading}</p>}
+        {gate === 'signedOut' && invited && <Suspense><SafariHint code={invited} /></Suspense>}
         {gate === 'signedOut' && <SignedOut />}
         {gate === 'setPassword' && <SetPassword />}
         {gate === 'mfa' && <MfaChallenge />}

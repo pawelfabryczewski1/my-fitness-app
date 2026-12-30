@@ -1,6 +1,7 @@
 import { ConfirmDialog } from '../../ui/Sheet';
 import { toast } from '../../state/toastStore';
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { usePc } from '../../app/pc';
 import { MediaPreferenceSettings } from '../media/MediaPreferenceSettings';
 import { useCategories, useEquipment, useExercises, useSettings } from '../../data/hooks';
 import { Collapsible } from '../../ui/Collapsible';
@@ -36,6 +37,8 @@ import { Link } from 'react-router-dom';
 import { guidesOn } from '../guides/content';
 import { UpdateDot } from '../guides/GuidesHost';
 import { calendarDefaults } from '../../domain/calendar/schedule';
+
+const PcPanes = lazy(() => import('../pc/PcPanes').then((m) => ({ default: m.PcPanes })));
 
 function LaunchSettings() {
   const p = useLaunchPrefs();
@@ -109,6 +112,7 @@ function EquipmentRow({ item, usedBy }: { item: Equipment; usedBy: number }) {
 }
 
 export function SettingsPage() {
+  const pc = usePc();
   const equipment = useEquipment();
   const exercises = useExercises();
   const [newLabel, setNewLabel] = useState('');
@@ -131,13 +135,25 @@ export function SettingsPage() {
     return m;
   }, [exercises]);
 
-  return (
+  const about = (
+    <>
+      <section className="px-4 pt-8">
+        <h2 className="text-lg font-semibold">{t.settings.storage}</h2>
+        <p className="text-sm text-muted">{persisted ? t.settings.storagePersisted : t.settings.storageNotPersisted}</p>
+      </section>
+
+      <section className="px-4 pt-6">
+        <h2 className="text-lg font-semibold">{t.settings.about}</h2>
+        <p className="text-sm text-muted">{t.settings.version} {__APP_VERSION__} · {t.settings.exercisesCount(exercises?.filter((e) => !e.deletedAt).length ?? 0)}</p>
+      </section>
+    </>
+  );
+  const page = (
     <div className="h-full overflow-y-auto pb-8">
       <header className="pt-safe px-4 pb-3">
         <h1 className="text-2xl font-bold">{t.settings.title}</h1>
       </header>
-      <AccountSection />
-      <SyncSection />
+      {pc ? <Collapsible id="account" title={t.pc.settingsAccount}><AccountSection /><SyncSection />{about}</Collapsible> : <><AccountSection /><SyncSection /></>}
 
       <h2 className="px-4 pt-2 pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{t.settings.lists}</h2>
       <Collapsible id="equipment" title={t.settings.equipment} summary={t.settings.itemsCount((equipment ?? []).filter((e) => e.available).length, (equipment ?? []).length)}>
@@ -182,7 +198,7 @@ export function SettingsPage() {
         </Link>
       )}
 
-      {isAppleDevice() && (
+      {isAppleDevice() && !pc && (
         <Collapsible id="airplay" title={t.tv.shareTitle} summary={t.tv.settingsSummary}>
           <div className="space-y-3 px-4 pb-3">
             <button onClick={() => setAirPlay(true)} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 font-bold text-on-accent"><Icon name="airplay" />{t.tv.mirrorAction}</button>
@@ -210,7 +226,7 @@ export function SettingsPage() {
             ['sound', t.player.soundOn],
             ['voice', t.player.voiceOn],
             ['vibration', `${t.player.vibrationOn}${canVibrate() ? '' : ` (${t.player.vibrationIphone})`}`],
-          ] as const).map(([key, label]) => (
+          ] as const).filter(([key]) => !pc || key !== 'vibration').map(([key, label]) => (
             <label key={key} className="flex min-h-14 items-center justify-between border-b border-line">
               <span className="text-[17px]">{label}</span>
               <input type="checkbox" checked={settings[key]} onChange={(e) => settingsRepo.update({ [key]: e.target.checked })} className="size-7 accent-[var(--color-accent)]" />
@@ -230,7 +246,7 @@ export function SettingsPage() {
             <TransitionPicker settings={settings} />
             <p className="mt-2 text-sm text-muted">{t.settings.transitionHelp}</p>
           </div>
-          <div className="border-b border-line py-3">
+          {!pc && <div className="border-b border-line py-3">
             <div className="text-[17px]">{t.settings.cueMode}</div>
             <div className="mt-2 grid grid-cols-2 gap-2">
               {(['mix', 'loud'] as const).map((m) => (
@@ -239,7 +255,7 @@ export function SettingsPage() {
               ))}
             </div>
             <p className="mt-2 text-sm text-muted">{(settings.cueAudioMode ?? 'mix') === 'mix' ? t.settings.cueModeMixHelp : t.settings.cueModeLoudHelp}</p>
-          </div>
+          </div>}
           <div className="border-b border-line py-3">
             <div className="text-[17px]">{t.settings.infoPause}</div>
             <div className="mt-2 grid grid-cols-2 gap-2">
@@ -307,15 +323,8 @@ export function SettingsPage() {
       <Collapsible id="suggestions" title={t.suggest.mine}><MySuggestions /></Collapsible>
       {settings && (!accounts || contentAdmin) && <Collapsible id="admin" title={accounts ? t.admin.contentSection : t.admin.section} summary={!accounts && settings.adminMode ? t.admin.mode : undefined}><AdminSection settings={settings} /></Collapsible>}
 
-      <section className="px-4 pt-8">
-        <h2 className="text-lg font-semibold">{t.settings.storage}</h2>
-        <p className="text-sm text-muted">{persisted ? t.settings.storagePersisted : t.settings.storageNotPersisted}</p>
-      </section>
-
-      <section className="px-4 pt-6">
-        <h2 className="text-lg font-semibold">{t.settings.about}</h2>
-        <p className="text-sm text-muted">{t.settings.version} {__APP_VERSION__} · {t.settings.exercisesCount(exercises?.filter((e) => !e.deletedAt).length ?? 0)}</p>
-      </section>
+      {!pc && about}
     </div>
   );
+  return pc ? <Suspense><PcPanes first="account" label={t.settings.title}>{page}</PcPanes></Suspense> : page;
 }

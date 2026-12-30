@@ -63,7 +63,7 @@ export function EntryCard({ e, data, onOpen, drag }: { e: ScheduledWorkout; data
         <button {...attributes} {...listeners} className="flex w-10 shrink-0 touch-none items-center justify-center text-xl text-muted" aria-label={t.calendar.dragHint}>⠿</button>
       )}
       <button onClick={onOpen} className={`min-w-0 flex-1 px-3 py-2 text-left ${drag && s !== 'completed' ? 'pl-0' : ''}`}>
-        <div className="flex items-center gap-2">
+        <div data-card="" className="flex items-center gap-2">
           <span className={`min-w-0 flex-1 truncate text-[17px] font-semibold ${s === 'skipped' ? 'text-muted line-through' : ''}`}>{c?.name ?? t.calendar.workoutGone}</span>
           <StatusPill s={s} />
         </div>
@@ -81,7 +81,7 @@ export function EntryCard({ e, data, onOpen, drag }: { e: ScheduledWorkout; data
 /** A finished workout that wasn't on the calendar. */
 export function UnplannedCard({ s, tz, onOpen }: { s: WorkoutSession; tz: string; onOpen: () => void }) {
   return (
-    <button onClick={onOpen} className="flex w-full items-center gap-2 rounded-2xl border border-dashed border-line bg-surface px-3 py-2 text-left">
+    <button data-card="" onClick={onOpen} className="flex w-full items-center gap-2 rounded-2xl border border-dashed border-line bg-surface px-3 py-2 text-left">
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[17px] font-semibold">{s.circuitSnapshot?.name ?? '—'}</span>
         <span className="block text-[15px] text-muted">{timeIn(s.startedAt, tz)} · {t.calendar.min(Math.max(1, Math.round(s.activeDurationMs / 60000)))}</span>

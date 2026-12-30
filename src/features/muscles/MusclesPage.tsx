@@ -125,7 +125,7 @@ export function MusclesPage() {
 
   return (
     <div className="flex h-full flex-col">
-      <div ref={scroller} onScroll={(e) => { place = e.currentTarget.scrollTop; }} className="min-h-0 flex-1 overflow-y-auto pb-8">
+      <div ref={scroller} onScroll={(e) => { place = e.currentTarget.scrollTop; }} className="min-h-0 flex-1 overflow-y-auto pb-8 pc:px-4">
         <h1 className="sr-only">{tm.title}</h1>
         <div className="lg:grid lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:items-start">
           <section aria-label={tm.title} className="mx-4 mt-2 rounded-3xl bg-surface p-3 lg:sticky lg:top-2 lg:mr-0">
@@ -198,7 +198,7 @@ export function MusclesPage() {
                 return rows.length > 0 && (
                   <div key={r}>
                     <h3 className="pt-4 text-sm font-bold uppercase tracking-wide text-muted">{tm.regions[r]}</h3>
-                    <ul>
+                    <ul className="pc:min-[1500px]:grid pc:min-[1500px]:grid-cols-2 pc:min-[1500px]:gap-x-8">
                       {rows.map((g) => (
                         <li key={g.key} className="border-b border-line">
                           <button type="button" aria-pressed={group?.key === g.key} onClick={() => fromList(g)} className={`flex min-h-14 w-full items-center gap-3 py-2 text-left ${group?.key === g.key ? 'font-bold' : ''}`}>

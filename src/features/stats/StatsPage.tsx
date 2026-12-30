@@ -83,7 +83,7 @@ export function StatsPage() {
   }
 
   return (
-    <div className="h-full overflow-y-auto pb-8">
+    <div className="h-full overflow-y-auto pb-8 pc:px-4">
       <h1 className="sr-only">{t.stats.title}</h1>
 
       <h2 className="px-4 pt-3 pb-2 text-lg font-bold">{t.stats.overview}</h2>

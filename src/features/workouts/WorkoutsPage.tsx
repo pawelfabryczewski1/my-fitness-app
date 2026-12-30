@@ -29,7 +29,8 @@ import { useToast } from '../../state/toastStore';
 import { LEVELS } from '../../domain/circuit/profile';
 import { useEquipmentMap } from './WorkoutMeta';
 import { WorkoutCard, type WorkoutCardProps } from './WorkoutCard';
-import { FolderSheet, WorkoutFilterSheet, type FilterOptions } from './WorkoutFilterSheet';
+import { FolderSheet, WorkoutFilterGroups, WorkoutFilterSheet, type FilterOptions } from './WorkoutFilterSheet';
+import { usePc } from '../../app/pc';
 import { useCan } from '../../access/session';
 import { Loading } from '../../ui/Loading';
 import { useProgressiveList } from '../../ui/useProgressiveList';
@@ -58,6 +59,8 @@ function DraggableCard(props: WorkoutCardProps) {
 }
 
 const te = t.ui.empty;
+/** PC: the filters stay open beside the list. Only a matter of this window, so it is kept in this browser. */
+const SIDE_KEY = 'workouts-side-filters';
 
 export function WorkoutsPage() {
   const circuits = useCircuits();
@@ -73,6 +76,9 @@ export function WorkoutsPage() {
   }), [picked, journeys, folders]);
   const { folderId, favoritesOnly } = filters;
   const [showFilters, setShowFilters] = useState(false);
+  const pc = usePc();
+  const [side, setSide] = useState(() => localStorage.getItem(SIDE_KEY) === '1');
+  const toggleSide = () => { setSide(!side); localStorage.setItem(SIDE_KEY, side ? '0' : '1'); };
   const [showFolders, setShowFolders] = useState(false);
   const data = useCalendarData();
   const deferredQuery = useDeferredValue(query);
@@ -176,8 +182,15 @@ export function WorkoutsPage() {
 
   return (
     <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={(e) => { useToast.getState().hide(); setDragging(String(e.active.id)); }} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
+    <div className={pc && side ? 'grid h-full grid-cols-[300px_minmax(0,1fr)]' : 'contents'}>
+    {pc && side && (
+      <aside aria-label={t.workouts.advancedFilters} className="min-h-0 overflow-y-auto border-r border-line py-3 pr-4 pl-8">
+        <div className="mb-2 flex items-center justify-between"><h2 className="text-lg font-bold">{t.workouts.advancedFilters}</h2><button onClick={toggleSide} aria-label={t.pc.filtersHide} className="flex size-11 items-center justify-center rounded-xl text-xl text-muted">✕</button></div>
+        <WorkoutFilterGroups options={options} folders={folders} facets={found.map(({ c }) => facets.get(c.id)!)} />
+      </aside>
+    )}
     <div ref={list.scrollRef} className="relative h-full overflow-y-auto">
-      <header className="flex items-center gap-3 px-4 py-2">
+      <header className="flex items-center gap-3 px-4 py-2 pc:px-8">
         <h1 className="min-w-0 text-2xl font-bold">{t.workouts.title}</h1>
         {guidesOn() && <AreaHelp className="-ml-3 min-[480px]:hidden" />}
         <span className="flex-1" />
@@ -186,7 +199,7 @@ export function WorkoutsPage() {
 
       {/* Search results matter more than the overview, so it steps aside while you search. */}
       {canTrain && !cards && !query.trim() && (
-        <div className="space-y-3 px-4 pb-3">
+        <div className="space-y-3 px-4 pb-3 pc:px-8">
           <ContinueCard data={data} />
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:items-start lg:gap-6">
             <ActiveJourneys data={data} />
@@ -195,7 +208,7 @@ export function WorkoutsPage() {
         </div>
       )}
 
-      <div ref={collection} className="sticky top-0 z-20 border-b border-line bg-bg px-4 py-2">
+      <div ref={collection} className="sticky top-0 z-20 border-b border-line bg-bg px-4 py-2 pc:px-8">
         {dragging ? (
           <div className="rounded-2xl border-2 border-dashed border-accent p-3">
             <p className="mb-2 text-sm font-semibold text-accent">{t.workouts.dropOnFolder}</p>
@@ -213,7 +226,7 @@ export function WorkoutsPage() {
                   className="h-12 w-full rounded-xl border border-line bg-surface pr-12 pl-3 placeholder:text-muted [&::-webkit-search-cancel-button]:hidden" />
                 {query && <button onClick={() => setQuery('')} aria-label={t.workouts.clearSearch} className="absolute top-0 right-0 flex size-12 items-center justify-center text-xl text-muted">✕</button>}
               </div>
-              <button onClick={() => setShowFilters(true)} aria-label={`${t.workouts.advancedFilters}${activeCount ? ` (${activeCount})` : ''}`}
+              <button onClick={() => (pc ? toggleSide() : setShowFilters(true))} aria-expanded={pc ? side : undefined} aria-label={`${t.workouts.advancedFilters}${activeCount ? ` (${activeCount})` : ''}`}
                 className={`flex min-h-12 min-w-12 items-center justify-center gap-1 rounded-xl border px-3 font-bold ${activeCount ? 'border-accent bg-accent text-on-accent' : 'border-line bg-surface'}`}>
                 <Icon name="filter" />{activeCount > 0 && activeCount}
               </button>
@@ -240,7 +253,7 @@ export function WorkoutsPage() {
 
       {browsing ? <Discover data={data} circuits={circuits} folders={folders} facets={facets} onList={() => { setShowList(true); collection.current?.parentElement?.scrollTo({ top: 0 }); }} /> : (
       /* Full height while filtering, so a short result can still reach the top of the screen. */
-      <div className={`px-4 pt-1 pb-6 ${unfiltered ? '' : 'min-h-full'}`}>
+      <div className={`px-4 pt-1 pb-6 pc:px-8 ${unfiltered ? '' : 'min-h-full'}`}>
         {circuits.length > 0 && (
           <div className="flex min-h-12 flex-wrap items-center gap-x-2 pb-1">
             <p className="basis-full pt-1 text-sm font-semibold whitespace-nowrap text-muted sm:flex-1 sm:basis-auto sm:pt-0" role="status">{unfiltered ? t.workouts.count(visible.length) : t.workouts.countOf(visible.length, circuits.length)}</p>
@@ -266,7 +279,7 @@ export function WorkoutsPage() {
               : <EmptyState icon="search" title={query.trim() ? t.workouts.noMatch(query.trim()) : t.workouts.noneHere} text={t.workouts.noMatchHint}
                   actions={[{ label: te.showAll, onClick: clearAll }, !!query.trim() && activeCount > 0 && { label: te.clearFilters, onClick: () => setFilters(NO_FILTERS) }]} />}</div>
         ) : (
-          <ul className={view === 'grid' ? 'grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4' : `grid grid-cols-1 lg:grid-cols-2 ${view === 'compact' ? 'gap-1.5 lg:gap-x-3' : 'gap-2 lg:gap-3'}`}>
+          <ul className={view === 'grid' ? 'grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 pc:grid-cols-[repeat(auto-fill,minmax(250px,1fr))]' : `grid grid-cols-1 lg:grid-cols-2 pc:grid-cols-[repeat(auto-fill,minmax(340px,1fr))] ${view === 'compact' ? 'gap-1.5 lg:gap-x-3' : 'gap-2 lg:gap-3'}`}>
             {list.shown.map(({ c, via }) => <DraggableCard key={c.id} c={c} summary={summaries.get(c.id)} via={via} exMap={exMap} eqByKey={eqByKey} journeys={journeys} view={view} />)}
           </ul>
         )}
@@ -360,6 +373,7 @@ export function WorkoutsPage() {
       <DragOverlay dropAnimation={null}>
         {dragging && <div className="inline-block max-w-60 truncate rounded-2xl border-2 border-accent bg-surface-2 px-4 py-3 text-lg font-bold shadow-2xl">{circuits.find((x) => x.id === dragging)?.name}</div>}
       </DragOverlay>
+    </div>
     </div>
     </DndContext>
   );

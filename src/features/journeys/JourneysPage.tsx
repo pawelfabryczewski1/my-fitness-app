@@ -53,7 +53,7 @@ export function JourneysPage() {
 
   return (
     <div className="flex h-full flex-col">
-      <header className="pt-safe border-b border-line px-4 pb-3">
+      <header className="pt-safe border-b border-line px-4 pb-3 pc:px-8">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">{t.journeys.title}</h1>
           <button {...tour('journeys.new')} onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {t.journeys.new}</button>
@@ -64,7 +64,7 @@ export function JourneysPage() {
           ))}
         </ScrollRow>
       </header>
-      <div className="flex-1 overflow-y-auto px-4 py-4">
+      <div className="flex-1 overflow-y-auto px-4 py-4 pc:px-8">
         {group === 'active' && active.length > 0 && (
           <div className="mb-3 grid grid-cols-3 gap-2">
             <Stat label={t.journeys.last7} value={t.journeys.ofPlan(sum((v) => v.p.thisWeek), sum((v) => v.p.weekly))} sub={t.journeys.workouts.toLowerCase()} />
@@ -78,7 +78,7 @@ export function JourneysPage() {
           <EmptyState icon="target" title={t.ui.empty.journeys[group][0]} text={t.ui.empty.journeys[group][1]}
             actions={[canTrain && (group === 'active' || !counts.active) ? { label: t.ui.empty.newJourney, onClick: () => setShowNew(true) } : { label: t.ui.empty.showActive, onClick: () => setGroup('active') }]} />
         ) : (
-          <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">{visible.map(({ v }) => <li key={v.j.id} className="min-w-0"><JourneyCard v={v} /></li>)}</ul>
+          <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2 pc:min-[1500px]:grid-cols-3">{visible.map(({ v }) => <li key={v.j.id} className="min-w-0"><JourneyCard v={v} /></li>)}</ul>
         )}
         {group === 'active' && <GuidedList defs={offered} canEdit={canEdit} />}
       </div>

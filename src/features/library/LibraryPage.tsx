@@ -12,13 +12,17 @@ import { useProgressiveList } from '../../ui/useProgressiveList';
 import { ExerciseRow, SelectableExerciseRow } from './ExerciseRow';
 import { AddToWorkoutSheet } from '../workouts/AddToWorkoutSheet';
 import { appendExercises } from '../../domain/circuit/factory';
-import { FilterSheet } from './FilterSheet';
+import { FilterSections, FilterSheet } from './FilterSheet';
 import { Loading } from '../../ui/Loading';
 import { tour } from '../../ui/tour';
 import { guidesOn } from '../guides/content';
 import { AreaHelp } from '../guides/GuidesHost';
 
-export function LibraryPage() {
+/** `selectedId`: on a PC, the exercise open beside the list (null = none yet). */
+export function LibraryPage({ selectedId }: { selectedId?: string | null } = {}) {
+  const panel = selectedId !== undefined;
+  /** Beside the open exercise there is room for one column. */
+  const columns = panel ? '' : 'lg:grid lg:grid-cols-2 lg:gap-x-6';
   const exercises = useExercises();
   const equipment = useEquipment();
   const categories = useCategories();
@@ -56,8 +60,15 @@ export function LibraryPage() {
     ...filters.difficulty.map((k) => ({ k, label: t.difficulty[k], off: () => toggle('difficulty', k) })),
   ];
 
+  const filtersChip = (
+    <Chip {...tour('library.filters')} active={count > 0} onClick={() => setShowFilters(true)}>
+      {t.library.filters}{count > 0 ? ` (${count})` : ''}
+    </Chip>
+  );
   return (
-    <div className="flex h-full flex-col">
+    <div className={panel ? 'grid h-full min-[1500px]:grid-cols-[250px_minmax(0,1fr)]' : 'contents'}>
+    {panel && <aside {...tour('library.filters')} aria-label={t.library.filters} className="hidden min-h-0 overflow-x-hidden overflow-y-auto border-r border-line py-4 pr-4 pl-8 min-[1500px]:block"><FilterSections categories={categories} equipment={equipment} /></aside>}
+    <div className="flex h-full min-h-0 flex-col">
       <header className="pt-safe sticky top-0 z-10 border-b border-line bg-bg/95 px-4 pb-3 backdrop-blur sideways:flex sideways:flex-wrap sideways:items-center sideways:gap-x-3 sideways:gap-y-2 sideways:pb-2">
         <div className="mb-3 flex items-center justify-between sideways:order-2 sideways:mb-0 sideways:gap-3">
           <h1 className={`text-2xl font-bold ${selectMode ? 'sideways:text-lg' : 'sideways:sr-only'}`}>{selectMode ? t.multi.selected(selected.length) : t.library.title}</h1>
@@ -74,9 +85,7 @@ export function LibraryPage() {
         </div>
         <div {...tour('library.search')} className="sideways:flex-1"><SearchField value={query} onChange={setQuery} placeholder={t.library.searchPlaceholder} /></div>
         <ScrollRow className="-mx-4 mt-2 sideways:order-3 sideways:mt-0 sideways:w-[calc(100%+2rem)]" label={t.library.filters}>
-          <Chip {...tour('library.filters')} active={count > 0} onClick={() => setShowFilters(true)}>
-            {t.library.filters}{count > 0 ? ` (${count})` : ''}
-          </Chip>
+          {panel ? <span className="contents min-[1500px]:hidden">{filtersChip}</span> : filtersChip}
           <Chip active={filters.favoritesOnly} onClick={() => setFilters({ ...filters, favoritesOnly: !filters.favoritesOnly })}>★ {t.library.favorites}</Chip>
           <Chip {...tour('library.mine')} active={filters.onlyAvailable} onClick={() => setFilters({ ...filters, onlyAvailable: !filters.onlyAvailable })}>{t.library.onlyAvailable}</Chip>
           {activeChips.map((c) => (
@@ -92,7 +101,7 @@ export function LibraryPage() {
         {showRecent && (
           <section>
             <h2 className="px-4 pt-4 pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{t.library.recent}</h2>
-            <ul className="lg:grid lg:grid-cols-2 lg:gap-x-6">{recent.map((ex) => <ExerciseRow key={`r-${ex.id}`} ex={ex} equipmentByKey={equipmentByKey} />)}</ul>
+            <ul className={columns}>{recent.map((ex) => <ExerciseRow key={`r-${ex.id}`} selected={panel && ex.id === selectedId} ex={ex} equipmentByKey={equipmentByKey} />)}</ul>
           </section>
         )}
         <div className="flex items-end pr-1">
@@ -102,9 +111,9 @@ export function LibraryPage() {
         {results.length === 0 ? (
           <div {...tour('library.none')}><NoExercises query={query} favorites={filters.favoritesOnly} onClear={() => { setQuery(''); setFilters(EMPTY_FILTERS); }} create={selectMode ? undefined : { label: t.ui.empty.addExercise, to: '/library/new' }} /></div>
         ) : (
-          <ul className="lg:grid lg:grid-cols-2 lg:gap-x-6">{list.shown.map((ex) => (selectMode
+          <ul className={columns}>{list.shown.map((ex) => (selectMode
             ? <SelectableExerciseRow key={ex.id} ex={ex} equipmentByKey={equipmentByKey} order={selected.indexOf(ex.id)} onToggle={() => toggleSelected(ex.id)} />
-            : <ExerciseRow key={ex.id} ex={ex} equipmentByKey={equipmentByKey} />))}</ul>
+            : <ExerciseRow key={ex.id} selected={panel && ex.id === selectedId} ex={ex} equipmentByKey={equipmentByKey} />))}</ul>
         )}
         <div ref={list.endRef} />
       </div>
@@ -130,6 +139,7 @@ export function LibraryPage() {
       {showFilters && (
         <FilterSheet categories={categories} equipment={equipment} onClose={() => setShowFilters(false)} resultCount={results.length} />
       )}
+    </div>
     </div>
   );
 }

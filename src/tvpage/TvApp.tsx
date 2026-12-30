@@ -5,7 +5,8 @@ import { cleanCode, isCode, leftMs, newCode } from '../domain/tv/protocol';
 import { tvScreenEn as w } from '../i18n/tvScreen.en';
 import { createReceiver, type TvState } from '../tv/link/receiver';
 import { appRooms, overNetwork } from '../tv/link/transport';
-import { Finished, Pairing, Ready, Workout } from './screens';
+import { Finished, Pairing, Ready, Remote, Workout } from './screens';
+import { useRemote } from './useRemote';
 
 const KEY = 'tv-code';
 const random = (n: number) => crypto.getRandomValues(new Uint32Array(n));
@@ -69,6 +70,11 @@ export function TvApp() {
   const running = scene?.mode === 'run';
   useWakeLock(status !== 'waiting');
 
+  // Not while the phone is away: a button that does nothing is worse than none.
+  const canAsk = running && status === 'on' && !!scene?.display.remote;
+  const needsSound = status === 'on' && !!scene?.sound && !audible;
+  const remote = useRemote({ scene, active: canAsk, soundFirst: needsSound, ask: (what) => link.current?.ask(what) });
+
   const now = link.current?.phoneNow();
   // Draws often enough for the seconds to change on time; what is drawn always comes from the phone's clock.
   useEffect(() => {
@@ -93,7 +99,9 @@ export function TvApp() {
     <div className="tv">
       {body}
       {status === 'lost' && running && <p className="notice" role="status">{w.lost}</p>}
-      {status === 'on' && scene?.sound && !audible && <p className="notice quiet">{w.soundHint}</p>}
+      {canAsk && remote.shown && <Remote still={!!scene.paused || !!scene.held} armed={remote.armed} onToggle={remote.toggle} onStep={remote.step} />}
+      {canAsk && remote.silent && <p className="notice" role="status">{w.noAnswer}</p>}
+      {needsSound && !remote.silent && <p className="notice quiet">{w.soundHint}</p>}
     </div>
   );
 }

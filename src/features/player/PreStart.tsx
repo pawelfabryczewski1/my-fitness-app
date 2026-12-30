@@ -11,6 +11,8 @@ import { CueToggles, TransitionPicker } from './CueToggles';
 import { t } from '../../i18n/en';
 import { formatLength, isRun } from '../../domain/running/pace';
 import { speedLine } from '../running/parts';
+import { usePc } from '../../app/pc';
+import { ExerciseThumb } from '../media/ExerciseVisual';
 import { AirPlayButton } from '../tv/AirPlayButton';
 import { AutoNextSwitch, Switch } from '../tv/TvScreenSheet';
 import { TvFeed } from '../tv/TvFeed';
@@ -35,7 +37,32 @@ function runDose(ex: Exercise | undefined, sec = 0): string | undefined {
   return `${formatLength(sec)}${speed ? ` (${speed})` : ''}`;
 }
 
+/** With room for it, every exercise has its picture and a line of its own. */
+function PcOverview({ circuit, exMap }: Pick<Props, 'circuit' | 'exMap'>) {
+  return (
+    <ol className="space-y-4 pb-6">
+      {circuit.blocks.filter((b) => b.exercises.length).map((b) => (
+        <li key={b.id} className="rounded-3xl bg-surface p-4">
+          <h3 className="mb-2 text-lg font-bold">{b.name} <span className="font-normal text-muted">{b.format?.type === 'amrap' ? `AMRAP ${formatDuration(b.format.capSec)}` : b.format?.type === 'emom' ? `EMOM ${b.format.minutes} min` : `${b.rounds}×`}</span></h3>
+          <ul className="grid grid-cols-1 gap-x-6 min-[1360px]:grid-cols-2">
+            {b.exercises.map((x) => {
+              const ex = exMap.get(x.exerciseId);
+              return (
+                <li key={x.id} className="flex min-h-18 items-center gap-3 py-1.5">
+                  <div className="h-14 w-20 shrink-0 rounded-xl bg-bg [--visual-radius:0.5rem]">{ex && <ExerciseThumb exercise={ex} className="size-full" />}</div>
+                  <span className="min-w-0"><span className="line-clamp-2 leading-tight font-semibold">{ex?.name ?? '?'}</span><span className="text-[15px] text-muted">{x.mode === 'time' ? runDose(ex, x.durationSec) ?? `${x.durationSec} s` : t.player.reps(x.reps ?? 0)}{x.weightKg ? ` · ${x.weightKg}\u00a0kg` : ''}</span></span>
+                </li>
+              );
+            })}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, onBack, journeyName, backLabel }: Props) {
+  const pc = usePc();
   const [checked, setChecked] = useState<string[]>([]);
   const picture = settings.workoutPicture ?? 'animated';
   /** Connecting before the start is easiest: the first exercise is already on the TV. */
@@ -44,25 +71,8 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
     settings.sound || settings.voice ? [settings.sound && t.player.soundOn, settings.voice && t.player.voiceOn].filter(Boolean).join(' + ') : t.player.silent,
     picture === 'animated' ? t.media.pref[settings.exerciseMedia ?? 'auto'] : t.settings.picture[picture],
   ].join(' · ');
-  return (
-    <div className="px-safe flex h-full flex-col">
-      <header className="pt-safe flex items-center justify-between px-2 pb-2">
-        <button onClick={onBack} className="min-h-12 px-2 text-lg text-accent">‹ {backLabel ? backLabel : journeyName ? t.journeys.back : t.builder.back}</button>
-        {firstId && <AirPlayButton workout />}
-      </header>
-      <TvFeed exerciseId={firstId} playing />
-      <div tabIndex={0} role="region" aria-label={t.builder.aboutWorkout} className="flex-1 overflow-y-auto px-4">
-        {journeyName && <div className="mb-1 text-[15px] font-semibold text-accent">{t.journeys.startedFrom(journeyName)}</div>}
-        <h1 className="text-3xl font-black leading-tight">{circuit.name}</h1>
-        <WorkoutFacts c={circuit} s={summary} exMap={exMap} className="mt-2" />
-        <CountsTowards c={circuit} className="mt-3" />
-        {circuit.description && (
-          <details className="mt-3 rounded-2xl bg-surface p-3 text-[15px]">
-            <summary className="flex min-h-11 items-center cursor-pointer font-semibold">{t.builder.aboutWorkout}</summary>
-            <p className="mt-2 whitespace-pre-line">{circuit.description}</p>
-          </details>
-        )}
-
+  const equipment = (
+      <>
         <h2 className="mt-5 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.player.equipmentCheck}</h2>
         {summary.equipmentKeys.length === 0 ? (
           <p className="text-[17px]">{t.player.noEquipment}</p>
@@ -83,9 +93,31 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
             })}
           </ul>
         )}
+      </>
+  );
+  return (
+    <div className="px-safe flex h-full flex-col pc:mx-auto pc:grid pc:max-w-[1500px] pc:grid-cols-[minmax(0,1fr)_clamp(380px,30%,460px)] pc:grid-rows-[auto_minmax(0,1fr)] pc:gap-x-8 pc:px-8">
+      <header className="pt-safe flex items-center justify-between px-2 pb-2 pc:col-span-2 pc:px-0">
+        <button onClick={onBack} className="min-h-12 px-2 text-lg text-accent">‹ {backLabel ? backLabel : journeyName ? t.journeys.back : t.builder.back}</button>
+        {firstId && <AirPlayButton workout />}
+      </header>
+      <TvFeed exerciseId={firstId} playing />
+      <div tabIndex={0} role="region" aria-label={t.builder.aboutWorkout} className="flex-1 overflow-y-auto px-4 pc:pl-0">
+        {journeyName && <div className="mb-1 text-[15px] font-semibold text-accent">{t.journeys.startedFrom(journeyName)}</div>}
+        <h1 className="text-3xl font-black leading-tight">{circuit.name}</h1>
+        <WorkoutFacts c={circuit} s={summary} exMap={exMap} className="mt-2" />
+        <CountsTowards c={circuit} className="mt-3" />
+        {circuit.description && (
+          <details className="mt-3 rounded-2xl bg-surface p-3 text-[15px]">
+            <summary className="flex min-h-11 items-center cursor-pointer font-semibold">{t.builder.aboutWorkout}</summary>
+            <p className="mt-2 whitespace-pre-line">{circuit.description}</p>
+          </details>
+        )}
+
+        {!pc && equipment}
 
         <h2 className="mt-5 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t.player.overview}</h2>
-        <ol className="space-y-3 pb-4">
+        {pc ? <PcOverview circuit={circuit} exMap={exMap} /> : <ol className="space-y-3 pb-4">
           {circuit.blocks.filter((b) => b.exercises.length).map((b) => (
             <li key={b.id} className="rounded-2xl bg-surface p-3">
               <div className="font-semibold">
@@ -99,10 +131,11 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
               </div>
             </li>
           ))}
-        </ol>
+        </ol>}
       </div>
-      <div className="pb-safe space-y-3 border-t border-line px-4 pt-3 sideways:flex sideways:items-end sideways:gap-3 sideways:space-y-0 sideways:pt-2">
-        <details className="group rounded-2xl bg-surface sideways:max-h-[60dvh] sideways:min-w-0 sideways:flex-1 sideways:overflow-y-auto">
+      <div className="pb-safe space-y-3 border-t border-line px-4 pt-3 pc:overflow-y-auto pc:border-t-0 pc:px-1 pc:pt-0 sideways:flex sideways:items-end sideways:gap-3 sideways:space-y-0 sideways:pt-2">
+        {pc && <div className="[&>h2]:mt-0">{equipment}</div>}
+        <details open={pc || undefined} className="group rounded-2xl bg-surface sideways:max-h-[60dvh] sideways:min-w-0 sideways:flex-1 sideways:overflow-y-auto">
           <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-4 [&::-webkit-details-marker]:hidden">
             <span className="min-w-0 flex-1 py-2">
               <span className="block font-semibold">{t.player.options}</span>
@@ -118,7 +151,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
               <p className="mt-1 text-sm text-muted">{t.settings.transitionHelp}</p>
             </div>
             <AutoNextSwitch settings={settings} />
-            <Switch label={t.landscape.auto} help={t.landscape.autoHelp} on={settings.autoLandscape !== false} onChange={(v) => void settingsRepo.update({ autoLandscape: v })} />
+            {!pc && <Switch label={t.landscape.auto} help={t.landscape.autoHelp} on={settings.autoLandscape !== false} onChange={(v) => void settingsRepo.update({ autoLandscape: v })} />}
             {picture !== 'none' && <StylePicker compact label={t.media.styleTitle} value={settings.pictureStyle ?? DEFAULT_PICTURE_STYLE} onChange={(pictureStyle) => void settingsRepo.update({ pictureStyle })} />}
             {picture !== 'none' && <MediaPreferencePicker settings={settings} compact />}
             <div className="grid grid-cols-3 gap-1 rounded-xl bg-bg p-1">
@@ -127,11 +160,11 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
                   className={`min-h-11 rounded-lg text-[15px] font-semibold ${picture === m ? 'bg-accent text-on-accent' : 'text-muted'}`}>{t.settings.picture[m]}</button>
               ))}
             </div>
-            {(settings.sound || settings.voice) && (settings.cueAudioMode ?? 'mix') === 'mix' && <p className="text-center text-sm text-muted">{t.player.silentHint}</p>}
+            {!pc && (settings.sound || settings.voice) && (settings.cueAudioMode ?? 'mix') === 'mix' && <p className="text-center text-sm text-muted">{t.player.silentHint}</p>}
           </div>
         </details>
         <button onClick={onStart} disabled={summary.exerciseCount === 0}
-          className="min-h-20 w-full rounded-3xl bg-done text-3xl sideways:min-h-14 sideways:flex-1 sideways:text-2xl font-black text-on-done disabled:opacity-40">▶ {t.player.start}</button>
+          className="min-h-20 w-full rounded-3xl bg-done text-3xl pc:sticky pc:bottom-0 pc:min-h-14 pc:rounded-2xl pc:text-xl sideways:min-h-14 sideways:flex-1 sideways:text-2xl font-black text-on-done disabled:opacity-40">▶ {t.player.start}</button>
       </div>
     </div>
   );

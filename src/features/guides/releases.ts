@@ -4,15 +4,21 @@ import type { CopyKey } from '../../i18n/guides.en';
 import type { AreaKey, ScreenKey } from './registry';
 
 /** Goes up by one with every release that has something to tell. */
-export const APP_BUILD = 2;
+export const APP_BUILD = 3;
 
 export const RELEASES: Release[] = [
+  { key: 'pc-tv', date: '2026-12-30', build: 3 },
   { key: 'account-sync', date: '2026-12-29', build: 2 },
   { key: 'guided-tours', date: '2026-12-27', build: 1 },
 ];
 
 export type AppAnnouncement = Announcement<ScreenKey, CopyKey, AreaKey>;
 export const ANNOUNCEMENTS: AppAnnouncement[] = [
+  {
+    id: 'pc-tv', release: 'pc-tv', area: 'workouts', category: 'new', promoteUntil: '2027-03-31',
+    title: 'updates.pc-tv.title', body: 'updates.pc-tv.body', details: 'updates.pc-tv.details',
+    action: { type: 'open', route: 'workouts' },
+  },
   {
     id: 'account-sync', release: 'account-sync', area: 'settings', category: 'new', promoteUntil: '2027-03-31',
     title: 'updates.account-sync.title', body: 'updates.account-sync.body', details: 'updates.account-sync.details',

@@ -22,6 +22,7 @@ import { JourneyIcon } from '../journeys/JourneyIcon';
 import { journeyTint } from '../journeys/tint';
 import { Loading } from '../../ui/Loading';
 import { tour } from '../../ui/tour';
+import { usePc } from '../../app/pc';
 
 const VIEWS = ['month', 'week', 'day', 'agenda'] as const;
 type View = (typeof VIEWS)[number];
@@ -125,18 +126,18 @@ export function CalendarPage() {
   return (
     <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={(e) => { setDragging(String(e.active.id)); }} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
     <div className="flex h-full flex-col">
-      <header className="pt-safe border-b border-line px-4 pb-2 sideways:grid sideways:grid-cols-[minmax(0,1fr)_auto] sideways:gap-x-3">
-        <div className="flex items-center justify-between gap-2 sideways:order-2">
+      <header className="pt-safe border-b border-line px-4 pb-2 pc:flex pc:flex-wrap pc:items-center pc:gap-x-5 pc:gap-y-2 pc:px-8 pc:pb-3 sideways:grid sideways:grid-cols-[minmax(0,1fr)_auto] sideways:gap-x-3">
+        <div className="flex items-center justify-between gap-2 pc:contents sideways:order-2">
           <h1 className="text-2xl font-bold sideways:sr-only">{t.calendar.title}</h1>
-          <button {...tour('calendar.add')} onClick={() => openSchedule({ date: (view === 'month' ? selectedDay : null) ?? (cur >= today ? cur : today) })} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent">+ {t.calendar.add}</button>
+          <button {...tour('calendar.add')} onClick={() => openSchedule({ date: (view === 'month' ? selectedDay : null) ?? (cur >= today ? cur : today) })} className="min-h-12 rounded-2xl bg-accent px-5 text-lg font-bold text-on-accent pc:order-4">+ {t.calendar.add}</button>
         </div>
-        <div {...tour('calendar.views')} className="mt-2 grid grid-cols-4 gap-1 rounded-2xl bg-surface-2 p-1 sideways:mt-0 sideways:p-0.5" role="tablist" aria-label={t.calendar.title}>
+        <div {...tour('calendar.views')} className="mt-2 grid grid-cols-4 gap-1 rounded-2xl bg-surface-2 p-1 pc:mt-0 pc:w-96 sideways:mt-0 sideways:p-0.5" role="tablist" aria-label={t.calendar.title}>
           {VIEWS.map((v) => (
             <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)}
               className={`min-h-11 rounded-xl font-semibold ${view === v ? 'bg-accent text-on-accent' : 'text-text'}`}>{t.calendar.views[v]}</button>
           ))}
         </div>
-        <div className="mt-2 flex items-center gap-1 sideways:order-3 sideways:col-span-2 sideways:mt-1">
+        <div className="mt-2 flex items-center gap-1 pc:order-3 pc:mt-0 pc:flex-1 sideways:order-3 sideways:col-span-2 sideways:mt-1">
           {view !== 'agenda' && <button onClick={() => shift(-1)} className="min-h-11 min-w-11 text-2xl text-muted" aria-label={t.calendar.prev}>‹</button>}
           <span className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold min-[380px]:text-[17px]">{rangeLabel}</span>
           {view !== 'agenda' && <button onClick={() => shift(1)} className="min-h-11 min-w-11 text-2xl text-muted" aria-label={t.calendar.next}>›</button>}
@@ -145,7 +146,7 @@ export function CalendarPage() {
             className={`flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl px-2.5 text-sm font-semibold ${filterCount ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}><span className="max-[379px]:hidden">{t.calendar.filters}</span><Icon name="filter" className="size-5 min-[380px]:hidden" />{filterCount ? ` · ${filterCount}` : ''}</button>
         </div>
         {showFilters && (
-          <div className="mt-2 space-y-2 sideways:order-4 sideways:col-span-2 sideways:min-w-0">
+          <div className="mt-2 space-y-2 pc:order-5 pc:mt-0 pc:w-full sideways:order-4 sideways:col-span-2 sideways:min-w-0">
             <ScrollRow label={t.calendar.filters}>
               {(['all', 'upcoming', 'completed'] as const).map((s) => (
                 <Chip key={s} active={status === s} onClick={() => setStatus(s)}>{s === 'all' ? t.calendar.filterAll : s === 'upcoming' ? t.calendar.filterUpcoming : t.calendar.filterCompleted}</Chip>
@@ -172,7 +173,7 @@ export function CalendarPage() {
         )}
       </header>
 
-      <div {...tour('calendar.days')} className="flex-1 overflow-y-auto px-4 pt-3 pb-8">
+      <div {...tour('calendar.days')} className="flex-1 overflow-y-auto px-4 pt-3 pb-8 pc:px-8">
         {(view !== 'day' || cur === today) && <MissedBanner data={data} onOpen={setOpenId} />}
         {view === 'week' && <WeekView data={data} start={mondayOf(cur)} byDay={byDay} unplanned={unplannedByDay} onOpen={setOpenId} onSession={(id) => navigate(`/history/${id}`)} onAdd={(d) => openSchedule({ date: d })} onDay={openDay} />}
         {view === 'day' && <DayView data={data} day={cur} byDay={byDay} unplanned={unplannedByDay} onOpen={setOpenId} onSession={(id) => navigate(`/history/${id}`)} onAdd={(d) => openSchedule({ date: d })} />}
@@ -239,7 +240,7 @@ function WeekView(p: ViewProps & { start: string; onAdd: (d: string) => void; on
   const all = days.map((d) => overviewOf(d, p.data));
   const sum = (of: (o: (typeof all)[number]) => number) => all.reduce((n, o) => n + of(o), 0);
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 pc:grid pc:grid-cols-7 pc:gap-2 pc:space-y-0 pc:[&>ul]:col-span-7 pc:[&>p]:col-span-7 pc:[&_.truncate]:whitespace-normal pc:[&_button.touch-none]:w-7 pc:[&_[data-card]]:block pc:[&_[data-card]>*]:mr-1.5 pc:[&_[data-card]>*:first-child]:block pc:[&_[data-card]>*:first-child]:mb-1 pc:[&_[data-card]>*:last-child]:inline-block">
       {sum((o) => o.done + o.planned) > 0 && <p className="px-1 text-[15px] text-muted"><span className="font-semibold text-text">{t.calendar.weekSummary(sum((o) => o.done), sum((o) => o.planned), sum((o) => o.left))}</span> · {t.calendar.min(sum((o) => o.trainedMin + o.leftMin))}</p>}
       {days.map((d, i) => {
         const empty = !(p.byDay.get(d)?.length || p.unplanned.get(d)?.length);
@@ -265,7 +266,7 @@ function MonthChip({ e, data, onTap }: { e: ScheduledWorkout; data: CalendarData
   const { setNodeRef, attributes, listeners } = useDraggable({ id: `entry:${e.id}`, disabled: s === 'completed' });
   return (
     <span ref={setNodeRef} {...attributes} {...listeners} onClick={onTap}
-      className={`block w-full touch-none truncate rounded px-0.5 text-left text-[11px] leading-4 font-semibold ${s === 'completed' ? 'bg-done/10 text-done' : s === 'missed' ? 'bg-ready/10 text-ready' : s === 'skipped' ? 'text-muted line-through' : 'bg-surface-2'}`}
+      className={`block w-full touch-none truncate rounded px-0.5 text-left text-[11px] leading-4 font-semibold pc:line-clamp-2 pc:rounded-md pc:px-1.5 pc:py-0.5 pc:text-sm pc:leading-5 pc:whitespace-normal ${s === 'completed' ? 'bg-done/10 text-done' : s === 'missed' ? 'bg-ready/10 text-ready' : s === 'skipped' ? 'text-muted line-through' : 'bg-surface-2'}`}
       style={j ? { borderLeft: `3px solid ${journeyTint(j)}` } : undefined}>
       <span aria-hidden>{STATUS_SIGN[s]}</span><span className="sr-only">{t.calendar.status[s]}: </span> {data.circuits.get(e.workoutId)?.name ?? '—'}
     </span>
@@ -275,10 +276,14 @@ function MonthChip({ e, data, onTap }: { e: ScheduledWorkout; data: CalendarData
 function MonthView(p: ViewProps & { cursor: string; selected: string | null; onSelect: (d: string | null) => void; onAdd: (d: string) => void }) {
   const cells = monthCells(p.cursor);
   const month = p.cursor.slice(0, 7);
-  const sel = p.selected && p.selected.slice(0, 7) === month ? p.selected : null;
+  const pc = usePc();
+  // On a PC the day is always open beside the month: the one you picked, else today, else the first.
+  const beside = p.data.today.slice(0, 7) === month ? p.data.today : `${month}-01`;
+  const sel = p.selected && p.selected.slice(0, 7) === month ? p.selected : pc ? beside : null;
   return (
-    <>
-      <div className="grid grid-cols-7 text-center text-[13px] text-muted">{t.calendar.weekdaysLetter.map((d, i) => <div key={i}>{d}</div>)}</div>
+    <div className={pc ? 'grid grid-cols-[minmax(0,1fr)_clamp(330px,26%,430px)] gap-6' : 'contents'}>
+    <div className={pc ? 'min-w-0' : 'contents'}>
+      <div className="grid grid-cols-7 text-center text-[13px] text-muted">{pc ? cells.slice(0, 7).map((d) => <div key={d} className="font-semibold">{fmtDay(d, { weekday: 'short' })}</div>) : t.calendar.weekdaysLetter.map((d, i) => <div key={i}>{d}</div>)}</div>
       <div className="mt-1 grid grid-cols-7 gap-1">
         {cells.map((d) => {
           const entries = p.byDay.get(d) ?? [];
@@ -286,23 +291,26 @@ function MonthView(p: ViewProps & { cursor: string; selected: string | null; onS
           const inMonth = d.slice(0, 7) === month;
           const rest = !entries.length && !extra && isRestDay(d, p.data.cal, p.data.schedule.filter((e) => e.date === d));
           return (
-            <DayDrop key={d} date={d} className={`relative min-h-20 rounded-lg border ${sel === d ? 'border-accent' : 'border-line'} ${d === p.data.today ? 'bg-accent/10' : inMonth ? 'bg-surface' : 'bg-surface/30'}`}>
+            <DayDrop key={d} date={d} className={`relative min-h-20 rounded-lg border pc:min-h-[clamp(88px,calc((100dvh-270px)/6),170px)] pc:rounded-xl ${sel === d ? 'border-accent' : 'border-line'} ${d === p.data.today ? 'bg-accent/10' : inMonth ? 'bg-surface' : 'bg-surface/30'}`}>
               <button onClick={() => p.onSelect(sel === d ? null : d)} className="absolute inset-0 flex w-full items-start px-0.5 pt-0.5 text-left" aria-label={`${fmtDay(d)}${rest ? `, ${t.calendar.restDay}` : ''}`} aria-pressed={sel === d}>
-                <span className={`flex w-full justify-between text-xs ${d === p.data.today ? 'font-bold text-accent' : inMonth ? '' : 'text-muted'}`}>{Number(d.slice(8))}{rest && <span aria-hidden className="pr-0.5 font-bold text-rest">☾</span>}</span>
+                <span className={`flex w-full justify-between text-xs pc:px-1.5 pc:pt-1 pc:text-[15px] ${d === p.data.today ? 'font-bold text-accent' : inMonth ? '' : 'text-muted'}`}>{Number(d.slice(8))}{rest && <span aria-hidden className="pr-0.5 font-bold text-rest">☾</span>}</span>
               </button>
-              <div className="pointer-events-none relative mt-5 space-y-0.5 px-0.5 pb-0.5 [&>[role=button]]:pointer-events-auto">
+              <div className="pointer-events-none relative mt-5 space-y-0.5 px-0.5 pb-0.5 pc:mt-8 pc:space-y-1 pc:px-1.5 pc:pb-1.5 [&>[role=button]]:pointer-events-auto">
                 {entries.slice(0, 3).map((e) => <MonthChip key={e.id} e={e} data={p.data} onTap={() => p.onSelect(d)} />)}
                 {entries.length > 3 && <span className="block text-[11px] text-muted">+{entries.length - 3}</span>}
-                {extra > 0 && <span className="block text-[11px] font-semibold text-done">✓ {extra}</span>}
+                {extra > 0 && (pc ? p.unplanned.get(d)!.slice(0, 2).map((s) => <span key={s.id} className="line-clamp-2 rounded-md bg-done/10 px-1.5 py-0.5 text-sm leading-5 font-semibold text-done">✓ {s.circuitSnapshot?.name}</span>) : <span className="block text-[11px] font-semibold text-done">✓ {extra}</span>)}
+                {pc && extra > 2 && <span className="block text-sm text-muted">+{extra - 2}</span>}
               </div>
             </DayDrop>
           );
         })}
       </div>
       <Legend />
-      {sel && <div className="mt-4"><DayView {...p} day={sel} /></div>}
+      {sel && !pc && <div className="mt-4"><DayView {...p} day={sel} /></div>}
       <p className="mt-3 text-center text-sm text-muted">{t.calendar.dragHint}</p>
-    </>
+    </div>
+    {pc && sel && <aside className="sticky top-0 self-start rounded-3xl border border-line bg-surface/40 p-4"><p className="mb-1 text-muted">{fmtDay(sel, { weekday: 'long', day: 'numeric', month: 'long' })}</p><DayView {...p} day={sel} /></aside>}
+    </div>
   );
 }
 
@@ -319,7 +327,7 @@ function AgendaView(p: Omit<ViewProps, 'byDay'> & { entries: ScheduledWorkout[];
     return <EmptyState icon="calendar" title={te.planned} text={te.plannedText} actions={[{ label: te.planWorkout, onClick: p.onAdd }, { label: te.toJourneys, to: '/journeys' }]} />;
   }
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 pc:mx-auto pc:max-w-3xl">
       {days.map((d) => (
         <section key={d}>
           <h2 className={`mb-1 text-sm font-bold uppercase tracking-wide ${d === today ? 'text-accent' : 'text-muted'}`}>{fmtDay(d, { weekday: 'long', day: 'numeric', month: 'short' })}{d === today ? ` · ${t.calendar.today}` : ''}</h2>

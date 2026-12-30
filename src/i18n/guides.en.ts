@@ -199,6 +199,9 @@ const copy = {
   'settings.choose.finish': 'Choose a guide',
 
   // Release notes
+  'updates.pc-tv.title': 'LevelApp on your PC and TV',
+  'updates.pc-tv.body': 'On a computer, pages use the whole window and workouts have keyboard shortcuts. Scan the QR code on the TV page to connect a TV, then pause and change exercises with its remote.',
+  'updates.pc-tv.details': 'On a computer, press ? to see all shortcuts. For a TV, open levelapp.uk/tv/ in its browser. Right and Left on the remote need two presses. You can turn the remote off in Settings, under TV screen and remote. Everything else on your phone stays the same.',
   'updates.account-sync.title': 'Your training in every browser',
   'updates.account-sync.body': 'When you are signed in, your workouts, history, journeys, calendar, photos and settings are saved in your account. Sign in anywhere and they are there.',
   'updates.account-sync.details': 'The app still works offline and saves when you are back online. Settings shows when everything was last saved. The phone calendar link and push reminders are turned on per browser.',

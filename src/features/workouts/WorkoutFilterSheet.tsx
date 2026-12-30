@@ -30,12 +30,12 @@ function Group({ title, picked, startOpen, children }: { title: string; picked: 
 }
 
 /** Every filter in one place. The number beside an option is how many workouts it gives together with the rest. */
-export function WorkoutFilterSheet({ options, folders, facets, resultCount, onClose }: {
+export function WorkoutFilterGroups({ options, folders, facets }: {
   options: FilterOptions; folders: Folder[];
   /** The workouts the search found (all of them without a search). */
-  facets: WorkoutFacets[]; resultCount: number; onClose: () => void;
+  facets: WorkoutFacets[];
 }) {
-  const { filters: f, setFilters, toggle, clearFilters } = useWorkoutsStore();
+  const { filters: f, setFilters, toggle } = useWorkoutsStore();
   const group = (g: FilterGroup, title: string, startOpen?: boolean, extra?: ReactNode) => {
     const chips = () => {
       const counts = new Map<string, number>();
@@ -54,12 +54,7 @@ export function WorkoutFilterSheet({ options, folders, facets, resultCount, onCl
   };
   const folderOptions = [...folders.map((x) => ({ key: x.id, label: x.name })), { key: 'none', label: t.builder.noFolder }];
   return (
-    <Sheet title={t.workouts.advancedFilters} onClose={onClose} footer={
-      <div className="flex gap-2">
-        <button onClick={clearFilters} className="min-h-14 rounded-2xl bg-surface-2 px-5 font-semibold">{t.library.clearAll}</button>
-        <button onClick={onClose} className="min-h-14 flex-1 rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.workouts.showN(resultCount)}</button>
-      </div>
-    }>
+    <>
       <div className="pb-3"><Chip active={f.favoritesOnly} onClick={() => setFilters({ favoritesOnly: !f.favoritesOnly })}>★ {t.workouts.favorites}</Chip></div>
       {group('durations', t.workouts.filters.durations, true, (
         <label className="flex min-h-11 w-full items-center gap-3 pt-1">
@@ -81,6 +76,23 @@ export function WorkoutFilterSheet({ options, folders, facets, resultCount, onCl
       </Group>
       {options.journeys.length > 1 && group('journeys', t.journeys.filter)}
       {group('done', t.workouts.filters.done)}
+    </>
+  );
+}
+
+/** All filters in a window, with the number of workouts they leave. */
+export function WorkoutFilterSheet({ options, folders, facets, resultCount, onClose }: {
+  options: FilterOptions; folders: Folder[]; facets: WorkoutFacets[]; resultCount: number; onClose: () => void;
+}) {
+  const clearFilters = useWorkoutsStore((x) => x.clearFilters);
+  return (
+    <Sheet title={t.workouts.advancedFilters} onClose={onClose} footer={
+      <div className="flex gap-2">
+        <button onClick={clearFilters} className="min-h-14 rounded-2xl bg-surface-2 px-5 font-semibold">{t.library.clearAll}</button>
+        <button onClick={onClose} className="min-h-14 flex-1 rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.workouts.showN(resultCount)}</button>
+      </div>
+    }>
+      <WorkoutFilterGroups options={options} folders={folders} facets={facets} />
     </Sheet>
   );
 }

@@ -126,7 +126,7 @@ function StepZoom({ ex, frames, index, onIndex, onClose }: { ex: Exercise; frame
   };
   const f = frames[index];
   return (
-    <div ref={dialog} tabIndex={-1} className="fixed inset-0 z-[70] flex flex-col bg-bg" role="dialog" aria-modal="true" aria-label={t.explainer.stepN(index + 1)}>
+    <div ref={dialog} tabIndex={-1} className="fixed inset-0 z-[70] flex flex-col bg-bg pc:inset-8 pc:mx-auto pc:max-w-3xl pc:rounded-3xl pc:pb-6 pc:shadow-[0_0_0_100vmax_rgb(0_0_0/.6)]" role="dialog" aria-modal="true" aria-label={t.explainer.stepN(index + 1)}>
       <div className="pt-safe flex items-center justify-between px-3">
         <span className="px-2 font-semibold text-muted">{t.explainer.stepN(index + 1)}</span>
         <button onClick={onClose} aria-label={t.explainer.close} className="size-14 text-2xl">✕</button>

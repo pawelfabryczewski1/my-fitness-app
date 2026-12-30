@@ -45,7 +45,7 @@ export function BalancePage() {
   }, { replace: true });
   const get = (k: string) => params.get(k);
   return (
-    <div key={`${view}-${area}`} className="h-full overflow-y-auto px-4 pb-8">
+    <div key={`${view}-${area}`} className="h-full overflow-y-auto px-4 pb-8 pc:px-8">
       {view === 'goals' ? <GoalsView b={b} /> : view === 'plan' ? <WeekPlanner b={b} /> : area ? <AreaView b={b} d={area} period={period} get={get} set={set} /> : <Overview b={b} period={period} set={set} tab={get('over')} />}
     </div>
   );

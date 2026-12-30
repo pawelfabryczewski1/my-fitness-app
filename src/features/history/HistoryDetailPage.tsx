@@ -53,7 +53,7 @@ export function HistoryDetailPage() {
   const [result] = own ? runsIn(s) : [];
 
   return (
-    <div className="h-full overflow-y-auto pb-10">
+    <div className="h-full overflow-y-auto pb-10 pc:px-4">
       <header className="pt-safe sticky top-0 z-10 bg-bg/95 px-2 pb-2 backdrop-blur">
         <button onClick={() => navigate('/history')} className="min-h-12 px-3 text-lg text-accent">‹ {t.history.back}</button>
       </header>
@@ -73,7 +73,7 @@ export function HistoryDetailPage() {
         {journey && !journey.deletedAt && <Link to={`/journeys/${journey.id}`} aria-label={`${t.history.journey}: ${journey.name}`} className="mt-2 inline-flex min-h-11 items-center"><JourneyMark j={journey} /></Link>}
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.rpe}</h2>
-        <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10" role="group" aria-label={t.history.rpe}>
+        <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10 pc:max-w-3xl" role="group" aria-label={t.history.rpe}>
           {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
             <button key={n} aria-pressed={s.rpe === n} onClick={async () => { await sessionsRepo.update(s.id, { rpe: s.rpe === n ? undefined : n }); toast(t.ui.done.effort); }}
               className={`min-h-11 rounded-lg font-semibold ${s.rpe === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n}</button>
@@ -81,14 +81,14 @@ export function HistoryDetailPage() {
         </div>
 
         {exMap && completed(s.sets).length > 0 && (
-          <details className="group mt-6 rounded-2xl bg-surface px-4 py-1">
+          <details className="group mt-6 rounded-2xl bg-surface px-4 py-1 pc:max-w-3xl">
             <summary className="flex min-h-11 cursor-pointer items-center text-lg font-semibold"><span className="flex-1">{t.balance.mixTitle}</span><span aria-hidden className="text-muted transition-transform group-open:rotate-90">›</span></summary>
             <WorkoutMix session={s} exMap={exMap} title={null} className="pb-3" />
           </details>
         )}
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.exercises}</h2>
-        <ul {...tour('history.sets')} className="space-y-2">
+        <ul {...tour('history.sets')} className="space-y-2 pc:grid pc:grid-cols-2 pc:gap-2 pc:space-y-0 pc:min-[1500px]:grid-cols-3">
           {byExercise(s).map((line) => {
             const ex = exMap?.get(line.exerciseId);
             return (
@@ -112,17 +112,17 @@ export function HistoryDetailPage() {
             );
           })}
         </ul>
-        {!own && completed(s.sets).length > 0 && <button onClick={() => setCorrecting(true)} className="mt-2 min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{t.quests.correct}</button>}
+        {!own && completed(s.sets).length > 0 && <button onClick={() => setCorrecting(true)} className="mt-2 min-h-12 w-full rounded-xl bg-surface-2 font-semibold pc:block pc:max-w-md">{t.quests.correct}</button>}
         <CountedFor s={s} />
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.notes}</h2>
         <textarea data-private aria-label={t.history.notes} rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={async () => { if (notes.trim() === (s.notes ?? '')) return; await sessionsRepo.update(s.id, { notes: notes.trim() || undefined }); toast(t.ui.done.notes); }}
-          className="w-full rounded-xl border border-line bg-surface p-3 text-[17px] outline-none focus:border-accent" />
+          className="w-full rounded-xl border border-line bg-surface p-3 text-[17px] pc:block pc:max-w-3xl outline-none focus:border-accent" />
 
         {again
-          ? <button onClick={() => navigate(again)} className="mt-6 min-h-14 w-full rounded-2xl bg-done text-lg font-bold text-on-done">▶ {t.history.repeat}</button>
+          ? <button onClick={() => navigate(again)} className="mt-6 min-h-14 w-full rounded-2xl bg-done pc:block pc:max-w-md text-lg font-bold text-on-done">▶ {t.history.repeat}</button>
           : <p className="mt-6 text-sm text-muted">{t.history.circuitGone}</p>}
-        <button onClick={() => setConfirm(true)} className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold text-danger">{t.history.delete}</button>
+        <button onClick={() => setConfirm(true)} className="mt-3 min-h-12 w-full rounded-xl bg-surface-2 font-semibold text-danger pc:block pc:max-w-md">{t.history.delete}</button>
       </div>
       {correcting && exMap && <CorrectSheet s={s} exMap={exMap} onClose={() => setCorrecting(false)} onSave={async (c) => { await sessionsRepo.update(s.id, c); toast(t.quests.toast.corrected); }} />}
       {editing !== undefined && s.sets[editing] && <EditRunSheet s={s} index={editing} onClose={() => setEditing(undefined)} onSave={async (patch) => { await sessionsRepo.update(s.id, patch); toast(t.running.edited); }} />}

@@ -1,4 +1,4 @@
-import { TV_PROTOCOL, clockSync, type LinkMessage, type TvScene } from '../../domain/tv/protocol';
+import { TV_PROTOCOL, clockSync, type LinkMessage, type TvAsk, type TvScene } from '../../domain/tv/protocol';
 import type { Connect } from './transport';
 
 /** waiting: no phone yet. on: the phone answers. lost: it stopped answering. outdated: this page is older than the app. */
@@ -23,6 +23,7 @@ export function createReceiver(connect: Connect, code: string, tv: string, onCha
   let heardAt = -Infinity;
   let askedAt = -Infinity;
   let quick = 0;
+  let asks = 0;
   const clock = clockSync();
   const v = TV_PROTOCOL;
   const set = (p: Partial<TvState>) => { state = { ...state, ...p }; onChange(state); };
@@ -30,7 +31,7 @@ export function createReceiver(connect: Connect, code: string, tv: string, onCha
   const ping = () => { askedAt = now(); room.send({ k: 'ping', v, tv, t0: now(), seq, to: phone, sound: hasSound() }); };
 
   const onMessage = (m: LinkMessage) => {
-    if (m.k === 'ping' || m.k === 'off') return;
+    if (m.k === 'ping' || m.k === 'off' || m.k === 'ask') return;
     // One phone at a time: another one can take over only when the first is gone.
     if (phone && m.from !== phone && now() - heardAt < GONE_MS && state.status !== 'waiting') return;
     if (m.k === 'bye') { if (m.from === phone) { phone = undefined; seq = -1; heardAt = -Infinity; set({ status: 'waiting', scene: undefined }); } return; }
@@ -58,6 +59,8 @@ export function createReceiver(connect: Connect, code: string, tv: string, onCha
     phoneNow: () => { const o = clock.offset(); return o === undefined ? undefined : now() + o; },
     /** Tells the phone at once that sound is available now. */
     refresh: () => { if (state.status === 'on') ping(); },
+    /** A button on the remote. Only a request: the picture changes when the phone says so. */
+    ask: (what: TvAsk) => { if (state.status === 'on' && phone) { asks += 1; room.send({ k: 'ask', v, tv, to: phone, seq, n: asks, what }); } },
     wake: () => room.wake(),
     /** The page is closed: the phone takes over without waiting. */
     leave: () => room.send({ k: 'off', v, tv }),

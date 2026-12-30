@@ -58,7 +58,7 @@ export function ExerciseItem({ item, exercise, onChange, onRemove, selected, onT
   }
 
   return (
-    <li ref={setNodeRef} style={style} className={`rounded-2xl bg-surface-2 ${isDragging ? 'shadow-2xl ring-2 ring-accent' : ''}`}>
+    <li ref={setNodeRef} data-item style={style} className={`rounded-2xl bg-surface-2 ${isDragging ? 'shadow-2xl ring-2 ring-accent' : ''}`}>
       <div className="flex items-center gap-2 p-2 max-[389px]:gap-0">
         <button {...attributes} {...listeners} className="flex h-14 w-11 shrink-0 touch-none items-center justify-center text-2xl text-muted" aria-label={`${t.journeys.reorder}: ${exercise?.name ?? ''}`}>⠿</button>
         <div className="size-12 shrink-0 rounded-lg bg-bg p-0.5 [--visual-radius:0.5rem] has-[[data-tall]]:h-[60px] has-[[data-tall]]:p-0 has-[[data-wide]]:w-16 has-[[data-wide]]:p-0 max-[389px]:hidden">{exercise && <ExerciseThumb exercise={exercise} className="size-full" />}</div>

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { settingsRepo } from '../../data/repositories';
+import { isPc } from '../../app/pc';
 import { t } from '../../i18n/en';
 import { canAirPlay, isAppleDevice, tvPlayer, useTv } from '../../tv/airplay';
 import { Sheet } from '../../ui/Sheet';
@@ -25,13 +26,13 @@ export function TvSheet({ workout, inWorkout, firstTime, onClose }: { workout: b
   const linked = link === 'on' || link === 'lost';
   const [guide, setGuide] = useState(false);
   // Nothing to choose: go straight to the one that is in use, or the only one there is.
-  const [screen, setScreen] = useState(workout && (linked || !isAppleDevice()));
+  const [screen, setScreen] = useState(workout && (linked || isPc() || !isAppleDevice()));
   const on = status === 'on';
   const keep = (way: 'stream' | 'mirror' | 'screen') => void settingsRepo.update({ tv: { introSeen: true, way } });
   const pick = () => { if (tvPlayer.pick()) { keep('stream'); onClose(); } };
   const big = () => { useTv.setState({ bigScreen: !bigScreen }); onClose(); };
 
-  if (screen) return <TvScreenSheet onClose={onClose} />;
+  if (screen) return <TvScreenSheet onClose={onClose} onOther={isPc() && isAppleDevice() ? () => setScreen(false) : undefined} />;
   if (guide) return <ShareViaAirPlay onClose={onClose} />;
   const problem = !canAirPlay() ? t.tv.noAirPlay : !canStream ? t.tv.noVideo : found === 'no' ? t.tv.none : undefined;
   const hint = !problem && tried ? t.tv.soundOnly : undefined;

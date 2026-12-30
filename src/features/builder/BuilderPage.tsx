@@ -1,5 +1,5 @@
 import { LastPerformanceContext, useLastPerformanceMap } from '../../data/lastPerformance';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { db } from '../../data/db';
 import { useEquipment, useExerciseMap, useFolders } from '../../data/hooks';
@@ -23,6 +23,11 @@ import { useScheduleUI } from '../calendar/calendarUI';
 import { Loading } from '../../ui/Loading';
 import { useFlushOnLeave } from '../../ui/useFlushOnLeave';
 import { tour } from '../../ui/tour';
+import { usePc } from '../../app/pc';
+
+const pcBuilder = () => import('../pc/PcBuilder');
+const PcBuilder = lazy(() => pcBuilder().then((m) => ({ default: m.PcBuilder })));
+const DropBlock = lazy(() => pcBuilder().then((m) => ({ default: m.DropBlock })));
 
 export function BuilderPage() {
   const lastPerf = useLastPerformanceMap();
@@ -36,6 +41,9 @@ export function BuilderPage() {
   const folders = useFolders();
   const [circuit, setCircuit] = useState<Circuit | null | undefined>(undefined);
   const [pickerFor, setPickerFor] = useState<string | null>(null);
+  const pc = usePc();
+  /** PC: the block that + in the library adds to. */
+  const [target, setTarget] = useState<string>();
   const [menu, setMenu] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [tagInput, setTagInput] = useState('');
@@ -101,6 +109,17 @@ export function BuilderPage() {
     }));
     setPickerFor(null);
   };
+  const goal = circuit.blocks.find((b) => b.id === target) ?? circuit.blocks.filter((b) => b.kind === 'main').at(-1) ?? circuit.blocks.at(-1);
+  /** PC: one exercise from the library beside the workout, at the end of a block or where it was dropped. */
+  const addOne = (blockId: string | undefined, ex: Exercise, at?: number) => {
+    const block = circuit.blocks.find((b) => b.id === blockId) ?? createBlock('main');
+    update((c) => {
+      const item = createCircuitExercise(ex, addOverrides(c));
+      const blocks = c.blocks.some((b) => b.id === block.id) ? c.blocks : renumberBlocks(orderBlocks([...c.blocks, block]));
+      return { ...c, blocks: blocks.map((b) => (b.id === block.id ? { ...b, exercises: [...b.exercises.slice(0, at ?? b.exercises.length), item, ...b.exercises.slice(at ?? b.exercises.length)] } : b)) };
+    });
+    toast(t.pc.added(ex.name, block.name));
+  };
   const exitSelect = () => { setSelectMode(false); setSelected([]); setMultiSheet(null); };
   const toggleSelected = (itemId: string) => setSelected((s) => (s.includes(itemId) ? s.filter((x) => x !== itemId) : [...s, itemId]));
   const moveBlock = (i: number, dir: -1 | 1) => update((c) => ({ ...c, blocks: renumberBlocks(orderBlocks(moveItem(c.blocks, i, i + dir))) }));
@@ -111,6 +130,102 @@ export function BuilderPage() {
     if (clean && !circuit.tags.includes(clean)) update((c) => ({ ...c, tags: [...c.tags, clean] }));
     setTagInput('');
   };
+
+  const content = (
+    <div className="flex-1 space-y-4 overflow-y-auto px-3 py-4 pc:px-8">
+      {circuit.description && (
+        <details className="rounded-3xl bg-surface p-3 text-[15px]">
+          <summary className="flex min-h-11 cursor-pointer items-center font-semibold">{t.builder.aboutWorkout}</summary>
+          <p className="mt-2 whitespace-pre-line">{circuit.description}</p>
+        </details>
+      )}
+      <CountsTowards c={circuit} className="rounded-3xl bg-surface px-4 py-3" />
+      <div className="space-y-2 rounded-3xl bg-surface p-3">
+        <Stepper label={t.builder.getReady} value={circuit.getReadySec} step={5} min={0} max={60} format={secs} onChange={(v) => update((c) => ({ ...c, getReadySec: v }))} />
+        <label className="flex min-h-14 items-center justify-between gap-3">
+          <span className="text-[17px] text-muted">{t.builder.sameTimeForAll}</span>
+          <input type="checkbox" checked={circuit.defaultWorkSec !== undefined} className="size-7 shrink-0 accent-[var(--color-accent)]"
+            onChange={(e) => update((c) => applyDefaultWork(c, e.target.checked ? 40 : undefined))} />
+        </label>
+        {circuit.defaultWorkSec !== undefined && (
+          <>
+            <Stepper label={t.builder.exerciseTime} value={circuit.defaultWorkSec} step={5} min={5} max={600} format={secs} onChange={(v) => update((c) => applyDefaultWork(c, v))} />
+            <p className="pb-2 text-sm text-muted">{t.builder.sameTimeHelp}</p>
+          </>
+        )}
+        {circuit.blocks.length > 1 && (
+          <Stepper label={t.builder.restBetweenBlocks} value={circuit.restBetweenBlocksSec} step={15} min={0} max={900} format={secs}
+            onChange={(v) => update((c) => ({ ...c, restBetweenBlocksSec: v }))} />
+        )}
+      </div>
+
+      {circuit.blocks.map((b, i) => (
+        <div key={b.id}>
+          {i > 0 && (
+            <div className="mb-4 flex justify-center">
+              <span className="rounded-full bg-rest/10 px-4 py-2 text-sm font-semibold text-rest">Rest {secs(circuit.restBetweenBlocksSec)}</span>
+            </div>
+          )}
+          {(() => {
+              const card = <BlockCard
+            block={b}
+            exMap={exMap}
+            canMoveUp={i > 0 && b.kind === 'main' && circuit.blocks[i - 1].kind === 'main'}
+            canMoveDown={i < circuit.blocks.length - 1 && b.kind === 'main' && circuit.blocks[i + 1].kind === 'main'}
+            onChange={setBlock}
+            onRemove={() => update((c) => ({ ...c, blocks: renumberBlocks(c.blocks.filter((x) => x.id !== b.id)) }))}
+            onMove={(dir) => moveBlock(i, dir)}
+            onAddExercises={() => { if (pc) { setTarget(b.id); document.querySelector<HTMLInputElement>('main input[type="search"]')?.focus(); } else setPickerFor(b.id); }}
+            selection={selectMode ? { ids: selected, toggle: toggleSelected } : undefined}
+          />;
+              return pc ? <DropBlock id={b.id}>{card}</DropBlock> : card;
+            })()}
+        </div>
+      ))}
+
+      <div className="flex flex-wrap gap-2">
+        <Chip onClick={() => addBlock('main')}>{t.builder.addBlock}</Chip>
+        {!hasWarmup && <Chip onClick={() => addBlock('warmup')}>{t.builder.addWarmup}</Chip>}
+        {!hasCooldown && <Chip onClick={() => addBlock('cooldown')}>{t.builder.addCooldown}</Chip>}
+      </div>
+
+      <section className="rounded-3xl bg-surface p-3">
+        <h2 className="px-1 text-lg font-semibold">{t.builder.difficulty}</h2>
+        <p className="px-1 pb-2 text-sm text-muted">{t.builder.difficultyHelp}</p>
+        <div role="group" aria-label={t.builder.difficulty} className="flex flex-wrap gap-2">
+          <Chip active={!circuit.difficulty} onClick={() => update((c) => ({ ...c, difficulty: undefined }))}>{t.builder.difficultyAuto(estimated && t.difficulty[estimated])}</Chip>
+          {LEVELS.map((l) => <Chip key={l} active={circuit.difficulty === l} onClick={() => update((c) => ({ ...c, difficulty: l }))}>{t.difficulty[l]}</Chip>)}
+        </div>
+      </section>
+
+      <section className="rounded-3xl bg-surface p-3">
+        <h2 className="px-1 pb-2 text-lg font-semibold">{t.builder.tags}</h2>
+        <div className="flex flex-wrap gap-2">
+          {circuit.tags.map((tag) => (
+            <Chip key={tag} active onClick={() => update((c) => ({ ...c, tags: c.tags.filter((x) => x !== tag) }))}>{tag} ✕</Chip>
+          ))}
+          {t.builder.suggestedTags.filter((s) => !circuit.tags.includes(s)).map((s) => (
+            <Chip key={s} onClick={() => addTag(s)}>+ {s}</Chip>
+          ))}
+        </div>
+        <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); addTag(tagInput); }}>
+          <input value={tagInput} onChange={(e) => setTagInput(e.target.value)} placeholder={t.builder.tagPlaceholder} aria-label={t.builder.addTag}
+            className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-bg px-3 placeholder:text-muted" />
+          <button disabled={!tagInput.trim()} className="min-h-12 rounded-xl bg-accent px-4 font-semibold text-on-accent disabled:opacity-40">{t.settings.add}</button>
+        </form>
+      </section>
+
+      {circuit.isDraft ? (
+        <button {...tour('workout.save')} onClick={save} className="min-h-16 w-full rounded-3xl bg-accent text-2xl font-black text-on-accent">✓ {t.builder.save}</button>
+      ) : (
+        <>
+          <button {...tour('workout.start')} onClick={() => { flush(); navigate(`/circuits/${circuit.id}/play`); }} disabled={!summary?.exerciseCount}
+            className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-on-done disabled:opacity-40">▶ {t.player.start}</button>
+          <p className="text-center text-sm text-muted">{t.builder.autosaved}</p>
+        </>
+      )}
+    </div>
+  );
 
   return (
     <LastPerformanceContext.Provider value={lastPerf}>
@@ -131,96 +246,11 @@ export function BuilderPage() {
       </header>
       {summary && <SummaryBar circuit={circuit} exMap={exMap} summary={summary} eqByKey={eqByKey} level={workoutLevel(circuit, exMap)} />}
 
-      <div className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
-        {circuit.description && (
-          <details className="rounded-3xl bg-surface p-3 text-[15px]">
-            <summary className="flex min-h-11 cursor-pointer items-center font-semibold">{t.builder.aboutWorkout}</summary>
-            <p className="mt-2 whitespace-pre-line">{circuit.description}</p>
-          </details>
-        )}
-        <CountsTowards c={circuit} className="rounded-3xl bg-surface px-4 py-3" />
-        <div className="space-y-2 rounded-3xl bg-surface p-3">
-          <Stepper label={t.builder.getReady} value={circuit.getReadySec} step={5} min={0} max={60} format={secs} onChange={(v) => update((c) => ({ ...c, getReadySec: v }))} />
-          <label className="flex min-h-14 items-center justify-between gap-3">
-            <span className="text-[17px] text-muted">{t.builder.sameTimeForAll}</span>
-            <input type="checkbox" checked={circuit.defaultWorkSec !== undefined} className="size-7 shrink-0 accent-[var(--color-accent)]"
-              onChange={(e) => update((c) => applyDefaultWork(c, e.target.checked ? 40 : undefined))} />
-          </label>
-          {circuit.defaultWorkSec !== undefined && (
-            <>
-              <Stepper label={t.builder.exerciseTime} value={circuit.defaultWorkSec} step={5} min={5} max={600} format={secs} onChange={(v) => update((c) => applyDefaultWork(c, v))} />
-              <p className="pb-2 text-sm text-muted">{t.builder.sameTimeHelp}</p>
-            </>
-          )}
-          {circuit.blocks.length > 1 && (
-            <Stepper label={t.builder.restBetweenBlocks} value={circuit.restBetweenBlocksSec} step={15} min={0} max={900} format={secs}
-              onChange={(v) => update((c) => ({ ...c, restBetweenBlocksSec: v }))} />
-          )}
-        </div>
-
-        {circuit.blocks.map((b, i) => (
-          <div key={b.id}>
-            {i > 0 && (
-              <div className="mb-4 flex justify-center">
-                <span className="rounded-full bg-rest/10 px-4 py-2 text-sm font-semibold text-rest">Rest {secs(circuit.restBetweenBlocksSec)}</span>
-              </div>
-            )}
-            <BlockCard
-              block={b}
-              exMap={exMap}
-              canMoveUp={i > 0 && b.kind === 'main' && circuit.blocks[i - 1].kind === 'main'}
-              canMoveDown={i < circuit.blocks.length - 1 && b.kind === 'main' && circuit.blocks[i + 1].kind === 'main'}
-              onChange={setBlock}
-              onRemove={() => update((c) => ({ ...c, blocks: renumberBlocks(c.blocks.filter((x) => x.id !== b.id)) }))}
-              onMove={(dir) => moveBlock(i, dir)}
-              onAddExercises={() => setPickerFor(b.id)}
-              selection={selectMode ? { ids: selected, toggle: toggleSelected } : undefined}
-            />
-          </div>
-        ))}
-
-        <div className="flex flex-wrap gap-2">
-          <Chip onClick={() => addBlock('main')}>{t.builder.addBlock}</Chip>
-          {!hasWarmup && <Chip onClick={() => addBlock('warmup')}>{t.builder.addWarmup}</Chip>}
-          {!hasCooldown && <Chip onClick={() => addBlock('cooldown')}>{t.builder.addCooldown}</Chip>}
-        </div>
-
-        <section className="rounded-3xl bg-surface p-3">
-          <h2 className="px-1 text-lg font-semibold">{t.builder.difficulty}</h2>
-          <p className="px-1 pb-2 text-sm text-muted">{t.builder.difficultyHelp}</p>
-          <div role="group" aria-label={t.builder.difficulty} className="flex flex-wrap gap-2">
-            <Chip active={!circuit.difficulty} onClick={() => update((c) => ({ ...c, difficulty: undefined }))}>{t.builder.difficultyAuto(estimated && t.difficulty[estimated])}</Chip>
-            {LEVELS.map((l) => <Chip key={l} active={circuit.difficulty === l} onClick={() => update((c) => ({ ...c, difficulty: l }))}>{t.difficulty[l]}</Chip>)}
-          </div>
-        </section>
-
-        <section className="rounded-3xl bg-surface p-3">
-          <h2 className="px-1 pb-2 text-lg font-semibold">{t.builder.tags}</h2>
-          <div className="flex flex-wrap gap-2">
-            {circuit.tags.map((tag) => (
-              <Chip key={tag} active onClick={() => update((c) => ({ ...c, tags: c.tags.filter((x) => x !== tag) }))}>{tag} ✕</Chip>
-            ))}
-            {t.builder.suggestedTags.filter((s) => !circuit.tags.includes(s)).map((s) => (
-              <Chip key={s} onClick={() => addTag(s)}>+ {s}</Chip>
-            ))}
-          </div>
-          <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); addTag(tagInput); }}>
-            <input value={tagInput} onChange={(e) => setTagInput(e.target.value)} placeholder={t.builder.tagPlaceholder} aria-label={t.builder.addTag}
-              className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-bg px-3 placeholder:text-muted" />
-            <button disabled={!tagInput.trim()} className="min-h-12 rounded-xl bg-accent px-4 font-semibold text-on-accent disabled:opacity-40">{t.settings.add}</button>
-          </form>
-        </section>
-
-        {circuit.isDraft ? (
-          <button {...tour('workout.save')} onClick={save} className="min-h-16 w-full rounded-3xl bg-accent text-2xl font-black text-on-accent">✓ {t.builder.save}</button>
-        ) : (
-          <>
-            <button {...tour('workout.start')} onClick={() => { flush(); navigate(`/circuits/${circuit.id}/play`); }} disabled={!summary?.exerciseCount}
-              className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-on-done disabled:opacity-40">▶ {t.player.start}</button>
-            <p className="text-center text-sm text-muted">{t.builder.autosaved}</p>
-          </>
-        )}
-      </div>
+      {pc ? (
+        <Suspense fallback={<Loading />}>
+          <PcBuilder blocks={circuit.blocks} target={goal?.id} onTarget={setTarget} onAdd={addOne}>{content}</PcBuilder>
+        </Suspense>
+      ) : content}
 
       {selectMode && (
         <div className="pb-safe border-t border-line bg-bg px-3 pt-2">

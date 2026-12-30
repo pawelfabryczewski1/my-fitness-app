@@ -9,6 +9,8 @@
 }
 /* Tablets and computers: windows sit in the middle instead of at the bottom edge. */
 @custom-variant desk (@media (min-width: 768px) and (min-height: 600px));
+/* A PC: a large window with a mouse or trackpad. The same words as PC_QUERY in src/app/pc.ts. */
+@custom-variant pc (@media (min-width: 1024px) and (min-height: 600px) and (hover: hover) and (pointer: fine));
 @custom-variant sideways {
   @media (max-height: 500px) and (min-width: 560px) { @slot; }
   html[data-turned] & { @slot; }
@@ -76,6 +78,13 @@ body {
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline-width: 2px; outline-offset: 0; }
 /* Containers that take the focus only so that reading starts there. */
 [tabindex="-1"]:focus-visible { outline: none; }
+/* A mouse shows what can be pressed, before it is pressed. */
+@layer base {
+  @variant pc {
+    button:not(:disabled), a[href], summary, select, [role="button"], input:is([type="checkbox"], [type="radio"], [type="range"]) { cursor: pointer; }
+    :is(button, [role="button"]):not(:disabled):hover, nav a:hover, a[href].rounded-2xl:hover, a[href].rounded-3xl:hover, li > a[href]:hover { background-image: linear-gradient(color-mix(in srgb, currentColor 9%, transparent) 0 0); }
+  }
+}
 /* Less motion: nothing slides, fades or scrolls by itself. Moving exercise pictures have their own switch. */
 /* One checkbox everywhere, in the theme's colours. */
 input[type="checkbox"] {

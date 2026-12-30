@@ -35,7 +35,7 @@ export function CoverTitle({ def, meta, page }: { def: JourneyDefinition; meta: 
   if (person === undefined) {
     return (
       <>
-        <Picture def={def} className={page ? 'h-40 sm:h-56 short:hidden' : 'h-32'} />
+        <Picture def={def} className={page ? 'h-40 sm:h-56 short:hidden pc:h-72' : 'h-32'} />
         <Box className="block px-4 pt-4">
           <Name className={`block font-bold leading-tight break-words ${page ? 'text-2xl' : 'text-xl'}`}><JourneyIcon icon={def.icon} tint={tint} className={`mr-2 ${page ? 'size-7 align-[-0.3em]' : 'size-6 align-[-0.25em]'}`} />{def.name}</Name>
           <span className="mt-1 block text-[15px] text-muted">{meta}</span>
@@ -44,8 +44,8 @@ export function CoverTitle({ def, meta, page }: { def: JourneyDefinition; meta: 
     );
   }
   return (
-    <Box className="relative isolate block overflow-hidden text-white" style={{ background: STUDIO }}>
-      <span aria-hidden className={`relative mx-4 mt-3 block ${page ? 'h-48 sm:h-64 short:hidden' : 'h-40'}`}>{person && <CroppedPerson person={person} onError={onError} />}</span>
+    <Box className={`relative isolate block overflow-hidden text-white ${page ? 'pc:flex pc:h-full pc:flex-col' : ''}`} style={{ background: STUDIO }}>
+      <span aria-hidden className={`relative mx-4 mt-3 block ${page ? 'h-48 sm:h-64 short:hidden pc:h-auto pc:min-h-72 pc:flex-1' : 'h-40'}`}>{person && <CroppedPerson person={person} onError={onError} />}</span>
       <Box className="relative -mt-3 flex items-center gap-3 px-4 pt-7 pb-3 short:mt-0" style={{ background: SHADE }}>
         <JourneyIcon icon={def.icon} tint={tint} className={page ? 'size-12' : 'size-11'} />
         <Box className="min-w-0 flex-1">

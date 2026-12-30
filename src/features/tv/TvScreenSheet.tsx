@@ -5,9 +5,10 @@ import { CODE_LENGTH, TV_DEFAULTS, cleanCode, isCode, newCode, type TvDisplay } 
 import type { Settings } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { useToast } from '../../state/toastStore';
-import { phoneLink, tvPageUrl, useTvLink } from '../../tv/link/phone';
+import { lastTv, phoneLink, tvPageUrl, useTvLink } from '../../tv/link/phone';
 import { overNetwork } from '../../tv/link/transport';
 import { Sheet } from '../../ui/Sheet';
+import { usePc } from '../../app/pc';
 
 function Choice<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: readonly (readonly [T, string])[]; onChange: (v: T) => void }) {
   return (
@@ -48,6 +49,7 @@ export function TvDisplaySettings({ settings }: { settings: Settings }) {
         <Switch label={t.tvLink.progress} on={d.progress} onChange={(progress) => set({ progress })} />
         <Switch label={t.tvLink.steps} on={d.steps} onChange={(steps) => set({ steps })} />
         <AutoNextSwitch settings={settings} />
+        <Switch label={t.tvLink.keys} help={t.tvLink.keysHelp} on={d.remote} onChange={(remote) => set({ remote })} />
       </div>
       <Choice label={t.tvLink.audio} value={d.audio} options={[['phone', t.tvLink.audioPhone], ['tv', t.tvLink.audioTv], ['both', t.tvLink.audioBoth]]} onChange={(audio) => set({ audio })} />
       <p className={`text-sm ${d.audio !== 'phone' && status === 'on' && !tvSound ? 'font-semibold text-ready' : 'text-muted'}`}>
@@ -66,6 +68,7 @@ function Connect() {
   const show = useToast((s) => s.show);
   const page = tvPageUrl();
   const busy = status === 'connecting';
+  const last = overNetwork && !busy ? lastTv() : null;
   const go = (c: string) => { if (isCode(c)) phoneLink.connect(c); };
   const share = async () => {
     try {
@@ -80,6 +83,7 @@ function Connect() {
   };
   return (
     <>
+      {last && <button onClick={() => go(last)} className="mb-4 min-h-14 w-full rounded-2xl bg-accent px-3 font-bold text-on-accent">{t.tvLink.again(`${last.slice(0, 3)} ${last.slice(3)}`)}</button>}
       {overNetwork ? (
         <ol className="space-y-4">
           <li>
@@ -110,21 +114,24 @@ function Connect() {
 }
 
 /** The separate TV screen: connecting, what it shows, and letting go of it. */
-export function TvScreenSheet({ onClose }: { onClose: () => void }) {
+export function TvScreenSheet({ onClose, onOther }: { onClose: () => void; /** A Mac: the ways with AirPlay, after this one. */ onOther?: () => void }) {
   const { status, plain } = useTvLink();
   const settings = useSettings();
   const linked = status === 'on' || status === 'lost';
+  // On a PC the workout screen keeps its picture: there is room for both.
+  const pc = usePc();
   return (
     <Sheet title={t.tvLink.title} onClose={onClose}>
       {!linked ? <><p className="-mt-1 mb-4 text-muted">{t.tvLink.intro}</p><Connect /></> : (
         <>
           <p role="status" className={`-mt-1 mb-4 font-semibold ${status === 'on' ? 'text-done' : 'text-ready'}`}>{status === 'on' ? t.tvLink.connected : t.tvLink.lost}</p>
-          <Switch label={t.tvLink.remote} help={t.tvLink.remoteHelp} on={!plain} onChange={(v) => useTvLink.setState({ plain: !v })} />
+          {!pc && <Switch label={t.tvLink.remote} help={t.tvLink.remoteHelp} on={!plain} onChange={(v) => useTvLink.setState({ plain: !v })} />}
           <h3 className="mt-3 mb-2 text-sm font-semibold tracking-wide text-muted uppercase">{t.tvLink.onTv}</h3>
           {settings && <TvDisplaySettings settings={settings} />}
           <button onClick={() => { phoneLink.disconnect(); onClose(); }} className="mt-4 min-h-12 w-full rounded-xl border border-line font-semibold text-danger">{t.tvLink.disconnect}</button>
         </>
       )}
+      {onOther && !linked && <button onClick={onOther} className="mt-3 min-h-12 w-full rounded-xl border border-line font-semibold">{t.pc.airPlayInstead}</button>}
       <button onClick={onClose} className="mt-2 mb-3 min-h-12 w-full rounded-xl font-semibold text-accent">{t.tv.close}</button>
     </Sheet>
   );
