@@ -9,6 +9,8 @@
 }
 /* Tablets and computers: windows sit in the middle instead of at the bottom edge. */
 @custom-variant desk (@media (min-width: 768px) and (min-height: 600px));
+/* A PC: a large window with a mouse or trackpad. The same words as PC_QUERY in src/app/pc.ts. */
+@custom-variant pc (@media (min-width: 1024px) and (min-height: 600px) and (hover: hover) and (pointer: fine));
 @custom-variant sideways {
   @media (max-height: 500px) and (min-width: 560px) { @slot; }
   html[data-turned] & { @slot; }
