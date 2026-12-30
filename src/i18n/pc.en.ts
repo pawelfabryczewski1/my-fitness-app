@@ -35,4 +35,7 @@ export const pcEn = {
   dragHelp: 'Click + or drag into the workout',
   filtersShow: 'Keep filters open',
   filtersHide: 'Hide filters',
+  airPlayInstead: 'Use AirPlay instead',
+  notPersisted: 'This browser may clear the app\'s data when space runs out. Installing LevelApp from the browser\'s menu keeps it safer, and so does a backup.',
+  settingsAccount: 'Account and storage',
 };

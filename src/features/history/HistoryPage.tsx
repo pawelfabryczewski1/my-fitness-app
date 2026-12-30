@@ -56,7 +56,7 @@ export function HistoryPage() {
   for (const x of shown) { const k = dateIn(x.startedAt, data.cal.timeZone).slice(0, 7); months.set(k, [...(months.get(k) ?? []), x]); }
 
   return (
-    <div ref={scrollRef} className="h-full overflow-y-auto pb-8">
+    <div ref={scrollRef} className="h-full overflow-y-auto pb-8 pc:px-4">
       <header className="pt-safe px-4 pb-2">
         <h1 className="sr-only">{t.history.title}</h1>
         <div className="grid grid-cols-2 gap-1 rounded-2xl bg-surface-2 p-1 md:max-w-md" role="tablist" aria-label={t.history.title}>
@@ -116,7 +116,7 @@ export function HistoryPage() {
       {[...months].map(([m, rows]) => (
         <section key={m} className="mt-4 px-4">
           {!selectedDay && <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">{fmtDay(`${m}-01`, { month: 'long', year: 'numeric' })}</h2>}
-          <ul className="space-y-2">{rows.map((x) => <HistoryRow key={x.id} s={x} data={data} />)}</ul>
+          <ul className="space-y-2 pc:min-[1500px]:grid pc:min-[1500px]:grid-cols-2 pc:min-[1500px]:gap-2 pc:min-[1500px]:space-y-0">{rows.map((x) => <HistoryRow key={x.id} s={x} data={data} />)}</ul>
         </section>
       ))}
       <div ref={endRef} />

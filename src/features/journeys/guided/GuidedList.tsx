@@ -14,7 +14,7 @@ export function GuidedList({ defs, canEdit }: { defs: JourneyDefinition[]; canEd
     <section className="mb-6">
       <div className="flex min-h-11 items-center gap-3"><h2 className="flex-1 text-sm font-bold uppercase tracking-wide text-muted">{g.title}</h2>{canEdit && <Link to="/admin/journeys" className="flex min-h-11 items-center text-sm font-semibold text-accent">{g.admin.edit}</Link>}</div>
       <p className="mb-3 text-muted">{g.hint}</p>
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 pc:min-[1500px]:grid-cols-3">
         {defs.map((d) => (
           <li key={d.id} className="min-w-0">
             <Link {...tour('journeys.offer')} to={`/journeys/guided/${d.id}`} className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface active:bg-surface-2">

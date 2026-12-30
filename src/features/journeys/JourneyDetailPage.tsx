@@ -166,7 +166,7 @@ export function JourneyDetailPage() {
         <span className="flex-1" />
         {canTrain && <button onClick={() => setSheet('menu')} className="flex size-12 items-center justify-center rounded-xl text-2xl" aria-label={t.journeys.actions}>⋯</button>}
       </header>
-      <div className="flex-1 overflow-y-auto px-4 pb-8">
+      <div className="flex-1 overflow-y-auto px-4 pb-8 pc:px-8">
         <section {...tour('journey.overview')} className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface">
           <div className="h-1.5" style={{ background: journeyTint(j) }} />
           <div className="p-4">

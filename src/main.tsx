@@ -1,3 +1,4 @@
+import './i18n/forPc';
 import { categoryValue } from './domain/categories';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

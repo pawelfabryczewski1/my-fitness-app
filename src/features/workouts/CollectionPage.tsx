@@ -54,7 +54,7 @@ export function CollectionPage() {
   const j = journeysFor(c, workouts, journeys, defs);
   const hasJourneys = j.mine.length + j.offered.length > 0;
   return (
-    <div className="h-full overflow-y-auto pb-8">
+    <div className="h-full overflow-y-auto pb-8 pc:px-4">
       <CollectionHeader c={c} s={s} fallback={coverFallback(workouts)}>
         <button onClick={back} className="absolute z-10 top-[max(.5rem,env(safe-area-inset-top))] left-3 flex min-h-12 items-center gap-1 rounded-full bg-black/60 pr-4 pl-3 font-semibold">‹ {td.back}</button>
       </CollectionHeader>
@@ -76,13 +76,13 @@ export function CollectionPage() {
           )}
           {workouts.length === 0
             ? <EmptyState icon="train" title={td.empty} text={td.emptyHint} actions={[{ label: t.ui.empty.showAll, to: '/workouts' }]} />
-            : <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3">{visible.map((w) => <li key={w.id} className="min-w-0"><WorkoutCard c={w} summary={summaries.get(w.id)} exMap={exMap} eqByKey={eqByKey} journeys={journeys} /></li>)}</ul>}
+            : <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3 pc:min-[1500px]:grid-cols-3">{visible.map((w) => <li key={w.id} className="min-w-0"><WorkoutCard c={w} summary={summaries.get(w.id)} exMap={exMap} eqByKey={eqByKey} journeys={journeys} /></li>)}</ul>}
         </section>
         {hasJourneys && (
           <section id="collection-journeys" className="pt-6">
             <h2 className="text-xl font-bold">{td.journeysTitle}</h2>
             <p className="mb-2 text-[15px] text-muted">{td.journeysHint}</p>
-            <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3">
+            <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3 pc:min-[1500px]:grid-cols-3">
               {j.mine.map((x) => <li key={x.id}><JourneyRow to={`/journeys/${x.id}`} icon={x.icon} tint={journeyTint(x)} name={x.name} text={x.objective} tag={x.status === 'active' ? t.journeys.tabs.active : undefined} /></li>)}
               {j.offered.map((d) => <li key={d.id}><JourneyRow to={`/journeys/guided/${d.id}`} icon={d.icon} tint={journeyTint(d)} name={d.name} text={d.description} tag={td.weeks(d.weeks, d.perWeek)} /></li>)}
             </ul>

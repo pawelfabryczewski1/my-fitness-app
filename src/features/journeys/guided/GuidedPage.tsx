@@ -151,11 +151,11 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
         <span className="flex-1" />
         {canTrain && !preview && <button onClick={() => setSheet('menu')} className="flex size-12 items-center justify-center rounded-xl text-2xl" aria-label={t.journeys.actions}>⋯</button>}
       </header>
-      <div className="flex-1 overflow-y-auto px-4 pb-8">
+      <div className="flex-1 overflow-y-auto px-4 pb-8 pc:px-8">
         {j.completedAt && !preview && <div className="mt-4"><JourneyDone j={j} sessions={data.sessions} exMap={data.exMap} celebrate={sinceNow(j.completedAt)} /></div>}
-        <section {...tour('journey.overview')} className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface">
-          <CoverTitle page def={def} meta={g.weekPlan(def.weeks, preview ? def.perWeek : state.pace)} />
-          <div className="px-4 pt-2 pb-4">
+        <section {...tour('journey.overview')} className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface pc:grid pc:grid-cols-[3fr_2fr]">
+          <div className="contents pc:block"><CoverTitle page def={def} meta={g.weekPlan(def.weeks, preview ? def.perWeek : state.pace)} /></div>
+          <div className="px-4 pt-2 pb-4 pc:self-center pc:p-6">
             {(def.category !== 'custom' || def.difficulty) && <p className="flex flex-wrap items-center gap-x-3 text-[15px] text-muted">{def.category !== 'custom' && <span>{t.journeys.goal[def.category]}</span>}{def.difficulty && <LevelBadge level={def.difficulty} />}</p>}
             {(preview || !history.length) && <p className="mt-2">{def.description}</p>}
             {!preview && state.challenges.length > 0 && (

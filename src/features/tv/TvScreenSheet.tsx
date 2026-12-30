@@ -111,7 +111,7 @@ function Connect() {
 }
 
 /** The separate TV screen: connecting, what it shows, and letting go of it. */
-export function TvScreenSheet({ onClose }: { onClose: () => void }) {
+export function TvScreenSheet({ onClose, onOther }: { onClose: () => void; /** A Mac: the ways with AirPlay, after this one. */ onOther?: () => void }) {
   const { status, plain } = useTvLink();
   const settings = useSettings();
   const linked = status === 'on' || status === 'lost';
@@ -128,6 +128,7 @@ export function TvScreenSheet({ onClose }: { onClose: () => void }) {
           <button onClick={() => { phoneLink.disconnect(); onClose(); }} className="mt-4 min-h-12 w-full rounded-xl border border-line font-semibold text-danger">{t.tvLink.disconnect}</button>
         </>
       )}
+      {onOther && !linked && <button onClick={onOther} className="mt-3 min-h-12 w-full rounded-xl border border-line font-semibold">{t.pc.airPlayInstead}</button>}
       <button onClick={onClose} className="mt-2 mb-3 min-h-12 w-full rounded-xl font-semibold text-accent">{t.tv.close}</button>
     </Sheet>
   );
