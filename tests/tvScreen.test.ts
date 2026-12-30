@@ -6,6 +6,8 @@ import { buildTimeline } from '../src/domain/timeline/buildTimeline';
 import type { Circuit } from '../src/domain/types';
 import { createPhoneLink, useTvLink } from '../src/tv/link/phone';
 import { createReceiver, type TvState } from '../src/tv/link/receiver';
+import { qrPath } from '../src/tvpage/qr';
+import { keyOf } from '../src/tvpage/useRemote';
 import type { Connect } from '../src/tv/link/transport';
 
 const circuit = {
@@ -98,6 +100,25 @@ describe('code and messages', () => {
   });
   it('ignores what is not a message', () => {
     for (const x of [null, 1, {}, { k: 'scene', v: 1 }, { k: 'pong', v: 1, from: 'a', seq: 1, t0: 'x', t1: 1 }, { k: 'other', v: 1 }]) expect(readMessage(x)).toBeNull();
+  });
+});
+
+describe('the remote of the TV', () => {
+  it('knows the keys by name and by number', () => {
+    expect([{ key: 'Enter', keyCode: 13 }, { key: 'Unidentified', keyCode: 13 }, { key: 'ArrowRight', keyCode: 39 }, { key: '', keyCode: 37 }, { key: 'ArrowUp', keyCode: 38 }].map(keyOf)).toEqual(['ok', 'ok', 'next', 'previous', undefined]);
+  });
+  it('is on unless it was switched off, and only known requests are read', () => {
+    expect(scene(go(1)).display.remote).toBe(true);
+    expect(workoutScene(circuit, tl, go(1), lib, words, { ...settings, tvDisplay: { remote: false } }).display.remote).toBe(false);
+    const ask = { k: 'ask', v: 1, tv: 'a', to: 'p', seq: 1, n: 1 };
+    expect(readMessage({ ...ask, what: 'pause' })).not.toBeNull();
+    expect(readMessage({ ...ask, what: 'end' })).toBeNull();
+    expect(readMessage({ ...ask, what: 'pause', to: undefined })).toBeNull();
+  });
+  it('draws a QR code', () => {
+    const q = qrPath('https://levelapp.uk/?tv=PCDFFM');
+    expect(q.size).toBe(29);
+    expect(q.d.startsWith('M0 0h7v1h-7z')).toBe(true);
   });
 });
 
@@ -207,6 +228,65 @@ describe('phone and TV together', () => {
     await pass(3000);
     expect([status(), tv.scene?.ex?.name]).toEqual(['on', 'Plank']);
     again.close(); phone.disconnect();
+  });
+
+  it('passes on what the remote of the paired TV asks, once, and only for the step it showed', async () => {
+    const t = newTv();
+    const phone = createPhoneLink(room(10), store, 'p');
+    const asked: string[] = [];
+    phone.connect('ACDEFG');
+    phone.show(scene(go(1)));
+    await pass(3000);
+    t.ask('pause');
+    await pass(100);
+    expect(asked).toEqual([]); // no workout is listening
+    phone.onAsk((what) => asked.push(what));
+    t.ask('pause');
+    t.ask('next');
+    await pass(100);
+    expect(asked).toEqual(['pause', 'next']);
+    // The same message twice (two ways to the phone) counts once.
+    const intruder = room(10)('ACDEFG', () => undefined, () => undefined);
+    const first = sent.filter((m) => m.k === 'ask').at(-1)!;
+    intruder.send(first);
+    // Another device in the room is not the paired TV, and a request for another phone is not ours.
+    intruder.send({ ...first, tv: 'x', n: 99 } as LinkMessage);
+    intruder.send({ ...first, to: 'other', n: 99 } as LinkMessage);
+    await pass(100);
+    expect(asked).toEqual(['pause', 'next']);
+    // The phone moved on while the button was pressed: next is dropped, pause still counts.
+    phone.show(scene(go(2)));
+    t.ask('next');
+    t.ask('pause');
+    await pass(100);
+    expect(asked).toEqual(['pause', 'next', 'pause']);
+    phone.onAsk(undefined);
+    t.ask('resume');
+    await pass(100);
+    expect(asked).toHaveLength(3);
+    t.close(); phone.disconnect();
+  });
+
+  it('lets a second TV use its remote only when the first is gone', async () => {
+    const t = newTv();
+    const phone = createPhoneLink(room(10), store, 'p');
+    const asked: string[] = [];
+    phone.onAsk((what) => asked.push(what));
+    phone.connect('ACDEFG');
+    phone.show(scene(go(1)));
+    await pass(3000);
+    const two = newTv('tv2');
+    phone.show(scene(go(2)));
+    await pass(3000);
+    two.ask('pause');
+    await pass(100);
+    expect(asked).toEqual([]);
+    t.leave(); t.close();
+    await pass(4000);
+    two.ask('pause');
+    await pass(100);
+    expect(asked).toEqual(['pause']);
+    two.close(); phone.disconnect();
   });
 
   it('follows one phone at a time', async () => {

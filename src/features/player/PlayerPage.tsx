@@ -34,7 +34,8 @@ import { BigScreen } from '../tv/BigScreen';
 import { TvFeed } from '../tv/TvFeed';
 import { noteStart } from '../../state/pageCompare';
 import { useTv } from '../../tv/airplay';
-import { useTvLink } from '../../tv/link/phone';
+import { phoneLink, useTvLink } from '../../tv/link/phone';
+import type { TvAsk } from '../../domain/tv/protocol';
 import { TvController } from '../tv/TvController';
 import { TvLinkFeed } from '../tv/TvLinkFeed';
 import { Switch, TvScreenSheet } from '../tv/TvScreenSheet';
@@ -103,6 +104,10 @@ export function PlayerPage() {
   stateRef.current = state;
 
   const playing = !!state && !clock.isFinished(state);
+  /** What the TV's remote may do now (D169); set below, while the workout runs. */
+  const fromTv = useRef<((what: TvAsk) => void) | undefined>(undefined);
+  fromTv.current = undefined;
+  useEffect(() => { phoneLink.onAsk((what) => fromTv.current?.(what)); return () => phoneLink.onAsk(undefined); }, []);
   useWakeLock(playing);
   const bigScreen = useTv((s) => s.bigScreen);
   const tvLink = useTvLink();
@@ -350,6 +355,14 @@ export function PlayerPage() {
       return { ...s, results: { ...s.results, [s.phaseIndex]: { ...prev, amrapRounds: Math.max(0, (prev.amrapRounds ?? 0) + d) } } };
     }),
   };
+  if (settings.tvDisplay?.remote !== false) {
+    fromTv.current = (what) => {
+      const still = clock.isPaused(state) || clock.isHeld(timeline, state);
+      if (what === 'next') actions.next();
+      else if (what === 'previous') actions.previous();
+      else if (still === (what === 'resume')) actions.togglePause();
+    };
+  }
   const Screen = bigScreen ? BigScreen : pc ? PcPlayer : remote ? TvController : landscape ? LandscapeScreen : PlayerScreen;
 
   return (

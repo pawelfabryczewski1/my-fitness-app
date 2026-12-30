@@ -4,6 +4,7 @@ import { BUILTIN_MEDIA_BASE } from '../data/mediaBase';
 import { leftMs, planNow, spentMs, type TvExercise, type TvScene } from '../domain/tv/protocol';
 import { tvScreenEn as w } from '../i18n/tvScreen.en';
 import { overNetwork } from '../tv/link/transport';
+import { qrPath } from './qr';
 
 const clock = (ms: number) => {
   const s = Math.ceil(ms / 1000);
@@ -23,6 +24,36 @@ export function Pairing({ title, text, code, online = true, onNewCode }: { title
   // The remote's arrow keys need something to start from.
   useEffect(() => { first.current?.focus(); }, []);
   const full = () => void document.documentElement.requestFullscreen?.().catch(() => undefined);
+  const keys = (
+    <div className="keys">
+      {document.fullscreenEnabled && <button ref={first} onClick={full}>{w.fullScreen}</button>}
+      <button ref={document.fullscreenEnabled ? undefined : first}>{w.sound}</button>
+      {onNewCode && <button onClick={onNewCode}>{w.newCode}</button>}
+    </div>
+  );
+  if (code && overNetwork) {
+    // The app is one level above this page, on levelapp.uk and in a subfolder alike.
+    const qr = qrPath(new URL(`../?tv=${code}`, location.href).href);
+    return (
+      <main className="scan">
+        <p className="brand">{w.brand}</p>
+        <section>
+          <div>
+            <h1>{title}</h1>
+            <p className="lead">{w.scan}</p>
+            <p className="or">{w.type}</p>
+            <p className="code" aria-label={[...code].join(' ')}>{code.slice(0, 3)}<i />{code.slice(3)}</p>
+            {!online && <p className="warn">{w.noNetwork}</p>}
+          </div>
+          <div className="qr">
+            <svg viewBox={`-4 -4 ${qr.size + 8} ${qr.size + 8}`} role="img" aria-label={w.qrLabel} shapeRendering="crispEdges"><path d={qr.d} /></svg>
+            <p>{w.safari}</p>
+          </div>
+        </section>
+        <footer>{keys}<p>{w.duringWorkout}</p></footer>
+      </main>
+    );
+  }
   return (
     <main className="pair">
       <p className="brand">{w.brand}</p>
@@ -30,18 +61,29 @@ export function Pairing({ title, text, code, online = true, onNewCode }: { title
       {text && <p className="lead">{text}</p>}
       {code && (
         <>
-          <ol>{w.pairSteps.map((s) => <li key={s}>{s}</li>)}</ol>
+          <p className="lead">{w.typeOnly}</p>
           <p className="code" aria-label={[...code].join(' ')}>{code.slice(0, 3)}<i />{code.slice(3)}</p>
-          {!online && <p className="warn">{w.noNetwork}</p>}
-          {!overNetwork && <p className="warn">{w.localOnly}</p>}
+          <p className="warn">{w.localOnly}</p>
         </>
       )}
-      <div className="keys">
-        {document.fullscreenEnabled && <button ref={first} onClick={full}>{w.fullScreen}</button>}
-        <button ref={document.fullscreenEnabled ? undefined : first}>{w.sound}</button>
-        {onNewCode && <button onClick={onNewCode}>{w.newCode}</button>}
-      </div>
+      {keys}
     </main>
+  );
+}
+
+// ---------- the TV's remote ----------
+export type Armed = 'next' | 'previous' | undefined;
+/** Three buttons, for a remote with arrows and for one that moves a pointer. They show after any key and go away again. */
+export function Remote({ still, armed, onToggle, onStep }: { still: boolean; armed: Armed; onToggle: () => void; onStep: (s: 'next' | 'previous') => void }) {
+  return (
+    <div className="remote" role="group" aria-label={w.keysTitle}>
+      {armed && <p role="status">{w.again[armed]}</p>}
+      <div>
+        <button className={armed === 'previous' ? 'on' : ''} onClick={() => onStep('previous')}>◀ {w.previousStep}</button>
+        <button className={armed ? '' : 'on'} onClick={onToggle}>{still ? w.goOn : w.pause}</button>
+        <button className={armed === 'next' ? 'on' : ''} onClick={() => onStep('next')}>{w.nextStep} ▶</button>
+      </div>
+    </div>
   );
 }
 
@@ -107,7 +149,7 @@ export function Workout({ scene, now }: { scene: TvScene; now?: number }) {
     : display.timer && timer?.endsAt !== undefined && !held ? <p className="big" role="timer">{left === undefined ? '–' : clock(left)}</p> : null;
   return (
     <main className={`run ${work ? 'work' : 'rest'} demo-${display.demo}`} style={{ '--phase': held ? 'var(--color-done)' : COLORS[kind] ?? 'var(--color-rest)' } as CSSProperties}>
-      <header><strong>{label}</strong><span>{scene.title}</span></header>
+      <header><strong>{label}</strong><span>{display.remote && <small>{paused || held ? w.hint.stopped : w.hint.run}</small>}{scene.title}</span></header>
       {work ? (
         <section className="cols">
           {amrap ? <ol className="amrap">{amrap.list.map((x, i) => <li key={i}>{x}</li>)}</ol> : <div className="demo">{ex && <Demo key={ex.id} ex={ex} still={still} />}</div>}

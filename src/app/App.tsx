@@ -11,6 +11,7 @@ import { t } from '../i18n/en';
 import { UpdateBanner } from './UpdateBanner';
 import { IntroPage } from '../features/intro/IntroPage';
 import { useIntroOpen } from '../features/intro/introState';
+import { useTvInvite } from '../tv/invite';
 import { ExplainerHost } from '../features/explainer/ExplainerPanel';
 import { CalendarPage } from '../features/calendar/CalendarPage';
 import { ScheduleHost } from '../features/calendar/ScheduleSheet';
@@ -38,6 +39,7 @@ import { GuidesHost, Invitation } from '../features/guides/GuidesHost';
 import { SilentBoundary } from '../features/guides/SilentBoundary';
 import { usePc } from './pc';
 
+const TvInvite = lazy(() => import('../features/tv/TvInvite').then((m) => ({ default: m.TvInvite })));
 const ExerciseEditorPage = lazy(() => import('../features/library/ExerciseEditorPage').then((m) => ({ default: m.ExerciseEditorPage })));
 const settingsPage = () => import('../features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage }));
 const SettingsPage = lazy(settingsPage);
@@ -97,6 +99,7 @@ function AppShell() {
   const path = useLocation().pathname;
   const inPlayer = path.endsWith('/play') || path.replace(/\/+$/, '') === '/run' || path.startsWith('/dev');
   const introOpen = useIntroOpen();
+  const invited = useTvInvite((s) => s.code);
   const pc = usePc();
   const perms = usePermissions();
   const offline = useAccess((s) => s.offline);
@@ -196,6 +199,7 @@ function AppShell() {
       <SettingsQuestion />
       <ToastHost />
       <TvNotices />
+      {invited && !introOpen && !inPlayer && <SilentBoundary><Suspense><TvInvite code={invited} /></Suspense></SilentBoundary>}
       {pc && !introOpen && <SilentBoundary><Suspense><PcHost inWorkout={inPlayer} canSearch={can('exercises.view')} /></Suspense></SilentBoundary>}
       {guidesOn() && <SilentBoundary><GuidesHost /></SilentBoundary>}
       {/* The app renders underneath, so it is ready the moment the intro closes. */}

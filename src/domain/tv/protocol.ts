@@ -3,6 +3,7 @@
 //
 // The phone owns the workout. It sends a complete scene each time something changes; the TV only draws it
 // and never decides anything. A lost message is noticed by its number and sent again.
+// The TV's remote can ask the phone to pause or to change the exercise; the phone decides (D169).
 
 import type { PhaseKind, Side } from '../types';
 import type { ExerciseRig } from '../../animation/rig/exerciseClips';
@@ -17,8 +18,13 @@ export interface TvDisplay {
   steps?: boolean;
   /** Where the beeps play. Voice always stays on the phone. */
   audio?: 'phone' | 'tv' | 'both';
+  /** The TV's own remote may pause and change the exercise. A phone with an older app sends nothing here: then it can't. */
+  remote?: boolean;
 }
-export const TV_DEFAULTS: Required<TvDisplay> = { demo: 'medium', timer: true, progress: true, steps: true, audio: 'phone' };
+/** What the TV's remote can ask for. Pause and resume are apart, so a request that comes twice does no harm. */
+export const TV_ASKS = ['pause', 'resume', 'next', 'previous'] as const;
+export type TvAsk = (typeof TV_ASKS)[number];
+export const TV_DEFAULTS: Required<TvDisplay> = { demo: 'medium', timer: true, progress: true, steps: true, audio: 'phone', remote: true };
 
 /** Addresses of files that ship with the app, best first; the drawing always works. Uploads never leave the phone. */
 export interface TvMedia { kind: 'video' | 'picture' | 'drawing'; video?: string; picture?: string; rig: ExerciseRig }
@@ -81,7 +87,9 @@ export type PhoneMessage =
   | { k: 'bye'; v: number; from: string };
 export type TvMessage =
   | { k: 'ping'; v: number; tv: string; t0: number; seq: number; to?: string; sound: boolean }
-  | { k: 'off'; v: number; tv: string };
+  | { k: 'off'; v: number; tv: string }
+  /** `n` counts up on the TV; `seq` is the scene the person was looking at. */
+  | { k: 'ask'; v: number; tv: string; to: string; seq: number; n: number; what: TvAsk };
 export type LinkMessage = PhoneMessage | TvMessage;
 
 export function readMessage(x: unknown): LinkMessage | null {
@@ -95,6 +103,7 @@ export function readMessage(x: unknown): LinkMessage | null {
     case 'scene': return s('from') && n('seq') && !!m.scene && typeof m.scene === 'object' ? (m as unknown as LinkMessage) : null;
     case 'pong': return s('from') && n('seq') && n('t0') && n('t1') ? (m as unknown as LinkMessage) : null;
     case 'ping': return s('tv') && n('seq') && n('t0') ? (m as unknown as LinkMessage) : null;
+    case 'ask': return s('tv') && s('to') && n('seq') && n('n') && TV_ASKS.includes(m.what as TvAsk) ? (m as unknown as LinkMessage) : null;
     case 'off': return s('tv') ? (m as unknown as LinkMessage) : null;
     default: return null;
   }

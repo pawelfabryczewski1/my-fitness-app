@@ -1,9 +1,9 @@
 import { create } from 'zustand';
-import { TV_PROTOCOL, isCode, type LinkMessage, type TvScene } from '../../domain/tv/protocol';
+import { TV_PROTOCOL, isCode, type LinkMessage, type TvAsk, type TvScene } from '../../domain/tv/protocol';
 import { appRooms, type Connect, type Transport } from './transport';
 
 /**
- * The phone's side of the TV screen. It only sends: nothing the TV says can change the workout.
+ * The phone's side of the TV screen. The TV can only ask (D169): the open workout decides, and without one nothing happens.
  * A TV counts as connected only while it keeps answering.
  */
 export type LinkStatus = 'off' | 'connecting' | 'on' | 'lost';
@@ -34,6 +34,9 @@ export function createPhoneLink(connect: Connect, store: LinkStore, from: string
   let json = '';
   let seenAt = 0;
   let since = 0;
+  /** The one TV whose remote counts, and the number of its last request. */
+  let paired: { tv: string; at: number; n: number } | undefined;
+  let answer: ((what: TvAsk) => void) | undefined;
   const v = TV_PROTOCOL;
   const set = (p: Partial<LinkState>) => useTvLink.setState(p);
   const status = () => useTvLink.getState().status;
@@ -41,10 +44,20 @@ export function createPhoneLink(connect: Connect, store: LinkStore, from: string
   const sendScene = () => { if (scene) room?.send({ k: 'scene', v, from, seq, scene }); };
 
   const onMessage = (m: LinkMessage) => {
-    if (m.k === 'off') { seenAt = 0; if (status() === 'on') set({ status: 'lost', tvSound: false }); return; }
+    if (m.k === 'off') { if (paired?.tv === m.tv) paired = undefined; seenAt = 0; if (status() === 'on') set({ status: 'lost', tvSound: false }); return; }
+    if (m.k === 'ask') {
+      if (m.to !== from || status() !== 'on' || paired?.tv !== m.tv || m.n <= paired.n) return;
+      paired.n = m.n;
+      // The exercise changed while the button was pressed: going on from there would skip one nobody saw.
+      if (m.seq !== seq && (m.what === 'next' || m.what === 'previous')) return;
+      answer?.(m.what);
+      return;
+    }
     if (m.k !== 'ping' || (m.to && m.to !== from)) return;
     room?.send({ k: 'pong', v, from, seq, t0: m.t0, t1: now() });
     seenAt = now();
+    if (paired?.tv === m.tv) paired.at = seenAt;
+    else if (!paired || seenAt - paired.at > TV_GONE_MS) paired = { tv: m.tv, at: seenAt, n: 0 };
     const s = useTvLink.getState();
     if (s.status !== 'on' || s.tvSound !== m.sound) set({ status: 'on', slow: false, tvSound: m.sound });
     if (s.status !== 'on' && s.code) store.set(s.code);
@@ -59,7 +72,7 @@ export function createPhoneLink(connect: Connect, store: LinkStore, from: string
     if (status() !== 'on') room?.send({ k: 'hi', v, from });
   };
 
-  const shut = () => { clearInterval(beat); room?.close(); room = undefined; };
+  const shut = () => { clearInterval(beat); room?.close(); room = undefined; paired = undefined; };
 
   const api = {
     connect(code: string) {
@@ -97,6 +110,8 @@ export function createPhoneLink(connect: Connect, store: LinkStore, from: string
       seq += 1;
       sendScene();
     },
+    /** While a workout runs: what the TV's remote asks for. */
+    onAsk(fn: ((what: TvAsk) => void) | undefined) { answer = fn; },
     /** Back from another app or a locked screen. */
     wake() { if (room) { room.wake(); check(); } },
   };
@@ -104,9 +119,12 @@ export function createPhoneLink(connect: Connect, store: LinkStore, from: string
 }
 
 const KEY = 'tv-screen';
+const LAST = 'tv-last';
+/** The TV used before, also after "Disconnect". */
+export const lastTv = (): string | null => { try { const c = localStorage.getItem(LAST); return isCode(c) ? c : null; } catch { return null; } };
 const storage: LinkStore = {
   get: () => { try { return localStorage.getItem(KEY); } catch { return null; } },
-  set: (c) => { try { if (c) localStorage.setItem(KEY, c); else localStorage.removeItem(KEY); } catch { /* not remembered */ } },
+  set: (c) => { try { if (c) { localStorage.setItem(KEY, c); localStorage.setItem(LAST, c); } else localStorage.removeItem(KEY); } catch { /* not remembered */ } },
 };
 /** Kept over a reload, so the TV knows it is the same phone. */
 function phoneId(): string {
