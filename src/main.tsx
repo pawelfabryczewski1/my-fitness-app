@@ -3,6 +3,7 @@ import { categoryValue } from './domain/categories';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import { startIphoneEdges } from './app/iphoneEdges';
 import { startUpdateChecks } from './app/updates';
 import './index.css';
 import { App } from './app/App';
@@ -24,6 +25,7 @@ import { startAccess } from './access/session';
 import { startAccountSync } from './data/sync/sync';
 
 applyCachedTheme();
+startIphoneEdges();
 startUpdateChecks();
 trackActivity();
 
