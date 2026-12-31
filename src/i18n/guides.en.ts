@@ -199,6 +199,9 @@ const copy = {
   'settings.choose.finish': 'Choose a guide',
 
   // Release notes
+  'updates.workout-library.title': '427 new workouts, and quicker ways to find one',
+  'updates.workout-library.body': 'Most take 8 to 15 minutes, for every level and for twelve kinds of equipment. On Workouts, tap Time, Equipment or Low impact to see only what fits.',
+  'updates.workout-library.details': 'Equipment shows workouts that need nothing beyond what you choose. Low impact leaves out jumping, running and quick feet. The new workouts end with a short countdown to breathe. Older ready-made workouts now say what they are for.',
   'updates.safer-coach.title': 'Your body comes first, and no workout gets lost',
   'updates.safer-coach.body': 'Tap what to go easy on in your coach profile, and the coach and Quick workout leave those exercises out. A finished workout now goes to History by itself.',
   'updates.safer-coach.details': 'If you report chest pain, dizziness or fainting, the app suggests no workouts. Add weights on the summary or in History. Quick workout stays at your level, without equipment until you say what you have. The rules are not medical advice.',

@@ -4,9 +4,10 @@ import type { CopyKey } from '../../i18n/guides.en';
 import type { AreaKey, ScreenKey } from './registry';
 
 /** Goes up by one with every release that has something to tell. */
-export const APP_BUILD = 4;
+export const APP_BUILD = 5;
 
 export const RELEASES: Release[] = [
+  { key: 'workout-library', date: '2026-12-31', build: 5 },
   { key: 'safer-coach', date: '2026-12-31', build: 4 },
   { key: 'pc-tv', date: '2026-12-30', build: 3 },
   { key: 'account-sync', date: '2026-12-29', build: 2 },
@@ -15,6 +16,11 @@ export const RELEASES: Release[] = [
 
 export type AppAnnouncement = Announcement<ScreenKey, CopyKey, AreaKey>;
 export const ANNOUNCEMENTS: AppAnnouncement[] = [
+  {
+    id: 'workout-library', release: 'workout-library', area: 'workouts', category: 'new', promoteUntil: '2027-03-31',
+    title: 'updates.workout-library.title', body: 'updates.workout-library.body', details: 'updates.workout-library.details',
+    action: { type: 'open', route: 'workouts' },
+  },
   {
     id: 'safer-coach', release: 'safer-coach', area: 'coach', category: 'improved', promoteUntil: '2027-03-31',
     title: 'updates.safer-coach.title', body: 'updates.safer-coach.body', details: 'updates.safer-coach.details',

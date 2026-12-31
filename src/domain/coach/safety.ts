@@ -72,6 +72,16 @@ const trains = (e: Exercise, ...keys: string[]) => e.primaryMuscles.some((m) => 
 export const isImpact = (e: Exercise) => has(e, 'plyometric', 'jumps', 'explosiveHiit', 'running')
   || /\bjump|\bhops?\b|\bhopping|\bbound|skater|\bjacks?\b|burpee|pogo|\bleap|snap-down|\blanding|depth drop|sprint|\brun\b|running|\bjog|\bskips?\b|skipping|double unders?|high knees|butt[- ]kick/i.test(e.name);
 
+/** Sounds like a jump or is filed with them, but every step is soft. */
+const SOFT = /^(?:step jack|easy walk|reclined bound angle pose|sprinter sit-up|split squat front-foot lift|medicine ball chest pass|medicine ball glute bridge drive|bike sprint)$/i;
+
+/**
+ * One foot stays on the ground and nothing is stamped or thrown down: also leaves out quick feet, ladder drills and
+ * squat thrusts, which `isImpact` (no jumps) allows. For the Low impact filter; the coach keeps to `isImpact`.
+ */
+export const isLowImpact = (e: Exercise) => SOFT.test(e.name) || (!isImpact(e) && !has(e, 'ladder', 'fastFeet')
+  && !/sprawl|^squat thrust|devil press|man maker|carioca|box drill|shuffle|shuttle|fast feet|quick feet|max-speed/i.test(e.name));
+
 /** Rules per area: it loads the joint, bends it far under load, or rests the body on it. */
 const LOADS: Record<BodyArea, (e: Exercise, name: string) => boolean> = {
   knee: (e, n) => isImpact(e) || has(e, 'squats', 'lunges', 'ladder', 'fastFeet')

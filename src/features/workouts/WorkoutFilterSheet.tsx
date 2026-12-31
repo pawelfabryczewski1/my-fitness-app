@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { Circuit, Folder, Journey } from '../../domain/types';
-import { matchesWorkout, type FilterGroup, type WorkoutFacets } from '../../domain/search/workoutFilters';
+import { matchesWorkout, NO_EQUIPMENT, type FilterGroup, type WorkoutFacets } from '../../domain/search/workoutFilters';
 import { fitsMinutes } from '../../domain/summary/summary';
 import { TIME_CHOICES, useWorkoutsStore } from '../../state/workoutsStore';
 import { Chip } from '../../ui/Chip';
@@ -8,6 +8,8 @@ import { Sheet, SheetButton } from '../../ui/Sheet';
 import { t } from '../../i18n/en';
 import { journeyTint } from '../journeys/tint';
 import { JourneyIcon } from '../journeys/JourneyIcon';
+import { useEquipment, useSettings } from '../../data/hooks';
+import { equipmentAsked } from '../../domain/exercise/equipment';
 
 export interface FilterOption { key: string; label: string; journey?: Pick<Journey, 'icon' | 'color' | 'goal'> }
 export type FilterOptions = Record<FilterGroup, FilterOption[]>;
@@ -26,6 +28,73 @@ function Group({ title, picked, startOpen, children }: { title: string; picked: 
       </h3>
       {open && <div className="flex flex-wrap gap-2 pb-4">{children()}</div>}
     </section>
+  );
+}
+
+/** Your equipment from the settings, once you have said what that is. */
+function useMine(): string[] | undefined {
+  const equipment = useEquipment();
+  const settings = useSettings();
+  if (!equipment || !settings || !equipmentAsked(equipment, settings)) return undefined;
+  const mine = equipment.filter((e) => e.available && !e.deletedAt && e.key !== 'bodyweight').map((e) => e.key);
+  return mine.length ? mine : undefined;
+}
+const sameKeys = (a: string[], b: string[]) => a.length === b.length && a.every((k) => b.includes(k));
+
+/** What the choice of equipment is called on its chip. */
+export function useHaveLabel(options: FilterOption[]): string | undefined {
+  const have = useWorkoutsStore((s) => s.filters.have);
+  const mine = useMine();
+  if (!have) return undefined;
+  if (!have.length) return t.workouts.filters.noEquipment;
+  if (mine && sameKeys(have, mine)) return t.workouts.filters.haveMine;
+  return t.workouts.filters.haveOnly(options.filter((o) => have.includes(o.key)).map((o) => o.label));
+}
+
+/** What you have at hand. Choosing nothing means that it doesn't matter. */
+export function HaveChips({ options }: { options: FilterOption[] }) {
+  const have = useWorkoutsStore((s) => s.filters.have);
+  const set = (next: string[] | undefined) => useWorkoutsStore.getState().setFilters({ have: next });
+  const mine = useMine();
+  const isMine = !!have && !!mine && sameKeys(have, mine);
+  const flip = (key: string) => {
+    const next = have?.includes(key) ? have.filter((k) => k !== key) : [...(have ?? []), key];
+    set(next.length ? next : undefined);
+  };
+  return (
+    <>
+      <Chip active={have?.length === 0} onClick={() => set(have?.length === 0 ? undefined : [])}>{t.workouts.filters.noEquipment}</Chip>
+      {mine && <Chip active={isMine} onClick={() => set(isMine ? undefined : mine)}>{t.workouts.filters.haveMine}</Chip>}
+      {options.filter((o) => o.key !== NO_EQUIPMENT).map((o) => <Chip key={o.key} active={!!have?.includes(o.key)} onClick={() => flip(o.key)}>{o.label}</Chip>)}
+    </>
+  );
+}
+
+const Show = ({ n, onClose }: { n: number; onClose: () => void }) => (
+  <button onClick={onClose} className="min-h-14 w-full rounded-2xl bg-accent text-lg font-bold text-on-accent">{t.workouts.showN(n)}</button>
+);
+
+/** Quick filter: the time you have. */
+export function TimeSheet({ resultCount, onClose }: { resultCount: number; onClose: () => void }) {
+  const { filters: f, setFilters } = useWorkoutsStore();
+  return (
+    <Sheet title={t.workouts.filters.timeTitle} onClose={onClose} footer={<Show n={resultCount} onClose={onClose} />}>
+      <p className="pb-3 text-muted">{t.workouts.filters.timeHelp}</p>
+      <div className="flex flex-wrap gap-2 pb-4">
+        <Chip active={!f.maxMinutes} onClick={() => setFilters({ maxMinutes: undefined })}>{t.workouts.filters.anyLength}</Chip>
+        {TIME_CHOICES.map((m) => <Chip key={m} active={f.maxMinutes === m} onClick={() => setFilters({ maxMinutes: f.maxMinutes === m ? undefined : m })}>{t.workouts.upTo(m)}</Chip>)}
+      </div>
+    </Sheet>
+  );
+}
+
+/** Quick filter: the equipment you have. */
+export function HaveSheet({ options, resultCount, onClose }: { options: FilterOption[]; resultCount: number; onClose: () => void }) {
+  return (
+    <Sheet title={t.workouts.filters.haveTitle} onClose={onClose} footer={<Show n={resultCount} onClose={onClose} />}>
+      <p className="pb-3 text-muted">{t.workouts.filters.haveHelp}</p>
+      <div className="flex flex-wrap gap-2 pb-4"><HaveChips options={options} /></div>
+    </Sheet>
   );
 }
 
@@ -52,10 +121,15 @@ export function WorkoutFilterGroups({ options, folders, facets }: {
       </Group>
     );
   };
+  const haveLabel = useHaveLabel(options.equipment);
   const folderOptions = [...folders.map((x) => ({ key: x.id, label: x.name })), { key: 'none', label: t.builder.noFolder }];
   return (
     <>
-      <div className="pb-3"><Chip active={f.favoritesOnly} onClick={() => setFilters({ favoritesOnly: !f.favoritesOnly })}>★ {t.workouts.favorites}</Chip></div>
+      <div className="flex flex-wrap gap-2 pb-3">
+        <Chip active={f.lowImpact} onClick={() => setFilters({ lowImpact: !f.lowImpact })}>{t.workouts.filters.lowImpact}</Chip>
+        <Chip active={f.favoritesOnly} onClick={() => setFilters({ favoritesOnly: !f.favoritesOnly })}>★ {t.workouts.favorites}</Chip>
+        <p className="basis-full text-sm text-muted">{t.workouts.filters.lowImpact}: {t.workouts.filters.lowImpactHelp}</p>
+      </div>
       {group('durations', t.workouts.filters.durations, true, (
         <label className="flex min-h-11 w-full items-center gap-3 pt-1">
           <span className="flex-1 text-muted">{t.workouts.filters.atMost}</span>
@@ -65,10 +139,13 @@ export function WorkoutFilterGroups({ options, folders, facets }: {
           </select>
         </label>
       ))}
+      <Group title={t.workouts.filters.haveTitle} startOpen picked={haveLabel ? [haveLabel] : []}>
+        {() => <><p className="basis-full text-sm text-muted">{t.workouts.filters.haveHelp}</p><HaveChips options={options.equipment} /></>}
+      </Group>
       {group('levels', t.library.difficulty, true)}
       {group('categories', t.workouts.filters.categories, true)}
       {group('places', t.workouts.filters.place, true)}
-      {group('equipment', t.library.equipment)}
+      {group('equipment', t.workouts.filters.uses)}
       {group('muscles', t.workouts.filters.muscles)}
       {group('types', t.library.type)}
       <Group title={t.workouts.filters.folder} picked={folderOptions.filter((o) => o.key === f.folderId).map((o) => o.label)}>
