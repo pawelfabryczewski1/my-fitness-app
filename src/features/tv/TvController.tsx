@@ -6,7 +6,7 @@ import { Icon } from '../../ui/Icon';
 import { Stepper } from '../../ui/Stepper';
 import { InfoButton } from '../explainer/InfoButton';
 import type { PlayerProps } from '../player/PlayerScreen';
-import { PHASE_LABELS, phaseView } from '../player/phaseView';
+import { phaseView } from '../player/phaseView';
 import { formatClock } from '../player/RingClock';
 import { AirPlayButton, TvOn } from './AirPlayButton';
 
@@ -58,9 +58,10 @@ export function TvController({ circuit, timeline, state, now, exMap, actions }: 
       <div className="flex min-h-0 flex-1 flex-col px-4 sideways:grid sideways:grid-cols-2 sideways:gap-4">
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center py-1 text-center">
           <div className="font-black tracking-widest" style={{ color: held ? 'var(--color-done)' : color }}>
-            {held ? t.tvLink.heldShort : paused ? t.player.pausedShort : PHASE_LABELS[p.kind]}{side && p.kind !== 'getReady' && ` · ${side}`}
+            {held ? t.tvLink.heldShort : paused ? t.player.pausedShort : v.label}{side && p.kind !== 'getReady' && ` · ${side}`}
           </div>
           {isRest && ex && <div className="text-[15px] text-muted">{state.phaseIndex === 0 ? t.player.firstUp : t.player.nextUp}</div>}
+          {v.closing && <p className="max-w-md text-xl font-bold text-balance">{t.player.closingText}</p>}
           {ex && (
             <div className="flex max-w-full items-center gap-1">
               <h2 className="line-clamp-2 min-w-0 text-[clamp(22px,6.5vw,34px)] leading-tight font-black text-balance sideways:text-2xl">{shown?.style === 'amrap' ? 'AMRAP' : ex.name}</h2>
@@ -99,7 +100,7 @@ export function TvController({ circuit, timeline, state, now, exMap, actions }: 
           {held ? <button onClick={actions.next} className="min-h-24 rounded-3xl bg-done text-3xl font-black text-on-done short:min-h-16 sideways:min-h-14">▶ {t.tvLink.startNext}</button> : <div className="grid grid-cols-2 gap-2">
             <button onClick={actions.togglePause} className="min-h-24 rounded-3xl bg-surface-2 text-2xl font-black active:bg-line short:min-h-16 sideways:min-h-14">{paused ? `▶ ${t.player.play}` : `❚❚ ${t.player.pause}`}</button>
             {isRest || p.kind === 'sideSwitch'
-              ? <button onClick={actions.next} className="min-h-24 rounded-3xl bg-accent px-2 text-2xl leading-tight font-black text-on-accent short:min-h-16 sideways:min-h-14">{break_ ? t.tvLink.endRest : t.player.skipCountdown}</button>
+              ? <button onClick={actions.next} className="min-h-24 rounded-3xl bg-accent px-2 text-2xl leading-tight font-black text-on-accent short:min-h-16 sideways:min-h-14">{v.closing ? v.skipText : break_ ? t.tvLink.endRest : t.player.skipCountdown}</button>
               : <button onClick={actions.done} className="min-h-24 rounded-3xl bg-done px-2 text-2xl leading-tight font-black text-on-done short:min-h-16 sideways:min-h-14">✓ {t.tvLink.completeSet}</button>}
           </div>}
         </div>

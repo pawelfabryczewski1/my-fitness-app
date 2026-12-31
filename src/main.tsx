@@ -12,6 +12,7 @@ import { liveQuery } from 'dexie';
 import { applyCachedTheme, applyTheme } from './theme/applyTheme';
 import { themeFor } from './theme/themes';
 import { ensurePresetCircuits } from './data/seed/presetCircuits';
+import { ensureWorkoutLibrary } from './data/seed/workoutLibrary';
 import { installTapUnlock, playSplashCue, setCueAudioMode } from './cues/audio';
 import { getLaunchPrefs, launchHandle, trackActivity } from './app/launch/prefs';
 import { unlockSpeech } from './cues/speech';
@@ -29,6 +30,11 @@ trackActivity();
 async function start() {
   await ensureSeeded(db);
   await ensurePresetCircuits(db).catch((e) => console.error('ready-made circuits', e));
+  // Before the account is read, so both meet complete. A slow connection never keeps the app closed; the rest then comes in while it runs.
+  await Promise.race([
+    ensureWorkoutLibrary(db).catch((e) => console.error('workout library', e)),
+    new Promise((done) => setTimeout(done, 5000)),
+  ]);
   await circuitsRepo.recoverUnsaved().catch(() => undefined);
   let splashCueTried = false;
   liveQuery(() => db.settings.get('settings')).subscribe((st) => {

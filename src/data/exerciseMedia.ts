@@ -7,9 +7,19 @@ import { REALISTIC_EXERCISE_MEDIA } from './seed/realisticMedia';
 import { DEFAULT_PICTURE_STYLE, mergeVisuals, shippedFingerprint, withRealistic, type ExerciseMediaLink, type ExerciseVisuals, type FileKind, type PictureStyle, type RealisticState, type VisualKind } from '../domain/media/exerciseMedia';
 import type { MediaAsset } from '../domain/types';
 
+/**
+ * Realistic pictures that show something else than the steps, by the fingerprint of the file. The drawing is shown instead;
+ * a new picture has another fingerprint and appears by itself. Bench Hip Rotation: sits, the steps stand (D175).
+ */
+const WITHHELD = ['c5d2b3d09f67'];
+const realisticFor = (id: string) => {
+  const entry = REALISTIC_EXERCISE_MEDIA[id];
+  return entry?.illustration && WITHHELD.some((x) => entry.illustration!.file.includes(x)) ? { ...entry, illustration: undefined } : entry;
+};
+
 export function visualsFor(exerciseId: string, link: ExerciseMediaLink | undefined, style: PictureStyle = 'illustrated'): ExerciseVisuals {
   const illustrated = mergeVisuals(BUILTIN_EXERCISE_MEDIA[exerciseId], link, BUILTIN_MEDIA_BASE);
-  return style === 'realistic' ? withRealistic(illustrated, REALISTIC_EXERCISE_MEDIA[exerciseId], link, BUILTIN_MEDIA_BASE) : illustrated;
+  return style === 'realistic' ? withRealistic(illustrated, realisticFor(exerciseId), link, BUILTIN_MEDIA_BASE) : illustrated;
 }
 
 /** The style picked in the settings, or the default one. */

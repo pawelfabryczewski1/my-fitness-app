@@ -13,7 +13,7 @@ import { dayKey } from '../../domain/history/stats';
 import { DEFAULT_SETTINGS } from './seedDb';
 
 export const PRESET_FOLDER = 'Ready-made';
-const ALL_PRESETS = [...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES, ...GOAL_KICK_TEMPLATES, ...SPEED_POWER_TEMPLATES, ...HIP_MOBILITY_TEMPLATES, ...DAILY_GAME_DAY_TEMPLATES];
+export const ALL_PRESETS = [...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES, ...GOAL_KICK_TEMPLATES, ...SPEED_POWER_TEMPLATES, ...HIP_MOBILITY_TEMPLATES, ...DAILY_GAME_DAY_TEMPLATES];
 
 /**
  * Adds each ready-made workout once (into its folder) and each ready-made journey once (paused until you start it).

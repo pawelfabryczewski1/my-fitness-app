@@ -18,7 +18,7 @@ import { KIND_ICON } from '../media/kindIcon';
 import { AirPlayButton } from '../tv/AirPlayButton';
 import { leaveLandscape, useLandscape } from './landscape';
 import type { PlayerProps } from './PlayerScreen';
-import { PHASE_LABELS, phaseView } from './phaseView';
+import { phaseView } from './phaseView';
 import { formatClock } from './RingClock';
 
 /* Sizes follow the screen (cqw, cqh), so small and large phones and tablets keep the same proportions. */
@@ -108,7 +108,7 @@ export function LandscapeScreen({ circuit, timeline, state, now, exMap, actions,
                 <ExerciseVisual key={ex.id} exercise={ex} paused={paused || (videoPaused && kind === 'animation')} videoPaused={videoPaused} still={picture === 'still'} replay={replay} onShown={kindShown}
                   speed={settings?.animationSpeed ?? 1} periodSec={settings?.syncAnimationToTempo && shown?.style === 'reps' ? SEC_PER_REP : undefined} className="size-full" />
               </div>
-            ) : <div className="flex-1" />}
+            ) : <div className="flex min-h-0 flex-1 items-center text-[clamp(18px,6cqh,44px)] leading-tight font-bold">{v.closing && t.player.closingText}</div>}
             {ex && !amrap && (
               <div className={`flex shrink-0 items-center gap-1 pt-1 group-has-[[data-tall]]/demo:min-w-0 group-has-[[data-tall]]/demo:flex-1 group-has-[[data-tall]]/demo:flex-col group-has-[[data-tall]]/demo:items-start group-has-[[data-tall]]/demo:justify-center ${picture === 'none' ? 'mb-auto' : ''}`}>
                 <div key={ex.id} className="exercise-in min-w-0 flex-1 group-has-[[data-tall]]/demo:w-full group-has-[[data-tall]]/demo:flex-none">
@@ -129,7 +129,7 @@ export function LandscapeScreen({ circuit, timeline, state, now, exMap, actions,
           <section className="flex min-h-0 min-w-0 flex-col">
             <div className="-mt-1 -mr-2 flex shrink-0 items-center">
               <p className="min-w-0 flex-1 truncate text-[clamp(15px,5cqh,34px)] font-black tracking-wide" style={{ color: held ? 'var(--color-done)' : color }}>
-                {held ? t.tvLink.heldShort : paused ? t.player.pausedShort : PHASE_LABELS[p.kind]}
+                {held ? t.tvLink.heldShort : paused ? t.player.pausedShort : v.label}
               </p>
               {ex && !amrap && <InfoButton exerciseId={ex.id} name={ex.name} onOpen={() => actions.openInfo(ex.id, cx?.notes)} className="!w-11" />}
               <AirPlayButton inWorkout />
@@ -160,7 +160,7 @@ export function LandscapeScreen({ circuit, timeline, state, now, exMap, actions,
                   <p className="line-clamp-2 min-w-0 text-[clamp(13px,3.8cqh,22px)] leading-tight font-semibold"><span className="text-muted">{isRest ? t.landscape.then : t.player.nextUp}: </span>{upcoming.name}</p>
                 </div>
               )}
-              {break_ && <p className="hidden text-center text-muted @min-[1000px]:block">{t.landscape.recovery}</p>}
+              {break_ && !v.closing && <p className="hidden text-center text-muted @min-[1000px]:block">{t.landscape.recovery}</p>}
             </div>
             <div className="shrink-0">
               <div className="flex items-baseline justify-between gap-2 text-[clamp(12px,3.6cqh,20px)] leading-tight">
@@ -180,7 +180,7 @@ export function LandscapeScreen({ circuit, timeline, state, now, exMap, actions,
             {held ? <div className="col-span-4 grid"><Main onClick={actions.next} className="bg-done text-on-done">▶ {t.tvLink.startNext}</Main></div> : <>
               <Bar label={paused ? t.player.play : t.player.pause} icon={paused ? '▶' : '❚❚'} onClick={actions.togglePause} />
               {isRest || p.kind === 'sideSwitch' ? (
-                <div className="col-span-3 grid"><Main onClick={actions.next} className="bg-accent text-on-accent">{break_ ? t.player.skipRest : t.player.skipCountdown}</Main></div>
+                <div className="col-span-3 grid"><Main onClick={actions.next} className="bg-accent text-on-accent">{isRest ? v.skipText : t.player.skipCountdown}</Main></div>
               ) : <>
                 <Main onClick={actions.done} className="bg-done text-on-done">✓ {t.landscape.setDone}</Main>
                 <Bar label={t.player.skip} icon={<Icon name="skip" />} onClick={actions.skip} />

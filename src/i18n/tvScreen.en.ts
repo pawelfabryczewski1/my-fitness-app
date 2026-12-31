@@ -31,6 +31,8 @@ export const tvScreenEn = {
   soundHint: 'Press OK on the remote to turn on sound here',
   // workout
   kinds: { getReady: 'Get ready', work: 'Work', rest: 'Rest', roundRest: 'Round rest', blockRest: 'Block rest', sideSwitch: 'Switch sides' },
+  closing: 'Well done',
+  closingText: 'Breathe slowly and loosen up.',
   paused: 'Paused',
   held: 'Ready when you are',
   heldBody: 'Start the next exercise on your phone.',

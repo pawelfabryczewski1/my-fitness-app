@@ -1,5 +1,6 @@
 import { SEC_PER_REP } from '../summary/summary';
 import type { Phase, Timeline } from '../types';
+import { isClosing } from './shownPhase';
 
 /**
  * The player's clock is plain data derived from timestamps. Nothing counts
@@ -69,8 +70,8 @@ function enter(t: Timeline, s: PlayerState, index: number, at: number, events: P
   return { ...s, phaseIndex: index, phaseStartedAt: at, adjustMs: 0, repsNow: undefined };
 }
 
-/** A break before the next exercise. The countdown at the start always runs by itself. */
-const isBreak = (p: Phase | undefined) => !!p && (p.kind === 'rest' || p.kind === 'roundRest' || p.kind === 'blockRest' || (p.kind === 'getReady' && p.index > 0));
+/** A break before the next exercise. The countdowns at the start and the end always run by themselves. */
+const isBreak = (p: Phase | undefined) => !!p && !isClosing(p) && (p.kind === 'rest' || p.kind === 'roundRest' || p.kind === 'blockRest' || (p.kind === 'getReady' && p.index > 0));
 
 /** The break is over, and the next exercise starts when you say so. */
 export const isHeld = (t: Timeline, s: PlayerState) => !isFinished(s) && s.pausedAt !== undefined && isBreak(t.phases[s.phaseIndex]) && remainingMs(t, s, s.pausedAt) === 0;

@@ -141,7 +141,9 @@ export function Workout({ scene, now }: { scene: TvScene; now?: number }) {
   const { ex, display, kind = 'work', held, paused, timer, amrap } = scene;
   const left = now === undefined ? undefined : leftMs(timer, now);
   const work = kind === 'work' || kind === 'sideSwitch';
-  const label = held ? w.held : paused ? w.paused : w.kinds[kind];
+  /** The countdown after the last exercise: a rest with nothing after it. */
+  const closing = kind === 'rest' && !ex && !amrap && !scene.upcoming?.length;
+  const label = held ? w.held : paused ? w.paused : closing ? w.closing : w.kinds[kind];
   const still = !!paused && !held;
   const next = scene.upcoming?.[0];
   // Repetitions are the thing to read, so they take the place of the countdown.
@@ -165,13 +167,13 @@ export function Workout({ scene, now }: { scene: TvScene; now?: number }) {
         <section className="cols">
           <div className="count">
             {big}
-            {held ? <p className="tip">{w.heldBody}</p> : display.steps && kind !== 'getReady' && <p className="tip">{w.recovery}</p>}
+            {held ? <p className="tip">{w.heldBody}</p> : display.steps && !closing && kind !== 'getReady' && <p className="tip">{w.recovery}</p>}
             {scene.upcoming && scene.upcoming.length > 0 && (
               <div className="then"><h2>{w.then}</h2><ul>{scene.upcoming.map((u, i) => <li key={i}><Thumb key={u.picture} src={u.picture} /><span><b>{u.name}</b>{u.detail && <small>{u.detail}</small>}</span></li>)}</ul></div>
             )}
           </div>
           <div className="preview">
-            <h2>{scene.first ? w.first : w.next}</h2>
+            {closing ? <h1>{w.closingText}</h1> : <h2>{scene.first ? w.first : w.next}</h2>}
             {amrap ? <ol className="amrap">{amrap.list.map((x, i) => <li key={i}>{x}</li>)}</ol> : ex && <><div className="demo"><Demo key={ex.id} ex={ex} still={still} /></div><h1>{ex.name}</h1><Facts ex={ex} />{display.steps && kind === 'getReady' && <Steps ex={ex} n={2} />}</>}
           </div>
         </section>

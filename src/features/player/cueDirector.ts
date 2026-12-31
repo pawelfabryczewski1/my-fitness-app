@@ -1,6 +1,7 @@
 import { sounds } from '../../cues/audio';
 import { speak } from '../../cues/speech';
 import { vibrate } from '../../cues/vibration';
+import { isClosing } from '../../domain/clock/shownPhase';
 import type { Exercise, Phase, Settings, Timeline } from '../../domain/types';
 import { t } from '../../i18n/en';
 
@@ -31,7 +32,8 @@ export function cuePhaseStart(tl: Timeline, index: number, exMap: Map<string, Ex
   } else {
     if (s.sound) sounds.rest();
     if (s.vibration) vibrate(400);
-    if (s.voice) speak(t.player.sayRest(Math.round((p.durationMs ?? 0) / 1000), nextText));
+    if (s.voice && isClosing(p)) speak(t.player.sayClosing);
+    else if (s.voice) speak(t.player.sayRest(Math.round((p.durationMs ?? 0) / 1000), nextText));
   }
 }
 
