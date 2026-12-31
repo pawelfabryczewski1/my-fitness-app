@@ -25,5 +25,5 @@ export function matchesPlan(i: PlanItem, f: PlanFilter): boolean {
   // What only a workout has.
   if (!f.types.length && !f.levels.length && !f.journeys.length && !f.tag) return true;
   return i.source === 'app' && (!f.types.length || f.types.includes(i.type ?? 'other')) && (!f.levels.length || f.levels.includes(i.level ?? 'none'))
-    && (!f.journeys.length || f.journeys.includes(i.entry?.journeyId ?? 'none')) && (!f.tag || i.tags.some((x) => x.trim().toLowerCase() === f.tag!.trim().toLowerCase()));
+    && (!f.journeys.length || f.journeys.includes((i.entry ?? i.session)?.journeyId ?? 'none')) && (!f.tag || i.tags.some((x) => x.trim().toLowerCase() === f.tag!.trim().toLowerCase()));
 }

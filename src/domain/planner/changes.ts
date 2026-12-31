@@ -8,7 +8,7 @@ import { dateIn, diffDays, isTime, plusDays, timeIn, weekdayOf } from '../calend
 import type { CalendarSettings, ScheduledWorkout } from '../types';
 import { conflictAt, findTimes, type FreeTime } from './availability';
 import { reservedMinutes, snapshotOf } from './kinds';
-import { appItem, planItems, planRevision, type PlanData, type PlanItem } from './plan';
+import { appItem, countedItems, planItems, planRevision, type PlanData, type PlanItem } from './plan';
 import { planStats, type PlanStats } from './stats';
 import type { Commitment, SavedWeek } from './types';
 
@@ -113,7 +113,7 @@ export function previewChanges(ctx: PlanContext, input: PlanOp[], period?: { fro
   const rows = results.flatMap((r) => (r.row && !r.problem ? [r.row] : []));
   const next = new Map(rows.map((r) => [r.id, r]));
   const schedule = [...ctx.schedule.filter((e) => !next.has(e.id)), ...rows];
-  const stats = (d: PlanData) => planStats(planItems(d, from, to), from, to, ctx.timeZone);
+  const stats = (d: PlanData) => planStats(countedItems(d, from, to), from, to, ctx.timeZone);
   return { revision, results, rows, ok: results.every((r) => !r.problem), before: stats(ctx), after: stats({ ...ctx, schedule }), from, to };
 }
 

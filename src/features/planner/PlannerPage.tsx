@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { DndContext, DragOverlay, PointerSensor, TouchSensor, pointerWithin, useSensor, useSensors, type DragEndEvent, type DragMoveEvent } from '@dnd-kit/core';
 import { updatePlanner } from '../../data/plannerRepo';
 import { usePc } from '../../app/pc';
@@ -23,6 +23,7 @@ import { DayPlan, gapsOn } from './DayPlan';
 import { field, label, Labeled, primary, without } from './fields';
 import { TYPE_ICON } from './look';
 import { MonthBoard } from './MonthBoard';
+import { UnplannedCard } from '../calendar/parts';
 import { Overview } from './Overview';
 import { PlanCard } from './PlanCard';
 import { Picker } from './Picker';
@@ -159,7 +160,7 @@ export function PlannerPage() {
             {view === 'month' && <MonthBoard {...props} date={date} board={wide} onDay={setDate} />}
             {view === 'day' && <div className="mx-auto max-w-3xl"><DayPlan key={date} {...props} date={date} /></div>}
             {view === 'agenda' && <List {...props} from={from} onAdd={add} onClear={filters ? () => setFilter(NO_PLAN_FILTER) : undefined} />}
-            {view !== 'day' && <Overview items={items} from={from} to={to} scope={view === 'month' ? 'month' : 'week'} timeZone={ctx.timeZone} prefs={data.cal.planner} onStats={() => openPlanner({ is: 'stats', date, scope: view === 'month' ? 'month' : 'week' })} />}
+            {view !== 'day' && <Overview items={plan.counted(from, to)} from={from} to={to} scope={view === 'month' ? 'month' : 'week'} timeZone={ctx.timeZone} prefs={data.cal.planner} onStats={() => openPlanner({ is: 'stats', date, scope: view === 'month' ? 'month' : 'week' })} />}
           </div>
         </div>
         {picking && <Picker docked key={`${picking.date}${picking.time}${picking.replace?.id}`} plan={plan} date={picking.date} time={picking.time} replace={picking.replace} max={picking.max} onClose={close} />}
@@ -204,7 +205,8 @@ function FirstUse() {
 /** From the week in view on, day by day, only days with something on them. */
 function List({ plan, from, show, onOpen, onAdd, onClear }: { plan: Plan; from: string; show: (i: PlanItem) => boolean; onOpen: (i: PlanItem) => void; onAdd: () => void; onClear?: () => void }) {
   const [weeks, setWeeks] = useState(4);
-  const items = plan.items(from, plusDays(from, weeks * 7 - 1)).filter(show);
+  const navigate = useNavigate();
+  const items = plan.counted(from, plusDays(from, weeks * 7 - 1)).filter(show);
   const days = Array.from({ length: weeks }, (_, k) => daysOf(plusDays(from, k * 7))).flat().filter((d) => items.some((i) => i.date === d));
   if (!days.length) return <EmptyState icon="calendar" title={onClear ? t.ui.empty.plannedFiltered : t.ui.empty.planned} text={onClear ? undefined : t.ui.empty.plannedText} actions={onClear ? [{ label: t.ui.empty.clearFilters, onClick: onClear }] : [{ label: t.ui.empty.planWorkout, onClick: onAdd }, { label: t.ui.empty.toJourneys, to: '/journeys' }]} />;
   return (
@@ -212,7 +214,7 @@ function List({ plan, from, show, onOpen, onAdd, onClear }: { plan: Plan; from: 
       {days.map((d) => (
         <section key={d} aria-label={fmtDay(d)}>
           <h2 className={`mb-1 text-sm font-bold tracking-wide uppercase ${d === plan.data.today ? 'text-accent' : 'text-muted'}`}>{fmtDay(d, { weekday: 'long', day: 'numeric', month: 'short' })}{d === plan.data.today ? ` · ${t.calendar.today}` : ''}</h2>
-          <div className="space-y-2">{items.filter((i) => i.date === d).map((i) => <PlanCard key={i.id} i={i} wide onOpen={() => onOpen(i)} />)}</div>
+          <div className="space-y-2">{items.filter((i) => i.date === d).map((i) => (i.session ? <UnplannedCard key={i.id} s={i.session} tz={plan.ctx.timeZone} onOpen={() => navigate(`/history/${i.session!.id}`)} /> : <PlanCard key={i.id} i={i} wide onOpen={() => onOpen(i)} />))}</div>
         </section>
       ))}
       {weeks < 52 && <button type="button" onClick={() => setWeeks(weeks + 4)} className="min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{t.ui.scrollOn}</button>}
@@ -223,9 +225,9 @@ function List({ plan, from, show, onOpen, onAdd, onClear }: { plan: Plan; from: 
 function Filters({ plan, f, set, clear, onClose }: { plan: Plan; f: PlanFilter; set: (x: Partial<PlanFilter>) => void; clear: () => void; onClose: () => void }) {
   const tf = tp.filter;
   const flip = <T,>(l: T[], x: T) => (l.includes(x) ? l.filter((y) => y !== x) : [...l, x]);
-  const planned = useMemo(() => plan.items(plusDays(plan.data.today, -90), plusDays(plan.data.today, 180)).filter(counts), [plan]);
+  const planned = useMemo(() => plan.counted(plusDays(plan.data.today, -90), plusDays(plan.data.today, 180)).filter(counts), [plan]);
   const tags = useMemo(() => [...new Set(planned.flatMap((i) => i.tags))].sort((a, b) => a.localeCompare(b)), [planned]);
-  const journeys = [...plan.data.journeys.values()].filter((j) => planned.some((i) => i.entry?.journeyId === j.id));
+  const journeys = [...plan.data.journeys.values()].filter((j) => planned.some((i) => (i.entry ?? i.session)?.journeyId === j.id));
   const group = (title: string, body: React.ReactNode) => <fieldset><legend className={label}>{title}</legend><div className="flex flex-wrap gap-2">{body}</div></fieldset>;
   return (
     <Sheet title={tf.title} onClose={onClose} footer={<div className="mb-3 grid grid-cols-[auto_1fr] gap-2"><button type="button" onClick={clear} className="min-h-14 rounded-2xl bg-surface-2 px-5 font-semibold">{t.ui.clearAll}</button><button type="button" onClick={onClose} className={primary}>{tp.prefs.done}</button></div>}>

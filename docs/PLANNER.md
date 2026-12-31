@@ -23,7 +23,7 @@ One practice at another time: tap it → **Change** → *Only this date*. No pra
 
 ### How time is counted
 
-- The week total is LevelApp workouts plus training elsewhere and games. Busy time, skipped and removed workouts don't count.
+- The week total is LevelApp workouts plus training elsewhere and games. Workouts you did without planning them count too, with the time you trained, on the day you did them. They are in the difficulty, the mix, the weekly targets and List, but not in *Done, of what was due*. One you stopped early while it is still open on the plan counts once, as planned. Busy time, skipped and removed workouts don't count.
 - A workout counts with the full length its player shows, on its planned day. Finishing it in 18 instead of 20 minutes keeps 20 as planned time; Statistics shows the actual time beside it.
 - A month counts its own days only, also when the grid shows days of the next one.
 - Difficulty and mix are about LevelApp workouts. With tags, one workout counts in each of its tags, so tags may add up to more than the total.

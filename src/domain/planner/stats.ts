@@ -29,7 +29,9 @@ export interface PlanStats {
   /** A workout counts in full in each of its tags, so these don't add up to the total. */
   byTag: ({ tag: string } & Part)[];
   days: DaySum[];
-  /** Trained time of what was done, and how many done sessions have none recorded. */
+  /** Workouts done without being planned, already part of `app`. */
+  unplanned: Part;
+  /** Trained time of what was planned and done, and how many done sessions have none recorded. */
   done: { n: number; plannedSec: number; actualSec: number; unknown: number };
 }
 
@@ -48,7 +50,7 @@ function within(i: PlanItem, start: number, end: number, from: string, to: strin
 export function planStats(items: PlanItem[], from: string, to: string, timeZone: string): PlanStats {
   const edges = Array.from({ length: Math.max(0, diffDays(from, to)) + 2 }, (_, k) => zonedToUtc(plusDays(from, k), '00:00', timeZone));
   const s: PlanStats = {
-    sec: 0, n: 0, app: part(), training: part(), game: part(), external: part(), activeDays: 0, unslotted: part(), carriedSec: 0, approx: false,
+    sec: 0, n: 0, app: part(), training: part(), game: part(), external: part(), activeDays: 0, unslotted: part(), unplanned: part(), carriedSec: 0, approx: false,
     byLevel: { beginner: part(), intermediate: part(), advanced: part(), none: part() }, byType: [], byTag: [], done: { n: 0, plannedSec: 0, actualSec: 0, unknown: 0 },
     days: edges.slice(0, -1).map((_, k) => ({ date: plusDays(from, k), app: 0, external: 0, sec: 0, n: 0, total: 0 })),
   };
@@ -78,13 +80,14 @@ export function planStats(items: PlanItem[], from: string, to: string, timeZone:
       if (!types.has(type)) types.set(type, part());
       add(types.get(type)!, n, sec);
       if (i.start === undefined) add(s.unslotted, n, sec);
+      if (i.session) add(s.unplanned, n, sec);
       for (const tag of new Map(i.tags.map((x) => [x.trim().toLowerCase(), x.trim()]))) {
         if (!tag[0]) continue;
         if (!tags.has(tag[0])) tags.set(tag[0], { tag: tag[1], ...part() });
         add(tags.get(tag[0])!, n, sec);
       }
     }
-    if (i.status === 'completed' && n) {
+    if (i.status === 'completed' && n && !i.session) {
       s.done.n += 1; s.done.plannedSec += i.seconds;
       if (i.actualSec === undefined) s.done.unknown += 1; else s.done.actualSec += i.actualSec;
     }
@@ -98,7 +101,7 @@ export function planStats(items: PlanItem[], from: string, to: string, timeZone:
 
 /** Done, of the LevelApp workouts whose time has come. One without a time is due when its day is over. No workouts due = no share. */
 export function adherence(items: PlanItem[], from: string, to: string, now: number, today: string): { due: number; done: number; share?: number } {
-  const due = items.filter((i) => i.source === 'app' && i.date >= from && i.date <= to && (i.status === 'completed' || (i.end === undefined ? i.date < today : i.end <= now)));
+  const due = items.filter((i) => i.source === 'app' && !i.session && i.date >= from && i.date <= to && (i.status === 'completed' || (i.end === undefined ? i.date < today : i.end <= now)));
   const done = due.filter((i) => i.status === 'completed').length;
   return { due: due.length, done, share: due.length ? done / due.length : undefined };
 }
