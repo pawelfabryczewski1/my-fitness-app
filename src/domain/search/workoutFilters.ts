@@ -3,6 +3,7 @@
 import { workoutMix } from '../balance/analysis';
 import { mainItems, workoutCategory, workoutLevel } from '../circuit/profile';
 import { categoryValue } from '../categories';
+import { isLowImpact } from '../coach/safety';
 import { isCompleted } from '../history/stats';
 import type { CircuitSummary } from '../summary/summary';
 import type { Category, Circuit, Difficulty, Exercise, Folder, Journey, WorkoutSession } from '../types';
@@ -71,6 +72,10 @@ export interface WorkoutFilters extends Record<FilterGroup, string[]> {
   favoritesOnly: boolean;
   /** Only workouts that fit in this many minutes. */
   maxMinutes?: number;
+  /** The equipment at hand: only workouts that need nothing else. Empty = none. Missing = doesn't matter. */
+  have?: string[];
+  /** Only workouts without jumping, running or quick feet. */
+  lowImpact?: boolean;
 }
 export const NO_FILTERS: WorkoutFilters = { durations: [], levels: [], categories: [], places: [], equipment: [], muscles: [], types: [], journeys: [], done: [], folderId: 'all', favoritesOnly: false };
 
@@ -95,6 +100,7 @@ export const muscleOptions = (categories: Category[]): Option[] =>
 export interface WorkoutFacets extends Record<Exclude<FilterGroup, 'levels'>, string[]> {
   levels: Difficulty[];
   seconds: number;
+  lowImpact: boolean;
   folderId?: string;
   isFavorite: boolean;
   timesDone: number;
@@ -137,6 +143,8 @@ export function workoutFacets(c: Circuit, summary: CircuitSummary, ctx: FacetCon
   const empty = summary.exerciseCount === 0;
   return {
     seconds: summary.totalSec,
+    // Every exercise counts, the warm-up too. One that isn't known can't be promised.
+    lowImpact: !empty && c.blocks.every((b) => b.exercises.every((x) => { const e = ctx.exMap.get(x.exerciseId); return !!e && isLowImpact(e); })),
     durations: empty ? [] : DURATIONS.filter((d) => minutes >= d.from && minutes < d.to).map((d) => d.key),
     levels: level ? [level] : [],
     categories: [
@@ -162,13 +170,19 @@ export function workoutFacets(c: Circuit, summary: CircuitSummary, ctx: FacetCon
   };
 }
 
+/** Whether this equipment is enough. Weight plates come with a barbell. */
+const enough = (w: WorkoutFacets, have: string[]) =>
+  w.equipment.length > 0 && w.equipment.every((k) => k === NO_EQUIPMENT || have.includes(k) || (k === 'plates' && have.includes('barbell')));
+
 /** Within a group any choice will do; every group in use must match. `skip` leaves one group out, for the counts beside its options. */
 export function matchesWorkout(w: WorkoutFacets, f: WorkoutFilters, fits: (seconds: number, minutes: number) => boolean, skip?: FilterGroup): boolean {
   if (f.favoritesOnly && !w.isFavorite) return false;
   if (f.folderId !== 'all' && (w.folderId ?? 'none') !== f.folderId) return false;
   if (f.maxMinutes && !(w.seconds > 0 && fits(w.seconds, f.maxMinutes))) return false;
+  if (f.have && !enough(w, f.have)) return false;
+  if (f.lowImpact && !w.lowImpact) return false;
   return FILTER_GROUPS.every((g) => g === skip || !f[g].length || f[g].some((x) => (w[g] as string[]).includes(x)));
 }
 
 export const filterCount = (f: WorkoutFilters) =>
-  FILTER_GROUPS.reduce((n, g) => n + f[g].length, 0) + (f.maxMinutes ? 1 : 0) + (f.folderId !== 'all' ? 1 : 0) + (f.favoritesOnly ? 1 : 0);
+  FILTER_GROUPS.reduce((n, g) => n + f[g].length, 0) + (f.maxMinutes ? 1 : 0) + (f.have ? 1 : 0) + (f.lowImpact ? 1 : 0) + (f.folderId !== 'all' ? 1 : 0) + (f.favoritesOnly ? 1 : 0);

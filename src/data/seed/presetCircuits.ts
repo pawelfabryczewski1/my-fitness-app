@@ -6,14 +6,16 @@ import { GOAL_KICK_TEMPLATES } from '../../domain/templates/goalKickTemplates';
 import { SPEED_POWER_TEMPLATES } from '../../domain/templates/speedPower';
 import { HIP_MOBILITY_TEMPLATES } from '../../domain/templates/hipMobility';
 import { DAILY_GAME_DAY_TEMPLATES } from '../../domain/templates/dailyGameDay';
-import { circuitFromTemplate } from '../../domain/templates/templates';
+import { BASE_TEMPLATES, circuitFromTemplate } from '../../domain/templates/templates';
+import { GUIDED_TEMPLATES } from '../../domain/templates/guided';
+import { DESCRIPTIONS } from '../../domain/templates/descriptions';
 import { CATEGORY_COLORS_KEY, FORMER_COLORS, JOURNEY_UPDATES, ROAD_JOURNEYS } from '../../domain/journey/roads';
 import { addDays, createJourney } from '../../domain/journey/journey';
 import { dayKey } from '../../domain/history/stats';
 import { DEFAULT_SETTINGS } from './seedDb';
 
 export const PRESET_FOLDER = 'Ready-made';
-const ALL_PRESETS = [...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES, ...GOAL_KICK_TEMPLATES, ...SPEED_POWER_TEMPLATES, ...HIP_MOBILITY_TEMPLATES, ...DAILY_GAME_DAY_TEMPLATES];
+export const ALL_PRESETS = [...PRESET_TEMPLATES, ...ROAD_TEMPLATES, ...MOBILITY_TEMPLATES, ...GOAL_KICK_TEMPLATES, ...SPEED_POWER_TEMPLATES, ...HIP_MOBILITY_TEMPLATES, ...DAILY_GAME_DAY_TEMPLATES];
 
 /**
  * Adds each ready-made workout once (into its folder) and each ready-made journey once (paused until you start it).
@@ -90,5 +92,26 @@ export async function ensurePresetCircuits(db: FitnessDB, now = Date.now()): Pro
       updatesDone.add(u.key);
     }
     await db.settings.put({ ...DEFAULT_SETTINGS, ...settings, presetsAdded: [...done], journeysAdded: [...journeysDone], journeyUpdatesDone: [...updatesDone] });
+  });
+}
+
+/** In `settings.presetsAdded` once the older ready-made workouts have their descriptions. */
+const TEXTS_KEY = 'texts-1';
+
+/**
+ * Gives ready-made workouts that are here already the description they came without (D176). Once, and only where there is none
+ * and the exercises are still the original ones. The date stays: nobody changed the workout by hand.
+ */
+export async function describePresets(db: FitnessDB): Promise<void> {
+  await db.transaction('rw', [db.settings, db.circuits], async () => {
+    const settings = await db.settings.get('settings');
+    if (!settings || settings.presetsAdded?.includes(TEXTS_KEY)) return;
+    const defs = new Map([...BASE_TEMPLATES, ...ALL_PRESETS, ...GUIDED_TEMPLATES].map((d) => [d.key, d.blocks.flatMap((b) => b.items.map((x) => x.id)).join()]));
+    for (const c of await db.circuits.toArray()) {
+      const text = c.templateKey && DESCRIPTIONS[c.templateKey];
+      if (!text || c.description || c.deletedAt || defs.get(c.templateKey!) !== c.blocks.flatMap((b) => b.exercises.map((x) => x.exerciseId)).join()) continue;
+      await db.circuits.update(c.id, { description: text });
+    }
+    await db.settings.put({ ...settings, presetsAdded: [...(settings.presetsAdded ?? []), TEXTS_KEY] });
   });
 }

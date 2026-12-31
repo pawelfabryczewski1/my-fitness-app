@@ -29,7 +29,7 @@ import { useToast } from '../../state/toastStore';
 import { LEVELS } from '../../domain/circuit/profile';
 import { useEquipmentMap } from './WorkoutMeta';
 import { WorkoutCard, type WorkoutCardProps } from './WorkoutCard';
-import { FolderSheet, WorkoutFilterGroups, WorkoutFilterSheet, type FilterOptions } from './WorkoutFilterSheet';
+import { FolderSheet, HaveSheet, TimeSheet, useHaveLabel, WorkoutFilterGroups, WorkoutFilterSheet, type FilterOptions } from './WorkoutFilterSheet';
 import { usePc } from '../../app/pc';
 import { useCan } from '../../access/session';
 import { Loading } from '../../ui/Loading';
@@ -80,6 +80,7 @@ export function WorkoutsPage() {
   const [side, setSide] = useState(() => localStorage.getItem(SIDE_KEY) === '1');
   const toggleSide = () => { setSide(!side); localStorage.setItem(SIDE_KEY, side ? '0' : '1'); };
   const [showFolders, setShowFolders] = useState(false);
+  const [quick, setQuick] = useState<'time' | 'have' | null>(null);
   const data = useCalendarData();
   const deferredQuery = useDeferredValue(query);
   const canTrain = useCan('training.personal');
@@ -112,6 +113,7 @@ export function WorkoutsPage() {
     journeys: [...journeys.map((j) => ({ key: j.id, label: j.name, journey: j })), { key: 'none', label: t.journeys.noJourney }],
     done: DONE_STATES.map((d) => ({ key: d, label: t.workouts.filters.doneStates[d] })),
   }), [circuits, categories, equipment, journeys]);
+  const haveLabel = useHaveLabel(options.equipment);
   // Search first, over everything; the filters then narrow down what it found.
   const found = useMemo(() => {
     const sorted = sortWorkouts(circuits ?? [], sort, {
@@ -163,6 +165,8 @@ export function WorkoutsPage() {
     ...(favoritesOnly ? [{ key: 'fav', label: `★ ${t.workouts.favorites}`, off: () => setFilters({ favoritesOnly: false }) }] : []),
     ...(folderId !== 'all' ? [{ key: 'folder', label: folders.find((f) => f.id === folderId)?.name ?? t.builder.noFolder, off: () => setFilters({ folderId: 'all' }) }] : []),
     ...(filters.maxMinutes ? [{ key: 'time', label: t.workouts.upTo(filters.maxMinutes), off: () => setFilters({ maxMinutes: undefined }) }] : []),
+    ...(haveLabel ? [{ key: 'have', label: haveLabel, off: () => setFilters({ have: undefined }) }] : []),
+    ...(filters.lowImpact ? [{ key: 'low', label: t.workouts.filters.lowImpact, off: () => setFilters({ lowImpact: false }) }] : []),
     ...FILTER_GROUPS.flatMap((g) => filters[g].map((x) => ({ key: `${g}-${x}`, label: options[g].find((o) => o.key === x)?.label ?? x.replace(/^tag:/, ''), off: () => toggle(g, x) }))),
   ];
   const activeFolder = folders.find((f) => f.id === folderId);
@@ -234,6 +238,9 @@ export function WorkoutsPage() {
             <ScrollRow className="-mx-4 mt-1" label={t.workouts.show}>
               {cards && <Chip active={browsing} onClick={() => { clearAll(); setShowList(false); }}>{t.discover.browse}</Chip>}
               <Chip {...(browsing && tour('workouts.show-all'))} active={unfiltered && !browsing} onClick={() => { clearAll(); setShowList(true); }}>{t.workouts.all}</Chip>
+              <Chip active={!!filters.maxMinutes} onClick={() => setQuick('time')}>{filters.maxMinutes ? t.workouts.upTo(filters.maxMinutes) : t.workouts.filters.time} ▾</Chip>
+              <Chip active={!!filters.have} onClick={() => setQuick('have')}>{haveLabel ?? t.workouts.filters.have} ▾</Chip>
+              <Chip active={!!filters.lowImpact} onClick={() => setFilters({ lowImpact: !filters.lowImpact })}>{t.workouts.filters.lowImpact}</Chip>
               <Chip active={favoritesOnly} onClick={() => setFilters({ favoritesOnly: !favoritesOnly })}>★ {t.workouts.favorites}</Chip>
               <Chip active={folderId !== 'all'} onClick={() => setShowFolders(true)}>{folderId === 'all' ? t.workouts.folders : activeFolder?.name ?? t.builder.noFolder} ▾</Chip>
             </ScrollRow>
@@ -290,6 +297,8 @@ export function WorkoutsPage() {
       {showFilters && (
         <WorkoutFilterSheet options={options} folders={folders} facets={found.map(({ c }) => facets.get(c.id)!)} resultCount={visible.length} onClose={() => setShowFilters(false)} />
       )}
+      {quick === 'time' && <TimeSheet resultCount={visible.length} onClose={() => setQuick(null)} />}
+      {quick === 'have' && <HaveSheet options={options.equipment} resultCount={visible.length} onClose={() => setQuick(null)} />}
       {showFolders && (
         <FolderSheet circuits={circuits} folders={folders} onClose={() => setShowFolders(false)}
           onNew={() => { setShowFolders(false); setShowFolder(true); }}

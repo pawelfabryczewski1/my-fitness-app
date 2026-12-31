@@ -3,6 +3,7 @@ import { EXERCISE_SEEDS } from '../src/data/seed/exercises';
 import { createBlock, createCircuit } from '../src/domain/circuit/factory';
 import { createJourney } from '../src/domain/journey/journey';
 import { categoryOptions, doneByWorkout, filterCount, matchesWorkout, muscleOptions, NO_FILTERS, workoutFacets, type FacetContext, type WorkoutFilters } from '../src/domain/search/workoutFilters';
+import { isLowImpact } from '../src/domain/coach/safety';
 import { fitsMinutes, summarizeCircuit } from '../src/domain/summary/summary';
 import { TEMPLATES, circuitFromTemplate } from '../src/domain/templates/templates';
 import type { Category, Circuit, Exercise, Folder, WorkoutSession } from '../src/domain/types';
@@ -78,5 +79,28 @@ describe('workout filters', () => {
   it('an empty workout matches no length, level or equipment', () => {
     expect(facets(createCircuit('New'))).toMatchObject({ durations: [], levels: [], equipment: [], categories: [], types: [], muscles: [] });
   });
-  it('counts what is picked', () => expect(filterCount({ ...NO_FILTERS, levels: ['beginner', 'advanced'], maxMinutes: 20, favoritesOnly: true })).toBe(4));
+  it('equipment at hand: only workouts that need nothing else', () => {
+    const needs = (n: string) => facets(byName(n)).equipment;
+    for (const n of names({ have: [] })) expect(needs(n), n).toEqual(['none']);
+    expect(names({ have: [] })).toEqual(names({ equipment: ['none'] }));
+    const gym = names({ have: ['barbell', 'dumbbell', 'bench'] });
+    expect(gym).toContain('Straight sets'); // the plates come with the barbell
+    expect(gym).toEqual(expect.arrayContaining(names({ have: [] })));
+    expect(gym).not.toContain('Kettlebell Power & Conditioning');
+    expect(names({ have: ['dumbbell'] })).not.toContain('Straight sets');
+  });
+  it('low impact: no jumping, running or quick feet anywhere, warm-up included', () => {
+    const low = names({ lowImpact: true });
+    expect(low).toEqual(expect.arrayContaining(['HIPS-01', 'PLANK-01']));
+    for (const n of ['HIIT 40/20', 'POWER-01', 'FEET-01', 'AGILITY-01', 'Classic circuit']) expect(low, n).not.toContain(n);
+    const e = (n: string) => [...exMap.values()].find((x) => x.name === n)!;
+    for (const n of ['Jumping Jack', 'Fast Feet', 'Ladder Hopscotch', 'Squat Thrust', 'Sprawl']) expect(isLowImpact(e(n)), n).toBe(false);
+    for (const n of ['Step Jack', 'Easy Walk', 'Reclined Bound Angle Pose', 'Step-back Squat Thrust', 'Marching in Place', 'Bodyweight Squat', 'Slow Mountain Climber']) expect(isLowImpact(e(n)), n).toBe(true);
+    expect(names({ lowImpact: false })).toHaveLength(all.length);
+    expect(matchesWorkout(facets(createCircuit('New')), { ...NO_FILTERS, lowImpact: true }, fitsMinutes)).toBe(false);
+  });
+  it('counts what is picked', () => {
+    expect(filterCount({ ...NO_FILTERS, levels: ['beginner', 'advanced'], maxMinutes: 20, favoritesOnly: true })).toBe(4);
+    expect(filterCount({ ...NO_FILTERS, have: [], lowImpact: true })).toBe(2);
+  });
 });

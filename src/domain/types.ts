@@ -215,6 +215,8 @@ export interface CircuitExercise {
   reps?: number;
   weightKg?: number;
   splitSides: boolean;
+  /** Seconds to change sides; missing = SIDE_SWITCH_SEC. */
+  switchSec?: number;
   notes?: string;
 }
 
@@ -249,6 +251,8 @@ export interface Circuit extends SyncMeta {
   isFavorite: boolean;
   getReadySec: number;
   restBetweenBlocksSec: number;
+  /** A short countdown after the last exercise, part of the workout's length. Missing = none. */
+  finishSec?: number;
   /** If set: every timed exercise uses this work time, and new exercises are added as timed. */
   defaultWorkSec?: number;
   blocks: Block[];

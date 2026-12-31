@@ -22,7 +22,7 @@ import { pcUi } from '../pc/pcUi';
 import { AirPlayButton } from '../tv/AirPlayButton';
 import { DemoTools } from './LandscapeScreen';
 import type { PlayerActions, PlayerProps } from './PlayerScreen';
-import { PHASE_LABELS, phaseView } from './phaseView';
+import { phaseView } from './phaseView';
 import { formatClock } from './RingClock';
 
 const full = () => void toggleFullScreen().then((ok) => { if (!ok) useToast.getState().show(t.pc.noFullScreen); });
@@ -84,7 +84,7 @@ export function PcPlayer({ circuit, timeline, state, now, exMap, actions, videoP
   const now_ = state.repsNow ?? p.targetReps ?? 0;
   const big = reps ? String(now_) : formatClock(v.rem ?? 0);
   const setText = p.style === 'emom' ? t.player.minute(p.round, p.roundsInBlock) : shown && shown.roundsInBlock > 1 ? t.tvLink.set(shown.round, shown.roundsInBlock) : undefined;
-  const goal = v.pace ?? v.target ?? (shown?.durationMs && !amrap ? `${Math.round(shown.durationMs / 1000)} s` : undefined);
+  const goal = v.pace ?? v.target ?? (shown?.durationMs && !amrap && !v.closing ? `${Math.round(shown.durationMs / 1000)} s` : undefined);
   const pct = Math.round(v.done * 100);
 
   return (
@@ -121,14 +121,14 @@ export function PcPlayer({ circuit, timeline, state, now, exMap, actions, videoP
                   <ExerciseVisual key={ex.id} exercise={ex} paused={paused || (videoPaused && kind === 'animation')} videoPaused={videoPaused} still={picture === 'still'} replay={replay} onShown={kindShown}
                     speed={settings?.animationSpeed ?? 1} periodSec={settings?.syncAnimationToTempo && shown?.style === 'reps' ? SEC_PER_REP : undefined} className="size-full" />
                 </div>
-            ) : null}
+            ) : v.closing ? <p className="flex h-full items-center text-[clamp(24px,3cqw,60px)] leading-snug font-bold text-balance">{t.player.closingText}</p> : null}
           </section>
 
           <section className="flex min-h-0 min-w-0 flex-col gap-[1.6cqh]">
             <div className="shrink-0">
               <div className="flex min-h-12 items-center justify-between gap-2">
               <p className="min-w-0 text-[clamp(18px,2.6cqh,34px)] leading-tight font-black tracking-wide" style={{ color: held ? 'var(--color-done)' : color }}>
-                {held ? t.tvLink.heldShort : paused ? t.player.pausedShort : PHASE_LABELS[p.kind]}{side && p.kind !== 'getReady' && ` · ${side}`}
+                {held ? t.tvLink.heldShort : paused ? t.player.pausedShort : v.label}{side && p.kind !== 'getReady' && ` · ${side}`}
               </p>
               {ex && !amrap && picture === 'animated' && <DemoTools id={ex.id} shown={kind} paused={videoPaused} onPaused={onVideoPaused} onReplay={() => setReplay((n) => n + 1)} />}
               </div>
@@ -139,7 +139,7 @@ export function PcPlayer({ circuit, timeline, state, now, exMap, actions, videoP
                 </div>
               )}
               <p className="mt-1 text-[clamp(15px,2.2cqh,28px)] text-muted">
-                {[isRest && (state.phaseIndex === 0 ? t.player.firstUp : t.player.nextUp), setText, goal && (reps ? goal : t.landscape.target(goal)), ...(ex && !amrap ? ex.primaryMuscles.slice(0, 2).map(muscleLabel) : [])].filter(Boolean).join(' · ')}
+                {[isRest && !v.closing && (state.phaseIndex === 0 ? t.player.firstUp : t.player.nextUp), setText, goal && (reps ? goal : t.landscape.target(goal)), ...(ex && !amrap ? ex.primaryMuscles.slice(0, 2).map(muscleLabel) : [])].filter(Boolean).join(' · ')}
               </p>
             </div>
             <div className="flex min-h-0 flex-1 items-center justify-between gap-3">
@@ -182,7 +182,7 @@ export function PcPlayer({ circuit, timeline, state, now, exMap, actions, videoP
           {held ? <Key label={`▶ ${t.tvLink.startNext}`} hint={t.pc.keys.space} onClick={actions.next} className="col-span-4 bg-done text-on-done" /> : <>
             <Key label={paused ? `▶ ${t.player.play}` : `❚❚ ${t.player.pause}`} hint={t.pc.keys.space} onClick={actions.togglePause} className={reps || p.kind !== 'work' ? undefined : 'bg-accent text-on-accent'} />
             {isRest || p.kind === 'sideSwitch'
-              ? <Key label={break_ ? t.player.skipRest : t.player.skipCountdown} hint="→" onClick={actions.next} className="col-span-3 bg-accent text-on-accent" />
+              ? <Key label={isRest ? v.skipText : t.player.skipCountdown} hint="→" onClick={actions.next} className="col-span-3 bg-accent text-on-accent" />
               : <>
                 <Key label={`✓ ${t.landscape.setDone}`} hint={t.pc.keys.enter} onClick={actions.done} className={reps ? 'bg-done text-on-done' : undefined} />
                 <Key label={t.player.skip} icon="skip" onClick={actions.skip} />

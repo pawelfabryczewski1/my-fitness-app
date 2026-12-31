@@ -4,7 +4,7 @@ import { elapsedMs } from '../../domain/clock/playerClock';
 import { t } from '../../i18n/en';
 import { Icon } from '../../ui/Icon';
 import { ExerciseVisual, PrefetchExerciseVisual } from '../media/ExerciseVisual';
-import { PHASE_LABELS, phaseView } from '../player/phaseView';
+import { phaseView } from '../player/phaseView';
 import type { PlayerProps } from '../player/PlayerScreen';
 import { formatClock } from '../player/RingClock';
 import { useTv } from '../../tv/airplay';
@@ -30,7 +30,7 @@ export function BigScreen({ circuit, timeline, state, now, exMap, actions, video
       style={{ paddingInline: 'max(12px, env(safe-area-inset-left), env(safe-area-inset-right))', background: isRest && p.kind !== 'getReady' ? 'color-mix(in srgb, var(--color-rest) 14%, var(--color-bg))' : undefined }}>
       <div className="shrink-0 pt-2">
         <div className="flex items-baseline justify-between gap-4 text-[clamp(14px,4.200vmin,34px)] leading-tight font-semibold">
-          <span className="shrink-0 font-black tracking-wider" style={{ color }}>{held ? t.tvLink.heldShort : paused ? t.player.pausedShort : PHASE_LABELS[p.kind]}{side && p.kind !== 'getReady' && ` · ${side}`}</span>
+          <span className="shrink-0 font-black tracking-wider" style={{ color }}>{held ? t.tvLink.heldShort : paused ? t.player.pausedShort : v.label}{side && p.kind !== 'getReady' && ` · ${side}`}</span>
           <span className="min-w-0 truncate text-muted">{v.progressText}</span>
           <span className="shrink-0 text-muted tabular-nums">{v.timeText}</span>
         </div>
@@ -47,7 +47,7 @@ export function BigScreen({ circuit, timeline, state, now, exMap, actions, video
         ) : ex && picture !== 'none' ? (
           <ExerciseVisual key={ex.id} exercise={ex} paused={paused} videoPaused={videoPaused} still={picture === 'still'} onShown={onShownKind}
             speed={settings?.animationSpeed ?? 1} className="aspect-[var(--media-ratio,16/9)] max-h-[45dvh] w-full shrink-0 landscape:aspect-auto landscape:h-full landscape:max-h-none" />
-        ) : <div />}
+        ) : <p className="flex items-center text-[clamp(20px,7vmin,60px)] leading-tight font-bold text-balance">{v.closing && t.player.closingText}</p>}
         <div className="flex min-h-0 flex-1 flex-col justify-center gap-[2vmin] overflow-hidden text-center landscape:text-left">
           <div className="shrink-0">
             {isRest && ex && <div className="text-[clamp(14px,4.500vmin,36px)] font-semibold text-muted">{state.phaseIndex === 0 ? t.player.firstUp : t.player.nextUp}</div>}

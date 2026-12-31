@@ -21,6 +21,7 @@ const isPlayable = (b: Block) => b.exercises.length > 0;
  * - EMOM: one timed minute per exercise in rotation, for `minutes` minutes.
  * - `transitionSec`: a short get-ready countdown where one exercise would run
  *   straight into a different one (no rest planned). EMOM and AMRAP keep their clock.
+ * - `finishSec`: a last timed rest with no exercise after it (`isClosing`).
  * - AMRAP: one work phase as long as the cap, covering the whole exercise list.
  */
 export function buildTimeline(circuit: Circuit, { transitionSec = 0 }: { transitionSec?: number } = {}): Timeline {
@@ -61,7 +62,7 @@ export function buildTimeline(circuit: Circuit, { transitionSec = 0 }: { transit
         sides.forEach((side, si) => {
           if (si > 0) {
             out.push({ kind: 'sideSwitch', blockIndex, round: r, roundsInBlock: b.rounds, exerciseIndex: ei, exercisesInBlock: n,
-              circuitExerciseId: x.id, exerciseId: x.exerciseId, side, durationMs: SIDE_SWITCH_SEC * 1000 });
+              circuitExerciseId: x.id, exerciseId: x.exerciseId, side, durationMs: (x.switchSec ?? SIDE_SWITCH_SEC) * 1000 });
           }
           const timed = x.mode === 'time';
           out.push({ kind: 'work', style: timed ? 'timed' : 'reps', blockIndex, round: r, roundsInBlock: b.rounds, exerciseIndex: ei, exercisesInBlock: n,
@@ -85,6 +86,11 @@ export function buildTimeline(circuit: Circuit, { transitionSec = 0 }: { transit
       if (a.kind !== 'work' || b.kind !== 'work' || a.exerciseId === b.exerciseId || (a.style === 'emom' && b.style === 'emom')) continue;
       out.splice(i, 0, { kind: 'getReady', blockIndex: b.blockIndex, round: b.round, roundsInBlock: b.roundsInBlock, exercisesInBlock: b.exercisesInBlock, durationMs: transitionSec * 1000 });
     }
+  }
+
+  if (blocks.length && circuit.finishSec) {
+    const last = blocks[blocks.length - 1];
+    out.push({ kind: 'rest', blockIndex: circuit.blocks.indexOf(last), round: 1, roundsInBlock: 1, exercisesInBlock: last.exercises.length, durationMs: circuit.finishSec * 1000 });
   }
 
   // Index phases and point each one at the next work phase for "Next up".

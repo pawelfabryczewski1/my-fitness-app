@@ -157,6 +157,9 @@ export function BuilderPage() {
           <Stepper label={t.builder.restBetweenBlocks} value={circuit.restBetweenBlocksSec} step={15} min={0} max={900} format={secs}
             onChange={(v) => update((c) => ({ ...c, restBetweenBlocksSec: v }))} />
         )}
+        {circuit.finishSec !== undefined && (
+          <Stepper label={t.builder.finish} value={circuit.finishSec} step={5} min={0} max={120} format={secs} onChange={(v) => update((c) => ({ ...c, finishSec: v }))} />
+        )}
       </div>
 
       {circuit.blocks.map((b, i) => (

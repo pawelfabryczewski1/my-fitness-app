@@ -1,5 +1,5 @@
 import { activeMs, isHeld, isPaused, phaseLengthMs, progress, remainingMs, type PlayerState } from '../../domain/clock/playerClock';
-import { shownPhase } from '../../domain/clock/shownPhase';
+import { isClosing, shownPhase } from '../../domain/clock/shownPhase';
 import { exerciseNumber } from '../../domain/history/outcome';
 import { timelineSec } from '../../domain/timeline/buildTimeline';
 import type { Circuit, Exercise, Phase, Timeline } from '../../domain/types';
@@ -15,7 +15,7 @@ const COLORS: Record<Phase['kind'], string> = {
   blockRest: 'var(--color-rest)',
 };
 
-export const PHASE_LABELS: Record<Phase['kind'], string> = {
+const PHASE_LABELS: Record<Phase['kind'], string> = {
   getReady: t.player.getReady,
   work: t.player.work,
   sideSwitch: t.player.sideSwitch,
@@ -56,7 +56,14 @@ export function phaseView(circuit: Circuit, timeline: Timeline, state: PlayerSta
   const pace = shown && shown.style !== 'amrap' ? speedLine(ex, shown.durationMs && shown.durationMs / 1000) : undefined;
 
   return {
-    p, isRest, shown, ex, block, upcomingId, lastWork, lastResult,
+    p, isRest,
+    /** The countdown after the last exercise. */
+    closing: isClosing(p),
+    /** What is going on, in capitals. */
+    label: isClosing(p) ? t.player.closing : PHASE_LABELS[p.kind],
+    /** The button that ends a break. */
+    skipText: isClosing(p) ? t.player.finishNow : p.kind === 'getReady' ? t.player.skipCountdown : t.player.skipRest,
+    shown, ex, block, upcomingId, lastWork, lastResult,
     paused: isPaused(state),
     /** A break is over and waits for a tap. */
     held: isHeld(timeline, state),

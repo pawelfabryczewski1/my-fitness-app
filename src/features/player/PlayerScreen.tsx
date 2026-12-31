@@ -8,7 +8,7 @@ import { Icon } from '../../ui/Icon';
 import { Stepper } from '../../ui/Stepper';
 import { enterLandscape } from './landscape';
 import { RingClock, formatClock } from './RingClock';
-import { PHASE_LABELS, phaseView } from './phaseView';
+import { phaseView } from './phaseView';
 import { AirPlayButton, TvOn } from '../tv/AirPlayButton';
 import { t } from '../../i18n/en';
 import { InfoButton } from '../explainer/InfoButton';
@@ -68,7 +68,8 @@ export interface PlayerProps {
 export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, videoPaused, onShownKind }: PlayerProps) {
   const settings = useSettings();
   const picture = settings?.workoutPicture ?? 'animated';
-  const { p, paused, held, color, isRest, shown, ex, block, cx, rem, len, reps, progressText, dose, pace, upcomingId, lastWork, lastResult, showLog, timeText, done } = phaseView(circuit, timeline, state, now, exMap);
+  const v = phaseView(circuit, timeline, state, now, exMap);
+  const { p, paused, held, color, isRest, shown, ex, block, cx, rem, len, reps, progressText, dose, pace, upcomingId, lastWork, lastResult, showLog, timeText, done } = v;
 
   return (
     <div className="pt-safe pb-safe px-safe flex h-full flex-col select-none" style={{ background: isRest && p.kind !== 'getReady' ? 'color-mix(in srgb, var(--color-rest) 14%, var(--color-bg))' : undefined }}>
@@ -93,7 +94,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, vi
 
       {/* phase, and what comes next, on one line above the picture */}
       <div className="flex min-h-9 shrink-0 items-center justify-center gap-2 px-4 text-center text-xl sideways:min-h-7">
-        <span className="font-black tracking-widest" style={{ color }}>{held ? t.tvLink.held : paused ? t.player.paused : PHASE_LABELS[p.kind]}</span>
+        <span className="font-black tracking-widest" style={{ color }}>{held ? t.tvLink.held : paused ? t.player.paused : v.label}</span>
         {!paused && isRest && ex && <span className="font-semibold text-muted">{state.phaseIndex === 0 ? t.player.firstUp : t.player.nextUp}</span>}
         {!paused && shown?.side && shown.side !== 'both' && p.kind !== 'getReady' && (
           <span className="font-black tracking-widest" style={{ color }}>· {shown.side === 'left' ? t.player.left : t.player.right}</span>
@@ -130,6 +131,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, vi
             <InfoButton exerciseId={ex.id} name={ex.name} onOpen={() => actions.openInfo(ex.id, cx?.notes)} />
           </div>
         )}
+        {v.closing && <p className="flex flex-1 items-center justify-center px-8 text-center text-2xl font-bold text-balance sideways:col-start-1 sideways:row-span-full">{t.player.closingText}</p>}
         {pace && <p className={`shrink-0 px-3 text-center font-bold tabular-nums sideways:col-start-2 ${SMALL}`}>{pace}</p>}
 
         {/* quick log during rest */}
@@ -177,7 +179,7 @@ export function PlayerScreen({ circuit, timeline, state, now, exMap, actions, vi
         <Ctl label={paused ? t.player.play : t.player.pause} onClick={actions.togglePause} icon={paused ? '▶' : '❚❚'} />
         {isRest ? (
           <button onClick={actions.next} className="col-span-2 min-h-[72px] rounded-2xl bg-accent px-2 text-xl font-bold text-on-accent sideways:min-h-14">
-            {p.kind === 'getReady' || held ? t.player.skipCountdown : t.player.skipRest}
+            {held ? t.player.skipCountdown : v.skipText}
           </button>
         ) : (
           <>

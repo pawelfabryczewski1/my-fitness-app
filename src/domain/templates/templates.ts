@@ -1,4 +1,5 @@
 import type { Block, BlockFormat, Circuit, CircuitExercise } from '../types';
+import { DESCRIPTIONS } from './descriptions';
 import { createBlock, createCircuit, createCircuitExercise, type ExerciseDefaults } from '../circuit/factory';
 
 type Item = { id: string } & Partial<Pick<CircuitExercise, 'mode' | 'durationSec' | 'reps' | 'notes'>> & {
@@ -18,7 +19,7 @@ export interface TemplateDef {
   key: string;
   name: string;
   summary: string;
-  /** Saved as the workout's description. */
+  /** Saved as the workout's description. Missing = the one in descriptions.ts. */
   description?: string;
   tags: string[];
   restBetweenBlocksSec?: number;
@@ -97,7 +98,8 @@ export function circuitFromTemplate(def: TemplateDef, lookup: (id: string) => Ex
   const c = createCircuit(def.name, now);
   let n = 0;
   c.templateKey = def.key;
-  if (def.description) c.description = def.description;
+  const description = def.description ?? DESCRIPTIONS[def.key];
+  if (description) c.description = description;
   c.tags = [...def.tags];
   if (def.restBetweenBlocksSec !== undefined) c.restBetweenBlocksSec = def.restBetweenBlocksSec;
   if (def.getReadySec !== undefined) c.getReadySec = def.getReadySec;

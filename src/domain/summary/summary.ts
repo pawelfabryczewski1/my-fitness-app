@@ -7,7 +7,7 @@ export const SEC_PER_REP = 3;
 
 export function workSec(x: CircuitExercise): number {
   const one = x.mode === 'time' ? (x.durationSec ?? 0) : (x.reps ?? 0) * SEC_PER_REP;
-  return x.splitSides ? one * 2 + SIDE_SWITCH_SEC : one;
+  return x.splitSides ? one * 2 + (x.switchSec ?? SIDE_SWITCH_SEC) : one;
 }
 
 /** Whether a workout fits the time you have; estimates may run up to a minute over. */
@@ -42,7 +42,7 @@ export interface CircuitSummary {
 
 export function summarizeCircuit(c: Circuit, lookup: (id: string) => Exercise | undefined): CircuitSummary {
   const blocks = c.blocks.filter((b) => b.exercises.length > 0 || b.format?.type === 'amrap' || b.format?.type === 'emom');
-  let total = blocks.length ? c.getReadySec : 0;
+  let total = blocks.length ? c.getReadySec + (c.finishSec ?? 0) : 0;
   let approximate = false;
   let exerciseCount = 0;
   let setCount = 0;
