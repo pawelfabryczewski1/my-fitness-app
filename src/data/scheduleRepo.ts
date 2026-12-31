@@ -9,17 +9,19 @@ import { isMarkedRest, isRestDay } from '../domain/calendar/day';
 import { isCompleted } from '../domain/history/stats';
 import { dateIn, plusDays, weekdayOf } from '../domain/calendar/time';
 import { summarizeCircuit } from '../domain/summary/summary';
+import { reservedMinutes } from '../domain/planner/kinds';
+import { finishRows } from './plannerRepo';
 
 export async function calendarSettings() {
   return calendarDefaults((await db.settings.get('settings'))?.calendar);
 }
 
-/** Planned length of a workout in whole minutes (at least 5). */
+/** Planned length of a workout in whole minutes, never less than it takes. */
 export async function workoutMinutes(workoutId: string): Promise<number> {
   const c = await db.circuits.get(workoutId);
   if (!c) return 30;
   const exercises = new Map((await db.exercises.bulkGet(c.blocks.flatMap((b) => b.exercises.map((x) => x.exerciseId)))).filter(Boolean).map((e) => [e!.id, e!]));
-  return Math.max(5, Math.round(summarizeCircuit(c, (id) => exercises.get(id)).totalSec / 60) + Math.round(c.getReadySec / 60));
+  return reservedMinutes(summarizeCircuit(c, (id) => exercises.get(id)).totalSec);
 }
 
 async function saveRest(change: (c: CalendarSettings) => Pick<CalendarSettings, 'restDates' | 'restWeekdays'>) {
@@ -39,7 +41,8 @@ async function clearRest(rows: ScheduledWorkout[]) {
 }
 
 export const scheduleRepo = {
-  async add(rows: ScheduledWorkout[]) { await db.schedule.bulkPut(rows); await clearRest(rows); },
+  /** New ones; at the time of a commitment they get the next free time that day, or none. */
+  async add(rows: ScheduledWorkout[]) { const done = await finishRows(rows); await db.schedule.bulkPut(done); await clearRest(done); },
   async put(rows: ScheduledWorkout[]) { await db.schedule.bulkPut(rows); await clearRest(rows); },
   /**
    * Marks a day (or every such weekday) as rest. Workouts still open on that day move to the next
@@ -57,7 +60,7 @@ export const scheduleRepo = {
     let to = plusDays(date, 1);
     for (let i = 0; i < 60 && isRestDay(to, cal); i++) to = plusDays(to, 1);
     const now = Date.now();
-    await db.schedule.bulkPut(planned.map((e) => (open === 'move' ? placed({ ...e, date: to, recurrenceRule: undefined, updatedAt: now }) : { ...e, status: 'skipped' as const, updatedAt: now })));
+    await db.schedule.bulkPut(open === 'move' ? await finishRows(planned.map((e) => placed({ ...e, date: to, recurrenceRule: undefined, updatedAt: now }))) : planned.map((e) => ({ ...e, status: 'skipped' as const, updatedAt: now })));
   },
   /** This one day is not a rest day; a weekly rest day stays for the other weeks. */
   async unmarkRest(date: string) {
@@ -69,7 +72,7 @@ export const scheduleRepo = {
   },
   async edit(target: ScheduledWorkout, patch: EntryPatch, scope: EditScope) {
     const all = await db.schedule.toArray();
-    const rows = editEntries(all, target, patch, scope);
+    const rows = await finishRows(editEntries(all, target, patch, scope));
     await db.schedule.bulkPut(rows);
     await clearRest(rows);
     return rows;
@@ -83,7 +86,7 @@ export const scheduleRepo = {
   async move(id: string, date: string): Promise<ScheduledWorkout | undefined> {
     const e = await db.schedule.get(id);
     if (!e || e.date === date || e.status === 'completed') return;
-    const moved = placed({ ...e, date, status: 'planned' as const, recurrenceRule: undefined, updatedAt: Date.now() });
+    const [moved] = await finishRows([placed({ ...e, date, status: 'planned' as const, recurrenceRule: undefined, updatedAt: Date.now() })]);
     await db.schedule.put(moved);
     await clearRest([moved]);
     return e;
@@ -100,7 +103,7 @@ export const scheduleRepo = {
     const minutes = new Map<string, number>();
     for (const id of j.workoutIds) if (liveIds.has(id)) minutes.set(id, await workoutMinutes(id));
     const sequence = isGuided(j) ? remainingWorkouts(evaluate(j, await db.sessions.where('journeyId').equals(j.id).toArray()), plan.daysPerWeek, plan.weeks) : undefined;
-    const rows = planJourney({ journey: j, plan, sequence, durationOf: (id) => minutes.get(id) ?? 30, liveIds, timeZone: cs.timeZone, reminderOffsets: cs.defaultReminders, isRest: (d) => isMarkedRest(d, cs) });
+    const rows = await finishRows(planJourney({ journey: j, plan, sequence, durationOf: (id) => minutes.get(id) ?? 30, liveIds, timeZone: cs.timeZone, reminderOffsets: cs.defaultReminders, isRest: (d) => isMarkedRest(d, cs) }));
     const now = Date.now();
     await db.transaction('rw', [db.schedule, db.journeys], async () => {
       // A sequence is planned again as a whole: everything still open moves, or a later start would leave the old dates behind.
@@ -117,7 +120,7 @@ export const scheduleRepo = {
     if (!j) return [];
     const plan = j.plan ?? { daysPerWeek: 3, weekdays: [0, 2, 4] };
     const cs = await calendarSettings();
-    const rows = shiftJourneyForward(await db.schedule.where('journeyId').equals(j.id).toArray(), from, plan, dateIn(Date.now(), cs.timeZone), Date.now(), (d) => isMarkedRest(d, cs));
+    const rows = await finishRows(shiftJourneyForward(await db.schedule.where('journeyId').equals(j.id).toArray(), from, plan, dateIn(Date.now(), cs.timeZone), Date.now(), (d) => isMarkedRest(d, cs)));
     await db.schedule.bulkPut(rows);
     return rows;
   },

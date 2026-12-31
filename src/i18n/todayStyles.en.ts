@@ -1,4 +1,5 @@
 // Styles of the Today page (merged into en.ts as t.todayStyles).
+import { plannerOn } from '../features/planner/flag';
 import type { TodayStyle } from '../domain/types';
 
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
@@ -47,7 +48,7 @@ export const todayStylesEn = {
   more: (n: number) => `${n} more today`,
   // week
   week: 'This week',
-  calendar: 'Open calendar',
+  calendar: plannerOn() ? 'Open planner' : 'Open calendar',
   weekLine: (n: number, min: number, streak: number) => `${n === 0 ? 'No workouts yet this week' : `${workouts(n)} done, ${min} minutes active`}.${streak > 1 ? ` ${streak} weeks in a row.` : ''}`,
   weekMinutes: (min: number) => `${min} minute${min === 1 ? '' : 's'} this week`,
   weekLeft: (done: number, left: number) => (left ? `${word(done)} down, ${word(left).toLowerCase()} to go` : done ? `${workouts(done).replace(/^\d+/, word(done))} done` : 'An open week'),

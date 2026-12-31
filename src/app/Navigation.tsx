@@ -49,7 +49,7 @@ export function SectionBar({ pillar }: { pillar: Pillar }) {
   }, [path, pillar]);
   const links = pillar.sections.map((s) => (
     <NavLink key={s.to} to={s.to}
-      className={({ isActive }) => `flex min-h-12 min-w-11 shrink-0 items-center justify-center border-b-[3px] font-bold ${scrolls ? 'px-1 text-base min-[480px]:text-lg' : tight ? 'text-[14px] min-[360px]:text-base min-[480px]:text-lg' : 'text-base min-[360px]:text-lg'} ${isActive ? 'border-accent text-text' : 'border-transparent text-muted'}`}>
+      className={({ isActive }) => `flex min-h-12 min-w-11 shrink-0 items-center justify-center border-b-[3px] font-bold ${scrolls ? 'px-1 text-base min-[480px]:text-lg' : tight ? 'text-[13px] min-[360px]:text-[14px] min-[380px]:text-base min-[480px]:text-lg' : 'text-base min-[360px]:text-lg'} ${isActive ? 'border-accent text-text' : 'border-transparent text-muted'}`}>
       {s.label}
     </NavLink>
   ));

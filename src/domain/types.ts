@@ -5,6 +5,7 @@ import type { CoachProfile } from './coach/types';
 import type { Crop } from './discovery/photoCovers';
 import type { MediaPreference, PictureStyle, VisualKind } from './media/exerciseMedia';
 import type { TvDisplay } from './tv/protocol';
+import type { PlannerSettings, PlanSnapshot, TrainingType } from './planner/types';
 // Pure TypeScript: no React, no Dexie. See DECISIONS.md D4, D8.
 
 // ---------- shared ----------
@@ -247,6 +248,8 @@ export interface Circuit extends SyncMeta {
   tags: string[];
   /** Your choice; missing = estimated from its exercises (domain/circuit/profile.ts). */
   difficulty?: Difficulty;
+  /** What kind of training it is in the planner. Missing = worked out from its tags (domain/planner/kinds.ts). */
+  trainingType?: TrainingType;
   folderId?: ID;
   isFavorite: boolean;
   getReadySec: number;
@@ -493,6 +496,12 @@ export interface ScheduledWorkout extends SyncMeta {
   note?: string;
   /** Position in a planned journey (1-based), for "shift the remaining plan forward". */
   journeySlot?: number;
+  /** The workout as it was when it was planned: name, exact length, kind, level. Missing on plans from before the planner. */
+  snap?: PlanSnapshot;
+  /** Stays where it is until you unlock it: no dragging, no plan may move it. */
+  locked?: boolean;
+  /** What a copied week or a saved week made this from, so copying twice doesn't plan it twice. */
+  copyOf?: string;
 }
 
 /** How a journey was laid out on the calendar ("Plan this journey"). */
@@ -519,6 +528,8 @@ export interface CalendarSettings {
   restWeekdays?: number[];
   /** Single days (YYYY-MM-DD): true = marked as rest, false = not a rest day although its weekday is. */
   restDates?: Record<string, boolean>;
+  /** Training hours, weekly targets, usual buffers and the shortlist of the planner. */
+  planner?: PlannerSettings;
 }
 
 /** Phone calendar subscription + web push (Supabase). The secret only lives on this phone and in backups. */

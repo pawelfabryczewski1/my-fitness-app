@@ -38,7 +38,7 @@ Kept in local storage per account (`levelapp-guides:prefs|activity|updates:<acco
 | Journeys | `journeys.choose` | what a journey asks for | `/journeys` | a journey, overview, Start or next workout | own journeys, none | Start, enrolling |
 | Challenges | `challenges.decide` | target, time, what counts | `/challenges` | a challenge, target, rules, Join | joined, done, time up, none | Join |
 | Quests | `quests.next` | what counts, next level | `/challenges` | a quest, rules, levels, what counted | joined, done, time up, none | Join |
-| Calendar | `calendar.plan` | views, days, Add | `/calendar` | view tabs, days, Add | – | planning, moving |
+| Planner | `calendar.plan` | views, days, Add | `/calendar` | view tabs, days, Add | – | planning, moving |
 | History | `history.review` | reading a finished workout | `/history` | a workout, facts, sets | nothing saved yet | effort, notes, correcting |
 | Stats | `stats.period` | totals and periods | `/stats` | overview, periods, result | nothing saved yet | – |
 | Balance | `balance.read` | score and what to do next | `/balance` | score, next | nothing saved yet | planning, Not now |

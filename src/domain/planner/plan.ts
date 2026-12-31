@@ -1,0 +1,126 @@
+// One list for the board, free time, statistics and suggestions: planned workouts and commitments side by side.
+import { displayStatus, live } from '../calendar/schedule';
+import { dateIn, plusDays, timeIn, zonedToUtc } from '../calendar/time';
+import type { Circuit, Difficulty, Exercise, ScheduledWorkout, ScheduleStatus, WorkoutSession } from '../types';
+import { allOccurrences } from './commitments';
+import { reservedMinutes, snapshotOf } from './kinds';
+import type { Commitment, CommitmentKind, Occurrence, PlanSnapshot, TrainingType } from './types';
+
+export interface PlanData {
+  schedule: ScheduledWorkout[];
+  commitments: Commitment[];
+  circuits: Map<string, Circuit>;
+  exMap: Map<string, Exercise>;
+  sessions: WorkoutSession[];
+  timeZone: string;
+  now: number;
+}
+
+export interface PlanItem {
+  id: string;
+  /** app = a LevelApp workout, external = training elsewhere or a game, busy = only keeps the time free. */
+  source: 'app' | 'external' | 'busy';
+  name: string;
+  /** Local date and times in the calendar's time zone. */
+  date: string;
+  startTime?: string;
+  endTime?: string;
+  /** Instants; missing for a workout without a time, which keeps nothing free. */
+  start?: number;
+  end?: number;
+  /** With the time before and after a commitment. */
+  blockStart?: number;
+  blockEnd?: number;
+  /** Planned length. */
+  seconds: number;
+  approx?: boolean;
+  status: ScheduleStatus;
+  /** Can't be dragged, and no plan may move or cover it. */
+  locked: boolean;
+  repeats: boolean;
+  // workouts
+  entry?: ScheduledWorkout;
+  type?: TrainingType;
+  level?: Difficulty;
+  tags: string[];
+  equipment: string[];
+  /** Trained time, when it was done. */
+  actualSec?: number;
+  doneAt?: number;
+  /** The workout is gone, or not the length it was planned with. */
+  review?: 'gone' | 'changed';
+  // commitments
+  occurrence?: Occurrence;
+  kind?: CommitmentKind;
+}
+
+/** The exact length, unless the time kept for it was changed by hand. */
+export function plannedSeconds(e: Pick<ScheduledWorkout, 'durationMin'>, snap?: Pick<PlanSnapshot, 'seconds'>): number {
+  return snap && reservedMinutes(snap.seconds) === e.durationMin ? snap.seconds : e.durationMin * 60;
+}
+
+export function appItem(e: ScheduledWorkout, d: PlanData, today = dateIn(d.now, d.timeZone)): PlanItem {
+  const c = d.circuits.get(e.workoutId);
+  const usable = c && !c.deletedAt && !c.isDraft ? c : undefined;
+  const now = usable && snapshotOf(usable, d.exMap);
+  const snap = e.snap ?? now;
+  const seconds = plannedSeconds(e, snap);
+  const session = e.completedSessionId ? d.sessions.find((s) => s.id === e.completedSessionId) : undefined;
+  const timed = e.startUtc !== undefined;
+  const end = timed ? e.startUtc! + seconds * 1000 : undefined;
+  const open = e.status === 'planned';
+  return {
+    id: e.id, source: 'app', name: snap?.name ?? '', entry: e, seconds, approx: snap?.approx, status: displayStatus(e, today), locked: !!e.locked || e.status === 'completed', repeats: !!e.recurrenceRule,
+    date: timed ? dateIn(e.startUtc!, d.timeZone) : e.date, startTime: timed ? timeIn(e.startUtc!, d.timeZone) : undefined, endTime: timed ? timeIn(end!, d.timeZone) : undefined,
+    start: e.startUtc, end, blockStart: e.startUtc, blockEnd: end,
+    type: snap?.type ?? 'other', level: snap?.level, tags: snap?.tags ?? [], equipment: snap?.equipment ?? [],
+    actualSec: session ? Math.round(session.activeDurationMs / 1000) : undefined, doneAt: session?.startedAt,
+    review: !open ? undefined : !now ? 'gone' : e.snap && now.seconds !== e.snap.seconds ? 'changed' : undefined,
+  };
+}
+
+export function commitmentItem(o: Occurrence, timeZone: string): PlanItem {
+  const busy = o.kind === 'busy';
+  return {
+    id: o.id, source: busy ? 'busy' : 'external', name: o.title, occurrence: o, kind: o.kind, seconds: busy ? 0 : Math.round((o.end - o.start) / 1000),
+    date: o.allDay ? o.date : dateIn(o.start, timeZone), startTime: o.allDay ? undefined : timeIn(o.start, timeZone), endTime: o.allDay ? undefined : timeIn(o.end, timeZone),
+    start: o.start, end: o.end, blockStart: o.blockStart, blockEnd: o.blockEnd,
+    status: o.log ? 'completed' : 'planned', locked: true, repeats: o.repeats, tags: [], equipment: [],
+    actualSec: o.log?.minutes !== undefined ? o.log.minutes * 60 : undefined,
+  };
+}
+
+/** By time; workouts without one come first. */
+export const byTime = (a: PlanItem, b: PlanItem) =>
+  a.date.localeCompare(b.date) || Number(a.startTime !== undefined) - Number(b.startTime !== undefined) || (a.start ?? 0) - (b.start ?? 0) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
+
+/** Everything on these days, skipped workouts included. `margin` days before and after are for blocks that reach in. */
+export function planItems(d: PlanData, from: string, to: string): PlanItem[] {
+  const today = dateIn(d.now, d.timeZone);
+  const [a, b] = [plusDays(from, -1), plusDays(to, 1)];
+  const [start, end] = [zonedToUtc(from, '00:00', d.timeZone), zonedToUtc(plusDays(to, 1), '00:00', d.timeZone)];
+  const app = live(d.schedule).filter((e) => e.date >= a && e.date <= b).map((e) => appItem(e, d, today))
+    .filter((i) => (i.start === undefined ? i.date >= from && i.date <= to : i.start < end && i.end! > start));
+  const other = allOccurrences(d.commitments, a, b).filter((o) => o.blockStart < end && o.blockEnd > start).map((o) => commitmentItem(o, d.timeZone));
+  return [...app, ...other].sort(byTime);
+}
+
+/** Changes whenever a planned workout or a commitment does, on this or another device. */
+export function planRevision(schedule: Pick<ScheduledWorkout, 'id' | 'updatedAt' | 'deletedAt'>[], commitments: Pick<Commitment, 'id' | 'updatedAt' | 'deletedAt'>[]): string {
+  let sum = 0;
+  const here = [...schedule, ...commitments].filter((x) => !x.deletedAt);
+  for (const x of here) {
+    let h = x.updatedAt % 0x7fffffff;
+    for (let i = 0; i < x.id.length; i++) h = (h * 31 + x.id.charCodeAt(i)) % 0x7fffffff;
+    sum = (sum + h) % 0x7fffffff;
+  }
+  return `${here.length}.${sum}`;
+}
+
+// ---------- free time ----------
+
+type Block = Pick<PlanItem, 'id' | 'blockStart' | 'blockEnd' | 'status'>;
+/** Half-open: something may start the minute another thing ends. */
+export const overlaps = (a: { start: number; end: number }, b: Pick<PlanItem, 'blockStart' | 'blockEnd'>) => b.blockStart !== undefined && a.start < b.blockEnd! && b.blockStart < a.end;
+/** What keeps time free: everything with a time that wasn't skipped. */
+export const holds = (i: Block) => i.blockStart !== undefined && i.status !== 'skipped';

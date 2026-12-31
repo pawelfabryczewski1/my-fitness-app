@@ -3,6 +3,7 @@ import type { Category, Circuit, Equipment, Exercise, ExplainerEdit, ExplainerSu
 import { fromLegacy } from '../domain/explainer/explainer';
 import type { ExerciseMediaLink } from '../domain/media/exerciseMedia';
 import type { Assessment, JourneyDefinition } from '../domain/journey/engine/types';
+import type { Commitment, SavedWeek } from '../domain/planner/types';
 import type { Activity, Quest, QuestDef } from '../domain/quests/types';
 import { dbName } from './sync/account';
 
@@ -39,6 +40,8 @@ export class FitnessDB extends Dexie {
   questDefs!: EntityTable<QuestDef, 'id'>;
   quests!: EntityTable<Quest, 'id'>;
   activities!: EntityTable<Activity, 'id'>;
+  commitments!: EntityTable<Commitment, 'id'>;
+  savedWeeks!: EntityTable<SavedWeek, 'id'>;
   syncState!: EntityTable<SyncRow, 'key'>;
 
   constructor(name = 'my-fitness-app') {
@@ -95,6 +98,16 @@ export class FitnessDB extends Dexie {
     // v8 (your data in your account): what was last agreed with the server. One new table, nothing else changes.
     this.version(8).stores({
       syncState: 'key, store, waiting',
+    });
+    // v9 (planner): training elsewhere, games and busy time, and saved weeks. Two new tables; planned workouts stay in
+    // `schedule` and only get optional fields, so an older version of the app still reads them.
+    this.version(9).stores({
+      commitments: 'id, updatedAt',
+      savedWeeks: 'id, updatedAt',
+    }).upgrade(async (tx) => {
+      // The version before this one passed over the two new kinds when it fetched from the account. Asking for everything
+      // once more brings them; what is the same here already stays as it is.
+      await tx.table<SyncRow, string>('syncState').where('key').equals('#cursor').modify({ rev: 0 });
     });
   }
 }

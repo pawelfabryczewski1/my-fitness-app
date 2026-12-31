@@ -35,6 +35,10 @@ export const useJourney = (id: string | undefined) => useOne(id, loadJourney);
 /** Guided journeys: the shipped ones and those made on this phone. */
 export const useDefinitions = () => useLiveQuery(definitions, []);
 
+/** Training elsewhere, games and busy time. */
+export const useCommitments = () => useLiveQuery(() => db.commitments.filter((c) => !c.deletedAt).toArray(), []);
+export const useSavedWeeks = () => useLiveQuery(async () => (await db.savedWeeks.toArray()).filter((w) => !w.deletedAt).sort((a, b) => a.name.localeCompare(b.name)), []);
+
 /** Every scheduled workout that isn't removed. */
 export const useSchedule = () => useLiveQuery(() => db.schedule.filter((e) => !e.deletedAt).toArray(), []);
 

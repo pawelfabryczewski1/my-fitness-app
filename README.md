@@ -37,7 +37,7 @@ on every push to `main` (tests must pass). Set `BASE_PATH` to build for a sub-pa
 The same workflow publishes https://levelapp.uk on Cloudflare once its two secrets are set: [docs/SETUP-levelapp-uk.md](docs/SETUP-levelapp-uk.md).
 
 ## Navigation
-- Four tabs: **Today** (home), **Train** (Workouts, Exercises, Muscles), **Progress** (Journeys, Challenges, Calendar, History, Stats, Balance), **Coach**. Settings is the gear at the top, or in the side menu on wide screens. Structure and permissions: `src/app/nav.ts`; bars: `src/app/Navigation.tsx`.
+- Four tabs: **Today** (home), **Train** (Workouts, Planner, Exercises, Muscles), **Progress** (Journeys, Challenges, History, Stats, Balance), **Coach**. Settings is the gear at the top, or in the side menu on wide screens. Structure and permissions: `src/app/nav.ts`; bars: `src/app/Navigation.tsx`.
 - Muscle map (Train → Muscles): groups and weights in `src/domain/muscles`, screens in `src/features/muscles` (D147). Manual test checklist: `docs/TEST-muscles.md`.
 - Training balance (Progress → Balance): areas, score, suggestions and weekly plan in `src/domain/balance`, screens in `src/features/balance` (D151). Manual test checklist: `docs/TEST-balance.md`.
 - Challenges and quests (Progress → Challenges): counting rules, exercise families and the ready-made set in `src/domain/quests`, screens in `src/features/challenges` (D156). Manual test checklist: `docs/TEST-challenges.md`.
@@ -85,8 +85,9 @@ The same workflow publishes https://levelapp.uk on Cloudflare once its two secre
 - Settings → Today page: Standard (follows the colours in Appearance), Studio cover, Colour poster, Heartbeat or Card deck. Code: `src/features/today/styles/`; `view.ts` works out what is shown, the four pages only draw it. Rules in `src/domain/today/today.ts`.
 - Manual test checklist: `docs/TEST-today-styles.md`.
 
-## Training calendar
-- Progress → Calendar (Month / Week / Agenda), today's training on the Today screen, scheduling with repeats, journey planning. Logic in `src/domain/calendar/` (time zones, RRULE, scheduling, .ics), screens in `src/features/calendar/`.
+## Training planner and calendar
+- Train → Planner: workouts, training elsewhere, games and busy time in one plan. How it works, migration and switching it off: [docs/PLANNER.md](docs/PLANNER.md) (D178). Manual test checklist: `docs/TEST-planner.md`.
+- Under it: the calendar (its own page is only used with `VITE_PLANNER=off`), today's training on the Today screen, scheduling with repeats, journey planning. Logic in `src/domain/calendar/` (time zones, RRULE, scheduling, .ics), screens in `src/features/calendar/`.
 - Phone calendar subscription feed and push reminders run on Supabase (`supabase/`): setup in [docs/SETUP-calendar-sync.md](docs/SETUP-calendar-sync.md). Without it, .ics export still works.
 - Manual test checklist: `docs/TEST-calendar.md`.
 

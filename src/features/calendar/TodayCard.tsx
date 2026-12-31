@@ -16,6 +16,11 @@ import { FoldSection } from '../../ui/FoldSection';
 import { isCompleted } from '../../domain/history/stats';
 import { DayStatusText, OverviewStrip, overviewOf } from './DayOverview';
 import { useScheduleUI, type CalendarData } from './calendarUI';
+import { plannerOn } from '../planner/flag';
+import { openPlanner } from '../planner/plannerUI';
+import { lookOf } from '../planner/look';
+import { allOccurrences } from '../../domain/planner/commitments';
+import { Icon } from '../../ui/Icon';
 import { JourneyMark, StatusPill, timeLabel } from './parts';
 import { workoutLevel } from '../../domain/circuit/profile';
 import { EquipmentRow, LevelBadge, useEquipmentMap } from '../workouts/WorkoutMeta';
@@ -85,9 +90,24 @@ export function TodayCard({ data, from, foldId }: { data: CalendarData; from: Or
           {doneUnplanned.map((s) => <DoneRow key={s.id} s={s} name={s.circuitSnapshot?.name} />)}
         </ul>
       )}
+      {plannerOn() && <Commitments data={data} />}
       {allDone && <p className="mt-1 font-semibold text-done">{t.calendar.todayAllDone}</p>}
       {open && <EntrySheet e={open} data={data} onClose={() => setOpenId(null)} />}
     </FoldSection>
+  );
+}
+
+/** Training elsewhere, games and busy time of today. */
+function Commitments({ data }: { data: CalendarData }) {
+  const list = allOccurrences(data.commitments, data.today, data.today).filter((o) => o.date <= data.today);
+  if (!list.length) return null;
+  return (
+    <ul aria-label={t.planner.today.commitments} className="mt-2 space-y-1.5">
+      {list.map((o) => {
+        const look = lookOf({ source: o.kind === 'busy' ? 'busy' : 'external', kind: o.kind });
+        return <li key={o.id}><button type="button" onClick={() => openPlanner({ is: 'commitment', id: o.commitmentId, key: o.key })} className="flex min-h-12 w-full items-center gap-2.5 rounded-xl border px-3 text-left" style={look.card}><Icon name={look.icon} className="size-5 shrink-0" /><span className="min-w-0 flex-1 truncate font-semibold">{o.title}</span><span className="shrink-0 text-[15px] tabular-nums">{o.allDay ? t.planner.allDay : `${o.startTime}–${o.endTime}`}</span></button></li>;
+      })}
+    </ul>
   );
 }
 
@@ -166,7 +186,7 @@ function NothingPlanned({ data, from }: { data: CalendarData; from: Origin }) {
       )}
       <div className="mt-2 grid grid-cols-2 gap-2">
         <button onClick={find} className="min-h-12 rounded-xl bg-surface-2 px-2 font-semibold">{t.calendar.findWorkout}</button>
-        <button onClick={() => openSchedule({ date: data.today })} className="min-h-12 rounded-xl bg-surface-2 px-2 font-semibold">{t.calendar.todayPlan}</button>
+        <button onClick={() => (plannerOn() ? openPlanner({ is: 'pick', date: data.today }) : openSchedule({ date: data.today }))} className="min-h-12 rounded-xl bg-surface-2 px-2 font-semibold">{t.calendar.todayPlan}</button>
       </div>
     </div>
   );

@@ -11,7 +11,13 @@ import { isTime, plusDays, weekdayOf } from '../../domain/calendar/time';
 import { Sheet } from '../../ui/Sheet';
 import { Stepper } from '../../ui/Stepper';
 import { t } from '../../i18n/en';
-import { fmtDay, useCalendarData, useScheduleUI } from './calendarUI';
+import { fmtDay, useScheduleUI } from './calendarUI';
+import { usePlan } from '../planner/plannerUI';
+import { Conflict, inTheWay } from '../planner/fields';
+import { plannerOn } from '../planner/flag';
+import { makeRoom } from '../../domain/planner/changes';
+import { plannedSeconds } from '../../domain/planner/plan';
+import { snapshotOf } from '../../domain/planner/kinds';
 
 type RepeatKind = 'none' | 'weekdays' | 'everyN' | 'weekly';
 const REMINDER_CHOICES = [15, 60, EVENING_BEFORE];
@@ -27,7 +33,8 @@ export function ScheduleHost() {
 }
 
 function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeof useScheduleUI.getState>['draft']>; onClose: () => void }) {
-  const data = useCalendarData();
+  const plan = usePlan();
+  const data = plan?.data;
   const edit = draft.edit;
   const [workoutId, setWorkoutId] = useState(edit?.workoutId ?? draft.workoutId ?? '');
   const [journeyId, setJourneyId] = useState(edit?.journeyId ?? draft.journeyId ?? '');
@@ -99,8 +106,23 @@ function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeo
     return backToBack([...others, ...draftRows], regions).filter((w) => w.first.id.startsWith('draft-') || w.second.id.startsWith('draft-')).slice(0, 3);
   }, [data, workoutId, dates, edit]);
 
-  if (!data || reminders === null) return null;
-  const valid = !!workoutId && !!date && (anytime || isTime(time)) && dates.length > 0 && (!recurrence || recurrence.freq !== 'weekly' || !!recurrence.byDay?.length || repeat === 'weekly');
+  // One workout never goes on top of something else; a series gives way date by date, and says so.
+  const picked = data?.circuits.get(workoutId);
+  const seconds = data && picked ? plannedSeconds({ durationMin: duration }, snapshotOf(picked, data.exMap)) : duration * 60;
+  const timed = plannerOn() && !!plan && !!date && !anytime && isTime(time) && !!workoutId;
+  const many = !!recurrence || (!!edit?.seriesId && scope !== 'this');
+  const same = !!edit && date === edit.date && time === edit.startTime && duration === edit.durationMin && workoutId === edit.workoutId;
+  const hit = timed && !many && !same ? inTheWay(plan.ctx, date, time, seconds, edit?.id) : undefined;
+  const series = useMemo(() => {
+    if (!timed || !recurrence) return undefined;
+    const rows = newSeries({ workoutId, journeyId: journeyId || undefined, date, startTime: time, durationMin: duration, reminderOffsets: reminders ?? [], note, timeZone: plan.ctx.timeZone }, recurrence, Date.now(), (d) => isMarkedRest(d, plan.data.cal));
+    const placedRows = makeRoom(plan.ctx, rows, true);
+    return { rows: placedRows, moved: placedRows.filter((r, k) => r.startTime !== rows[k].startTime) };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timed, ruleKey, workoutId, journeyId, date, time, duration, reminders, note, plan]);
+
+  if (!data || !plan || reminders === null) return null;
+  const valid = !!workoutId && !!date && (anytime || isTime(time)) && dates.length > 0 && (!recurrence || recurrence.freq !== 'weekly' || !!recurrence.byDay?.length || repeat === 'weekly') && !hit;
   const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
   const save = async () => {
@@ -111,7 +133,7 @@ function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeo
       await scheduleRepo.edit(edit, { date: date !== edit.date ? date : undefined, startTime: startTime ?? null, durationMin: duration, reminderOffsets: reminders, note, workoutId, journeyId: journeyId || null }, edit.seriesId ? scope : 'this');
     } else {
       const input = { workoutId, journeyId: journeyId || undefined, date, startTime, durationMin: duration, reminderOffsets: reminders, note, timeZone: data.cal.timeZone };
-      await scheduleRepo.add(recurrence ? newSeries(input, recurrence, Date.now(), (d) => isMarkedRest(d, data.cal)) : [newEntry(input)]);
+      await scheduleRepo.add(series ? series.rows : recurrence ? newSeries(input, recurrence, Date.now(), (d) => isMarkedRest(d, data.cal)) : [newEntry(input)]);
     }
     setSaving(false);
     const name = data.circuits.get(workoutId)?.name ?? '';
@@ -162,8 +184,9 @@ function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeo
           <span className="text-[17px]">{t.calendar.anytimeThatDay}</span>
           <input type="checkbox" checked={anytime} onChange={(e) => setAnytime(e.target.checked)} className="size-7 accent-[var(--color-accent)]" />
         </label>
-        <Stepper label={t.calendar.duration} value={duration} min={5} max={240} step={5} onChange={(v) => { setDuration(v); setDurationTouched(true); }} />
+        <Stepper label={t.calendar.duration} value={duration} min={plannerOn() ? 1 : 5} max={240} step={plannerOn() && duration < 5 ? 1 : 5} onChange={(v) => { setDuration(v); setDurationTouched(true); }} />
 
+        {hit && <Conflict ctx={plan.ctx} with={hit} seconds={seconds} date={date} time={time} except={edit?.id} onPick={(f) => { setDate(f.date); setTime(f.time); setAnytime(false); }} />}
         {!edit && (
           <fieldset>
             <legend className={label}>{t.calendar.repeat}</legend>
@@ -210,6 +233,7 @@ function ScheduleSheet({ draft, onClose }: { draft: NonNullable<ReturnType<typeo
         <label className="block"><span className={label}>{t.calendar.note}</span>
           <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} placeholder={t.calendar.notePlaceholder} className="w-full rounded-xl border border-line bg-bg p-3 text-[17px]" /></label>
 
+        {!!series?.moved.length && <p role="note" className="rounded-xl border border-ready/40 bg-ready/10 p-3 text-[15px]">{t.planner.seriesMoved(series.moved.length, series.moved.slice(0, 4).map((r) => `${fmtDay(r.date)} ${r.startTime ?? t.calendar.anytime.toLowerCase()}`).join(', '))}</p>}
         {warnings.length > 0 && (
           <div className="rounded-xl border border-ready/40 bg-ready/10 p-3 text-[15px]" role="note">
             <strong>{t.calendar.backToBackTitle}: </strong>

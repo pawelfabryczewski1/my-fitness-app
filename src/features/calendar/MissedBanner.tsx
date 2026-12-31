@@ -13,7 +13,7 @@ export function MissedBanner({ data, onOpen }: { data: CalendarData; onOpen: (id
   const missed = data.schedule.filter((e) => e.date >= from && displayStatus(e, data.today) === 'missed').sort((a, b) => b.date.localeCompare(a.date));
   if (!missed.length) return null;
   const e = missed[0];
-  const name = data.circuits.get(e.workoutId)?.name ?? '';
+  const name = data.circuits.get(e.workoutId)?.name ?? e.snap?.name ?? t.calendar.workoutGone;
   const act = async (fn: () => Promise<unknown>) => { setBusy(true); try { await fn(); } finally { setBusy(false); } };
   return (
     <section className="mb-3 rounded-2xl border border-ready/40 bg-ready/10 px-3 py-2.5 pc:grid pc:grid-cols-[1fr_auto] pc:items-center pc:gap-x-6 pc:px-4" aria-live="polite">

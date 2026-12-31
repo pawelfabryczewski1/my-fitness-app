@@ -89,7 +89,7 @@ export function editEntries(all: ScheduledWorkout[], target: ScheduledWorkout, p
     if (patch.durationMin !== undefined) next.durationMin = patch.durationMin;
     if (patch.reminderOffsets) next.reminderOffsets = patch.reminderOffsets;
     if (patch.note !== undefined) next.note = patch.note.trim() || undefined;
-    if (patch.workoutId) next.workoutId = patch.workoutId;
+    if (patch.workoutId && patch.workoutId !== e.workoutId) { next.workoutId = patch.workoutId; next.snap = undefined; }
     if (patch.journeyId !== undefined && (patch.journeyId ?? undefined) !== e.journeyId) { next.journeyId = patch.journeyId ?? undefined; next.journeySlot = undefined; }
     if (shift && next.status === 'skipped') next.status = 'planned'; // a new day is a new plan
     if (scope === 'this' && e.seriesId) next.recurrenceRule = undefined; // an exception, no longer follows the rule

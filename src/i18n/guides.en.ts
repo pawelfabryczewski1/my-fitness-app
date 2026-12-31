@@ -1,5 +1,7 @@
 // Guided tours and What's New strings (merged into en.ts as t.guides).
 // `copy` holds the text of the guides and release notes. Keys: <guide>.<step>[.<variant>] and updates.<id>.<part>.
+import { plannerOn } from '../features/planner/flag';
+
 const s = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
 
 const copy = {
@@ -133,15 +135,15 @@ const copy = {
   'journeys.choose.start.next': 'This opens the next workout of this journey.',
 
   // Calendar
-  'calendar.plan': 'Plan a workout for a day',
-  'calendar.plan.outcome': 'Read the calendar and know where to plan and move workouts.',
-  'calendar.plan.done': 'You know your way around the calendar.',
+  'calendar.plan': plannerOn() ? 'Plan your training week' : 'Plan a workout for a day',
+  'calendar.plan.outcome': plannerOn() ? 'See your week with workouts, football and games, and know where to add to it.' : 'Read the calendar and know where to plan and move workouts.',
+  'calendar.plan.done': plannerOn() ? 'You know your way around the planner.' : 'You know your way around the calendar.',
   'calendar.plan.views': 'Four ways to look',
-  'calendar.plan.views.body': 'See a month, a week, one day, or a simple list of what is coming. The app remembers your choice.',
+  'calendar.plan.views.body': 'See a week, a month, one day, or a simple list of what is coming. The app remembers your choice.',
   'calendar.plan.days': 'Your days',
-  'calendar.plan.days.body': 'Planned and finished workouts appear here. Tap one to see it, move it or skip it.',
+  'calendar.plan.days.body': plannerOn() ? 'Workouts and training elsewhere appear here. Tap one to move, copy, replace or skip it. A summary of your time is below.' : 'Planned and finished workouts appear here. Tap one to see it, move it or skip it.',
   'calendar.plan.add': 'Plan a workout',
-  'calendar.plan.add.body': 'Add asks for the workout, day and time. Nothing is planned until you save.',
+  'calendar.plan.add.body': plannerOn() ? 'Add workout shows what fits the free time. Use Block time for football practice, a game or anything else that takes the time.' : 'Add asks for the workout, day and time. Nothing is planned until you save.',
 
   // History
   'history.review': 'Review a previous workout',
@@ -199,6 +201,9 @@ const copy = {
   'settings.choose.finish': 'Choose a guide',
 
   // Release notes
+  'updates.planner.title': 'Plan your whole training week',
+  'updates.planner.body': 'The calendar is now the Planner, next to Workouts. Block the time of football practice or a game, add workouts that fit in between, and see your training time.',
+  'updates.planner.details': 'Everything you had planned is still there. Open Block time for things that repeat every week, and change or cancel one date at a time. Copy week repeats a good week. Workouts can’t be planned over blocked time, and most changes have Undo.',
   'updates.workout-library.title': '427 new workouts, and quicker ways to find one',
   'updates.workout-library.body': 'Most take 8 to 15 minutes, for every level and for twelve kinds of equipment. On Workouts, tap Time, Equipment or Low impact to see only what fits.',
   'updates.workout-library.details': 'Equipment shows workouts that need nothing beyond what you choose. Low impact leaves out jumping, running and quick feet. The new workouts end with a short countdown to breathe. Older ready-made workouts now say what they are for.',
@@ -224,7 +229,7 @@ export const guidesEn = {
   back: 'Settings',
   areas: {
     today: 'Today', workouts: 'Workouts', library: 'Exercises', muscles: 'Muscles', journeys: 'Journeys', challenges: 'Challenges', quests: 'Quests',
-    calendar: 'Calendar', history: 'History', stats: 'Stats', balance: 'Balance', coach: 'Coach', settings: 'Settings',
+    calendar: plannerOn() ? 'Planner' : 'Calendar', history: 'History', stats: 'Stats', balance: 'Balance', coach: 'Coach', settings: 'Settings',
   },
 
   tours: 'Guided tours',
@@ -320,7 +325,7 @@ export const guidesEn = {
     'quests.tab-active': 'Active', 'quests.tab-available': 'Available', 'quests.tab-completed': 'Completed', 'quests.new': 'New challenge or quest',
     'quests.challenge-offer': 'a challenge', 'quests.challenge-mine': 'one of your challenges', 'quests.quest-offer': 'a quest', 'quests.quest-mine': 'one of your quests',
     'quest.target': 'Target', 'quest.progress': 'Progress', 'quest.levels': 'Levels', 'quest.done': 'Completed', 'quest.expired': 'Time is up', 'quest.rules': 'What counts', 'quest.join': 'Join', 'quest.counted': 'What counted',
-    'calendar.views': 'Calendar view', 'calendar.days': 'Your days', 'calendar.add': 'Add a workout',
+    'calendar.views': plannerOn() ? 'Planner view' : 'Calendar view', 'calendar.days': 'Your days', 'calendar.add': 'Add a workout',
     'history.item': 'a finished workout', 'history.empty': 'No workouts yet', 'history.facts': 'Workout summary', 'history.sets': 'Exercises',
     'stats.overview': 'Overview', 'stats.empty': 'No numbers yet', 'stats.periods': 'Period', 'stats.result': 'Results of this period',
     'balance.score': 'Balance score', 'balance.empty': 'Your target', 'balance.next': 'What to do next',
