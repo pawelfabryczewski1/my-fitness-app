@@ -38,6 +38,12 @@
 }
 
 html, body, #root { height: 100%; }
+/* The app on an iPhone's Home Screen that starts too short (src/app/iphoneEdges.ts). */
+html[data-edge="grow"] { height: min(100vh, calc(100dvh + env(safe-area-inset-top))); }
+html[data-edge="painted"] { background: var(--color-surface); }
+/* iOS blurs the top of a Home Screen app unless something fixed, full-width and in a solid colour is there. This says the
+   colour and paints nothing itself. */
+.top-edge { position: fixed; inset: 0 0 auto; height: 12px; background-color: var(--color-bg); -webkit-background-clip: text; background-clip: text; pointer-events: none; z-index: 90; }
 /* The page's own height and safe areas. They change places when the page is turned. */
 :root {
   --page-h: 100dvh;

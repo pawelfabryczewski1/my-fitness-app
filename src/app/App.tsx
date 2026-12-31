@@ -136,6 +136,7 @@ function AppShell() {
   const width = inPlayer || path.startsWith('/admin') ? '' : styled ? 'w-full' : `mx-auto w-full max-w-5xl ${ROOMY.test(path) ? 'pc:max-w-[1760px]' : ''}`;
   return (
     <div className={`flex h-full flex-col ${look ? 'bg-bg text-text' : ''}`} style={look && { ...tokenVars(look.tokens), colorScheme: look.kind } as CSSProperties}>
+      <div aria-hidden className="top-edge" />
       <button type="button" onClick={() => document.getElementById('content')?.focus()}
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:rounded-xl focus:bg-accent focus:px-4 focus:py-3 focus:font-semibold focus:text-on-accent">{t.ui.skipToContent}</button>
       <MirroringHelper inWorkout={inPlayer} />
