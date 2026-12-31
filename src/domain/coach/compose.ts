@@ -7,6 +7,7 @@ import { sessionSeconds, type Match } from './edit';
 import { exerciseMatcher } from './plan';
 import { themeForGoal, type Area, type Theme, type WorkoutRequest } from './request';
 import { assumptions, LEVEL_RANK, noLinks, patternsOf, questions, RED_FLAG_TEXT, rng, rx, safetyNotes, safetyOf, toPlanExercise, type Links, type Pattern, type Rx } from './rules';
+import { addCare, careOf, clashes, hasCare, isImpact, type Care } from './safety';
 import { coachLevel, type CoachLevel, type CoachPlan, type CoachProfile, type PlanBlock, type PlanExercise, type PlanSession } from './types';
 
 export interface Why { text: string; caution?: boolean }
@@ -49,7 +50,7 @@ export function areaFit(e: Exercise, a: Area): 0 | 1 | 2 {
 }
 
 const has = (e: Exercise, ...keys: string[]) => keys.some((k) => e.categoryKeys.includes(k));
-const isJump = (e: Exercise) => has(e, 'plyometric', 'jumps', 'explosiveHiit') || /\bjump|\bhops?\b|\bbounds?\b|skater/i.test(e.name);
+const isJump = isImpact;
 const isStretchy = (e: Exercise) => has(e, 'mobility', 'mobilitySets', 'stretches', 'splits', 'foamRoll', 'cooldown');
 
 const IS_THEME: Record<Theme, (e: Exercise) => boolean> = {
@@ -66,7 +67,7 @@ const NEEDS_MORE = /hurdle|stair|partner|cones?\b/i;
 const SPORT_NAME: Record<string, string> = { Goalkeeper: 'goalkeeping' };
 const SPORT_MOVES = /lateral|side lunge|single-leg|split|adductor|copenhagen|skater|bound/i;
 
-interface Context { i: BuildInput; theme: Theme; level: CoachLevel; allowed: Set<string>; rand: () => number; /** Equipment, movements and muscles already in the workout. */ kit: Set<string>; seen: Map<string, number>; muscles?: WorkoutRequest['muscles'] }
+interface Context { i: BuildInput; theme: Theme; level: CoachLevel; allowed: Set<string>; rand: () => number; /** Equipment, movements and muscles already in the workout. */ kit: Set<string>; seen: Map<string, number>; muscles?: WorkoutRequest['muscles']; /** What to go easy on. */ care: Care }
 
 /** Orders the exercises for a role by how well they fit, spreading movements and muscles. */
 function choose(c: Context, is: (e: Exercise) => boolean, areas: Area[], max: number, used: Set<string>, main: boolean): Exercise[] {
@@ -78,7 +79,8 @@ function choose(c: Context, is: (e: Exercise) => boolean, areas: Area[], max: nu
     // An exercise asked for by name counts even when it is filed under another kind of training.
     const named = main && q.words.some((w) => name.includes(w)) && !isStretchy(e);
     if (e.deletedAt || used.has(e.id) || !(is(e) || named) || !e.equipmentKeys.every((k) => c.allowed.has(k))) return [];
-    if (LEVEL_RANK[e.difficulty] > LEVEL_RANK[c.level] || dislikes.some((d) => name.includes(d)) || (q.noJumps && isJump(e))) return [];
+    if (LEVEL_RANK[e.difficulty] > LEVEL_RANK[c.level] || dislikes.some((d) => name.includes(d)) || (q.noJumps && isJump(e)) || clashes(e, c.care)) return [];
+    if (q.avoidAreas.some((a) => areaFit(e, a) === 2)) return [];
     if ((NEEDS_MORE.test(name) || isRun(e)) && !q.words.some((w) => name.includes(w))) return [];
     const picked = main ? c.muscles?.keys : undefined;
     const fit = picked ? (picked.includes(e.primaryMuscles[0]) ? 2 : e.primaryMuscles.some((m) => picked.includes(m)) ? 1 : 0) : areas.length ? Math.max(...areas.map((a) => areaFit(e, a))) : 0;
@@ -158,6 +160,11 @@ function title(q: WorkoutRequest, theme: Theme): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+const AREA_CARE: Record<Care['areas'][number], string> = { knee: 'knees', ankle: 'ankles', hip: 'hips', lowerBack: 'lower back', neck: 'neck', shoulder: 'shoulders', elbow: 'elbows', wrist: 'wrists' };
+/** What was left out because of what the person told about their body. */
+export const careText = (c: Care) => `Leaves out ${[c.areas.length && `exercises that load your ${list(c.areas.map((a) => AREA_CARE[a]))}`, c.noJumps && 'jumps'].filter(Boolean).join(' and ')}. This is a simple rule, not medical advice: skip anything that hurts.`;
+const PREGNANCY_TEXT = 'During pregnancy and in the months after birth, ask your doctor or midwife what suits you first. Then tick it in the safety questions of your coach profile, and the coach keeps sessions easy.';
+
 const list = (words: string[]) => (words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`);
 
 export function buildWorkout(i: BuildInput): Built {
@@ -165,12 +172,15 @@ export function buildWorkout(i: BuildInput): Built {
   const safety = safetyOf(profile);
   const base = { assumptions: assumptions(profile), safety_notes: safetyNotes(profile, safety), questions_for_user: questions(profile) };
   const none = (summary: string): Built => ({ plan: { type: 'message', summary, ...base, sessions: [] }, why: [] });
-  if (safety.redFlag) return none(RED_FLAG_TEXT);
+  if (safety.redFlag || q.warning) return none(RED_FLAG_TEXT);
+  if (q.pregnant && !profile.screen?.flags.includes('pregnancy')) return none(PREGNANCY_TEXT);
 
   const label = i.equipmentLabel ?? ((k: string) => k);
   const why: Why[] = [];
   const careful = safety.flagged || safety.underage;
   const own = coachLevel(profile);
+  const care = addCare(careOf(profile), q.care);
+  if (hasCare(care)) why.push({ caution: true, text: careText(care) });
   let level = q.level ?? own;
   if (careful && LEVEL_RANK[level] > LEVEL_RANK[own]) {
     level = own;
@@ -181,14 +191,14 @@ export function buildWorkout(i: BuildInput): Built {
     theme = 'recovery';
     level = 'beginner';
     why.push({ caution: true, text: 'You mentioned pain or an injury, so this is gentle mobility only. Skip anything that hurts and see a physio if it lasts more than about a week.' });
-  } else if (theme === 'plyometric' && (safety.flagged || (safety.underage && level === 'beginner') || q.noJumps)) {
+  } else if (theme === 'plyometric' && (safety.flagged || (safety.underage && level === 'beginner') || q.noJumps || care.noJumps)) {
     theme = 'strength';
-    why.push({ caution: true, text: q.noJumps ? 'No jumps, as you asked, so this is strength work.' : 'No jumps because of your safety answers: this is controlled strength work instead.' });
+    why.push({ caution: true, text: q.noJumps || care.noJumps ? 'No jumps, as you asked, so this is strength work.' : 'No jumps because of your safety answers: this is controlled strength work instead.' });
   }
 
   const allowed = new Set(q.noGear ? ['bodyweight'] : [...i.available, ...q.gear]);
   for (const k of q.without) allowed.delete(k);
-  const c: Context = { i, theme, level, allowed, rand: rng(i.seed), kit: new Set(), seen: new Map(), muscles: q.muscles };
+  const c: Context = { i, theme, level, allowed, rand: rng(i.seed), kit: new Set(), seen: new Map(), muscles: q.muscles, care };
   const usual = USUAL_MINUTES[theme];
   const minutes = q.minutes ?? Math.min(profile.sessionMinutes, usual ?? Infinity);
   const target = minutes * 60;
@@ -209,7 +219,7 @@ export function buildWorkout(i: BuildInput): Built {
     c.muscles = undefined;
     main = [...main, ...choose(c, IS_THEME[theme], areas, max - main.length, used, true)];
   }
-  if (main.length < 2) return none(`I can't build this from your library: ${main.length ? 'only one exercise fits' : 'no exercise fits'} the equipment, level and words you gave. Try another level, or allow more equipment.`);
+  if (main.length < 2) return none(`I can't build this from your library${hasCare(care) ? ` with what you want to go easy on` : ''}: ${main.length ? 'only one exercise fits' : 'no exercise fits'} the equipment, level and words you gave. Try another level, or allow more equipment.`);
 
   const extras = theme === 'strength' || theme === 'plyometric' || theme === 'agility' || theme === 'conditioning';
   const links = i.links ?? noLinks;

@@ -64,6 +64,8 @@ describe('interrupted workouts', () => {
     const edited = { ...c, updatedAt: c.updatedAt + 1 };
     expect(canResume(saved(c), edited, 20 * 3_600_000)).toBe(true);
     expect(canResume(saved(c), edited, 25 * 3_600_000)).toBe(false);
+    // Finished: kept until it is in History, however long that takes.
+    expect(canResume(saved(c, { state: finish(startPlayer(0), 5000) }), c, 40 * 24 * 3_600_000)).toBe(true);
     expect(canResume(saved(c, { state: finish(startPlayer(0), 5000) }), c, 6000)).toBe(true);
     expect(canResume(saved(c, { circuit: undefined }), edited, 1000)).toBe(false);
     expect(canResume(saved(c), { ...c, deletedAt: 1 }, 1000)).toBe(false);

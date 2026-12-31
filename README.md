@@ -43,6 +43,7 @@ The same workflow publishes https://levelapp.uk on Cloudflare once its two secre
 - Challenges and quests (Progress → Challenges): counting rules, exercise families and the ready-made set in `src/domain/quests`, screens in `src/features/challenges` (D156). Manual test checklist: `docs/TEST-challenges.md`.
 - Walking and running by speed, and Free Run: pace, distance and records in `src/domain/running`, screens in `src/features/running` (D158). Manual test checklist: `docs/TEST-running.md`.
 - PC and TV: the PC condition in `src/app/pc.ts`, PC-only screens in `src/features/pc` and `PcPlayer.tsx`, the TV's remote in `src/tvpage` and `src/tv/link` (D169, D170). After a change to a shared screen compare the iPhone: `node scripts/iphone-shots.mjs URL OUT [REFERENCE]`. Manual test checklist: `docs/TEST-pc-tv.md`.
+- Safety: what somebody goes easy on, and chest pain, dizziness or fainting, in `src/domain/coach/safety.ts` (D171). Every screen that suggests or starts a workout has to ask it. Manual test checklist: `docs/TEST-review-fixes.md`.
 - Manual test checklist: `docs/TEST-navigation-today.md`.
 
 ## Project layout

@@ -6,6 +6,7 @@ import {
 } from '../../data/coachRepo';
 import { parsePlan } from '../../domain/coach/plan';
 import { defaultProfile, type CoachPlan, type CoachProfile } from '../../domain/coach/types';
+import { needsDoctor } from '../../domain/coach/safety';
 import { Chip } from '../../ui/Chip';
 import { AreaView, RecoveryView } from './AreaViews';
 import { CoachHome, CreateView } from './CreateView';
@@ -14,6 +15,7 @@ import { FindView, NextView } from './FindView';
 import { GoalView } from './GoalView';
 import { ChatPlan } from './PlanView';
 import { ProfileForm } from './ProfileForm';
+import { SafetyCard } from './SafetyCard';
 import { PrivateScreen } from '../tv/Mirroring';
 import { WeekView } from './WeekView';
 import { t } from '../../i18n/en';
@@ -31,7 +33,7 @@ export function CoachPage() {
   // Each coach screen has its own address, so Back works and other screens can link to it.
   const [params, setParams] = useSearchParams();
   const view = VIEWS.find((v) => v === params.get('do'));
-  const [tab, setTab] = useState<Tab>(() => (view ? 'plan' : (localStorage.getItem('coach-tab') === 'chat' ? 'chat' : 'plan')));
+  const [tab, setTab] = useState<Tab>(() => (params.get('tab') === 'profile' ? 'profile' : view ? 'plan' : (localStorage.getItem('coach-tab') === 'chat' ? 'chat' : 'plan')));
   const [profile, setProfile] = useState<CoachProfile | null>(null);
   useEffect(() => { if (settings && !profile) setProfile(settings.coach ?? defaultProfile()); }, [settings, profile]);
   // Autosave the profile 400 ms after the last change, or at once when you leave.
@@ -45,9 +47,13 @@ export function CoachPage() {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(flush, 400);
   };
+  // A link to the profile from another screen, also while the coach is open.
+  const wantsProfile = params.get('tab') === 'profile';
+  useEffect(() => { if (wantsProfile) { setTab('profile'); setParams({}, { replace: true }); } }, [wantsProfile, setParams]);
   const go = (x: Tab) => { setTab(x); if (x !== 'profile') localStorage.setItem('coach-tab', x); if (view) setParams({}); };
   if (!profile) return <Loading />;
 
+  const red = needsDoctor(profile);
   const props = { profile, onProfile: change, openProfile: () => go('profile') };
   return (
     <div className="flex h-full flex-col">
@@ -58,14 +64,17 @@ export function CoachPage() {
       </header>
       <div key={`${tab}-${view}`} className="flex-1 overflow-y-auto">
         {tab === 'profile' && <PrivateScreen><ProfileForm profile={profile} onChange={change} /></PrivateScreen>}
+        {red && tab === 'chat' && <SafetyCard onChange={() => go('profile')} className="mx-4 mt-4" />}
         {tab === 'chat' && <ChatTab profile={profile} setProfile={change} />}
-        {tab === 'plan' && !view && <CoachHome {...props} />}
+        {tab === 'plan' && !view && (red ? <SafetyCard onChange={() => go('profile')} className="m-4" /> : <CoachHome {...props} />)}
         {tab === 'plan' && view && (
           <div className="space-y-4 px-4 pt-1 pb-6">
             <div className="flex min-h-12 items-center gap-1">
               <Link to="/coach" className="-ml-2 flex min-h-12 shrink-0 items-center px-2 text-lg text-accent">‹ {tc.back}</Link>
               <h1 className="min-w-0 flex-1 text-right text-lg font-bold leading-tight">{tc.views[view].title}</h1>
             </div>
+            {red && <SafetyCard onChange={() => go('profile')} />}
+            {!red && <>
             {view === 'create' && <CreateView {...props} />}
             {view === 'find' && <FindView {...props} />}
             {view === 'plan' && <WeekView {...props} />}
@@ -73,6 +82,7 @@ export function CoachPage() {
             {view === 'goal' && <GoalView {...props} />}
             {view === 'muscle' && <AreaView {...props} />}
             {view === 'recovery' && <RecoveryView {...props} />}
+            </>}
           </div>
         )}
       </div>

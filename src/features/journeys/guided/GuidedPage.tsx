@@ -1,3 +1,4 @@
+import { EndJourney } from '../EndJourney';
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useCan } from '../../../access/session';
@@ -79,6 +80,7 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
   const eqByKey = useEquipmentMap();
   const state = useMemo(() => evaluate(j, data.sessions), [j, data.sessions]);
   const [sheet, setSheet] = useState<'menu' | 'path' | 'plan' | 'delete' | null>(null);
+  const [archiving, setArchiving] = useState(false);
   const [test, setTest] = useState<{ ids: string[]; why?: EngineWhy[] }>();
   const [busy, setBusy] = useState(false);
   const pathRef = useRef<HTMLDivElement>(null);
@@ -241,10 +243,11 @@ function Page({ j, data, preview }: { j: GuidedJourney; data: CalendarData; prev
           {running && state.challenges.length > 0 && !state.complete && <SheetButton onClick={() => setSheet('plan')}>{j.plan ? g.reschedule : t.calendar.planJourney}</SheetButton>}
           {running && <SheetButton onClick={() => setStatus('paused')}>{t.journeys.pause}</SheetButton>}
           {!running && !state.complete && <SheetButton onClick={() => setStatus('active')}>{j.status === 'archived' ? t.journeys.unarchive : t.journeys.resume}</SheetButton>}
-          {j.status !== 'archived' && <SheetButton onClick={() => setStatus('archived')}>{t.journeys.archive}</SheetButton>}
+          {j.status !== 'archived' && <SheetButton onClick={() => { setSheet(null); setArchiving(true); }}>{t.journeys.archive}</SheetButton>}
           <SheetButton danger onClick={() => setSheet('delete')}>{t.journeys.delete}</SheetButton>
         </Sheet>
       )}
+      {archiving && <EndJourney j={j} status="archived" message={t.ui.done.journeyStatus.archived(j.name)} onDone={() => setArchiving(false)} />}
       {sheet === 'delete' && <ConfirmDialog title={`${t.journeys.delete}?`} body={t.journeys.deleteBody} confirmLabel={t.journeys.delete}
         onCancel={() => setSheet(null)} onConfirm={async () => { await journeysRepo.remove(j.id); toast(t.ui.done.journeyDeleted(j.name), { action: { label: t.ui.undo, run: () => journeysRepo.restore(j.id) } }); navigate('/journeys', { replace: true }); }} />}
     </div>

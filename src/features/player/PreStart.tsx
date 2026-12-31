@@ -7,6 +7,7 @@ import { settingsRepo } from '../../data/repositories';
 import { EquipmentIcon } from '../../ui/EquipmentIcon';
 import { CountsTowards } from '../challenges/CountsTowards';
 import { WorkoutFacts } from '../workouts/WorkoutMeta';
+import { CareNote, SafetyCard } from '../coach/SafetyCard';
 import { CueToggles, TransitionPicker } from './CueToggles';
 import { t } from '../../i18n/en';
 import { formatLength, isRun } from '../../domain/running/pace';
@@ -28,6 +29,10 @@ interface Props {
   journeyName?: string;
   /** Name of the home screen Back returns to. */
   backLabel?: string;
+  /** Chest pain, dizziness or fainting was reported. */
+  doctor?: boolean;
+  /** Exercises that load what the person goes easy on. */
+  clashing?: Exercise[];
 }
 
 /** "10 min (10 km/h · 6:00 min/km · 1.67 km)" */
@@ -61,7 +66,7 @@ function PcOverview({ circuit, exMap }: Pick<Props, 'circuit' | 'exMap'>) {
   );
 }
 
-export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, onBack, journeyName, backLabel }: Props) {
+export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, onBack, journeyName, backLabel, doctor, clashing = [] }: Props) {
   const pc = usePc();
   const [checked, setChecked] = useState<string[]>([]);
   const picture = settings.workoutPicture ?? 'animated';
@@ -106,6 +111,7 @@ export function PreStart({ circuit, summary, exMap, eqByKey, settings, onStart, 
         {journeyName && <div className="mb-1 text-[15px] font-semibold text-accent">{t.journeys.startedFrom(journeyName)}</div>}
         <h1 className="text-3xl font-black leading-tight">{circuit.name}</h1>
         <WorkoutFacts c={circuit} s={summary} exMap={exMap} className="mt-2" />
+        {doctor ? <SafetyCard className="mt-3" /> : <CareNote list={clashing} className="mt-3" />}
         <CountsTowards c={circuit} className="mt-3" />
         {circuit.description && (
           <details className="mt-3 rounded-2xl bg-surface p-3 text-[15px]">

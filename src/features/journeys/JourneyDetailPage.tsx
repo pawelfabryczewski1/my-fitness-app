@@ -29,6 +29,7 @@ import { milestoneName, MilestonesEditor } from './Milestones';
 import { WorkoutPicker } from './parts';
 import { t } from '../../i18n/en';
 import { WorkoutMix } from '../balance/WorkoutMix';
+import { EndJourney } from './EndJourney';
 import { JourneyIcon } from './JourneyIcon';
 import { journeyTint } from './tint';
 import { Loading } from '../../ui/Loading';
@@ -110,6 +111,7 @@ export function JourneyDetailPage() {
   const canTrain = useCan('training.personal');
   const toast = useToast((s) => s.show);
   const [sheet, setSheet] = useState<'menu' | 'picker' | 'milestones' | 'delete' | null>(null);
+  const [ending, setEnding] = useState<{ status: 'completed' | 'archived'; message: string }>();
   const [optionsFor, setOptionsFor] = useState<string | null>(null);
   const [params, setParams] = useSearchParams();
   // Offered right after creating a journey (?plan=1).
@@ -157,6 +159,7 @@ export function JourneyDetailPage() {
     navigate(`/circuits/${c.id}`, { state: { journey: j.id } });
   };
   const act = async (fn: () => Promise<unknown>) => { await fn(); setSheet(null); };
+  const end = (s: 'completed' | 'archived') => { setSheet(null); setEnding({ status: s, message: t.ui.done.journeyStatus[s](j.name) }); };
   const status = (s: Journey['status']) => act(async () => { await journeysRepo.setStatus(j.id, s); toast(t.ui.done.journeyStatus[s](j.name)); });
 
   return (
@@ -189,7 +192,7 @@ export function JourneyDetailPage() {
             {canTrain && state.kind === 'finished' && (
               <div className="mt-4 rounded-2xl bg-surface-2 p-3">
                 <p className="font-bold text-done">{t.journeys.allDone}</p>
-                <button onClick={async () => { await journeysRepo.setStatus(j.id, 'completed'); toast(t.journeys.completedToast(j.name)); }} className="mt-2 min-h-12 w-full rounded-xl bg-done font-bold text-on-done">{t.journeys.complete}</button>
+                <button onClick={() => setEnding({ status: 'completed', message: t.journeys.completedToast(j.name) })} className="mt-2 min-h-12 w-full rounded-xl bg-done font-bold text-on-done">{t.journeys.complete}</button>
               </div>
             )}
             {j.status === 'active' && !next && state.kind !== 'finished' && p.day > 0 && p.weekly > 0 && <p className="mt-4 font-semibold text-done">✓ {t.today.weekDone}</p>}
@@ -303,11 +306,12 @@ export function JourneyDetailPage() {
           <SheetButton onClick={() => act(async () => { const c = await journeysRepo.duplicate(j.id); if (c) { navigate(`/journeys/${c.id}`); toast(t.ui.done.journeyCreated(c.name)); } })}>{t.journeys.duplicate}</SheetButton>
           {j.status === 'active' && <SheetButton onClick={() => status('paused')}>{t.journeys.pause}</SheetButton>}
           {j.status !== 'active' && <SheetButton onClick={() => status('active')}>{j.status === 'archived' ? t.journeys.unarchive : t.journeys.resume}</SheetButton>}
-          {j.status !== 'completed' && <SheetButton onClick={() => status('completed')}>{t.journeys.complete}</SheetButton>}
-          {j.status !== 'archived' && <SheetButton onClick={() => status('archived')}>{t.journeys.archive}</SheetButton>}
+          {j.status !== 'completed' && <SheetButton onClick={() => end('completed')}>{t.journeys.complete}</SheetButton>}
+          {j.status !== 'archived' && <SheetButton onClick={() => end('archived')}>{t.journeys.archive}</SheetButton>}
           <SheetButton danger onClick={() => setSheet('delete')}>{t.journeys.delete}</SheetButton>
         </Sheet>
       )}
+      {ending && <EndJourney j={j} {...ending} onDone={() => setEnding(undefined)} />}
       {sheet === 'delete' && <ConfirmDialog title={`${t.journeys.delete}?`} body={t.journeys.deleteBody} confirmLabel={t.journeys.delete}
         onCancel={() => setSheet(null)} onConfirm={async () => { await journeysRepo.remove(j.id); toast(t.ui.done.journeyDeleted(j.name), { action: { label: t.ui.undo, run: () => journeysRepo.restore(j.id) } }); navigate('/journeys', { replace: true }); }} />}
     </div>

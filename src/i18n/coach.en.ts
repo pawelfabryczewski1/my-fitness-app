@@ -1,5 +1,6 @@
 // AI coach strings (merged into en.ts as t.coach).
 import type { CoachGoal, CommitmentKind, Readiness, ScreenFlag } from '../domain/coach/types';
+import type { BodyArea } from '../domain/coach/safety';
 import type { SessionKind } from '../domain/coach/rules';
 import type { CoachView } from '../features/coach/coachStore';
 
@@ -45,6 +46,22 @@ export const coachEn = {
   usualTime: 'Usual',
   without: (x: string) => `Without ${x.toLowerCase()}`,
   noJumps: 'No jumps',
+  easyOn: (x: string) => `Easy on ${x.toLowerCase()}`,
+  doctor: {
+    title: 'Check with a doctor before you train',
+    short: 'See a doctor first',
+    body: 'You told us you get chest pain, dizziness or fainting during exercise. Stop exercising and get checked first.',
+    typed: 'You wrote about chest pain, dizziness or fainting. Stop exercising and get checked first. The coach does not plan a workout around it.',
+    now: 'If you have chest pain now, call your local emergency number.',
+    change: 'My answers have changed',
+    changeShort: 'My answers',
+    askTitle: 'Start without a check-up?',
+    askBody: 'You told us you get chest pain, dizziness or fainting during exercise. Only start if a doctor has said that you can train.',
+    cleared: 'A doctor said yes',
+  },
+  careTitle: 'Go easy on these',
+  careBody: (names: string) => `Your coach profile says what to go easy on. This workout has ${names}. Skip them or pick an easier version if they hurt.`,
+  careMore: (n: number) => `${n} more`,
   other: 'Other exercises',
   // recommendations
   reasons: {
@@ -255,6 +272,12 @@ export const coachEn = {
     locationPlaceholder: 'e.g. home, dumbbells 5–25 kg',
     equipmentNote: 'Your ticked equipment (Settings) is added automatically.',
     injuries: 'Injuries, pain or limitations',
+    injuriesHelp: 'The buttons below decide which exercises are left out. Your words go with them to Ask AI.',
+    warningRead: 'You wrote about chest pain, dizziness or fainting. Until you take that out, the app suggests no workouts.',
+    care: 'Go easy on',
+    careHelp: 'The coach and Quick workout leave out exercises that load these areas, and the start screen of a workout names the ones it has. This is a simple rule, not medical advice. Skip anything that hurts.',
+    areas: { knee: 'Knees', ankle: 'Ankles', hip: 'Hips', lowerBack: 'Lower back', neck: 'Neck', shoulder: 'Shoulders', elbow: 'Elbows', wrist: 'Wrists' } satisfies Record<BodyArea, string>,
+    noJumps: 'No jumps',
     likes: 'Exercises you like',
     dislikes: 'Exercises to avoid (comma separated)',
     screen: 'Safety screen',

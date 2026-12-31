@@ -9,7 +9,7 @@ import { slugify } from './seed/exercises/build';
 import type { Journey, JourneyMilestone, JourneyStatus } from '../domain/types';
 import { createJourney, duplicateJourney, addDays, daysBetween, type JourneyTemplate } from '../domain/journey/journey';
 import { TEMPLATES, circuitFromTemplate } from '../domain/templates/templates';
-import { dayKey } from '../domain/history/stats';
+import { dayKey, isCompleted } from '../domain/history/stats';
 import { scheduleRepo } from './scheduleRepo';
 import { guidedRepo } from './guidedRepo';
 
@@ -75,6 +75,7 @@ export const exercisesRepo = {
 export const equipmentRepo = {
   async setAvailable(id: string, available: boolean) {
     await db.equipment.update(id, { available, updatedAt: Date.now() });
+    await settingsRepo.update({ equipmentAsked: true });
   },
   async rename(id: string, label: string) {
     const clean = label.trim();
@@ -239,6 +240,30 @@ export const sessionsRepo = {
     // A calendar entry can have given it a journey just now.
     const journeyId = (await db.sessions.get(s.id))?.journeyId;
     if (journeyId) await guidedRepo.advance(journeyId);
+  },
+  /**
+   * Saves a workout the moment it is finished, and starts a journey that was waiting for its first one.
+   * `takeBack` deletes it again and puts the journey back as it was, for a workout finished by accident.
+   */
+  async finish(s: WorkoutSession, scheduleId?: string): Promise<{ takeBack: () => Promise<void> }> {
+    const before = s.journeyId ? await db.journeys.get(s.journeyId) : undefined;
+    if (before && isCompleted(s) && before.status === 'paused') await journeysRepo.setStatus(before.id, 'active');
+    await sessionsRepo.save(s, scheduleId);
+    return {
+      takeBack: async () => {
+        await sessionsRepo.remove(s.id);
+        if (before) await touch(before.id, { status: before.status, startDate: before.startDate, endDate: before.endDate, opened: before.opened, completedAt: before.completedAt });
+      },
+    };
+  },
+  /** Undo of a delete, with everything saving does. */
+  async restore(id: string, scheduleId?: string) {
+    await db.sessions.update(id, { deletedAt: undefined, updatedAt: Date.now() });
+    const s = await db.sessions.get(id);
+    if (!s) return;
+    if (s.journeyId && isCompleted(s) && (await db.journeys.get(s.journeyId))?.status === 'paused') await journeysRepo.setStatus(s.journeyId, 'active');
+    await scheduleRepo.linkSession(s, scheduleId);
+    if (s.journeyId) await guidedRepo.advance(s.journeyId);
   },
   /** Your own words about a workout, or a correction of what was done. */
   async update(id: string, patch: Partial<Pick<WorkoutSession, 'rpe' | 'notes' | 'sets' | 'counts' | 'activeDurationMs'>>) {

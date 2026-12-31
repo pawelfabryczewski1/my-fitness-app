@@ -64,8 +64,8 @@ function Reached({ g }: { g: QuestGain }) {
   );
 }
 
-/** On the summary of a workout: what it adds to each challenge and quest, asked for and corrected before saving. */
-export function SessionQuests({ s, saved, onCorrect }: { s: WorkoutSession; saved: boolean; onCorrect: (c: Correction) => void }) {
+/** On the summary of a workout: what it adds to each challenge and quest, asked for and corrected with `onCorrect`. */
+export function SessionQuests({ s, saved, onCorrect }: { s: WorkoutSession; saved: boolean; onCorrect?: (c: Correction) => void }) {
   const data = useCalendarData();
   const all = useQuests(data);
   const [skipped, setSkipped] = useState<ID[]>([]);
@@ -81,16 +81,16 @@ export function SessionQuests({ s, saved, onCorrect }: { s: WorkoutSession; save
   return (
     <div className="mt-4 space-y-3">
       {saved && reached.length > 0 && <div role="status" className="space-y-3"><Confetti />{reached.map((g) => <Reached key={g.q.id} g={g} />)}</div>}
-      {!saved && ask && <Ask key={ask} name={exMap.get(ask)?.name ?? ''} sets={workOf(s).get(ask)?.unknown ?? 1} onSkip={() => setSkipped([...skipped, ask])} onAdd={(n) => onCorrect({ sets: s.sets, counts: { ...s.counts, [ask]: n } })} />}
-      {(rows.length > 0 || !saved) && (
+      {onCorrect && ask && <Ask key={ask} name={exMap.get(ask)?.name ?? ''} sets={workOf(s).get(ask)?.unknown ?? 1} onSkip={() => setSkipped([...skipped, ask])} onAdd={(n) => onCorrect({ sets: s.sets, counts: { ...s.counts, [ask]: n } })} />}
+      {(rows.length > 0 || onCorrect) && (
         <section className="rounded-2xl bg-surface px-4 pt-4 pb-2">
           <h2 className="text-sm font-semibold text-muted">{tq.finishTitle}</h2>
           <ul className="divide-y divide-line">{rows.map((g) => <Row key={g.q.id} g={g} />)}</ul>
           {!saved && reached.length > 0 && <p className="font-semibold text-done">{tq.saveFirst}</p>}
-          {!saved && <button onClick={() => setOpen(true)} className="min-h-11 font-semibold text-accent">{tq.correct}</button>}
+          {onCorrect && <button onClick={() => setOpen(true)} className="min-h-11 font-semibold text-accent">{tq.correct}</button>}
         </section>
       )}
-      {open && <CorrectSheet s={s} exMap={exMap} onSave={onCorrect} onClose={() => setOpen(false)} />}
+      {open && onCorrect && <CorrectSheet s={s} exMap={exMap} onSave={onCorrect} onClose={() => setOpen(false)} />}
     </div>
   );
 }

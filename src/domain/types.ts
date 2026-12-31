@@ -356,6 +356,8 @@ export interface Settings {
   animationSpeed: number;
   syncAnimationToTempo: boolean;
   onlyAvailableEquipment: boolean;
+  /** Said which equipment there is. Missing = not yet: every item is still ticked, as in a new app. */
+  equipmentAsked?: boolean;
   seedVersion: number;
   /** Ready-made circuits already added once (never re-added after you delete one). */
   presetsAdded?: string[];

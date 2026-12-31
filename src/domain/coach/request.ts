@@ -1,5 +1,6 @@
 // Reads a workout described in plain words ("20-minute hip mobility session"). Keyword rules, no AI:
 // what was understood is shown next to the workout, so a wrong reading is easy to see and change.
+import { NO_CARE, readAreas, readsPregnancy, readsWarning, type Care } from './safety';
 import type { CoachGoal, CoachLevel } from './types';
 
 export type Theme = 'strength' | 'mobility' | 'plyometric' | 'agility' | 'conditioning' | 'warmup' | 'recovery';
@@ -29,10 +30,17 @@ export interface WorkoutRequest {
   sport?: string;
   /** Pain or an injury was mentioned. */
   pain: boolean;
+  /** Areas to leave out, e.g. "not legs". */
+  avoidAreas: Area[];
+  /** Body areas described as hurt, e.g. "bad knee". */
+  care: Care;
+  /** Chest pain, dizziness or fainting was mentioned. */
+  warning: boolean;
+  pregnant: boolean;
 }
 
 export const emptyRequest = (o: Partial<WorkoutRequest> = {}): WorkoutRequest =>
-  ({ areas: [], gear: [], noGear: false, without: [], words: [], avoid: [], noJumps: false, pain: false, ...o });
+  ({ areas: [], gear: [], noGear: false, without: [], words: [], avoid: [], noJumps: false, pain: false, avoidAreas: [], care: NO_CARE, warning: false, pregnant: false, ...o });
 
 export const MIN_MINUTES = 5;
 export const MAX_MINUTES = 120;
@@ -113,6 +121,9 @@ export function parseRequest(text: string): WorkoutRequest {
   /** Finds and cuts out a phrase, so one word is never read twice. */
   const take = (re: RegExp) => { const m = re.exec(s); if (m) s = s.replace(m[0], ' '); return m; };
 
+  r.warning = readsWarning(text);
+  r.pregnant = readsPregnancy(text);
+  r.care = { areas: readAreas(text), noJumps: false };
   while (take(/\bpain[- ]?free\b|\b(?:no|without)(?: any)? pain\b|\b(?:injury prevention|prevent(?:ing)? injur\w*|avoid(?:ing)? injur\w*)\b/));
   while (take(/\b(?:pain\w*|hurts?|hurting|injur\w*|sprain\w*|aching)\b/)) r.pain = true;
 
@@ -125,6 +136,10 @@ export function parseRequest(text: string): WorkoutRequest {
 
   if (take(/\b(?:without|with no|no|zero)\s+(?:any\s+)?(?:equipment|gear|kit|weights)\b/) || take(/\bbody[- ]?weight(?: only)?\b/) || take(/\bequipment[- ]free\b/)) r.noGear = true;
   if (take(/\blow[- ]?impact\b/)) r.noJumps = true;
+  // "Not legs", "everything except abs": an area to leave out, before single words are read.
+  for (const [area, re] of AREA_WORDS) {
+    if (area !== 'fullBody' && take(new RegExp(`\\b(?:not|no|without|avoid(?:ing)?|except(?: for)?|skip(?:ping)?|but)\\s+(?:(?:the|my|any|for)\\s+)?(?:${re.source})(?!\\s+(?:pain|raise|press|curl|day))`))) r.avoidAreas.push(area);
+  }
   for (let n; (n = take(/\b(?:without|avoid(?:ing)?|no|except|skip(?:ping)?(?!\s?rope))\s+(?:any\s+|the\s+|an?\s+|my\s+)?([a-z]+(?:[- ][a-z]+)?)/));) {
     const gear = GEAR.find(([, re]) => re.test(n[1]));
     if (gear) r.without.push(gear[0]);
@@ -147,6 +162,6 @@ export function parseRequest(text: string): WorkoutRequest {
 }
 
 /** Whether anything in the text told what kind of workout it should be. */
-export const isUnderstood = (r: WorkoutRequest) => !!(r.theme || r.areas.length || r.gear.length || r.sport || r.pain);
+export const isUnderstood = (r: WorkoutRequest) => !!(r.theme || r.areas.length || r.avoidAreas.length || r.gear.length || r.sport || r.pain || r.warning || r.pregnant || r.care.areas.length);
 
 export const themeForGoal = (g: CoachGoal): Theme => (g === 'mobility' ? 'mobility' : g === 'fatLoss' || g === 'endurance' ? 'conditioning' : 'strength');

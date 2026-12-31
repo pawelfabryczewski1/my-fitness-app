@@ -6,9 +6,10 @@ import { dateIn, diffDays, plusDays, weekdayOf } from '../calendar/time';
 import { completed, isCompleted, liveSessions, quickStart, weekStart } from '../history/stats';
 import { journeyProgress, journeySessions, journeyState, nextInJourney } from '../journey/journey';
 import { fitsMinutes, summarizeCircuit } from '../summary/summary';
-import { isMobilityWorkout } from '../circuit/profile';
-import { safetyOf } from './rules';
-import type { CoachGoal, CoachLevel, CoachProfile } from './types';
+import { isMobilityWorkout, workoutLevel } from '../circuit/profile';
+import { LEVEL_RANK, safetyOf } from './rules';
+import { careOf, clashesIn, needsDoctor } from './safety';
+import { coachLevel, defaultProfile, type CoachGoal, type CoachLevel, type CoachProfile } from './types';
 
 export type Reason =
   | { kind: 'planned' }
@@ -146,17 +147,36 @@ export function suggestToday(i: SuggestInput): Suggestion[] {
   return holding.length ? [{ kind: 'rest', reasons: holding }, ...out] : out;
 }
 
+/** Whether a workout may be offered to somebody: not above their level (unless they know it) and nothing they go easy on. */
+export function suits(i: SuggestInput): (c: Circuit) => boolean {
+  const profile = i.profile ?? defaultProfile();
+  const done = trained(i);
+  // Nothing told about experience: three finished workouts of a level show it as well.
+  const told = profile.monthsTraining !== undefined || !!profile.levelOverride;
+  const shown = told ? [] : done.filter(isCompleted).map((s) => LEVEL_RANK[workoutLevel(s.circuitSnapshot, i.exMap) ?? 'beginner']);
+  const rank = Math.max(LEVEL_RANK[coachLevel(profile)], ...[1, 2].filter((r) => shown.filter((x) => x >= r).length >= 3));
+  const care = careOf(i.profile);
+  const known = new Set(done.map((s) => s.circuitId));
+  return (c) => {
+    const level = workoutLevel(c, i.exMap);
+    return (known.has(c.id) || c.isFavorite || !level || LEVEL_RANK[level] <= rank) && !clashesIn(c, i.exMap, care).length;
+  };
+}
+
 /**
- * One workout for the time you have: it fits the minutes and the equipment you ticked, and uses most of that time.
+ * One workout for the time you have: it fits the minutes, the equipment you ticked, your level and what you go
+ * easy on, and uses most of that time. A workout you have done or marked ★ may be above your level.
  * Today's suggestions come first; workouts that clash with yesterday or a match, or that you just did, come last.
  */
 export function quickWorkout(i: SuggestInput, minutes: number, available: Set<string>): Circuit | undefined {
+  if (needsDoctor(i.profile)) return undefined;
+  const allowed = suits(i);
   const suggested = suggestToday(i).map((s) => s.workoutId);
   const fit = dayFit(i);
   const recent = new Set(trained(i).filter((s) => diffDays(dateIn(s.startedAt, i.timeZone), i.today) <= 1).map((s) => s.circuitId));
   let best: { c: Circuit; score: number } | undefined;
   for (const c of i.circuits.values()) {
-    if (!isUsable(c)) continue;
+    if (!isUsable(c) || !allowed(c)) continue;
     const { totalSec, equipmentKeys } = summarizeCircuit(c, (id) => i.exMap.get(id));
     if (!fitsMinutes(totalSec, minutes) || !equipmentKeys.every((k) => available.has(k))) continue;
     const score = (totalSec / (minutes * 60)) * 20 + (suggested.includes(c.id) ? 10 : 0) + (c.isFavorite ? 4 : 0)

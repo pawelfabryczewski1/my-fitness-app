@@ -4,7 +4,8 @@ import { mainItems } from '../circuit/profile';
 import { workoutMix } from '../balance/analysis';
 import type { TrainingArea } from '../balance/taxonomy';
 import { sortEntries } from '../calendar/schedule';
-import { dayFit, isCaution, isUsable, suggestToday, trained, type Reason, type SuggestInput } from '../coach/suggest';
+import { dayFit, isCaution, isUsable, suggestToday, suits, trained, type Reason, type SuggestInput } from '../coach/suggest';
+import { needsDoctor } from '../coach/safety';
 import { dateIn, diffDays } from '../calendar/time';
 import { summarizeCircuit } from '../summary/summary';
 import type { Circuit, Exercise, ScheduledWorkout } from '../types';
@@ -39,13 +40,15 @@ const OCCASION = ['football', 'before training', 'day after a game'];
 
 /** Up to three short workouts of different lengths that you have the equipment for and that suit the hour. */
 export function shortWorkouts(i: SuggestInput, available: Set<string>, hour: number, skip?: string): { c: Circuit; sec: number }[] {
+  if (needsDoctor(i.profile)) return [];
   const fit = dayFit(i);
+  const allowed = suits(i);
   const last = new Map<string, number>();
   for (const s of trained(i)) if (!last.has(s.circuitId)) last.set(s.circuitId, diffDays(dateIn(s.startedAt, i.timeZone), i.today));
   const out: { c: Circuit; sec: number }[] = [];
   const best = SHORT.map(() => -Infinity);
   for (const c of i.circuits.values()) {
-    if (c.id === skip || !isUsable(c)) continue;
+    if (c.id === skip || !isUsable(c) || !allowed(c)) continue;
     const has = (list: string[]) => c.tags.some((tag) => list.includes(tag.toLowerCase()));
     if (has(OCCASION) || (has(MORNING) && hour >= 12) || (has(EVENING) && hour < 18)) continue;
     const { totalSec, equipmentKeys } = summarizeCircuit(c, (id) => i.exMap.get(id));

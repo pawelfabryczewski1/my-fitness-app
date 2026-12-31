@@ -5,6 +5,7 @@ import { isRun } from '../running/pace';
 import type { Exercise } from '../types';
 import { plusDays, weekdayOf } from '../calendar/time';
 import { WEEKDAYS } from './context';
+import { careOf, clashes, needsDoctor } from './safety';
 import { coachLevel, type CoachGoal, type CoachLevel, type CoachPlan, type CoachProfile, type Commitment, type PlanBlock, type PlanBlockName, type PlanExercise, type PlanSession, type Readiness } from './types';
 
 // ---------- movement patterns ----------
@@ -68,13 +69,14 @@ export interface Pool {
 export function makePool(library: Exercise[], available: Set<string>, profile: CoachProfile, seed: string): Pool {
   const level = coachLevel(profile);
   const dislikes = (profile.dislikes ?? '').toLowerCase().split(/[,;\n]/).map((s) => s.trim()).filter((s) => s.length > 2);
+  const care = careOf(profile);
   const byPattern = new Map<Pattern, Exercise[]>();
   for (const e of library) {
     if (e.deletedAt || !e.equipmentKeys.every((k) => available.has(k))) continue;
     if (LEVEL_RANK[e.difficulty] > LEVEL_RANK[level]) continue;
     if (isRun(e)) continue; // needs a road or a treadmill, and more than the half minute a circuit gives
     const name = e.name.toLowerCase();
-    if (dislikes.some((d) => name.includes(d))) continue;
+    if (dislikes.some((d) => name.includes(d)) || clashes(e, care)) continue;
     for (const p of patternsOf(e)) byPattern.set(p, [...(byPattern.get(p) ?? []), e]);
   }
   for (const list of byPattern.values()) list.sort((a, b) => a.id.localeCompare(b.id));
@@ -193,7 +195,7 @@ export interface SessionOptions {
 export interface Safety { underage: boolean; flagged: boolean; redFlag: boolean }
 export function safetyOf(p: CoachProfile): Safety {
   const flags = p.screen?.flags ?? [];
-  return { underage: /under\s*18|<\s*18/i.test(p.ageRange ?? ''), flagged: flags.length > 0, redFlag: flags.includes('chestPain') };
+  return { underage: /under\s*18|<\s*18/i.test(p.ageRange ?? ''), flagged: flags.length > 0, redFlag: needsDoctor(p) };
 }
 
 /** Builds one session from the person's library, fitted to the minutes (accessories go first). */
@@ -289,7 +291,7 @@ export function safetyNotes(p: CoachProfile, s: Safety): string[] {
   if (!p.screen) notes.push('Answer the short safety screen in your coach profile before your first plan.');
   if (s.flagged) notes.push('You answered yes on the safety screen: get medical clearance before raising the intensity, and keep sessions conservative (RPE 6–7).');
   if (s.underage) notes.push('Under 18: technique first, no maximal lifts, and train with a parent or coach involved.');
-  if (p.injuries?.trim()) notes.push('Pick pain-free options for your injury. Never push through sharp, joint or worsening pain; see a physio if pain lasts more than about a week.');
+  if (p.injuries?.trim() || p.careAreas?.length) notes.push('Pick pain-free options for your injury. Never push through sharp, joint or worsening pain; see a physio if pain lasts more than about a week.');
   return notes;
 }
 
@@ -304,6 +306,7 @@ export function progressionLine(level: CoachLevel): string {
 // ---------- today's session ----------
 
 export const RED_FLAG_TEXT = 'You reported chest pain, dizziness or fainting during exercise. Stop and get checked by a doctor before training. The coach will not plan around it.';
+const TOO_FEW_TEXT = 'Too few exercises are left with what you want to go easy on. Try another focus, or change it in your coach profile.';
 const ILL_TEXT = 'Feeling ill: with symptoms below the neck (fever, chest symptoms) rest today. With a mild head cold only, an easy walk is fine.';
 
 export function todayPlan(library: Exercise[], available: Set<string>, profile: CoachProfile, o: SessionOptions & { seed: string }, links: Links = noLinks): CoachPlan {
@@ -314,6 +317,7 @@ export function todayPlan(library: Exercise[], available: Set<string>, profile: 
   if (o.readiness === 'ill') return { type: 'message', summary: ILL_TEXT, ...base, sessions: [] };
   const pool = makePool(library, available, profile, o.seed);
   const session = buildSession(pool, o, s, links);
+  if (!session.blocks.some((b) => b.name !== 'warm-up' && b.name !== 'cool-down')) return { type: 'message', summary: TOO_FEW_TEXT, ...base, sessions: [] };
   return { type: 'workout', summary: progressionLine(level), ...base, sessions: [session] };
 }
 

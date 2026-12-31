@@ -1,6 +1,7 @@
 // Writes the coach prompt's context blocks from app data. Pure: the caller passes the records.
 import type { CoachContext } from '../../../supabase/functions/_shared/coachPrompt.ts';
 import type { Circuit, Equipment, Exercise, ScheduledWorkout, WorkoutSession } from '../types';
+import { careOf } from './safety';
 import { coachLevel, type CoachProfile, type ScreenFlag } from './types';
 import { plusDays, weekdayOf } from '../calendar/time';
 
@@ -29,6 +30,9 @@ export function profileBlock(p: CoachProfile): string {
   const body = [p.ageRange && `age ${p.ageRange}`, p.sex, p.heightCm && `${p.heightCm} cm`, p.weightKg && `${p.weightKg} kg`].filter(Boolean);
   if (body.length) lines.push(`About me: ${body.join(', ')}`);
   lines.push(`Injuries / limitations: ${p.injuries?.trim() || 'none mentioned'}`);
+  const care = careOf(p);
+  if (care.areas.length) lines.push(`Go easy on: ${care.areas.map((a) => (a === 'lowerBack' ? 'lower back' : a)).join(', ')}`);
+  if (care.noJumps) lines.push('No jumps or other impact');
   if (!p.screen) lines.push('Safety screen: not answered yet');
   else lines.push(`Safety screen (answered ${new Date(p.screen.answeredAt).toISOString().slice(0, 10)}): ${p.screen.flags.length ? `YES to ${p.screen.flags.map((f) => SCREEN_TEXT[f]).join('; ')}` : 'no to all six questions'}${p.screen.notes ? ` (${p.screen.notes})` : ''}`);
   if (p.likes?.trim()) lines.push(`Likes: ${p.likes.trim()}`);

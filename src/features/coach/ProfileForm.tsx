@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ulid } from 'ulid';
 import { WEEKDAYS } from '../../domain/coach/context';
 import { coachLevel, type CoachGoal, type CoachLevel, type CoachProfile, type CommitmentKind, type ScreenFlag } from '../../domain/coach/types';
+import { BODY_AREAS, careOf, readsWarning } from '../../domain/coach/safety';
 import { Chip } from '../../ui/Chip';
 import { t } from '../../i18n/en';
 
@@ -20,6 +21,7 @@ export function ProfileForm({ profile, onChange }: { profile: CoachProfile; onCh
   const set = (patch: Partial<CoachProfile>) => onChange({ ...p, ...patch });
   const [flags, setFlags] = useState<ScreenFlag[]>(p.screen?.flags ?? []);
   const [redo, setRedo] = useState(!p.screen);
+  const care = careOf(p);
   const auto = coachLevel({ monthsTraining: p.monthsTraining });
 
   return (
@@ -89,7 +91,17 @@ export function ProfileForm({ profile, onChange }: { profile: CoachProfile; onCh
 
       <div>
         <label className={label} htmlFor="ci">{tp.injuries}</label>
-        <textarea id="ci" rows={2} className={area} value={p.injuries ?? ''} onChange={(e) => set({ injuries: e.target.value })} />
+        <textarea id="ci" rows={2} className={area} value={p.injuries ?? ''} onChange={(e) => set({ injuries: e.target.value })} aria-describedby="ci-help" />
+        <p id="ci-help" className="mt-1 text-sm text-muted">{tp.injuriesHelp}</p>
+        {readsWarning(p.injuries) && <p role="alert" className="mt-1 font-semibold text-danger">{tp.warningRead}</p>}
+        <span className={`${label} mt-3`}>{tp.care}</span>
+        <div role="group" aria-label={tp.care} className="flex flex-wrap gap-2">
+          {BODY_AREAS.map((a) => (
+            <Chip key={a} active={care.areas.includes(a)} onClick={() => set({ careAreas: care.areas.includes(a) ? care.areas.filter((x) => x !== a) : [...care.areas, a] })}>{tp.areas[a]}</Chip>
+          ))}
+          <Chip active={care.noJumps} onClick={() => set({ noJumps: !care.noJumps })}>{tp.noJumps}</Chip>
+        </div>
+        <p className="mt-1 text-sm text-muted">{tp.careHelp}</p>
         <label className={`${label} mt-3`} htmlFor="clk">{tp.likes}</label>
         <input id="clk" className={field} value={p.likes ?? ''} onChange={(e) => set({ likes: e.target.value })} />
         <label className={`${label} mt-3`} htmlFor="cdl">{tp.dislikes}</label>

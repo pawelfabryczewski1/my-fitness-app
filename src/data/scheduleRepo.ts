@@ -146,6 +146,10 @@ export const scheduleRepo = {
     await db.schedule.bulkPut(rows.map((e) => ({ ...e, deletedAt: now, updatedAt: now })));
     return rows;
   },
+  /** How many entries of a journey are still planned. */
+  async countOpen(journeyId: string) {
+    return db.schedule.filter((e) => !e.deletedAt && e.status === 'planned' && e.journeyId === journeyId).count();
+  },
   /** Undo of removeOpen: puts back exactly what went at that moment. */
   async restoreOpen(match: (e: ScheduledWorkout) => boolean, deletedAt: number) {
     await db.schedule.filter((e) => e.deletedAt === deletedAt && match(e)).modify((e) => { delete e.deletedAt; e.updatedAt = Date.now(); });
