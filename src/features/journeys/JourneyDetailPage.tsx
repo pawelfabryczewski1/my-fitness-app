@@ -1,3 +1,4 @@
+import { plannerOn } from '../planner/flag';
 import { EmptyState } from '../../ui/EmptyState';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -17,7 +18,7 @@ import type { Circuit, Equipment, Exercise, Journey } from '../../domain/types';
 import { useToast } from '../../state/toastStore';
 import { ConfirmDialog, Sheet, SheetButton } from '../../ui/Sheet';
 import { Stepper } from '../../ui/Stepper';
-import { fmtDay, useCalendarData } from '../calendar/calendarUI';
+import { useScheduleUI, fmtDay, useCalendarData } from '../calendar/calendarUI';
 import { exportIcs } from '../calendar/icsExport';
 import { PlanJourneySheet } from '../calendar/PlanJourneySheet';
 import { WorkoutCard } from '../workouts/WorkoutCard';
@@ -189,6 +190,7 @@ export function JourneyDetailPage() {
                 <span className="text-lg font-bold leading-tight">▶ {t.journeys.startNext}</span><span className="line-clamp-1 text-sm font-semibold">{next.name}</span>
               </Link>
             )}
+            {canTrain && next && plannerOn() && !next.isDraft && <button type="button" onClick={() => useScheduleUI.getState().open({ workoutId: next.id, journeyId: j.id })} className="mt-2 min-h-12 w-full rounded-2xl bg-surface-2 font-semibold">{t.planner.schedule}</button>}
             {canTrain && state.kind === 'finished' && (
               <div className="mt-4 rounded-2xl bg-surface-2 p-3">
                 <p className="font-bold text-done">{t.journeys.allDone}</p>

@@ -24,6 +24,22 @@ const PATHS = {
   repeat: <path d="M4.6 12a7.4 7.4 0 1 1 2.3 5.4M4.5 19.5v-4.6h4.6" />,
   rotate: <><path d="M4.5 9.5h15v8h-15zM16.5 12.5v2" /><path d="M8 6a6 6 0 0 1 8-1.5M16.5 2v3h-3" /></>,
   airplay: <><path d="M6.5 17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-1.5" /><path d="m12 14.5 4.5 5.5h-9z" fill="currentColor" /></>,
+  // kinds of training, for the planner
+  mobility: <><circle cx="12" cy="4.8" r="1.8" /><path d="M12 8.5v5M4.5 10.5 12 9l7.5 1.5M4 19c3 .5 5.5-1.5 8-5.5 2.5 4 5 6 8 5.5" /></>,
+  cardio: <path d="M3 12.5h4l2.5-6 4.5 11 2.5-5H21" />,
+  fullBody: <><circle cx="12" cy="4.5" r="1.8" /><path d="M5 9h14M12 9v5M12 14l-3.5 6M12 14l3.5 6" /></>,
+  leaf: <><path d="M5 19c0-9 5-14 14.5-14C20 14 15 19 8 18.5" /><path d="M5 20c1.5-4.5 4.5-7.5 8.5-9.5" /></>,
+  power: <path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12z" />,
+  agility: <path d="M4 8h12M12.5 4.5 16 8l-3.5 3.5M20 16H8M11.5 12.5 8 16l3.5 3.5" />,
+  balance: <><circle cx="12" cy="4.5" r="1.8" /><path d="M12 8v6M5.5 9.5 12 9l6.5.5M12 14v6.5M12 14l5 2.5" /></>,
+  sun: <><circle cx="12" cy="12" r="3.8" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" /></>,
+  ball: <><circle cx="12" cy="12" r="8.5" /><path d="m12 8.3 3.6 2.6-1.4 4.2H9.8l-1.4-4.2zM12 3.5v4.8M20 9.7l-4.4 1.2M17 18.9l-2.8-3.8M7 18.9l2.8-3.8M4 9.7l4.4 1.2" /></>,
+  trophy: <><path d="M8 4.5h8v5.5a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.2 4.5 3.7 4.8M16 6h3.5c0 3-1.2 4.5-3.7 4.8M12 14v3.5M8.5 19.5h7" /></>,
+  other: <><circle cx="12" cy="12" r="8.5" /><path d="M8.5 12h7" /></>,
+  copy: <path d="M9 9h10.5v10.5H9zM15 9V4.5H4.5V15H9" />,
+  bars: <path d="M6 19.5V12M12 19.5v-15M18 19.5V8.5" />,
+  more: <path d="M5.5 12h.01M12 12h.01M18.5 12h.01" strokeWidth="3.5" />,
+  star: <path d="m12 4 2.5 5.2 5.7.7-4.2 3.9 1.1 5.7L12 16.7l-5.1 2.8L8 13.8 3.8 9.9l5.7-.7z" />,
   skip: <path d="M4.5 17a7.2 7.2 0 0 1 14-2.6M19.5 9.5v5.2h-5.2" />,
 };
 export type IconName = keyof typeof PATHS;

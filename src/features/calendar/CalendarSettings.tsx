@@ -12,6 +12,8 @@ import { ConfirmDialog } from '../../ui/Sheet';
 import { useOnline } from '../../ui/useOnline';
 import { t } from '../../i18n/en';
 import { exportIcs } from './icsExport';
+import { plannerOn } from '../planner/flag';
+import { PlannerPrefs } from '../planner/PlannerPrefs';
 
 const row = 'border-b border-line py-3';
 const field = 'h-12 rounded-xl border border-line bg-bg px-3 text-[17px]';
@@ -25,6 +27,7 @@ export function CalendarPrefs({ settings }: { settings: Settings }) {
   const toggle = (o: number) => set({ defaultReminders: cal.defaultReminders.includes(o) ? cal.defaultReminders.filter((x) => x !== o) : [...cal.defaultReminders, o] });
   return (
     <div className="px-4">
+      {plannerOn() && <div className={row}><PlannerPrefs cal={cal} /></div>}
       <label className={`${row} block`}>
         <span className="block text-[17px]">{t.calendar.timeZone}</span>
         <select value={cal.timeZone} onChange={(e) => set({ timeZone: e.target.value })} className={`${field} mt-2 w-full`}>

@@ -1,4 +1,5 @@
 // Training balance strings (merged into en.ts as t.balance).
+import { plannerOn } from '../features/planner/flag';
 import type { BalanceGoal } from '../domain/balance/goals';
 import type { Dimension, TrainingArea } from '../domain/balance/taxonomy';
 
@@ -197,7 +198,7 @@ export const balanceEn = {
   toCalendar: (x: number) => `Add ${n(x, 'workout')} to the calendar`,
   added: (x: number) => `${n(x, 'workout')} added to the calendar`,
   addedText: 'Move, change or remove them there at any time.',
-  openCalendar: 'Open the calendar',
+  openCalendar: plannerOn() ? 'Open planner' : 'Open the calendar',
   newWeek: 'Plan another week',
   undone: 'Taken off the calendar again',
   // elsewhere

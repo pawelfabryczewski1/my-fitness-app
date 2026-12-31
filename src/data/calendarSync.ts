@@ -8,6 +8,7 @@ import { buildIcs } from '../domain/calendar/ics';
 import { calendarDefaults, reminderTimes } from '../domain/calendar/schedule';
 import { dateIn, plusDays } from '../domain/calendar/time';
 import type { CalendarSync, ScheduledWorkout } from '../domain/types';
+import { allOccurrences } from '../domain/planner/commitments';
 import { appBase, entryUrl, icsEvents, type Lookups } from '../features/calendar/icsExport';
 import { t } from '../i18n/en';
 
@@ -18,6 +19,8 @@ export const syncAvailable = () => !!SYNC_URL;
 const SIG_KEY = 'calendar-sync-signature';
 const PAST_DAYS = 28;
 const FUTURE_DAYS = 26 * 7;
+/** Reminders of a series without an end are sent for this long ahead, and renewed whenever the app is used. */
+const COMMITMENT_DAYS = 8 * 7;
 
 export function newSecret(): string {
   const b = crypto.getRandomValues(new Uint8Array(32));
@@ -70,6 +73,14 @@ export async function buildUpload(now = Date.now()): Promise<UploadBody> {
           startUrl: playUrl(e),
           tag: e.id,
         });
+      }
+    }
+    // Training elsewhere and games only with a reminder of their own. They are not in the calendar file: the phone has them already.
+    for (const o of allOccurrences(await db.commitments.filter((c) => !c.deletedAt).toArray(), today, plusDays(today, COMMITMENT_DAYS))) {
+      if (o.reminder === undefined || o.allDay) continue;
+      const as = { status: 'planned' as const, date: o.date, startUtc: o.start, timeZone: o.timeZone, reminderOffsets: [o.reminder] };
+      for (const at of reminderTimes(as as unknown as ScheduledWorkout, cal.quietHours, now)) {
+        jobs.push({ fireAt: at, title: cal.feedPrivacy === 'minimal' ? 'Reminder' : `LevelApp – ${o.title}`, body: `At ${o.startTime}`, url: `${appBase()}calendar?date=${o.date}`, tag: o.id });
       }
     }
   }
@@ -204,7 +215,7 @@ export function startAutoSync() {
   liveQuery(async () => {
     const s = await db.settings.get('settings');
     // Only what changes the feed; lastUploadAt is left out so an upload doesn't trigger another.
-    return [await db.schedule.count(), (await db.schedule.orderBy('updatedAt').last())?.updatedAt, JSON.stringify(s?.calendar ?? null), !!s?.calendarSync?.push, s?.calendarSync?.secret,
+    return [await db.schedule.count(), (await db.schedule.orderBy('updatedAt').last())?.updatedAt, JSON.stringify(s?.calendar ?? null), await db.commitments.count(), (await db.commitments.orderBy('updatedAt').last())?.updatedAt, !!s?.calendarSync?.push, s?.calendarSync?.secret,
       (await db.circuits.orderBy('updatedAt').last())?.updatedAt, (await db.journeys.orderBy('updatedAt').last())?.updatedAt].join('|');
   }).subscribe({ next: () => kick(), error: () => undefined });
   window.addEventListener('online', () => kick(500));

@@ -1,6 +1,7 @@
 // The four pillars of the app and the screens inside each. Every screen keeps its own address,
 // so reminders, calendar links and bookmarks still work. Pure functions; see tests/nav.test.ts.
 import { TAB_PERMISSION, type Permission } from '../access/permissions';
+import { plannerOn } from '../features/planner/flag';
 import type { IconName } from '../ui/Icon';
 import { t } from '../i18n/en';
 
@@ -8,10 +9,12 @@ export type PillarKey = 'today' | 'train' | 'progress' | 'coach';
 export interface Section { to: string; label: string }
 export interface Pillar { key: PillarKey; label: string; icon: IconName; sections: Section[] }
 
+/** The planner stands next to the workouts it plans; without it the calendar keeps its old place. */
+const planner = plannerOn();
 const PILLARS: Pillar[] = [
   { key: 'today', label: t.nav.today, icon: 'today', sections: [{ to: '/today', label: t.nav.today }] },
-  { key: 'train', label: t.nav.train, icon: 'train', sections: [{ to: '/workouts', label: t.tabs.workouts }, { to: '/library', label: t.tabs.library }, { to: '/muscles', label: t.tabs.muscles }] },
-  { key: 'progress', label: t.nav.progress, icon: 'progress', sections: [{ to: '/journeys', label: t.tabs.journeys }, { to: '/challenges', label: t.tabs.challenges }, { to: '/calendar', label: t.tabs.calendar }, { to: '/history', label: t.tabs.history }, { to: '/stats', label: t.tabs.stats }, { to: '/balance', label: t.tabs.balance }] },
+  { key: 'train', label: t.nav.train, icon: 'train', sections: [{ to: '/workouts', label: t.tabs.workouts }, ...(planner ? [{ to: '/calendar', label: t.tabs.planner }] : []), { to: '/library', label: t.tabs.library }, { to: '/muscles', label: t.tabs.muscles }] },
+  { key: 'progress', label: t.nav.progress, icon: 'progress', sections: [{ to: '/journeys', label: t.tabs.journeys }, { to: '/challenges', label: t.tabs.challenges }, ...(planner ? [] : [{ to: '/calendar', label: t.tabs.calendar }]), { to: '/history', label: t.tabs.history }, { to: '/stats', label: t.tabs.stats }, { to: '/balance', label: t.tabs.balance }] },
   { key: 'coach', label: t.nav.coach, icon: 'coach', sections: [{ to: '/coach', label: t.nav.coach }] },
 ];
 

@@ -27,8 +27,8 @@ describe('main navigation', () => {
     expect(['/today', '/circuits/x/play', '/library/ex_1', '/history/1', '/admin/users', '/x'].map(screenTitle)).toEqual(['Today', 'Workouts', 'Exercises', 'History', 'Settings', 'Today']);
   });
   it('shows the section bar on main screens only', () => {
-    expect(sectionRoot('/calendar', as('user'))?.key).toBe('progress');
-    expect(sectionRoot('/calendar/', as('user'))?.key).toBe('progress');
+    expect(sectionRoot('/calendar', as('user'))?.key).toBe('train');
+    expect(sectionRoot('/calendar/', as('user'))?.key).toBe('train');
     expect(sectionRoot('/journeys/1', as('user'))).toBeUndefined();
   });
 });

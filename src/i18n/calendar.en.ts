@@ -1,14 +1,16 @@
 // Training calendar strings (merged into en.ts as t.calendar).
+import { plannerOn } from '../features/planner/flag';
+const planner = plannerOn();
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 export const calendarEn = {
-  title: 'Calendar',
+  title: planner ? 'Planner' : 'Calendar',
   views: { month: 'Month', week: 'Week', day: 'Day', agenda: 'Agenda' },
   today: 'Today',
   prev: 'Previous',
   next: 'Next',
   add: 'Add',
-  addToCalendar: 'Add to calendar',
+  addToCalendar: planner ? 'Add to plan' : 'Add to calendar',
   status: { planned: 'Planned', completed: 'Done', skipped: 'Skipped', missed: 'Missed', unplanned: 'Unplanned · done', partial: 'Stopped early' },
   legend: 'What the signs mean',
   dayStatus: { rest: 'Rest day', free: 'Nothing planned', planned: 'Planned', partly: 'Under way', done: 'All done', missed: 'Not done' },
@@ -46,7 +48,7 @@ export const calendarEn = {
   reschedule: 'Reschedule',
   skip: 'Skip',
   unskip: 'Plan it again',
-  remove: 'Remove from calendar',
+  remove: planner ? 'Remove from plan' : 'Remove from calendar',
   exportOne: 'Add to my phone calendar (.ics)',
   openHistory: 'See the workout in history',
   note: 'Note',
@@ -72,7 +74,7 @@ export const calendarEn = {
   gentleTitle: (n: number) => (n === 1 ? 'One workout slipped by' : `${n} workouts slipped by`),
   gentleBody: 'Life happens. Want to fit it in again?',
   // schedule sheet
-  newTitle: 'Add to calendar',
+  newTitle: planner ? 'Add to plan' : 'Add to calendar',
   editTitle: 'Change this workout',
   workout: 'Workout',
   noJourney: 'No journey',
@@ -112,7 +114,7 @@ export const calendarEn = {
   planned: (n: number) => `${plural(n, 'workout')} planned`,
   backToBack: (a: string, b: string, regions: string) => `${a} and ${b} both train ${regions} on back-to-back days.`,
   backToBackTitle: 'Heads-up',
-  nextUp: 'Next on your calendar',
+  nextUp: planner ? 'Next on your plan' : 'Next on your calendar',
   // today card
   todayTitle: "Today's training",
   todayPlan: 'Plan a workout',

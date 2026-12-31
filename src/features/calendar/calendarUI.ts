@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { create } from 'zustand';
-import { useCircuits, useExerciseMap, useJourneys, useSchedule, useSessions, useSettings } from '../../data/hooks';
+import { useCircuits, useCommitments, useExerciseMap, useJourneys, useSchedule, useSessions, useSettings } from '../../data/hooks';
 import { calendarDefaults } from '../../domain/calendar/schedule';
 import { shownEntries } from '../../domain/calendar/day';
 import { dateIn } from '../../domain/calendar/time';
@@ -25,11 +25,12 @@ export function useCalendarData() {
   const journeys = useJourneys();
   const sessions = useSessions();
   const exMap = useExerciseMap();
+  const commitments = useCommitments();
   return useMemo(() => {
-    if (!settings || !schedule || !circuits || !journeys || !sessions || !exMap) return undefined;
+    if (!settings || !schedule || !circuits || !journeys || !sessions || !exMap || !commitments) return undefined;
     const cal = calendarDefaults(settings.calendar);
     return {
-      settings, cal, schedule, sessions,
+      settings, cal, schedule, sessions, commitments,
       /** The schedule as shown: finished workouts on the day and time they were done. */
       shown: shownEntries(schedule, sessions, cal.timeZone),
       plannedMin: new Map<string, number>(schedule.map((e) => [e.id, e.durationMin])), exMap: exMap as Map<string, Exercise>,
@@ -37,7 +38,7 @@ export function useCalendarData() {
       journeys: new Map<string, Journey>(journeys.filter((j) => !j.deletedAt).map((j) => [j.id, j])),
       today: dateIn(Date.now(), cal.timeZone),
     };
-  }, [settings, schedule, circuits, journeys, sessions, exMap]);
+  }, [settings, schedule, circuits, journeys, sessions, exMap, commitments]);
 }
 export type CalendarData = NonNullable<ReturnType<typeof useCalendarData>>;
 

@@ -1,5 +1,7 @@
 // Every user-facing string lives here so Polish (pl.ts) can be added later.
+import { plannerOn } from '../features/planner/flag';
 import { calendarEn } from './calendar.en';
+import { plannerEn } from './planner.en';
 import { coachEn } from './coach.en';
 import { mediaEn } from './media.en';
 import { tvEn } from './tv.en';
@@ -20,7 +22,7 @@ import { syncEn } from './sync.en';
 import { guidesEn } from './guides.en';
 export const en = {
   appName: 'LevelApp',
-  tabs: { workouts: 'Workouts', calendar: 'Calendar', journeys: 'Journeys', challenges: 'Challenges', library: 'Exercises', muscles: 'Muscles', history: 'History', stats: 'Stats', balance: 'Balance', settings: 'Settings', coach: 'Coach' },
+  tabs: { workouts: 'Workouts', calendar: 'Calendar', planner: 'Planner', journeys: 'Journeys', challenges: 'Challenges', library: 'Exercises', muscles: 'Muscles', history: 'History', stats: 'Stats', balance: 'Balance', settings: 'Settings', coach: 'Coach' },
   nav: { main: 'Main', today: 'Today', train: 'Train', progress: 'Progress', coach: 'Coach' },
   today: {
     continueTitle: 'Workout in progress',
@@ -47,6 +49,7 @@ export const en = {
     askCoach: 'Ask the coach',
   },
   calendar: calendarEn,
+  planner: plannerEn,
   coach: coachEn,
   media: mediaEn,
   tv: tvEn,
@@ -838,7 +841,7 @@ export const en = {
     again: 'Repeat workout',
     home: 'Back to Today',
     openJourney: 'Open journey',
-    openCalendar: 'Open calendar',
+    openCalendar: plannerOn() ? 'Open planner' : 'Open calendar',
     discardConfirm: 'Discard this workout?',
 delete: 'Delete this workout',
     saving: 'Saving…',

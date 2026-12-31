@@ -1,4 +1,5 @@
 // AI coach strings (merged into en.ts as t.coach).
+import { plannerOn } from '../features/planner/flag';
 import type { CoachGoal, CommitmentKind, Readiness, ScreenFlag } from '../domain/coach/types';
 import type { BodyArea } from '../domain/coach/safety';
 import type { SessionKind } from '../domain/coach/rules';
@@ -213,7 +214,7 @@ export const coachEn = {
   added: (n: number) => `Added ${n} ${n === 1 ? 'session' : 'sessions'} to your calendar.`,
   skipped: (list: string[]) => `Skipped (no date or in the past): ${list.join(', ')}`,
   missing: (list: string[]) => `Not in your library, left out: ${list.join(', ')}`,
-  openCalendar: 'Open calendar',
+  openCalendar: plannerOn() ? 'Open planner' : 'Open calendar',
   // chat tab
   chatTitle: 'Ask an AI coach',
   copyTitle: 'Copy to a free chat',

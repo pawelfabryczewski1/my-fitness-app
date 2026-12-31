@@ -8,7 +8,7 @@ export type Data = Record<string, unknown>;
 
 /** In this order they are written, so a folder is there before its workouts. */
 export const STORES = ['folders', 'circuits', 'journeys', 'journeyDefs', 'categories', 'equipment', 'exercises', 'explainerEdits', 'explainerSuggestions',
-  'sessions', 'assessments', 'schedule', 'questDefs', 'quests', 'activities', 'settings', 'prefs', 'media'] as const;
+  'sessions', 'assessments', 'schedule', 'commitments', 'savedWeeks', 'questDefs', 'quests', 'activities', 'settings', 'prefs', 'media'] as const;
 export type Store = (typeof STORES)[number];
 /** The ones that are database tables with ordinary records. `prefs` lives in local storage, `media` has files. */
 export const TABLES = STORES.filter((s) => s !== 'prefs' && s !== 'media') as Exclude<Store, 'prefs' | 'media'>[];

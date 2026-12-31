@@ -32,7 +32,7 @@ function Group({ title, picked, startOpen, children }: { title: string; picked: 
 }
 
 /** Your equipment from the settings, once you have said what that is. */
-function useMine(): string[] | undefined {
+export function useMine(): string[] | undefined {
   const equipment = useEquipment();
   const settings = useSettings();
   if (!equipment || !settings || !equipmentAsked(equipment, settings)) return undefined;

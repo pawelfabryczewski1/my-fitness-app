@@ -139,7 +139,7 @@ export const GUIDES: AppGuide[] = [
     ],
   },
   {
-    id: 'calendar.plan', revision: 1, area: 'calendar', kind: 'introduction', entry: 'calendar',
+    id: 'calendar.plan', revision: 2, area: 'calendar', kind: 'introduction', entry: 'calendar',
     title: 'calendar.plan', outcome: 'calendar.plan.outcome', done: 'calendar.plan.done',
     steps: [
       { id: 'views', route: 'calendar', kind: 'explain', title: 'calendar.plan.views', variants: [{ target: 'calendar.views', body: 'calendar.plan.views.body' }] },
