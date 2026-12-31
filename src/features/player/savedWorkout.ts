@@ -38,10 +38,10 @@ export function clearSaved() {
   localStorage.removeItem(SEEN_KEY);
 }
 
-/** A workout from the last 24 hours that was not saved yet. */
+/** A workout that was not saved yet: a finished one for as long as it takes, an interrupted one for 24 hours. */
 export function canResume(saved: SavedWorkout | null, circuit: Circuit | undefined, now: number): saved is SavedWorkout {
   return !!saved?.state && !!circuit && !circuit.deletedAt && saved.circuitId === circuit.id && (!!saved.circuit || saved.circuitUpdatedAt === circuit.updatedAt)
-    && now - saved.state.startedAt < MAX_RESUME_AGE_MS;
+    && (clock.isFinished(saved.state) || now - saved.state.startedAt < MAX_RESUME_AGE_MS);
 }
 
 /** Paused at the moment it was last on screen: time while the app was closed is not training. */

@@ -34,7 +34,7 @@ const copy = {
   'workouts.first.control': 'Pause, repeat or skip',
   'workouts.first.control.body': 'Pause is in the middle of the bottom row, with Previous, Repeat, Skip and Next beside it. The i next to the exercise’s name explains how to do it.',
   'workouts.first.finish': 'Finish',
-  'workouts.first.finish.body': 'Finish is at the top right. You see a summary first, and choose there whether to save the workout to your History.',
+  'workouts.first.finish.body': 'Finish is at the top right. The workout goes to your History by itself. On the summary you can add effort, notes and weights, or delete it.',
 
   // Challenges
   'challenges.decide': 'Decide whether to join a challenge',
@@ -199,6 +199,9 @@ const copy = {
   'settings.choose.finish': 'Choose a guide',
 
   // Release notes
+  'updates.safer-coach.title': 'Your body comes first, and no workout gets lost',
+  'updates.safer-coach.body': 'Tap what to go easy on in your coach profile, and the coach and Quick workout leave those exercises out. A finished workout now goes to History by itself.',
+  'updates.safer-coach.details': 'If you report chest pain, dizziness or fainting, the app suggests no workouts. Add weights on the summary or in History. Quick workout stays at your level, without equipment until you say what you have. The rules are not medical advice.',
   'updates.pc-tv.title': 'LevelApp on your PC and TV',
   'updates.pc-tv.body': 'On a computer, pages use the whole window and workouts have keyboard shortcuts. Scan the QR code on the TV page to connect a TV, then pause and change exercises with its remote.',
   'updates.pc-tv.details': 'On a computer, press ? to see all shortcuts. For a TV, open levelapp.uk/tv/ in its browser. Right and Left on the remote need two presses. You can turn the remote off in Settings, under TV screen and remote. Everything else on your phone stays the same.',

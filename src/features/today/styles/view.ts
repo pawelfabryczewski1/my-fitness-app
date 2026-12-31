@@ -2,6 +2,7 @@ import { isRestDay, type DayStatus } from '../../../domain/calendar/day';
 import { unplannedSessions } from '../../../domain/calendar/schedule';
 import { dateIn, mondayOf, plusDays, timeIn } from '../../../domain/calendar/time';
 import { consistency } from '../../../domain/history/consistency';
+import { needsDoctor } from '../../../domain/coach/safety';
 import type { Reason, SuggestInput } from '../../../domain/coach/suggest';
 import { summarizeCircuit } from '../../../domain/summary/summary';
 import { focusOf, poseOf, shortWorkouts, type Pose } from '../../../domain/today/today';
@@ -113,9 +114,13 @@ export function todayView(data: CalendarData, unsaved: Unsaved | undefined, avai
     const s = summarizeCircuit(c, (id) => data.exMap.get(id));
     return { title: c.name || t.builder.untitled, about: `/circuits/${c.id}`, minutes: Math.max(1, Math.round(s.totalSec / 60)), exercises: ts.exercises(s.exerciseCount), pose: poseOf(c, data.exMap) };
   };
+  const red = needsDoctor(input.profile);
+  const td = t.coach.doctor;
   let hero: Hero;
-  if (unsaved) {
-    hero = { ...facts(unsaved.c), kind: 'resume', note: unsaved.finished ? t.today.finishedHint : t.today.continueTitle, action: unsaved.finished ? ts.save : ts.resume, short: unsaved.finished ? ts.save : ts.resume, to: unsaved.to };
+  if (red && !unsaved && focus.kind !== 'done') {
+    hero = { kind: 'free', title: td.short, note: `${td.body} ${td.now}`, action: td.change, short: td.changeShort, to: '/coach?tab=profile', pose: 'reach' };
+  } else if (unsaved) {
+    hero = { ...facts(unsaved.c), kind: 'resume', caution: red ? td.short : undefined, note: unsaved.finished ? t.today.finishedHint : t.today.continueTitle, action: unsaved.finished ? ts.save : ts.resume, short: unsaved.finished ? ts.save : ts.resume, to: unsaved.to };
   } else if (focus.kind === 'workout') {
     const plannedAt = focus.planned?.startTime && timeLabel(focus.planned);
     const query = new URLSearchParams({ ...(focus.scheduleId && { schedule: focus.scheduleId }), ...(focus.journeyId && data.journeys.has(focus.journeyId) && { journey: focus.journeyId }), from: 'today' });
@@ -138,7 +143,7 @@ export function todayView(data: CalendarData, unsaved: Unsaved | undefined, avai
   const week = days(mondayOf(today));
   const active = [...data.journeys.values()].filter((j) => j.status === 'active');
   const mine = active.find((j) => j.id === (focus.kind === 'workout' ? focus.journeyId : undefined)) ?? active[0];
-  const journey = mine && journeyInfo(mine, active.length - 1, data);
+  const journey = mine && { ...journeyInfo(mine, active.length - 1, data), ...(red && { next: undefined }) };
   const heroId = unsaved?.c.id ?? (focus.kind === 'workout' ? focus.workoutId : undefined);
   return {
     weekday: fmtDay(today, { weekday: 'long' }), short: fmtDay(today, { weekday: 'short' }), date: fmtDay(today, { day: 'numeric', month: 'long' }),

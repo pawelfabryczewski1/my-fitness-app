@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { formatClock } from './RingClock';
-import { ConfirmDialog } from '../../ui/Sheet';
+import { useFlushOnLeave } from '../../ui/useFlushOnLeave';
 import { formatBest, formatGain, type ExerciseHistory } from '../../domain/history/records';
 import { t } from '../../i18n/en';
 
@@ -19,9 +19,18 @@ interface Props {
   quests?: ReactNode;
   /** Asks for the distance of each Free Run in it. */
   runs?: ReactNode;
+  /** The kg of exercises with a weight. */
+  weights?: ReactNode;
+  /** In History; happens by itself. */
   saved: boolean;
-  onSave: (rpe: number | undefined, notes: string) => Promise<void>;
-  onDiscard: () => void;
+  failed: boolean;
+  rpe?: number;
+  onRpe: (rpe: number | undefined) => void;
+  notes: string;
+  onNotes: (notes: string) => void;
+  /** Tries again after a failed save. */
+  onSave: () => void;
+  onDelete: () => void;
   onRepeat: () => void;
   onHome: () => void;
   /** The screen it was started from, when that is not a home screen. */
@@ -30,12 +39,14 @@ interface Props {
 
 const clockText = (ms: number) => (formatClock(ms).includes(':') ? formatClock(ms) : `0:${formatClock(ms).padStart(2, '0')}`);
 
-export function FinishScreen({ complete, activeMs, exercises, sets, rounds, records, exerciseName, journey, quests, runs, saved, onSave, onDiscard, onRepeat, onHome, origin }: Props) {
-  const [rpe, setRpe] = useState<number | undefined>();
-  const [notes, setNotes] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [confirmDiscard, setConfirmDiscard] = useState(false);
+export function FinishScreen({ complete, activeMs, exercises, sets, rounds, records, exerciseName, journey, quests, runs, weights, saved, failed, rpe, onRpe, notes, onNotes, onSave, onDelete, onRepeat, onHome, origin }: Props) {
+  // Notes are kept shortly after the last key, and at once when you leave.
+  const [text, setText] = useState(notes);
+  const pending = useRef<string | undefined>(undefined);
+  const timer = useRef<number | undefined>(undefined);
+  const flush = () => { window.clearTimeout(timer.current); if (pending.current !== undefined) onNotes(pending.current); pending.current = undefined; };
+  useFlushOnLeave(flush);
+  const write = (v: string) => { setText(v); pending.current = v; window.clearTimeout(timer.current); timer.current = window.setTimeout(flush, 400); };
   const nothing = sets.done === 0;
   const stat = (label: string, value: string) => (
     <div className="rounded-2xl bg-surface p-3 text-center">
@@ -43,13 +54,6 @@ export function FinishScreen({ complete, activeMs, exercises, sets, rounds, reco
       <div className="text-sm text-muted">{label}</div>
     </div>
   );
-  const save = async () => {
-    if (busy) return;
-    setBusy(true);
-    setFailed(false);
-    try { await onSave(rpe, notes); } catch { setFailed(true); }
-    setBusy(false);
-  };
   const again = <button onClick={onRepeat} className="min-h-14 flex-1 rounded-2xl bg-surface-2 px-3 text-[17px] font-semibold">↻ {t.finish.again}</button>;
   return (
     <div className="px-safe flex h-full flex-col">
@@ -79,7 +83,7 @@ export function FinishScreen({ complete, activeMs, exercises, sets, rounds, reco
               <p className="text-[15px] text-muted">{complete ? t.finish.journeyChange(journey.before, journey.progress) : t.finish.journeyHalf}</p>
             </section>
           )}
-          {!saved && runs}
+          {runs}
           {quests}
           {records.length > 0 && (
             <section className="mt-4 rounded-2xl bg-surface p-4">
@@ -101,17 +105,18 @@ export function FinishScreen({ complete, activeMs, exercises, sets, rounds, reco
             </section>
           )}
           {nothing && <p className="mt-4 rounded-2xl bg-surface p-4 text-[17px]">{t.finish.nothing}</p>}
-          {!saved && !nothing && (
+          {!nothing && (
             <>
+              {weights}
               <h2 className="mt-6 mb-2 font-semibold">{t.finish.rpe}</h2>
               <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
                 {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
-                  <button key={n} onClick={() => setRpe(rpe === n ? undefined : n)} aria-pressed={rpe === n}
+                  <button key={n} onClick={() => onRpe(rpe === n ? undefined : n)} aria-pressed={rpe === n}
                     className={`min-h-14 rounded-xl text-xl font-bold ${rpe === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n}</button>
                 ))}
               </div>
               <h2 className="mt-6 mb-2 font-semibold">{t.finish.notes}</h2>
-              <textarea data-private value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t.finish.notesPlaceholder} aria-label={t.finish.notes} rows={3}
+              <textarea data-private value={text} onChange={(e) => write(e.target.value)} onBlur={flush} placeholder={t.finish.notesPlaceholder} aria-label={t.finish.notes} rows={3}
                 className="w-full rounded-2xl border border-line bg-surface p-3 text-[17px] placeholder:text-muted" />
             </>
           )}
@@ -127,17 +132,13 @@ export function FinishScreen({ complete, activeMs, exercises, sets, rounds, reco
                 {again}
                 {origin && <button onClick={origin.open} className="min-h-14 flex-1 rounded-2xl bg-surface-2 px-3 text-[17px] font-semibold">{origin.label}</button>}
               </div>
+              {!nothing && <button onClick={onDelete} className="min-h-12 w-full text-muted">{t.finish.delete}</button>}
             </>
           ) : (
-            <>
-              <button onClick={() => void save()} disabled={busy} className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-on-done disabled:opacity-60">{t.finish.save}</button>
-              <button onClick={() => setConfirmDiscard(true)} disabled={busy} className="min-h-12 w-full text-muted">{t.finish.discard}</button>
-            </>
+            <button onClick={onSave} disabled={!failed} className="min-h-16 w-full rounded-3xl bg-done text-2xl font-black text-on-done disabled:opacity-60">{failed ? t.finish.save : t.finish.saving}</button>
           )}
         </div>
       </div>
-      {confirmDiscard && <ConfirmDialog title={t.finish.discardConfirm} body={t.finish.discardBody} confirmLabel={t.finish.discard}
-        onCancel={() => setConfirmDiscard(false)} onConfirm={onDiscard} />}
     </div>
   );
 }

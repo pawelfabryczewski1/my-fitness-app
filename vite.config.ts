@@ -1,9 +1,9 @@
 /// <reference types="vitest/config" />
+import { execSync } from 'node:child_process';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import pkg from './package.json' with { type: 'json' };
 import { MEDIA_ADDRESS } from './src/data/mediaAddress.ts';
 import { rescueScript } from './src/app/launch/rescue.ts';
 import { SPLASH_CSS, SPLASH_MARKUP, bootScript } from './src/app/launch/splashHtml.ts';
@@ -20,9 +20,16 @@ const media = (path: string) => new RegExp(store ? `^${store.replace(/[.*+?^${}(
 const readable = { statuses: store ? [200] : [0, 200] };
 const cache = (name: string) => (store ? `store-${name}` : name);
 
+/** Date and commit of the code, e.g. "2026.12.31 (b51ba5c)", so a problem can be linked to an update. */
+function appVersion(): string {
+  try {
+    return execSync('git log -1 --date=format:%Y.%m.%d --format="%cd (%h)"', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || 'dev';
+  } catch { return process.env.GITHUB_SHA?.slice(0, 7) ?? 'dev'; }
+}
+
 export default defineConfig({
   base,
-  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  define: { __APP_VERSION__: JSON.stringify(appVersion()) },
   plugins: [
     {
       // Splash + theme colours inline in index.html, so they paint with the very first frame.

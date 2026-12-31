@@ -190,11 +190,11 @@ export function WorkoutsPage() {
       </aside>
     )}
     <div ref={list.scrollRef} className="relative h-full overflow-y-auto">
-      <header className="flex items-center gap-3 px-4 py-2 pc:px-8">
-        <h1 className="min-w-0 text-2xl font-bold">{t.workouts.title}</h1>
-        {guidesOn() && <AreaHelp className="-ml-3 min-[480px]:hidden" />}
+      <header className="flex items-center gap-3 px-4 py-2 max-[359px]:gap-1 pc:px-8">
+        <h1 className="shrink-0 text-2xl font-bold max-[359px]:text-xl">{t.workouts.title}</h1>
+        {guidesOn() && <AreaHelp className="-ml-3 max-[359px]:ml-0 min-[480px]:hidden" />}
         <span className="flex-1" />
-        <button {...tour('workouts.new')} onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-4 text-[17px] font-bold text-on-accent">+ {t.workouts.newTitle}</button>
+        <button {...tour('workouts.new')} onClick={() => setShowNew(true)} className="min-h-12 rounded-2xl bg-accent px-4 text-[17px] leading-tight font-bold text-on-accent max-[359px]:px-3">+ {t.workouts.newTitle}</button>
       </header>
 
       {/* Search results matter more than the overview, so it steps aside while you search. */}

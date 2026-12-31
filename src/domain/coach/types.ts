@@ -2,6 +2,8 @@
 // The plan format is the prompt's JSON schema word for word (snake_case), so a plan pasted back
 // from Claude, ChatGPT or Gemini and a plan made by the rule planner look the same.
 
+import type { BodyArea } from './safety';
+
 export type CoachGoal = 'strength' | 'muscle' | 'fatLoss' | 'endurance' | 'sport' | 'mobility' | 'health';
 export type CoachLevel = 'beginner' | 'intermediate' | 'advanced';
 export type CommitmentKind = 'practice' | 'match' | 'shift' | 'other';
@@ -41,6 +43,10 @@ export interface CoachProfile {
   /** e.g. "home, dumbbells 5–25 kg". Ticked equipment is added automatically. */
   location?: string;
   injuries?: string;
+  /** Parts of the body to go easy on. Missing = never tapped: read from `injuries` (safety.ts). */
+  careAreas?: BodyArea[];
+  /** Nothing that leaves the floor. Missing = read from `injuries`. */
+  noJumps?: boolean;
   likes?: string;
   dislikes?: string;
   /** Answered once; missing = not asked yet. */

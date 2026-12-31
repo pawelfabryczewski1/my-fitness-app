@@ -4,12 +4,12 @@ import { useId, useState, type ReactNode } from 'react';
  * A titled section of a home screen. With `foldId` the title folds it away (remembered on this phone),
  * and the summary keeps the key fact in view while it is closed.
  */
-export function FoldSection({ title, foldId, summary, action, accent, className = '', children, 'data-tour': key }: {
-  title: string; foldId?: string; summary?: string; action?: ReactNode; accent?: boolean; className?: string; children: ReactNode; 'data-tour'?: string;
+export function FoldSection({ title, foldId, folded, summary, action, accent, className = '', children, 'data-tour': key }: {
+  title: string; foldId?: string; /** Closed until somebody opens it. */ folded?: boolean; summary?: string; action?: ReactNode; accent?: boolean; className?: string; children: ReactNode; 'data-tour'?: string;
 }) {
   const stored = `section-open:${foldId}`;
   const bodyId = useId();
-  const [open, setOpen] = useState(() => !foldId || localStorage.getItem(stored) !== '0');
+  const [open, setOpen] = useState(() => { const v = localStorage.getItem(stored); return !foldId || (v === null ? !folded : v !== '0'); });
   const toggle = () => { setOpen(!open); localStorage.setItem(stored, open ? '0' : '1'); };
   const heading = `text-sm font-bold uppercase tracking-wide ${accent ? 'text-accent' : 'text-muted'}`;
   return (

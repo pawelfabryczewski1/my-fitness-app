@@ -1,9 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useEquipment } from '../../data/hooks';
+import { useEquipment, useSettings } from '../../data/hooks';
 import { displayStatus, sortEntries, unplannedSessions } from '../../domain/calendar/schedule';
 import { dateIn } from '../../domain/calendar/time';
+import { needsDoctor } from '../../domain/coach/safety';
 import { quickWorkout } from '../../domain/coach/suggest';
+import { settingsRepo } from '../../data/repositories';
+import { equipmentAsked, equipmentFor } from '../../domain/exercise/equipment';
+import { SafetyCard } from '../coach/SafetyCard';
 import { formatDuration, summarizeCircuit } from '../../domain/summary/summary';
 import type { ScheduledWorkout, WorkoutSession } from '../../domain/types';
 import { t } from '../../i18n/en';
@@ -41,20 +45,22 @@ export function TodayCard({ data, from, foldId }: { data: CalendarData; from: Or
   const o = overviewOf(data.today, data);
   const allDone = o.status === 'done';
   const isRest = o.status === 'rest';
+  const red = needsDoctor(data.settings.coach);
 
   return (
-    <FoldSection {...tour('today.card')} title={t.calendar.todayTitle} accent foldId={foldId} className="rounded-3xl border border-line bg-surface px-4 pt-2 pb-3"
-      summary={next ? `${nextName} · ${timeLabel(next)}` : t.calendar.dayStatus[o.status]}
+    <FoldSection {...tour('today.card')} title={t.calendar.todayTitle} accent foldId={foldId} folded className="rounded-3xl border border-line bg-surface px-4 pt-2 pb-3"
+      summary={red ? t.coach.doctor.short : next ? `${nextName} · ${timeLabel(next)}` : t.calendar.dayStatus[o.status]}
       action={<Link to="/calendar" className="flex min-h-11 items-center px-2 text-sm font-semibold text-muted">{t.calendar.title} ›</Link>}>
+      {red && <SafetyCard className="mb-3" />}
       {!nothing && <div className="mb-3 space-y-2"><DayStatusText o={o} /><OverviewStrip o={o} /></div>}
-      {nothing && !isRest && <NothingPlanned data={data} from={from} />}
+      {nothing && !isRest && !red && <NothingPlanned data={data} from={from} />}
       {isRest && (
         <>
           <p className="font-semibold"><span aria-hidden className="text-rest">☾ </span>{t.calendar.restToday}</p>
-          <details className="group mt-1">
+          {!red && <details className="group mt-1">
             <summary className="flex min-h-12 cursor-pointer list-none items-center font-semibold text-muted [&::-webkit-details-marker]:hidden">{t.calendar.restAnyway}<span aria-hidden className="ml-2 transition-transform group-open:rotate-90">›</span></summary>
             <NothingPlanned data={data} from={from} />
-          </details>
+          </details>}
         </>
       )}
       {next && (
@@ -122,11 +128,13 @@ function NothingPlanned({ data, from }: { data: CalendarData; from: Origin }) {
   const navigate = useNavigate();
   const openSchedule = useScheduleUI((s) => s.open);
   const equipment = useEquipment();
+  const settings = useSettings();
   const { minutes, setPrefs, clear, setFilters } = useWorkoutsStore();
-  const quick = useMemo(() => equipment && quickWorkout({
+  const asked = !equipment || !settings || equipmentAsked(equipment, settings);
+  const quick = useMemo(() => equipment && settings && quickWorkout({
     today: data.today, timeZone: data.cal.timeZone, now: Date.now(), circuits: data.circuits, journeys: data.journeys,
     schedule: data.schedule, sessions: data.sessions, exMap: data.exMap, profile: data.settings.coach,
-  }, minutes, new Set(equipment.filter((e) => e.available).map((e) => e.key))), [data, equipment, minutes]);
+  }, minutes, equipmentFor(equipment, settings)), [data, equipment, settings, minutes]);
   const find = () => {
     clear();
     setFilters({ maxMinutes: minutes });
@@ -147,6 +155,15 @@ function NothingPlanned({ data, from }: { data: CalendarData; from: Origin }) {
           <span className="line-clamp-1 text-sm font-semibold">{quick.name} · {formatDuration(summarizeCircuit(quick, (id) => data.exMap.get(id)).totalSec)}</span>
         </Link>
       ) : equipment && <p className="mt-2 rounded-2xl bg-surface-2 p-3 text-[15px] text-muted">{t.calendar.quickNone(minutes)}</p>}
+      {!asked && (
+        <div className="mt-2 rounded-2xl bg-surface-2 p-3 text-[15px]">
+          <p>{t.calendar.askEquipment}</p>
+          <div className="mt-1 flex flex-wrap gap-x-5">
+            <Link to="/settings" onClick={() => localStorage.setItem('section-open:equipment', '1')} className="flex min-h-11 items-center font-semibold text-accent">{t.calendar.chooseEquipment} ›</Link>
+            <button onClick={() => void settingsRepo.update({ equipmentAsked: true })} className="min-h-11 font-semibold text-accent">{t.calendar.haveAll}</button>
+          </div>
+        </div>
+      )}
       <div className="mt-2 grid grid-cols-2 gap-2">
         <button onClick={find} className="min-h-12 rounded-xl bg-surface-2 px-2 font-semibold">{t.calendar.findWorkout}</button>
         <button onClick={() => openSchedule({ date: data.today })} className="min-h-12 rounded-xl bg-surface-2 px-2 font-semibold">{t.calendar.todayPlan}</button>

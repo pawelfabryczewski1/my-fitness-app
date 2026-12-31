@@ -1,3 +1,4 @@
+import { equipmentFor } from '../../../domain/exercise/equipment';
 import { useEffect, useMemo } from 'react';
 import { useEquipment } from '../../../data/hooks';
 import type { TodayStyle } from '../../../domain/types';
@@ -28,7 +29,7 @@ export function StyledToday({ style }: { style: Styled }) {
     const timer = window.setTimeout(() => { for (const f of Object.values(FIGURES)) new Image().src = f.src; }, 2500);
     return () => window.clearTimeout(timer);
   }, [style]);
-  const available = useMemo(() => new Set((equipment ?? []).filter((e) => e.available).map((e) => e.key)), [equipment]);
+  const available = useMemo(() => equipmentFor(equipment ?? [], data?.settings), [equipment, data?.settings]);
   return data && equipment ? <Page style={style} data={data} available={available} /> : <Loading />;
 }
 

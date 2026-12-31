@@ -5,6 +5,7 @@ import { NO_EQUIPMENT } from '../search/workoutFilters';
 import { dateIn, diffDays } from '../calendar/time';
 import { fitsMinutes } from '../summary/summary';
 import type { Circuit } from '../types';
+import { careOf, clashesIn, needsDoctor } from './safety';
 import { dayFit, isCaution, isUsable, suggestToday, trained, type Reason, type SuggestInput } from './suggest';
 import type { CoachGoal, CoachLevel } from './types';
 
@@ -40,12 +41,15 @@ export interface RecommendInput extends SuggestInput {
 }
 
 export function recommend(i: RecommendInput, q: Criteria, max = 5): Recommendation[] {
+  if (needsDoctor(i.profile)) return [];
+  const care = careOf(i.profile);
   const suggested = suggestToday(i).filter((s) => s.workoutId);
   const fit = dayFit(i);
   const sessions = trained(i);
   const out: (Recommendation & { score: number })[] = [];
   for (const c of i.circuits.values()) {
-    if (!isUsable(c)) continue;
+    // Your own calendar and journeys still count; the start screen says what to look out for.
+    if (!isUsable(c) || (!suggested.some((s) => s.workoutId === c.id) && clashesIn(c, i.exMap, care).length)) continue;
     const w = i.facets(c);
     const good: Reason[] = [];
     const bad: Reason[] = [];

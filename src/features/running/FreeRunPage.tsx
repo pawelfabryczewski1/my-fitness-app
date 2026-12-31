@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { usePc } from '../../app/pc';
 import { useShortcuts } from '../../ui/shortcuts';
 import { useNavigate } from 'react-router-dom';
-import { useExercise, useSessions } from '../../data/hooks';
+import { needsDoctor } from '../../domain/coach/safety';
+import { SafetyCard } from '../coach/SafetyCard';
+import { useExercise, useSessions, useSettings } from '../../data/hooks';
 import { sessionsRepo } from '../../data/repositories';
 import { FREE_RUN_ID, formatTime } from '../../domain/running/pace';
 import { newRunRecords, runSession, runsIn } from '../../domain/running/runs';
@@ -28,6 +30,9 @@ export function FreeRunPage() {
   const [now, setNow] = useState(() => Date.now());
   const [kept, setKept] = useState(true);
   const [saved, setSaved] = useState<WorkoutSession>();
+  const profile = useSettings()?.coach;
+  const doctor = needsDoctor(profile);
+  const [asking, setAsking] = useState(false);
   const [discarding, setDiscarding] = useState(false);
   const ticking = run?.since !== undefined;
 
@@ -42,7 +47,8 @@ export function FreeRunPage() {
   }, [ticking]);
 
   const pc = usePc();
-  useShortcuts({ Space: () => set(!run ? begin(Date.now()) : ticking ? pause(run, Date.now()) : resume(run, Date.now())) }, pc && !saved && !run?.finishedAt);
+  const start = () => (doctor ? setAsking(true) : set(begin(Date.now())));
+  useShortcuts({ Space: () => (!run ? start() : set(ticking ? pause(run, Date.now()) : resume(run, Date.now()))) }, pc && !asking && !saved && !run?.finishedAt);
 
   if (ex === undefined || !sessions) return <Loading />;
   const back = () => (history.length > 1 ? navigate(-1) : navigate(`/library/${FREE_RUN_ID}`));
@@ -76,13 +82,14 @@ export function FreeRunPage() {
           {run && <p className={`mt-1 text-lg font-black tracking-wide ${ticking ? 'text-done' : 'text-ready'}`} role="status">{ticking ? tr.running : tr.paused}</p>}
           <p role="timer" className={`my-2 leading-none font-black tabular-nums ${text.length > 5 ? 'text-[clamp(52px,19vw,120px)] sideways:text-[clamp(48px,10vw,110px)]' : 'text-[clamp(72px,26vw,160px)] sideways:text-[clamp(64px,14vw,140px)]'}`}>{text}</p>
           <p className="max-w-sm text-[15px] text-muted">{run ? tr.locked : tr.intro}</p>
+          {!run && doctor && <SafetyCard className="mt-3 max-w-md text-left" />}
           {!run && <p className="mt-2 max-w-sm text-sm text-muted">{tr.noGps}</p>}
           {!kept && <p role="alert" className="mt-2 max-w-sm font-semibold text-danger">{tr.notKept}</p>}
         </div>
       </div>
       <div className="pb-safe shrink-0 border-t border-line px-4 pt-3">
         <div className="mx-auto w-full max-w-2xl">
-          {!run ? <button onClick={() => set(begin(Date.now()))} className={`${big} bg-done text-on-done`}>▶ {tr.startShort}</button> : (
+          {!run ? <button onClick={start} className={`${big} bg-done text-on-done`}>▶ {tr.startShort}</button> : (
             <>
               <div className="grid grid-cols-2 gap-3">
                 {ticking ? <button onClick={() => set(pause(run, Date.now()))} className={`${big} bg-surface-2`}>❚❚ {tr.pauseRun}</button>
@@ -95,6 +102,7 @@ export function FreeRunPage() {
         </div>
       </div>
       {discard}
+      {asking && <ConfirmDialog title={t.coach.doctor.askTitle} body={t.coach.doctor.askBody} confirmLabel={t.coach.doctor.cleared} onCancel={() => setAsking(false)} onConfirm={() => { setAsking(false); set(begin(Date.now())); }} />}
     </div>
   );
 }
@@ -145,7 +153,7 @@ function SavedRun({ s, sessions, onDone, onOpen }: { s: WorkoutSession; sessions
               {best.pace && <li><span aria-hidden>🏆 </span>{tr.newPace}</li>}
             </ul>
           )}
-          <SessionQuests s={s} saved onCorrect={() => undefined} />
+          <SessionQuests s={s} saved />
         </div>
       </div>
       <div className="pb-safe shrink-0 border-t border-line px-4 pt-3">

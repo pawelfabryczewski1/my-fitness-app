@@ -2,7 +2,7 @@ import { EmptyState } from '../../ui/EmptyState';
 import { toast } from '../../state/toastStore';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { useCircuit, useExerciseMap, useJourney, useSession, useSettings } from '../../data/hooks';
+import { useCircuit, useExerciseMap, useJourney, useSession, useSessions, useSettings } from '../../data/hooks';
 import { sessionsRepo } from '../../data/repositories';
 import { byExercise, completed, volume } from '../../domain/history/stats';
 import { formatDuration } from '../../domain/summary/summary';
@@ -21,6 +21,7 @@ import { distanceIn, formatKm, formatTime, isRun } from '../../domain/running/pa
 import { isFreeRun, measured, runsIn } from '../../domain/running/runs';
 import { EditRunSheet } from '../running/EditRunSheet';
 import { Averages, runLine } from '../running/parts';
+import { WeightLog } from './WeightLog';
 import { CountedFor } from '../challenges/CountedFor';
 import { tour } from '../../ui/tour';
 
@@ -30,6 +31,7 @@ export function HistoryDetailPage() {
   const navigate = useNavigate();
   const s = useSession(id);
   const exMap = useExerciseMap();
+  const sessions = useSessions();
   const circuit = useCircuit(s?.circuitId);
   const journey = useJourney(s?.journeyId);
   const { timeZone } = calendarDefaults(useSettings()?.calendar);
@@ -113,6 +115,7 @@ export function HistoryDetailPage() {
           })}
         </ul>
         {!own && completed(s.sets).length > 0 && <button onClick={() => setCorrecting(true)} className="mt-2 min-h-12 w-full rounded-xl bg-surface-2 font-semibold pc:block pc:max-w-md">{t.quests.correct}</button>}
+        {exMap && sessions && <WeightLog key={s.id} s={s} sessions={sessions} exMap={exMap} onChange={(sets) => void sessionsRepo.update(s.id, { sets })} />}
         <CountedFor s={s} />
 
         <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.notes}</h2>

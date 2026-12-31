@@ -18,7 +18,7 @@ export function ActiveJourneys({ data }: { data: CalendarData }) {
   const liveIds = liveWorkoutIds(data.circuits.values());
   const cards = active.slice(0, MAX).map((j) => <li key={j.id} className={`flex snap-start ${active.length > 1 ? 'w-[86%] max-w-sm shrink-0' : 'w-full'}`}><JourneyCard j={j} data={data} liveIds={liveIds} /></li>);
   return (
-    <FoldSection title={th.journeys} foldId="workouts-journeys" summary={active.length ? active.map((j) => j.name).join(', ') : th.none}
+    <FoldSection title={th.journeys} foldId="workouts-journeys" folded summary={active.length ? active.map((j) => j.name).join(', ') : th.none}
       action={active.length > 0 && <Link to="/journeys" className="flex min-h-11 items-center px-2 text-sm font-semibold text-muted">{active.length > MAX ? th.viewAllN(active.length) : th.viewAll} ›</Link>}>
       {active.length === 0 ? (
         <div className="rounded-2xl bg-surface p-3">

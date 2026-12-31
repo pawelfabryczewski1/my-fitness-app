@@ -8,6 +8,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { buildFromRequest } from '../../data/coachRepo';
 import { AREA_LABEL, THEME_LABEL } from '../../domain/coach/compose';
 import { AREAS, isUnderstood, parseRequest, THEMES, type Area, type Theme, type WorkoutRequest } from '../../domain/coach/request';
+import { BODY_AREAS, type BodyArea } from '../../domain/coach/safety';
 import type { CoachLevel } from '../../domain/coach/types';
 import { LEVELS } from '../../domain/circuit/profile';
 import { t } from '../../i18n/en';
@@ -16,6 +17,7 @@ import { useEquipmentMap } from '../workouts/WorkoutMeta';
 import { ChipRow, card, Heading, primary, ProfileHint, secondary, TimeRow, type ViewProps } from './coachParts';
 import { newPlan, useCoachStore, type CoachView } from './coachStore';
 import { PlanView } from './PlanView';
+import { SafetyCard } from './SafetyCard';
 import { ReasonRow } from './reasons';
 import { JourneyIcon } from '../journeys/JourneyIcon';
 import { journeyTint } from '../journeys/tint';
@@ -143,14 +145,15 @@ export function CreateView({ profile, openProfile }: ViewProps) {
 
   const gear = request.noGear ? tc.noGear : request.gear.length ? request.gear.map((k) => eqByKey.get(k)?.label ?? k).join(', ') : tc.mine;
   const read = [request.sport, request.theme && THEME_LABEL[request.theme], ...request.areas.map((a) => AREA_LABEL[a]), request.minutes && t.history.minutes(request.minutes), request.level && t.difficulty[request.level], (request.noGear || request.gear.length > 0) && `${tc.equipment}: ${gear}`,
-    ...request.without.map((k) => tc.without(eqByKey.get(k)?.label ?? k)), ...request.avoid.map(tc.without), request.noJumps && tc.noJumps].filter((x): x is string => !!x);
+    ...request.without.map((k) => tc.without(eqByKey.get(k)?.label ?? k)), ...request.avoid.map(tc.without), ...request.avoidAreas.map((a) => tc.without(AREA_LABEL[a])), ...request.care.areas.map((a) => tc.easyOn(tc.profile.areas[a])), request.noJumps && tc.noJumps].filter((x): x is string => !!x);
   const set = (patch: Partial<WorkoutRequest>) => ask(text, { ...request, ...patch });
   return (
     <>
       <ProfileHint profile={profile} openProfile={openProfile} />
       <section className={card}>
         <DescribeForm key={text} label={tc.describe} onSubmit={(x) => ask(x, parseRequest(x))} />
-        {(plan || busy) && (
+        {request.warning && <SafetyCard typed />}
+        {(plan || busy) && !request.warning && (
           <div className="space-y-2">
             {isUnderstood(request) || read.length > 0
               ? <p className="text-[15px]"><span className="font-semibold">{tc.readAs}:</span> {read.join(' · ')}</p>
@@ -158,6 +161,7 @@ export function CreateView({ profile, openProfile }: ViewProps) {
             <details>
               <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-accent">{tc.adjust}</summary>
               <div className="space-y-4 pt-1">
+                <ChipRow label={tc.profile.care} scroll active={request.care.areas as string[]} onPick={(k) => { const a = k as BodyArea; set({ care: { ...request.care, areas: request.care.areas.includes(a) ? request.care.areas.filter((x) => x !== a) : [...request.care.areas, a] } }); }} options={BODY_AREAS.map((a) => ({ key: a as string, label: tc.profile.areas[a] }))} />
                 <ChipRow label={tc.kind} scroll active={request.theme ?? ''} onPick={(k) => set({ theme: (k || undefined) as Theme | undefined })} options={[{ key: '', label: tc.anyKind }, ...THEMES.map((k) => ({ key: k as string, label: THEME_LABEL[k] }))]} />
                 <ChipRow label={tc.area} scroll active={request.areas.length ? request.areas : ['']} onPick={(a) => set({ areas: !a ? [] : request.areas.includes(a as Area) ? request.areas.filter((x) => x !== a) : [...request.areas, a as Area] })}
                   options={[{ key: '', label: tc.fullBody }, ...AREAS.map((a) => ({ key: a as string, label: AREA_LABEL[a] }))]} />
@@ -171,7 +175,7 @@ export function CreateView({ profile, openProfile }: ViewProps) {
         )}
       </section>
       {busy && !plan && <p role="status" className="text-center text-muted">{tc.building}</p>}
-      {plan && (
+      {plan && !request.warning && (
         <div aria-busy={busy} className={`space-y-3 ${busy ? 'opacity-50' : ''}`}>
           <PlanView key={plan.id} state={plan} onChange={(p) => setPlan('create', p)} />
           {plan.plan.sessions.length > 0 && <button disabled={busy} onClick={() => void build(request, shuffle + 1)} className={secondary}>{tc.other}</button>}
