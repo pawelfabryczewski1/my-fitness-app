@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { diffDays, firstOfMonth, plusDays, plusMonths } from '../../domain/calendar/time';
 import { isMarkedRest, isRestDay } from '../../domain/calendar/day';
-import { unplannedSessions } from '../../domain/calendar/schedule';
-import { dateIn } from '../../domain/calendar/time';
 import { matchesPlan, NO_PLAN_FILTER, planFilterCount, type PlanFilter } from '../../domain/planner/filter';
 import { adherence, counts, LEVEL_ROWS, planStats, type PlanStats } from '../../domain/planner/stats';
 import { t } from '../../i18n/en';
@@ -11,6 +10,7 @@ import { Chip } from '../../ui/Chip';
 import { EmptyState } from '../../ui/EmptyState';
 import { ScreenDialog } from '../../ui/ScreenDialog';
 import { fmtDay } from '../calendar/calendarUI';
+import { UnplannedCard } from '../calendar/parts';
 import { choice, field, Labeled } from './fields';
 import { EXTERNAL } from './look';
 import { Card, Goals, levelName, Levels, Mix, TimeSplit } from './Overview';
@@ -24,20 +24,20 @@ const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : '�
 /** The numbers behind the board, for the same period, with a table beside every chart. */
 export function StatisticsDialog({ plan, date, scope: first, onClose }: { plan: Plan; date: string; scope: 'week' | 'month'; onClose: () => void }) {
   const { data, ctx } = plan;
+  const navigate = useNavigate();
   const [scope, setScope] = useState<Scope>(first);
   const [at, setAt] = useState(date);
   const [own, setOwn] = useState(() => ({ from: plan.weekOf(date), to: plusDays(plan.weekOf(date), 6) }));
   const [filter, setFilter] = useState<PlanFilter>(NO_PLAN_FILTER);
   const [from, to] = scope === 'week' ? [plan.weekOf(at), plusDays(plan.weekOf(at), 6)] : scope === 'month' ? [firstOfMonth(at), plusDays(plusMonths(firstOfMonth(at), 1), -1)] : [own.from, own.to];
   const good = !!from && !!to && diffDays(from, to) >= 0 && diffDays(from, to) <= 366;
-  const items = useMemo(() => (good ? plan.items(from, to) : []), [plan, from, to, good]);
+  const items = useMemo(() => (good ? plan.counted(from, to) : []), [plan, from, to, good]);
   const filtered = planFilterCount(filter) > 0;
   const shown = useMemo(() => (filtered ? items.filter((i) => matchesPlan(i, filter)) : items), [items, filter, filtered]);
   const full = useMemo(() => (good ? planStats(items, from, to, ctx.timeZone) : undefined), [items, from, to, ctx.timeZone, good]);
   const s = useMemo(() => (good ? planStats(shown, from, to, ctx.timeZone) : undefined), [shown, from, to, ctx.timeZone, good]);
   const due = adherence(items, from, to, ctx.now, data.today);
   const restDays = good ? Array.from({ length: diffDays(from, to) + 1 }, (_, k) => plusDays(from, k)).filter((d) => isMarkedRest(d, data.cal) || isRestDay(d, data.cal, data.schedule.filter((e) => e.date === d))).length : 0;
-  const extra = unplannedSessions(data.sessions, data.schedule).filter((x) => { const d = dateIn(x.startedAt, ctx.timeZone); return d >= from && d <= to; });
   const move = (dir: 1 | -1) => setAt(scope === 'month' ? plusMonths(firstOfMonth(at), dir) : plusDays(at, dir * 7));
   const set = (f: Partial<PlanFilter>) => setFilter({ ...NO_PLAN_FILTER, ...f });
   const chips = [
@@ -71,7 +71,7 @@ export function StatisticsDialog({ plan, date, scope: first, onClose }: { plan: 
               <Card title={ts.total}>
                 <TimeSplit s={s} />
                 <dl className="mt-2 border-t border-line pt-2 text-[15px]">
-                  <Fact name={ts.app} value={`${s.app.n} · ${planLen(s.app.sec)}`} /><Fact name={ts.training} value={`${s.training.n} · ${planLen(s.training.sec)}`} /><Fact name={ts.game} value={`${s.game.n} · ${planLen(s.game.sec)}`} />
+                  <Fact name={ts.app} value={`${s.app.n} · ${planLen(s.app.sec)}`} />{s.unplanned.n > 0 && <Fact name={ts.unplanned} value={`${s.unplanned.n} · ${planLen(s.unplanned.sec)}`} />}<Fact name={ts.training} value={`${s.training.n} · ${planLen(s.training.sec)}`} /><Fact name={ts.game} value={`${s.game.n} · ${planLen(s.game.sec)}`} />
                   <Fact name={ts.activeDays} value={String(s.activeDays)} /><Fact name={ts.restDays} value={String(restDays)} />
                   {s.carriedSec > 0 && <Fact name={ts.carried} value={planLen(s.carriedSec)} />}
                 </dl>
@@ -88,11 +88,11 @@ export function StatisticsDialog({ plan, date, scope: first, onClose }: { plan: 
                 <dl className="text-[15px]">
                   <Fact name={ts.adherence} value={due.share === undefined ? '–' : `${pct(due.done, due.due)} (${ts.of(due.done, due.due)})`} /><Fact name={ts.donePlanned} value={planLen(s.done.plannedSec)} /><Fact name={ts.doneActual} value={s.done.n && s.done.unknown === s.done.n ? '–' : planLen(s.done.actualSec)} />
                 </dl>
-                <p className="mt-1 text-sm text-muted">{[due.share === undefined ? ts.noneDue : ts.adherenceHelp, s.done.unknown > 0 && ts.unknown(s.done.unknown), extra.length > 0 && ts.extra(extra.length, planLen(extra.reduce((n, x) => n + x.activeDurationMs / 1000, 0)))].filter(Boolean).join(' ')}</p>
+                <p className="mt-1 text-sm text-muted">{[due.share === undefined ? ts.noneDue : ts.adherenceHelp, s.done.unknown > 0 && ts.unknown(s.done.unknown), s.unplanned.n > 0 && ts.extra(s.unplanned.n)].filter(Boolean).join(' ')}</p>
               </Card>
             </>}
             <Card title={ts.goals}>{scope !== 'week' ? <p className="text-muted">{ts.goalsWeek}</p> : data.cal.planner?.goalMinutes || data.cal.planner?.goalWorkouts ? <><Goals s={full} prefs={data.cal.planner} /><p className="mt-2 text-sm text-muted">{data.cal.planner.goalExternal ? ts.goalExternal : ts.goalApp}</p></> : <p className="text-muted">{ts.noGoals}</p>}</Card>
-            {filtered && <section aria-label={ts.matching} className="space-y-2"><h3 className="font-bold">{ts.matching}</h3>{shown.filter(counts).map((i) => <div key={i.id}><p className="mb-0.5 text-sm text-muted">{fmtDay(i.date)}</p><PlanCard i={i} wide onOpen={() => openItem(i)} /></div>)}</section>}
+            {filtered && <section aria-label={ts.matching} className="space-y-2"><h3 className="font-bold">{ts.matching}</h3>{shown.filter(counts).map((i) => <div key={i.id}><p className="mb-0.5 text-sm text-muted">{fmtDay(i.date)}</p>{i.session ? <UnplannedCard s={i.session} tz={ctx.timeZone} onOpen={() => { onClose(); navigate(`/history/${i.session!.id}`); }} /> : <PlanCard i={i} wide onOpen={() => openItem(i)} />}</div>)}</section>}
             <div className="h-4" />
           </>
         )}

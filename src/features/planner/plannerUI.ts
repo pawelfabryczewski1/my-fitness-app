@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { commitPlan, type PlanChange } from '../../data/plannerRepo';
 import { mondayOf, plusDays, weekdayOf } from '../../domain/calendar/time';
 import type { PlanContext, PlanOp } from '../../domain/planner/changes';
-import { planItems, planRevision, type PlanItem } from '../../domain/planner/plan';
+import { countedItems, planItems, planRevision, type PlanItem } from '../../domain/planner/plan';
 import type { CommitmentKind, SavedWeek } from '../../domain/planner/types';
 import type { ScheduledWorkout } from '../../domain/types';
 import { t } from '../../i18n/en';
@@ -51,7 +51,13 @@ export interface Plan {
   ctx: PlanContext;
   /** Everything on these days; asked twice, worked out once. */
   items: (from: string, to: string) => PlanItem[];
+  /** The same, with what was done without being planned. For totals and lists. */
+  counted: (from: string, to: string) => PlanItem[];
   weekOf: (date: string) => string;
+}
+function once(find: Plan['items']): Plan['items'] {
+  const known = new Map<string, PlanItem[]>();
+  return (from, to) => { const k = `${from}/${to}`; let r = known.get(k); if (!r) known.set(k, (r = find(from, to))); return r; };
 }
 export function usePlan(): Plan | undefined {
   const data = useCalendarData();
@@ -59,11 +65,11 @@ export function usePlan(): Plan | undefined {
   return useMemo(() => {
     if (!data) return undefined;
     const ctx: PlanContext = { schedule: data.schedule, commitments: data.commitments, circuits: data.circuits, exMap: data.exMap, sessions: data.sessions, timeZone: data.cal.timeZone, now: Math.max(minute, Date.now()), cal: data.cal };
-    const known = new Map<string, PlanItem[]>();
     const first = data.cal.planner?.weekStart ?? 0;
     return {
       data, ctx,
-      items: (from, to) => { const k = `${from}/${to}`; let r = known.get(k); if (!r) known.set(k, (r = planItems(ctx, from, to))); return r; },
+      items: once((from, to) => planItems(ctx, from, to)),
+      counted: once((from, to) => countedItems(ctx, from, to)),
       weekOf: (d) => (first ? plusDays(d, -((weekdayOf(d) - first + 7) % 7)) : mondayOf(d)),
     };
   }, [data, minute]);

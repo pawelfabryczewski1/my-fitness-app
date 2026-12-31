@@ -39,7 +39,7 @@ export function DayPlan({ plan, date, show, onOpen, heading = true, stacked }: {
   const { data, ctx } = plan;
   const all = plan.items(date, date);
   const items = all.filter(show);
-  const stats = planStats(all, date, date, ctx.timeZone);
+  const stats = planStats(plan.counted(date, date), date, date, ctx.timeZone);
   const gaps = gapsOn(plan, date);
   const rest = isRestDay(date, data.cal, data.schedule.filter((e) => e.date === date));
   const done = sessionsOn(plan, date);

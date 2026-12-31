@@ -48,7 +48,7 @@ export function WeekBoard({ plan, start, show, onOpen, onDay }: Props) {
   const days = daysOf(start);
   const { data, ctx } = plan;
   const all = plan.items(start, days[6]);
-  const stats = planStats(all, start, days[6], ctx.timeZone);
+  const stats = planStats(plan.counted(start, days[6]), start, days[6], ctx.timeZone);
   const lanes = (['any', 'am', 'pm'] as const).map((lane) => ({ lane, cells: days.map((d) => all.filter((i) => i.date === d && laneFor(i) === lane && show(i))) }));
   const dragging = !!useDndContext().active;
   const extra = days.map((d) => sessionsOn(plan, d));
@@ -98,14 +98,13 @@ export function WeekBoard({ plan, start, show, onOpen, onDay }: Props) {
 export function WeekStrip({ plan, start, show, onOpen, onDay, date }: Props & { date: string }) {
   const days = daysOf(start);
   const { data, ctx } = plan;
-  const all = plan.items(start, days[6]);
-  const stats = planStats(all, start, days[6], ctx.timeZone);
+  const stats = planStats(plan.counted(start, days[6]), start, days[6], ctx.timeZone);
   return (
     <div>
       <div className="sticky top-0 z-10 -mx-4 mb-3 grid grid-cols-7 gap-1 border-b border-line bg-bg px-3 pt-1 pb-2">
         {days.map((d, k) => {
           const on = d === date;
-          const marks = all.filter((i) => i.date === d && show(i));
+          const marks = plan.counted(start, days[6]).filter((i) => i.date === d && show(i));
           const rest = isRestDay(d, data.cal, data.schedule.filter((e) => e.date === d));
           return (
             <button key={d} type="button" onClick={() => onDay(d)} aria-pressed={on} aria-current={d === data.today ? 'date' : undefined}

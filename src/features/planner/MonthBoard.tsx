@@ -37,7 +37,7 @@ function Mark({ i }: { i: PlanItem }) {
 function Cell({ plan, date, inMonth, items, board, chosen, onPick }: { plan: Plan; date: string; inMonth: boolean; items: PlanItem[]; board: boolean; chosen: boolean; onPick: () => void }) {
   const { setNodeRef, isOver } = useDroppable({ id: `day:${date}` });
   const { data, ctx } = plan;
-  const sec = planStats(plan.items(date, date), date, date, ctx.timeZone).sec;
+  const sec = planStats(plan.counted(date, date), date, date, ctx.timeZone).sec;
   const rest = isRestDay(date, data.cal, data.schedule.filter((e) => e.date === date));
   const today = date === data.today;
   const extra = sessionsOn(plan, date).length;

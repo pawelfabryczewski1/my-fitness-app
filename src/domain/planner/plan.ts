@@ -1,5 +1,5 @@
 // One list for the board, free time, statistics and suggestions: planned workouts and commitments side by side.
-import { displayStatus, live } from '../calendar/schedule';
+import { displayStatus, live, matchSession, unplannedSessions } from '../calendar/schedule';
 import { dateIn, plusDays, timeIn, zonedToUtc } from '../calendar/time';
 import type { Circuit, Difficulty, Exercise, ScheduledWorkout, ScheduleStatus, WorkoutSession } from '../types';
 import { allOccurrences } from './commitments';
@@ -49,6 +49,8 @@ export interface PlanItem {
   doneAt?: number;
   /** The workout is gone, or not the length it was planned with. */
   review?: 'gone' | 'changed';
+  /** Done without being on the plan: only in the totals and lists, it never takes up time. */
+  session?: WorkoutSession;
   // commitments
   occurrence?: Occurrence;
   kind?: CommitmentKind;
@@ -104,6 +106,25 @@ export function planItems(d: PlanData, from: string, to: string): PlanItem[] {
   const other = allOccurrences(d.commitments, a, b).filter((o) => o.blockStart < end && o.blockEnd > start).map((o) => commitmentItem(o, d.timeZone));
   return [...app, ...other].sort(byTime);
 }
+
+/** Workouts done on these days without being planned, with the time really trained. Not part of `planItems`: they don't get in the way of anything. */
+export function unplannedItems(d: PlanData, from: string, to: string): PlanItem[] {
+  return unplannedSessions(d.sessions, d.schedule).flatMap((s): PlanItem[] => {
+    const date = dateIn(s.startedAt, d.timeZone);
+    if (date < from || date > to) return [];
+    const snap = s.circuitSnapshot?.blocks ? snapshotOf(s.circuitSnapshot, d.exMap) : undefined;
+    const seconds = Math.round(s.activeDurationMs / 1000);
+    const end = s.startedAt + seconds * 1000;
+    return [{
+      id: `session:${s.id}`, source: 'app', session: s, name: s.circuitSnapshot?.name ?? '', date, startTime: timeIn(s.startedAt, d.timeZone), endTime: timeIn(end, d.timeZone),
+      start: s.startedAt, end, seconds, actualSec: seconds, doneAt: s.startedAt, status: 'completed', locked: true, repeats: false,
+      type: snap?.type ?? 'other', level: snap?.level, tags: snap?.tags ?? [], equipment: snap?.equipment ?? [],
+    }];
+  });
+}
+/** What the totals count: the plan, and what was done besides it. One that was stopped early while it is still open on the plan counts there, not twice. */
+export const countedItems = (d: PlanData, from: string, to: string): PlanItem[] =>
+  [...planItems(d, from, to), ...unplannedItems(d, from, to).filter((i) => !matchSession(d.schedule, i.session!, d.timeZone))].sort(byTime);
 
 /** Changes whenever a planned workout or a commitment does, on this or another device. */
 export function planRevision(schedule: Pick<ScheduledWorkout, 'id' | 'updatedAt' | 'deletedAt'>[], commitments: Pick<Commitment, 'id' | 'updatedAt' | 'deletedAt'>[]): string {

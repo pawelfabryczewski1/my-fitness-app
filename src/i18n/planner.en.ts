@@ -170,12 +170,12 @@ export const plannerEn = {
 
   // overview and statistics
   stats: {
-    week: 'Week overview', month: 'Month overview', day: 'Day overview', time: 'Training time', sessions: (n: number) => plural(n, 'session'), workouts: (n: number) => plural(n, 'workout'), byLevel: 'Workouts by difficulty', mix: 'Workout mix', none: 'Nothing planned in this period.', noWorkouts: 'No LevelApp workouts in this period.',
+    week: 'Week overview', month: 'Month overview', day: 'Day overview', time: 'Training time', sessions: (n: number) => plural(n, 'session'), workouts: (n: number) => plural(n, 'workout'), byLevel: 'Workouts by difficulty', mix: 'Workout mix', none: 'Nothing planned or done in this period.', noWorkouts: 'No LevelApp workouts in this period.',
     scopes: { week: 'Week', month: 'Month', custom: 'Own dates' }, scope: 'Period', from: 'From', to: 'To', badRange: 'The last day has to be after the first, at most a year later.',
-    total: 'Scheduled time', app: 'LevelApp workouts', training: 'Training elsewhere', game: 'Games', activeDays: 'Active days', restDays: 'Marked rest days', unslotted: 'Without a set time', carried: 'Carried in from the day before the period',
+    total: 'Training time', app: 'LevelApp workouts', unplanned: 'Of these, not planned', training: 'Training elsewhere', game: 'Games', activeDays: 'Active days', restDays: 'Marked rest days', unslotted: 'Without a set time', carried: 'Carried in from the day before the period',
     approx: 'Some workouts are counted in repetitions, so their length is an estimate.', perDay: 'Per day', cumulative: 'In total so far', date: 'Day', table: 'Show as a table', chart: 'Show as a chart', level: 'Level', type: 'Kind', number: 'Number', minutes: 'Time', share: 'Share',
     externalNote: 'Training elsewhere and games are not part of the levels.', tags: 'Tags', tagsHelp: 'A workout counts in full for each of its tags, so these add up to more than the total.', filterBy: (name: string) => `Show only ${name}`, filtered: 'Shown', full: 'Whole plan', clear: 'Clear filters', matching: 'Matching sessions',
-    done: 'Planned and done', donePlanned: 'Planned length of what is done', doneActual: 'Really trained', unknown: (n: number) => `${plural(n, 'session')} without a recorded time`, extra: (n: number, len: string) => `Not planned, but done: ${plural(n, 'workout')}, ${len}. Not in these numbers.`,
+    done: 'Planned and done', donePlanned: 'Planned length of what is done', doneActual: 'Really trained', unknown: (n: number) => `${plural(n, 'session')} without a recorded time`, extra: (n: number) => `Without the ${plural(n, 'workout')} you did unplanned.`,
     adherence: 'Done, of what was due', adherenceHelp: 'LevelApp workouts whose time has come, skipped and missed ones included.', noneDue: 'Nothing was due yet.', of: (a: number, b: number) => `${a} of ${b}`,
     goals: 'Weekly targets', goalLeft: (x: string) => `${x} left`, goalMet: 'Reached', noGoals: 'No weekly targets. You can set some in the planner settings.', goalExternal: 'Training elsewhere counts.', goalApp: 'Only LevelApp workouts count.', goalsWeek: 'Targets are shown when you look at one week.',
   },
