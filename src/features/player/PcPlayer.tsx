@@ -84,7 +84,7 @@ export function PcPlayer({ circuit, timeline, state, now, exMap, actions, videoP
   const now_ = state.repsNow ?? p.targetReps ?? 0;
   const big = reps ? String(now_) : formatClock(v.rem ?? 0);
   const setText = p.style === 'emom' ? t.player.minute(p.round, p.roundsInBlock) : shown && shown.roundsInBlock > 1 ? t.tvLink.set(shown.round, shown.roundsInBlock) : undefined;
-  const goal = v.pace ?? v.target ?? (shown?.durationMs && !amrap ? `${Math.round(shown.durationMs / 1000)} s` : undefined);
+  const goal = v.pace ?? v.target ?? (shown?.durationMs && !amrap && !v.closing ? `${Math.round(shown.durationMs / 1000)} s` : undefined);
   const pct = Math.round(v.done * 100);
 
   return (
