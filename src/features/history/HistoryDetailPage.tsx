@@ -14,6 +14,8 @@ import { repeatUrl } from './HistoryRow';
 import { WorkoutMix } from '../balance/WorkoutMix';
 import { sessionTally } from '../../domain/history/outcome';
 import { ConfirmDialog } from '../../ui/Sheet';
+import { EffortPicker } from '../planner/Effort';
+import { plannerV2On } from '../planner/flag';
 import { t } from '../../i18n/en';
 import { Loading } from '../../ui/Loading';
 import { CorrectSheet } from '../challenges/CorrectSheet';
@@ -74,13 +76,13 @@ export function HistoryDetailPage() {
         {own && runs.map(({ x, i }) => <button key={i} onClick={() => setEditing(i)} className="mt-3 min-h-12 w-full max-w-md rounded-xl bg-surface-2 font-semibold">✎ {x.distanceM ? t.running.edit : t.running.addDistance}</button>)}
         {journey && !journey.deletedAt && <Link to={`/journeys/${journey.id}`} aria-label={`${t.history.journey}: ${journey.name}`} className="mt-2 inline-flex min-h-11 items-center"><JourneyMark j={journey} /></Link>}
 
-        <h2 className="mt-6 mb-2 text-lg font-semibold">{t.history.rpe}</h2>
-        <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10 pc:max-w-3xl" role="group" aria-label={t.history.rpe}>
+        <h2 className="mt-6 mb-2 text-lg font-semibold">{plannerV2On() ? t.planner.v2.rate.question : t.history.rpe}</h2>
+        {plannerV2On() ? <div className="pc:max-w-3xl"><EffortPicker label={t.planner.v2.rate.question} value={s.rpe} onChange={(rpe) => { void sessionsRepo.update(s.id, { rpe }); toast(t.ui.done.effort); }} /></div> : <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10 pc:max-w-3xl" role="group" aria-label={t.history.rpe}>
           {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
             <button key={n} aria-pressed={s.rpe === n} onClick={async () => { await sessionsRepo.update(s.id, { rpe: s.rpe === n ? undefined : n }); toast(t.ui.done.effort); }}
               className={`min-h-11 rounded-lg font-semibold ${s.rpe === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n}</button>
           ))}
-        </div>
+        </div>}
 
         {exMap && completed(s.sets).length > 0 && (
           <details className="group mt-6 rounded-2xl bg-surface px-4 py-1 pc:max-w-3xl">

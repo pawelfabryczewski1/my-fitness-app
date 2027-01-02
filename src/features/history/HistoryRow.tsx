@@ -33,7 +33,7 @@ export function HistoryRow({ s, data }: { s: WorkoutSession; data: CalendarData 
     <li {...tourBox} className="flex items-center gap-2 rounded-2xl bg-surface p-3">
       <Link {...tour('history.item')} to={`/history/${s.id}`} className="min-w-0 flex-1">
         <span className="block truncate text-[17px] font-semibold">{name}</span>
-        <span className="block text-sm text-muted">{fmtDay(dateIn(s.startedAt, tz))}, {timeIn(s.startedAt, tz)} · {formatDuration(s.activeDurationMs / 1000)}{s.rpe ? ` · ${t.history.effort(s.rpe)}` : ''}</span>
+        <span className="block text-sm text-muted">{fmtDay(dateIn(s.startedAt, tz))}, {timeIn(s.startedAt, tz)} · {formatDuration(s.activeDurationMs / 1000)}{s.rpe !== undefined ? ` · ${t.history.effort(s.rpe)}` : ''}</span>
         {run && <span className="block text-sm font-semibold tabular-nums">{formatKm(run.distanceM)} · {averages(run)}</span>}
         <span className="block text-sm"><span className={done ? 'font-semibold text-done' : 'text-muted'}>{t.history.exercisesDone(done)}</span>{skipped > 0 && <span className="text-muted"> · {t.history.skipped(skipped)}</span>}</span>
         {(journey || !isCompleted(s)) && <span className="mt-1 flex flex-wrap gap-2">{journey && <JourneyMark j={journey} />}{!isCompleted(s) && <StatusPill s="partial" />}</span>}

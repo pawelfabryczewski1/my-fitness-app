@@ -6,6 +6,11 @@ import { Picker } from './Picker';
 import { PlaceSheet } from './PlaceSheet';
 import { PrefsSheet } from './PlannerPrefs';
 import { StatisticsDialog } from './StatisticsDialog';
+import { appItem } from '../../domain/planner/plan';
+import { EffortBlock } from './EffortBlock';
+import { EffortSheet } from './EffortSheet';
+import { LoadSheet } from './LoadSheet';
+import { plannerV2On } from './flag';
 import { usePlan, type PlannerSheet } from './plannerUI';
 
 /** Every window of the planner, so Today, a workout and a journey can open them too. PlannerGate fetches it with the first one. */
@@ -17,10 +22,12 @@ export default function PlannerHost({ sheet: s, onClose }: { sheet: PlannerSheet
     case 'block': return <BlockSheet key={s.edit?.key ?? s.date} plan={plan} date={s.date} time={s.time} kind={s.kind} edit={s.edit} onClose={onClose} />;
     case 'place': return <PlaceSheet plan={plan} id={s.id} mode={s.mode} date={s.date} time={s.time} onClose={onClose} />;
     case 'commitment': return <CommitmentSheet plan={plan} id={s.id} date={s.key} onClose={onClose} />;
-    case 'entry': { const e = plan.data.schedule.find((x) => x.id === s.id); return e ? <EntrySheet e={e} data={plan.data} onClose={onClose} /> : null; }
+    case 'entry': { const e = plan.data.schedule.find((x) => x.id === s.id); return e ? <EntrySheet e={e} data={plan.data} onClose={onClose} extra={plannerV2On() && <EffortBlock plan={plan} i={appItem(e, plan.ctx)} />} /> : null; }
     case 'copy': return <CopySheet key={s.saved?.id} plan={plan} week={s.week} saved={s.saved} onClose={onClose} />;
     case 'saved': return <SavedWeeksSheet plan={plan} week={s.week} onClose={onClose} />;
     case 'stats': return <StatisticsDialog plan={plan} date={s.date} scope={s.scope} onClose={onClose} />;
+    case 'effort': return <EffortSheet key={s.id} plan={plan} id={s.id} date={s.date} onClose={onClose} />;
+    case 'load': return <LoadSheet plan={plan} date={s.date} onClose={onClose} />;
     case 'prefs': return <PrefsSheet cal={plan.data.cal} onClose={onClose} />;
   }
 }

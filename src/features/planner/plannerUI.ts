@@ -5,11 +5,15 @@ import { checkStorage } from '../../data/storageCheck';
 import { mondayOf, plusDays, weekdayOf } from '../../domain/calendar/time';
 import type { PlanContext, PlanOp } from '../../domain/planner/changes';
 import { countedItems, planItems, planRevision, type PlanItem } from '../../domain/planner/plan';
-import type { CommitmentKind, SavedWeek } from '../../domain/planner/types';
+import { effortBase } from '../../domain/planner/effort';
+import { RATINGS } from '../../domain/planner/ratings';
+import type { Commitment, CommitmentKind, SavedWeek } from '../../domain/planner/types';
+import type { Scenario } from '../../domain/planner/week';
 import type { ScheduledWorkout } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { toast } from '../../state/toastStore';
 import { fmtDay, useCalendarData, type CalendarData } from '../calendar/calendarUI';
+import { plannerV2On } from './flag';
 
 export type PlannerSheet =
   | { is: 'pick'; date: string; /** Missing = any time. */ time?: string; replace?: ScheduledWorkout; /** Minutes at most: for a shorter one. */ max?: number }
@@ -20,7 +24,16 @@ export type PlannerSheet =
   | { is: 'copy'; week: string; saved?: SavedWeek }
   | { is: 'saved'; week: string }
   | { is: 'stats'; date: string; scope: 'week' | 'month' }
-  | { is: 'prefs' };
+  | { is: 'prefs' }
+  // the second edition
+  | { is: 'effort'; id: string; date: string }
+  | { is: 'load'; date: string }
+  | { is: 'week'; week: string }
+  | { is: 'review'; week: string; /** A change of a commitment to be saved together with the review. */ pending?: PendingBlock; scenario?: Scenario }
+  | { is: 'four'; date: string; plan?: boolean }
+  | { is: 'group'; id: string; date: string }
+  | { is: 'muscles'; week: string };
+export interface PendingBlock { rows: Commitment[]; name: string }
 interface PlannerUI {
   sheet?: PlannerSheet;
   /** The page shows the picker beside the board itself. */
@@ -63,9 +76,10 @@ function once(find: Plan['items']): Plan['items'] {
 export function usePlan(): Plan | undefined {
   const data = useCalendarData();
   const minute = useMinute();
+  const effort = useMemo(() => (data && plannerV2On() ? effortBase(RATINGS, data.sessions, data.commitments, data.cal.planner?.personalEffort !== false) : undefined), [data]);
   return useMemo(() => {
     if (!data) return undefined;
-    const ctx: PlanContext = { schedule: data.schedule, commitments: data.commitments, circuits: data.circuits, exMap: data.exMap, sessions: data.sessions, timeZone: data.cal.timeZone, now: Math.max(minute, Date.now()), cal: data.cal };
+    const ctx: PlanContext = { schedule: data.schedule, commitments: data.commitments, circuits: data.circuits, exMap: data.exMap, sessions: data.sessions, timeZone: data.cal.timeZone, now: Math.max(minute, Date.now()), cal: data.cal, effort };
     const first = data.cal.planner?.weekStart ?? 0;
     return {
       data, ctx,
@@ -73,7 +87,7 @@ export function usePlan(): Plan | undefined {
       counted: once((from, to) => countedItems(ctx, from, to)),
       weekOf: (d) => (first ? plusDays(d, -((weekdayOf(d) - first + 7) % 7)) : mondayOf(d)),
     };
-  }, [data, minute]);
+  }, [data, minute, effort]);
 }
 
 /** Room for seven columns: a PC, or a tablet on its side. No phone is this tall and this wide. */

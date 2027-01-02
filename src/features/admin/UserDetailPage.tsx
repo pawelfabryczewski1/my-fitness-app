@@ -229,7 +229,7 @@ function TrainingInfo({ tr }: { tr: Training }) {
             <li key={i} className="flex gap-2 border-b border-line py-1">
               <span className="w-24 shrink-0 text-muted">{when(s.at)}</span>
               <span className="flex-1 truncate">{s.name}</span>
-              <span className="text-muted">{s.minutes} min{s.rpe ? ` · RPE ${s.rpe}` : ''}{s.completed ? '' : ' · ended early'}</span>
+              <span className="text-muted">{s.minutes} min{s.rpe !== null && s.rpe !== undefined ? ` · RPE ${s.rpe}` : ''}{s.completed ? '' : ' · ended early'}</span>
             </li>
           ))}</ul>
         </>

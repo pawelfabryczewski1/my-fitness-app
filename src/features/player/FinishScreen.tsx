@@ -2,6 +2,8 @@ import { useRef, useState, type ReactNode } from 'react';
 import { formatClock } from './RingClock';
 import { useFlushOnLeave } from '../../ui/useFlushOnLeave';
 import { formatBest, formatGain, type ExerciseHistory } from '../../domain/history/records';
+import { EffortPicker } from '../planner/Effort';
+import { plannerV2On } from '../planner/flag';
 import { t } from '../../i18n/en';
 
 interface Props {
@@ -25,6 +27,8 @@ interface Props {
   saved: boolean;
   failed: boolean;
   rpe?: number;
+  /** Planned against reported, once both are known. */
+  planned?: ReactNode;
   onRpe: (rpe: number | undefined) => void;
   notes: string;
   onNotes: (notes: string) => void;
@@ -39,7 +43,7 @@ interface Props {
 
 const clockText = (ms: number) => (formatClock(ms).includes(':') ? formatClock(ms) : `0:${formatClock(ms).padStart(2, '0')}`);
 
-export function FinishScreen({ complete, activeMs, exercises, sets, rounds, records, exerciseName, journey, quests, runs, weights, saved, failed, rpe, onRpe, notes, onNotes, onSave, onDelete, onRepeat, onHome, origin }: Props) {
+export function FinishScreen({ complete, activeMs, exercises, sets, rounds, records, exerciseName, journey, quests, runs, weights, saved, failed, rpe, planned, onRpe, notes, onNotes, onSave, onDelete, onRepeat, onHome, origin }: Props) {
   // Notes are kept shortly after the last key, and at once when you leave.
   const [text, setText] = useState(notes);
   const pending = useRef<string | undefined>(undefined);
@@ -108,13 +112,13 @@ export function FinishScreen({ complete, activeMs, exercises, sets, rounds, reco
           {!nothing && (
             <>
               {weights}
-              <h2 className="mt-6 mb-2 font-semibold">{t.finish.rpe}</h2>
-              <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
+              <h2 className="mt-6 mb-2 font-semibold">{plannerV2On() ? t.planner.v2.rate.question : t.finish.rpe}</h2>
+              {plannerV2On() ? <><EffortPicker label={t.planner.v2.rate.question} value={rpe} onChange={onRpe} />{planned}{rpe === undefined && <p className="text-sm text-muted">{t.planner.v2.rate.later}</p>}</> : <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
                 {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
                   <button key={n} onClick={() => onRpe(rpe === n ? undefined : n)} aria-pressed={rpe === n}
                     className={`min-h-14 rounded-xl text-xl font-bold ${rpe === n ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{n}</button>
                 ))}
-              </div>
+              </div>}
               <h2 className="mt-6 mb-2 font-semibold">{t.finish.notes}</h2>
               <textarea data-private value={text} onChange={(e) => write(e.target.value)} onBlur={flush} placeholder={t.finish.notesPlaceholder} aria-label={t.finish.notes} rows={3}
                 className="w-full rounded-2xl border border-line bg-surface p-3 text-[17px] placeholder:text-muted" />

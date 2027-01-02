@@ -6,6 +6,7 @@ import { planLen } from '../../i18n/planner.en';
 import { Icon } from '../../ui/Icon';
 import { fmtDay } from '../calendar/calendarUI';
 import { LevelBadge } from '../workouts/WorkoutMeta';
+import { EffortMark, effortWords, shownEffort } from './Effort';
 import { lookOf } from './look';
 
 const tp = t.planner;
@@ -17,9 +18,10 @@ export const briefName = (i: PlanItem) => { const end = i.level && ` (${t.diffic
 
 /** All of it in words: full date, start and end, kind, level, state. */
 export function spoken(i: PlanItem): string {
+  const effort = shownEffort(i);
   return [
     i.name, lookOf(i).label, fmtDay(i.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), i.startTime ? tp.until(i.startTime, i.endTime!) : i.source === 'app' ? tp.noTime : tp.allDay,
-    i.source === 'app' && lenOf(i), i.level && t.difficulty[i.level], t.calendar.status[i.status], i.repeats && tp.repeats, i.locked && i.status !== 'completed' && tp.locked,
+    i.source === 'app' && lenOf(i), i.level && t.difficulty[i.level], t.calendar.status[i.status], i.repeats && tp.repeats, i.locked && i.status !== 'completed' && tp.locked, effort && effortWords(effort),
   ].filter(Boolean).join(', ');
 }
 
@@ -39,6 +41,7 @@ export function PlanCard({ i, onOpen, wide, drag, extra }: { i: PlanItem; onOpen
   const look = lookOf(i);
   const can = !!drag && i.source === 'app' && !i.locked;
   const { setNodeRef, listeners, isDragging } = useDraggable({ id: i.id, disabled: !can });
+  const effort = shownEffort(i);
   const quiet = look.dark ? 'opacity-90' : 'text-muted';
   return (
     <button ref={setNodeRef} {...(can ? listeners : {})} type="button" onClick={onOpen} aria-label={spoken(i)} data-plan={i.source} title={wide ? undefined : i.name}
@@ -59,6 +62,7 @@ export function PlanCard({ i, onOpen, wide, drag, extra }: { i: PlanItem; onOpen
         {i.status === 'completed' && i.actualSec !== undefined && <span className={look.dark ? '' : 'font-semibold text-done'}>{t.calendar.trainedFor(planLen(i.actualSec))}</span>}
         {extra}
       </span>
+      {effort && <span className={`mt-1 block text-[13px] ${look.dark ? '' : 'text-text'}`}><EffortMark e={effort} long={wide} /></span>}
     </button>
   );
 }

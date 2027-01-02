@@ -3,14 +3,14 @@
 import { ulid } from 'ulid';
 import { clashes, commitmentError } from '../domain/planner/commitments';
 import { displacedBy, makeRoom, previewChanges, type PlanContext, type PlanOp, type PlanPreview } from '../domain/planner/changes';
-import { planRevision } from '../domain/planner/plan';
+import { appItem, planRevision } from '../domain/planner/plan';
 import { snapshotOf } from '../domain/planner/kinds';
-import type { Commitment, PlannerSettings, SavedWeek, SavedWeekItem } from '../domain/planner/types';
+import type { Commitment, PlannerSettings, SavedWeek, SavedWeekItem, StartPlan } from '../domain/planner/types';
 import { calendarDefaults } from '../domain/calendar/schedule';
 import { isMarkedRest } from '../domain/calendar/day';
 import { dateIn } from '../domain/calendar/time';
 import type { Circuit, Exercise, ScheduledWorkout } from '../domain/types';
-import { effortBase, workoutEffort } from '../domain/planner/effort';
+import { effortBase, isEffort, workoutEffort, type EffortEstimate } from '../domain/planner/effort';
 import { RATINGS } from '../domain/planner/ratings';
 import { plannerV2On } from '../features/planner/flag';
 import { db } from './db';
@@ -140,4 +140,18 @@ export const savedWeeksRepo = {
 
 export async function setLocked(id: string, locked: boolean) {
   await db.schedule.update(id, { locked: locked || undefined, updatedAt: Date.now() });
+}
+
+/** Your own expected effort of a planned workout; undefined = the estimate again. Only the effort: nothing moves. */
+export async function setEffort(id: string, effort: number | undefined, est?: EffortEstimate) {
+  if (effort !== undefined && !isEffort(effort)) return;
+  await db.schedule.update(id, { effort, ...(est && { est }), updatedAt: Date.now() });
+}
+
+/** What the plan expects of a workout at this moment. Taken when it starts, so later changes can't rewrite it. */
+export async function startPlanOf(id: string): Promise<StartPlan | undefined> {
+  const e = plannerV2On() ? await db.schedule.get(id) : undefined;
+  if (!e || e.deletedAt) return undefined;
+  const i = appItem(e, await planContext([e.workoutId]));
+  return { ...(i.expected?.value !== undefined && { effort: i.expected.value }), seconds: i.seconds };
 }
