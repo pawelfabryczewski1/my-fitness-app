@@ -201,6 +201,9 @@ const copy = {
   'settings.choose.finish': 'Choose a guide',
 
   // Release notes
+  'updates.planner-week.title': 'A planner that helps when your week changes',
+  'updates.planner-week.body': 'Set a time limit, targets and the hours to keep free before a match. Lost a day or only have ten minutes? Review week shows what could change, and you choose.',
+  'updates.planner-week.details': 'Workouts now show an expected effort, and Training load adds up your week. These scores are provisional until reviewed. Four weeks plans around your games. Nothing changes until you tap Apply, and one Undo takes it all back.',
   'updates.planner.title': 'Plan your whole training week',
   'updates.planner.body': 'The calendar is now the Planner, next to Workouts. Block the time of football practice or a game, add workouts that fit in between, and see your training time.',
   'updates.planner.details': 'Everything you had planned is still there. Open Block time for things that repeat every week, and change or cancel one date at a time. Copy week repeats a good week. Workouts can’t be planned over blocked time, and most changes have Undo.',

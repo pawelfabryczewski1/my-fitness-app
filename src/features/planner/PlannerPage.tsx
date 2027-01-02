@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { DndContext, DragOverlay, PointerSensor, TouchSensor, pointerWithin, useSensor, useSensors, type DragEndEvent, type DragMoveEvent } from '@dnd-kit/core';
 import { updatePlanner } from '../../data/plannerRepo';
 import { usePc } from '../../app/pc';
@@ -25,6 +25,9 @@ import { TYPE_ICON } from './look';
 import { MonthBoard } from './MonthBoard';
 import { UnplannedCard } from '../calendar/parts';
 import { Overview } from './Overview';
+import { plannerV2On } from './flag';
+import { GroupCard, grouped, setCompact, useCompact } from './groups';
+import { WeekSummary } from './WeekSummary';
 import { PlanCard } from './PlanCard';
 import { Picker } from './Picker';
 import { applyOps, openItem, openPlanner, useBoard, usePlan, usePlannerUI, type Plan } from './plannerUI';
@@ -66,7 +69,9 @@ export function PlannerPage() {
   const [sheet, setSheet] = useState<'more' | 'filter'>();
   const [drop, setDrop] = useState<Drop>();
   const [dragging, setDragging] = useState<string>();
+  const location = useLocation();
   const wide = useBoard();
+  const compact = useCompact();
   const pc = usePc();
   const { sheet: open, setDocked, close } = usePlannerUI();
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }), useSensor(TouchSensor, { activationConstraint: { delay: 220, tolerance: 8 } }));
@@ -76,7 +81,7 @@ export function PlannerPage() {
   // The day in view is part of the address, so Back, a reload and another view return to it.
   const asked = params.get('date');
   const date = isDate(asked) ? asked : plan?.data.today ?? '';
-  const setDate = (d: string) => setParams((p) => { if (d === plan?.data.today) p.delete('date'); else p.set('date', d); return p; }, { replace: true });
+  const setDate = (d: string) => setParams((p) => { if (d === plan?.data.today) p.delete('date'); else p.set('date', d); return p; }, { replace: true, state: location.state });
 
   // From a phone calendar event or a notification: /calendar?open=<id>
   const toOpen = params.get('open');
@@ -119,6 +124,8 @@ export function PlannerPage() {
   };
   const held = dragging ? data.schedule.find((x) => x.id === dragging) : undefined;
   const props = { plan, show, onOpen: openItem };
+  const v2 = plannerV2On();
+  const four = (location.state as { four?: string } | null)?.four;
   const firstUse = !data.cal.planner?.started && !data.commitments.length;
   const iconBtn = 'flex size-11 shrink-0 items-center justify-center rounded-xl bg-surface-2';
 
@@ -129,6 +136,7 @@ export function PlannerPage() {
           <header className="pt-safe border-b border-line px-4 pb-2 pc:px-8 pc:pb-3">
             <div className="flex items-center gap-2">
               <h1 className="min-w-0 flex-1 truncate text-2xl font-bold max-[559px]:sr-only sideways:sr-only">{tp.title}</h1>
+              {v2 && <button type="button" onClick={() => openPlanner({ is: 'four', date })} className="flex min-h-11 items-center gap-2 rounded-xl px-3 font-semibold max-[1099px]:hidden"><Icon name="grid" className="size-5" />{tp.v2.four.title}</button>}
               <button type="button" onClick={() => openPlanner({ is: 'copy', week: date })} className="flex min-h-11 items-center gap-2 rounded-xl px-3 font-semibold max-[1099px]:hidden"><Icon name="copy" className="size-5" />{tp.copyWeek}</button>
               <button type="button" onClick={() => setSheet('filter')} aria-label={`${tp.filter.title}${filters ? `, ${filters}` : ''}`} className={`${iconBtn} max-[699px]:hidden ${filters ? 'bg-accent! text-on-accent' : ''}`}><Icon name="filter" className="size-5" /></button>
               <button type="button" onClick={() => setSheet('more')} aria-label={tp.more} aria-haspopup="dialog" className={`${iconBtn} max-[699px]:hidden`}><Icon name="more" className="size-6" /></button>
@@ -154,6 +162,8 @@ export function PlannerPage() {
           </header>
 
           <div {...tour('calendar.days')} className="flex-1 overflow-y-auto px-4 pt-3 pb-8 pc:px-8">
+            {v2 && four && <button type="button" onClick={() => openPlanner({ is: 'four', date: four })} className="mb-1 min-h-11 font-semibold text-accent">‹ {tp.v2.four.back}</button>}
+            {v2 && <WeekSummary key={week} plan={plan} date={date} />}
             {firstUse && <FirstUse />}
             {(view !== 'day' || date === today) && <MissedBanner data={data} onOpen={(id) => openPlanner({ is: 'entry', id })} />}
             {view === 'week' && (wide ? <WeekBoard {...props} start={week} onDay={(d) => { setDate(d); setView('day'); }} /> : <WeekStrip {...props} start={week} date={date} onDay={setDate} />)}
@@ -168,9 +178,10 @@ export function PlannerPage() {
 
       {sheet === 'more' && (
         <Sheet title={tp.more} onClose={() => setSheet(undefined)}>
-          {([['copy', tp.copyWeek, () => openPlanner({ is: 'copy', week: date })], ['repeat', tp.savedWeeks, () => openPlanner({ is: 'saved', week: date })], ['bars', tp.statistics, () => openPlanner({ is: 'stats', date, scope: view === 'month' ? 'month' : 'week' })], ['filter', `${tp.filter.title}${filters ? ` · ${filters}` : ''}`, () => setSheet('filter')], ['settings', tp.settings, () => openPlanner({ is: 'prefs' })]] as const).map(([icon, name, run]) => (
+          {([...(v2 ? [['grid', tp.v2.four.title, () => openPlanner({ is: 'four', date })], ['target', tp.v2.prefs.title, () => openPlanner({ is: 'week', week })], ['power', tp.v2.load.title, () => openPlanner({ is: 'load', date })], ['fullBody', tp.v2.muscles.title, () => openPlanner({ is: 'muscles', week })]] as const : []), ['copy', tp.copyWeek, () => openPlanner({ is: 'copy', week: date })], ['repeat', tp.savedWeeks, () => openPlanner({ is: 'saved', week: date })], ['bars', tp.statistics, () => openPlanner({ is: 'stats', date, scope: view === 'month' ? 'month' : 'week' })], ['filter', `${tp.filter.title}${filters ? ` · ${filters}` : ''}`, () => setSheet('filter')], ['settings', tp.settings, () => openPlanner({ is: 'prefs' })]] as const).map(([icon, name, run]) => (
             <SheetButton key={name} onClick={() => { setSheet(undefined); run(); }}><Icon name={icon} className="mr-3 size-6 shrink-0 text-muted" />{name}</SheetButton>
           ))}
+          {v2 && <div className="mt-2"><p className="mb-1 text-sm font-semibold text-muted">{tp.v2.group.density}</p><div className="grid grid-cols-2 gap-2">{([[true, tp.v2.group.compact], [false, tp.v2.group.full]] as const).map(([on, name]) => <button key={name} type="button" aria-pressed={compact === on} onClick={() => setCompact(on)} className={`min-h-12 rounded-xl font-semibold ${compact === on ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{name}</button>)}</div></div>}
           <div className="h-3" />
         </Sheet>
       )}
@@ -205,6 +216,7 @@ function FirstUse() {
 /** From the week in view on, day by day, only days with something on them. */
 function List({ plan, from, show, onOpen, onAdd, onClear }: { plan: Plan; from: string; show: (i: PlanItem) => boolean; onOpen: (i: PlanItem) => void; onAdd: () => void; onClear?: () => void }) {
   const [weeks, setWeeks] = useState(4);
+  const compact = useCompact();
   const navigate = useNavigate();
   const items = plan.counted(from, plusDays(from, weeks * 7 - 1)).filter(show);
   const days = Array.from({ length: weeks }, (_, k) => daysOf(plusDays(from, k * 7))).flat().filter((d) => items.some((i) => i.date === d));
@@ -214,7 +226,7 @@ function List({ plan, from, show, onOpen, onAdd, onClear }: { plan: Plan; from: 
       {days.map((d) => (
         <section key={d} aria-label={fmtDay(d)}>
           <h2 className={`mb-1 text-sm font-bold tracking-wide uppercase ${d === plan.data.today ? 'text-accent' : 'text-muted'}`}>{fmtDay(d, { weekday: 'long', day: 'numeric', month: 'short' })}{d === plan.data.today ? ` · ${t.calendar.today}` : ''}</h2>
-          <div className="space-y-2">{items.filter((i) => i.date === d).map((i) => (i.session ? <UnplannedCard key={i.id} s={i.session} tz={plan.ctx.timeZone} onOpen={() => navigate(`/history/${i.session!.id}`)} /> : <PlanCard key={i.id} i={i} wide onOpen={() => onOpen(i)} />))}</div>
+          <div className="space-y-2">{grouped(items.filter((i) => i.date === d), plan.items(d, d), compact).map((i) => (Array.isArray(i) ? <GroupCard key={i[0].id} g={i} plan={plan} wide /> : i.session ? <UnplannedCard key={i.id} s={i.session} tz={plan.ctx.timeZone} onOpen={() => navigate(`/history/${i.session!.id}`)} /> : <PlanCard key={i.id} i={i} warn={plan.warn(i)} wide onOpen={() => onOpen(i)} />))}</div>
         </section>
       ))}
       {weeks < 52 && <button type="button" onClick={() => setWeeks(weeks + 4)} className="min-h-12 w-full rounded-xl bg-surface-2 font-semibold">{t.ui.scrollOn}</button>}

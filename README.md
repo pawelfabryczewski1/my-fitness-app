@@ -86,7 +86,7 @@ The same workflow publishes https://levelapp.uk on Cloudflare once its two secre
 - Manual test checklist: `docs/TEST-today-styles.md`.
 
 ## Training planner and calendar
-- Train → Planner: workouts, training elsewhere, games and busy time in one plan. How it works, migration and switching it off: [docs/PLANNER.md](docs/PLANNER.md) (D178). Manual test checklist: `docs/TEST-planner.md`.
+- Train → Planner: workouts, training elsewhere, games and busy time in one plan. How it works, migration and switching it off: [docs/PLANNER.md](docs/PLANNER.md) (D178). Manual test checklist: `docs/TEST-planner.md`. Second edition with effort, training load, Review week and four weeks: [docs/PLANNER-V2.md](docs/PLANNER-V2.md) (D182), checks in `docs/TEST-planner-v2.md`.
 - Under it: the calendar (its own page is only used with `VITE_PLANNER=off`), today's training on the Today screen, scheduling with repeats, journey planning. Logic in `src/domain/calendar/` (time zones, RRULE, scheduling, .ics), screens in `src/features/calendar/`.
 - Phone calendar subscription feed and push reminders run on Supabase (`supabase/`): setup in [docs/SETUP-calendar-sync.md](docs/SETUP-calendar-sync.md). Without it, .ics export still works.
 - Manual test checklist: `docs/TEST-calendar.md`.

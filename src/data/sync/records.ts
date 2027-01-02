@@ -31,7 +31,7 @@ export function clean<T>(x: T): T {
 // ---------- settings ----------
 
 /** Belongs to this browser: what was added to its database, its voices, TV, calendar link and push reminders. */
-const DEVICE_ONLY = ['id', 'seedVersion', 'presetsAdded', 'journeysAdded', 'journeyUpdatesDone', 'adminMode', 'calendarSync', 'tv', 'voiceName'] as const satisfies (keyof Settings)[];
+const DEVICE_ONLY = ['id', 'seedVersion', 'presetsAdded', 'journeysAdded', 'journeyUpdatesDone', 'adminMode', 'calendarSync', 'tv', 'voiceName', 'planChange'] as const satisfies (keyof Settings)[];
 const without = (x: object, keys: readonly string[]): Data => Object.fromEntries(Object.entries(x).filter(([k, v]) => v !== undefined && !keys.includes(k)));
 const pick = (x: object, keys: readonly string[]): Data => Object.fromEntries(Object.entries(x).filter(([k, v]) => v !== undefined && keys.includes(k)));
 const PRISTINE = canon(without(DEFAULT_SETTINGS, DEVICE_ONLY));

@@ -38,7 +38,7 @@ export function occurrenceOf(c: Commitment, key: string): Occurrence | undefined
   const { cancelled: _, ...own } = (x ?? {}) as Exclude<CommitmentException, { cancelled: true }>;
   const f: CommitmentFields = {
     kind: c.kind, title: c.title, sport: c.sport, note: c.note, startTime: c.startTime, endTime: c.endTime, allDay: c.allDay, days: c.days,
-    beforeMin: c.beforeMin, afterMin: c.afterMin, reminder: c.reminder, date: key, ...own,
+    beforeMin: c.beforeMin, afterMin: c.afterMin, reminder: c.reminder, effort: c.effort, playMin: c.playMin, date: key, ...own,
   };
   const whole = f.allDay || !f.startTime || !f.endTime;
   const start = zonedToUtc(f.date, whole ? '00:00' : f.startTime!, c.timeZone);
@@ -46,7 +46,7 @@ export function occurrenceOf(c: Commitment, key: string): Occurrence | undefined
     : zonedToUtc(f.endTime! <= f.startTime! ? plusDays(f.date, 1) : f.date, f.endTime!, c.timeZone);
   return {
     ...f, allDay: whole, id: `${c.id}|${key}`, commitmentId: c.id, key, timeZone: c.timeZone, start, end,
-    blockStart: start - f.beforeMin * 60_000, blockEnd: end + f.afterMin * 60_000, repeats: !!c.repeat, changed: !!x, log: c.logs?.[key],
+    blockStart: start - f.beforeMin * 60_000, blockEnd: end + f.afterMin * 60_000, repeats: !!c.repeat, changed: !!x, ownEffort: (own as Partial<CommitmentFields>).effort !== undefined && own.effort !== c.effort, log: c.logs?.[key],
   };
 }
 

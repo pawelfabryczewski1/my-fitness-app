@@ -1,6 +1,7 @@
 // Colour, icon and name of what is on the plan. A colour always comes with its icon and word.
 import type { CSSProperties } from 'react';
 import type { PlanItem } from '../../domain/planner/plan';
+import type { Band } from '../../domain/planner/effort';
 import type { TrainingType } from '../../domain/planner/types';
 import { t } from '../../i18n/en';
 import type { IconName } from '../../ui/Icon';
@@ -36,3 +37,9 @@ export function lookOf(i: Pick<PlanItem, 'source' | 'type' | 'kind'>): { icon: I
 }
 /** A plain colour for a dot or a bar. */
 export const markOf = (i: Pick<PlanItem, 'source' | 'type' | 'kind'>) => (i.source === 'app' ? TYPE_HUE[i.type ?? 'other'] : i.source === 'external' ? mix(EXTERNAL[i.kind === 'game' ? 'game' : 'training'], 70, 'text') : 'var(--color-muted)');
+
+/** Effort from green to red. The number and the word always stand beside it. */
+export const BAND_HUE: Record<Band, string> = { veryLight: '#3fa45b', light: '#3fa45b', moderate: '#d9a300', hard: '#ef7d22', veryHard: '#dc3545' };
+export const bandMark = (b: Band) => mix(BAND_HUE[b], 75, 'text');
+/** Time and load by where it comes from, the same in every chart. */
+export const SHARE = { app: '#3b76e8', external: mix('#22314f', 70, 'text') };

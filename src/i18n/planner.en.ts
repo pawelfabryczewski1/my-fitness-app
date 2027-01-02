@@ -1,4 +1,6 @@
 // Training planner strings (merged into en.ts as t.planner).
+import { plannerV2En } from './plannerV2.en';
+
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 /** 65 minutes = 1 h 05 min. Rounded once, here. */
 export const planLen = (seconds: number) => {
@@ -157,7 +159,7 @@ export const plannerEn = {
   },
   commitment: {
     counts: 'Counts as training time', busy: 'Keeps the time free', edit: 'Change', remove: 'Remove', removeTitle: (name: string) => `Remove ${name}?`, log: 'Note how it went', logTitle: 'How did it go?', minutes: 'Minutes trained', effort: 'How hard was it? (1–10)', noEffort: 'Not said', logSave: 'Save', logClear: 'Remove this note',
-    logged: (len: string, effort?: number) => `${len}${effort ? ` · effort ${effort} of 10` : ''}`, series: (days: string, every: number) => `Every ${every > 1 ? `${every} weeks on ` : ''}${days}`, changed: 'Different from the rest of its series',
+    logged: (len: string, effort?: number) => `${len}${effort !== undefined ? ` · effort ${effort} of 10` : ''}`, series: (days: string, every: number) => `Every ${every > 1 ? `${every} weeks on ` : ''}${days}`, changed: 'Different from the rest of its series',
     until: (d: string) => `until ${d}`, count: (n: number) => plural(n, 'time'),
   },
 
@@ -191,4 +193,5 @@ export const plannerEn = {
     goals: 'Weekly targets', goalMinutes: 'Minutes', goalWorkouts: 'Workouts', off: 'Off', goalExternal: 'Count training elsewhere and games', buffers: 'Usual time around commitments', before: 'Before (min)', after: 'After (min)', equipment: 'My equipment', zone: 'Time zone, reminders and rest days', done: 'Done',
   },
   today: { commitments: 'Also today' },
+  v2: plannerV2En,
 };

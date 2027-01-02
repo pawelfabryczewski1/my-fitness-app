@@ -5,8 +5,9 @@ import { ulid } from 'ulid';
 import { isMarkedRest } from '../calendar/day';
 import { live, newEntry, placed } from '../calendar/schedule';
 import { dateIn, diffDays, isTime, plusDays, timeIn, weekdayOf } from '../calendar/time';
-import type { CalendarSettings, ScheduledWorkout } from '../types';
+import type { CalendarSettings, Circuit, ScheduledWorkout } from '../types';
 import { conflictAt, findTimes, type FreeTime } from './availability';
+import { workoutEffort } from './effort';
 import { reservedMinutes, snapshotOf } from './kinds';
 import { appItem, countedItems, planItems, planRevision, type PlanData, type PlanItem } from './plan';
 import { planStats, type PlanStats } from './stats';
@@ -58,6 +59,7 @@ export function previewChanges(ctx: PlanContext, input: PlanOp[], period?: { fro
   const byId = new Map(ctx.schedule.map((e) => [e.id, e]));
   const usable = (id: string) => { const c = ctx.circuits.get(id); return c && !c.deletedAt && !c.isDraft ? c : undefined; };
   const cal = ctx.cal;
+  const estOf = (c: Circuit, seconds: number) => ctx.effort && { est: workoutEffort(c, seconds, ctx.effort) };
 
   const results = ops.map((op): OpResult => {
     if (op.action === 'add') {
@@ -68,7 +70,7 @@ export function previewChanges(ctx: PlanContext, input: PlanOp[], period?: { fro
       const { date, time } = split(op.localStart);
       const row: ScheduledWorkout = {
         ...newEntry({ workoutId: c.id, journeyId: op.journeyId, date, startTime: time, durationMin: op.durationMin ?? reservedMinutes(snap.seconds), reminderOffsets: op.reminders ?? cal.defaultReminders, note: op.note, timeZone: ctx.timeZone }, ctx.now),
-        id: op.id!, snap, ...(op.copyOf && { copyOf: op.copyOf }),
+        id: op.id!, snap, ...estOf(c, snap.seconds), ...(op.copyOf && { copyOf: op.copyOf }),
       };
       return { op, row, rest: isMarkedRest(date, cal) || undefined };
     }
@@ -85,7 +87,7 @@ export function previewChanges(ctx: PlanContext, input: PlanOp[], period?: { fro
       const snap = snapshotOf(c, ctx.exMap);
       // The place in a journey belongs to the workout that was there.
       const same = c.id === e.workoutId;
-      return { op, row: { ...base, workoutId: c.id, snap, durationMin: reservedMinutes(snap.seconds), status: 'planned', journeyId: same ? e.journeyId : undefined, journeySlot: same ? e.journeySlot : undefined } };
+      return { op, row: { ...base, workoutId: c.id, snap, durationMin: reservedMinutes(snap.seconds), status: 'planned', effort: same ? e.effort : undefined, est: estOf(c, snap.seconds)?.est, journeyId: same ? e.journeyId : undefined, journeySlot: same ? e.journeySlot : undefined } };
     }
     if (!valid(op.localStart)) return { op, problem: 'badTime' };
     const { date, time } = split(op.localStart);

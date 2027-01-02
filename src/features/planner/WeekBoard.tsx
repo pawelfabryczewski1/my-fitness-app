@@ -12,6 +12,7 @@ import { Icon } from '../../ui/Icon';
 import { fmtDay } from '../calendar/calendarUI';
 import { DayPlan, gapsOn, sessionsOn } from './DayPlan';
 import { markOf } from './look';
+import { GroupCard, grouped, useCompact } from './groups';
 import { PlanCard } from './PlanCard';
 import { openPlanner, type Plan } from './plannerUI';
 
@@ -30,12 +31,13 @@ export const laneTime = (plan: Plan, date: string, lane: BoardLane) => (lane ===
 function LaneCell({ plan, date, lane, items, onOpen }: { plan: Plan; date: string; lane: BoardLane; items: PlanItem[]; onOpen: (i: PlanItem) => void }) {
   const { setNodeRef, isOver } = useDroppable({ id: `lane:${date}:${lane}` });
   const [all, setAll] = useState(false);
-  const shown = all ? items : items.slice(0, items.length > FEW + 1 ? FEW : FEW + 1);
+  const list = grouped(items, plan.items(date, date), useCompact());
+  const shown = all ? list : list.slice(0, list.length > FEW + 1 ? FEW : FEW + 1);
   const add = `${tp.addTo(fmtDay(date, { weekday: 'long', day: 'numeric', month: 'long' }), tp.lanesLong[lane])}`;
   return (
     <div ref={setNodeRef} className={`group/lane flex min-w-0 flex-col gap-1.5 border-t border-l border-line p-1.5 ${lane === 'any' ? '' : 'min-h-34'} ${date === plan.data.today ? 'bg-accent/7' : ''} ${isOver ? 'ring-2 ring-accent ring-inset' : ''}`}>
-      {shown.map((i) => <PlanCard key={i.id} i={i} drag onOpen={() => onOpen(i)} />)}
-      {items.length > shown.length || all ? <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="min-h-9 rounded-lg text-sm font-semibold text-accent">{all ? tp.showLess : tp.moreItems(items.length - shown.length)}</button> : null}
+      {shown.map((i) => (Array.isArray(i) ? <GroupCard key={i[0].id} g={i} plan={plan} /> : <PlanCard key={i.id} i={i} warn={plan.warn(i)} drag onOpen={() => onOpen(i)} />))}
+      {list.length > shown.length || all ? <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="min-h-9 rounded-lg text-sm font-semibold text-accent">{all ? tp.showLess : tp.moreItems(list.slice(shown.length).flat().length)}</button> : null}
       <button type="button" onClick={() => openPlanner({ is: 'pick', date, time: laneTime(plan, date, lane) })} aria-label={add} title={add}
         className={`flex w-full items-center justify-center rounded-lg text-2xl text-muted ${items.length ? 'min-h-8' : lane === 'any' ? 'min-h-8' : 'min-h-11 flex-1'}`}>+</button>
     </div>

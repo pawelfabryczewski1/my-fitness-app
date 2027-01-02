@@ -43,6 +43,8 @@ import { TvLinkFeed } from '../tv/TvLinkFeed';
 import { Switch, TvScreenSheet } from '../tv/TvScreenSheet';
 import { settingsRepo } from '../../data/repositories';
 import { CueToggles, DEFAULT_TRANSITION_SEC } from './CueToggles';
+import { PlanCompare } from '../planner/PlanCompare';
+import { keepStartPlan, startPlanFor } from './startPlan';
 import { canResume, clearSaved, readSaved, resumeState, writeSaved, writeSeen } from './savedWorkout';
 import { t } from '../../i18n/en';
 import { useExplainerUI } from '../explainer/explainerStore';
@@ -192,7 +194,7 @@ export function PlayerPage() {
     const n = state.finishedAt!;
     return {
       id: sessionId, circuitId: active.id, journeyId: journey && !journey.deletedAt ? journey.id : undefined, circuitSnapshot: active, startedAt: state.startedAt, endedAt: n,
-      activeDurationMs: clock.activeMs(state, n), endedEarly: sets.some((x) => x.status !== 'completed'), sets, ...(late.counts && { counts: late.counts }), rpe: late.rpe, notes: late.notes, createdAt: n, updatedAt: n,
+      activeDurationMs: clock.activeMs(state, n), endedEarly: sets.some((x) => x.status !== 'completed'), sets, ...(late.counts && { counts: late.counts }), rpe: late.rpe, notes: late.notes, ...startPlanFor(state.startedAt), createdAt: n, updatedAt: n,
     };
   }, [state, timeline, active, sessionId, journey, late]);
   const save = useCallback(async () => {
@@ -261,6 +263,7 @@ export function PlayerPage() {
     const st = clock.startPlayer(n);
     setState(st);
     setNow(n);
+    void keepStartPlan(n, scheduleId);
     cuePhaseStart(timeline, 0, exMap, cues ?? settings);
   };
 
@@ -336,7 +339,7 @@ export function PlayerPage() {
         quests={done.length > 0 && <SessionQuests s={session} saved={!!stored} onCorrect={(c) => change(c)} />}
         runs={<AskDistances sets={sets} exMap={exMap} onChange={(next) => change({ sets: next })} />}
         weights={<WeightLog key={session.id} s={session} sessions={sessions ?? []} exMap={exMap} onChange={(next) => change({ sets: next })} />}
-        rpe={session.rpe} onRpe={(rpe) => change({ rpe })} notes={session.notes ?? ''} onNotes={(notes) => change({ notes: notes.trim() || undefined })}
+        rpe={session.rpe} planned={session.plan && session.rpe !== undefined && <PlanCompare s={session} />} onRpe={(rpe) => change({ rpe })} notes={session.notes ?? ''} onNotes={(notes) => change({ notes: notes.trim() || undefined })}
         onRepeat={again}
         onHome={() => { clearSaved(); navigate('/'); }}
         origin={scheduleId ? { label: t.finish.openCalendar, open: () => { clearSaved(); navigate('/calendar'); } }

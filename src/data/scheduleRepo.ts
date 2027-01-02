@@ -10,7 +10,7 @@ import { isCompleted } from '../domain/history/stats';
 import { dateIn, plusDays, weekdayOf } from '../domain/calendar/time';
 import { summarizeCircuit } from '../domain/summary/summary';
 import { reservedMinutes } from '../domain/planner/kinds';
-import { finishRows } from './plannerRepo';
+import { finishRows, startPlanOf } from './plannerRepo';
 
 export async function calendarSettings() {
   return calendarDefaults((await db.settings.get('settings'))?.calendar);
@@ -139,6 +139,9 @@ export const scheduleRepo = {
     const e = picked ?? matchSession(all, s, cs.timeZone);
     if (!e) return;
     const now = Date.now();
+    // What was planned, also for one that was not started from the calendar.
+    const plan = s.plan ? undefined : await startPlanOf(e.id);
+    if (plan) await db.sessions.update(s.id, { plan });
     await db.schedule.update(e.id, { status: 'completed', completedSessionId: s.id, updatedAt: now });
     if (e.journeyId && !s.journeyId) await db.sessions.update(s.id, { journeyId: e.journeyId, updatedAt: now });
     return e;

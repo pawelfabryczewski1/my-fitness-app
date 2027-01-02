@@ -3,13 +3,16 @@
 import { ulid } from 'ulid';
 import { clashes, commitmentError } from '../domain/planner/commitments';
 import { displacedBy, makeRoom, previewChanges, type PlanContext, type PlanOp, type PlanPreview } from '../domain/planner/changes';
-import { planRevision } from '../domain/planner/plan';
+import { appItem, planRevision } from '../domain/planner/plan';
 import { snapshotOf } from '../domain/planner/kinds';
-import type { Commitment, PlannerSettings, SavedWeek, SavedWeekItem } from '../domain/planner/types';
+import type { Commitment, PlannerSettings, SavedWeek, SavedWeekItem, StartPlan } from '../domain/planner/types';
 import { calendarDefaults } from '../domain/calendar/schedule';
 import { isMarkedRest } from '../domain/calendar/day';
 import { dateIn } from '../domain/calendar/time';
 import type { Circuit, Exercise, ScheduledWorkout } from '../domain/types';
+import { effortBase, isEffort, workoutEffort, type EffortEstimate } from '../domain/planner/effort';
+import { RATINGS } from '../domain/planner/ratings';
+import { plannerV2On } from '../features/planner/flag';
 import { db } from './db';
 
 /** Everything a check needs. Of workouts and exercises only those on the plan, unless `all`. */
@@ -21,7 +24,10 @@ export async function planContext(extra: string[] = [], now = Date.now()): Promi
   const live = [...new Set(schedule.filter((e) => !e.deletedAt).map((e) => e.workoutId))];
   const circuits = (await db.circuits.bulkGet([...new Set([...ids, ...live])])).filter((c): c is Circuit => !!c);
   const exercises = (await db.exercises.bulkGet([...new Set(circuits.flatMap((c) => c.blocks.flatMap((b) => b.exercises.map((x) => x.exerciseId))))])).filter((e): e is Exercise => !!e);
-  return { schedule, commitments, sessions: [], cal, timeZone: cal.timeZone, now, circuits: new Map(circuits.map((c) => [c.id, c])), exMap: new Map(exercises.map((e) => [e.id, e])) };
+  // Your own ratings of the workouts that are about to be planned.
+  const own = plannerV2On() && extra.length ? await db.sessions.where('circuitId').anyOf(extra).toArray() : [];
+  const effort = plannerV2On() ? effortBase(RATINGS, own, commitments, cal.planner?.personalEffort !== false) : undefined;
+  return { schedule, commitments, sessions: [], cal, timeZone: cal.timeZone, now, effort, circuits: new Map(circuits.map((c) => [c.id, c])), exMap: new Map(exercises.map((e) => [e.id, e])) };
 }
 
 /** Gives planned rows the facts of their workout as it is now, and moves them out of the way of commitments. */
@@ -31,14 +37,16 @@ export async function finishRows(rows: ScheduledWorkout[]): Promise<ScheduledWor
   const ctx = await planContext(open.map((r) => r.workoutId));
   const full = rows.map((r) => {
     const c = r.snap || r.deletedAt || r.status !== 'planned' ? undefined : ctx.circuits.get(r.workoutId);
-    return c ? { ...r, snap: snapshotOf(c, ctx.exMap) } : r;
+    if (!c) return r;
+    const snap = snapshotOf(c, ctx.exMap);
+    return { ...r, snap, ...(ctx.effort && { est: workoutEffort(c, snap.seconds, ctx.effort) }) };
   });
   return ctx.commitments.some((c) => !c.deletedAt) ? makeRoom(ctx, full) : full;
 }
 
 export interface PlanChange { ops?: PlanOp[]; commitments?: Commitment[] }
 export type CommitResult =
-  | { state: 'saved'; revision: string; undo: () => Promise<UndoResult>; rows: ScheduledWorkout[] }
+  | { state: 'saved'; revision: string; undo: () => Promise<UndoResult>; rows: ScheduledWorkout[]; /** Enough to undo it later. */ record: PlanRecord }
   /** The same change was saved already. */
   | { state: 'repeated'; revision: string }
   /** The plan changed since the preview, or something is in the way: nothing was saved. */
@@ -47,6 +55,8 @@ export interface UndoResult { undone: number; /** Changed again since, so left a
 
 type Row = ScheduledWorkout | Commitment;
 interface Change<T extends Row> { before?: T; after: T }
+/** One accepted batch with the way back. */
+export interface PlanRecord { at: number; rows: Change<ScheduledWorkout>[]; blocks: Change<Commitment>[]; restDates: string[] }
 
 async function clearRest(rows: ScheduledWorkout[]) {
   const s = await db.settings.get('settings');
@@ -56,7 +66,7 @@ async function clearRest(rows: ScheduledWorkout[]) {
   if (dates.size) await db.settings.update('settings', { calendar: { ...cal, restDates: Object.fromEntries(Object.entries(cal.restDates ?? {}).filter(([d]) => !dates.has(d))) } });
 }
 
-const tables = () => [db.schedule, db.commitments, db.settings, db.circuits, db.exercises];
+const tables = () => [db.schedule, db.commitments, db.settings, db.circuits, db.exercises, db.sessions];
 
 /** `base` = the revision of the preview the person saw. All of it is saved, or nothing. */
 export async function commitPlan(base: string, change: PlanChange, now = Date.now()): Promise<CommitResult> {
@@ -84,7 +94,7 @@ export async function commitPlan(base: string, change: PlanChange, now = Date.no
     await db.commitments.bulkPut(commitments);
     await clearRest(preview.rows);
     const touched = preview.rows.filter((r) => cal?.[r.date] === true).map((r) => r.date);
-    return { state: 'saved', rows: preview.rows, revision: planRevision(await db.schedule.toArray(), await db.commitments.toArray()), undo: () => undoPlan(rows, blocks, touched) };
+    return { state: 'saved', rows: preview.rows, revision: planRevision(await db.schedule.toArray(), await db.commitments.toArray()), undo: () => undoPlan(rows, blocks, touched), record: { at: now, rows, blocks, restDates: touched } };
   });
 }
 
@@ -106,6 +116,17 @@ async function undoPlan(rows: Change<ScheduledWorkout>[], blocks: Change<Commitm
     out.undone = rows.length + blocks.length;
     return out;
   });
+}
+
+// ---------- the last accepted review ----------
+
+/** Stays on this device and with this account's data, until it is undone, hidden or replaced by the next one. */
+export const keepRecord = (planChange: PlanRecord | undefined) => db.settings.update('settings', { planChange });
+/** All of it, or nothing when any part was changed since. */
+export async function undoRecord(r: PlanRecord): Promise<UndoResult> {
+  const out = await undoPlan(r.rows, r.blocks, r.restDates);
+  if (!out.kept) await keepRecord(undefined);
+  return out;
 }
 
 // ---------- settings, saved weeks ----------
@@ -132,4 +153,18 @@ export const savedWeeksRepo = {
 
 export async function setLocked(id: string, locked: boolean) {
   await db.schedule.update(id, { locked: locked || undefined, updatedAt: Date.now() });
+}
+
+/** Your own expected effort of a planned workout; undefined = the estimate again. Only the effort: nothing moves. */
+export async function setEffort(id: string, effort: number | undefined, est?: EffortEstimate) {
+  if (effort !== undefined && !isEffort(effort)) return;
+  await db.schedule.update(id, { effort, ...(est && { est }), updatedAt: Date.now() });
+}
+
+/** What the plan expects of a workout at this moment. Taken when it starts, so later changes can't rewrite it. */
+export async function startPlanOf(id: string): Promise<StartPlan | undefined> {
+  const e = plannerV2On() ? await db.schedule.get(id) : undefined;
+  if (!e || e.deletedAt) return undefined;
+  const i = appItem(e, await planContext([e.workoutId]));
+  return { ...(i.expected?.value !== undefined && { effort: i.expected.value }), seconds: i.seconds };
 }

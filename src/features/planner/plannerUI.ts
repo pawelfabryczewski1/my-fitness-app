@@ -1,15 +1,19 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { create } from 'zustand';
-import { commitPlan, type PlanChange } from '../../data/plannerRepo';
+import { commitPlan, keepRecord, type PlanChange } from '../../data/plannerRepo';
 import { checkStorage } from '../../data/storageCheck';
 import { mondayOf, plusDays, weekdayOf } from '../../domain/calendar/time';
 import type { PlanContext, PlanOp } from '../../domain/planner/changes';
 import { countedItems, planItems, planRevision, type PlanItem } from '../../domain/planner/plan';
-import type { CommitmentKind, SavedWeek } from '../../domain/planner/types';
+import { effortBase } from '../../domain/planner/effort';
+import { RATINGS } from '../../domain/planner/ratings';
+import type { Commitment, CommitmentKind, SavedWeek } from '../../domain/planner/types';
+import { issuesOf, weekView, type Reason, type Scenario } from '../../domain/planner/week';
 import type { ScheduledWorkout } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { toast } from '../../state/toastStore';
 import { fmtDay, useCalendarData, type CalendarData } from '../calendar/calendarUI';
+import { plannerV2On } from './flag';
 
 export type PlannerSheet =
   | { is: 'pick'; date: string; /** Missing = any time. */ time?: string; replace?: ScheduledWorkout; /** Minutes at most: for a shorter one. */ max?: number }
@@ -20,7 +24,16 @@ export type PlannerSheet =
   | { is: 'copy'; week: string; saved?: SavedWeek }
   | { is: 'saved'; week: string }
   | { is: 'stats'; date: string; scope: 'week' | 'month' }
-  | { is: 'prefs' };
+  | { is: 'prefs' }
+  // the second edition
+  | { is: 'effort'; id: string; date: string }
+  | { is: 'load'; date: string }
+  | { is: 'week'; week: string }
+  | { is: 'review'; week: string; weeks?: string[]; /** A change of a commitment to be saved together with the review. */ pending?: PendingBlock; scenario?: Scenario }
+  | { is: 'four'; date: string; plan?: boolean }
+  | { is: 'group'; id: string; date: string }
+  | { is: 'muscles'; week: string };
+export interface PendingBlock { rows: Commitment[]; name: string }
 interface PlannerUI {
   sheet?: PlannerSheet;
   /** The page shows the picker beside the board itself. */
@@ -55,6 +68,8 @@ export interface Plan {
   /** The same, with what was done without being planned. For totals and lists. */
   counted: (from: string, to: string) => PlanItem[];
   weekOf: (date: string) => string;
+  /** What about it doesn't keep to what you asked of the week. */
+  warn: (i: PlanItem) => Reason | undefined;
 }
 function once(find: Plan['items']): Plan['items'] {
   const known = new Map<string, PlanItem[]>();
@@ -63,17 +78,27 @@ function once(find: Plan['items']): Plan['items'] {
 export function usePlan(): Plan | undefined {
   const data = useCalendarData();
   const minute = useMinute();
+  const effort = useMemo(() => (data && plannerV2On() ? effortBase(RATINGS, data.sessions, data.commitments, data.cal.planner?.personalEffort !== false) : undefined), [data]);
   return useMemo(() => {
     if (!data) return undefined;
-    const ctx: PlanContext = { schedule: data.schedule, commitments: data.commitments, circuits: data.circuits, exMap: data.exMap, sessions: data.sessions, timeZone: data.cal.timeZone, now: Math.max(minute, Date.now()), cal: data.cal };
+    const ctx: PlanContext = { schedule: data.schedule, commitments: data.commitments, circuits: data.circuits, exMap: data.exMap, sessions: data.sessions, timeZone: data.cal.timeZone, now: Math.max(minute, Date.now()), cal: data.cal, effort };
     const first = data.cal.planner?.weekStart ?? 0;
+    const weekOf = (d: string) => (first ? plusDays(d, -((weekdayOf(d) - first + 7) % 7)) : mondayOf(d));
+    const warnings = new Map<string, Map<string, Reason>>();
     return {
       data, ctx,
       items: once((from, to) => planItems(ctx, from, to)),
       counted: once((from, to) => countedItems(ctx, from, to)),
-      weekOf: (d) => (first ? plusDays(d, -((weekdayOf(d) - first + 7) % 7)) : mondayOf(d)),
+      weekOf,
+      warn: (i) => {
+        if (!plannerV2On() || i.status !== 'planned' || i.source !== 'app') return undefined;
+        const w = weekOf(i.date);
+        let known = warnings.get(w);
+        if (!known) warnings.set(w, (known = new Map(issuesOf(weekView(ctx, w)).filter((x) => x.reason.kind !== 'unverified').map((x) => [x.item.id, x.reason]))));
+        return known.get(i.id);
+      },
     };
-  }, [data, minute]);
+  }, [data, minute, effort]);
 }
 
 /** Room for seven columns: a PC, or a tablet on its side. No phone is this tall and this wide. */
@@ -107,11 +132,12 @@ async function save(base: string, change: PlanChange) {
 }
 
 /** Saves a change with a message and one Undo for all of it. True when it is saved. */
-export async function applyPlan(ctx: PlanContext, change: PlanChange, text: string): Promise<boolean> {
+export async function applyPlan(ctx: PlanContext, change: PlanChange, text: string, { keep }: { /** Undo stays on offer in the planner after the message is gone. */ keep?: boolean } = {}): Promise<boolean> {
   const r = await save(planRevision(ctx.schedule, ctx.commitments), change);
   if (!r) return false;
   if (r.state === 'saved') {
-    toast(text, { action: { label: t.ui.undo, run: async () => { const u = await r.undo().catch(async () => { if (await checkStorage() !== 'lost') toast(t.ui.notSaved, { tone: 'error' }); }); if (u) toast(u.kept ? t.planner.undoKept : t.planner.undone, u.kept ? { tone: 'error' } : undefined); } } });
+    if (keep) await keepRecord(r.record).catch(() => undefined);
+    toast(text, { action: { label: t.ui.undo, run: async () => { const u = await r.undo().catch(async () => { if (await checkStorage() !== 'lost') toast(t.ui.notSaved, { tone: 'error' }); }); if (u && keep && !u.kept) await keepRecord(undefined); if (u) toast(u.kept ? t.planner.undoKept : t.planner.undone, u.kept ? { tone: 'error' } : undefined); } } });
     return true;
   }
   if (r.state === 'repeated') { toast(t.planner.repeated); return true; }

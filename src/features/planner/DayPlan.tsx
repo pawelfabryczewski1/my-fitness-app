@@ -13,6 +13,7 @@ import { fmtDay } from '../calendar/calendarUI';
 import { RestToggle } from '../calendar/DayOverview';
 import { UnplannedCard } from '../calendar/parts';
 import { lookOf } from './look';
+import { GroupCard, grouped, useCompact } from './groups';
 import { PlanCard, spoken } from './PlanCard';
 import { clock, openPlanner, type Plan } from './plannerUI';
 
@@ -44,7 +45,12 @@ export function DayPlan({ plan, date, show, onOpen, heading = true, stacked }: {
   const rest = isRestDay(date, data.cal, data.schedule.filter((e) => e.date === date));
   const done = sessionsOn(plan, date);
   const loose = items.filter((i) => i.start === undefined);
-  const rows = [...items.filter((i) => i.start !== undefined).map((i) => ({ at: i.start!, i })), ...(rest ? [] : gaps.map((g) => ({ at: g.start, g })))].sort((a, b) => a.at - b.at);
+  const compact = useCompact();
+  const timed = grouped(items.filter((i) => i.start !== undefined), all, compact);
+  const inGroup = new Set(timed.flatMap((x) => (Array.isArray(x) ? [x] : [])));
+  // The few minutes inside a group are no free time to plan in.
+  const inside = (g: Gap) => [...inGroup].some((x) => g.start >= x[0].end! && g.end <= x.at(-1)!.start!);
+  const rows = [...timed.map((i) => ({ at: (Array.isArray(i) ? i[0] : i).start!, i })), ...(rest ? [] : gaps.filter((g) => !inside(g)).map((g) => ({ at: g.start, g })))].sort((a, b) => a.at - b.at);
   const mode = (on: boolean) => { setScale(on); localStorage.setItem(MODE_KEY, on ? 'scale' : 'list'); };
   const today = date === data.today;
 
@@ -65,10 +71,10 @@ export function DayPlan({ plan, date, show, onOpen, heading = true, stacked }: {
       )}
       {stats.carriedSec > 0 && <p className="text-sm text-muted">{tp.carried(planLen(stats.carriedSec))}</p>}
       {loose.length > 0 && scale && <h3 className="text-sm font-semibold text-muted">{tp.lanes.any}</h3>}
-      {loose.map((i) => <PlanCard key={i.id} i={i} wide onOpen={() => onOpen(i)} />)}
+      {loose.map((i) => <PlanCard key={i.id} i={i} warn={plan.warn(i)} wide onOpen={() => onOpen(i)} />)}
       {scale ? <DayScale plan={plan} date={date} items={items} gaps={rest ? [] : gaps} onOpen={onOpen} /> : (
         <>
-          {rows.map((r) => ('i' in r ? <PlanCard key={r.i.id} i={r.i} wide onOpen={() => onOpen(r.i)} /> : <GapRow key={r.at} g={r.g} date={date} />))}
+          {rows.map((r) => ('i' in r ? Array.isArray(r.i) ? <GroupCard key={r.i[0].id} g={r.i} plan={plan} wide /> : <PlanCard key={r.i.id} i={r.i} warn={plan.warn(r.i)} wide onOpen={() => onOpen(r.i as PlanItem)} /> : <GapRow key={r.at} g={r.g} date={date} />))}
           {!rows.length && !loose.length && !done.length && <p className={`rounded-2xl bg-surface p-4 ${rest ? '' : 'text-muted'}`}>{rest ? t.calendar.restBody : windowsFor(date, ctx.cal.planner).length ? `${tp.nothing}.` : tp.noWindow}</p>}
         </>
       )}

@@ -1,5 +1,5 @@
 import { toast } from '../../state/toastStore';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { scheduleRepo } from '../../data/scheduleRepo';
 import { displayStatus, EVENING_BEFORE, type EditScope } from '../../domain/calendar/schedule';
@@ -28,7 +28,7 @@ function Act({ icon, onClick, children }: { icon: IconName; onClick: () => void;
 }
 
 /** Details of one scheduled workout: Start, Reschedule, Skip, Remove. */
-export function EntrySheet({ e, data, onClose }: { e: ScheduledWorkout; data: CalendarData; onClose: () => void }) {
+export function EntrySheet({ e, data, onClose, extra }: { e: ScheduledWorkout; data: CalendarData; onClose: () => void; /** From the planner: effort and load. */ extra?: ReactNode }) {
   const openSchedule = useScheduleUI((s) => s.open);
   const [askScope, setAskScope] = useState(false);
   const [removeMany, setRemoveMany] = useState<'following' | 'all'>();
@@ -80,11 +80,12 @@ export function EntrySheet({ e, data, onClose }: { e: ScheduledWorkout; data: Ca
         <div className="flex gap-2"><dt className="text-muted">{t.calendar.reminders}</dt><dd>{e.reminderOffsets.length ? e.reminderOffsets.map(reminderLabel).join(', ') : t.calendar.noReminders}</dd></div>
         {e.note && <div className="flex gap-2"><dt className="text-muted">{t.calendar.note}</dt><dd className="whitespace-pre-wrap">{e.note}</dd></div>}
       </dl>
+      {extra}
       {planner && status !== 'completed' && !live && <p role="note" className="mb-3 rounded-xl bg-ready/10 p-3">{t.planner.reviewGone}</p>}
       {planner && changed && (
         <div role="note" className="mb-3 rounded-xl bg-ready/10 p-3">
           <p>{t.planner.reviewChanged(changed.was, changed.now)}</p>
-          <button type="button" onClick={() => void db.schedule.update(e.id, { snap: live, durationMin: reservedMinutes(live!.seconds), updatedAt: Date.now() })} className="min-h-11 font-semibold text-accent">{t.planner.keepNew}</button>
+          <button type="button" onClick={() => void db.schedule.update(e.id, { snap: live, durationMin: reservedMinutes(live!.seconds), est: undefined, updatedAt: Date.now() })} className="min-h-11 font-semibold text-accent">{t.planner.keepNew}</button>
         </div>
       )}
 

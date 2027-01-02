@@ -16,7 +16,9 @@ import { Stepper } from '../../ui/Stepper';
 import { fmtDay } from '../calendar/calendarUI';
 import { choice, field, label, Labeled, primary, Toggle } from './fields';
 import { lookOf } from './look';
-import { applyPlan, when, type Plan } from './plannerUI';
+import { plannerV2On } from './flag';
+import { issuesOf, weekView } from '../../domain/planner/week';
+import { applyPlan, openPlanner, when, type Plan } from './plannerUI';
 
 const tp = t.planner;
 const tb = tp.block;
@@ -99,6 +101,14 @@ export function BlockSheet({ plan, date, time, kind, edit, onClose }: { plan: Pl
       return;
     }
     if (error || open.length) { setTouched(true); return; }
+    // A changed game and the workouts it affects are looked at together, before either is saved.
+    if (f.kind === 'game' && step === 'form' && plannerV2On()) {
+      const first = occurrences(rows[rows.length - 1], f.date > data.today ? f.date : data.today, plusDays(f.date > data.today ? f.date : data.today, 30))[0]?.date ?? f.date;
+      const weeks = [...new Set([first, ...covered.map((i) => i.date)].map(plan.weekOf))].sort();
+      // What is locked or part of a group is not moved by a review: the next step asks about each of those.
+      const held = weeks.flatMap((w) => issuesOf(weekView(after, w))).some((x) => x.hold && covered.some((i) => i.id === x.item.id));
+      if (!held && weeks.length <= 4 && (covered.length || weeks.some((w) => issuesOf(weekView(after, w)).some((x) => x.item.source === 'app')))) { openPlanner({ is: 'review', week: plan.weekOf(first), weeks, pending: { rows: changed, name: f.title.trim() } }); return; }
+    }
     if (covered.length && step === 'form') { setStep('displaced'); return; }
     setBusy(true);
     const ok = await applyPlan(ctx, { commitments: changed, ops: plans.map((p) => p.op) }, edit ? tp.saved(f.title.trim()) : `${f.title.trim()}: ${tp.blocked.toLowerCase()}`);

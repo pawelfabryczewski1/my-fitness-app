@@ -13,6 +13,7 @@
     "explainers:ship": "tsx scripts/ship-explainer-edits.ts",
     "explainers:videos": "NODE_USE_ENV_PROXY=1 tsx scripts/add-explainer-videos.ts",
     "workouts:import": "tsx scripts/import-workouts.ts",
+    "effort:import": "tsx scripts/import-effort.ts",
     "media:import": "NODE_USE_ENV_PROXY=1 tsx scripts/import-exercise-media.ts",
     "media:upload": "NODE_USE_ENV_PROXY=1 tsx scripts/media-store.ts upload",
     "media:check": "NODE_USE_ENV_PROXY=1 tsx scripts/media-store.ts check",

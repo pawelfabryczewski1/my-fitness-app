@@ -1,7 +1,7 @@
 // Every kind of training must be readable on the board, in all themes.
 import { describe, expect, it } from 'vitest';
 import { TRAINING_TYPES } from '../src/domain/planner/types';
-import { EXTERNAL, FILL, INK, ON_EXTERNAL, TYPE_HUE, TYPE_ICON } from '../src/features/planner/look';
+import { BAND_HUE, EXTERNAL, FILL, INK, ON_EXTERNAL, TYPE_HUE, TYPE_ICON } from '../src/features/planner/look';
 import { contrast, mix } from '../src/theme/contrast';
 import { THEMES } from '../src/theme/themes';
 
@@ -12,6 +12,9 @@ describe('planner colours', () => {
       const card = mix(TYPE_HUE[type], tokens.surface, FILL / 100);
       for (const [fg, bg] of [[ink, card], [ink, tokens.surface], [ink, tokens.bg], [tokens.text, card]]) expect(contrast(fg, bg), `${type} ${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
     }
+  });
+  it.each(Object.values(THEMES).map((x) => [x.id, x.tokens] as const))('the effort steps stand out in %s', (_, tokens) => {
+    for (const hue of Object.values(BAND_HUE)) expect(contrast(mix(hue, tokens.text, 0.75), tokens.surface), hue).toBeGreaterThanOrEqual(3);
   });
   it('training elsewhere and games are readable, also over the light stripes', () => {
     for (const c of Object.values(EXTERNAL)) expect(contrast(ON_EXTERNAL, mix('#ffffff', c, 0.13))).toBeGreaterThanOrEqual(4.5);
