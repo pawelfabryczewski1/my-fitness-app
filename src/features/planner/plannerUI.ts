@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { create } from 'zustand';
 import { commitPlan, type PlanChange } from '../../data/plannerRepo';
+import { checkStorage } from '../../data/storageCheck';
 import { mondayOf, plusDays, weekdayOf } from '../../domain/calendar/time';
 import type { PlanContext, PlanOp } from '../../domain/planner/changes';
 import { countedItems, planItems, planRevision, type PlanItem } from '../../domain/planner/plan';
@@ -93,11 +94,24 @@ export function takenBy(i: PlanItem): string {
 }
 export const clock = (ms: number, tz: string) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz }).format(ms);
 
+/** Never leaves a button waiting without a word: a lost connection to the saved data is opened again and the save tried once more. */
+async function save(base: string, change: PlanChange) {
+  const slow = setTimeout(() => void checkStorage(), 4000);
+  try {
+    return await commitPlan(base, change);
+  } catch (e) {
+    console.error('plan', e);
+    if (await checkStorage() === 'lost') return undefined;
+    try { return await commitPlan(base, change); } catch { toast(t.ui.notSaved, { tone: 'error' }); return undefined; }
+  } finally { clearTimeout(slow); }
+}
+
 /** Saves a change with a message and one Undo for all of it. True when it is saved. */
 export async function applyPlan(ctx: PlanContext, change: PlanChange, text: string): Promise<boolean> {
-  const r = await commitPlan(planRevision(ctx.schedule, ctx.commitments), change);
+  const r = await save(planRevision(ctx.schedule, ctx.commitments), change);
+  if (!r) return false;
   if (r.state === 'saved') {
-    toast(text, { action: { label: t.ui.undo, run: async () => { const u = await r.undo(); toast(u.kept ? t.planner.undoKept : t.planner.undone, u.kept ? { tone: 'error' } : undefined); } } });
+    toast(text, { action: { label: t.ui.undo, run: async () => { const u = await r.undo().catch(async () => { if (await checkStorage() !== 'lost') toast(t.ui.notSaved, { tone: 'error' }); }); if (u) toast(u.kept ? t.planner.undoKept : t.planner.undone, u.kept ? { tone: 'error' } : undefined); } } });
     return true;
   }
   if (r.state === 'repeated') { toast(t.planner.repeated); return true; }

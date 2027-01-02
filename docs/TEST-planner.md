@@ -14,6 +14,8 @@ On the iPhone
 - [ ] Start a planned workout from the planner and finish it. The card says done, once.
 - [ ] Turn the phone sideways. Try a light theme and larger text.
 - [ ] VoiceOver: a card says name, kind, day, time, length, level and state.
+- [ ] Leave the app in the background for an hour or more, open it again and add a workout. It is added, or a notice offers Reload.
+- [ ] Airplane mode: open the planner, Add workout and Block time. They open.
 
 On the PC
 - [ ] Drag a workout to another day. The card shows the time it will get. Onto football: a dialog with free times, nothing saved.

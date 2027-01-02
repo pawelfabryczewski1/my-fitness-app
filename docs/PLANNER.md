@@ -35,6 +35,8 @@ One practice at another time: tap it → **Change** → *Only this date*. No pra
 | Rules, no React and no database | `src/domain/planner/`: `commitments` (repeats, exceptions), `availability` (gaps), `changes` (preview, copy, displaced), `plan` (one list of everything), `stats`, `find`, `filter`, `coach` |
 | Saving, all or nothing, Undo | `src/data/plannerRepo.ts` (`commitPlan`) |
 | Screens | `src/features/planner/`; the entry and schedule dialogs stay in `src/features/calendar/` |
+| Loading the windows, and what happens when that fails | `src/features/planner/PlannerGate.tsx` |
+| Lost connection to the saved data | `src/data/storageCheck.ts`, `src/app/StorageNotice.tsx` |
 | Words | `src/i18n/planner.en.ts` |
 | Tests | `tests/planner.test.ts`, `plannerData.test.ts`, `plannerLook.test.ts`; by hand: [TEST-planner.md](TEST-planner.md) |
 
