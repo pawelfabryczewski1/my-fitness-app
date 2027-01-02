@@ -117,10 +117,8 @@ jobs:
           VITE_SYNC_URL: ${{ vars.SUPABASE_PROJECT_REF != '' && format('https://{0}.supabase.co/functions/v1', vars.SUPABASE_PROJECT_REF) || '' }}
           VITE_SUPABASE_URL: ${{ vars.ACCOUNTS_ENABLED == 'true' && vars.SUPABASE_PROJECT_REF != '' && format('https://{0}.supabase.co', vars.SUPABASE_PROJECT_REF) || '' }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.ACCOUNTS_ENABLED == 'true' && vars.SUPABASE_ANON_KEY || '' }}
-      # Exercise pictures come from the store, so the old copies in the app's folder stay behind.
       - if: env.READY == 'true'
         run: |
-          rm -rf dist/exercise-media && mkdir dist/exercise-media
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
           scripts/tv-sound.sh dist
           cp cloudflare/_headers dist/_headers

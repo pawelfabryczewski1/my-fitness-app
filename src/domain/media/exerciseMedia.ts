@@ -40,14 +40,14 @@ export interface ExerciseVisuals {
   preferred?: VisualKind;
 }
 
-/** Shipped media for one built-in exercise (src/data/seed/exerciseMedia.ts). Files live in public/exercise-media/. */
+/** Shipped media for one built-in exercise (src/data/seed/exerciseMedia.ts). Files live in the media store (src/data/mediaAddress.ts). */
 export interface BuiltinMediaEntry {
   illustration?: { file: string; w: number; h: number };
   video?: { file: string; w: number; h: number; ms: number };
 }
 
 /**
- * Shipped realistic media (src/data/seed/realisticMedia.ts), files in public/exercise-media/realistic/.
+ * Shipped realistic media (src/data/seed/realisticMedia.ts), files in realistic/ in the media store.
  * File names carry the fingerprint of the original, so a replaced picture has a new address and
  * a phone never keeps showing the old one from its cache.
  */

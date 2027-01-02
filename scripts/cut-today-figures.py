@@ -1,12 +1,14 @@
 """Cuts the people out of realistic exercise pictures for the Today page styles (D153).
 
 Needs Python with numpy, pillow and scipy:  python3 scripts/cut-today-figures.py
-Reads public/exercise-media/realistic/, writes src/features/today/figures/<name>.webp and prints each size.
+Downloads the pictures listed in src/data/seed/realisticMedia.ts from the media store, writes src/features/today/figures/<name>.webp and prints each size.
 To add one: a name, the exercise, and the part of its picture with one person (left, top, right, bottom as 0..1),
 then list it in src/features/today/figures.ts.
 """
-import glob
+import io
 import os
+import re
+import urllib.request
 
 import numpy as np
 from PIL import Image
@@ -31,9 +33,19 @@ FIGURES = {
 }
 
 
+def read(path):
+    with open(os.path.join(ROOT, path), encoding='utf-8') as f:
+        return f.read()
+
+
+def picture(exercise):
+    file = re.search(rf'"(realistic/{re.escape(exercise)}/(?![^"]*-thumb\.)[^"]+\.webp)"', LIST)[1]
+    with urllib.request.urlopen(urllib.request.Request(STORE + file, headers={'User-Agent': 'levelapp-scripts'})) as res:
+        return Image.open(io.BytesIO(res.read())).convert('RGB')
+
+
 def cut(name, exercise, part):
-    file = [f for f in glob.glob(f'{ROOT}/public/exercise-media/realistic/{exercise}/*.webp') if '-thumb.' not in f][0]
-    im = Image.open(file).convert('RGB')
+    im = picture(exercise)
     w, h = im.size
     im = im.crop((int(part[0] * w), int(part[1] * h), int(part[2] * w), int(part[3] * h)))
     a = np.asarray(im).astype(np.int16)
@@ -65,6 +77,8 @@ def cut(name, exercise, part):
     print(name, *out.size, f'{os.path.getsize(path) // 1024} KB')
 
 
+STORE = re.search(r"MEDIA_ADDRESS: string = '(.+?)'", read('src/data/mediaAddress.ts'))[1]
+LIST = read('src/data/seed/realisticMedia.ts')
 os.makedirs(OUT, exist_ok=True)
 for name, (exercise, part) in FIGURES.items():
     cut(name, exercise, part)

@@ -10,5 +10,8 @@ add() {
   mv "$1.tmp.mp4" "$1"
 }
 export -f add
-find "$dir/exercise-media" "$dir/tv" -name '*.mp4' ! -name '*.tmp.mp4' -print0 | xargs -0 -P 4 -I{} bash -euo pipefail -c 'add "$1"' _ {}
-echo "Videos with a sound track: $(find "$dir/exercise-media" "$dir/tv" -name '*.mp4' | wc -l)"
+folders=("$dir/tv")
+# Only there without a media store (D157); files in the store got their sound track before the upload.
+[ ! -d "$dir/exercise-media" ] || folders+=("$dir/exercise-media")
+find "${folders[@]}" -name '*.mp4' ! -name '*.tmp.mp4' -print0 | xargs -0 -P 4 -I{} bash -euo pipefail -c 'add "$1"' _ {}
+echo "Videos with a sound track: $(find "${folders[@]}" -name '*.mp4' | wc -l)"
