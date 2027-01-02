@@ -5,6 +5,7 @@ import { t } from '../../i18n/en';
 import { summarizeCircuit } from '../../domain/summary/summary';
 import { EquipmentRow, useEquipmentMap, WorkoutFacts } from '../workouts/WorkoutMeta';
 import { WorkoutMix } from '../balance/WorkoutMix';
+import { WorkoutLoad } from '../planner/WorkoutLoad';
 import { WorkoutEmphasis } from '../muscles/WorkoutEmphasis';
 import { PageHeader } from '../admin/ui';
 import { Loading } from '../../ui/Loading';
@@ -25,6 +26,7 @@ export function WorkoutReadOnly() {
       {exMap && summary && (
         <div {...tour('workout.summary')} className="space-y-1 px-4 pt-2">
           <WorkoutFacts c={circuit} s={summary} exMap={exMap} />
+          <WorkoutLoad c={circuit} seconds={summary.totalSec} />
           <EquipmentRow keys={summary.equipmentKeys} eqByKey={eqByKey} />
           <WorkoutEmphasis c={circuit} exMap={exMap} />
           <WorkoutMix c={circuit} exMap={exMap} className="mt-3" />

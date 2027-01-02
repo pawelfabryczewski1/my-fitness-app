@@ -16,7 +16,7 @@ import { Stepper } from '../../ui/Stepper';
 import { fmtDay } from '../calendar/calendarUI';
 import { choice, field, label, Labeled, primary, Toggle } from './fields';
 import { lookOf } from './look';
-import { plannerV2On } from './flag';
+import { loadLevelsOn, plannerV2On } from './flag';
 import { issuesOf, weekView } from '../../domain/planner/week';
 import { applyPlan, openPlanner, when, type Plan } from './plannerUI';
 
@@ -144,6 +144,7 @@ export function BlockSheet({ plan, date, time, kind, edit, onClose }: { plan: Pl
       </div>
     }>
       <div className="space-y-4 pb-4">
+        {!edit && loadLevelsOn() && <button type="button" onClick={() => openPlanner({ is: 'log', date: f.date })} className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl bg-surface-2 px-4 text-left"><span><span className="block font-semibold">{t.planner.v2.levels.already}</span><span className="block text-sm text-muted">{t.planner.v2.levels.log}</span></span><span aria-hidden>›</span></button>}
         {series && (
           <fieldset>
             <legend className={label}>{tb.scope}</legend>

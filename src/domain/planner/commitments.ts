@@ -40,13 +40,15 @@ export function occurrenceOf(c: Commitment, key: string): Occurrence | undefined
     kind: c.kind, title: c.title, sport: c.sport, note: c.note, startTime: c.startTime, endTime: c.endTime, allDay: c.allDay, days: c.days,
     beforeMin: c.beforeMin, afterMin: c.afterMin, reminder: c.reminder, effort: c.effort, playMin: c.playMin, date: key, ...own,
   };
-  const whole = f.allDay || !f.startTime || !f.endTime;
+  // One that was logged without being planned takes as long as you said, and has a place in the day only with a start.
+  const whole = f.allDay || !f.startTime || (!f.endTime && !c.adhoc);
   const start = zonedToUtc(f.date, whole ? '00:00' : f.startTime!, c.timeZone);
-  const end = whole ? zonedToUtc(plusDays(f.date, Math.max(1, f.days ?? 1)), '00:00', c.timeZone)
+  const length = c.logs?.[key]?.minutes;
+  const end = c.adhoc && !whole ? start + (length ?? 0) * 60_000 : whole ? zonedToUtc(plusDays(f.date, Math.max(1, f.days ?? 1)), '00:00', c.timeZone)
     : zonedToUtc(f.endTime! <= f.startTime! ? plusDays(f.date, 1) : f.date, f.endTime!, c.timeZone);
   return {
     ...f, allDay: whole, id: `${c.id}|${key}`, commitmentId: c.id, key, timeZone: c.timeZone, start, end,
-    blockStart: start - f.beforeMin * 60_000, blockEnd: end + f.afterMin * 60_000, repeats: !!c.repeat, changed: !!x, ownEffort: (own as Partial<CommitmentFields>).effort !== undefined && own.effort !== c.effort, log: c.logs?.[key],
+    blockStart: start - f.beforeMin * 60_000, blockEnd: end + f.afterMin * 60_000, repeats: !!c.repeat, ...(c.adhoc && { adhoc: true }), changed: !!x, ownEffort: (own as Partial<CommitmentFields>).effort !== undefined && own.effort !== c.effort, log: c.logs?.[key],
   };
 }
 
@@ -67,9 +69,10 @@ export const allOccurrences = (list: Commitment[], from: string, to: string) => 
 // ---------- checking ----------
 
 export type CommitmentError = 'title' | 'date' | 'time' | 'sameTime' | 'days' | 'until' | 'none';
-export function commitmentError(c: Pick<Commitment, keyof CommitmentFields | 'repeat'>): CommitmentError | undefined {
+export function commitmentError(c: Pick<Commitment, keyof CommitmentFields | 'repeat' | 'adhoc'>): CommitmentError | undefined {
   if (!c.title.trim()) return 'title';
   if (!isoDate.test(c.date)) return 'date';
+  if (c.adhoc) return c.startTime === undefined || isTime(c.startTime) ? undefined : 'time';
   if (!c.allDay) {
     if (!isTime(c.startTime ?? '') || !isTime(c.endTime ?? '')) return 'time';
     if (c.startTime === c.endTime) return 'sameTime';
@@ -82,7 +85,7 @@ export function commitmentError(c: Pick<Commitment, keyof CommitmentFields | 're
   return undefined;
 }
 
-export function newCommitment(f: CommitmentFields & { timeZone: string; repeat?: WeeklyRepeat }, now = Date.now()): Commitment {
+export function newCommitment(f: CommitmentFields & { timeZone: string; repeat?: WeeklyRepeat; adhoc?: boolean }, now = Date.now()): Commitment {
   return tidy({ ...f, id: ulid(), createdAt: now, updatedAt: now });
 }
 
@@ -162,7 +165,7 @@ export interface Clash { mine: Occurrence; other: Occurrence }
 export function clashes(mine: Commitment[], others: Commitment[], today: string, limit = 60): Clash[] {
   const out = new Map<string, Clash>();
   for (const c of mine) for (const o of others) {
-    if (o.deletedAt || c.deletedAt || o.id === c.id) continue;
+    if (o.deletedAt || c.deletedAt || o.id === c.id || o.adhoc || c.adhoc) continue;
     const spans: [string, string][] = [];
     const special = (x: Commitment) => [...(x.repeat ? [] : [x.date]), ...Object.values(x.exceptions ?? {}).flatMap((e) => (e.cancelled || !e.date ? [] : [e.date]))];
     if (c.repeat && o.repeat) { const from = max(today, max(c.date, o.date)); spans.push([from, plusDays(from, 371)]); }

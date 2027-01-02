@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { isTime, zonedToUtc } from '../../domain/calendar/time';
 import { alternatives, withIds } from '../../domain/planner/changes';
+import { itemLoad } from '../../domain/planner/load';
 import { appItem } from '../../domain/planner/plan';
 import { t } from '../../i18n/en';
 import { Sheet } from '../../ui/Sheet';
 import { fmtDay } from '../calendar/calendarUI';
-import { Conflict, field, FreeTimes, inTheWay, Labeled, primary, Toggle } from './fields';
+import { Conflict, field, FreeTimes, inTheWay, Labeled, primary, Toggle, without } from './fields';
+import { DayPreview } from './DayPreview';
 import { lenOf } from './PlanCard';
 import { applyOps, nameOf, type Plan } from './plannerUI';
 
@@ -46,6 +48,7 @@ export function PlaceSheet({ plan, id, mode, date: toDate, time: toTime, onClose
           <Labeled name={tp.pick.start}><input type="time" value={any ? '' : time} disabled={any} onChange={(ev) => setTime(ev.target.value)} className={`${field} disabled:opacity-40`} /></Labeled>
         </div>
         <Toggle name={t.calendar.anytimeThatDay} checked={any} onChange={setAny} />
+        {ctx.levels && ok && !hit && <DayPreview plan={plan} ctx={except ? without(ctx, id) : ctx} date={date} au={itemLoad(i).au} />}
         {past && <p role="note" className="text-[15px] text-muted">{tp.past}</p>}
         {hit ? <Conflict ctx={ctx} with={hit} seconds={i.seconds} date={date} time={time} except={except} onPick={pick} />
           : <FreeTimes times={alternatives(ctx, i.seconds, date || data.today, { except, prefer: e.startTime })} onPick={pick} chosen={{ date, time: any ? undefined : time }} />}

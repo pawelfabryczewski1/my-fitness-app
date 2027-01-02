@@ -12,7 +12,8 @@ import { dateIn } from '../domain/calendar/time';
 import type { Circuit, Exercise, ScheduledWorkout } from '../domain/types';
 import { effortBase, isEffort, workoutEffort, type EffortEstimate } from '../domain/planner/effort';
 import { RATINGS } from '../domain/planner/ratings';
-import { plannerV2On } from '../features/planner/flag';
+import { levelsAt } from '../domain/planner/levels';
+import { loadLevelsOn, plannerV2On } from '../features/planner/flag';
 import { db } from './db';
 
 /** Everything a check needs. Of workouts and exercises only those on the plan, unless `all`. */
@@ -27,7 +28,7 @@ export async function planContext(extra: string[] = [], now = Date.now()): Promi
   // Your own ratings of the workouts that are about to be planned.
   const own = plannerV2On() && extra.length ? await db.sessions.where('circuitId').anyOf(extra).toArray() : [];
   const effort = plannerV2On() ? effortBase(RATINGS, own, commitments, cal.planner?.personalEffort !== false) : undefined;
-  return { schedule, commitments, sessions: [], cal, timeZone: cal.timeZone, now, effort, circuits: new Map(circuits.map((c) => [c.id, c])), exMap: new Map(exercises.map((e) => [e.id, e])) };
+  return { schedule, commitments, sessions: [], cal, timeZone: cal.timeZone, now, effort, levels: loadLevelsOn() ? levelsAt(cal.planner) : undefined, circuits: new Map(circuits.map((c) => [c.id, c])), exMap: new Map(exercises.map((e) => [e.id, e])) };
 }
 
 /** Gives planned rows the facts of their workout as it is now, and moves them out of the way of commitments. */

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Circuit, Difficulty, Equipment, Exercise } from '../../domain/types';
 import { formatDuration, type CircuitSummary } from '../../domain/summary/summary';
 import { WorkoutMix } from '../balance/WorkoutMix';
+import { WorkoutLoad } from '../planner/WorkoutLoad';
 import { WorkoutEmphasis } from '../muscles/WorkoutEmphasis';
 import { EquipmentRow, LevelBadge } from '../workouts/WorkoutMeta';
 import { t } from '../../i18n/en';
@@ -26,6 +27,7 @@ export function SummaryBar({ circuit, exMap, summary, eqByKey, level }: { circui
           <span className="block text-xl font-bold tabular-nums">{summary.setCount} <span className="text-base text-muted">{open ? '▴' : '▾'}</span></span>
         </span>
       </button>
+      <WorkoutLoad c={circuit} seconds={summary.totalSec} className="px-4 pb-2" />
       {!open && (
         <div className="flex items-center gap-3 px-4 pb-2 text-sm text-muted">
           {level && <LevelBadge level={level} />}

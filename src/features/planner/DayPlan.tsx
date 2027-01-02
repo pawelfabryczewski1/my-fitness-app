@@ -4,6 +4,7 @@ import { isRestDay } from '../../domain/calendar/day';
 import { unplannedSessions } from '../../domain/calendar/schedule';
 import { dateIn, minutesOf, plusDays, zonedToUtc } from '../../domain/calendar/time';
 import { freeGaps, windowsFor, type Gap } from '../../domain/planner/availability';
+import { levelOf, progressOf, sumOf, type Progress } from '../../domain/planner/levels';
 import { holds, type PlanItem } from '../../domain/planner/plan';
 import { planStats } from '../../domain/planner/stats';
 import { t } from '../../i18n/en';
@@ -12,12 +13,15 @@ import { Icon } from '../../ui/Icon';
 import { fmtDay } from '../calendar/calendarUI';
 import { RestToggle } from '../calendar/DayOverview';
 import { UnplannedCard } from '../calendar/parts';
+import { LevelBars, levelText, resultText } from './Levels';
+import { loadText } from './LoadSheet';
 import { lookOf } from './look';
 import { GroupCard, grouped, useCompact } from './groups';
 import { PlanCard, spoken } from './PlanCard';
 import { clock, openPlanner, type Plan } from './plannerUI';
 
 const tp = t.planner;
+const tv = t.planner.v2.levels;
 const MODE_KEY = 'planner-day-mode';
 export const sessionsOn = (plan: Plan, date: string) => unplannedSessions(plan.data.sessions, plan.data.schedule).filter((s) => dateIn(s.startedAt, plan.ctx.timeZone) === date);
 /** Only what is still to come is worth planning. */
@@ -41,6 +45,7 @@ export function DayPlan({ plan, date, show, onOpen, heading = true, stacked }: {
   const all = plan.items(date, date);
   const items = all.filter(show);
   const stats = planStats(plan.counted(date, date), date, date, ctx.timeZone);
+  const load = ctx.levels && progressOf(plan.counted(date, date), date, date, ctx.timeZone, data.today, ctx.now);
   const gaps = gapsOn(plan, date);
   const rest = isRestDay(date, data.cal, data.schedule.filter((e) => e.date === date));
   const done = sessionsOn(plan, date);
@@ -69,6 +74,7 @@ export function DayPlan({ plan, date, show, onOpen, heading = true, stacked }: {
           </div>
         </div>
       )}
+      {load && load.expected.n > 0 && <DayLoad plan={plan} date={date} p={load} />}
       {stats.carriedSec > 0 && <p className="text-sm text-muted">{tp.carried(planLen(stats.carriedSec))}</p>}
       {loose.length > 0 && scale && <h3 className="text-sm font-semibold text-muted">{tp.lanes.any}</h3>}
       {loose.map((i) => <PlanCard key={i.id} i={i} warn={plan.warn(i)} wide onOpen={() => onOpen(i)} />)}
@@ -87,18 +93,32 @@ export function DayPlan({ plan, date, show, onOpen, heading = true, stacked }: {
   );
 }
 
+/** The load of the day, and the way to what it is made of. */
+function DayLoad({ plan, date, p }: { plan: Plan; date: string; p: Progress }) {
+  const levels = plan.ctx.levels!;
+  const l = sumOf(p);
+  const level = levelText(l, levels.scale(date).day, p.missing);
+  const result = resultText(levels.day(date), p);
+  const text = p.over && !l.n ? tv.noneLogged : loadText(l);
+  return (
+    <button type="button" onClick={() => openPlanner({ is: 'load', date, scope: 'day' })} aria-label={`${t.planner.v2.load.title}: ${[level, text, result].filter(Boolean).join(', ')}`} className="flex min-h-11 w-full flex-wrap items-center gap-x-2 rounded-xl bg-surface-2 px-3 py-1.5 text-left text-[15px] tabular-nums">
+      <LevelBars level={levelOf(l.au, levels.scale(date).day)} /><span className="font-semibold">{level ?? t.planner.v2.load.title}</span><span>{level ? tv.au(l.au) : text}</span>{result && <span className="text-muted">{result.replace(/\.$/, '')}</span>}<span aria-hidden className="ml-auto text-accent">›</span>
+    </button>
+  );
+}
+
 const HOUR = 56;
 /** The day on a scale of hours: length and gaps as they are. Things at the same time stand side by side. */
 function DayScale({ plan, date, items, gaps, onOpen }: { plan: Plan; date: string; items: PlanItem[]; gaps: Gap[]; onOpen: (i: PlanItem) => void }) {
   const tz = plan.ctx.timeZone;
   const from = zonedToUtc(date, '00:00', tz);
   const to = zonedToUtc(plusDays(date, 1), '00:00', tz);
-  const timed = items.filter((i) => holds(i) || i.start !== undefined).filter((i) => i.start! < to && i.end! > from).sort((a, b) => a.start! - b.start! || b.end! - a.end!);
+  const timed = items.filter((i) => holds(i) || i.start !== undefined).filter((i) => i.start! < to && (i.end! > from || i.start! >= from)).sort((a, b) => a.start! - b.start! || b.end! - a.end!);
   const hourOf = (ms: number) => (Math.min(to, Math.max(from, ms)) - from) / 3_600_000;
   const win = windowsFor(date, plan.ctx.cal.planner);
   const partial = timed.filter((i) => !i.occurrence?.allDay);
-  const first = Math.floor(Math.min(...win.map((w) => minutesOf(w.from) / 60), ...partial.map((i) => hourOf(i.blockStart!)), 8));
-  const last = Math.ceil(Math.max(...win.map((w) => minutesOf(w.to) / 60), ...partial.map((i) => hourOf(i.blockEnd!)), 20));
+  const first = Math.floor(Math.min(...win.map((w) => minutesOf(w.from) / 60), ...partial.map((i) => hourOf(i.blockStart ?? i.start!)), 8));
+  const last = Math.ceil(Math.max(...win.map((w) => minutesOf(w.to) / 60), ...partial.map((i) => hourOf(i.blockEnd ?? i.end!)), 20));
   const y = (ms: number) => (Math.min(last, Math.max(first, hourOf(ms))) - first) * HOUR;
   // Short ones get the height their words need, so what follows closely moves to a column of its own.
   const columns: number[] = [];
@@ -129,7 +149,7 @@ function DayScale({ plan, date, items, gaps, onOpen }: { plan: Plan; date: strin
           ))}
           {placed.map(({ i, top, height, col }) => {
             const look = lookOf(i);
-            const [bs, be] = [y(i.blockStart!), y(i.blockEnd!)];
+            const [bs, be] = [y(i.blockStart ?? i.start!), y(i.blockEnd ?? i.end!)];
             return (
               <div key={i.id}>
                 {(bs < top || be > top + height) && <span aria-hidden className="absolute inset-x-0 rounded-lg bg-surface-2" style={{ top: bs, height: be - bs }} />}

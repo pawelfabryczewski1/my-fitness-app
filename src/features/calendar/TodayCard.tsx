@@ -16,7 +16,7 @@ import { FoldSection } from '../../ui/FoldSection';
 import { isCompleted } from '../../domain/history/stats';
 import { DayStatusText, OverviewStrip, overviewOf } from './DayOverview';
 import { useScheduleUI, type CalendarData } from './calendarUI';
-import { plannerOn } from '../planner/flag';
+import { loadLevelsOn, plannerOn } from '../planner/flag';
 import { openPlanner } from '../planner/plannerUI';
 import { lookOf } from '../planner/look';
 import { allOccurrences } from '../../domain/planner/commitments';
@@ -91,6 +91,7 @@ export function TodayCard({ data, from, foldId }: { data: CalendarData; from: Or
         </ul>
       )}
       {plannerOn() && <Commitments data={data} />}
+      {loadLevelsOn() && <button type="button" onClick={() => openPlanner({ is: 'log', date: data.today })} className="mt-1 min-h-11 font-semibold text-accent">+ {t.planner.v2.levels.log}</button>}
       {allDone && <p className="mt-1 font-semibold text-done">{t.calendar.todayAllDone}</p>}
       {open && <EntrySheet e={open} data={data} onClose={() => setOpenId(null)} />}
     </FoldSection>
@@ -105,7 +106,7 @@ function Commitments({ data }: { data: CalendarData }) {
     <ul aria-label={t.planner.today.commitments} className="mt-2 space-y-1.5">
       {list.map((o) => {
         const look = lookOf({ source: o.kind === 'busy' ? 'busy' : 'external', kind: o.kind });
-        return <li key={o.id}><button type="button" onClick={() => openPlanner({ is: 'commitment', id: o.commitmentId, key: o.key })} className="flex min-h-12 w-full items-center gap-2.5 rounded-xl border px-3 text-left" style={look.card}><Icon name={look.icon} className="size-5 shrink-0" /><span className="min-w-0 flex-1 truncate font-semibold">{o.title}</span><span className="shrink-0 text-[15px] tabular-nums">{o.allDay ? t.planner.allDay : `${o.startTime}–${o.endTime}`}</span></button></li>;
+        return <li key={o.id}><button type="button" onClick={() => openPlanner({ is: 'commitment', id: o.commitmentId, key: o.key })} className="flex min-h-12 w-full items-center gap-2.5 rounded-xl border px-3 text-left" style={look.card}><Icon name={look.icon} className="size-5 shrink-0" /><span className="min-w-0 flex-1 truncate font-semibold">{o.title}</span><span className="shrink-0 text-[15px] tabular-nums">{o.adhoc ? [o.startTime, o.log?.minutes ? t.calendar.min(o.log.minutes) : o.log?.au !== undefined && t.planner.v2.levels.au(o.log.au)].filter(Boolean).join(' · ') : o.allDay ? t.planner.allDay : `${o.startTime}–${o.endTime}`}</span></button></li>;
       })}
     </ul>
   );

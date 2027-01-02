@@ -2,6 +2,7 @@
 import type { CSSProperties } from 'react';
 import type { PlanItem } from '../../domain/planner/plan';
 import type { Band } from '../../domain/planner/effort';
+import type { LoadLevel } from '../../domain/planner/types';
 import type { TrainingType } from '../../domain/planner/types';
 import { t } from '../../i18n/en';
 import type { IconName } from '../../ui/Icon';
@@ -43,3 +44,11 @@ export const BAND_HUE: Record<Band, string> = { veryLight: '#3fa45b', light: '#3
 export const bandMark = (b: Band) => mix(BAND_HUE[b], 75, 'text');
 /** Time and load by where it comes from, the same in every chart. */
 export const SHARE = { app: '#3b76e8', external: mix('#22314f', 70, 'text') };
+
+/** Load levels are steps of the theme's accent, so they never look like the green to red of effort. tests/plannerLook.test.ts checks them. */
+export const LEVEL_MIX: Record<LoadLevel, [pct: number, base: 'surface' | 'text']> = { low: [20, 'surface'], medium: [42, 'surface'], high: [100, 'surface'], veryHigh: [50, 'text'] };
+export const levelFill = (l: LoadLevel) => mix('var(--color-accent)', ...LEVEL_MIX[l]);
+/** What is written on it. */
+export const LEVEL_INK: Record<LoadLevel, 'text' | 'on-accent' | 'bg'> = { low: 'text', medium: 'text', high: 'on-accent', veryHigh: 'bg' };
+/** Still planned: the same colour in stripes. */
+export const STRIPES = 'repeating-linear-gradient(135deg, var(--color-accent) 0 3px, color-mix(in srgb, var(--color-accent) 25%, var(--color-surface)) 3px 6px)';

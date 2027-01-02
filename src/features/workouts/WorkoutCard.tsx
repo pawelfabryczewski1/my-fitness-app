@@ -14,6 +14,7 @@ import { EquipmentRow, WorkoutFacts } from './WorkoutMeta';
 import { WorkoutMenu } from './WorkoutMenu';
 import { JourneyIcon } from '../journeys/JourneyIcon';
 import { journeyTint } from '../journeys/tint';
+import { WorkoutLoad } from '../planner/WorkoutLoad';
 import { tour, tourBox } from '../../ui/tour';
 
 export interface WorkoutCardProps {
@@ -95,6 +96,7 @@ export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', s
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold leading-tight">{link('line-clamp-1 break-all')}</h3>
           {via.length > 0 ? extra : <WorkoutFacts c={c} s={s} exMap={exMap} className="h-5 overflow-hidden text-sm!" />}
+          <WorkoutLoad c={c} seconds={s.totalSec} brief />
         </div>
         {star}{more}
         {c.isDraft ? start : canTrain && s.exerciseCount > 0 && (
@@ -113,6 +115,7 @@ export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', s
           {title}
           <div className="flex flex-1 flex-col gap-1.5 px-2 pt-1.5">
             <WorkoutFacts c={c} s={s} exMap={exMap} className="text-sm!" />
+            <WorkoutLoad c={c} seconds={s.totalSec} brief />
             <EquipmentRow keys={s.equipmentKeys} eqByKey={eqByKey} iconsOnly />
             {extra}
           </div>
@@ -122,7 +125,7 @@ export function WorkoutCard({ c, exMap, eqByKey, journeys = [], view = 'list', s
         <div className={`flex flex-1 flex-col pt-1 pr-1 pb-3 ${grip ? 'pl-1' : 'pl-4'}`}>
           <div className="flex items-center">{grip}{title}{star}{more}</div>
           <div className={`flex flex-1 flex-col justify-between gap-1.5 pr-2 ${grip ? 'pl-3' : ''}`}>
-            <WorkoutFacts c={c} s={s} exMap={exMap} />
+            <div><WorkoutFacts c={c} s={s} exMap={exMap} /><WorkoutLoad c={c} seconds={s.totalSec} /></div>
             <div className="flex items-end gap-3">
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <EquipmentRow keys={s.equipmentKeys} eqByKey={eqByKey} />

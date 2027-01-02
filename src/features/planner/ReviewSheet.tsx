@@ -19,6 +19,7 @@ import { useEquipmentMap } from '../workouts/WorkoutMeta';
 import { EffortMark, shownEffort } from './Effort';
 import { choice, field, Labeled, primary, Toggle } from './fields';
 import { lookOf } from './look';
+import { levelText, resultText } from './Levels';
 import { loadText } from './LoadSheet';
 import { lenOf } from './PlanCard';
 import { applyPlan, openPlanner, type PendingBlock, type Plan } from './plannerUI';
@@ -217,6 +218,9 @@ function Compare({ x, plan, title }: { x: WeekChange; plan: Plan; title?: string
   const { before: a, after: b } = x;
   const room = (s: typeof a) => (s.limit === undefined ? '–' : s.spent > s.limit ? t.planner.v2.summary.over(planLen(s.spent - s.limit)) : t.planner.v2.summary.left(planLen(s.limit - s.spent)));
   const hard = hardFrom(prefsOf(plan.data.cal.planner, a.week));
+  const levels = plan.ctx.levels;
+  const target = levels?.week(a.week);
+  const verdict = (l: WeekChange['loadAfter']) => resultText(target, { done: l, expected: l, over: false, missing: l.n - l.rated })!.replace(/\.$/, '');
   const day = (l: WeekChange['loadAfter']) => l.days.map((d) => d.top);
   return (
     <section aria-label={title ?? t.planner.v2.summary.title} className="rounded-2xl border border-line bg-surface p-3 text-[15px]">
@@ -227,6 +231,8 @@ function Compare({ x, plan, title }: { x: WeekChange; plan: Plan; title?: string
         {b.targets.map((y, k) => <Delta key={k} name={`${t.planner.types[y.type]}${y.level ? ` (${t.difficulty[y.level]})` : ''}`} a={`${a.targets[k]?.have ?? 0}/${y.n}`} b={`${y.have}/${y.n}`} />)}
         {x.loadAfter.n > 0 && <>
           <Delta name={t.planner.v2.load.title} a={loadText(x.loadBefore)} b={loadText(x.loadAfter)} />
+          {levels && <Delta name={t.planner.v2.levels.weekLevel} a={levelText(x.loadBefore, levels.scale(a.week).week) ?? '–'} b={levelText(x.loadAfter, levels.scale(a.week).week) ?? '–'} />}
+          {target && <Delta name={`${t.planner.v2.levels.target}: ${t.planner.v2.levels.range(target)}`} a={verdict(x.loadBefore)} b={verdict(x.loadAfter)} />}
           <Delta name={t.planner.v2.load.hardDays} a={String(hardDays(x.loadBefore, hard))} b={String(hardDays(x.loadAfter, hard))} />
         </>}
       </dl>

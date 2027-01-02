@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { isRestDay } from '../../domain/calendar/day';
 import { plusDays, timeIn } from '../../domain/calendar/time';
 import { bestStart, laneOf, type Lane } from '../../domain/planner/availability';
+import { levelOf } from '../../domain/planner/levels';
+import { loadFor } from '../../domain/planner/load';
 import type { PlanItem } from '../../domain/planner/plan';
 import { planStats } from '../../domain/planner/stats';
 import { t } from '../../i18n/en';
@@ -11,6 +13,7 @@ import { planLen } from '../../i18n/planner.en';
 import { Icon } from '../../ui/Icon';
 import { fmtDay } from '../calendar/calendarUI';
 import { DayPlan, gapsOn, sessionsOn } from './DayPlan';
+import { LevelBars, levelText } from './Levels';
 import { markOf } from './look';
 import { GroupCard, grouped, useCompact } from './groups';
 import { PlanCard } from './PlanCard';
@@ -51,6 +54,8 @@ export function WeekBoard({ plan, start, show, onOpen, onDay }: Props) {
   const { data, ctx } = plan;
   const all = plan.items(start, days[6]);
   const stats = planStats(plan.counted(start, days[6]), start, days[6], ctx.timeZone);
+  const levels = ctx.levels;
+  const load = levels && loadFor(plan.counted(start, days[6]), start, days[6], ctx.timeZone, 'forecast');
   const lanes = (['any', 'am', 'pm'] as const).map((lane) => ({ lane, cells: days.map((d) => all.filter((i) => i.date === d && laneFor(i) === lane && show(i))) }));
   const dragging = !!useDndContext().active;
   const extra = days.map((d) => sessionsOn(plan, d));
@@ -62,10 +67,11 @@ export function WeekBoard({ plan, start, show, onOpen, onDay }: Props) {
           const isToday = d === data.today;
           const rest = isRestDay(d, data.cal, data.schedule.filter((e) => e.date === d));
           return (
-            <button key={d} type="button" onClick={() => onDay(d)} aria-label={t.calendar.openDay(fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' }))} aria-current={isToday ? 'date' : undefined}
+            <button key={d} type="button" onClick={() => onDay(d)} aria-label={[t.calendar.openDay(fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' })), load && levelText(load.days[k], levels!.scale(d).day)].filter(Boolean).join(', ')} aria-current={isToday ? 'date' : undefined}
               className={`min-w-0 border-l border-line px-1 py-2 text-center ${isToday ? 'bg-accent/7' : ''}`}>
               <span className={`flex items-center justify-center gap-2 ${isToday ? 'font-bold text-accent' : 'text-muted'}`}>{fmtDay(d, { weekday: 'short' })}<span className={`flex size-8 items-center justify-center rounded-full text-lg font-bold ${isToday ? 'bg-accent text-on-accent' : 'text-text'}`}>{Number(d.slice(8))}</span></span>
               <span className={`block min-h-5 text-[13px] tabular-nums ${rest ? 'font-semibold text-rest' : 'text-muted'}`}>{rest ? `☾ ${t.calendar.restDay}` : stats.days[k].sec ? planLen(stats.days[k].sec) : ''}</span>
+              {load && levelOf(load.days[k].au, levels!.scale(d).day) && <span className="flex flex-wrap items-center justify-center gap-x-1.5 text-[13px] leading-4 tabular-nums"><LevelBars level={levelOf(load.days[k].au, levels!.scale(d).day)} className="size-3.5" /><span className="font-semibold">{t.planner.v2.levels.names[levelOf(load.days[k].au, levels!.scale(d).day)!]}</span><span>{load.days[k].rated < load.days[k].n ? '≥ ' : ''}{t.planner.v2.levels.au(load.days[k].au)}</span></span>}
             </button>
           );
         })}

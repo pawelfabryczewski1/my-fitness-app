@@ -150,12 +150,14 @@ const copy = {
   'calendar.load.open': 'The load of your week',
   'calendar.load.open.body': 'This adds up how demanding your week is. Tap it later to see every day and session behind the number.',
   'calendar.load.open.none': 'Once something is planned, the week at a glance shows its load here. Training load is also under … at the top.',
-  'calendar.load.unit': 'AU = effort × minutes',
-  'calendar.load.unit.body': 'AU means arbitrary units: how hard a session felt from 0 to 10, times its minutes. 15 minutes at effort 5 are 75 AU.',
+  'calendar.load.unit': 'AU = effort × productive minutes',
+  'calendar.load.unit.body': 'AU means arbitrary units: how hard a session felt from 0 to 10, times the minutes you really trained. A 90-minute football training has about 75 of them.',
+  'calendar.load.levels': 'Low, Medium, High, Very high',
+  'calendar.load.levels.body': 'Every training, day, week and month gets a load level on your own scale: Medium begins at effort 5 for 75 minutes, 375 AU. Set a load target too, if you like. Log training adds what you did outside LevelApp.',
   'calendar.load.compare': 'Compare with yourself',
   'calendar.load.compare.body': 'There is no number everyone should reach, because effort is your own feeling. Compare with your own past weeks.',
   'calendar.load.missing': 'Fill in what is missing',
-  'calendar.load.missing.body': 'Known load means that some sessions have no effort yet, often football or other training elsewhere. Open Training load, tap the day and set it.',
+  'calendar.load.missing.body': 'At least means that some sessions have no effort yet, often football or other training elsewhere. Open Training load, tap the day and set it.',
 
   // History
   'history.review': 'Review a previous workout',
@@ -213,6 +215,9 @@ const copy = {
   'settings.choose.finish': 'Choose a guide',
 
   // Release notes
+  'updates.load-levels.title': 'Load levels, targets and training elsewhere',
+  'updates.load-levels.body': 'See whether a workout, day, week or month is a Low, Medium, High or Very high load. Set targets and compare them with what you did. Log training adds football, a run or the gym with its AU.',
+  'updates.load-levels.details': 'AU now counts productive minutes: 90 minutes of football count as 75 unless you set or log its own minutes. Change every number in the planner settings under Load levels. Targets are optional, and training elsewhere counts in full.',
   'updates.planner-week.title': 'A planner that helps when your week changes',
   'updates.planner-week.body': 'Set a time limit, targets and the hours to keep free before a match. Lost a day or only have ten minutes? Review week shows what could change, and you choose.',
   'updates.planner-week.details': 'Workouts now show an expected effort, and Training load adds up your week. These scores are provisional until reviewed. Four weeks plans around your games. Nothing changes until you tap Apply, and one Undo takes it all back.',

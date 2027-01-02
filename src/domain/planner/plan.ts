@@ -5,6 +5,7 @@ import type { Circuit, Difficulty, Exercise, ScheduledWorkout, ScheduleStatus, W
 import { allOccurrences } from './commitments';
 import { isEffort, NO_EFFORT, seriesEffort, workoutEffort, type EffortBase, type EffortEstimate } from './effort';
 import { reservedMinutes, snapshotOf } from './kinds';
+import type { LevelsAt, Scale } from './levels';
 import type { Commitment, CommitmentKind, Occurrence, PlanSnapshot, StartPlan, TrainingType } from './types';
 
 export interface PlanData {
@@ -17,6 +18,8 @@ export interface PlanData {
   now: number;
   /** For the expected effort; missing = not shown. */
   effort?: EffortBase;
+  /** Load levels and targets by date; missing = switched off, and every minute of a session counts. */
+  levels?: LevelsAt;
 }
 
 export interface PlanItem {
@@ -56,6 +59,13 @@ export interface PlanItem {
   plan?: StartPlan;
   /** How demanding it was, 0–10. */
   reported?: number;
+  /** The load of a done one as you typed it, in place of minutes × effort. */
+  au?: number;
+  /** Logged without having been planned. */
+  adhoc?: boolean;
+  /** What its load is compared with, and where the week target begins. */
+  scale?: Scale;
+  weekMin?: number;
   /** The workout is gone, or not the length it was planned with. */
   review?: 'gone' | 'changed';
   /** Done without being on the plan: only in the totals and lists, it never takes up time. */
@@ -70,6 +80,8 @@ export function plannedSeconds(e: Pick<ScheduledWorkout, 'durationMin'>, snap?: 
   return snap && reservedMinutes(snap.seconds) === e.durationMin ? snap.seconds : e.durationMin * 60;
 }
 
+const scaled = (d: Pick<PlanData, 'levels'>, date: string) => d.levels && { scale: d.levels.scale(date), weekMin: d.levels.week(date)?.min };
+
 export function appItem(e: ScheduledWorkout, d: PlanData, today = dateIn(d.now, d.timeZone)): PlanItem {
   const c = d.circuits.get(e.workoutId);
   const usable = c && !c.deletedAt && !c.isDraft ? c : undefined;
@@ -81,9 +93,11 @@ export function appItem(e: ScheduledWorkout, d: PlanData, today = dateIn(d.now, 
   const end = timed ? e.startUtc! + seconds * 1000 : undefined;
   const open = e.status === 'planned';
   const expected = !d.effort ? undefined : isEffort(e.effort) ? { value: e.effort, source: 'set' as const } : e.est ?? (usable ? workoutEffort(usable, seconds, d.effort) : NO_EFFORT);
+  const date = timed ? dateIn(e.startUtc!, d.timeZone) : e.date;
   return {
+    ...scaled(d, date),
     id: e.id, source: 'app', name: snap?.name ?? '', entry: e, seconds, approx: snap?.approx, status: displayStatus(e, today), locked: !!e.locked || e.status === 'completed', repeats: !!e.recurrenceRule,
-    date: timed ? dateIn(e.startUtc!, d.timeZone) : e.date, startTime: timed ? timeIn(e.startUtc!, d.timeZone) : undefined, endTime: timed ? timeIn(end!, d.timeZone) : undefined,
+    date, startTime: timed ? timeIn(e.startUtc!, d.timeZone) : undefined, endTime: timed ? timeIn(end!, d.timeZone) : undefined,
     start: e.startUtc, end, blockStart: e.startUtc, blockEnd: end,
     type: snap?.type ?? 'other', level: snap?.level, tags: snap?.tags ?? [], equipment: snap?.equipment ?? [],
     actualSec: session ? Math.round(session.activeDurationMs / 1000) : undefined, doneAt: session?.startedAt,
@@ -92,17 +106,29 @@ export function appItem(e: ScheduledWorkout, d: PlanData, today = dateIn(d.now, 
   };
 }
 
-export function commitmentItem(o: Occurrence, timeZone: string, effort?: EffortBase): PlanItem {
+export function commitmentItem(o: Occurrence, timeZone: string, effort?: EffortBase, levels?: LevelsAt): PlanItem {
   const busy = o.kind === 'busy';
-  const plays = (o.playMin !== undefined ? Math.min(o.playMin * 60, (o.end - o.start) / 1000) : (o.end - o.start) / 1000);
+  const date = o.allDay ? o.date : dateIn(o.start, timeZone);
+  const length = (o.end - o.start) / 1000;
+  // Without minutes of its own, only the productive part of it counts (levels.ts).
+  const plays = o.playMin !== undefined ? Math.min(o.playMin * 60, length) : levels ? levels.productive(date, length) : length;
   const expected = !effort || busy ? undefined : isEffort(o.effort) ? { value: o.effort, source: !o.repeats || o.ownEffort ? 'set' as const : 'series' as const } : seriesEffort(o.commitmentId, plays, effort);
+  const own = !busy && scaled({ levels }, date);
+  if (o.adhoc) {
+    const seconds = (o.log?.minutes ?? 0) * 60;
+    return {
+      ...own, id: o.id, source: 'external', name: o.title, occurrence: o, kind: o.kind, adhoc: true, seconds, date, ...(!o.allDay && { startTime: timeIn(o.start, timeZone), endTime: timeIn(o.end, timeZone), start: o.start, end: o.end }),
+      status: 'completed', locked: true, repeats: false, tags: [], equipment: [], actualSec: o.log?.minutes === undefined ? undefined : seconds, reported: o.log?.effort, au: o.log?.au, expected,
+    };
+  }
   return {
+    ...own,
     id: o.id, source: busy ? 'busy' : 'external', name: o.title, occurrence: o, kind: o.kind, seconds: busy ? 0 : Math.round((o.end - o.start) / 1000),
-    date: o.allDay ? o.date : dateIn(o.start, timeZone), startTime: o.allDay ? undefined : timeIn(o.start, timeZone), endTime: o.allDay ? undefined : timeIn(o.end, timeZone),
+    date, startTime: o.allDay ? undefined : timeIn(o.start, timeZone), endTime: o.allDay ? undefined : timeIn(o.end, timeZone),
     start: o.start, end: o.end, blockStart: o.blockStart, blockEnd: o.blockEnd,
     status: o.log ? 'completed' : 'planned', locked: true, repeats: o.repeats, tags: [], equipment: [],
     actualSec: o.log?.minutes !== undefined ? o.log.minutes * 60 : undefined,
-    ...(!busy && { expected, plan: o.log?.plan ?? { effort: expected?.value, seconds: plays }, reported: o.log?.effort }),
+    ...(!busy && { expected, plan: o.log?.plan ?? { effort: expected?.value, seconds: plays }, reported: o.log?.effort, au: o.log?.au }),
   };
 }
 
@@ -117,7 +143,7 @@ export function planItems(d: PlanData, from: string, to: string): PlanItem[] {
   const [start, end] = [zonedToUtc(from, '00:00', d.timeZone), zonedToUtc(plusDays(to, 1), '00:00', d.timeZone)];
   const app = live(d.schedule).filter((e) => e.date >= a && e.date <= b).map((e) => appItem(e, d, today))
     .filter((i) => (i.start === undefined ? i.date >= from && i.date <= to : i.start < end && i.end! > start));
-  const other = allOccurrences(d.commitments, a, b).filter((o) => o.blockStart < end && o.blockEnd > start).map((o) => commitmentItem(o, d.timeZone, d.effort));
+  const other = allOccurrences(d.commitments, a, b).filter((o) => o.blockStart < end && o.blockEnd > start).map((o) => commitmentItem(o, d.timeZone, d.effort, d.levels));
   return [...app, ...other].sort(byTime);
 }
 
@@ -130,6 +156,7 @@ export function unplannedItems(d: PlanData, from: string, to: string): PlanItem[
     const seconds = Math.round(s.activeDurationMs / 1000);
     const end = s.startedAt + seconds * 1000;
     return [{
+      ...scaled(d, date),
       id: `session:${s.id}`, source: 'app', session: s, name: s.circuitSnapshot?.name ?? '', date, startTime: timeIn(s.startedAt, d.timeZone), endTime: timeIn(end, d.timeZone),
       start: s.startedAt, end, seconds, actualSec: seconds, doneAt: s.startedAt, status: 'completed', locked: true, repeats: false, reported: s.rpe,
       type: snap?.type ?? 'other', level: snap?.level, tags: snap?.tags ?? [], equipment: snap?.equipment ?? [],

@@ -87,7 +87,7 @@ export function weekView(ctx: PlanContext, week: string): WeekView {
   const after = Math.max(Math.ceil((prefs.matchHours ?? 0) / 24) + 1, (prefs.hardRun ?? 0) + 1);
   const to = plusDays(week, 6);
   const near = planItems(ctx, plusDays(week, -(prefs.hardRun ?? 0) - 1), plusDays(to, after));
-  return { ctx, week, to, prefs, near, items: near.filter((i) => i.date >= week && i.date <= to), games: near.filter((i) => i.kind === 'game' && i.status !== 'skipped') };
+  return { ctx, week, to, prefs, near, items: near.filter((i) => i.date >= week && i.date <= to), games: near.filter((i) => i.kind === 'game' && !i.adhoc && i.status !== 'skipped') };
 }
 
 /** Still to come, so a plan may be made for it. */
