@@ -2,6 +2,8 @@
 
 Train → **Planner** (`/calendar`). It is the calendar of before, grown into a plan for the whole week: LevelApp workouts, training elsewhere, games and busy time together. There is one plan, not two.
 
+The second edition (effort, training load, Review week, four weeks, muscle map) is described in [PLANNER-V2.md](PLANNER-V2.md).
+
 ## Using it
 
 - **Week, Month, Day, List.** Tap a day or a **+** to add there. On a tablet or PC the week is a board with Any time, before noon and after noon. On a phone it is a strip of days with the chosen day under it, as a list or on a time scale.

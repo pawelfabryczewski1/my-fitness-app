@@ -1,13 +1,14 @@
 // Release notes for What's New, newest release first. How to add one: docs/GUIDES.md.
 import type { Announcement, Release } from '../../domain/guides/types';
 import type { CopyKey } from '../../i18n/guides.en';
-import { plannerOn } from '../planner/flag';
+import { plannerOn, plannerV2On } from '../planner/flag';
 import type { AreaKey, ScreenKey } from './registry';
 
 /** Goes up by one with every release that has something to tell. */
-export const APP_BUILD = 6;
+export const APP_BUILD = 7;
 
 export const RELEASES: Release[] = [
+  { key: 'planner-week', date: '2027-01-02', build: 7 },
   { key: 'planner', date: '2026-12-31', build: 6 },
   { key: 'workout-library', date: '2026-12-31', build: 5 },
   { key: 'safer-coach', date: '2026-12-31', build: 4 },
@@ -18,6 +19,11 @@ export const RELEASES: Release[] = [
 
 export type AppAnnouncement = Announcement<ScreenKey, CopyKey, AreaKey>;
 export const ANNOUNCEMENTS: AppAnnouncement[] = [
+  {
+    id: 'planner-week', release: 'planner-week', area: 'calendar', category: 'new', requiresFeature: 'plannerWeek', promoteUntil: '2027-03-31',
+    title: 'updates.planner-week.title', body: 'updates.planner-week.body', details: 'updates.planner-week.details',
+    action: { type: 'open', route: 'calendar' },
+  },
   {
     id: 'planner', release: 'planner', area: 'calendar', category: 'new', requiresFeature: 'planner', promoteUntil: '2027-03-31',
     title: 'updates.planner.title', body: 'updates.planner.body', details: 'updates.planner.details',
@@ -52,4 +58,5 @@ export const ANNOUNCEMENTS: AppAnnouncement[] = [
 export const FEATURES: Record<string, boolean> = {
   guidedTours: import.meta.env.VITE_GUIDES !== 'off',
   planner: plannerOn(),
+  plannerWeek: plannerV2On(),
 };

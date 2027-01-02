@@ -34,7 +34,7 @@ export function WeekPrefsSheet({ plan, week, onClose }: { plan: Plan; week: stri
   const put = (k: number, x: Partial<WeekTarget> | undefined) => set({ targets: x ? targets.map((y, i) => (i === k ? { ...y, ...x } : y)) : targets.filter((_, i) => i !== k) });
   const weeks = scope === 'four' ? [0, 7, 14, 21].map((n) => plusDays(week, n)) : scope === 'this' ? [week] : [];
   const replaced = weeks.filter((x) => planner?.weeks?.[x] && !(own && x === week));
-  const tidy = useMemo((): WeekPrefs => Object.fromEntries(Object.entries({ ...w, targets: targets.length ? targets : undefined, matchTypes: w.matchTypes?.length ? w.matchTypes : undefined, dayEffort: w.dayEffort && Object.keys(w.dayEffort).length ? w.dayEffort : undefined }).filter(([, v]) => v !== undefined && v !== false && v !== 0)), [w, targets]);
+  const tidy = useMemo((): WeekPrefs => Object.fromEntries(Object.entries({ ...w, targets: w.targets?.length ? w.targets : undefined, matchTypes: w.matchTypes?.length ? w.matchTypes : undefined, dayEffort: w.dayEffort && Object.keys(w.dayEffort).length ? w.dayEffort : undefined }).filter(([, v]) => v !== undefined && v !== false && v !== 0)), [w]);
   const affected = useMemo(() => {
     const next = { ...ctx, cal: { ...ctx.cal, planner: { ...planner, weeks: { ...planner?.weeks, [week]: tidy } } } };
     return new Set(issuesOf(weekView(next, week)).filter((i) => i.reason.kind === 'match' || i.reason.kind === 'matchDay' || i.reason.kind === 'matchEffort' || i.reason.kind === 'timeNeeded').map((i) => i.item.id)).size;

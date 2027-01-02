@@ -40,6 +40,6 @@ export const markOf = (i: Pick<PlanItem, 'source' | 'type' | 'kind'>) => (i.sour
 
 /** Effort from green to red. The number and the word always stand beside it. */
 export const BAND_HUE: Record<Band, string> = { veryLight: '#3fa45b', light: '#3fa45b', moderate: '#d9a300', hard: '#ef7d22', veryHard: '#dc3545' };
-export const bandMark = (b: Band) => mix(BAND_HUE[b], 85, 'text');
+export const bandMark = (b: Band) => mix(BAND_HUE[b], 75, 'text');
 /** Time and load by where it comes from, the same in every chart. */
 export const SHARE = { app: '#3b76e8', external: mix('#22314f', 70, 'text') };

@@ -338,4 +338,82 @@ describe('muscle map', () => {
     expect([blind.mapped, blind.app]).toEqual([0, 5]);
   });
 });
+describe('what a proposal may use and touch', () => {
+  it('offers no draft, no deleted workout and none of a name alone', async () => {
+    const ctx = await sampleWeek();
+    const first = buildDraft(ctx, [WEEK], { fill: true }).actions.filter((a) => a.kind === 'add').map((a) => a.to.entry!.workoutId);
+    const circuits = new Map(ctx.circuits);
+    circuits.set(first[0], { ...circuits.get(first[0])!, isDraft: true });
+    circuits.set(first[1], { ...circuits.get(first[1])!, deletedAt: 1 });
+    const next = buildDraft({ ...ctx, circuits }, [WEEK], { fill: true }).actions.map((a) => a.to.entry!.workoutId);
+    for (const id of first) expect(next).not.toContain(id);
+  });
+  it('leaves done, skipped and past workouts where they are, and a skipped one frees its time', async () => {
+    const ctx = await sampleWeek();
+    const status = (id: string, x: object) => ({ ...ctx, schedule: ctx.schedule.map((e) => (e.id === id ? { ...e, ...x } : e)) });
+    for (const x of [{ status: 'completed' as const, completedSessionId: 's' }, { status: 'skipped' as const }]) expect(buildDraft(status('sat', x), [WEEK]).actions).toEqual([]);
+    const late = { ...ctx, now: zonedToUtc('2027-01-09', '10:05', TZ) };
+    expect(buildDraft(late, [WEEK]).actions).toEqual([]);
+    expect(minutes(status('sat', { status: 'skipped' }))).toBe(369);
+  });
+  it('gives the same answer to the same question', async () => {
+    const ctx = await sampleWeek();
+    const weeks = [0, 7, 14, 21].map(at);
+    const strip = (d: ReturnType<typeof buildDraft>) => JSON.stringify(d);
+    expect(strip(buildDraft(ctx, weeks, { fill: true }))).toBe(strip(buildDraft(ctx, weeks, { fill: true })));
+  });
+  it('says so when there is no room left, and removes nothing', async () => {
+    const ctx = await sampleWeek({ planner: { windows: [], week: { ...PREFS }, overrides: undefined } });
+    const shut = { ...ctx, cal: { ...ctx.cal, planner: { windows: [{ days: [], from: '06:00', to: '07:00' }], week: PREFS } } } as PlanContext;
+    const d = buildDraft(shut, [WEEK], { scenario: { is: 'lost', date: WEEK }, fill: true });
+    expect(d.actions).toEqual([]);
+    expect(d.unmet.map((u) => u.why)).toEqual(['noSlot', 'noSlot']);
+    const e = evaluateDraft(shut, d, new Set());
+    expect(e.ops).toEqual([]);
+    expect(e.weeks[0].issues.some((i) => i.item.id === 'mon')).toBe(true);
+  });
+  it('never brings in equipment you don’t have', async () => {
+    const ctx = { ...(await sampleWeek()) };
+    const bare = { ...ctx, cal: { ...ctx.cal, ...withPrefs({ gear: [] }) } };
+    for (const a of buildDraft(bare, [WEEK], { fill: true }).actions.filter((x) => x.kind === 'add')) expect(a.to.equipment.filter((k) => k !== 'none' && k !== 'bodyweight')).toEqual([]);
+  });
+});
+
+describe('counting', () => {
+  it('a workout meets a general target and one of its level, and still counts once in the week', async () => {
+    const ctx = await sampleWeek();
+    const s = weekState({ ...ctx, cal: { ...ctx.cal, ...withPrefs({ targets: [{ type: 'strength', n: 2 }, { type: 'strength', level: 'intermediate', n: 1 }] }) } }, WEEK);
+    expect(s.targets.map((x) => x.have)).toEqual([2, 2]);
+    expect(s.stats.app).toMatchObject({ n: 5, sec: 54 * 60 });
+  });
+  it('limits only LevelApp when asked, and still says the whole time', async () => {
+    const ctx = await sampleWeek();
+    const s = weekState({ ...ctx, cal: { ...ctx.cal, ...withPrefs({ budgetApp: true, budgetMin: 60 }) } }, WEEK);
+    expect([s.spent, s.stats.sec]).toEqual([54 * 60, 384 * 60]);
+  });
+  it('a group allows five minutes between workouts, not six', async () => {
+    const ctx = await sampleWeek();
+    const c = await loadContent();
+    const shifted = (time: string) => clusters(items({ ...ctx, schedule: ctx.schedule.map((e) => (e.id === 'fri3' ? entry(c, 'fri3', e.workoutId, e.date, time) : e)) }))[0].length;
+    expect([shifted('06:23'), shifted('06:24')]).toEqual([3, 2]);
+  });
+  it('has the levels of the sample week', async () => {
+    const { byLevel } = weekState(await sampleWeek(), WEEK).stats;
+    expect([byLevel.beginner, byLevel.intermediate, byLevel.advanced].map((x) => [x.n, x.sec / 60])).toEqual([[1, 8], [3, 38], [1, 8]]);
+  });
+  it('splits four weeks at the year and at midnight without counting anything twice', async () => {
+    const ctx = await sampleWeek();
+    const late = { ...ctx, commitments: [...ctx.commitments, match('2027-01-03', '23:00', '01:00')] };
+    const weeks = ['2026-12-28', WEEK].map((w) => weekState(late, w));
+    expect(weeks.map((w) => w.stats.external.sec / 60)).toEqual([240 + 60, 330 + 60]);
+    expect(weeks.reduce((n, w) => n + w.stats.external.n, 0)).toBe(2 + 3 + 1);
+  });
+  it('a workout without known exercises is not mapped, and not zero', async () => {
+    const ctx = await sampleWeek();
+    const x = exposure(items(ctx), (i) => (i.id === 'mon' ? undefined : ctx.circuits.get(i.entry!.workoutId)), ctx.exMap);
+    expect([x.mapped, x.app, x.external]).toEqual([4, 5, 3]);
+    expect(Object.values(x.cells).every((c) => c[WEEK] === undefined)).toBe(true);
+  });
+});
+
 it('the fixture stands before the week it is about', () => expect(NOW).toBeLessThan(zonedToUtc(WEEK, '00:00', TZ)));

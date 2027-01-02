@@ -65,7 +65,7 @@ function useDraft(plan: Plan, o: { weeks: string[]; scenario: Scenario; fill: bo
     return rows ? { ...base.ctx, commitments: [...base.ctx.commitments.filter((c) => !rows.some((r) => r.id === c.id)), ...rows] } : base.ctx;
   }, [base, o.pending]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const draft = useMemo((): Draft => buildDraft(ctx, o.weeks, { scenario: o.scenario, fill: o.fill, gear }), [ctx, key]);
+  const draft = useMemo((): Draft => (gear ? buildDraft(ctx, o.weeks, { scenario: o.scenario, fill: o.fill, gear }) : { version: 0, revision: '', weeks: o.weeks, scenario: o.scenario, actions: [], unmet: [] }), [ctx, key]);
   const chosen = useMemo(() => new Set(draft.actions.filter((a) => !out.has(markOfAction(a))).map((a) => a.id)), [draft, out]);
   const result = useMemo(() => evaluateDraft(ctx, draft, chosen, o.pending?.rows, base.ctx), [ctx, draft, chosen, o.pending, base]);
   const choose = (list: DraftAction[], on: boolean) => {
@@ -82,7 +82,7 @@ function useDraft(plan: Plan, o: { weeks: string[]; scenario: Scenario; fill: bo
     const ok = await applyPlan(base.ctx, { ops, commitments: o.pending?.rows }, tr.applied(n), { keep: true });
     if (ok) onDone(); else setBusy(false);
   };
-  return { ctx, draft, chosen, result, choose, apply, busy, stale };
+  return { ctx, draft, chosen, result, choose, apply, busy, stale, ready: !!gear };
 }
 type D = ReturnType<typeof useDraft>;
 
@@ -156,7 +156,7 @@ function Footer({ d, onClose, pending, weeksIn }: { d: D; onClose: () => void; p
       <div className="flex flex-wrap items-center gap-2">
         {d.draft.actions.length > 0 && <p role="status" className="w-full text-[15px] text-muted tabular-nums min-[560px]:w-auto min-[560px]:flex-1">{tr.chosen(d.chosen.size, d.draft.actions.length)}{weeksIn !== undefined && ` · ${tr.weeksIn(weeksIn)}`}{time(0) !== time(1) && <> · {time(0)} › <b className="text-text">{time(1)}</b></>}</p>}
         <button type="button" onClick={onClose} className="min-h-14 rounded-2xl bg-surface-2 px-4 font-semibold">{t.ui.cancel}</button>
-        <button type="button" disabled={!d.result.ok || d.busy} onClick={() => void d.apply(onClose)} className={`${primary} min-w-0 flex-1 min-[560px]:flex-none min-[560px]:px-8`} style={{ width: 'auto' }}>{tr.apply(n)}</button>
+        <button type="button" disabled={!d.ready || !d.result.ok || d.busy} onClick={() => void d.apply(onClose)} className={`${primary} min-w-0 flex-1 min-[560px]:flex-none min-[560px]:px-8`} style={{ width: 'auto' }}>{tr.apply(n)}</button>
       </div>
     </div>
   );
@@ -183,6 +183,7 @@ function unmetText(u: Unmet): string {
 function Proposal({ d, plan }: { d: D; plan: Plan }) {
   const { draft, result } = d;
   const [w] = result.weeks;
+  if (!d.ready) return null;
   return (
     <>
       {d.stale && <p role="status" className="rounded-2xl border border-ready/50 bg-ready/10 p-3 font-semibold">{tr.staleTitle}</p>}
