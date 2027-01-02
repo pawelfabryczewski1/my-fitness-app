@@ -53,6 +53,10 @@ export interface CommitmentFields {
   afterMin: number;
   /** Minutes before the start; missing = no reminder. */
   reminder?: number;
+  /** 0–10, how demanding it is expected to be. Of a series: its usual value, which one date can differ from. */
+  effort?: number;
+  /** Minutes you expect to take part, when that is less than the time kept free. */
+  playMin?: number;
 }
 export type CommitmentException = { cancelled: true } | ({ cancelled?: false } & Partial<CommitmentFields>);
 
@@ -67,7 +71,9 @@ export interface Commitment extends SyncMeta, CommitmentFields {
   /** The series this one was split from by "this and following". */
   splitFrom?: ID;
 }
-export interface CommitmentLog { minutes?: number; /** 1–10, how hard it felt. Apart from a workout's level. */ effort?: number }
+/** What was expected when it started. Later feedback and edits never change it. */
+export interface StartPlan { effort?: number; seconds: number }
+export interface CommitmentLog { minutes?: number; /** 0–10, how hard it felt. Apart from a workout's level. */ effort?: number; plan?: StartPlan }
 
 /** One date of a commitment, with exact instants. */
 export interface Occurrence extends CommitmentFields {
@@ -84,6 +90,8 @@ export interface Occurrence extends CommitmentFields {
   repeats: boolean;
   /** Different from the rest of its series. */
   changed: boolean;
+  /** The expected effort is this date's own, not the one of its series. */
+  ownEffort: boolean;
   log?: CommitmentLog;
 }
 
@@ -106,6 +114,44 @@ export interface PlannerSettings {
   shortlist?: ID[];
   /** The two first steps were done or put aside. */
   started?: boolean;
+  /** What a good week looks like; nothing here unless you set it. */
+  week?: WeekPrefs;
+  /** Weeks with preferences of their own, by their first day. They replace `week` as a whole. */
+  weeks?: Record<string, WeekPrefs>;
+  /** false = effort is never estimated from your own ratings. */
+  personalEffort?: boolean;
+}
+
+export interface WeekTarget { type: TrainingType; /** Only this level. */ level?: Difficulty; n: number }
+/** Limits and wishes for one week. Every one of them is optional and missing = no limit. */
+export interface WeekPrefs {
+  /** Most minutes of training, not a goal. */
+  budgetMin?: number;
+  /** Only LevelApp workouts count towards it; otherwise training elsewhere and games do too. */
+  budgetApp?: boolean;
+  /** Most important first. */
+  targets?: WeekTarget[];
+  /** For workouts the planner suggests. */
+  level?: Difficulty;
+  cap?: number;
+  /** Equipment keys; missing = what you have according to the settings. */
+  gear?: string[];
+  /** Usual start, HH:mm. */
+  weekdayStart?: string;
+  weekendStart?: string;
+  /** Hours to keep free of `matchTypes` before a game; 0 or missing = none. */
+  matchHours?: number;
+  matchTypes?: TrainingType[];
+  /** No LevelApp workouts on the day of a game. */
+  matchDayClear?: boolean;
+  /** Most effort inside those hours, whatever the kind. */
+  matchEffort?: number;
+  /** Most effort per weekday, 0 = Monday. */
+  dayEffort?: Record<string, number>;
+  /** Most hard days in a row. */
+  hardRun?: number;
+  /** From this effort on a day is hard. Missing = 7. */
+  hard?: number;
 }
 
 export interface SavedWeekItem { /** 0 = Monday. */ day: number; startTime?: string; workoutId: ID; durationMin: number; name: string }

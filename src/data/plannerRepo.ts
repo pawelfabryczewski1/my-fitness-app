@@ -10,6 +10,9 @@ import { calendarDefaults } from '../domain/calendar/schedule';
 import { isMarkedRest } from '../domain/calendar/day';
 import { dateIn } from '../domain/calendar/time';
 import type { Circuit, Exercise, ScheduledWorkout } from '../domain/types';
+import { effortBase, workoutEffort } from '../domain/planner/effort';
+import { RATINGS } from '../domain/planner/ratings';
+import { plannerV2On } from '../features/planner/flag';
 import { db } from './db';
 
 /** Everything a check needs. Of workouts and exercises only those on the plan, unless `all`. */
@@ -21,7 +24,10 @@ export async function planContext(extra: string[] = [], now = Date.now()): Promi
   const live = [...new Set(schedule.filter((e) => !e.deletedAt).map((e) => e.workoutId))];
   const circuits = (await db.circuits.bulkGet([...new Set([...ids, ...live])])).filter((c): c is Circuit => !!c);
   const exercises = (await db.exercises.bulkGet([...new Set(circuits.flatMap((c) => c.blocks.flatMap((b) => b.exercises.map((x) => x.exerciseId))))])).filter((e): e is Exercise => !!e);
-  return { schedule, commitments, sessions: [], cal, timeZone: cal.timeZone, now, circuits: new Map(circuits.map((c) => [c.id, c])), exMap: new Map(exercises.map((e) => [e.id, e])) };
+  // Your own ratings of the workouts that are about to be planned.
+  const own = plannerV2On() && extra.length ? await db.sessions.where('circuitId').anyOf(extra).toArray() : [];
+  const effort = plannerV2On() ? effortBase(RATINGS, own, commitments, cal.planner?.personalEffort !== false) : undefined;
+  return { schedule, commitments, sessions: [], cal, timeZone: cal.timeZone, now, effort, circuits: new Map(circuits.map((c) => [c.id, c])), exMap: new Map(exercises.map((e) => [e.id, e])) };
 }
 
 /** Gives planned rows the facts of their workout as it is now, and moves them out of the way of commitments. */
@@ -31,7 +37,9 @@ export async function finishRows(rows: ScheduledWorkout[]): Promise<ScheduledWor
   const ctx = await planContext(open.map((r) => r.workoutId));
   const full = rows.map((r) => {
     const c = r.snap || r.deletedAt || r.status !== 'planned' ? undefined : ctx.circuits.get(r.workoutId);
-    return c ? { ...r, snap: snapshotOf(c, ctx.exMap) } : r;
+    if (!c) return r;
+    const snap = snapshotOf(c, ctx.exMap);
+    return { ...r, snap, ...(ctx.effort && { est: workoutEffort(c, snap.seconds, ctx.effort) }) };
   });
   return ctx.commitments.some((c) => !c.deletedAt) ? makeRoom(ctx, full) : full;
 }
@@ -56,7 +64,7 @@ async function clearRest(rows: ScheduledWorkout[]) {
   if (dates.size) await db.settings.update('settings', { calendar: { ...cal, restDates: Object.fromEntries(Object.entries(cal.restDates ?? {}).filter(([d]) => !dates.has(d))) } });
 }
 
-const tables = () => [db.schedule, db.commitments, db.settings, db.circuits, db.exercises];
+const tables = () => [db.schedule, db.commitments, db.settings, db.circuits, db.exercises, db.sessions];
 
 /** `base` = the revision of the preview the person saw. All of it is saved, or nothing. */
 export async function commitPlan(base: string, change: PlanChange, now = Date.now()): Promise<CommitResult> {

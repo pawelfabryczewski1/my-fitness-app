@@ -5,7 +5,8 @@ import type { CoachProfile } from './coach/types';
 import type { Crop } from './discovery/photoCovers';
 import type { MediaPreference, PictureStyle, VisualKind } from './media/exerciseMedia';
 import type { TvDisplay } from './tv/protocol';
-import type { PlannerSettings, PlanSnapshot, TrainingType } from './planner/types';
+import type { EffortEstimate } from './planner/effort';
+import type { PlannerSettings, PlanSnapshot, StartPlan, TrainingType } from './planner/types';
 // Pure TypeScript: no React, no Dexie. See DECISIONS.md D4, D8.
 
 // ---------- shared ----------
@@ -326,8 +327,11 @@ export interface WorkoutSession extends SyncMeta {
   sets: SetLog[];
   /** Repetitions you typed for an exercise done on a timer, all its sets together. For challenges and quests only: records stay about time. */
   counts?: Record<ID, number>;
+  /** 0–10. Missing = not said, which is not the same as 0. */
   rpe?: number;
   notes?: string;
+  /** What the plan expected when it started, for planned against done. */
+  plan?: StartPlan;
 }
 
 // ---------- settings ----------
@@ -502,6 +506,10 @@ export interface ScheduledWorkout extends SyncMeta {
   locked?: boolean;
   /** What a copied week or a saved week made this from, so copying twice doesn't plan it twice. */
   copyOf?: string;
+  /** 0–10, how demanding you expect it to be. Wins over every estimate. */
+  effort?: number;
+  /** The estimate it was planned with. It stays until you ask for a new one. */
+  est?: EffortEstimate;
 }
 
 /** How a journey was laid out on the calendar ("Plan this journey"). */
