@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { keepRecord, undoRecord } from '../../data/plannerRepo';
 import { plusDays } from '../../domain/calendar/time';
+import { levelOf, progressOf, sumOf, type Progress } from '../../domain/planner/levels';
 import { loadFor } from '../../domain/planner/load';
 import { hasPrefs, issuesOf, openTargets, weekState, weekView, type WeekState } from '../../domain/planner/week';
 import { t } from '../../i18n/en';
@@ -10,11 +11,13 @@ import { tour } from '../../ui/tour';
 import { Icon } from '../../ui/Icon';
 import { fmtDay } from '../calendar/calendarUI';
 import { inkOf, SHARE, TYPE_ICON } from './look';
+import { LevelBars, levelText, resultText } from './Levels';
 import { loadText } from './LoadSheet';
 import { openPlanner, type Plan } from './plannerUI';
 import { issueText } from './reasons';
 
 const ts = t.planner.v2.summary;
+const tl = t.planner.v2.levels;
 export const weekRange = (week: string) => `${fmtDay(week, { day: 'numeric', month: 'short' })} – ${fmtDay(plusDays(week, 6), { day: 'numeric', month: 'short' })}`;
 
 /** Training elsewhere and LevelApp against the limit. */
@@ -43,7 +46,8 @@ export function timeText(s: WeekState): string {
 /** One card under the date: time against your limit, targets, the one thing that matters most, and the way to deal with it. */
 export function WeekSummary({ plan, date }: { plan: Plan; date: string }) {
   const week = plan.weekOf(date);
-  const { s, issues, load } = useMemo(() => ({
+  const { s, issues, load, progress } = useMemo(() => ({
+    progress: plan.ctx.levels && progressOf(plan.counted(week, plusDays(week, 6)), week, plusDays(week, 6), plan.ctx.timeZone, plan.data.today, plan.ctx.now),
     s: weekState(plan.ctx, week), issues: issuesOf(weekView(plan.ctx, week)), load: loadFor(plan.counted(week, plusDays(week, 6)), week, plusDays(week, 6), plan.ctx.timeZone, plan.data.today > week ? 'forecast' : 'planned'),
   }), [plan, week]);
   const set = hasPrefs(s.prefs);
@@ -55,8 +59,8 @@ export function WeekSummary({ plan, date }: { plan: Plan; date: string }) {
   const first = past ? undefined : lines[0] ?? (open ? ts.open(open) : undefined);
   const link = 'min-h-11 shrink-0 rounded-xl px-3 font-semibold';
   return (
-    <section aria-label={ts.title} className="mb-3 rounded-3xl border border-line bg-surface p-3 min-[1100px]:px-4">
-      <div className="grid gap-x-6 gap-y-2 min-[1100px]:grid-cols-[minmax(0,20rem)_minmax(0,1fr)_auto] min-[1100px]:items-center">
+    <section aria-label={ts.title} className="@container mb-3 rounded-3xl border border-line bg-surface p-3 min-[1100px]:px-4">
+      <div className="grid gap-x-6 gap-y-2 @min-[50rem]:grid-cols-[minmax(0,20rem)_minmax(0,1fr)_auto] @min-[50rem]:items-center">
         <div className="min-w-0 space-y-1.5">
           <div className="flex items-center gap-2"><p className="min-w-0 flex-1 font-bold tabular-nums">{timeText(s)}</p>{set && <button type="button" onClick={() => openPlanner({ is: 'week', week })} aria-label={ts.edit} title={ts.edit} className="-my-2 -mr-2 flex size-11 shrink-0 items-center justify-center rounded-xl text-muted hover:bg-surface-2"><Icon name="settings" className="size-5" /></button>}</div>
           <TimeBar s={s} />
@@ -70,13 +74,28 @@ export function WeekSummary({ plan, date }: { plan: Plan; date: string }) {
           {first ? <p className={`flex gap-1.5 text-[15px] ${issues.length || over ? 'font-semibold' : 'text-muted'}`}>{(issues.length > 0 || over) && <span aria-hidden className="text-ready">⚠</span>}<span>{first}{lines.length > 1 && <> <button type="button" onClick={() => openPlanner({ is: 'review', week })} className="font-semibold text-accent underline-offset-2 hover:underline">{ts.others(lines.length - 1)}</button></>}</span></p>
             : set && !past && <p className="text-[15px] text-muted">{ts.good}</p>}
         </div>
-        <div className="-mx-1 flex flex-wrap items-center gap-1 min-[1100px]:max-w-72 min-[1100px]:justify-end">
+        <div className="-mx-1 flex flex-wrap items-center gap-1 @min-[50rem]:max-w-72 @min-[50rem]:justify-end">
           {!past && (set ? <button type="button" onClick={() => openPlanner({ is: 'review', week })} className={`${link} ${first ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{ts.review}</button> : <button type="button" onClick={() => openPlanner({ is: 'week', week })} className={`${link} bg-surface-2`}>{ts.setPrefs}</button>)}
-          {load.n > 0 && <button type="button" {...tour('calendar.load')} onClick={() => openPlanner({ is: 'load', date })} aria-label={`${t.planner.v2.load.title}: ${loadText(load)}`} className={`${link} flex items-center gap-2 bg-surface-2 tabular-nums`}><Spark l={load} />{loadText(load)}</button>}
+          {load.n > 0 && progress && <WeekLoad plan={plan} week={week} date={date} p={progress} />}
+          {load.n > 0 && !progress && <button type="button" {...tour('calendar.load')} onClick={() => openPlanner({ is: 'load', date })} aria-label={`${t.planner.v2.load.title}: ${loadText(load)}`} className={`${link} flex items-center gap-2 bg-surface-2 tabular-nums`}><Spark l={load} />{loadText(load)}</button>}
         </div>
       </div>
       <Recent plan={plan} />
     </section>
+  );
+}
+/** The load of the week in one button: its level, the AU and how it stands against the target. */
+function WeekLoad({ plan, week, date, p }: { plan: Plan; week: string; date: string; p: Progress }) {
+  const l = sumOf(p), levels = plan.ctx.levels!;
+  const level = levelText(l, levels.scale(week).week, p.missing);
+  const target = levels.week(week);
+  const result = target && resultText(target, p);
+  const text = p.over && !l.n ? tl.noneLogged : loadText(l);
+  const inner = [level && `${tl.lead[p.over ? 'logged' : 'forecast']}: ${level}`, text, result].filter(Boolean).join(', ');
+  return (
+    <button type="button" {...tour('calendar.load')} onClick={() => openPlanner({ is: 'load', date })} aria-label={`${t.planner.v2.load.title}: ${inner}`} className="flex min-h-11 min-w-0 max-w-full flex-wrap items-center gap-x-2 rounded-xl bg-surface-2 px-3 py-1.5 text-left font-semibold tabular-nums">
+      <LevelBars level={levelOf(l.au, levels.scale(week).week)} className="size-5" /><span>{level ?? t.planner.v2.load.title}</span><span>{level ? tl.au(l.au) : text}</span>{result && <span className="text-[15px] font-normal">{result.replace(/\.$/, '')}</span>}
+    </button>
   );
 }
 function Spark({ l }: { l: ReturnType<typeof loadFor> }) {

@@ -10,13 +10,17 @@ import { appItem } from '../../domain/planner/plan';
 import { EffortBlock } from './EffortBlock';
 import { EffortSheet } from './EffortSheet';
 import { LoadSheet } from './LoadSheet';
-import { plannerV2On } from './flag';
+import { LoadLevelsSheet } from './LevelsSheet';
+import { LoadWindow } from './LoadWindow';
+import { LogSheet } from './LogSheet';
+import { LoadTargetsSheet } from './TargetsSheet';
+import { loadLevelsOn, plannerV2On } from './flag';
 import { GroupSheet } from './groups';
 import { FourSheet } from './FourWeeks';
 import { MuscleSheet } from './MuscleSheet';
 import { ReviewSheet } from './ReviewSheet';
 import { WeekPrefsSheet } from './WeekPrefsSheet';
-import { usePlan, type PlannerSheet } from './plannerUI';
+import { openPlanner, usePlan, type PlannerSheet } from './plannerUI';
 
 /** Every window of the planner, so Today, a workout and a journey can open them too. PlannerGate fetches it with the first one. */
 export default function PlannerHost({ sheet: s, onClose }: { sheet: PlannerSheet; onClose: () => void }) {
@@ -37,7 +41,10 @@ export default function PlannerHost({ sheet: s, onClose }: { sheet: PlannerSheet
     case 'review': return <ReviewSheet key={`${s.week}${s.pending?.name}`} plan={plan} week={s.week} weeks={s.weeks} pending={s.pending} scenario={s.scenario} onClose={onClose} />;
     case 'four': return <FourSheet plan={plan} date={s.date} planning={s.plan} onClose={onClose} />;
     case 'muscles': return <MuscleSheet plan={plan} week={s.week} onClose={onClose} />;
-    case 'load': return <LoadSheet plan={plan} date={s.date} onClose={onClose} />;
+    case 'load': return loadLevelsOn() ? <LoadWindow key={`${s.date}${s.scope}`} plan={plan} date={s.date} scope={s.scope} onClose={onClose} /> : <LoadSheet plan={plan} date={s.date} onClose={onClose} />;
+    case 'log': return loadLevelsOn() ? <LogSheet key={s.edit ?? s.date} plan={plan} date={s.date} edit={s.edit} onClose={onClose} /> : null;
+    case 'levels': return loadLevelsOn() ? <LoadLevelsSheet cal={plan.data.cal} onClose={onClose} onTargets={() => openPlanner({ is: 'targets' })} /> : null;
+    case 'targets': return loadLevelsOn() ? <LoadTargetsSheet cal={plan.data.cal} date={s.date} onClose={onClose} /> : null;
     case 'prefs': return <PrefsSheet cal={plan.data.cal} onClose={onClose} />;
   }
 }

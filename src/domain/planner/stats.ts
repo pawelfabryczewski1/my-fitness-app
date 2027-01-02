@@ -87,7 +87,7 @@ export function planStats(items: PlanItem[], from: string, to: string, timeZone:
         add(tags.get(tag[0])!, n, sec);
       }
     }
-    if (i.status === 'completed' && n && !i.session) {
+    if (i.status === 'completed' && n && !i.session && !i.adhoc) {
       s.done.n += 1; s.done.plannedSec += i.seconds;
       if (i.actualSec === undefined) s.done.unknown += 1; else s.done.actualSec += i.actualSec;
     }

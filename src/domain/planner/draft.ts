@@ -290,8 +290,10 @@ export function evaluateDraft(ctx: PlanContext, d: Draft, chosen: ReadonlySet<st
   const weeks = d.weeks.map((week): WeekChange => {
     const [a, b] = [weekState(now, week), weekState(after, week)];
     if (b.limit !== undefined && b.spent > Math.max(a.spent, b.limit) && picked.some((x) => x.week === week)) blocks.push({ kind: 'over', week, bySec: b.spent - b.limit });
+    // The same view as the week at a glance: what is done counts as it was.
+    const series = ctx.levels && dateIn(ctx.now, ctx.timeZone) > week ? 'forecast' : 'planned';
     return {
-      before: a, after: b, loadBefore: loadFor(a.items, week, a.to, ctx.timeZone), loadAfter: loadFor(b.items, week, b.to, ctx.timeZone), issues: issuesOf(weekView(after, week), { is: 'check' }),
+      before: a, after: b, loadBefore: loadFor(a.items, week, a.to, ctx.timeZone, series), loadAfter: loadFor(b.items, week, b.to, ctx.timeZone, series), issues: issuesOf(weekView(after, week), { is: 'check' }),
       chosen: picked.filter((x) => x.week === week).length, total: d.actions.filter((x) => x.week === week).length,
     };
   });

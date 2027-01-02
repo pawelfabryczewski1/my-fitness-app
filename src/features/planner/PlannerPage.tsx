@@ -27,7 +27,7 @@ import { TYPE_ICON } from './look';
 import { MonthBoard } from './MonthBoard';
 import { UnplannedCard } from '../calendar/parts';
 import { Overview } from './Overview';
-import { plannerV2On } from './flag';
+import { loadLevelsOn, plannerV2On } from './flag';
 import { GroupCard, grouped, setCompact, useCompact } from './groups';
 import { WeekSummary } from './WeekSummary';
 import { PlanCard } from './PlanCard';
@@ -182,7 +182,7 @@ export function PlannerPage() {
 
       {sheet === 'more' && (
         <Sheet title={tp.more} onClose={() => setSheet(undefined)}>
-          {([...(v2 ? [['grid', tp.v2.four.title, () => openPlanner({ is: 'four', date })], ['target', tp.v2.prefs.title, () => openPlanner({ is: 'week', week })], ['power', tp.v2.load.title, () => openPlanner({ is: 'load', date })], ['fullBody', tp.v2.muscles.title, () => openPlanner({ is: 'muscles', week })]] as const : []), ['copy', tp.copyWeek, () => openPlanner({ is: 'copy', week: date })], ['repeat', tp.savedWeeks, () => openPlanner({ is: 'saved', week: date })], ['bars', tp.statistics, () => openPlanner({ is: 'stats', date, scope: view === 'month' ? 'month' : 'week' })], ['filter', `${tp.filter.title}${filters ? ` · ${filters}` : ''}`, () => setSheet('filter')], ['settings', tp.settings, () => openPlanner({ is: 'prefs' })]] as const).map(([icon, name, run]) => (
+          {([...(v2 ? [['grid', tp.v2.four.title, () => openPlanner({ is: 'four', date })], ['target', tp.v2.prefs.title, () => openPlanner({ is: 'week', week })], ['power', tp.v2.load.title, () => openPlanner({ is: 'load', date })], ...(loadLevelsOn() ? [['check', tp.v2.levels.log, () => openPlanner({ is: 'log', date })], ['bars', tp.v2.levels.settings, () => openPlanner({ is: 'levels' })]] as const : []), ['fullBody', tp.v2.muscles.title, () => openPlanner({ is: 'muscles', week })]] as const : []), ['copy', tp.copyWeek, () => openPlanner({ is: 'copy', week: date })], ['repeat', tp.savedWeeks, () => openPlanner({ is: 'saved', week: date })], ['bars', tp.statistics, () => openPlanner({ is: 'stats', date, scope: view === 'month' ? 'month' : 'week' })], ['filter', `${tp.filter.title}${filters ? ` · ${filters}` : ''}`, () => setSheet('filter')], ['settings', tp.settings, () => openPlanner({ is: 'prefs' })]] as const).map(([icon, name, run]) => (
             <SheetButton key={name} onClick={() => { setSheet(undefined); run(); }}><Icon name={icon} className="mr-3 size-6 shrink-0 text-muted" />{name}</SheetButton>
           ))}
           {v2 && <div className="mt-2"><p className="mb-1 text-sm font-semibold text-muted">{tp.v2.group.density}</p><div className="grid grid-cols-2 gap-2">{([[true, tp.v2.group.compact], [false, tp.v2.group.full]] as const).map(([on, name]) => <button key={name} type="button" aria-pressed={compact === on} onClick={() => setCompact(on)} className={`min-h-12 rounded-xl font-semibold ${compact === on ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{name}</button>)}</div></div>}

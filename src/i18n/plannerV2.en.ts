@@ -1,13 +1,16 @@
 // Words of the planner's second edition (t.planner.v2): effort, load, week preferences, Review week, four weeks, muscle map.
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+import { loadLevelsEn } from './loadLevels.en';
+import { auNum, plural } from './plannerWords';
+
+export { auNum };
 /** 24.75 h = 24 h 45 min, seconds only when they matter. */
 export const gapLen = (sec: number) => {
   const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = Math.round(sec % 60);
   return [h && `${h} h`, m && `${m} min`, s && !(h && !m && s < 1) && `${s} s`].filter(Boolean).join(' ') || '0 min';
 };
-export const auNum = (n: number) => Math.round(n).toLocaleString('en-GB');
 
 export const plannerV2En = {
+  levels: loadLevelsEn,
   effort: {
     bands: { veryLight: 'Very light', light: 'Light', moderate: 'Moderate', hard: 'Hard', veryHard: 'Very hard' },
     est: 'Est.', provisional: 'Provisional', provShort: 'Prov.', of10: (n: number) => `${n}/10`, set: 'Set effort', rate: 'Rate session', top: 'Up to',
@@ -30,7 +33,7 @@ export const plannerV2En = {
   },
   load: {
     title: 'Training load', series: { planned: 'Planned', logged: 'Logged', forecast: 'Forecast' }, seriesHelp: { planned: 'An estimate: expected effort × planned minutes.', logged: 'What you reported × the minutes you trained.', forecast: 'Logged where it is done, planned for what is still to come.' },
-    au: 'AU', known: 'Known load', unrated: 'Unrated', total: 'Load of the week', coverage: (r: number, n: number, rm: number, m: number) => `${r} of ${plural(n, 'session')} · ${rm} of ${m} min covered`,
+    au: 'AU', known: 'Known load', atLeast: 'At least', unrated: 'Unrated', total: 'Load of the week', coverage: (r: number, n: number, rm: number, m: number) => `${r} of ${plural(n, 'session')} · ${rm} of ${m} min covered`,
     top: 'Highest effort', dayLoad: 'Load', rest: 'Rest day', empty: 'Nothing planned', missing: 'No rating', app: 'LevelApp', external: 'Elsewhere', compare: 'Planned against logged', compareNone: 'Shown once a session is done and rated.', compareRow: (a: string, b: string) => `${a} AU planned, ${b} AU logged`,
     scopes: { week: 'Week', month: 'Month' }, month: 'Load per day', weeks: 'Past weeks', scale: (n: string) => `Full bar = ${n} AU`, scaleEffort: 'effort 0 to 10', open: 'Training load', show: (day: string) => `Show ${day}`, hard: (n: number) => plural(n, 'hard day'), hardDays: 'Hard days',
     about: 'AU = effort × minutes of the whole session, breaks included. Use it to compare your own weeks. It says nothing about calories, health, injury or recovery.', provisional: 'Some efforts are provisional, because the exercise scores have not been reviewed yet.', try: 'Change effort or minutes', help: 'What does AU mean?',

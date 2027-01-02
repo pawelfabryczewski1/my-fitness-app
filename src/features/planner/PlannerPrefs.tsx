@@ -6,6 +6,8 @@ import { t } from '../../i18n/en';
 import { Sheet } from '../../ui/Sheet';
 import { Stepper } from '../../ui/Stepper';
 import { choice, field, Toggle } from './fields';
+import { loadLevelsOn } from './flag';
+import { openPlanner } from './plannerUI';
 
 const tr = t.planner.prefs;
 /** How your week works: first day, training hours, targets and the usual time around commitments. Also in Settings → Calendar. */
@@ -17,6 +19,7 @@ export function PlannerPrefs({ cal }: { cal: CalendarSettings }) {
   const heading = 'text-[17px] font-semibold';
   return (
     <div className="space-y-6">
+      {loadLevelsOn() && <div className="grid gap-2 min-[420px]:grid-cols-2">{([['levels', t.planner.v2.levels.settingsSheet.title], ['targets', t.planner.v2.levels.targetsSheet.title]] as const).map(([is, name]) => <button key={is} type="button" onClick={() => openPlanner({ is })} className="flex min-h-12 items-center justify-between rounded-xl bg-surface-2 px-4 text-left font-semibold">{name}<span aria-hidden>›</span></button>)}</div>}
       <fieldset><legend className={`${heading} mb-2`}>{tr.weekStart}</legend><div className="grid grid-cols-2 gap-2">{([0, 6] as const).map((d) => <button key={d} type="button" aria-pressed={(p.weekStart ?? 0) === d} onClick={() => set({ weekStart: d })} className={choice((p.weekStart ?? 0) === d)}>{d ? tr.sunday : tr.monday}</button>)}</div></fieldset>
       <section aria-label={tr.windows}>
         <h3 className={heading}>{tr.windows}</h3>

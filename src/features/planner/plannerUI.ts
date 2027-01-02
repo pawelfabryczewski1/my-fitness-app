@@ -13,7 +13,8 @@ import type { ScheduledWorkout } from '../../domain/types';
 import { t } from '../../i18n/en';
 import { toast } from '../../state/toastStore';
 import { fmtDay, useCalendarData, type CalendarData } from '../calendar/calendarUI';
-import { plannerV2On } from './flag';
+import { levelsAt } from '../../domain/planner/levels';
+import { loadLevelsOn, plannerV2On } from './flag';
 
 export type PlannerSheet =
   | { is: 'pick'; date: string; /** Missing = any time. */ time?: string; replace?: ScheduledWorkout; /** Minutes at most: for a shorter one. */ max?: number }
@@ -27,12 +28,16 @@ export type PlannerSheet =
   | { is: 'prefs' }
   // the second edition
   | { is: 'effort'; id: string; date: string }
-  | { is: 'load'; date: string }
+  | { is: 'load'; date: string; scope?: LoadScope }
+  | { is: 'log'; date?: string; /** One that was logged before. */ edit?: string }
+  | { is: 'levels' }
+  | { is: 'targets'; date?: string }
   | { is: 'week'; week: string }
   | { is: 'review'; week: string; weeks?: string[]; /** A change of a commitment to be saved together with the review. */ pending?: PendingBlock; scenario?: Scenario }
   | { is: 'four'; date: string; plan?: boolean }
   | { is: 'group'; id: string; date: string }
   | { is: 'muscles'; week: string };
+export type LoadScope = 'day' | 'week' | 'month';
 export interface PendingBlock { rows: Commitment[]; name: string }
 interface PlannerUI {
   sheet?: PlannerSheet;
@@ -81,7 +86,7 @@ export function usePlan(): Plan | undefined {
   const effort = useMemo(() => (data && plannerV2On() ? effortBase(RATINGS, data.sessions, data.commitments, data.cal.planner?.personalEffort !== false) : undefined), [data]);
   return useMemo(() => {
     if (!data) return undefined;
-    const ctx: PlanContext = { schedule: data.schedule, commitments: data.commitments, circuits: data.circuits, exMap: data.exMap, sessions: data.sessions, timeZone: data.cal.timeZone, now: Math.max(minute, Date.now()), cal: data.cal, effort };
+    const ctx: PlanContext = { schedule: data.schedule, commitments: data.commitments, circuits: data.circuits, exMap: data.exMap, sessions: data.sessions, timeZone: data.cal.timeZone, now: Math.max(minute, Date.now()), cal: data.cal, effort, levels: loadLevelsOn() ? levelsAt(data.cal.planner) : undefined };
     const first = data.cal.planner?.weekStart ?? 0;
     const weekOf = (d: string) => (first ? plusDays(d, -((weekdayOf(d) - first + 7) % 7)) : mondayOf(d));
     const warnings = new Map<string, Map<string, Reason>>();
@@ -107,8 +112,9 @@ const media = () => (typeof matchMedia === 'undefined' ? undefined : matchMedia(
 const follow = (changed: () => void) => { const q = media(); q?.addEventListener('change', changed); return () => q?.removeEventListener('change', changed); };
 export const useBoard = () => useSyncExternalStore(follow, () => !!media()?.matches, () => false);
 
-export const when = (i: Pick<PlanItem, 'date' | 'startTime' | 'endTime'>, day = true) =>
-  [day && fmtDay(i.date), i.startTime ? `${i.startTime}–${i.endTime}` : undefined].filter(Boolean).join(', ') || t.planner.allDay;
+export const when = (i: Pick<PlanItem, 'date' | 'startTime' | 'endTime' | 'adhoc'>, day = true) =>
+  // One that was logged may have a day only.
+  [day && fmtDay(i.date), i.startTime ? (i.endTime === i.startTime ? i.startTime : `${i.startTime}–${i.endTime}`) : undefined].filter(Boolean).join(', ') || (i.adhoc ? t.planner.noTime : t.planner.allDay);
 
 /** Why something can't go there, by name and time. */
 export function takenBy(i: PlanItem): string {

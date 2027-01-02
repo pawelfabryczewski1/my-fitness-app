@@ -15,6 +15,7 @@ import { bandName, sourceText, Steps } from './Effort';
 import { canSetEffort } from './EffortSheet';
 import { compareText } from './compare';
 import { choice } from './fields';
+import { loadLevelsOn } from './flag';
 import { LoadHelp } from './LoadHelp';
 import { bandMark, lookOf, SHARE } from './look';
 import { openItem, openPlanner, type Plan } from './plannerUI';
@@ -23,7 +24,7 @@ import { Icon } from '../../ui/Icon';
 const tl = t.planner.v2.load;
 const min = (s: number) => Math.round(s / 60);
 /** "Known load 1,659 AU" while something is unrated. */
-export const loadText = (l: Pick<Load, 'au' | 'rated' | 'n'>) => (!l.rated ? tl.unrated : `${l.rated < l.n ? `${tl.known} ` : ''}${auNum(l.au)} ${tl.au}`);
+export const loadText = (l: Pick<Load, 'au' | 'rated' | 'n'>) => (!l.rated ? tl.unrated : `${l.rated < l.n ? `${loadLevelsOn() ? tl.atLeast : tl.known} ` : ''}${auNum(l.au)} ${tl.au}`);
 export const coverText = (l: Pick<Load, 'rated' | 'n' | 'seconds' | 'ratedSeconds'>) => tl.coverage(l.rated, l.n, min(l.ratedSeconds), min(l.seconds));
 
 export function LoadSheet({ plan, date, onClose }: { plan: Plan; date: string; onClose: () => void }) {
@@ -117,7 +118,7 @@ function SessionRow({ r, onEdit, onItem }: { r: LoadRow; onEdit: (i: PlanItem) =
   );
 }
 
-function Compare({ i }: { i: PlanItem }) {
+export function Compare({ i }: { i: PlanItem }) {
   const c = compareText(i);
   const most = Math.max(c.planned ?? 0, c.logged ?? 0, 1);
   return (
@@ -148,7 +149,7 @@ function MonthLoad({ l, most, rest, onDay }: { l: Load; most: number; rest: (d: 
 }
 
 /** The weeks before it in the same view and units. */
-function PastWeeks({ plan, week, series, onWeek }: { plan: Plan; week: string; series: Series; onWeek: (d: string) => void }) {
+export function PastWeeks({ plan, week, series, onWeek }: { plan: Plan; week: string; series: Series; onWeek: (d: string) => void }) {
   const rows = [3, 2, 1, 0].map((n) => { const w = plusDays(week, -7 * n); return { w, l: loadFor(plan.counted(w, plusDays(w, 6)), w, plusDays(w, 6), plan.ctx.timeZone, series) }; });
   const most = Math.max(...rows.map((r) => r.l.au), 1);
   if (rows.slice(0, 3).every((r) => !r.l.n)) return null;

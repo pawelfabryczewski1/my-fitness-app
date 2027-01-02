@@ -13,8 +13,10 @@ import { briefName } from './PlanCard';
 import { short } from './WeekBoard';
 import { openPlanner, type Plan } from './plannerUI';
 import { Fragment } from 'react';
+import { levelOf } from '../../domain/planner/levels';
 import { loadFor } from '../../domain/planner/load';
 import { plannerV2On } from './flag';
+import { LevelBars, loadName } from './Levels';
 import { loadText } from './LoadSheet';
 import { reasonText } from './reasons';
 import { weekRange } from './WeekSummary';
@@ -71,10 +73,11 @@ function WeekLine({ plan, week }: { plan: Plan; week: string }) {
   const l = loadFor(items, week, to, plan.ctx.timeZone, to < plan.data.today ? 'logged' : week <= plan.data.today ? 'forecast' : 'planned');
   const n = items.filter((i) => plan.warn(i)).length;
   if (!l.n) return null;
+  const level = plan.ctx.levels && levelOf(l.au, plan.ctx.levels.scale(week).week);
   const over = to < plan.data.today;
   return (
-    <button type="button" onClick={() => openPlanner(over ? { is: 'load', date: week } : { is: 'review', week })} aria-label={`${over ? tp.v2.load.title : tp.v2.summary.review}: ${weekRange(week)}, ${planLen(l.seconds)}, ${loadText(l)}, ${tp.v2.four.issues(n)}`}
-      className="col-span-7 mb-1 flex min-h-9 items-center justify-end gap-x-3 rounded-lg px-2 text-[13px] text-muted tabular-nums"><span>{planLen(l.seconds)}</span><span>{loadText(l)}</span>{n > 0 && <span className="font-semibold text-text"><span className="text-ready">⚠</span> {n}</span>}<span className="text-accent">›</span></button>
+    <button type="button" onClick={() => openPlanner(over ? { is: 'load', date: week } : { is: 'review', week })} aria-label={`${over ? tp.v2.load.title : tp.v2.summary.review}: ${weekRange(week)}, ${planLen(l.seconds)}, ${[level && loadName(level), loadText(l)].filter(Boolean).join(', ')}, ${tp.v2.four.issues(n)}`}
+      className="col-span-7 mb-1 flex min-h-9 items-center justify-end gap-x-3 rounded-lg px-2 text-[13px] text-muted tabular-nums"><span>{planLen(l.seconds)}</span>{level && <LevelBars level={level} />}<span>{level && `${t.planner.v2.levels.names[level]} · `}{loadText(l)}</span>{n > 0 && <span className="font-semibold text-text"><span className="text-ready">⚠</span> {n}</span>}<span className="text-accent">›</span></button>
   );
 }
 

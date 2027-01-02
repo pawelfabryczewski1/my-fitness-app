@@ -20,7 +20,8 @@ export function Steps({ n, className = '' }: { n: number; className?: string }) 
 export interface ShownEffort { value?: number; reported: boolean; provisional?: boolean; /** Done, but nobody said how it was. */ ask?: boolean }
 /** What a card shows: what you reported once it is done, until then what is expected. */
 export function shownEffort(i: PlanItem): ShownEffort | undefined {
-  if (i.source === 'busy' || (!i.expected && !i.session) || i.status === 'skipped') return undefined;
+  if (i.source === 'busy' || (!i.expected && !i.session && !i.adhoc) || i.status === 'skipped') return undefined;
+  if (i.au !== undefined) return undefined;
   if (i.status === 'completed') return i.reported !== undefined ? { value: i.reported, reported: true } : { reported: true, ask: true };
   return { value: i.expected?.value, reported: false, provisional: i.expected?.provisional };
 }

@@ -9,3 +9,9 @@ export const plannerOn = () => import.meta.env.VITE_PLANNER !== 'off';
  * VITE_PLANNER_V2=off takes it away again. What was planned with it stays on the plan, because it is saved like any other workout.
  */
 export const plannerV2On = () => plannerOn() && import.meta.env.VITE_PLANNER_V2 !== 'off';
+
+/**
+ * Load levels, targets and logging training done elsewhere. VITE_LOAD_LEVELS=off brings the earlier Training load window back,
+ * with every minute counted; levels, targets and logged training stay stored and synced.
+ */
+export const loadLevelsOn = () => plannerV2On() && import.meta.env.VITE_LOAD_LEVELS !== 'off';

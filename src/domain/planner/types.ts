@@ -68,12 +68,14 @@ export interface Commitment extends SyncMeta, CommitmentFields {
   exceptions?: Record<string, CommitmentException>;
   /** What really happened, by the same key. */
   logs?: Record<string, CommitmentLog>;
+  /** Logged after the fact, without having been planned: counts as training, never keeps time free, and may have no start time. */
+  adhoc?: boolean;
   /** The series this one was split from by "this and following". */
   splitFrom?: ID;
 }
 /** What was expected when it started. Later feedback and edits never change it. */
 export interface StartPlan { effort?: number; seconds: number }
-export interface CommitmentLog { minutes?: number; /** 0–10, how hard it felt. Apart from a workout's level. */ effort?: number; plan?: StartPlan }
+export interface CommitmentLog { minutes?: number; /** The load itself, typed in. Wins over minutes × effort; no effort is ever worked out from it. */ au?: number; /** 0–10, how hard it felt. Apart from a workout's level. */ effort?: number; plan?: StartPlan }
 
 /** One date of a commitment, with exact instants. */
 export interface Occurrence extends CommitmentFields {
@@ -88,6 +90,7 @@ export interface Occurrence extends CommitmentFields {
   blockStart: number;
   blockEnd: number;
   repeats: boolean;
+  adhoc?: boolean;
   /** Different from the rest of its series. */
   changed: boolean;
   /** The expected effort is this date's own, not the one of its series. */
@@ -120,7 +123,32 @@ export interface PlannerSettings {
   weeks?: Record<string, WeekPrefs>;
   /** false = effort is never estimated from your own ratings. */
   personalEffort?: boolean;
+  /** Load levels and targets; missing = the starting values and no targets. */
+  load?: LoadSettings;
 }
+
+// ---------- load levels and targets ----------
+
+export const LOAD_LEVELS = ['low', 'medium', 'high', 'veryHigh'] as const;
+export type LoadLevel = (typeof LOAD_LEVELS)[number];
+/** Where Medium, High and Very high begin, in AU. Low is everything under Medium. */
+export interface LoadSteps { medium: number; high: number; veryHigh: number }
+/** Only what you typed yourself; the rest is worked out from it. */
+export interface LoadScale { /** Minutes of one solid training, and how many of them are productive. */ whole?: number; productive?: number; day?: Partial<LoadSteps>; /** Training days a week. */ days?: number; week?: Partial<LoadSteps>; month?: Partial<LoadSteps> }
+/** The range of a level, which follows its threshold, or one of your own in AU (both ends included). */
+export type LoadRange = { level: LoadLevel } | { min: number; max?: number };
+export interface LoadTargets {
+  week?: LoadRange;
+  /** follow = the week target × 52 ÷ 12. */
+  month?: LoadRange | 'follow';
+  /** Days of each level in a week. */
+  days?: Partial<Record<LoadLevel, number>>;
+  /** By weekday, 0 = Monday. */
+  weekdays?: Record<string, LoadRange | 'rest'>;
+}
+/** `from` = the day it was changed. A week or a month uses the last one that began before it ended, so earlier ones keep theirs. */
+export interface Dated<T> { from: string; v: T }
+export interface LoadSettings { scales?: Dated<LoadScale>[]; targets?: Dated<LoadTargets>[]; /** Targets of one week only, by its first day. */ weeks?: Record<string, LoadTargets> }
 
 export interface WeekTarget { type: TrainingType; /** Only this level. */ level?: Difficulty; n: number }
 /** Limits and wishes for one week. Every one of them is optional and missing = no limit. */

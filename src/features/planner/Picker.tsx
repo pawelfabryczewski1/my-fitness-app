@@ -29,6 +29,9 @@ import { useWorkoutFacets } from '../workouts/useWorkoutFacets';
 import { EquipmentRow, LevelBadge, useEquipmentMap } from '../workouts/WorkoutMeta';
 import { useMine } from '../workouts/WorkoutFilterSheet';
 import { field, FreeTimes, label, Labeled, primary, Toggle, without } from './fields';
+import { DayPreview } from './DayPreview';
+import { WorkoutLoad } from './WorkoutLoad';
+import { loadOf, workoutEffort } from '../../domain/planner/effort';
 import { inkOf, lookOf, TYPE_ICON } from './look';
 import { applyOps, clock, takenBy, type Plan } from './plannerUI';
 
@@ -81,6 +84,7 @@ function Body({ plan, date: firstDate, time: firstTime, replace, max, onClose, d
   const progress = useProgressiveList(list, JSON.stringify([asked, filters, date, at]));
   const byId = useMemo(() => new Map(candidates.list.map((w) => [w.c.id, w])), [candidates]);
 
+  const auOf = (w: Candidate) => { const e = ctx.effort && workoutEffort(w.c, w.snap.seconds, ctx.effort).value; return e === undefined ? undefined : loadOf(e, w.snap.seconds); };
   const fits = (w: Candidate) => !at || (!room!.conflict && w.snap.seconds <= room!.seconds);
   const add = async (w: Candidate, to: { date: string; time?: string } = { date, time: at }) => {
     if (!w.snap.seconds) { onClose(); useScheduleUI.getState().open({ workoutId: w.c.id, date: to.date }); return; }
@@ -155,6 +159,7 @@ function Body({ plan, date: firstDate, time: firstTime, replace, max, onClose, d
                     {w.snap.level && <LevelBadge level={w.snap.level} />}
                     {docked && !w.facets.equipment.includes('none') && <EquipmentRow keys={w.snap.equipment} eqByKey={eqByKey} iconsOnly />}
                   </span>
+                  <WorkoutLoad c={w.c} seconds={w.snap.seconds} brief />
                   {!docked && <EquipmentRow keys={w.snap.equipment} eqByKey={eqByKey} />}
                   <span className={`block text-[13px] ${ok || room!.conflict ? 'text-muted' : 'text-ready'}`}>{reasons(w)}</span>
                 </button>
@@ -174,6 +179,7 @@ function Body({ plan, date: firstDate, time: firstTime, replace, max, onClose, d
 
       {open && (
         <Over title={open.c.name} onBack={() => setDetail(undefined)} footer={fits(open) && !several ? <button type="button" disabled={busy} onClick={() => void add(open)} className={primary}>{replace ? tk.use : `${tk.add}: ${fmtDay(date)}${at ? `, ${at}` : `, ${t.calendar.anytime.toLowerCase()}`}`}</button> : undefined}>
+          {ctx.levels && date && !several && <div className="mb-4"><DayPreview plan={plan} ctx={base} date={replace?.date ?? date} au={auOf(open)} /></div>}
           <Detail w={open} plan={plan} labels={candidates.muscles} listed={shortlist.has(open.c.id)} />
           {!replace && !several && <div className="mt-5"><FreeTimes times={alternatives(base, open.snap.seconds, date, { prefer: at })} onPick={(f) => void add(open, f)} /></div>}
         </Over>
@@ -206,6 +212,7 @@ function Detail({ w, plan, labels, listed }: { w: Candidate; plan: Plan; labels:
         <p className="flex flex-wrap items-center gap-x-3 font-semibold"><span className="inline-flex items-center gap-1.5" style={{ color: look.ink }}><Icon name={look.icon} className="size-5" />{look.label}</span><span className="tabular-nums">{snap.approx ? tp.about : ''}{planLen(snap.seconds)}</span>{snap.level && <LevelBadge level={snap.level} />}</p>
         <p className="mt-1 text-[13px] text-muted">{snap.approx ? tk.estimate : tk.exactLength}</p>
       </div>
+      <WorkoutLoad c={c} seconds={snap.seconds} />
       {c.description && <p>{c.description}</p>}
       {facets.muscles.length > 0 && <p><span className="text-muted">{tk.muscles}: </span>{labels.filter((m) => facets.muscles.includes(m.key)).map((m) => m.label).join(', ')}</p>}
       <EquipmentRow keys={snap.equipment} eqByKey={eqByKey} />
