@@ -46,7 +46,7 @@ export async function finishRows(rows: ScheduledWorkout[]): Promise<ScheduledWor
 
 export interface PlanChange { ops?: PlanOp[]; commitments?: Commitment[] }
 export type CommitResult =
-  | { state: 'saved'; revision: string; undo: () => Promise<UndoResult>; rows: ScheduledWorkout[] }
+  | { state: 'saved'; revision: string; undo: () => Promise<UndoResult>; rows: ScheduledWorkout[]; /** Enough to undo it later. */ record: PlanRecord }
   /** The same change was saved already. */
   | { state: 'repeated'; revision: string }
   /** The plan changed since the preview, or something is in the way: nothing was saved. */
@@ -55,6 +55,8 @@ export interface UndoResult { undone: number; /** Changed again since, so left a
 
 type Row = ScheduledWorkout | Commitment;
 interface Change<T extends Row> { before?: T; after: T }
+/** One accepted batch with the way back. */
+export interface PlanRecord { at: number; rows: Change<ScheduledWorkout>[]; blocks: Change<Commitment>[]; restDates: string[] }
 
 async function clearRest(rows: ScheduledWorkout[]) {
   const s = await db.settings.get('settings');
@@ -92,7 +94,7 @@ export async function commitPlan(base: string, change: PlanChange, now = Date.no
     await db.commitments.bulkPut(commitments);
     await clearRest(preview.rows);
     const touched = preview.rows.filter((r) => cal?.[r.date] === true).map((r) => r.date);
-    return { state: 'saved', rows: preview.rows, revision: planRevision(await db.schedule.toArray(), await db.commitments.toArray()), undo: () => undoPlan(rows, blocks, touched) };
+    return { state: 'saved', rows: preview.rows, revision: planRevision(await db.schedule.toArray(), await db.commitments.toArray()), undo: () => undoPlan(rows, blocks, touched), record: { at: now, rows, blocks, restDates: touched } };
   });
 }
 
@@ -114,6 +116,17 @@ async function undoPlan(rows: Change<ScheduledWorkout>[], blocks: Change<Commitm
     out.undone = rows.length + blocks.length;
     return out;
   });
+}
+
+// ---------- the last accepted review ----------
+
+/** Stays on this device and with this account's data, until it is undone, hidden or replaced by the next one. */
+export const keepRecord = (planChange: PlanRecord | undefined) => db.settings.update('settings', { planChange });
+/** All of it, or nothing when any part was changed since. */
+export async function undoRecord(r: PlanRecord): Promise<UndoResult> {
+  const out = await undoPlan(r.rows, r.blocks, r.restDates);
+  if (!out.kept) await keepRecord(undefined);
+  return out;
 }
 
 // ---------- settings, saved weeks ----------

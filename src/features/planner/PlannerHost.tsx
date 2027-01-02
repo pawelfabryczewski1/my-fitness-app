@@ -11,6 +11,11 @@ import { EffortBlock } from './EffortBlock';
 import { EffortSheet } from './EffortSheet';
 import { LoadSheet } from './LoadSheet';
 import { plannerV2On } from './flag';
+import { GroupSheet } from './groups';
+import { FourSheet } from './FourWeeks';
+import { MuscleSheet } from './MuscleSheet';
+import { ReviewSheet } from './ReviewSheet';
+import { WeekPrefsSheet } from './WeekPrefsSheet';
 import { usePlan, type PlannerSheet } from './plannerUI';
 
 /** Every window of the planner, so Today, a workout and a journey can open them too. PlannerGate fetches it with the first one. */
@@ -27,6 +32,11 @@ export default function PlannerHost({ sheet: s, onClose }: { sheet: PlannerSheet
     case 'saved': return <SavedWeeksSheet plan={plan} week={s.week} onClose={onClose} />;
     case 'stats': return <StatisticsDialog plan={plan} date={s.date} scope={s.scope} onClose={onClose} />;
     case 'effort': return <EffortSheet key={s.id} plan={plan} id={s.id} date={s.date} onClose={onClose} />;
+    case 'group': return <GroupSheet plan={plan} id={s.id} date={s.date} onClose={onClose} />;
+    case 'week': return <WeekPrefsSheet key={s.week} plan={plan} week={s.week} onClose={onClose} />;
+    case 'review': return <ReviewSheet key={`${s.week}${s.pending?.name}`} plan={plan} week={s.week} weeks={s.weeks} pending={s.pending} scenario={s.scenario} onClose={onClose} />;
+    case 'four': return <FourSheet plan={plan} date={s.date} planning={s.plan} onClose={onClose} />;
+    case 'muscles': return <MuscleSheet plan={plan} week={s.week} onClose={onClose} />;
     case 'load': return <LoadSheet plan={plan} date={s.date} onClose={onClose} />;
     case 'prefs': return <PrefsSheet cal={plan.data.cal} onClose={onClose} />;
   }

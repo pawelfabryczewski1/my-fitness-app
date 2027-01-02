@@ -5,6 +5,7 @@ import type { CoachProfile } from './coach/types';
 import type { Crop } from './discovery/photoCovers';
 import type { MediaPreference, PictureStyle, VisualKind } from './media/exerciseMedia';
 import type { TvDisplay } from './tv/protocol';
+import type { PlanRecord } from '../data/plannerRepo';
 import type { EffortEstimate } from './planner/effort';
 import type { PlannerSettings, PlanSnapshot, StartPlan, TrainingType } from './planner/types';
 // Pure TypeScript: no React, no Dexie. See DECISIONS.md D4, D8.
@@ -339,6 +340,8 @@ export interface Settings {
   id: 'settings';
   units: 'kg';
   language: 'en';
+  /** The last accepted proposal of the planner, so it can still be undone. Only on this device. */
+  planChange?: PlanRecord;
   sound: boolean;
   voice: boolean;
   vibration: boolean; // Android only, iPhone has no web vibration

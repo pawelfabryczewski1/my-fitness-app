@@ -5,6 +5,7 @@ import { t } from '../../i18n/en';
 import { EffortMark, EffortPicker, shownEffort, sourceText } from './Effort';
 import { canSetEffort } from './EffortSheet';
 import { compareText } from './compare';
+import { sentence } from './reasons';
 import { openPlanner, type Plan } from './plannerUI';
 
 const tv = t.planner.v2;
@@ -15,6 +16,7 @@ export function EffortBlock({ plan, i }: { plan: Plan; i: PlanItem }) {
   const session = sessionId ? plan.data.sessions.find((s) => s.id === sessionId) : undefined;
   const [open, setOpen] = useState(false);
   const shown = shownEffort(i);
+  const warn = plan.warn(i);
   if (!shown) return null;
   if (i.status === 'completed') {
     const c = compareText(i);
@@ -31,6 +33,7 @@ export function EffortBlock({ plan, i }: { plan: Plan; i: PlanItem }) {
     <section aria-label={tv.effort.title} className="mb-3 rounded-2xl bg-surface-2 p-3 text-[15px]">
       <p className="font-semibold"><EffortMark long e={shown} /></p>
       <p className="mt-1 text-muted">{sourceText(i.expected, i.source === 'external')}</p>
+      {warn && <p className="mt-2 flex gap-1.5"><span aria-hidden className="text-ready">⚠</span><span>{sentence(i, warn)} <button type="button" onClick={() => openPlanner({ is: 'review', week: plan.weekOf(i.date) })} className="font-semibold text-accent">{tv.summary.review}</button></span></p>}
       {canSetEffort(i) && <button type="button" onClick={() => openPlanner({ is: 'effort', id: i.id, date: i.date })} className="min-h-11 font-semibold text-accent">{shown.value === undefined ? tv.effort.set : tv.effort.change}</button>}
     </section>
   );
