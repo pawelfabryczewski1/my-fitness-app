@@ -91,8 +91,9 @@ export function BlockSheet({ plan, date, time, kind, edit, onClose }: { plan: Pl
 
   const save = async () => {
     if (rest) {
+      if (!f.date) { setTouched(true); return; }
       setBusy(true);
-      await scheduleRepo.markRest(f.date, { every: f.weekly, open: restOpen });
+      try { await scheduleRepo.markRest(f.date, { every: f.weekly, open: restOpen }); } finally { setBusy(false); }
       toast(t.ui.done.restOn(fmtDay(f.date)));
       onClose();
       return;
@@ -128,7 +129,7 @@ export function BlockSheet({ plan, date, time, kind, edit, onClose }: { plan: Pl
   return (
     <Sheet title={old ? tb.editTitle(old.title) : tb.title} onClose={onClose} footer={
       <div className="mb-3">
-        {touched && error && <p role="alert" className="mb-2 font-semibold text-danger">{tb.errors[error]}</p>}
+        {touched && (error || (rest && !f.date)) && <p role="alert" className="mb-2 font-semibold text-danger">{tb.errors[error ?? 'date']}</p>}
         <button type="button" disabled={busy} onClick={save} className={primary}>{rest ? tb.restSave : covered.length && !open.length && !error ? tb.next : tb.save}</button>
       </div>
     }>

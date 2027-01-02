@@ -70,6 +70,8 @@ export const plannerEn = {
   undone: 'Undone',
   undoKept: 'Something was changed since, so nothing was undone.',
   repeated: 'That was saved already.',
+  notLoaded: 'This window could not be loaded. Check your connection and tap again.',
+  windowBroke: 'This window could not be opened. Your plan is safe.',
   stale: 'Your plan changed in the meantime. Check it and try again.',
   problem: {
     unknownWorkout: 'That workout is not in your library any more.', gone: 'That is no longer on your plan.', badTime: 'That date or time doesn’t exist.',

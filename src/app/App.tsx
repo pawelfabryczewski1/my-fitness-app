@@ -8,12 +8,14 @@ import { ChallengesPage } from '../features/challenges/ChallengesPage';
 import { lazy, Suspense, useEffect, type CSSProperties } from 'react';
 import { launchHandle } from './launch/prefs';
 import { t } from '../i18n/en';
+import { StorageNotice } from './StorageNotice';
 import { UpdateBanner } from './UpdateBanner';
 import { IntroPage } from '../features/intro/IntroPage';
 import { useIntroOpen } from '../features/intro/introState';
 import { useTvInvite } from '../tv/invite';
 import { ExplainerHost } from '../features/explainer/ExplainerPanel';
 import { plannerOn } from '../features/planner/flag';
+import { PlannerGate, plannerHost } from '../features/planner/PlannerGate';
 import { ScheduleHost } from '../features/calendar/ScheduleSheet';
 import { notePath } from '../state/pageCompare';
 import { AuthGate } from '../features/auth/AuthGate';
@@ -82,11 +84,10 @@ const PcHost = lazy(() => import('../features/pc/PcHost').then((m) => ({ default
 const PcLibrary = lazy(() => import('../features/pc/PcLibrary').then((m) => ({ default: m.PcLibrary })));
 const plannerPage = () => import('../features/planner/PlannerPage').then((m) => ({ default: m.PlannerPage }));
 /** The screens most people open next, fetched once the first one is up, so they open without a wait. */
-const NEXT = [...(plannerOn() ? [plannerPage] : []), playerPage, builderPage, journeyDetailPage, coachPage, settingsPage, historyDetailPage];
+const NEXT = [...(plannerOn() ? [plannerPage, plannerHost] : []), playerPage, builderPage, journeyDetailPage, coachPage, settingsPage, historyDetailPage];
 
 /** The earlier calendar stays as the way back (features/planner/flag.ts). */
 const CalendarPage = lazy(() => (plannerOn() ? plannerPage() : import('../features/calendar/CalendarPage').then((m) => ({ default: m.CalendarPage }))));
-const PlannerHost = lazy(() => import('../features/planner/PlannerHost'));
 
 const RigGallery = import.meta.env.DEV ? lazy(() => import('../dev/RigGallery')) : null;
 
@@ -202,7 +203,8 @@ function AppShell() {
       </div>
       <ExplainerHost />
       <ScheduleHost />
-      {plannerOn() && !inPlayer && <SilentBoundary><Suspense><PlannerHost /></Suspense></SilentBoundary>}
+      {plannerOn() && !inPlayer && <PlannerGate />}
+      {!inPlayer && <StorageNotice />}
       <SettingsQuestion />
       <ToastHost />
       <TvNotices />

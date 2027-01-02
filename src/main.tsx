@@ -23,6 +23,7 @@ import { circuitsRepo } from './data/repositories';
 import { startAutoSync } from './data/calendarSync';
 import { startAccess } from './access/session';
 import { startAccountSync } from './data/sync/sync';
+import { startStorageCheck } from './data/storageCheck';
 
 applyCachedTheme();
 startIphoneEdges();
@@ -61,6 +62,7 @@ async function start() {
   void startAccess();
   // Everything of yours in your account (only when signed in).
   startAccountSync();
+  startStorageCheck();
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>

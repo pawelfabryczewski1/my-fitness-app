@@ -1,5 +1,3 @@
-import { useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
 import { EntrySheet } from '../calendar/EntrySheet';
 import { BlockSheet } from './BlockSheet';
 import { CommitmentSheet } from './CommitmentSheet';
@@ -8,20 +6,10 @@ import { Picker } from './Picker';
 import { PlaceSheet } from './PlaceSheet';
 import { PrefsSheet } from './PlannerPrefs';
 import { StatisticsDialog } from './StatisticsDialog';
-import { usePlan, usePlannerUI, type PlannerSheet } from './plannerUI';
+import { usePlan, type PlannerSheet } from './plannerUI';
 
-/** Mounted once in App: every window of the planner, so Today, a workout and a journey can open them too. */
-export default function PlannerHost() {
-  const sheet = usePlannerUI((s) => s.sheet);
-  const docked = usePlannerUI((s) => s.docked);
-  const close = usePlannerUI((s) => s.close);
-  const path = useLocation().pathname;
-  useEffect(() => close, [path, close]);
-  if (!sheet || (docked && sheet.is === 'pick')) return null;
-  return <Open sheet={sheet} onClose={close} />;
-}
-
-function Open({ sheet: s, onClose }: { sheet: PlannerSheet; onClose: () => void }) {
+/** Every window of the planner, so Today, a workout and a journey can open them too. PlannerGate fetches it with the first one. */
+export default function PlannerHost({ sheet: s, onClose }: { sheet: PlannerSheet; onClose: () => void }) {
   const plan = usePlan();
   if (!plan) return null;
   switch (s.is) {
