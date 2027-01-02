@@ -8,7 +8,7 @@
  * Every file under <folder> is named with the exercise id: 90-90-hamstring-flush.png (or .jpg, .webp,
  * .mp4, .mov), with or without "ex_". Only an exact id matches; anything else is listed, not imported.
  * The script first prints what it found. New files are then compressed with ffmpeg into
- * public/exercise-media/realistic/ and recorded in src/data/seed/realisticMedia.ts. A file that would
+ * realistic/ in the media store and recorded in src/data/seed/realisticMedia.ts. A file that would
  * replace a realistic one is only listed until --replace says so; files that were imported before are
  * skipped, so the same folder can be used for every batch. --check stops after the list.
  * Illustrated files are never touched. With a media store (src/data/mediaAddress.ts, D157) the files go there

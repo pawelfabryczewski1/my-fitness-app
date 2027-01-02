@@ -1,6 +1,6 @@
 # ASSETS.md: third-party assets and their licences
 
-Everything else in the app (logo, splash, icons, the intro's motion graphic, the exercise rig animations, the exercise illustrations and demo videos in `public/exercise-media/` (drawn in code for this project) and the cue sounds) is original work made for this project.
+Everything else in the app (logo, splash, icons, the intro's motion graphic, the exercise rig animations, the exercise illustrations and demo videos in the media store (drawn in code for this project) and the cue sounds) is original work made for this project.
 
 ## Fonts
 
@@ -41,7 +41,7 @@ The clip is never precached. It loads after the splash, only on a decent connect
 
 ## Realistic exercise pictures
 
-Files in `public/exercise-media/realistic/` are supplied by Pawel. The originals are not in this repository.
+Files in `realistic/` in the media store (README, "Exercise media") are supplied by Pawel. The originals are not in this repository.
 
 The cut-out people on the Today page (`src/features/today/figures/`) are made from twelve of these pictures with `scripts/cut-today-figures.py`. The small pictures in Settings (`src/features/settings/today-previews/`) are screenshots of the app.
 

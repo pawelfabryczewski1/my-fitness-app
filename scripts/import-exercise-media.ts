@@ -5,7 +5,7 @@
  *
  * Reads every file under <folder> (sub-folders too) named Exercise_Name_Illustration.png/.jpg
  * or Exercise_Name_Demo.mp4, matches it to a built-in exercise (id, then name, then alias),
- * compresses it with ffmpeg into public/exercise-media/<slug>/ and records it in
+ * compresses it with ffmpeg into <slug>/ in the media store and records it in
  * src/data/seed/exerciseMedia.ts. Unmatched and ambiguous files are listed, never guessed;
  * use --map to assign them by hand. With a media store (src/data/mediaAddress.ts, D157) the files go there
  * instead, and one that was imported before is always skipped,
