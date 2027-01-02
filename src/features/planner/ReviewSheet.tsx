@@ -36,11 +36,11 @@ const readOut = (): string[] => { try { return JSON.parse(localStorage.getItem(O
 const writeOut = (out: string[]) => localStorage.setItem(OUT_KEY, JSON.stringify(out.slice(-300)));
 
 /** A window over the whole phone, with its buttons always in view. */
-export function Frame({ title, onClose, onBack, children, footer }: { title: string; onClose: () => void; onBack?: () => void; children: ReactNode; footer?: ReactNode }) {
+export function Frame({ title, onClose, onBack, backLabel = t.planner.v2.four.back, children, footer }: { title: string; onClose: () => void; onBack?: () => void; backLabel?: string; children: ReactNode; footer?: ReactNode }) {
   return (
     <ScreenDialog label={title} onClose={onClose}>
       <header className="pt-safe flex shrink-0 items-center border-b border-line px-4">
-        {onBack && <button type="button" onClick={onBack} aria-label={t.planner.v2.four.back} className="-ml-3 flex size-12 items-center justify-center text-2xl text-muted">‹</button>}
+        {onBack && <button type="button" onClick={onBack} aria-label={backLabel} className="-ml-3 flex size-12 items-center justify-center text-2xl text-muted">‹</button>}
         <h2 className="min-w-0 flex-1 py-2 text-xl font-bold">{title}</h2><button type="button" onClick={onClose} aria-label={t.ui.close} className="-mr-3 flex size-12 items-center justify-center text-xl text-muted">✕</button>
       </header>
       <div className={`flex-1 space-y-4 overflow-y-auto px-4 pt-3 pb-4 ${footer ? '' : 'pb-safe'}`}>{children}</div>

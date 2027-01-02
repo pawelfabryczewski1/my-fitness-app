@@ -18,6 +18,8 @@ import { Loading } from '../../ui/Loading';
 import { Sheet, SheetButton } from '../../ui/Sheet';
 import { tour } from '../../ui/tour';
 import { fmtDay } from '../calendar/calendarUI';
+import { guidesOn } from '../guides/content';
+import { AreaHelp } from '../guides/GuidesHost';
 import { MissedBanner } from '../calendar/MissedBanner';
 import { DayPlan, gapsOn } from './DayPlan';
 import { field, label, Labeled, primary, without } from './fields';
@@ -140,8 +142,10 @@ export function PlannerPage() {
               <button type="button" onClick={() => openPlanner({ is: 'copy', week: date })} className="flex min-h-11 items-center gap-2 rounded-xl px-3 font-semibold max-[1099px]:hidden"><Icon name="copy" className="size-5" />{tp.copyWeek}</button>
               <button type="button" onClick={() => setSheet('filter')} aria-label={`${tp.filter.title}${filters ? `, ${filters}` : ''}`} className={`${iconBtn} max-[699px]:hidden ${filters ? 'bg-accent! text-on-accent' : ''}`}><Icon name="filter" className="size-5" /></button>
               <button type="button" onClick={() => setSheet('more')} aria-label={tp.more} aria-haspopup="dialog" className={`${iconBtn} max-[699px]:hidden`}><Icon name="more" className="size-6" /></button>
-              <button type="button" onClick={block} className="flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl border border-line bg-surface px-4 font-semibold max-[559px]:flex-1"><Icon name="lock" className="size-5" />{tp.blockTime}</button>
-              <button type="button" {...tour('calendar.add')} onClick={add} aria-label={tp.addWorkout} className="min-h-12 shrink-0 rounded-2xl bg-accent px-4 text-lg font-bold whitespace-nowrap text-on-accent max-[559px]:flex-1">+ {tp.addWorkout}</button>
+              <button type="button" onClick={block} className="flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl border border-line bg-surface px-4 font-semibold whitespace-nowrap max-[559px]:flex-auto max-[559px]:px-2.5"><Icon name="lock" className="size-5 max-[384px]:hidden" />{tp.blockTime}</button>
+              <button type="button" {...tour('calendar.add')} onClick={add} aria-label={tp.addWorkout} className="min-h-12 shrink-0 rounded-2xl bg-accent px-4 text-lg font-bold whitespace-nowrap text-on-accent max-[559px]:flex-auto max-[359px]:px-2">+ {tp.addWorkout}</button>
+              {/* The tabs of Train leave no room for it on a phone. */}
+              {guidesOn() && <AreaHelp className="-mr-2.5 size-11! min-[580px]:hidden" />}
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <div {...tour('calendar.views')} role="group" aria-label={tp.title} className="grid w-full grid-cols-4 gap-1 rounded-2xl bg-surface-2 p-1 min-[700px]:order-2 min-[700px]:ml-auto min-[700px]:w-84">

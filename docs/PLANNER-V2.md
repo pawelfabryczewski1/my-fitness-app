@@ -9,7 +9,7 @@ Built on [PLANNER.md](PLANNER.md): the same page, the same plan, the same saving
 - **Review week**: check the schedule, a lost day, less time, an easier day, a changed match, a missed workout. You see Move, Swap and Add with the reason, before and after. Nothing is saved until **Apply**, then all of it at once. *Undo it* stays in the summary for 7 days.
 - **Four weeks**: each week with its own games, limits and targets. *Plan four weeks* is one proposal; leave out whole weeks or single changes.
 - **Effort** on every card, 0 to 10, always as number, word and steps. Tap a card to change it, for training elsewhere for one date or the whole series.
-- **Training load** = effort × minutes of the whole session (AU). Planned, Logged and Forecast, by day, week or month. After a session: one question, which you may skip.
+- **Training load** = effort × minutes of the whole session (AU). Planned, Logged and Forecast, by day, week or month. After a session: one question, which you may skip. *What does AU mean?* in the window and the guide *Understand your training load* under **?** explain it.
 - **Muscle map**: seconds of exercise by area and day. Tap a number for the workouts and exercises behind it.
 - Workouts within five minutes of each other are shown as one card. Each stays its own workout. *…* → *One by one* turns that off.
 
@@ -50,7 +50,7 @@ Missing before and added now: expected effort and load, 0 as an effort, the plan
 | Proposals and checking a choice of them | `draft.ts` (`buildDraft`, `evaluateDraft`): no writes, same input gives the same answer |
 | Muscle areas | `exposure.ts` (`AREAS_VERSION`) |
 | Scores, import | `src/data/seed/effort/effortRatings.json`, `reviewImport.ts`, `scripts/import-effort.ts` |
-| Screens | `WeekSummary`, `WeekPrefsSheet`, `ReviewSheet`, `FourWeeks`, `MuscleSheet`, `LoadSheet`, `EffortSheet`, `groups` in `src/features/planner/` |
+| Screens | `WeekSummary`, `WeekPrefsSheet`, `ReviewSheet`, `FourWeeks`, `MuscleSheet`, `LoadSheet`, `LoadHelp`, `EffortSheet`, `groups` in `src/features/planner/` |
 | Words | `src/i18n/plannerV2.en.ts` |
 | Tests | `tests/plannerV2.test.ts`, `plannerV2Data.test.ts`; the 49 checks: [TEST-planner-v2.md](TEST-planner-v2.md) |
 
