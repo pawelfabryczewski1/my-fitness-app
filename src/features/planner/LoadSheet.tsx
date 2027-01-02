@@ -15,6 +15,7 @@ import { bandName, sourceText, Steps } from './Effort';
 import { canSetEffort } from './EffortSheet';
 import { compareText } from './compare';
 import { choice } from './fields';
+import { LoadHelp } from './LoadHelp';
 import { bandMark, lookOf, SHARE } from './look';
 import { openItem, openPlanner, type Plan } from './plannerUI';
 import { Icon } from '../../ui/Icon';
@@ -31,6 +32,7 @@ export function LoadSheet({ plan, date, onClose }: { plan: Plan; date: string; o
   const [scope, setScope] = useState<'week' | 'month'>('week');
   const [at, setAt] = useState(date);
   const [open, setOpen] = useState<string>();
+  const [help, setHelp] = useState(false);
   const week = plan.weekOf(at);
   const [from, to] = scope === 'week' ? [week, plusDays(week, 6)] : [firstOfMonth(at), plusDays(plusMonths(firstOfMonth(at), 1), -1)];
   const items = plan.counted(from, to);
@@ -60,6 +62,7 @@ export function LoadSheet({ plan, date, onClose }: { plan: Plan; date: string; o
             <p className="mt-2 flex flex-wrap gap-x-4 text-[15px] tabular-nums">{([[SHARE.app, tl.app, l.appAu], [SHARE.external, tl.external, l.au - l.appAu]] as const).map(([c, name, n]) => <span key={name} className="inline-flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-sm" style={{ background: c }} />{name} {auNum(n)} AU</span>)}<span className="text-muted">{tl.hard(hardDays(l, hard))}</span></p>
           </>}
           <p className="mt-2 text-sm text-muted">{tl.seriesHelp[series]}{provisional && ` ${tl.provisional}`}</p>
+          <button type="button" onClick={() => setHelp(true)} className="-mb-2 flex min-h-11 items-center gap-1.5 font-semibold text-accent"><Icon name="help" className="size-5" />{tl.help}</button>
         </section>
 
         {scope === 'week' ? (
@@ -78,6 +81,7 @@ export function LoadSheet({ plan, date, onClose }: { plan: Plan; date: string; o
         {scope === 'week' && <PastWeeks plan={plan} week={week} series={series} onWeek={(d) => { setAt(d); setOpen(undefined); }} />}
         <p className="pb-4 text-sm text-muted">{tl.about}</p>
       </div>
+      {help && <LoadHelp hard={hard} onClose={() => setHelp(false)} />}
     </ScreenDialog>
   );
 }

@@ -6,6 +6,7 @@ import { hasPrefs, issuesOf, openTargets, weekState, weekView, type WeekState } 
 import { t } from '../../i18n/en';
 import { planLen } from '../../i18n/planner.en';
 import { toast } from '../../state/toastStore';
+import { tour } from '../../ui/tour';
 import { Icon } from '../../ui/Icon';
 import { fmtDay } from '../calendar/calendarUI';
 import { inkOf, SHARE, TYPE_ICON } from './look';
@@ -71,7 +72,7 @@ export function WeekSummary({ plan, date }: { plan: Plan; date: string }) {
         </div>
         <div className="-mx-1 flex flex-wrap items-center gap-1 min-[1100px]:max-w-72 min-[1100px]:justify-end">
           {!past && (set ? <button type="button" onClick={() => openPlanner({ is: 'review', week })} className={`${link} ${first ? 'bg-accent text-on-accent' : 'bg-surface-2'}`}>{ts.review}</button> : <button type="button" onClick={() => openPlanner({ is: 'week', week })} className={`${link} bg-surface-2`}>{ts.setPrefs}</button>)}
-          {load.n > 0 && <button type="button" onClick={() => openPlanner({ is: 'load', date })} aria-label={`${t.planner.v2.load.title}: ${loadText(load)}`} className={`${link} flex items-center gap-2 bg-surface-2 tabular-nums`}><Spark l={load} />{loadText(load)}</button>}
+          {load.n > 0 && <button type="button" {...tour('calendar.load')} onClick={() => openPlanner({ is: 'load', date })} aria-label={`${t.planner.v2.load.title}: ${loadText(load)}`} className={`${link} flex items-center gap-2 bg-surface-2 tabular-nums`}><Spark l={load} />{loadText(load)}</button>}
         </div>
       </div>
       <Recent plan={plan} />

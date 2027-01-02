@@ -2,6 +2,7 @@
 // A step uses the first variant whose control is on the screen, so an empty list or a joined challenge gets its own words.
 import type { Guide } from '../../domain/guides/types';
 import type { CopyKey, TargetKey } from '../../i18n/guides.en';
+import { plannerV2On } from '../planner/flag';
 import type { AreaKey, ScreenKey } from './registry';
 
 export type AppGuide = Guide<TargetKey, ScreenKey, CopyKey, AreaKey>;
@@ -145,6 +146,17 @@ export const GUIDES: AppGuide[] = [
       { id: 'views', route: 'calendar', kind: 'explain', title: 'calendar.plan.views', variants: [{ target: 'calendar.views', body: 'calendar.plan.views.body' }] },
       { id: 'days', route: 'calendar', kind: 'explain', title: 'calendar.plan.days', variants: [{ target: 'calendar.days', body: 'calendar.plan.days.body' }] },
       { id: 'add', route: 'calendar', kind: 'explain', title: 'calendar.plan.add', variants: [{ target: 'calendar.add', body: 'calendar.plan.add.body' }] },
+    ],
+  },
+  {
+    // The window itself has its own article ("What does AU mean?"), since a tour hides under windows.
+    id: 'calendar.load', revision: 1, area: 'calendar', kind: 'reference', order: 2, entry: 'calendar', disabled: !plannerV2On(),
+    title: 'calendar.load', outcome: 'calendar.load.outcome', done: 'calendar.load.done',
+    steps: [
+      { id: 'open', route: 'calendar', kind: 'explain', title: 'calendar.load.open', variants: [{ target: 'calendar.load', body: 'calendar.load.open.body' }, { body: 'calendar.load.open.none' }] },
+      { id: 'unit', route: 'calendar', kind: 'explain', title: 'calendar.load.unit', variants: [{ body: 'calendar.load.unit.body' }] },
+      { id: 'compare', route: 'calendar', kind: 'explain', title: 'calendar.load.compare', variants: [{ body: 'calendar.load.compare.body' }] },
+      { id: 'missing', route: 'calendar', kind: 'explain', title: 'calendar.load.missing', variants: [{ body: 'calendar.load.missing.body' }] },
     ],
   },
   {
